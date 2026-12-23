@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M28 Report: PLOS Biology + eLife Blinded Benchmark</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1000px; margin: 28px auto; padding: 0 20px; color: #1e293b; background: #f8fafc; line-height: 1.55; }
+h1 { color: #0f172a; border-bottom: 2px solid #0284c7; padding-bottom: 8px; }
+h2 { color: #0369a1; margin-top: 28px; }
+table { border-collapse: collapse; width: 100%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin: 14px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px; }
+th { background: #e0f2fe; color: #0c4a6e; }
+.card { background: #fff; border-left: 4px solid #dc2626; padding: 14px 18px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-radius: 4px; }
+.badge { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 12px; }
+.meta { color: #64748b; font-size: 12px; }
+code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Methodology Wave M28: Zero-Pre-Subtraction, Blinded <em>PLOS Biology</em> + <em>eLife</em> Benchmark</h1>
+<p><strong>Design:</strong> 60 Mainland China (30 <em>PLOS Biology</em> + 30 <em>eLife</em>) vs 60 US/EU (30 <em>PLOS Biology</em> + 30 <em>eLife</em>) = <strong>120 papers (429 Source Data workbooks)</strong>, 2023&ndash;2026, seed=<code>20261225</code>, zero pre-subtraction, full blinding (lock SHA256: <code>8c7467c6e3a9f104...</code>).</p>
+<h2>Head-to-Head Unbiased L1 / L2 Rates</h2>
+<table>
+<thead><tr><th>Stratum</th><th>Arm</th><th>N Papers</th><th>Workbooks</th><th>L1</th><th>L1 Rate (95% Wilson CI)</th><th>L2</th></tr></thead>
+<tbody><tr><td>Overall</td><td>CN</td><td>60</td><td>237</td><td><strong>2</strong></td><td><strong>3.33%</strong> [0.92%, 11.36%]</td><td>0</td></tr>
+<tr><td>Overall</td><td>US_EU</td><td>60</td><td>192</td><td><strong>0</strong></td><td><strong>0.00%</strong> [0.00%, 6.02%]</td><td>0</td></tr>
+<tr><td>PLoS Biol</td><td>CN</td><td>30</td><td>86</td><td><strong>2</strong></td><td><strong>6.67%</strong> [1.85%, 21.32%]</td><td>0</td></tr>
+<tr><td>PLoS Biol</td><td>US_EU</td><td>30</td><td>77</td><td><strong>0</strong></td><td><strong>0.00%</strong> [0.00%, 11.35%]</td><td>0</td></tr>
+<tr><td>eLife</td><td>CN</td><td>30</td><td>151</td><td><strong>0</strong></td><td><strong>0.00%</strong> [0.00%, 11.35%]</td><td>0</td></tr>
+<tr><td>eLife</td><td>US_EU</td><td>30</td><td>115</td><td><strong>0</strong></td><td><strong>0.00%</strong> [0.00%, 11.35%]</td><td>0</td></tr></tbody>
+</table>
+<p><strong>Two-sided Fisher Exact Tests (L1, CN vs US/EU):</strong>
+Overall OR=inf (p=0.4958) &nbsp;|&nbsp;
+<em>PLOS Biology</em> OR=inf (p=0.4915) &nbsp;|&nbsp;
+<em>eLife</em> OR=nan (p=1.0000)</p>
+<h2>Blinded L1 Findings</h2>
+<div class='card'><h3>M28-075 &mdash; <span class='badge'>L1</span> (CN / CN, <em>PLoS Biol</em> 2026)</h3><p><strong>DOI:</strong> 10.1371/journal.pbio.3004016 &nbsp;|&nbsp; <strong>PMCID:</strong> PMC13649122 &nbsp;|&nbsp; <strong>File:</strong> <code>journal.pbio.3004016.s027.xlsx</code></p><p><strong>Title:</strong> Pathogen subversion of neuro-epidermal signaling impairs lysosomal function to disrupt collagen homeostasis in Caenorhabditis elegans</p><p><strong>Type:</strong> Multi-sheet keyboard-walk data fabrication (Fig 2E &amp; Fig 7C)</p><p>Sheet &#x27;Fig 2E&#x27; (Diameter of lysosomes(um), OP50 column): 26/26 consecutive manually typed keyboard-walk values (1.23456, 1.98765, 1.54321, 1.6789, 1.4321, 1.17654, 1.12345, 1.56789, 1.34567, 1.78901, 1.45678, 1.19012, followed by last-digit +3/-2 cycling). Sheet &#x27;Fig 7C&#x27; (NUC-1::pHTomato per lysosome, rows 102-112+): abrupt transition at observation 100 from 15-digit floats to 35 keyboard-walk values across all 4 columns including 34.56789012, 56.78901234, 42.10987653, 26.54321987, 11.23456789, 37.65432198, 21.09876543, 13.45678901.</p><p class='meta'>Overlap: master=False, audit.science=False, M21=False</p></div>
+<div class='card'><h3>M28-113 &mdash; <span class='badge'>L1</span> (CN / CN, <em>PLoS Biol</em> 2023)</h3><p><strong>DOI:</strong> 10.1371/journal.pbio.3002256 &nbsp;|&nbsp; <strong>PMCID:</strong> PMC10501593 &nbsp;|&nbsp; <strong>File:</strong> <code>journal.pbio.3002256.s011.xlsx</code></p><p><strong>Title:</strong> A novel TOX3-WDR5-ABCG2 signaling axis regulates the progression of colorectal cancer by accelerating stem-like traits and chemoresistance</p><p><strong>Type:</strong> Exact 48/48 cross-drug dataset duplication (S Fig. 5 A OXA vs S Fig. 5 E Reg)</p><p>Sheet &#x27;S Fig.5&#x27;: S Fig. 5 E (labeled &#x27;Reg&#x27; = Regorafenib, R88-R93) is an exact 48/48 cell clone of S Fig. 5 A (labeled &#x27;OXA&#x27; = Oxaliplatin, R6-R11) across both LOVO and HCT116 cell lines (24/24 raw colony counts identical: R6=R88 [422,132,700,530,763,467,1230,790], R7=R89 [450,152,763,530,772,395,1254,847], R8=R90 [453,117,834,503,804,404,1244,838]; plus 24/24 normalized replicate values identical to 8 dp). Note: inadvertent copy-paste vs intentional reuse cannot be adjudicated from Excel alone.</p><p class='meta'>Overlap: master=False, audit.science=False, M21=False</p></div>
+</body>
+</html>

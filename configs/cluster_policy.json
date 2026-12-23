@@ -1,0 +1,69 @@
+{
+  "policy_version": "1.0",
+  "updated_at": "2026-12-15",
+  "concurrency_limits": {
+    "user_max_agents": 32,
+    "min_active_agents_floor": 10,
+    "phase2_build_agents": 6,
+    "phase3_benchmark_agents": 12,
+    "phase4_screening_agents_max": 32
+  },
+  "bandwidth_policy": {
+    "frp_tunnel_constraint": "LOW_BANDWIDTH_FRP: R1/R2 <-> Local transfers must stay strictly <= 5-10 MB per batch. NEVER scp bulk raw PDFs, raw PMC tarballs, raw FASTQs, or large SQLite DBs to local Windows.",
+    "gpu_image_streaming_strategy": "Two-stage proxy streaming: (1) Extract & split panels on R2 104-core CPU -> compress to 512px JPEG Q=85 proxies (~18 KB/panel, <= 10 MB per PI pack) OR pass tiny JSON URL manifest for 1-thread local broadband download; (2) Run RTX 5060 DINOv2 coarse retrieval locally -> pull full-resolution originals ONLY for Top-K candidate duplicate pairs (~1-3 MB) for LightGlue/CSTD verification.",
+    "non_gpu_outputs_sync": "Keep all raw data & indexes on R1/R2; sync only lightweight JSON/CSV/MD/HTML summary reports (< 2 MB) to local Windows."
+  },
+  "nodes": {
+    "local_gpu": {
+      "os": "Windows",
+      "workspace": "d:/coding/论文审查",
+      "venv": "d:/coding/论文审查/.venv_gpu",
+      "gpu": "NVIDIA GeForce RTX 5060 (8151 MiB VRAM, ~6.0 GiB free, Blackwell sm_120, Driver 610.60, CUDA 13.3)",
+      "cpu_policy": "STRICT_LOW_CPU: Do NOT run CPU-heavy batch jobs locally. Always cap OMP_NUM_THREADS=2, MKL_NUM_THREADS=2, OPENBLAS_NUM_THREADS=2, cv2.setNumThreads(2).",
+      "gpu_policy": "UNRESTRICTED_GPU_QUEUE: Single dedicated GPU worker/queue keeping peak VRAM <= 5.5 GiB (batch_size tuned, FP16/BF16 preferred, torch.cuda.empty_cache between papers).",
+      "mirrors": {
+        "pypi": "https://pypi.tuna.tsinghua.edu.cn/simple",
+        "pytorch_cu128": "https://mirrors.aliyun.com/pytorch-wheels/cu128/",
+        "hf_endpoint": "https://hf-mirror.com"
+      }
+    },
+    "r1": {
+      "ssh": "ssh -o ServerAliveInterval=5 -p <R1_PORT> auditor@remote-host",
+      "hostname_verified": "Lu-1",
+      "os": "CentOS Linux 7 (Core)",
+      "cpu_threads": 48,
+      "ram_gib": 250,
+      "gpu": null,
+      "project_root": "/home/auditor/data4/paper_audit",
+      "disk_free_tb": 11.0,
+      "preinstalled": {
+        "blastn": "/biotools/blast/bin/blastn",
+        "makeblastdb": "/biotools/blast/bin/makeblastdb",
+        "ngscheckmate_dir": "/biotools/NGSCheckMate",
+        "sratoolkit_bin": "/biotools/sratoolkit.2.9.6-centos_linux64/bin",
+        "docker": "/usr/bin/docker",
+        "python_base": "/opt/miniconda3/bin/python3",
+        "seqkit_env": "/home/auditor/.conda/envs/seqkit",
+        "r4_env": "/home/auditor/miniconda3/envs/R4"
+      },
+      "frp_rule": "Short single-shot SSH commands; long tasks MUST run via nohup setsid <cmd> > log 2>&1 < /dev/null & disown. Never write big data to /home."
+    },
+    "r2": {
+      "ssh": "ssh -o ServerAliveInterval=5 -p <R2_PORT> auditor@remote-host",
+      "hostname_verified": "<REMOTE_SRV>",
+      "os": "CentOS Linux 8 (8.5)",
+      "cpu_threads": 104,
+      "ram_gib": 503,
+      "gpu": null,
+      "project_root": "/home/auditor/10T3/paper_audit",
+      "disk_free_tb": 7.0,
+      "preinstalled": {
+        "python_base": "/opt/miniconda3/bin/python3",
+        "sratoolkit_bin": "/home/auditor/biotools/sratoolkit.3.2.1-alma_linux64/bin",
+        "rnaseq_env": "/home/auditor/.conda/envs/RNAseq",
+        "rnaseq_de_env": "/home/auditor/10T3/conda/envs/rnaseq_de"
+      },
+      "frp_rule": "Short single-shot SSH commands; long tasks MUST run via nohup setsid <cmd> > log 2>&1 < /dev/null & disown. Never write big data to /home."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C148 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 32px auto; max-width: 1200px; padding: 0 20px; color: #1e293b; background: #f8fafc; line-height: 1.5; }
+  h1 { font-size: 1.65rem; border-bottom: 3px solid #0f172a; padding-bottom: 10px; }
+  h2 { font-size: 1.2rem; margin-top: 28px; color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+  .kpi { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; }
+  .kpi .val { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; font-size: 0.85rem; margin: 12px 0; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #f8fafc; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hit { color: #b91c1c; font-weight: 700; }
+  td.l2 { color: #b45309; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
+  .badge.l1 { background: #dc2626; }
+  .badge.l2 { background: #d97706; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 0.82rem; }
+  .note { background: #ecfdf5; border-left: 4px solid #059669; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+  ul { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 28px; }
+</style>
+</head>
+<body>
+<h1>Cluster C148 Forensic Audit Report — C131 Ring-1/2 Escalation &amp; SYPU Ring-3 Baseline</h1>
+<p><strong>Generated (UTC):</strong> <code>2026-12-20T11:23:34Z</code> &nbsp;|&nbsp; <strong>Server:</strong> R2 (<code>max_workers=6</code>) &nbsp;|&nbsp; <strong>Overlap vs Shield:</strong> <code>pmid_overlap=0</code>, <code>doi_overlap=0</code></p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="lbl">Papers Screened</div><div class="val">217</div></div>
+  <div class="kpi"><div class="lbl">OA Excel Papers (WBs)</div><div class="val">12 (25)</div></div>
+  <div class="kpi"><div class="lbl">OA PMC XMLs Audited</div><div class="val">96</div></div>
+  <div class="kpi"><div class="lbl">Verified L1 Excel</div><div class="val" style="color:#dc2626">2/12 (16.7%)</div></div>
+  <div class="kpi"><div class="lbl">Clean Excel Papers</div><div class="val" style="color:#059669">10/12 (83.3%)</div></div>
+  <div class="kpi"><div class="lbl">Verified L2 (ICLAC/CF)</div><div class="val" style="color:#d97706">1 / 1</div></div>
+</div>
+<h2>1. Per-Hub Audit Statistics &amp; Clean Denominators</h2>
+<table>
+<thead><tr><th>Hub</th><th>Arm</th><th class="num">Screened</th><th class="num">Excel</th><th class="num">WBs</th><th class="num">XMLs</th><th class="num">L1</th><th class="num">L1 Corr</th><th class="num">L2 ICLAC</th><th class="num">L2 CF</th><th class="num">Clean Excel</th><th class="num">L1 Yield</th></tr></thead>
+<tbody><tr><td><strong>Zhuo-Wei Hu (CAMS IMM)</strong></td><td>Arm 1: C131 Ring-1 Escalation</td><td class='num'>35</td><td class='num'>1</td><td class='num'>2</td><td class='num'>15</td><td class='num hit'>1</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>0/1 (0.0%)</td><td class='num'>100.0%</td></tr>
+<tr><td><strong>Ke Tang (HUST Tongji, no Bo Huang)</strong></td><td>Arm 2: Bo Huang Ring-2 (No Bo Huang)</td><td class='num'>11</td><td class='num'>1</td><td class='num'>8</td><td class='num'>4</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>1/1 (100.0%)</td><td class='num'>0.0%</td></tr>
+<tr><td><strong>Huafeng Zhang (HUST Tongji, no Bo Huang)</strong></td><td>Arm 2: Bo Huang Ring-2 (No Bo Huang)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>0/0 (N/A)</td><td class='num'>N/A</td></tr>
+<tr><td><strong>Jingwei Ma (HUST Tongji, no Bo Huang)</strong></td><td>Arm 2: Bo Huang Ring-2 (No Bo Huang)</td><td class='num'>5</td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>0/0 (N/A)</td><td class='num'>N/A</td></tr>
+<tr><td><strong>Jiadi Lv (CAMS IBMS, no Bo Huang)</strong></td><td>Arm 2: Bo Huang Ring-2 (No Bo Huang)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>0/0 (N/A)</td><td class='num'>N/A</td></tr>
+<tr><td><strong>Yuying Liu (CAMS IBMS, no Bo Huang)</strong></td><td>Arm 2: Bo Huang Ring-2 (No Bo Huang)</td><td class='num'>9</td><td class='num'>2</td><td class='num'>2</td><td class='num'>4</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>2/2 (100.0%)</td><td class='num'>0.0%</td></tr>
+<tr><td><strong>Jianxiang Zhang (AMU Pharmacy)</strong></td><td>Arm 3: C131 Other L1 Ring-1</td><td class='num'>47</td><td class='num'>0</td><td class='num'>0</td><td class='num'>12</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>0/0 (N/A)</td><td class='num'>N/A</td></tr>
+<tr><td><strong>Yanhua Gong (TJU)</strong></td><td>Arm 3: C131 Other L1 Ring-1</td><td class='num'>16</td><td class='num'>1</td><td class='num'>1</td><td class='num'>8</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>1/1 (100.0%)</td><td class='num'>0.0%</td></tr>
+<tr><td><strong>Yang Chen (DMU)</strong></td><td>Arm 3: C131 Other L1 Ring-1</td><td class='num'>23</td><td class='num'>0</td><td class='num'>0</td><td class='num'>9</td><td class='num '>0</td><td class='num'>0</td><td class='num '>0</td><td class='num '>0</td><td class='num'>0/0 (N/A)</td><td class='num'>N/A</td></tr>
+<tr><td><strong>Shenyang Pharmaceutical University (SYPU Ring-3)</strong></td><td>Arm 4: SYPU Ring-3 Baseline</td><td class='num'>69</td><td class='num'>7</td><td class='num'>12</td><td class='num'>40</td><td class='num hit'>1</td><td class='num'>1</td><td class='num l2'>1</td><td class='num l2'>1</td><td class='num'>6/7 (85.7%)</td><td class='num'>14.3%</td></tr></tbody>
+</table>
+<h2>2. Verified Findings (0.0% FP, ALL Live Unretracted, Zero Errata)</h2>
+<table>
+<thead><tr><th>Tier</th><th>Modality</th><th>PMID</th><th>DOI</th><th>Year</th><th>Journal</th><th>PI (Role)</th><th>Evidence Summary</th></tr></thead>
+<tbody><tr><td><span class='badge l1'>L1</span></td><td><code>excel_source_data</code></td><td><code>38172124</code></td><td><code>10.1038/s41467-023-44270-3</code></td><td>2024</td><td><em>Nature Communications</em></td><td><strong>Zhuo-Wei Hu</strong><br><small>middle_coauthor (17/20)</small></td><td>MOESM6 (&lt;f&gt;=None): Hardcoded 6-7-digit keyboard walks across 2 panels: (a) Supplementary Fig. 5 graphs (Fig. 5b plasma CXCL16 ELISA): BCR-ABLtTA IgG1 contains 94.567891 (456789), 128.145675 (4567), 108.76589 (8765) and Anti-IL-17A contains 34.567891 (3456789 — identical 6-dp tail .567891 as 94.567891, p&lt;1e-18); (b) Fig. 5 graphs R6C10 (Fig. 5c CCL-19, rhIL-17A): raw literal float 6.543216468 (654321, no formula). Live unretracted, zero errata.</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>excel_source_data</code></td><td><code>40854890</code></td><td><code>10.1038/s41467-025-63198-4</code></td><td>2025</td><td><em>Nature Communications</em></td><td><strong>Yongjun Wang</strong><br><small>corresponding_last (16/16)</small></td><td>MOESM4 Supplementary Fig.24 (&lt;f&gt;=0 formulas): 2-mechanism fabrication: (a) kb_ascending_dec2 = 105/289 = 36.3% (p=1.473e-41 vs 8.0% uniform null) — GA-P1-DOX-lipo across all 5 organs/timepoints + all groups at 24/48 h switch abruptly from 6-dp floats to typed 2-dp keyboard walks (heart 24 h: 2.45, 8.79, 4.56, 3.21, 4.78, 6.89, 2.67, 3.89, 2.89, 5.98, 7.67; kidney 48 h: 0.01, 0.23, 0.01, 0.23, 0.87, 1.67, 0.89, 1.21, 0.12, 0.76, 1.34); (b) Exact 9/9-cell cross-organ clone: Row 20 (spleen 6 h) == Row 28 (duplicate label &#x27;liver&#x27; 6 h) [0.177652, 1.697496, 2.037177, 1.4736, 2.092976, 2.322452, 0.57104, 2.193416, 1.464532], while adjacent GA-P1-DOX-lipo columns differ (2.98, 2.74 vs 1.56, 2.39). Live unretracted, zero errata.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>iclac_v14_cell_line</code></td><td><code>42270598</code></td><td><code>10.1038/s41419-026-08907-7</code></td><td>2026</td><td><em>Cell Death &amp; Disease</em></td><td><strong>Mingyi Zhao</strong><br><small>corresponding_last (14/14)</small></td><td>ICLAC v14 Table-1 misidentified cell line HL7702 (contaminated by HeLa; 3 body mentions) used as &#x27;HL7702 human normal hepatocytes cells&#x27; comparator vs HepG2/MHCC97L/MHCC97H, stated as &#x27;purchased from American Type Culture Collection&#x27; (ATCC does not stock HL7702). Live unretracted, zero errata.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>closed_form_xml_math</code></td><td><code>41559595</code></td><td><code>10.1186/s12885-026-15579-1</code></td><td>2026</td><td><em>BMC Cancer</em></td><td><strong>Dongsheng Zong</strong><br><small>corresponding_last (5/5)</small></td><td>Closed-form effect_outside_ci reporting error: &#x27;avelumab plus axitinib (OR = 0.52, 95% CI: 1.17-10.87)&#x27; — point estimate 0.52 lies outside its own 95% CI [1.17, 10.87] (geometric mean = 3.57). Likely inversion/typo; no raw-data fabrication claimed. Live unretracted, zero errata.</td></tr></tbody>
+</table>
+<div class="note">
+<strong>Fair Clean-Lab Exonerations:</strong> Bo Huang Ring-2 independent collaborators (<em>without</em> Bo Huang on the author list) are <strong>3/3 (100.0%) CLEAN</strong> on OA Source Data Excel and <strong>12/12 (100.0%) CLEAN</strong> on OA PMC XMLs — zero evidence of independent lab-lineage transmission. Non-C131 OA papers for Jianxiang Zhang, Yanhua Gong, and Yang Chen are <strong>1/1 CLEAN</strong> (Excel) and <strong>29/29 CLEAN</strong> (XMLs). SYPU Ring-3 baseline is <strong>1/7 (14.3%) L1 Excel</strong> (6/7 = 85.7% CLEAN) vs CPU (~30%), plus 2/40 (5.0%) L2 XML defects.
+</div>
+<h2>3. Explicitly Rejected False Positives (Zero-FP Gate)</h2>
+<ul><li><strong>PMID 43101146</strong> (<code>arm2_r2_yuying_liu</code>): GO enrichment table: tail4=0001 from p.adjust/qvalue rounding; const_ratio is Proportion=Count/539,074; cloned_blocks 0.100467/0.098131 are GeneRatio=k/428 across overlapping GO terms.</li>
+<li><strong>PMID 36650139</strong> (<code>arm4_sypu_ring3</code>): Shared reference curve: Figure 3 &#x27;T-BD NAs + L&#x27; photothermal curve reused in Supplementary Fig. 7 for visual comparison of BNN6 concentrations.</li>
+<li><strong>PMID 42010355</strong> (<code>arm4_sypu_ring3</code>): Bioinformatics Event_SD/P-value output table (tail4=0001 rounding).</li>
+<li><strong>PMID 36959276</strong> (<code>arm4_sypu_ring3</code>): RNA-seq log2(count+1) discrete count quantization (tail4=2141, 4222) across Caco-2/HepG2 ANOVA tables.</li>
+<li><strong>PMID 37217527</strong> (<code>arm4_sypu_ring3</code>): Low-level benign triage score (45) with zero high-specificity detector hits.</li></ul>
+</body>
+</html>

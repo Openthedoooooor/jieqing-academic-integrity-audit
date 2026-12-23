@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C179 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1180px; margin: 28px auto; padding: 0 20px; color: #1f2937; line-height: 1.5; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+  h2 { font-size: 1.2rem; margin-top: 26px; color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 16px 0 22px; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
+  .kpi .v { font-size: 1.4rem; font-weight: 700; color: #0f172a; }
+  .kpi .l { font-size: 0.78rem; color: #475569; text-transform: uppercase; letter-spacing: 0.03em; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  th { background: #0f172a; color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .card { border: 1px solid #cbd5e1; border-left: 5px solid #b45309; background: #fffbeb; padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+  .card.l2 { border-left-color: #2563eb; background: #eff6ff; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 0.88em; }
+</style>
+</head>
+<body>
+<h1>Cluster C179 Forensic Audit Report</h1>
+<p><b>Scope:</b> BH-5 Ring-1 (<code>R1_ZZU1_YiZhang</code>, <code>R1_NWU_BinZhang</code>; 2018–2026; seed <code>PMID 42156983</code> excluded) + 3 Regional Flagship Hospitals Ring-3 (<code>SDPH</code>, <code>TMUCIH</code>, <code>HB2H</code>; 2022–2026).<br>
+<b>Generated:</b> <code>2026-12-20T14:43:49Z</code> | <b>Shield:</b> 62,754 DOIs / 67,471 PMIDs / 26,860 PMCIDs (<code>overlap = 0</code>).</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="v">183</div><div class="l">Audited Papers</div></div>
+  <div class="kpi"><div class="v">54 / 149</div><div class="l">Excel Papers / WBs</div></div>
+  <div class="kpi"><div class="v">177</div><div class="l">Full PMC XMLs</div></div>
+  <div class="kpi"><div class="v">0 / 44 (100%)</div><div class="l">Ring-3 Hosp Clean</div></div>
+  <div class="kpi"><div class="v">0 L1 / 1 L2</div><div class="l">New CN Hits</div></div>
+  <div class="kpi"><div class="v">1</div><div class="l">Quar. INTL Control</div></div>
+</div>
+<h2>Per-Hub Exact Clean Denominators</h2>
+<table>
+<thead><tr><th>Hub</th><th>Arm</th><th>Fetched</th><th>BH Excl</th><th>Shield</th><th>Homonym</th><th>Audited</th><th>XMLs</th><th>Excel</th><th>Target</th><th>WBs</th><th>Distinct PIs</th><th>L1 CN</th><th>L2 CN</th><th>INTL Quar.</th><th>Clean %</th></tr></thead>
+<tbody><tr><td><code>R1_ZZU1_YiZhang</code></td><td>Arm1_BH5_R1</td><td>249</td><td>5</td><td>50</td><td>22</td><td>88</td><td>88</td><td><b>4</b></td><td>25</td><td>11</td><td>1</td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td>100.0%</td></tr><tr><td><code>R1_NWU_BinZhang</code></td><td>Arm1_BH5_R1_Control</td><td>97</td><td>0</td><td>9</td><td>11</td><td>51</td><td>50</td><td><b>6</b></td><td>15</td><td>42</td><td>1</td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td>100.0%</td></tr><tr><td><code>SDPH</code></td><td>Arm2_Ring3_Hosp</td><td>445</td><td>0</td><td>78</td><td>121</td><td>11</td><td>9</td><td><b>11</b></td><td>20</td><td>24</td><td>11</td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td></tr><tr><td><code>TMUCIH</code></td><td>Arm2_Ring3_Hosp</td><td>436</td><td>0</td><td>93</td><td>135</td><td>20</td><td>20</td><td><b>20</b></td><td>20</td><td>46</td><td>20</td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td></tr><tr><td><code>HB2H</code></td><td>Arm2_Ring3_Hosp</td><td>330</td><td>0</td><td>24</td><td>67</td><td>13</td><td>10</td><td><b>13</b></td><td>20</td><td>26</td><td>13</td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td></tr></tbody>
+</table>
+<h2>Quarantined International Control Hit (<code>international_control_hits_c179.csv</code>)</h2>
+<div class="card">
+  <b>L1_INTL_CONTROL_QUARANTINED — PMID 40229283</b> | <code>10.1038/s41467-025-58524-9</code> | <i>Nature Communications</i> (2025) — <b>UNRETRACTED, zero errata</b><br>
+  <b>File/Sheet:</b> <code>41467_2025_58524_MOESM8_ESM.xlsx :: Sup Fig.8i</code> (<code>&lt;f&gt;=0</code>, <code>creator='CHI Junlong'</code>, <code>lastModifiedBy='Chi, Junlong (NIH/NIAMS) [F]'</code>)<br>
+  <b>Smoking Gun:</b> 9/9 flow-cytometry values (<code>Surface CD73+ cells (%)</code>) are 100% bit-for-bit identical between <code>MDA-MB-231</code> (E5:G7) and <code>MDA-MB-468</code> (J5:L7): <code>[16.4, 16, 16.7; 15.8, 14.9, 16; 16.2, 14.4, 14.8]</code>.<br>
+  <b>Quarantine:</b> Zero mainland China affiliation (23/24 US; author #21 Mien-Chie Hung at China Medical University, Taichung, Taiwan).
+</div>
+<h2>Verified New China-Affiliated Hit (<code>verified_new_hits.csv</code>)</h2>
+<div class="card l2">
+  <b>L2 — PMID 31993368</b> | <code>10.3389/fonc.2019.01471</code> | <i>Frontiers in Oncology</i> (2019) — <b>UNRETRACTED, zero errata</b><br>
+  <b>Finding:</b> ICLAC v14 Table-1 misidentified cell line <code>BEL-7402</code> (HeLa/HCT 8) used in Figs 1C &amp; 2; mycoplasma tested only, zero STR authentication.<br>
+  <b>Attribution:</b> Yi Zhang is co-author <code>3/14</code> (ZZU1 Hepatobiliary &amp; Orthopaedic Surgery affil — possible same-hospital namesake). Classified strictly as <b>L2</b>.
+</div>
+<h2>Rejected False Positives (0.0% FP Gate)</h2>
+<table><thead><tr><th>PMID</th><th>Rejection Reason</th></tr></thead><tbody><tr><td><code>40229283</code></td><td>Fig.8i sheet (separate from quarantined Sup Fig.8i) is benign GeoMx DSP library-size-normalized log2(count) with integer-count log2(2)=1.0 offsets.</td></tr><tr><td><code>32499641</code></td><td>Nature 2020 (Bin Zhang): ED Fig 2h vs ED Fig 2j is a legitimate filtered subset (&#x27;only &gt;60% KO&#x27; stated in A1); MOESM11 Fig 3c is relative body weight starting at 1.0.</td></tr><tr><td><code>35121903</code></td><td>Nat Cancer 2021 (Bin Zhang): cross-MOESM reuse of shared summary/reference rows across MOESM2/4/5/6.</td></tr><tr><td><code>40681705</code></td><td>Sci Rep 2025 (Yi Zhang): EEG microstate summary rows repeated within Sheet1.</td></tr><tr><td><code>40210930</code></td><td>Sci Rep 2025 (Yi Zhang): small signed correlation/residual decimals flagged by fractional_tail_null_scored.</td></tr><tr><td><code>39138327</code></td><td>Sci Rep 2024 (SDPH): ceftriaxone vs cefoxitin share untreated &#x27;strain -green/-red signal&#x27; control strain wells.</td></tr><tr><td><code>36270986</code></td><td>Cell Death Dis 2022 (TMUCIH): oeH6-specific proteins is a legitimate proteomics subset of oeH6-top100proteins.</td></tr><tr><td><code>35739223</code></td><td>Sci Rep 2022 (TMUCIH): Supplementary Tables S11/S12 reuse TCGA methylation reference rows from S8.</td></tr><tr><td><code>38637575</code></td><td>Sci Rep 2024 (HB2H): Sheet2 references Sheet1 via live Excel formulas (&lt;f&gt;=True).</td></tr><tr><td><code>40133380</code></td><td>Sci Rep 2025 (HB2H): ST3 vs ST7 reuse identical published GWAS Mendelian randomization summary betas.</td></tr><tr><td><code>42463647</code></td><td>Cell Death Dis 2026 (TMUCIH): 0.0, 0.25, 0.5 are PK sampling time points in hours (IV/PO plasma).</td></tr></tbody></table>
+</body>
+</html>

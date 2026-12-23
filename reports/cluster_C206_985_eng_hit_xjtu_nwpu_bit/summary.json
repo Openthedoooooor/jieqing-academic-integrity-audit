@@ -1,0 +1,97 @@
+{
+  "cluster": "C206",
+  "title": "Uncovered 985 Engineering & Materials Flagships (HIT, XJTU, NWPU, BIT) — Zero-Pre-Subtraction Source Data Excel Forensic Benchmark (2023-2026)",
+  "server": "R2 (auditor@remote-host)",
+  "date": "2026-12-21",
+  "design": {
+    "zero_pre_subtraction": true,
+    "target_per_hub": 20,
+    "total_campus_paper_slots": 80,
+    "unique_pmcids": 77,
+    "cross_campus_overlaps": [
+      {"pmcid": "PMC12963592", "last_author": "Bin Liu", "hubs": ["XJTU", "NWPU"]},
+      {"pmcid": "PMC12638966", "last_author": "Xiaoming Chen", "hubs": ["XJTU", "NWPU"]},
+      {"pmcid": "PMC13168690", "last_author": "Yang Li", "hubs": ["HIT", "BIT"]}
+    ],
+    "journals": {
+      "Nature Communications": 78,
+      "Communications Chemistry": 2
+    },
+    "post_hoc_c186_overlap_slots": 14,
+    "c186_seed_l1_present": 0
+  },
+  "denominators": {
+    "HIT":  {"scanned_clean": 20, "workbooks": 24, "c186_overlap": 5, "l1": 1, "l2": 0},
+    "XJTU": {"scanned_clean": 20, "workbooks": 22, "c186_overlap": 8, "l1": 0, "l2": 1},
+    "NWPU": {"scanned_clean": 20, "workbooks": 20, "c186_overlap": 0, "l1": 0, "l2": 0},
+    "BIT":  {"scanned_clean": 20, "workbooks": 24, "c186_overlap": 1, "l1": 0, "l2": 0}
+  },
+  "totals": {
+    "scanned_clean_slots": 80,
+    "unique_pmcids": 77,
+    "workbooks_scanned": 90,
+    "total_formulas_inspected": 472,
+    "formula_papers": 11,
+    "iclac_raw_alerts": 1,
+    "iclac_verified_hits": 0,
+    "closed_form_hits": 0,
+    "verified_new_l1": 1,
+    "verified_new_l2": 1,
+    "l1_prevalence_pct_slots": 1.25,
+    "l1_prevalence_pct_unique": 1.30
+  },
+  "verified_hits": [
+    {
+      "tier": "L1",
+      "hub_id": "HIT",
+      "institution": "Harbin Institute of Technology",
+      "pi_name": "Xiaojun Han",
+      "pmcid": "PMC12916806",
+      "doi": "10.1038/s41467-026-68503-3",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "live_status": "Unretracted (Crossref updated-by=0)",
+      "c186_overlap": true,
+      "c186_missed_finding": true,
+      "workbook": "41467_2026_68503_MOESM6_ESM.xlsx",
+      "sheet": "Supplementary Fig. 4",
+      "formula_count": 0,
+      "core_creator": "liuyanhao / 刘延浩",
+      "core_modified": "2025-12-18T09:30:30Z",
+      "evidence_files": [
+        "evidence/HIT_PMC12916806_SFig4_p5.jpg",
+        "evidence/HIT_PMC12916806_SFig4_ratios_plate.jpg"
+      ]
+    },
+    {
+      "tier": "L2",
+      "hub_id": "XJTU",
+      "institution": "Xi'an Jiaotong University",
+      "pi_name": "Fatwa F. Abdi",
+      "pmcid": "PMC12706061",
+      "doi": "10.1038/s41467-025-67294-3",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "live_status": "Unretracted (Crossref updated-by=0)",
+      "c186_overlap": false,
+      "workbook": "41467_2025_67294_MOESM13_ESM.xlsx",
+      "sheet": "Figure S3",
+      "formula_count": 0,
+      "note": "Published PDF curves visually distinct (~48k vs ~63k peak); Source Data Excel cols N and P are 2031/2031 bit-identical copy-paste error.",
+      "evidence_files": [
+        "evidence/XJTU_PMC12706061_FigS3_p7.jpg"
+      ]
+    }
+  ],
+  "notable_ruled_out_benign": [
+    "BIT PMC13507328 (Yijun Shi): Fig. S2a ('Running-in PI') vs Fig. S2e ('DMSO') 10000/10000 exact match — caption confirms both panels plot the identical engineering PI/hexadecane/DMSO reference curve.",
+    "NWPU PMC13530207 (Cao Guan): Fig. 3h exact ratios 2.007/3.010/4.013 — headers are 100/200/300/400 Ohm calibration resistors.",
+    "BIT PMC12855986 (Zhenyu Sun): Fig. 4k Fe-DTPA vs Ce-DTPA ratio -1.0 — opposite potential sweep x-axes (-0.2..+0.2 V).",
+    "HIT PMC12855290 (Lu Shao): SFig. 16 ('PIM') vs SFig. 50 ('Original membrane') — same starting membrane FTIR control replotted.",
+    "BIT PMC12847956 (Qian Cheng): Fig. 5j vs Fig. S17 — same 30 mg cm-2 Unstructured LFP sample replotted.",
+    "XJTU PMC12379145 (Hai Cheng): formulas (P5-71/72/73) — standard 230Th calendar-year to yr BP (1950) conversion.",
+    "XJTU PMC12868887: ICLAC raw alert '222' matched numeric count '222.7 +/- 29.30 cells per field' — obvious regex FP.",
+    "BIT PMC13234409 (Stephen Mann): 0.8x and 1.2x ratios — explicit lower/upper envelope bands around base capillary pressure.",
+    "HIT PMC13631290 (Xueliang Sun): formula B46+0.07 — uniform x-axis step increment."
+  ]
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cluster C37 学术诚信深度扩展审计报告 — HUST 同济医学院 &amp; CLST 4 课题组</title>
+<style>
+  :root { --bg:#0b1120; --card:#172033; --card2:#101827; --border:#2b3952; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --red:#f87171; --red-bg:rgba(248,113,113,.15); --amber:#fbbf24; --green:#34d399; --green-bg:rgba(52,211,153,.15); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:1340px; margin:0 auto; padding:28px 24px 64px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; }
+  h1 { margin:0 0 8px; font-size:25px; color:#f8fafc; }
+  .sub { color:var(--muted); font-size:13.5px; }
+  h2 { margin:32px 0 14px; font-size:18.5px; color:var(--accent); border-left:4px solid var(--accent); padding-left:12px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; margin:18px 0 26px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:15px 17px; }
+  .kpi-val { font-size:26px; font-weight:700; color:#f8fafc; }
+  .kpi-val.red { color:var(--red); } .kpi-val.green { color:var(--green); } .kpi-val.amber { color:var(--amber); }
+  .kpi-lbl { font-size:12.5px; color:var(--muted); margin-top:4px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:18px; overflow-x:auto; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
+  .tab { background:var(--card2); color:var(--text); border:1px solid var(--border); padding:6px 13px; border-radius:8px; cursor:pointer; font-size:13px; }
+  .tab:hover,.tab.active { background:var(--accent); color:#0b1120; border-color:var(--accent); font-weight:600; }
+  .hit-card { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--red); border-radius:10px; padding:16px 20px; margin-bottom:15px; }
+  .hit-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700; margin-right:6px; }
+  .badge-l1 { background:var(--red-bg); color:var(--red); border:1px solid rgba(248,113,113,.35); }
+  .badge-lab { background:rgba(56,189,248,.14); color:var(--accent); border:1px solid rgba(56,189,248,.35); }
+  .tag-status { font-size:12px; color:var(--amber); font-weight:600; }
+  .hit-meta { font-size:13.5px; color:#cbd5e1; margin-bottom:10px; display:grid; gap:4px; }
+  .anom { color:#fca5a5; font-weight:600; }
+  .hit-ev { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-size:13.5px; color:#f1f5f9; }
+  .hit-dp { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  code { background:rgba(11,17,32,.8); padding:1px 6px; border-radius:4px; font-family:Consolas,Menlo,monospace; font-size:12px; color:#bae6fd; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--card2); color:#f8fafc; }
+  tr.row-total { background:rgba(56,189,248,.12); font-weight:700; }
+  tr.row-sub { background:rgba(148,163,184,.06); }
+  .v-hit { background:var(--red-bg); color:var(--red); padding:2px 7px; border-radius:5px; font-weight:700; font-size:12px; white-space:nowrap; }
+  .v-clean { background:var(--green-bg); color:var(--green); padding:2px 7px; border-radius:5px; font-weight:600; font-size:12px; }
+  .pill { background:rgba(148,163,184,.16); color:#cbd5e1; padding:2px 7px; border-radius:5px; font-size:11.5px; white-space:nowrap; }
+  .note { color:var(--muted); font-size:12.5px; }
+  footer { margin-top:36px; border-top:1px solid var(--border); padding-top:14px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C37 学术诚信深度扩展审计报告</h1>
+    <div class="sub">华中科技大学同济医学院及生命学院 4 个新曝课题组（李秋柏/黄安斌 &middot; 刘萍 &middot; 吴宁 &middot; 刘笔锋/陈鹏/薛宇）&middot; 严格零重叠 C13 &middot; 零假阳性 &middot; 生成时间 2026-12-15T19:25:48Z</div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-val">26 / 144</div><div class="kpi-lbl">全新审计论文数 / Excel 工作簿数（零重叠 C13）</div></div>
+    <div class="kpi"><div class="kpi-val red">4 L1 <span style="font-size:15px">(15.4%)</span></div><div class="kpi-lbl">逐格核实新增未撤稿 L1 铁证（4 实验室各 1 篇）</div></div>
+    <div class="kpi"><div class="kpi-val green">22 <span style="font-size:15px">(84.6%)</span></div><div class="kpi-lbl">核实 CLEAN 洁净分母（含薛宇课题组 16/16 洁净）</div></div>
+    <div class="kpi"><div class="kpi-val green">7 / 7 CLEAN</div><div class="kpi-lbl">GEO 表达矩阵（GSE262498/141316/56066）全清</div></div>
+    <div class="kpi"><div class="kpi-val amber">0 撤稿 / 9 勘误</div><div class="kpi-lbl">337 篇枚举论文中 RW 撤稿 0 篇、勘误 9 篇</div></div>
+    <div class="kpi"><div class="kpi-val">268 篇</div><div class="kpi-lbl">已登记需机构 PDF 权限论文清单</div></div>
+  </div>
+
+  <h2>一、4 实验室分课题组统计对比（含 Lab 4 子组拆分）</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>实验室 / 子课题组</th><th>C13 排除种子</th><th>2016–2026 枚举 (非综述)</th><th>RW 撤稿 / 勘误</th><th>新审论文 (.xlsx)</th><th>新 L1 命中</th><th>CLEAN 洁净</th><th>L1 阳性率</th></tr></thead>
+      <tbody><tr class=''><td><b>Lab 1 [P0 Clinical]: Qiubai Li &amp; Anbin Huang (Union Hospital, Tongji Med. Coll., HUST)</b></td><td><code>PMID 42722888 (Nat Med 2026)</code></td><td>70 (58)</td><td>0 / 2</td><td>2 (4)</td><td style='color:var(--red);font-weight:700'>1</td><td style='color:var(--green);font-weight:700'>1</td><td><b>50.0%</b></td></tr><tr class=''><td><b>Lab 2: Ping Liu (Dept. Pathophysiology, Tongji Med. Coll., HUST)</b></td><td><code>PMID 41735301 (Nat Commun 2026)</code></td><td>11 (11)</td><td>0 / 0</td><td>1 (8)</td><td style='color:var(--red);font-weight:700'>1</td><td style='color:var(--green);font-weight:700'>0</td><td><b>100.0%</b></td></tr><tr class=''><td><b>Lab 3: Ning Wu (Dept. Immunology, School of Basic Med., Tongji Med. Coll., HUST)</b></td><td><code>PMID 41781710 (Nat Immunol 2026)</code></td><td>18 (15)</td><td>0 / 2</td><td>2 (17)</td><td style='color:var(--red);font-weight:700'>1</td><td style='color:var(--green);font-weight:700'>1</td><td><b>50.0%</b></td></tr><tr class=''><td><b>Lab 4: Bi-Feng Liu / Peng Chen &amp; Yu Xue (HUST CLST)</b></td><td><code>PMID 42971974 &amp; 39134903</code></td><td>238 (210)</td><td>0 / 5</td><td>21 (115)</td><td style='color:var(--red);font-weight:700'>1</td><td style='color:var(--green);font-weight:700'>20</td><td><b>4.8%</b></td></tr><tr class='row-sub'><td><b>  └─ Lab 4A: Bi-Feng Liu / Peng Chen (HUST CLST)</b></td><td><code>PMID 42971974</code></td><td>—</td><td>0 / 2</td><td>5 (14)</td><td style='color:var(--red);font-weight:700'>1</td><td style='color:var(--green);font-weight:700'>4</td><td><b>20.0%</b></td></tr><tr class='row-sub'><td><b>  └─ Lab 4B: Yu Xue (HUST CLST, NSFC Jieqing)</b></td><td><code>PMID 39134903</code></td><td>—</td><td>0 / 3</td><td>16 (101)</td><td style='color:var(--red);font-weight:700'>0</td><td style='color:var(--green);font-weight:700'>16</td><td><b>0.0%</b></td></tr><tr class='row-total'><td><b>TOTAL NEW C37 (Strict Zero-Overlap with C13&#x27;s 55 Papers)</b></td><td><code>All 55 C13 PMIDs excluded</code></td><td>337 (294)</td><td>0 / 9</td><td>26 (144)</td><td style='color:var(--red);font-weight:700'>4</td><td style='color:var(--green);font-weight:700'>22</td><td><b>15.4%</b></td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>二、P0 临床种子 <code>PMID 42722888</code>（<em>Nat Med</em> 2026）全表跨表核验补充</h2>
+  <div class="panel">
+    <p style="margin-top:0;">经对原始医院临床表 <code>MOESM4</code>（ST1–ST17）与全部绘图源数据（<code>MOESM5/6/8/10</code>）的逐表核验：<b>ST2-PK、ST4-CBC、ST5-Ig、ST12-Anti-dsDNA、ST14-Kidney Biopsies 全部 5 组 100% 逐格一致</b>；异常被精准锁定于 <b><code>MOESM6::f Proteinuria</code>（Figure 4f）</b>——仅患者 P1 与 <code>ST13</code> 一致，P2–P12 全部被合成整十/整百等差数列覆盖，直接反转 P12 24h 尿蛋白恶化 4.8&times;（<code>192→925</code> 改写为 <code>600→120</code>）及 P2 eGFR 下降（<code>50.82→49.04</code> 改写为 <code>95→107</code>）。</p>
+  </div>
+
+  <h2>三、全部 4 例全新未撤稿 L1 铁证详录（零假阳性、明确署名溯源）</h2>
+  <div class="tabs" id="hit-tabs">
+    <button class="tab active" onclick="filterHits('ALL',this)">全部 (4)</button>
+    <button class="tab" onclick="filterHits('Lab1_QiubaiLi_AnbinHuang',this)">Lab 1 李秋柏/黄安斌 (1)</button>
+    <button class="tab" onclick="filterHits('Lab2_PingLiu',this)">Lab 2 刘萍 (1)</button>
+    <button class="tab" onclick="filterHits('Lab3_NingWu',this)">Lab 3 吴宁 (1)</button>
+    <button class="tab" onclick="filterHits('Lab4_BiFengLiu_PengChen_YuXue',this)">Lab 4 刘笔锋/CLST (1)</button>
+  </div>
+  <div id="hits-box">
+        <div class="hit-card" data-lab="Lab1_QiubaiLi_AnbinHuang">
+          <div class="hit-head">
+            <div>
+              <span class="badge badge-l1">L1</span>
+              <span class="badge badge-lab">Lab1_QiubaiLi_AnbinHuang</span>
+              <strong>C37-L1-01</strong> &middot; PMID <code>41083534</code> &middot; <em>Nat Commun</em> (2025) &middot; <code>10.1038/s41467-025-64149-9</code>
+            </div>
+            <span class="tag-status">Unretracted</span>
+          </div>
+          <div class="hit-meta">
+            <div><b>标题：</b>Munc13-4 mediates tumor immune evasion by regulating the sorting and secretion of PD-L1 via exosomes.</div>
+            <div><b>目标 PI 署名角色：</b>Qiubai Li (Author #8/11, Dept. Rheumatology &amp; Immunology, Union Hospital, Tongji Medical College, HUST)</div>
+            <div><b>第一/通讯作者：</b>1st: Chuqi Liu (HUST CLST); Corr.: Cong Ma (cong.ma@hust.edu.cn, HUST CLST) &amp; Jun He (GIBH-CAS)</div>
+            <div><b>精确坐标：</b><code>41467_2025_64149_MOESM4_ESM.xlsx</code> &rarr; <code>Figure 7F!P6:S6 == P7:S7 (Day 11 vs Day 13, Mice #6-#9); N5==P5 (Day 9), N6==P6 (Day 11), N9==P9 (Day 17)</code></div>
+            <div><b>异常机制：</b><span class="anom">In Vivo Xenograft Tumor Volume Multi-Mouse Cross-Day &amp; Cross-Animal Exact 5-Decimal Duplication</span></div>
+          </div>
+          <div class="hit-ev">In key in vivo therapeutic efficacy panel Figure 7F (&#x27;Tumor volume (mm3)&#x27;, P-pep group, n=9 mice): (1) ALL 4 consecutive mice #6-#9 on Day 13 (P7:S7) are 100.000% verbatim identical to Day 11 (P6:S6) to 4-5 decimal places ([59.63949, 138.6646, 184.0364, 136.9662] — 0.00000 mm3 growth over 48h, then jumping to [179.8735, 185.0796, 265.3228, 178.2675] on Day 15); (2) Mouse #4 (Col N) and Mouse #6 (Col P) share bit-for-bit identical 5-decimal tumor volumes on THREE separate days: Day 9 (N5=P5=52.54268), Day 11 (N6=P6=59.63949), and Day 17 (N9=P9=96.64266), while differing on Days 13/15/19/21.</div>
+          <div class="hit-dp"><b>docProps 溯源：</b><code>creator=&#x27;郑翔&#x27;; lastModifiedBy=&#x27;楚琦 刘&#x27;; modified=&#x27;2025-09-10T08:54:31Z&#x27; (0 formulas in Figure 7F)</code></div>
+        </div>
+        <div class="hit-card" data-lab="Lab2_PingLiu">
+          <div class="hit-head">
+            <div>
+              <span class="badge badge-l1">L1</span>
+              <span class="badge badge-lab">Lab2_PingLiu</span>
+              <strong>C37-L2-01</strong> &middot; PMID <code>32314960</code> &middot; <em>Elife</em> (2020) &middot; <code>10.7554/eLife.53986</code>
+            </div>
+            <span class="tag-status">Unretracted</span>
+          </div>
+          <div class="hit-meta">
+            <div><b>标题：</b>Slo2 potassium channel function depends on RNA editing-regulated expression of a SCYL1 protein.</div>
+            <div><b>目标 PI 署名角色：</b>Ping Liu (Author #2/4, prior Dept. Neuroscience, Univ. of Connecticut Health Center; later HUST Dept. Pathophysiology)</div>
+            <div><b>第一/通讯作者：</b>1st: Long-Gang Niu; 2nd: Ping Liu; 3rd: Zhao-Wen Wang; Corr.: Bojun Chen (UConn Health Center)</div>
+            <div><b>精确坐标：</b><code>elife-53986-fig8-data1.xlsx</code> &rarr; <code>Panel_ABC_bar graph!E4:I17 (wild type, n=14) &amp; V4:Z18 (scyl-1(zw99), n=15)</code></div>
+            <div><b>异常机制：</b><span class="anom">Quadruple Exact Machine-Precision Multiplier Synthesis (amp = k * tau across 29/29 Neurons) + Keyboard-Run Decimals</span></div>
+          </div>
+          <div class="hit-ev">In single-channel bi-exponential dwell-time fit summary &#x27;Panel_ABC_bar graph&#x27; (0 live formulas, static values): (1) wild type (n=14/14 cells): amp1 === 2.600000 * tau1 EXACT (max_err=0.000000; e.g. 0.8632-&gt;2.24432, 0.7856-&gt;2.04256, 0.9562-&gt;2.48612) AND amp2 === 3.100000 * tau2 EXACT (max_err=0.000004; e.g. 5.623-&gt;17.4313, 4.365-&gt;13.5315, 7.326-&gt;22.7106); (2) scyl-1(zw99) mutant (n=15/15 cells): amp1 === 6.000000 * tau1 EXACT (max_err=0.000009; e.g. 1.023-&gt;6.138, 1.2321-&gt;7.3926, 1.352-&gt;8.112) AND amp2 === 8.000000 * tau2 EXACT (max_err=0.000000; e.g. 3.756-&gt;30.048, 3.689-&gt;29.512, 3.762-&gt;30.096). (Whereas Conductance=Amplitude/0.03 is benign Ohm&#x27;s Law, exponential fit amplitude and tau are independent physical parameters!) (3) Pervasive keyboard-typed digits in tau/area columns (0.123, 0.3456, 1.234, 3.456, 4.2345, 6.234, 12.34, 34.56) plus duplicate tau/amp pairs (WT R4==R13 0.8632/2.24432; MUT R7==R9 1.235/7.41; MUT R14==R17 3.862/30.896).</div>
+          <div class="hit-dp"><b>docProps 溯源：</b><code>creator=&#x27;Niu,Longgang&#x27;; lastModifiedBy=&#x27;chen&#x27;; modified=&#x27;2020-04-13T17:04:37Z&#x27; (0 live formulas)</code></div>
+        </div>
+        <div class="hit-card" data-lab="Lab3_NingWu">
+          <div class="hit-head">
+            <div>
+              <span class="badge badge-l1">L1</span>
+              <span class="badge badge-lab">Lab3_NingWu</span>
+              <strong>C37-L3-01</strong> &middot; PMID <code>34413521</code> &middot; <em>Nat Immunol</em> (2021) &middot; <code>10.1038/s41590-021-00996-0</code>
+            </div>
+            <span class="tag-status">Unretracted (2 Prior Author Corrections in 2021 &amp; 2024; ED Fig. 10d STILL UNCORRECTED)</span>
+          </div>
+          <div class="hit-meta">
+            <div><b>标题：</b>Selenium-GPX4 axis protects follicular helper T cells from ferroptosis.</div>
+            <div><b>目标 PI 署名角色：</b>Ning Wu (Author #34/39, Dept. of Immunology, School of Basic Medicine, Tongji Medical College, HUST)</div>
+            <div><b>第一/通讯作者：</b>1st: Yin Yao (Tongji Hospital HUST), Zhian Chen (UQ); Corr.: Zheng Liu (Tongji Hospital HUST) &amp; Di Yu (UQ)</div>
+            <div><b>精确坐标：</b><code>41590_2021_996_MOESM19_ESM.xlsx</code> &rarr; <code>ED_Fig10!CJ5:CK33 (Fig S10,d CD4+ T cells Day 0) == CN5:CO33 (Day 30)</code></div>
+            <div><b>异常机制：</b><span class="anom">57/57 Human Clinical Vaccination Trial Longitudinal Timepoint Verbatim Copy-Paste (Day 0 === Day 30)</span></div>
+          </div>
+          <div class="hit-ev">In human selenium-supplementation influenza vaccination trial Source Data &#x27;ED_Fig10&#x27; (panel Fig S10,d, &#x27;CD4+ T cells&#x27;): (1) Day 30 Control (CN5:CN33, n=29 subjects) is 100.000% verbatim identical to Day 0 Control (CJ5:CJ33, n=29: 0.85, 1.04, 0.9, 0.97, 1.02, 0.95, 1.01, ..., 1.16, 1.03, 1.02); (2) Day 30 Se-Met (CO5:CO32, n=28 subjects) is 100.000% verbatim identical to Day 0 Se-Met (CK5:CK32, n=28: 0.78, 0.77, 0.9, 0.85, 0.91, 0.9, 1.15, ..., 1.11, 0.77, 1.02); whereas Day 7 (CL5:CM33) differs and adjacent &#x27;CXCR5+ cells&#x27; (CQ5:CV33) in the exact same sheet has completely distinct Day 0, Day 7, and Day 30 values across all 57 subjects. Neither the Dec 2021 Author Correction (10.1038/s41590-021-01063-4) nor the Sep 2024 Author Correction (10.1038/s41590-024-01949-z) fixed MOESM19 (last modified 2021-06-21).</div>
+          <div class="hit-dp"><b>docProps 溯源：</b><code>creator=&#x27;邓军&#x27;; lastModifiedBy=&#x27;Administrators&#x27;; modified=&#x27;2021-06-21T09:19:21Z&#x27;</code></div>
+        </div>
+        <div class="hit-card" data-lab="Lab4_BiFengLiu_PengChen_YuXue">
+          <div class="hit-head">
+            <div>
+              <span class="badge badge-l1">L1</span>
+              <span class="badge badge-lab">Lab4_BiFengLiu_PengChen_YuXue</span>
+              <strong>C37-L4-01</strong> &middot; PMID <code>42067625</code> &middot; <em>Nat Microbiol</em> (2026) &middot; <code>10.1038/s41564-026-02351-1</code>
+            </div>
+            <span class="tag-status">Unretracted</span>
+          </div>
+          <div class="hit-meta">
+            <div><b>标题：</b>Sulfated bile acid produced by a human gut commensal alleviates paediatric sepsis in mice.</div>
+            <div><b>目标 PI 署名角色：</b>Bifeng Liu (Author #11/15, College of Life Science and Technology, HUST)</div>
+            <div><b>第一/通讯作者：</b>1st: Xiang Liu, Haobo Zhang (HUST CLST); Corr.: Kang Ning (ningkang@hust.edu.cn) &amp; Xin Liu (xliu@mail.hust.edu.cn, HUST CLST) &amp; Quan-Fei Zhu</div>
+            <div><b>精确坐标：</b><code>41564_2026_2351_MOESM7_ESM.xlsx</code> &rarr; <code>Fig. 4e!C10:D15 (repeat2) == C16:D21 (repeat3); plus hidden Control Row 14 in Fig. 5o-p</code></div>
+            <div><b>异常机制：</b><span class="anom">Bit-for-Bit 16-Digit IEEE-754 Float Biological Replicate Duplication (repeat2 === repeat3, incl. Reversed Time Order)</span></div>
+          </div>
+          <div class="hit-ev">In &#x27;Fig. 4e&#x27; (&#x27;DCA-3S relative level&#x27;, Enterococcus raffinosus time course): repeat1 (R4:R9, Time 0,1,3,6,12,24 h) is distinct, whereas repeat3 (R16:R21) is 100.000% bit-for-bit identical to repeat2 (R10:R15) across ALL 6 timepoints to 16 significant digits — even duplicating the identical reversed time order (0, 24, 12, 6, 3, 1 h): [0, 0.0219440071793212, 0.0201901561695027, 0.0311635833977609, 0.0266774433064882, 0.0257226548264049]. Additionally, sheet &#x27;Fig. 5o-p&#x27; contains 1 hidden non-empty Control row (Row 14: Shannon=4.3995386, Pielou=0.7433042).</div>
+          <div class="hit-dp"><b>docProps 溯源：</b><code>creator=&#x27;HAP&#x27;; lastModifiedBy=&#x27;浩博 张&#x27;; modified=&#x27;2026-03-05T01:34:44Z&#x27; (0 formulas)</code></div>
+        </div></div>
+
+  <h2>四、全部 26 篇 C37 新审计论文完整名录（含 22 篇 CLEAN 洁净分母）</h2>
+  <div class="tabs" id="r-tabs">
+    <button class="tab active" onclick="filterRoster('ALL',this)">全部 (26)</button>
+    <button class="tab" onclick="filterRoster('HIT',this)">仅 L1 命中 (4)</button>
+    <button class="tab" onclick="filterRoster('CLEAN',this)">仅 CLEAN 分母 (22)</button>
+    <button class="tab" onclick="filterRoster('Lab4_BiFengLiu_PengChen_YuXue',this)">Lab 4 CLST (21)</button>
+  </div>
+  <div class="panel">
+    <table id="roster-tbl">
+      <thead><tr><th>子组</th><th>PMID</th><th>年份</th><th>期刊</th><th>目标 PI</th><th>末位作者</th><th>.xlsx</th><th>结论</th><th>逐格复核说明</th></tr></thead>
+      <tbody><tr data-lab='Lab1_QiubaiLi_AnbinHuang' data-verdict='CLEAN'><td><span class='pill'>Lab1_QiubaiLi_AnbinHuang</span></td><td><code>40968270</code></td><td>2025</td><td><em>Nat Commun</em></td><td>Qiubai Li</td><td>Florian Heyd</td><td style='text-align:center'>3</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (CD wavelength spectrum 350–200 nm + 3 GEO GSE262498 rMATS tables CLEAN)</td></tr><tr data-lab='Lab1_QiubaiLi_AnbinHuang' data-verdict='L1'><td><span class='pill'>Lab1_QiubaiLi_AnbinHuang</span></td><td><code>41083534</code></td><td>2025</td><td><em>Nat Commun</em></td><td>Qiubai Li</td><td>Cong Ma</td><td style='text-align:center'>1</td><td><span class='v-hit'>L1 (C37-L1-01)</span></td><td class='note'>In Vivo Xenograft Tumor Volume Multi-Mouse Cross-Day &amp; Cross-Animal Exact 5-Decimal Duplication</td></tr><tr data-lab='Lab2_PingLiu' data-verdict='L1'><td><span class='pill'>Lab2_PingLiu</span></td><td><code>32314960</code></td><td>2020</td><td><em>Elife</em></td><td>Ping Liu</td><td>Bojun Chen</td><td style='text-align:center'>8</td><td><span class='v-hit'>L1 (C37-L2-01)</span></td><td class='note'>Quadruple Exact Machine-Precision Multiplier Synthesis (amp = k * tau across 29/29 Neurons) + Keyboard-Run Decimals</td></tr><tr data-lab='Lab3_NingWu' data-verdict='L1'><td><span class='pill'>Lab3_NingWu</span></td><td><code>34413521</code></td><td>2021</td><td><em>Nat Immunol</em></td><td>Ning Wu</td><td>Di Yu</td><td style='text-align:center'>16</td><td><span class='v-hit'>L1 (C37-L3-01)</span></td><td class='note'>57/57 Human Clinical Vaccination Trial Longitudinal Timepoint Verbatim Copy-Paste (Day 0 === Day 30)</td></tr><tr data-lab='Lab3_NingWu' data-verdict='CLEAN'><td><span class='pill'>Lab3_NingWu</span></td><td><code>37925509</code></td><td>2023</td><td><em>Nat Commun</em></td><td>Ning Wu</td><td>Ning Wu</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Fig. 4b shared TPM vs FSC/SSC scatter; Fig. 2 shared peptide dose axis 0.1..1000 pM)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>26561303</code></td><td>2016</td><td><em>Mol Genet Genomics</em></td><td>Yu Xue</td><td>Shunping He</td><td style='text-align:center'>10</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; 0 signals across 10 xlsx)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>27306108</code></td><td>2016</td><td><em>Sci Rep</em></td><td>Yu Xue</td><td>Jian Ren</td><td style='text-align:center'>2</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; 0 signals across 2 xlsx)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>27910954</code></td><td>2016</td><td><em>Sci Rep</em></td><td>Yu Xue</td><td>Yu Xue</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; 0 signals)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>28004786</code></td><td>2016</td><td><em>Sci Rep</em></td><td>Yu Xue</td><td>Yu Xue</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; 0 signals)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>28512345</code></td><td>2017</td><td><em>Sci Rep</em></td><td>Yu Xue</td><td>Jianke Li</td><td style='text-align:center'>10</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; 0 signals across 10 xlsx)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4A_BiFengLiu_PengChen</span></td><td><code>31501430</code></td><td>2019</td><td><em>Nat Commun</em></td><td>Bi-Feng Liu; Peng Chen</td><td>Bi-Feng Liu</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Bi-Feng Liu/Peng Chen; XPS/XRD/Raman/FT-IR continuous spectroscopy sweeps)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>32472030</code></td><td>2020</td><td><em>Sci Data</em></td><td>Yu Xue</td><td>Yu Xue</td><td style='text-align:center'>3</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; dbPSP 2.0 prokaryote phosphorylation database entries)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>32483184</code></td><td>2020</td><td><em>Nat Commun</em></td><td>Yu Xue</td><td>Luoying Zhang</td><td style='text-align:center'>9</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; Drosophila Cufflinks overlapping/nested gene loci e.g. Obp8a/CG15368/CG15369)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>33208927</code></td><td>2020</td><td><em>Nat Biomed Eng</em></td><td>Yu Xue</td><td>Zheng Wang</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; COVID-19 open clinical benchmark table)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>34059679</code></td><td>2021</td><td><em>Nat Commun</em></td><td>Yu Xue</td><td>Da Jia</td><td style='text-align:center'>10</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; LC-MS co-eluting constitutional isomers 3,4-DOPAC &amp; Homogentisic acid C8H8O4)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>34315882</code></td><td>2021</td><td><em>Nat Commun</em></td><td>Yu Xue</td><td>Meng-Qiu Dong</td><td style='text-align:center'>6</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; C. elegans longevity screen; 1 benign external link to Supplementary Data 2.xlsx)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>36068222</code></td><td>2022</td><td><em>Nat Commun</em></td><td>Yu Xue</td><td>Pengyu Huang</td><td style='text-align:center'>8</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; shared HDF+FHH+DMSO vehicle control for Fer1 &amp; Lip1 + GEO GSE56066 CLEAN)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>36289218</code></td><td>2022</td><td><em>Nat Commun</em></td><td>Yu Xue</td><td>Leng Han</td><td style='text-align:center'>8</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; large-N TCGA pan-cancer autophagy atlas; random 6-digit substrings within expectation)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>37198164</code></td><td>2023</td><td><em>Nat Commun</em></td><td>Yu Xue</td><td>Yu Xue</td><td style='text-align:center'>9</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; verified Data 3a Cufflinks overlapping Drosophila loci fabp/sea, CG14683/pug, CG9279/l(3)76BDr; shared ZT axis)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4A_BiFengLiu_PengChen</span></td><td><code>38499848</code></td><td>2024</td><td><em>Nat Chem</em></td><td>Bi-Feng Liu; Peng Chen</td><td>Yiwei Li</td><td style='text-align:center'>8</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Bi-Feng Liu/Peng Chen; Fig. 2c New == Fig. 2d Uncategoried counts; FRAP time axis)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>39749667</code></td><td>2024</td><td><em>Brief Bioinform</em></td><td>Yu Xue</td><td>Yu Xue</td><td style='text-align:center'>6</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; GPSD ML benchmark tables)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4A_BiFengLiu_PengChen</span></td><td><code>41507229</code></td><td>2026</td><td><em>Nat Commun</em></td><td>Bi-Feng Liu; Peng Chen</td><td>Yiwei Li</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Bi-Feng Liu/Peng Chen; WT-ctl replot + FRAP Time axis + Distance X-axis)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>41507521</code></td><td>2026</td><td><em>Nat Biomed Eng</em></td><td>Yu Xue</td><td>Yu Xue</td><td style='text-align:center'>2</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; Fig. S5o documented subset of Fig. S5 genes; NC control replot)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='L1'><td><span class='pill'>Lab4A_BiFengLiu_PengChen</span></td><td><code>42067625</code></td><td>2026</td><td><em>Nat Microbiol</em></td><td>Bi-Feng Liu</td><td>Kang Ning</td><td style='text-align:center'>3</td><td><span class='v-hit'>L1 (C37-L4-01)</span></td><td class='note'>Bit-for-Bit 16-Digit IEEE-754 Float Biological Replicate Duplication (repeat2 === repeat3, incl. Reversed Time Order)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4B_YuXue</span></td><td><code>42552442</code></td><td>2026</td><td><em>Nat Biomed Eng</em></td><td>Yu Xue</td><td>Da Jia</td><td style='text-align:center'>15</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Yu Xue; CPTAC cohort metadata counts + large-N AI benchmark table)</td></tr><tr data-lab='Lab4_BiFengLiu_PengChen_YuXue' data-verdict='CLEAN'><td><span class='pill'>Lab4A_BiFengLiu_PengChen</span></td><td><code>42773147</code></td><td>2026</td><td><em>Nat Commun</em></td><td>Bi-Feng Liu; Peng Chen</td><td>Bi-Feng Liu</td><td style='text-align:center'>1</td><td><span class='v-clean'>CLEAN</span></td><td class='note'>CLEAN (Bi-Feng Liu/Peng Chen; single-EV fluorescence marker ratio table in MCF 7)</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>Cluster C37 Forensic Escalation Audit &middot; 严格零重叠 Cluster C13 &middot; 零株连署名归因 &middot; 全部原始单元格已于 R2 人工复核。</footer>
+</div>
+<script>
+function filterHits(lab, btn) {
+  document.querySelectorAll('#hit-tabs .tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.hit-card').forEach(c=>{ c.style.display=(lab==='ALL'||c.dataset.lab===lab)?'':'none'; });
+}
+function filterRoster(mode, btn) {
+  document.querySelectorAll('#r-tabs .tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#roster-tbl tbody tr').forEach(tr=>{
+    let s=true;
+    if(mode==='HIT') s=tr.dataset.verdict!=='CLEAN';
+    else if(mode==='CLEAN') s=tr.dataset.verdict==='CLEAN';
+    else if(mode!=='ALL') s=tr.dataset.lab===mode;
+    tr.style.display=s?'':'none';
+  });
+}
+</script>
+</body>
+</html>

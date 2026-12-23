@@ -1,0 +1,108 @@
+{
+  "agent_id": "RT-22",
+  "generated_at": "2026-12-21",
+  "part_a_purged_audit": {
+    "entries_across_4_keys": 74,
+    "unique_dois_audited": 73,
+    "overlap_doi": "10.3389/fimmu.2024.1476479 (in both retracted_fp_dois and non_mainland_leaks)",
+    "verdict_counts": {
+      "PURGE_CONFIRMED_SOUND": 71,
+      "QUALIFIED_BORDERLINE_PURGE": 1,
+      "OVER_DEMOTED_CROSS_MODAL_CONFLICT": 1
+    },
+    "sound_purge_rate_pct": 97.3,
+    "iprox_live_recheck": {
+      "http_200_with_accession": 6,
+      "transient_timeout": 2,
+      "neg_ctrl_null": true
+    },
+    "non_mainland_live_recheck": {
+      "total": 8,
+      "confirmed_zero_cn_aff": 7,
+      "confirmed_ghost_doi_404": 1
+    },
+    "notice_dois_live_recheck": {
+      "total": 3,
+      "confirmed_author_correction_notice": 3
+    },
+    "critical_cross_modal_conflict": "10.1038/s41586-025-08656-1 (PMID 40011786, Nature 2025)",
+    "borderline_purge": "10.1038/s41467-025-62448-9 (ADV-10 quick-scan missed MOESM8 Figure3 Col I)"
+  },
+  "part_b_l2_audit": {
+    "total_l2_only_pool": 1083,
+    "iclac_l2": {
+      "pool_pm_pairs": 331,
+      "pool_l2_only": 316,
+      "sampled": 65,
+      "xml_classification_counts": {
+        "CONFIRMED_METHODS_RESULTS_USE": 52,
+        "NO_PMCID": 5,
+        "TARGET_TERM_UNSPECIFIED_IN_SUMMARY": 2,
+        "POSSIBLE_FP_INTRO_DISC_REF_ONLY": 1,
+        "OTHER_SECTION_ONLY_CHECK": 1,
+        "NO_KNOWN_ICLAC_HIT_IN_XML": 3,
+        "NO_FULLTEXT_XML": 1
+      },
+      "verdict_counts": {
+        "DEMOTE_TO_L2": 53,
+        "UNVERIFIABLE_NO_RAW_ARTIFACT": 8,
+        "RETRACT_CLAIM_FP": 1,
+        "UNVERIFIABLE_TERM_NOT_IN_REGEX": 3
+      },
+      "genuine_use_among_matched_xml": "53/54 (98.1%)",
+      "confirmed_intro_only_fp": "1/54 (1.9%): 10.1038/s41598-026-55196-3 (PMC13470208, single MKN28 Intro mention)",
+      "blank_summaries_in_sample": 37
+    },
+    "excel_l2": {
+      "pool_pm_pairs": 291,
+      "pool_l2_only": 288,
+      "sampled": 25,
+      "verdict_counts": {
+        "DEMOTE_TO_L2": 13,
+        "UNVERIFIABLE_BLANK_SUMMARY": 6,
+        "CANDIDATE_MISSED_L1_REVIEW": 4,
+        "QUALIFIED_L2_BENIGN_FP_TRAP": 2
+      },
+      "candidate_missed_l1_dois": [
+        "10.1038/s41589-026-02195-0",
+        "10.1371/journal.pgen.1007993",
+        "10.1038/s41467-023-41833-2",
+        "10.1038/s41467-020-15920-7"
+      ],
+      "benign_fp_trap_candidates": [
+        "10.1038/s41467-023-36736-1",
+        "10.1038/s41467-026-71941-8"
+      ],
+      "blank_summaries_in_sample": 6
+    },
+    "image_l2_census": {
+      "pool_pm_pairs": 12,
+      "audited": 12,
+      "verdict_counts": {
+        "LEDGER_META_ROW_MISFILE": 1,
+        "CANDIDATE_MISSED_L1_REVIEW": 3,
+        "DEMOTE_TO_L2": 5,
+        "UNVERIFIABLE_BLANK_SUMMARY": 3
+      },
+      "candidate_missed_l1_dois": [
+        "10.3390/microorganisms14081852",
+        "10.1002/advs.202409744",
+        "10.3389/fcell.2020.00569"
+      ],
+      "ledger_meta_row_misfile": [
+        "10.1038/s41467-021-26871-y"
+      ],
+      "blank_summaries_in_sample": 3
+    },
+    "statcheck_l2": {
+      "pool_pm_pairs": 34,
+      "sampled": 15,
+      "verdict_counts": {
+        "QUALIFIED_L2_DECISION_ERROR_BORDERLINE": 1,
+        "DEMOTE_TO_L2": 4,
+        "UNVERIFIABLE_BLANK_SUMMARY": 10
+      },
+      "blank_summaries_in_sample": 10
+    }
+  }
+}

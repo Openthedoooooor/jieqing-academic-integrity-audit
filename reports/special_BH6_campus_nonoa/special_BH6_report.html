@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>BH-6 Forensic Audit Report</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;color:#111827;line-height:1.55;background:#f9fafb}
+h1,h2,h3{color:#0f172a}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.25rem;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.l1-box{border-left:5px solid #dc2626;background:#fef2f2}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin:1rem 0}
+.kpi div{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:.9rem;text-align:center}
+.kpi .n{font-size:1.8rem;font-weight:700;color:#0f172a}
+.kpi .red{color:#dc2626}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}
+th,td{border:1px solid #e5e7eb;padding:.5rem .6rem;text-align:left}
+th{background:#f3f4f6}
+.l1{color:#dc2626;font-weight:700}
+code{background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-size:.86em}
+</style></head><body>
+<h1>Task Force BH-6: Bo Huang Campus-IP / Non-OA Forensic Audit</h1>
+<p><b>Date:</b> 2026-12-20 &nbsp;|&nbsp; <b>Corpus:</b> 121 disambiguated true-Immunologist Bo Huang papers &nbsp;|&nbsp; <b>Policy:</b> Strict HTTP 403/CAPTCHA compliance</p>
+<div class="kpi">
+  <div><div class="n">121</div><div>Input Papers</div></div>
+  <div><div class="n">31</div><div>Unlocked w/ Files</div></div>
+  <div><div class="n">31</div><div>PDFs Downloaded</div></div>
+  <div><div class="n">16</div><div>Source Data Archives</div></div>
+  <div><div class="n red">1</div><div>Novel L1 Hit (0% FP)</div></div>
+</div>
+<div class="card l1-box">
+  <h2>Verified Novel L1 Hit — <code>PMID 38099490</code> (<i>JCI</i>, 2023 Dec 15)</h2>
+  <p><b>DOI:</b> <code>10.1172/jci170753</code> &nbsp;|&nbsp; <b>Author Role:</b> Bo Huang (last, 15/15); 1st author Nannan Zhou (<code>docProps/core.xml dc:creator="周楠楠"</code>); co-authors include Huafeng Zhang (11th), Ke Tang (12th), Jingwei Ma (13th), Jiadi Lv (14th). &nbsp;|&nbsp; <b>Status:</b> LIVE, UNRETRACTED, ZERO ERRATA.</p>
+  <ol>
+    <li><b>Cross-Panel Verbatim Copy + Exact ±100.0000000 Shifts (<code>Figure S7L</code> vs <code>S7M</code>):</b> 25/25 cells across 5 consecutive rows × 5 mice comparing <code>S7L</code> <i>DDP-treated</i> Days 30–38 (<code>R266:R270</code>) vs <code>S7M</code> <i>PyMT non-R Control</i> Days 0–8 (<code>R275:R279</code>): 20/20 verbatim 6-dp copies (Days 0/2/6/8) + ALL 5/5 mice shifted by exact <b>±100.0000000</b> on Day 4 (<code>548.4201984→448.4201984</code>, <code>263.723472→363.723472</code>, <code>469.459288→369.459288</code>, <code>241.818048→341.818048</code>, <code>444.8832→344.8832</code>).</li>
+    <li><b>Hardcoded Exact 9-dp Midpoints (<code>Figure 5B</code> &amp; <code>Supp Fig 5B</code>):</b> 28/28 consecutive rows with <code>&lt;f&gt;=0</code> where <code>col3 == (col1 + col2)/2</code> exact to 9–10 decimal digits (max error <code>5.0e-10</code>).</li>
+    <li><b>Keyboard-Typed 7-Decimal Runs:</b> <code>Figure 2</code> (<code>0.5012345</code>, <code>0.3114321</code>, <code>0.9564321</code>, shared tail <code>.26547</code> in <code>0.28026547</code> &amp; <code>3.0026547</code>), <code>Supp Fig 3</code> (<code>0.5432132</code>), <code>Supp Fig 7</code> (<code>4.234561</code>).</li>
+  </ol>
+</div>
+<div class="card">
+  <h2>Per-Publisher Breakdown</h2>
+  <table><thead><tr><th>Publisher</th><th>Total</th><th>Unlocked</th><th>HTML 200 (No Data)</th><th>Blocked/Needs Browser</th><th>PDFs</th><th>Data Files</th><th>New L1</th></tr></thead>
+  <tbody><tr><td>Nature Portfolio (nature.com)</td><td>28</td><td><b>22</b></td><td>6</td><td>0</td><td>22</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Springer / BMC</td><td>10</td><td><b>7</b></td><td>3</td><td>0</td><td>7</td><td>14</td><td class='l1'>0</td></tr>
+<tr><td>JCI (jci.org / CloudFront)</td><td>2</td><td><b>1</b></td><td>1</td><td>0</td><td>2</td><td>1</td><td class='l1'>1</td></tr>
+<tr><td>EMBO Press (embopress.org)</td><td>1</td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>1</td><td class='l1'>0</td></tr>
+<tr><td>Elsevier / Cell Press</td><td>22</td><td><b>0</b></td><td>0</td><td>22</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>AACR</td><td>13</td><td><b>0</b></td><td>0</td><td>13</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Wiley</td><td>10</td><td><b>0</b></td><td>0</td><td>10</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Taylor &amp; Francis</td><td>8</td><td><b>0</b></td><td>0</td><td>8</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Science / AAAS</td><td>4</td><td><b>0</b></td><td>0</td><td>4</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Other</td><td>4</td><td><b>0</b></td><td>0</td><td>4</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>J Immunol (AAI)</td><td>4</td><td><b>0</b></td><td>0</td><td>4</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>PNAS</td><td>2</td><td><b>0</b></td><td>0</td><td>2</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Frontiers (frontiersin.org)</td><td>2</td><td><b>0</b></td><td>2</td><td>0</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>MDPI (mdpi.com)</td><td>2</td><td><b>0</b></td><td>2</td><td>0</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>ASH (Blood)</td><td>2</td><td><b>0</b></td><td>0</td><td>2</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>ACS</td><td>2</td><td><b>0</b></td><td>0</td><td>2</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Oxford Univ Press</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Rockefeller Univ Press (JEM)</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>SAGE</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Wolters Kluwer / CMJ</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+<tr><td>Research / AAAS SPJ</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td class='l1'>0</td></tr>
+</tbody></table>
+</div>
+<div class="card">
+  <h2>Rejected Candidates (0.0% False Positive Discipline)</h2>
+  <ul>
+    <li><b><code>PMID 29491374</code> (<i>Nat Commun</i> 2018):</b> Benign empty FACS histogram axes/frames on p.4.</li>
+    <li><b><code>PMID 26268733</code> (<i>Nat Commun</i> 2015):</b> Repeated printed diagram/asterisk vector glyphs on pp. 9 &amp; 12.</li>
+    <li><b><code>PMID 33274785</code> (<i>EMBO J</i> 2021):</b> EV2B/EV2C 2-dp AFM tables failed column-permutation null (<code>z=+1.10</code>, <code>z=+0.82</code>).</li>
+    <li><b><code>PMID 35377064</code> (<i>Protein &amp; Cell</i> 2022):</b> Previously audited in BH-1 (L2); excluded.</li>
+  </ul>
+</div>
+</body></html>

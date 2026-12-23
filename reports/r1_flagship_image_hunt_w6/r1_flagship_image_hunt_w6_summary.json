@@ -1,0 +1,105 @@
+{
+  "wave": "r1_flagship_image_hunt_w6",
+  "audit_date": "2026-12-20",
+  "server": "R1 (<REMOTE_HOST>:<R1_PORT>, max 8 threads, ~/audit_r1_flagship_w6/)",
+  "zero_overlap_verified": true,
+  "exclusions": {
+    "local_reports_gpu_master": 4021,
+    "r1_flagship_w1": 80,
+    "r1_flagship_w2": 122,
+    "r1_flagship_w3": 204,
+    "r1_flagship_w4": 574,
+    "r1_flagship_w5": 3181,
+    "r1_cpu_hunter_agent17": 370,
+    "r1_c47_image": 234,
+    "r1_subpanel_w4": 225,
+    "r1_subpanel_w5": 5261,
+    "r1_subpanel_w6": 3000,
+    "r1_subpanel_w7": 3373,
+    "total_unique_excluded_pmcids": 9888,
+    "master_l1_dois": 1211,
+    "master_l1_pmids": 1108,
+    "retraction_watch_dois": 114572,
+    "retraction_watch_pmids": 63935
+  },
+  "cohort_totals": {
+    "new_papers_audited": 139,
+    "subpool_a_half_patched_erratum_w6": 120,
+    "subpool_b_w5_image_hubs_r1": 19,
+    "total_figures_scanned": 1064,
+    "total_atomic_tiles": 11095,
+    "total_pairs_checked": 803953,
+    "intra_paper_pairs_checked": 550949,
+    "cross_paper_pairs_checked": 253004,
+    "bucket_counts": {
+      "A_cross_paper": 2,
+      "B_diff_fig": 33,
+      "C_flipped_rot": 1,
+      "D_samefig_nonfluor": 151,
+      "E_nonaligned_fluor": 42
+    }
+  },
+  "findings_summary": {
+    "new_verified_l1_papers": 2,
+    "new_verified_l2_papers": 0,
+    "total_new_verified_l1_l2_papers": 2,
+    "clean_papers_no_new_l1_l2": 137,
+    "clean_rate_pct": 98.56,
+    "subpool_a_new_l1_rate_pct": 1.67,
+    "subpool_a_total_true_positive_rate_incl_recalls_pct": 7.5,
+    "subpool_b_clean_rate_pct": 100.0,
+    "false_positive_rate_pct": 0.0
+  },
+  "new_l1_hits": [
+    {
+      "tier": "L1",
+      "modality": "image_duplication",
+      "pmid": "30616627",
+      "pmcid": "PMC6323742",
+      "doi": "10.1186/s13046-018-1003-0",
+      "year": "2019",
+      "journal": "Journal of Experimental & Clinical Cancer Research",
+      "pi_name": "Yuzhou Zhao*; Yingwei Xue*",
+      "institution": "Affiliated Cancer Hospital of Zhengzhou University; Harbin Medical University Cancer Hospital",
+      "author_role": "corresponding_last",
+      "subpool": "half_patched_erratum_w6",
+      "erratum_pmcid": "PMC6485172 (author order/affiliations only; 0 image fixes)",
+      "unpatched_panels": "W6_036: Fig. 4b MKN45 TANs vs TANs+IgG (rot_62deg, 224/225 inliers 99.6%, HP-NCC=0.909, OV-NCC=0.943); W6_100: Fig. 4a MKN74 TANs vs TANs+IgG (orig shift, 96/99 inliers 97.0%, HP-NCC=0.876, OV-NCC=0.953); W6_009: Fig. 4b MKN45 TANs+IgG vs Fig. 5d MKN45 TANs+DMSO (rot_25deg, 33/37 inliers 89.2%, HP-NCC=0.846, OV-NCC=0.917)",
+      "evidence_jpg": "evidence/W6_036_PMC6323742_JECCR2019_Fig4_TANs_vs_TANsIgG_Rot62deg.jpg; evidence/W6_100_PMC6323742_JECCR2019_Fig4_MKN45_vs_MKN74_Orig.jpg; evidence/W6_009_PMC6323742_JECCR2019_Fig4_vs_Fig5_Rot25deg.jpg",
+      "summary_zh_or_en": "3 unpatched transwell micrograph duplications (62-deg rotation, horiz shift, 25-deg rotation) missed completely by author-order erratum PMC6485172."
+    },
+    {
+      "tier": "L1",
+      "modality": "image_duplication",
+      "pmid": "31165722",
+      "pmcid": "PMC6549185",
+      "doi": "10.1038/s41419-019-1631-0",
+      "year": "2019",
+      "journal": "Cell Death & Disease",
+      "pi_name": "Bo Yu*",
+      "institution": "Shengjing Hospital of China Medical University",
+      "author_role": "corresponding_last",
+      "subpool": "half_patched_erratum_w6",
+      "erratum_pmcid": "PMC6704151 (omitted NSFC grant 81571868 only; 0 image fixes)",
+      "unpatched_panels": "W6_084: Fig. 3C FACS dot-plot Control vs pre-NC+anti-NC (orig, 228/229 inliers 99.6%, HP-NCC=0.854, OV-NCC=0.990; identical quadrant stats Q1-UL 1.9%, Q1-UR 16.2%, Q1-LL 62.2%, Q1-LR 19.7%)",
+      "evidence_jpg": "evidence/W6_084_PMC6549185_CDD2019_Fig3_FACS_C_vs_D.jpg",
+      "summary_zh_or_en": "Pixel-identical FACS apoptosis dot-plot duplicated across independent Control and pre-NC+anti-NC groups in Fig. 3C; grant-number erratum PMC6704151 did not disclose any image error."
+    }
+  ],
+  "segregated_erratum_recalls": [
+    "PMC6385178 (W6_003: Fig. 2 vs Fig. 4d anti_transpose, 169 inliers; replaced by PMC6851078, Nov 2019)",
+    "PMC6704702 (W6_004: Fig. 3j vs Fig. 5k orig, 118 inliers; disclosed & replaced by PMC7099789, Mar 2020)",
+    "PMC6815431 (W6_007: Fig. 3 vs Fig. 7d orig, 131 inliers; replaced by PMC7071760, Mar 2020)",
+    "PMC10369257 (W6_017: Fig. 3 vs Fig. 7 orig, 49 inliers; Fig. 7 replaced by PMC10754127, Dec 2023)",
+    "PMC6155292 (W6_092: Fig. 5j orig, 171 inliers; replaced by PMC6504849, May 2019)",
+    "PMC5433060 (W6_086: Fig. 3A/3D orig, 169 inliers; replaced by PMC6720070 [2019] & PMC8978414 [2022])",
+    "PMC6280546 (W6_079/W6_080: MOESM3_ESM.jpg Migration vs Invasion, 391 inliers, HP-NCC=0.962; archival unpatched ESM copy of Fig. 6 already disclosed & fixed in PMC6972003, Jan 2020)"
+  ],
+  "rejected_benign_candidates": [
+    "PMC10638394 (W6_032: Fig. 3J vs Fig. 6P TOM20 mitochondria — clearly distinct cells in raw full-res JPG; text-label match)",
+    "PMC11773820 (W6_093: Fig. 6 SCENIC regulon t-SNE plots SP1 vs SP1_extended — normal bioinformatics overlay)",
+    "PMC6385178 (W6_087/W6_095: Fig. 7 declared 10x vs 40x magnification inset zoom)",
+    "W6_001/W6_002 cross-paper GAPDH text-label matches (distinct WB band profiles)",
+    "All 42 Bucket E_nonaligned_fluor hits (same-panel text overlays, Merge-vs-Single-channel splits, or live-cell time-lapse frames)"
+  ]
+}

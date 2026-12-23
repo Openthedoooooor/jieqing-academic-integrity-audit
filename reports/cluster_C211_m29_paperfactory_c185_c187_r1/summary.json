@@ -1,0 +1,62 @@
+{
+  "cluster": "C211",
+  "title": "M29 Paper-Factory Serial Hub Escalation + C185/C186/C187 Ring-1 Same-PI Source Data Excel Audit",
+  "server": "R2",
+  "date_utc": "2026-12-21",
+  "arm1_m29_paperfactory_r1": {
+    "hubs_queried": 11,
+    "hubs_with_nonseed_papers": 10,
+    "clone_hubs_nonseed_scanned": 30,
+    "other_l1_hubs_nonseed_scanned": 42,
+    "total_nonseed_scanned": 72,
+    "xml_downloaded_pct": 100.0,
+    "papers_with_tables": 60,
+    "verified_l1_serial_clones": 0,
+    "verified_l1": 0,
+    "verified_l2": 3,
+    "scanned_clean": 69,
+    "l1_conversion_rate_pct": 0.0,
+    "l2_conversion_rate_pct": 4.17,
+    "fp_rejected_papers": [
+      "PMC13783702 (heterogeneity p-value)",
+      "PMC10810669 (missing-data denom 2277-782=1495)",
+      "PMC13687803 (XML colspan/superscript trap)",
+      "PMC12870877 (ML confusion matrix rounding)",
+      "PMC13296068 (ML confusion matrix rounding)"
+    ],
+    "key_finding": "Strong empirical null for systematic serial cloning: 0/72 non-seed 2023-2026 OA papers (0/30 across the 3 cross-entity clone hubs) reproduced L1 cross-entity cloning. The 3 M29 cross-entity clone papers (HAP===APM, Pakistan===Philippines, NLR===SIRI) appear to be isolated manuscript-level failures rather than serial paper-factory hubs."
+  },
+  "arm2_c185_c187_r1": {
+    "hubs": 3,
+    "new_nonseed_xml_scanned": 17,
+    "new_excel_papers_scanned": 6,
+    "new_workbooks_scanned": 13,
+    "verified_l1": 0,
+    "verified_l2": 1,
+    "scanned_clean": 16,
+    "l1_conversion_rate_pct": 0.0,
+    "l2_conversion_rate_pct": 5.88,
+    "excel_l2_rate_pct": 16.67,
+    "fp_rejected_workbooks": [
+      "PMC10043283 MOESM3 (MaxQuant LFQ intensity float representation)",
+      "PMC10043283 MOESM7 (shared Neu1 mRNA reference panel + line-scan dist)",
+      "PMC8770464 Source_Data.xlsx (12-bit ADC quantization step 1/2048)",
+      "PMC12886963 MOESM3 (proteomics left-censored LOD imputation 0.011743)",
+      "PMC12274461 MOESM9 (wavelength nm x-axis cols G/I/K, distinct y-axis intensities)"
+    ],
+    "prior_ring1_context": {
+      "R1_CPU_LianWenQi_MinjianQin_C192": "2 excel papers (9 workbooks), 27 xml-only -> 0 L1, 1 L2 ICLAC (PMC7396229)",
+      "R1_JS1H_JianqingWu_C197": "1 excel paper (12 workbooks), 39 xml-only -> 0 L1 Excel, 1 L1 ICLAC false-STR (PMC10177531), 2 L2 ICLAC",
+      "R1_XJTU_XuegangLu_C186": "seed only (PMC13150026)"
+    },
+    "key_finding": "No repeat keyboard-mash or xinyu/xiaoshi L1 fabrication signature was detected in 13 newly audited Nature Communications Source Data Excel workbooks across Lian-Wen Qi/Minjian Qin (5 papers, 12 workbooks) and Xuegang Lu (1 paper, 1 workbook). One unretracted 2019 Nature Communications paper (PMC6754499, Lian-Wen Qi) shows undisclosed 6/6 NS control column reuse between Fig. 2f (siRNA) and Fig. 5f (metformin) while Glucagon positive controls differ (classified conservatively as L2)."
+  },
+  "totals": {
+    "total_new_papers_scanned": 89,
+    "total_new_excel_workbooks_scanned": 13,
+    "total_verified_l1": 0,
+    "total_verified_l2": 4,
+    "total_scanned_clean": 85,
+    "all_l2_unretracted": true
+  }
+}

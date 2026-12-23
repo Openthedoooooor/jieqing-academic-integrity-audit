@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task Force BH-12 — Bo Huang Wave-3 Forensic Audit</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px auto; max-width: 1120px; padding: 0 20px; color: #1f2937; line-height: 1.5; background: #f8fafc; }
+  h1 { margin-bottom: 4px; color: #0f172a; }
+  .subtitle { color: #475569; margin-bottom: 22px; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
+  .card .num { font-size: 28px; font-weight: 700; color: #0f172a; }
+  .card.alert .num { color: #b91c1c; }
+  .card .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
+  .hit { border-left: 4px solid #b91c1c; }
+  .hit.med { border-left-color: #d97706; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; background: #b91c1c; }
+  .badge.med { background: #d97706; }
+  .badge.ok { background: #15803d; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12.5px; }
+  .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .ev-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; }
+  .ev-box img { width: 100%; height: auto; border-radius: 4px; border: 1px solid #cbd5e1; }
+  .ev-cap { font-size: 12px; color: #475569; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Task Force BH-12 — Bo Huang Wave-3 Final Non-OA Forensic Audit</h1>
+<div class="subtitle">Date: 2026-12-20 &bull; Compute: R1 (<code>hm_refseq_rna</code> + NCBI <code>gene_info</code> aliases) &bull; Zero Cloudflare/403 Bypass &bull; 0.0% FP Gate</div>
+
+<div class="cards">
+  <div class="card"><div class="num">5</div><div class="lbl">Target Papers</div></div>
+  <div class="card"><div class="num">3</div><div class="lbl">Content Audited</div></div>
+  <div class="card"><div class="num">44</div><div class="lbl">Oligos BLASTed</div></div>
+  <div class="card alert"><div class="num">3</div><div class="lbl">Verified Seq Hits</div></div>
+  <div class="card"><div class="num">156 / 0</div><div class="lbl">Panels / Verified Dups</div></div>
+  <div class="card"><div class="num">0</div><div class="lbl">Vector / ICLAC / Retract.</div></div>
+</div>
+
+<div class="panel hit">
+  <h3><span class="badge">HIGH</span> BH12-001 — Wrong-Paralog siRNA: <code>hTPC1 #2</code> targets <code>TPCN2</code>, not <code>TPCN1</code></h3>
+  <p><strong>Paper:</strong> Wang Z et al., <em>Protein &amp; Cell</em> (2026), <code>10.1093/procel/pwaf100</code> (<code>PMC13161473</code>, PMID <code>41259014</code>, Bo Huang LAST)<br>
+  <strong>Location:</strong> <code>pwaf100_supplementary_data.pdf</code>, p. 24, Table S3, Row 6 &mdash; <code>GCAGAACAUGCGUGCGUUU</code> (19 nt)<br>
+  <strong>BLAST:</strong> <strong>100.0% (19/19, mm=0, plus, e=0.016)</strong> to <em>Homo sapiens</em> <code>TPCN2</code> (<code>NM_139075.4</code>, nt 1794–1812). <strong>0 hits</strong> to claimed target <code>TPCN1</code> even at <code>word_size=7, e=1000</code>. Table S3 omits <code>hTPC2</code> siRNAs entirely despite Fig S3A–C testing both <code>siTPC1#1/#2</code> and <code>siTPC2#1/#2</code>; Fig S3A reports ~65% KD (<em>p &lt; 0.0001</em>) for <code>TPC1 si#2</code>.</p>
+</div>
+
+<div class="panel hit">
+  <h3><span class="badge">HIGH</span> BH12-002 — Wrong-Gene Housekeeping Primers: <code>h-β-actin</code> amplifies <code>ACTN1</code> (211 bp), not <code>ACTB</code></h3>
+  <p><strong>Paper:</strong> Wang Z et al., <em>Protein &amp; Cell</em> (2026), <code>10.1093/procel/pwaf100</code><br>
+  <strong>Location:</strong> <code>pwaf100_supplementary_data.pdf</code>, p. 26, Table S5, Row 1<br>
+  <strong>Sequences:</strong> F <code>CCACCCTCTCGGAGATCAAG</code> (20 nt) &bull; R <code>TCCCTTCGCTTCTGAGTTAGG</code> (21 nt)<br>
+  <strong>BLAST:</strong> Both primers have <strong>0 hits</strong> to <code>ACTB</code> (lenient <code>word_size=7, e=1000</code>) and match <strong>25 <em>Homo sapiens</em> <code>ACTN1</code> (actinin alpha 1) transcripts</strong> at <strong>100.0% (20/20 mm=0 plus; 21/21 mm=0 minus)</strong>, forming a valid <strong>211-bp opposite-strand amplicon</strong> (e.g. <code>NM_001102.4</code> nt 1520–1730).</p>
+</div>
+
+<div class="panel hit med">
+  <h3><span class="badge med">MEDIUM</span> BH12-003 — Species-Swapped Primer Pair: <code>h-Siglec-15</code> matches mouse <code>Siglec15</code> (80 bp)</h3>
+  <p><strong>Paper:</strong> Wang Z et al., <em>Protein &amp; Cell</em> (2026), <code>10.1093/procel/pwaf100</code><br>
+  <strong>Location:</strong> <code>pwaf100_supplementary_data.pdf</code>, p. 26, Table S5, Row 5<br>
+  <strong>Sequences:</strong> F <code>CAGCACCGAGATGTTGACGA</code> (20 nt) &bull; R <code>ACGATCGCTATGAGAGTCGC</code> (20 nt)<br>
+  <strong>BLAST:</strong> F matches conserved sequence in both mouse <code>Siglec15</code> and human <code>SIGLEC15</code> (100.0% 20/20 minus). R has <strong>0 hits</strong> to human <code>SIGLEC15</code> (lenient <code>word_size=7, e=1000</code>) and matches <strong>ONLY <em>Mus musculus</em> <code>Siglec15</code></strong> (<code>NM_001101038.2</code>, 625–644 plus), forming a valid <strong>80-bp mouse amplicon</strong> with inverted sense/antisense labels.</p>
+</div>
+
+<div class="panel">
+  <h3>Per-Paper Audit Matrix</h3>
+  <table>
+    <thead><tr><th>Paper</th><th>DOI / ID</th><th>Bo Huang Role</th><th>Access Status</th><th>Oligos</th><th>Seq Hits</th><th>Panels / Dups</th><th>PubMed</th></tr></thead>
+    <tbody>
+      <tr><td>2026 <em>Protein &amp; Cell</em></td><td><code>10.1093/procel/pwaf100</code> (<code>PMC13161473</code>)</td><td><strong>LAST</strong></td><td>Signed SI PDF (26p) + NCBI XML</td><td>44</td><td><strong>3</strong></td><td>111 / 0</td><td><span class="badge ok">CLEAN</span></td></tr>
+      <tr><td>2015 <em>Stem Cells</em></td><td><code>10.1002/stem.2076</code> (PMID 26031226)</td><td><strong>LAST</strong></td><td>Main PDF (9p, HTTP 200 OK)</td><td>0</td><td>0</td><td>45 / 0</td><td><span class="badge ok">CLEAN</span></td></tr>
+      <tr><td>2024 <em>PNAS</em></td><td><code>10.1073/pnas.2317658121</code> (<code>PMC10945852</code>)</td><td><strong>LAST</strong></td><td>NCBI XML (sapp.pdf HTTP 403)</td><td>0</td><td>0</td><td>&mdash;</td><td><span class="badge ok">CLEAN</span></td></tr>
+      <tr><td>2018 <em>Nano Letters</em></td><td><code>10.1021/acs.nanolett.8b03828</code></td><td>Not last</td><td>Figshare 13649312 HTTP 403</td><td>0</td><td>0</td><td>&mdash;</td><td><span class="badge ok">CLEAN</span></td></tr>
+      <tr><td>2019 <em>ACS Nano</em></td><td><code>10.1021/acsnano.9b00143</code></td><td>Not last</td><td>Closed (Unpaywall closed)</td><td>0</td><td>0</td><td>&mdash;</td><td><span class="badge ok">CLEAN</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h3>Visual Evidence</h3>
+  <div class="ev-grid">
+    <div class="ev-box"><img src="evidence/pwaf100_table_S3_siRNA.jpg" alt="Table S3"><div class="ev-cap"><strong>pwaf100 Table S3 (p.24):</strong> Row 6 prints <code>hTPC1 #2: GCAGAACAUGCGUGCGUUU</code> (100% <code>TPCN2</code>, 0 hits <code>TPCN1</code>). No <code>hTPC2</code> row listed.</div></div>
+    <div class="ev-box"><img src="evidence/pwaf100_table_S5_primers.jpg" alt="Table S5"><div class="ev-cap"><strong>pwaf100 Table S5 (p.26):</strong> Row 1 <code>h-β-actin</code> matches <code>ACTN1</code> (211 bp); Row 5 <code>h-Siglec-15</code> R matches only mouse <code>Siglec15</code> (80 bp).</div></div>
+    <div class="ev-box"><img src="evidence/pwaf100_figS3_overview.jpg" alt="Fig S3"><div class="ev-cap"><strong>pwaf100 Figure S3 (p.14):</strong> Panel A plots knockdown efficiency for both <code>TPC1 si#1/#2</code> and <code>TPC2 si#1/#2</code> (<em>p &lt; 0.0001</em>).</div></div>
+    <div class="ev-box"><img src="evidence/check_pwaf100_pairs.jpg" alt="pwaf100 pairs"><div class="ev-cap"><strong>Visual clearance — pwaf100 SI:</strong> Top 10 NCC&ge;0.80 pairs are multi-channel confocal, bar charts, FACS plots, or distinct nuclei (0 dups).</div></div>
+    <div class="ev-box"><img src="evidence/check_stem2076_pairs.jpg" alt="stem2076 pairs"><div class="ev-cap"><strong>Visual clearance — stem2076:</strong> All 7 NCC&ge;0.80 pairs are multi-channel confocal, brightfield, or bar charts (0 dups).</div></div>
+  </div>
+</div>
+</body>
+</html>

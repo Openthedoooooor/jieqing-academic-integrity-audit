@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-20T23:33:19",
+  "task_force": "BH-GPU-Image",
+  "hardware": "NVIDIA GeForce RTX 5060 (8151 MiB VRAM), OMP_NUM_THREADS=1",
+  "vram_peak_mb": 2189.2,
+  "runtime_sec": 1178.05,
+  "corpus": {
+    "pdfs_scanned": 51,
+    "unique_md5_pdfs": 51,
+    "unique_papers": 40,
+    "raw_figs_extracted": 732,
+    "photo_panels": 2842,
+    "chart_panels": 3026,
+    "verified_photo_pairs": 2352,
+    "verified_chart_pairs": 400
+  },
+  "raw_gpu_hits": {
+    "total": 635,
+    "by_scope": {
+      "SAMEPAPER_CROSSDOC": 516,
+      "CROSSPAPER": 1,
+      "CROSSFIG": 10,
+      "SAMEFIG": 108
+    },
+    "by_tier": {
+      "PHOTO_L1": 242,
+      "PHOTO_L2": 33,
+      "CHART_L1": 351,
+      "CHART_L2": 9
+    }
+  },
+  "verified_hits_summary": {
+    "total_verified_l1_papers": 3,
+    "new_uncorrected_l1_papers": 2,
+    "expression_of_concern_l1_papers": 1,
+    "cross_paper_verified_hits": 0,
+    "false_positive_rate_after_manual_audit": "0.0%",
+    "rejected_raw_crosspaper": 1,
+    "rejected_raw_crossfig_benign": 6,
+    "rejected_raw_samepaper_crossdoc_cellpress_mirrors": 516,
+    "rejected_raw_samefig_benign": 105
+  },
+  "publisher_notices_in_corpus": [
+    {
+      "paper": "PMID_23250412",
+      "doi": "10.1038/ncomms2282",
+      "notice": "Editorial Expression of Concern (2025-08-15, doi:10.1038/s41467-025-62941-1, PMID 40817264)"
+    },
+    {
+      "paper": "Immunity_2019_CEBPb",
+      "doi": "10.1016/j.immuni.2019.06.014",
+      "notice": "Erratum (2025-07-08, doi:10.1016/j.immuni.2025.06.015, PMID 40562039)"
+    },
+    {
+      "paper": "PMID_29491374",
+      "doi": "10.1038/s41467-018-03225-9",
+      "notice": "Publisher Correction (2018-05-01, Fig. 5n/5o, doi:10.1038/s41467-018-04169-w, PMID 29717137)"
+    },
+    {
+      "paper": "PMID_35864538",
+      "doi": "10.1186/s13045-022-01315-2",
+      "notice": "Correction (2022-07-31, doi:10.1186/s13045-022-01323-2, PMID 35909099)"
+    }
+  ],
+  "verified_hits": [
+    {
+      "finding_id": "BH-NONOA-L1-01",
+      "tier": "L1",
+      "erratum_status": "NEW_UNCORRECTED",
+      "paper_id": "PMID_24149070",
+      "pmid": "24149070",
+      "doi": "10.1038/ncomms3508",
+      "journal": "Nature Communications",
+      "year": 2013,
+      "title": "Switch of glycolysis to gluconeogenesis by dexamethasone for treatment of hepatocarcinoma.",
+      "scope": "INTRA_PAPER_4WAY_CLIQUE (CROSSFIG + SAMEFIG)",
+      "modality": "IHC Microscopy",
+      "panels_involved": "Fig. 1c PEPCK (Liver cancer, Fasting -) | Fig. 1c PEPCK (Liver cancer, Fasting +) | Fig. 1c G6Pase (Liver cancer, Fasting -) | Fig. 2c 11beta-HSD1 (Hepatoma)",
+      "gpu_metrics": "5 pairwise matches: inliers=114..382, NCC=0.752..0.839, HP=0.665..0.783 (ori=orig, shifted crops)",
+      "publisher_notice": "None on PubMed or Crossref (checked 2026-12-20)",
+      "evidence_plate": "d:\\coding\\论文审查\\reports\\special_BH_gpu_image_nonoa\\evidence\\plate_01_PMID24149070_4way_IHC.jpg",
+      "notes": "Four panels claiming two distinct physiological states (Fasting - vs +) and three distinct target proteins (PEPCK, G6Pase, 11beta-HSD1) are overlapping shifted crops of a single original IHC micrograph."
+    },
+    {
+      "finding_id": "BH-NONOA-L1-02",
+      "tier": "L1",
+      "erratum_status": "EXPRESSION_OF_CONCERN_ACTIVE",
+      "paper_id": "PMID_23250412",
+      "pmid": "23250412",
+      "doi": "10.1038/ncomms2282",
+      "journal": "Nature Communications",
+      "year": 2012,
+      "title": "Delivery of chemotherapeutic drugs in tumour cell-derived microparticles.",
+      "scope": "INTRA_PAPER_CROSSFIG",
+      "modality": "Brightfield Cell Microscopy",
+      "panels_involved": "Fig. 1e Control (H22 cells, 72 h assay, p.3) vs Fig. 5a Control (H22 cells, 48 h MP-generation assay, p.6)",
+      "gpu_metrics": "inliers=127, NCC=0.8392, HP=0.7202 (ori=orig, shifted crop)",
+      "publisher_notice": "Editorial Expression of Concern published 2025-08-15 (Nat Commun 16:7609; doi:10.1038/s41467-025-62941-1; PMID 40817264)",
+      "evidence_plate": "d:\\coding\\论文审查\\reports\\special_BH_gpu_image_nonoa\\evidence\\plate_02_PMID23250412_Fig1e_vs_Fig5a.jpg",
+      "notes": "Top-left region of Fig. 1e Control matches bottom-right region of Fig. 5a Control cell-for-cell despite representing separate 72 h vs 48 h assays with no reuse disclosure."
+    },
+    {
+      "finding_id": "BH-NONOA-L1-03",
+      "tier": "L1",
+      "erratum_status": "NEW_UNCORRECTED",
+      "paper_id": "PMID_31649305",
+      "pmid": "31649305",
+      "doi": "10.1038/s41423-019-0313-2",
+      "journal": "Cellular & Molecular Immunology",
+      "year": 2020,
+      "title": "Macrophages reprogrammed by lung cancer microparticles promote tumor development via release of IL-1β.",
+      "scope": "INTRA_PAPER_SAMEFIG",
+      "modality": "Brightfield 3D Fibrin Gel Colony Microscopy",
+      "panels_involved": "Fig. 6i day 1 Con (col 1) vs IgG (col 4) (p.9)",
+      "gpu_metrics": "inliers=66, NCC=0.9858, HP=0.8800 (ori=orig, ~1.08x rescaled & shifted)",
+      "publisher_notice": "None on PubMed or Crossref (checked 2026-12-20)",
+      "evidence_plate": "d:\\coding\\论文审查\\reports\\special_BH_gpu_image_nonoa\\evidence\\plate_03_PMID31649305_Fig6i_Con_vs_IgG.jpg",
+      "notes": "Identical single tumor cell and surrounding fibrin-gel hairline fibers (inverted-Y fiber at 12-1 o'clock, pale diagonal fiber at 7 o'clock, rim notch at 5 o'clock) reused between Con and IgG groups at ~1.08x zoom."
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster C17 学术诚信集群取证报告 — 中科大张华凤/高平 & 广州大学孔凡江/刘宝辉/芦思佳</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --card2: #162033; --text: #e2e8f0; --muted: #94a3b8;
+    --border: #334155; --red: #ef4444; --red-bg: rgba(239,68,68,.12);
+    --amber: #f59e0b; --amber-bg: rgba(245,158,11,.12);
+    --green: #10b981; --green-bg: rgba(16,185,129,.12);
+    --blue: #38bdf8; --accent: #818cf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 60px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 55%, #172554 100%);
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; color: #fff; }
+  header .sub { color: var(--muted); font-size: 14px; margin: 4px 0; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .kpi .val { font-size: 28px; font-weight: 700; margin: 4px 0; color: #fff; }
+  .kpi .note { font-size: 12px; color: var(--muted); }
+  .kpi.danger .val { color: #f87171; }
+  .kpi.warn .val { color: #fbbf24; }
+  .kpi.ok .val { color: #34d399; }
+  h2 {
+    margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    font-size: 20px; color: #f8fafc;
+  }
+  h3 { margin: 12px 0 8px; font-size: 17px; color: #f1f5f9; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: rgba(15,23,42,.85); padding: 2px 6px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #bae6fd;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0 20px; background: var(--card);
+    border-radius: 10px; overflow: hidden; font-size: 13.5px;
+  }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: #0b1220; color: #cbd5e1; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .hit-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--red);
+    border-radius: 12px; padding: 18px 22px; margin-bottom: 18px;
+  }
+  .hit-card.card-l2 { border-left-color: var(--amber); }
+  .hit-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .badge { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+  .badge-l1 { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+  .badge-l2 { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+  .journal-pill { background: rgba(56,189,248,.12); color: #7dd3fc; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .status-pill { background: rgba(244,63,94,.12); color: #fda4af; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 8px 0 12px;
+  }
+  .anom-banner {
+    background: rgba(129,140,248,.12); border: 1px solid rgba(129,140,248,.35);
+    border-radius: 8px; padding: 8px 12px; font-size: 13.5px; color: #e0e7ff; margin-bottom: 10px;
+  }
+  .ev-text { font-size: 13.8px; color: #e2e8f0; margin: 10px 0; }
+  .coord-box {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 12.5px; color: var(--muted); display: grid; gap: 5px;
+  }
+  .callout {
+    background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.3);
+    border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 13.5px;
+  }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; }
+  summary { cursor: pointer; font-weight: 600; color: #f8fafc; }
+  footer { margin-top: 36px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C17 学术诚信集群扩展专项取证报告</h1>
+    <div class="sub"><strong>种子实验室 A：</strong>中国科学技术大学 / 华南理工大学 <strong>张华凤 (Huafeng Zhang) &amp; 高平 (Ping Gao)</strong>（杰青 <code>81525022</code>，种子 <code>10.1038/s43018-021-00299-1</code>）</div>
+    <div class="sub"><strong>种子实验室 B：</strong>广州大学 / 中科院东北地理所 <strong>孔凡江 (Fanjiang Kong)、刘宝辉 (Baohui Liu)、芦思佳 (Sijia Lu)</strong>（杰青 <code>31725021</code>，种子 <code>10.1038/s41467-021-25800-3</code>）</div>
+    <div class="sub"><strong>审计范围：</strong>2016–2026 Ring 1–3 全量未撤稿作品集 · R2 5引擎联合扫描 + 逐格原始 OOXML XML 人工核验（0% FP） · UTC 2026-12-15T19:04:37Z</div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">2016–2026 去重未撤稿文献</div><div class="val">251</div><div class="note">Lab A 74 篇 · Lab B 177 篇（均 0 撤稿）</div></div>
+    <div class="kpi"><div class="lbl">非种子开源 Excel 实审规模</div><div class="val">83 篇 / 346 簿</div><div class="note">Lab A 22篇(162簿) · Lab B 61篇(184簿)</div></div>
+    <div class="kpi danger"><div class="lbl">新确证未撤稿 L1 重度实锤</div><div class="val">7 篇</div><div class="note">Lab A 4 篇 · Lab B 3 篇（全为顶刊！）</div></div>
+    <div class="kpi warn"><div class="lbl">新确证未撤稿 L2 级线索</div><div class="val">2 篇</div><div class="note">Lab B 核心 1 篇 + 合作 1 篇</div></div>
+    <div class="kpi ok"><div class="lbl">逐格核验 CLEAN 分母</div><div class="val">74 篇</div><div class="note">Lab A 18/22 (81.8%) · Lab B 56/61 (91.8%)</div></div>
+  </div>
+
+  <h2>一、双实验室审计对比总表</h2>
+  <table>
+    <thead>
+      <tr><th>指标</th><th>种子实验室 A（张华凤·高平）</th><th>种子实验室 B（孔凡江·刘宝辉·芦思佳）</th><th>合计</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2016–2026 消歧后未撤稿文章数</td><td>74 篇（0 撤稿 / 2 勘误）</td><td>177 篇（0 撤稿 / 1 勘误）</td><td><strong>251 篇</strong></td></tr>
+      <tr><td>非种子开源 Excel 实审（篇 / 工作簿）</td><td>22 篇 / 162 簿</td><td>61 篇 / 184 簿</td><td><strong>83 篇 / 346 簿</strong></td></tr>
+      <tr><td>种子阳性对照复现</td><td><code>s43018-021-00299-1</code> (17簿, L1=1,218)</td><td><code>s41467-021-25800-3</code> (5簿, L1=226)</td><td><strong>2/2 100% 复现</strong></td></tr>
+      <tr><td><strong>新确证未撤稿 L1 级论文</strong></td><td><strong style="color:#f87171">4 篇</strong>（18.2%；含种子 21.7%）</td><td><strong style="color:#f87171">3 篇</strong>（4.9%；<strong>非种子 Nat Commun 50.0% = 3/6</strong>）</td><td><strong style="color:#f87171">7 篇 L1</strong></td></tr>
+      <tr><td>新确证未撤稿 L2 级论文</td><td>0 篇</td><td>2 篇（核心 Nat Commun 1 篇 + 合作 PLoS Genet 1 篇）</td><td><strong>2 篇 L2</strong></td></tr>
+      <tr><td>已验证 CLEAN 开源 Excel 分母</td><td>18 篇（81.8%）</td><td>56 篇（91.8%）</td><td><strong>74 篇 CLEAN</strong></td></tr>
+      <tr><td>无开源 Excel / 需机构权限 PDF 补审</td><td>51 篇</td><td>115 篇</td><td><strong>166 篇</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Retraction Watch 历史背景：</strong>张华凤在 2016–2026 中科大/华工周期内 0 撤稿，但在早期美国约翰·霍普金斯大学 Gregg L. Semenza 实验室博后期间有 2 篇撤稿记录（<em>PNAS</em> 2009 RW #44097 与 <em>JBC</em> 2008/2018 RW #47220，均于 2023 年撤稿）。孔凡江、刘宝辉、芦思佳在 Retraction Watch 中均为 0 撤稿记录。
+  </div>
+
+  <h2>二、种子实验室 A（中科大/华工 张华凤 &amp; 高平）— 4 篇新确证未撤稿 L1 实锤</h2>
+  
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-A1 · L1</span>
+        <span class="journal-pill">Nature Chemical Biology (2025)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41589-024-01776-1" target="_blank">Mitochondria-localized MBD2c facilitates mtDNA transcription and drug resistance.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41589-024-01776-1</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>39609546</code> / <code>—</code></div>
+        <div><strong>归属角色:</strong> Corresponding Authors (Ping Gao, Huafeng Zhang)</div>
+        <div><strong>受影响图板:</strong> <code>Fig. 1h; Fig. 2f; Fig. 2g; Fig. 3g; Fig. 3h; Fig. 4a; Fig. 4f; Extended Data Fig. 4e</code>（5 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>14-16位小数保尾首位篡改 + 移位插数克隆 + 16位小数精确复制（零公式）</div>
+      <p class="ev-text">跨 5 个无公式 Source Data 工作簿（MOESM12/13/14/15/20）检出 60+ 格原始 IEEE-754 14–16 位小数异常：① MOESM12 (Fig. 1h Input%): G18(HSP anti-Flag Rep2)=1.61916308056378 与 E20(atp8 IgG Rep3)=0.219163080563789 (精确-1.4) 及 G21(mt-co1 anti-Flag Rep2)=0.61916308056378877 (精确-1.0) 保尾 14 位；H18=1.453249055 -&gt; D20=0.24532490551182801 (前插&#x27;0.2&#x27;) -&gt; H21=0.84532490551182826 (+0.6)；② MOESM13 (Fig. 2f &amp; Fig. 2g): Fig. 2f G18(shMBD2c NCR Anti-Flag Rep2)=7.3936529920841902 -&gt; I18(mt-co1 IgG Rep1)=0.13936529920841936 (&#x27;7.&#x27;换&#x27;0.1&#x27;保尾14位)；Fig. 2g 含 9 组 14–15 位保尾净位移 (G23-&gt;S25 -0.7, H23-&gt;T25 -0.58, F24-&gt;H24 -0.04, K24-&gt;L25 -1.04, M24-&gt;O26 -1.0, N24-&gt;C26 -1.0, P24-&gt;C25 -1.1, Q24-&gt;F25 -1.02, T24-&gt;F26 -1.0)、4 组移位克隆 (S23-&gt;G25, T23-&gt;H25, J23-&gt;P25, S24-&gt;O25) 及 3 组 16 位精确复制 (G24==L24, D24==O24, J25==L26)；③ MOESM14 (Fig. 3g &amp; Fig. 3h): Fig. 3g G14(IgG)=0.6878845707680763 -&gt; G17(TFAM-K146Q)=3.9878845707680699 (+3.3), H14(IgG)=0.78322442204912857 -&gt; D15(TFAM-WT)=15.7832244220491 (+15.0)；Fig. 3h 检出 28 对共享 12–15 位连续小数子串 (J22==Y22 nd4l==atp8 1.0525540665637101 且 M25=+0.1, G22-&gt;D25 +0.4, I23-&gt;I24 +0.8 及 nd4l/nd6、nd5/mt-co1、nd2/mt-co2 移位插数克隆)；④ MOESM15 (Fig. 4a &amp; Fig. 4f): Fig. 4a H5(Veh. T1)=1.7252521621242047 -&gt; F6(CDDP T1)=1.3252521621241999 (-0.4 保尾 14 位)；Fig. 4f C51(EV+CDDP)==F52(MTS-MBD2c+CDDP)=1.2314163090128756 (16位精确复制)；⑤ MOESM20 (EDFig. 4e IC50): F44=96.81259 vs H44=98.81259 (+2.0)。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM12!G18/E20/G21,H18/D20/H21; MOESM13!G18/I18,G23:T26; MOESM14!G14/G17,H14/D15,G22:Z25; MOESM15!H5/F6,C51/F52</code></div>
+        <div><strong>统计与确定性评估：</strong><code>p &lt; 1e-150 (14-16 decimal tail preservation across 5 independent workbooks, 0 formulas)</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-A2 · L1</span>
+        <span class="journal-pill">Nature Chemical Biology (2023)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41589-023-01391-6" target="_blank">ENO1 promotes liver carcinogenesis through YAP1-dependent arachidonic acid metabolism.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41589-023-01391-6</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>37500770</code> / <code>—</code></div>
+        <div><strong>归属角色:</strong> Corresponding Authors (Huafeng Zhang, Ping Gao) — Direct ENO1 sequel to Seed A</div>
+        <div><strong>受影响图板:</strong> <code>Fig. 4d; Fig. 4k; Fig. 5b; Fig. 5d; Extended Data Fig. 1c</code>（3 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>裸鼠肿瘤体积8位小数精确整加(+30/+10/+0/+0/+20/-26/-29) + 30/30格共享11位无理尾 + k/99循环小数手改插数破坏</div>
+      <p class="ev-text">跨 3 个无公式 Source Data 工作簿（MOESM18/19/21）检出 4 处独立实锤：① MOESM18 (Fig. 4k 裸鼠移植瘤体积 V=0.5*L*W^2): shENO1+S40A 组 Day 15 全部 5/5 只小鼠 (R127) 为 Day 12 (R121) 精确加整数 [+30, +10, +0, +0, +20] mm^3 并保留全部 7–8 位小数 (26.6209392-&gt;56.6209392, 44.81918-&gt;54.81918, 44.6870424==44.6870424, 30.5690112==30.5690112, 22.27847856-&gt;42.27847856)；shENO1+M4 小鼠5 Day 15-&gt;Day 18 精确+10 (21.0923488-&gt;31.0923488)；Day 27 shENO1+S40A 小鼠1与小鼠2 精确-20 (113.14568152-&gt;93.14568152)；② MOESM18 (Fig. 4d PGE2 含量): 全部 30/30 格 (L26:Q30, 6组x5重复, 零公式) 结尾竟完全一致为 11 位非周期尾 ...47392497713 (29/30格) / ...07392497713 (Q26)，仅前 4 位小数不同；③ MOESM19 (Fig. 5b 肿瘤体积 &amp; Fig. 5d AA 含量): Fig. 5b 检出 Day 1 ENO1+DMSO Rep6 (I35=50.89289088) -&gt; Day 10 YAP1+Aspirin Rep3 (F60=24.89289088, 精确-26.00000000) 及 Day 19 YAP1+Aspirin J81(60.21363153) vs L81(31.21363153, 精确-29.00000000)，且 Day 4 同组两鼠 7 位完全重合 (12.6951552, 40.7760392)；Fig. 5d 全部 3 行 DMSO 为 k/99 循环小数，而全部 3 行 Aspirin (EV/ENO1/YAP1+Aspirin) 直接复制 DMSO 后对首位小数加减 ±0.1/-0.5/+0.3/+0.4/-0.3/±1.0 或键盘插数 (1.252525-&gt;1.725253, 2.767677-&gt;2.276768)，数学上彻底破坏 k/99 分母不变量；④ MOESM21 (Extended Data Fig. 1c): NEXN shE2 Rep3 (K11=0.486327474) vs KDR shE1 Rep3 (H13=0.786327474, 精确+0.300000000 保尾 8 位)。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM18!L26:Q30,D121:H121/D127:H127,H128/H134,D151/E151; MOESM19!I35/F60,J81/L81,C159:L164; MOESM21!K11/H13</code></div>
+        <div><strong>统计与确定性评估：</strong><code>p &lt; 1e-80 (5/5 mice exact integer volume deltas to 8 decimals + 30/30 11-dec tail + k/99 invariant break)</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-A3 · L1</span>
+        <span class="journal-pill">Nature Communications (2024)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-024-45712-2" target="_blank">HKDC1 promotes tumor immune evasion in hepatocellular carcinoma by coupling cytoskeleton to STAT1 activation.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41467-024-45712-2</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>38351096</code> / <code>PMC10864387</code></div>
+        <div><strong>归属角色:</strong> Corresponding Authors (Xiuying Zhong, Ping Gao, Huafeng Zhang)</div>
+        <div><strong>受影响图板:</strong> <code>Supplementary Fig. 1a (56-gene TCGA-LIHC glycolysis screen — Title Gene HKDC1)</code>（1 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>论文标题基因 HKDC1 定向 P 值精确减 0.015000000000 + 公式列唯一硬编码覆盖</div>
+      <p class="ev-text">41467_2024_45712_MOESM4_ESM.xlsx :: Supplementary Fig. 1a 展示 56 个糖酵解基因 TCGA-LIHC 筛选数据：其余 55/56 个基因的 E 列 (-log10(P-value)) 全部为共享动态公式 =-LOG10(D_row)，且左右两表 P 值 (D 列与 J 列) 16 位小数逐字节一致（仅 R52 起因漏列 PYGL 顺移一行）。唯独第 26 行——正是本论文标题主角基因 HKDC1——出现双重定向篡改：① 左表 D26 = 0.0393153318970296 (-log10 = 1.405438054)，右表 J26 = 0.0243153318970296，两者精确相差 J26 - D26 = -0.0150000000000000 且 13 位小数尾 &#x27;3153318970296&#x27; 逐字节相同；② E26 是整个 56 行公式列中唯一被硬编码覆盖的单元格，填入静态常数 1.61411979806517 (= -log10(0.0243153318970296))，人为拔高 HKDC1 显著性纵坐标。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM4::Supplementary Fig. 1a!D26,E26,J26</code></div>
+        <div><strong>统计与确定性评估：</strong><code>Exact deterministic XML formula override + -0.0150000000000000 shift on the paper&#x27;s sole title gene (1/56)</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-A4 · L1</span>
+        <span class="journal-pill">EMBO Reports (2025)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s44319-025-00573-8" target="_blank">CDK1-mediated phosphorylation of LDHA fuels mitosis through LDHB-dependent lactate oxidation.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s44319-025-00573-8</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>40940446</code> / <code>PMC12550033</code></div>
+        <div><strong>归属角色:</strong> Corresponding Author (Ping Gao, SCUT / Guangzhou First People&#x27;s Hospital)</div>
+        <div><strong>受影响图板:</strong> <code>Fig. 1A; Fig. 2B; Fig. 2G (Live-cell Mitotic Duration tracking)</code>（3 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>未排序单细胞有丝分裂时长跨组/跨图整段精确复制(12格/10格) + 精确+33分钟恒定平移(11格)</div>
+      <p class="ev-text">跨 3 个独立活细胞延时显微追踪工作簿 (按 Cell # 1,2,3... 原始未排序采集, sorted=False, 3分钟帧间隔) 检出 3 段高统计显著性跨处理组/跨图整块复制：① Fig. 2B (LDHB KD + D-lactate, F75:F86) == Fig. 2G (LDHB KD, C199:C210): 连续 12 个未排序单细胞完全相同 [78, 72, 63, 102, 87, 75, 99, 102, 96, 93, 108, 93] (经验单次 p=1.17e-17, Bonferroni 校正 p=4.54e-13)；② Fig. 1A (LDHB KD, D15:D24) == Fig. 2B (LDHB KD + L-lactate, G56:G65): 连续 10 个未排序单细胞完全相同 [66, 84, 111, 84, 138, 66, 69, 45, 105, 99] (p=1.77e-15, Bonferroni p=3.44e-11)；③ Fig. 1A (LDHA KD, C54:C64) 精确 +33 min == Fig. 2B (LDHB KD + D-lactate, F173:F183): 连续 11 个未排序单细胞整体平移 +33 分钟 ([51,48,51,39,42,45,57,48,42,45,54] -&gt; [84,81,84,72,75,78,90,81,75,78,87], p=1.86e-14, Bonferroni p=1.23e-08)。（注：已人工核实排除 Fig. 2C SoNar 为良性 /1.003 归一化，零误报。）</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>Fig1A!D15:D24==Fig2B!G56:G65; Fig2B!F75:F86==Fig2G!C199:C210; Fig1A!C54:C64 +33 == Fig2B!F173:F183</code></div>
+        <div><strong>统计与确定性评估：</strong><code>Bonferroni-corrected p = 4.54e-13 (12-cell exact), 3.44e-11 (10-cell exact), 1.23e-08 (11-cell +33 min offset)</code></div>
+      </div>
+    </div>
+    
+
+  <h2>三、种子实验室 B（广州大学/中科院东北地理所 孔凡江·刘宝辉·芦思佳）— 3 篇核心 L1 + 2 篇 L2</h2>
+  
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-B1 · L1</span>
+        <span class="journal-pill">Nature Communications (2023)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-023-42608-5" target="_blank">PH13 improves soybean shade traits and enhances yield for high-density planting at high latitudes.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41467-023-42608-5</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>37884530</code> / <code>PMC10603158</code></div>
+        <div><strong>归属角色:</strong> Core Lab Corresponding Authors (Fanjiang Kong, Baohui Liu, Sijia Lu)</div>
+        <div><strong>受影响图板:</strong> <code>SFig. 17c (β-gal assay); SFig. 33g (Pods/plant) vs SFig. 33h (Grain yield) vs Fig. 5e (5 cm)</code>（1 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>种子B同款6-8位小数保尾首位手改(3/3重复) + 75/75全表单株产量冒充单株荚数(小数荚数) + 跨图微调</div>
+      <p class="ev-text">41467_2023_42608_MOESM13_ESM.xlsx (零公式) 检出两处独立 L1 实锤：① SFig. 17c (β-半乳糖苷酶活性, Miller units): BD+AD-GmCOP1b 组 (D3:D5) 全部 3/3 重复完全复制自 AD-GmCOP1b+BD 组 (C3:C5) 并手改前 1–2 位小数 (-0.10, +0.04, +0.03) 同时保留 6–8 位随机小数尾 (0.655457395-&gt;0.555457395, 0.441721288-&gt;0.481721288, 0.48446851-&gt;0.51446851; p&lt;1e-20)，与种子 B 论文 10.1038/s41467-021-25800-3 手法完全一致！另 AD+BD 组 B3:B5 为精确等差数列 (50/62.48, 51/62.48, 52/62.48)；② SFig. 33g (&#x27;Pods per plant&#x27;, 单株荚数理应为整数) 竟填入 3 位小数克重 (3.604, 2.435, 16.152, 10.001)，且 75/75 单元格 (TL1H3/phd-1/phd-2/JY202) 与 SFig. 33h (&#x27;Grain yield per plant&#x27;, 单株产量) 100% 逐格重合！同时 SFig. 33h 与 Fig. 5e (5 cm 密植) 对比，60 格中有 49 格 3 位小数完全一致，另 11 格出现微小人工改动 (如 5.123&lt;-&gt;5.032, 3.123&lt;-&gt;3, 2.147&lt;-&gt;2, 10.000&lt;-&gt;10.001, 16.012&lt;-&gt;16.152, 13.123&lt;-&gt;13, 8.902&lt;-&gt;8.9)。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM13::SFig. 17c!C3:D5; MOESM13::SFig. 33g!B3:E22 == SFig. 33h!B3:E22 vs Fig. 5e!N4:P23</code></div>
+        <div><strong>统计与确定性评估：</strong><code>p &lt; 1e-20 (3/3 replicates 6-8 dec tail match in SFig. 17c) + 75/75 non-integer yield-as-pods copy + 11 tweaked cells</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-B2 · L1</span>
+        <span class="journal-pill">Nature Communications (2024)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-024-50623-3" target="_blank">Subfunctionalisation and self-repression of duplicated E1 homologues finetunes soybean flowering.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41467-024-50623-3</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>39039090</code> / <code>PMC11263555</code></div>
+        <div><strong>归属角色:</strong> Core Lab Corresponding Authors (Fanjiang Kong, Baohui Liu, Sijia Lu)</div>
+        <div><strong>受影响图板:</strong> <code>Fig. 2e; SFig. 8e; SFig. 8f; SFig. 8g (ChIP-qPCR Ct raw matrices)</code>（1 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>整套 ChIP-qPCR Ct 矩阵跨不同靶基因启动子 100% 复制 (80/80格) + 同表内 P5(N)==ELF1B 16/16格精确复制</div>
+      <p class="ev-text">41467_2024_50623_MOESM10_ESM.xlsx (零公式) 检出整套 ChIP-qPCR 原始 Ct 矩阵跨图/表内复制：① 正文 Fig. 2e (对应 FT2a 启动子 ChIP-qPCR，表内 A1 标题误标 promoter of E1) 全部 80/80 个 IP+Input Ct 数值 (P1–P4 及 ELF1B) 与 SFig. 8e (promoter of E1，仅将 P4 改名为 P4(N)) 100% 逐字节相同，且与 SFig. 8f (明确标注 promoter of E1Lb，完全不同的靶基因启动子！) 前 80 格 100% 逐字节相同；② 更在 SFig. 8f 单张工作表内部，P5(N)-Wm82 (R11) 与 P5(N)-E1Lb-3xFLAG (R12) 全部 16/16 个 IP+Input Ct 数值竟与阴性内参基因 ELF1B-Wm82 (R13) 及 ELF1B-E1Lb-3xFLAG (R14) 100% 逐格复制 (29.59, 28.4, 28.17, 28.59, 18.74, 19.04, 18.93, 19.02 与 30.92, 30.21, 31.25, 30.21, 21.52, 21.65, 21.92, 22.03)；且 SFig. 8g 的 ELF1B 16 格亦原样复用同一组 Ct。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM10::Fig 2e!B3:I12 == SFig 8e!B3:I12 == SFig 8f!B3:I10; SFig 8f!B11:I12 == SFig 8f!B13:I14</code></div>
+        <div><strong>统计与确定性评估：</strong><code>Deterministic 80/80 cross-promoter Ct copy + 16/16 intra-sheet P5(N)==ELF1B exact copy (0 formulas)</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C17-B3 · L1</span>
+        <span class="journal-pill">Nature Communications (2022)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-022-34153-4" target="_blank">Natural variation of Dt2 determines branching in soybean.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41467-022-34153-4</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>36307423</code> / <code>PMC9616897</code></div>
+        <div><strong>归属角色:</strong> Core Lab Corresponding Authors (Fanjiang Kong, Baohui Liu, Sijia Lu)</div>
+        <div><strong>受影响图板:</strong> <code>Fig. 2g (Flowering time); SFig. 5c (Maturity data — all 5/5 genotypes)</code>（1 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>全部 5/5 基因型表型列内部整块自复制扩增样本量 + 独立敲除/过表达株系间 13格/9格精确复制</div>
+      <p class="ev-text">41467_2022_34153_MOESM7_ESM.xlsx 两张主/附图同时检出大规模基因型间复制与列内块粘贴扩样（与种子 B 21/21 基因型复制同构）：① SFig. 5c (成熟期天数, 全部 5/5 基因型均中招): 两个独立 CRISPR 敲除系 Dt2CR1 (D3:D15) 与 Dt2CR2 (E3:E15) 连续 13 株完全相同 [118,119,118,118,120,117,117,118,119,120,118,117,116]；野生型 DN50 末尾 10 株 (A24:A33) 100% 复制自前 10 株 (A3:A12: [112,112,99,108,108,112,108,112,103,105])；Dt2OE1 (B3:B11==B12:B20, 9株自复制)、Dt2OE2 (C3:C11==C12:C20, 9株自复制且等于 B5:B12)、Dt2CR1 (D9:D15==D16:D22, 7株自复制)、Dt2CR2 (E7:E14==E16:E23, 8株自复制)；② 主图 Fig. 2g (开花期天数): Dt2OE1 (B3:B11) == Dt2OE2 (C3:C11) 连续 9 株完全相同 [28,29,27,30,28,28,28,28,28]；Dt2CR1 (D3:D11) == Dt2CR2 (E4:E12) 错位 1 行连续 9 株完全相同 [39,41,40,40,41,40,39,38,42]。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM7::SFig 5c!A3:E33; MOESM7::Fig 2g!B3:E12</code></div>
+        <div><strong>统计与确定性评估：</strong><code>5/5 genotypes in SFig. 5c internally block-padded + 13-plant CRISPR copy + 2x 9-plant copies in main Fig. 2g</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <span class="badge badge-l2">C17-B4 · L2</span>
+        <span class="journal-pill">Nature Communications (2023)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-023-42991-z" target="_blank">Soybean reduced internode 1 determines internode length and improves grain yield at dense planting.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1038/s41467-023-42991-z</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>38040709</code> / <code>PMC10692089</code></div>
+        <div><strong>归属角色:</strong> Core Lab Corresponding Authors (Fanjiang Kong, Baohui Liu, Sijia Lu)</div>
+        <div><strong>受影响图板:</strong> <code>SFig. 1 vs SFig. 2 (rin1 10-plant phenotype comparison)</code>（1 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>同一批 10 株 rin1 突变体其余 6 项指标14位小数全同，唯独单株荚数 9/10 株被改写</div>
+      <p class="ev-text">41467_2023_42991_MOESM33_ESM.xlsx 中，SFig. 1 (HN35 vs rin1) 与 SFig. 2 (HH43 vs rin1) 的 10 株 rin1 数据 (R13:R22) 在株高、节数、节间长 (14位小数)、单株粒数、单株粒重 (4位小数)、百粒重 (10位小数) 共 6 项性状上 60/60 单元格完全一致，证明为同一批 10 株植株；但仅「单株荚数 (Pod numbers per plant)」一列有 9/10 株数值在两图间明显不一致 (100-&gt;105, 101-&gt;121, 102-&gt;103, 94-&gt;98, 95-&gt;123, 108-&gt;116, 102-&gt;104, 100-&gt;102, 98-&gt;134，仅第10株均为122)。（注：本论文 Fig 1d/5d/5e/SFig 9 的 1/13、1/17、1/19、1/21 循环小数尾已核实为株高/节数整数商，SFig 11e/13 的 Tubulin 为同批次内参，均已排除为良性；此处仅报 L2 跨图荚数篡改/矛盾。）</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>MOESM33::SFig 1!B13:H22 vs SFig 2!C13:I22</code></div>
+        <div><strong>统计与确定性评估：</strong><code>60/60 exact match across 6 traits vs 9/10 plants discordant in Pod numbers per plant alone</code></div>
+      </div>
+    </div>
+    
+
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <span class="badge badge-l2">C17-B5 · L2</span>
+        <span class="journal-pill">PLoS Genetics (2019)</span>
+        <span class="status-pill">UNRETRACTED (0 retractions, 0 errata)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1371/journal.pgen.1007993" target="_blank">Regulation of anthocyanin accumulation via MYB75/HAT1/TPL-mediated transcriptional repression.</a></h3>
+      <div class="meta-grid">
+        <div><strong>DOI:</strong> <code>10.1371/journal.pgen.1007993</code></div>
+        <div><strong>PMID / PMCID:</strong> <code>30883549</code> / <code>PMC6438577</code></div>
+        <div><strong>归属角色:</strong> Middle Co-author (Baohui Liu, GZU); Corresponding Authors: Dawei Zhang, Honghui Lin (Sichuan Univ)</div>
+        <div><strong>受影响图板:</strong> <code>Fig. 1B-F; Fig. 3B-E; Fig. 4B-E; Fig. 5D/F-I; Fig. 7B-D (qPCR Cq raw data)</code>（1 簿）</div>
+      </div>
+      <div class="anom-banner"><strong>造假手法：</strong>跨基因/跨图 qPCR 4格 Cq 精确复制(3组) + 3复孔微扰模板高频平移复用(809组仅312种模板)</div>
+      <p class="ev-text">pgen.1007993.s018.xlsx (共 809 组 qPCR 3复孔+均值 Cq，零公式，除 1 行外部链接) 检出：① 3 组跨完全不同基因与不同主图的 4 格 Cq 精确复制：Fig 1B-F DFR(Col-0 High light) == Fig 5D LDOX(Col-0 Control) [22.82, 22.84, 22.77, 22.81]；Fig 4B-E LDOX(Col-0 Control) == Fig 7B-D MYB75(35S:MYB75-HAT1N #9) [24.39, 24.31, 24.26, 24.32]；Fig 1B-F HAT1(High light 1.5h) == Fig 3B-E EGL3(+Vector) [25.36, 25.48, 25.63, 25.49]；② 极度高频的 3 复孔 Cq 差值模板恒定平移复用（例如差值 (+0.02, -0.05) 在全表出现 15 次，仅 Fig 1B-F 一表即跨 Actin 8/DFR/UF3GT 出现 5 次，如 17.33/17.35/17.28 +6.81 -&gt; 24.14/24.16/24.09, +5.49 -&gt; 22.82/22.84/22.77, +6.49 -&gt; 23.82/23.84/23.77；(-0.03,-0.03) 15次、(+0.03,-0.06) 14次、(+0.04,-0.01) 14次）。归属注记：广州大学刘宝辉为中间合作作者（第6/8），通讯作者为四川大学林宏辉/张大伟团队，按严格归属原则单列标注为 L2 合作线索。</p>
+      <div class="coord-box">
+        <div><strong>关键原始坐标：</strong><code>s018::Fig1B-F!J17:M17==Fig5D!M40:P40; Fig4B-E!J55:M55==Fig7B-D!J13:M13; Fig1B-F!T66:W66==Fig3B-E!H35:K35</code></div>
+        <div><strong>统计与确定性评估：</strong><code>3 exact 4-cell cross-gene/cross-figure Cq copies + 15x/15x/14x/14x jitter-template shifts across 809 triplets</code></div>
+      </div>
+    </div>
+    
+
+  <h2>四、Ring 3 依托学院清洁基线（Retraction Watch + PubMed 2016–2026）</h2>
+  <table>
+    <thead>
+      <tr><th>依托机构</th><th>RW 全校记录</th><th>RW 生科/医学</th><th>PubMed 全校</th><th>PubMed 生科院</th><th>PubMed 生科撤稿/声明</th><th>PubMed 生科勘误</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>中国科学技术大学生命科学与医学部 (USTC)</strong></td>
+        <td>101</td>
+        <td>25</td>
+        <td>38,270</td>
+        <td>10,567</td>
+        <td>19 (0.18%)</td>
+        <td>157 (1.49%)</td>
+      </tr>
+      <tr>
+        <td><strong>广州大学生命科学学院 (Guangzhou Univ)</strong></td>
+        <td>170</td>
+        <td>99</td>
+        <td>25,555</td>
+        <td>1,166</td>
+        <td>3 (0.26%)</td>
+        <td>12 (1.03%)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>五、零误报门禁：人工复核排除的典型自动化伪阳性日志</h2>
+  <table>
+    <thead><tr><th>实验室</th><th>目标论文与图板</th><th>自动化初筛信号</th><th>人工逐格核验排除原因</th></tr></thead>
+    <tbody><tr><td>Lab A</td><td><code>10.1038/s44319-025-00573-8 (Fig 2C SoNar)</code></td><td>5组±0.1五位保尾命中</td><td>经分母检测证实 157/159 格为 4位有效数 / 1.003 归一化（0.1003/1.003 = 0.1），剔除为良性（该文 L1 仅保留未排序单细胞有丝分裂时长 12/10/11 格实锤）。</td></tr>
+<tr><td>Lab A</td><td><code>10.1038/s41467-024-45712-2 (Fig 2n ΔCt)</code></td><td>10对两列小数尾重合</td><td>ΔCt(HKDC1-18S) 与 ΔCt(CD274-18S) 同行减去同一 3 复孔 18S 均值（产生 k/300 循环尾 .xx66666667），剔除为良性（该文 L1 仅保留 SFig 1a 标题基因 HKDC1 定向改 P 值与公式覆盖）。</td></tr>
+<tr><td>Lab A</td><td><code>10.1038/s41467-024-51882-w (Fig 6d vs SFig 5e)</code></td><td>28格 HIF-1α H-score 重合</td><td>同批肝癌临床样本队列 HIF-1α H-score 在主图与附图相关性分析中合理复用，判定 CLEAN。</td></tr>
+<tr><td>Lab A</td><td><code>10.1038/s41467-019-13485-8 (MOESM7 Seahorse)</code></td><td>ROW4 == ROW17 (Basal)</td><td>Seahorse 能量代谢标准算法定义 Basal 即加药前基础时间点行，质谱表为常规谱计数/肽段冗余，判定 CLEAN。</td></tr>
+<tr><td>Lab A</td><td><code>10.1038/s41419-021-04199-1 (MOESM3 Proteomics)</code></td><td>52组6位小数尾重合</td><td>质谱强度 ~5e8 以 float32 存储，尾数 .390625/.234375/.203125/.484375 全部为二进制分母 k/64 精度网格，判定 CLEAN。</td></tr>
+<tr><td>Lab A</td><td><code>10.1038/s41467-023-43988-4 (Fig 1e TCGA)</code></td><td>45格/17格整数重合</td><td>TCGA-LIHC 生存表合并列 days 依生死状态取 days_to_death 或 days_to_last_followup，判定 CLEAN。</td></tr>
+<tr><td>Lab A</td><td><code>10.1038/s41590-023-01719-3 / s41556-020-0510-3 / s44318-024-00201-6</code></td><td>膜片钳 EV 对照/PTEN 队列/GO富集重复</td><td>经核查为跨面板共享公共对照组、固定半径坐标轴 (4/3 步长) 或通路分析重复导出列，判定 CLEAN。</td></tr>
+<tr><td>Lab B</td><td><code>10.1038/s41467-023-42991-z (Fig 1d/5d/5e/SFig 9 &amp; SFig 11e/13)</code></td><td>多组6位小数尾 &amp; Tubulin 14格重合</td><td>节间长=株高/整数节数 (1/13, 1/17, 1/19, 1/21 循环尾)，Tubulin 为同批 cDNA 内参对照，均剔除为良性（该文仅保留 SFig 1 vs SFig 2 荚数 9/10 株矛盾为 L2）。</td></tr>
+<tr><td>Lab B</td><td><code>10.1038/s41467-023-42608-5 (SFig 24 光谱 &amp; MOESM5 MAF)</code></td><td>5对光谱尾 &amp; 3对 MAF 尾</td><td>SFig 24 为 360-780 nm 连续光谱仪读数；MOESM5 MAF 为 k/1080 样本量比值，均剔除为良性（该文 L1 仅保留 SFig 17c 与 SFig 33g/h/Fig 5e 实锤）。</td></tr>
+<tr><td>Lab B</td><td><code>10.1093/plcell/koae041 (Fig. S14)</code></td><td>10对列间精确重合</td><td>表头明确为 SPSS one-way ANOVA Duncan 齐性子集输出 (Subset for alpha=0.05: 1/2/3)，跨列重叠均值属统计软件标准格式，判定 CLEAN。</td></tr>
+<tr><td>Lab B</td><td><code>10.1038/s41467-025-63582-0 (Fig. 1g 100-seed weight)</code></td><td>63组2位小数平移</td><td>经核实两列均为升序排列 (colA_sorted=True, colB_sorted=True) 的密集 2 位小数百粒重，属排序碰撞，判定 CLEAN。</td></tr>
+<tr><td>Lab B</td><td><code>10.1007/s11032-023-01403-2 / pbi.14133 / pbi.70053 / pbi.70466 / 40392-w / 41824-3</code></td><td>Ka/Ks 分母、DESeq2 log2(n)、RNA-seq 大表碰撞、LC-MS 保留时间轴</td><td>核实为 Nei-Gojobori k/12 密码子位点分数、DESeq2 log2(整数) 尾数、3万行矩阵生日悖论 (ratio ~1.0x) 及固定色谱保留时间网格，全部判定 CLEAN。</td></tr>
+<tr><td>Lab B</td><td><code>跨论文 51 对窗口重合</code></td><td>4-float 窗口跨 DOI 命中</td><td>逐一核查表头全部为 RNA-seq p.adj / FDR 极小值四舍五入截断至 0.00000 碰撞，确认本簇零跨论文数据复制。</td></tr></tbody>
+  </table>
+
+  <h2>六、经核验 CLEAN 开源 Excel 论文诚实分母清单</h2>
+  <details>
+    <summary>展开查看：种子实验室 A CLEAN 开源 Excel 论文（18 篇）</summary>
+    <table><thead><tr><th>年份</th><th>期刊</th><th>DOI</th><th>Excel 簿数</th></tr></thead><tbody><tr><td>2026</td><td>EMBO reports</td><td><a href='https://doi.org/10.1038/s44319-026-00829-x' target='_blank'><code>10.1038/s44319-026-00829-x</code></a></td><td>29</td></tr>
+<tr><td>2026</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td><a href='https://doi.org/10.1073/pnas.2532309123' target='_blank'><code>10.1073/pnas.2532309123</code></a></td><td>2</td></tr>
+<tr><td>2025</td><td>Advanced science (Weinheim, Baden-Wurttemberg, Germany)</td><td><a href='https://doi.org/10.1002/advs.202416590' target='_blank'><code>10.1002/advs.202416590</code></a></td><td>7</td></tr>
+<tr><td>2025</td><td>Life science alliance</td><td><a href='https://doi.org/10.26508/lsa.202402978' target='_blank'><code>10.26508/lsa.202402978</code></a></td><td>2</td></tr>
+<tr><td>2025</td><td>Protein &amp; cell</td><td><a href='https://doi.org/10.1093/procel/pwae052' target='_blank'><code>10.1093/procel/pwae052</code></a></td><td>7</td></tr>
+<tr><td>2024</td><td>Cell discovery</td><td><a href='https://doi.org/10.1038/s41421-023-00634-z' target='_blank'><code>10.1038/s41421-023-00634-z</code></a></td><td>1</td></tr>
+<tr><td>2024</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-024-51882-w' target='_blank'><code>10.1038/s41467-024-51882-w</code></a></td><td>3</td></tr>
+<tr><td>2024</td><td>Nature immunology</td><td><a href='https://doi.org/10.1038/s41590-023-01719-3' target='_blank'><code>10.1038/s41590-023-01719-3</code></a></td><td>12</td></tr>
+<tr><td>2024</td><td>The EMBO journal</td><td><a href='https://doi.org/10.1038/s44318-024-00201-6' target='_blank'><code>10.1038/s44318-024-00201-6</code></a></td><td>4</td></tr>
+<tr><td>2023</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-023-37227-z' target='_blank'><code>10.1038/s41467-023-37227-z</code></a></td><td>4</td></tr>
+<tr><td>2023</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-023-43988-4' target='_blank'><code>10.1038/s41467-023-43988-4</code></a></td><td>1</td></tr>
+<tr><td>2022</td><td>Protein &amp; cell</td><td><a href='https://doi.org/10.1007/s13238-021-00846-7' target='_blank'><code>10.1007/s13238-021-00846-7</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>BMC biology</td><td><a href='https://doi.org/10.1186/s12915-021-01112-2' target='_blank'><code>10.1186/s12915-021-01112-2</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>Cell death &amp; disease</td><td><a href='https://doi.org/10.1038/s41419-021-04199-1' target='_blank'><code>10.1038/s41419-021-04199-1</code></a></td><td>4</td></tr>
+<tr><td>2020</td><td>Nature cell biology</td><td><a href='https://doi.org/10.1038/s41556-020-0510-3' target='_blank'><code>10.1038/s41556-020-0510-3</code></a></td><td>14</td></tr>
+<tr><td>2020</td><td>Nature metabolism</td><td><a href='https://doi.org/10.1038/s42255-020-0179-8' target='_blank'><code>10.1038/s42255-020-0179-8</code></a></td><td>1</td></tr>
+<tr><td>2019</td><td>Life science alliance</td><td><a href='https://doi.org/10.26508/lsa.201900413' target='_blank'><code>10.26508/lsa.201900413</code></a></td><td>5</td></tr>
+<tr><td>2019</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-019-13485-8' target='_blank'><code>10.1038/s41467-019-13485-8</code></a></td><td>3</td></tr></tbody></table>
+  </details>
+  <details>
+    <summary>展开查看：种子实验室 B CLEAN 开源 Excel 论文（56 篇）</summary>
+    <table><thead><tr><th>年份</th><th>期刊</th><th>DOI</th><th>Excel 簿数</th></tr></thead><tbody><tr><td>2026</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.70382' target='_blank'><code>10.1111/pbi.70382</code></a></td><td>11</td></tr>
+<tr><td>2026</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.70466' target='_blank'><code>10.1111/pbi.70466</code></a></td><td>11</td></tr>
+<tr><td>2025</td><td>BMC plant biology</td><td><a href='https://doi.org/10.1186/s12870-025-06312-4' target='_blank'><code>10.1186/s12870-025-06312-4</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2025.1554399' target='_blank'><code>10.3389/fpls.2025.1554399</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2025.1602756' target='_blank'><code>10.3389/fpls.2025.1602756</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>International journal of molecular sciences</td><td><a href='https://doi.org/10.3390/ijms26051882' target='_blank'><code>10.3390/ijms26051882</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>International journal of molecular sciences</td><td><a href='https://doi.org/10.3390/ijms26062588' target='_blank'><code>10.3390/ijms26062588</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>International journal of molecular sciences</td><td><a href='https://doi.org/10.3390/ijms26146689' target='_blank'><code>10.3390/ijms26146689</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-025-63582-0' target='_blank'><code>10.1038/s41467-025-63582-0</code></a></td><td>5</td></tr>
+<tr><td>2025</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.70053' target='_blank'><code>10.1111/pbi.70053</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.70092' target='_blank'><code>10.1111/pbi.70092</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.70142' target='_blank'><code>10.1111/pbi.70142</code></a></td><td>1</td></tr>
+<tr><td>2025</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td><a href='https://doi.org/10.1073/pnas.2508709122' target='_blank'><code>10.1073/pnas.2508709122</code></a></td><td>3</td></tr>
+<tr><td>2024</td><td>Biology</td><td><a href='https://doi.org/10.3390/biology13110868' target='_blank'><code>10.3390/biology13110868</code></a></td><td>1</td></tr>
+<tr><td>2024</td><td>Nature plants</td><td><a href='https://doi.org/10.1038/s41477-024-01696-x' target='_blank'><code>10.1038/s41477-024-01696-x</code></a></td><td>2</td></tr>
+<tr><td>2024</td><td>Nucleic acids research</td><td><a href='https://doi.org/10.1093/nar/gkad786' target='_blank'><code>10.1093/nar/gkad786</code></a></td><td>1</td></tr>
+<tr><td>2024</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.14409' target='_blank'><code>10.1111/pbi.14409</code></a></td><td>1</td></tr>
+<tr><td>2024</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td><a href='https://doi.org/10.1073/pnas.2321473121' target='_blank'><code>10.1073/pnas.2321473121</code></a></td><td>5</td></tr>
+<tr><td>2024</td><td>The Plant cell</td><td><a href='https://doi.org/10.1093/plcell/koae041' target='_blank'><code>10.1093/plcell/koae041</code></a></td><td>2</td></tr>
+<tr><td>2023</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2023.1150363' target='_blank'><code>10.3389/fpls.2023.1150363</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>International journal of molecular sciences</td><td><a href='https://doi.org/10.3390/ijms24087250' target='_blank'><code>10.3390/ijms24087250</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Molecular breeding : new strategies in plant improvement</td><td><a href='https://doi.org/10.1007/s11032-023-01380-6' target='_blank'><code>10.1007/s11032-023-01380-6</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Molecular breeding : new strategies in plant improvement</td><td><a href='https://doi.org/10.1007/s11032-022-01352-2' target='_blank'><code>10.1007/s11032-022-01352-2</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Molecular breeding : new strategies in plant improvement</td><td><a href='https://doi.org/10.1007/s11032-023-01403-2' target='_blank'><code>10.1007/s11032-023-01403-2</code></a></td><td>3</td></tr>
+<tr><td>2023</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-023-40392-w' target='_blank'><code>10.1038/s41467-023-40392-w</code></a></td><td>15</td></tr>
+<tr><td>2023</td><td>Nature communications</td><td><a href='https://doi.org/10.1038/s41467-023-41824-3' target='_blank'><code>10.1038/s41467-023-41824-3</code></a></td><td>3</td></tr>
+<tr><td>2023</td><td>Nature plants</td><td><a href='https://doi.org/10.1038/s41477-023-01350-y' target='_blank'><code>10.1038/s41477-023-01350-y</code></a></td><td>15</td></tr>
+<tr><td>2023</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.13975' target='_blank'><code>10.1111/pbi.13975</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.13996' target='_blank'><code>10.1111/pbi.13996</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.14133' target='_blank'><code>10.1111/pbi.14133</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.14171' target='_blank'><code>10.1111/pbi.14171</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td><a href='https://doi.org/10.1073/pnas.2210791120' target='_blank'><code>10.1073/pnas.2210791120</code></a></td><td>1</td></tr>
+<tr><td>2023</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td><a href='https://doi.org/10.1073/pnas.2212468120' target='_blank'><code>10.1073/pnas.2212468120</code></a></td><td>4</td></tr>
+<tr><td>2022</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2022.821647' target='_blank'><code>10.3389/fpls.2022.821647</code></a></td><td>5</td></tr>
+<tr><td>2022</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2022.987073' target='_blank'><code>10.3389/fpls.2022.987073</code></a></td><td>1</td></tr>
+<tr><td>2022</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.13682' target='_blank'><code>10.1111/pbi.13682</code></a></td><td>1</td></tr>
+<tr><td>2022</td><td>Plant biotechnology journal</td><td><a href='https://doi.org/10.1111/pbi.13791' target='_blank'><code>10.1111/pbi.13791</code></a></td><td>4</td></tr>
+<tr><td>2022</td><td>Plant physiology</td><td><a href='https://doi.org/10.1093/plphys/kiac092' target='_blank'><code>10.1093/plphys/kiac092</code></a></td><td>1</td></tr>
+<tr><td>2022</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td><a href='https://doi.org/10.1073/pnas.2208708119' target='_blank'><code>10.1073/pnas.2208708119</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>BMC plant biology</td><td><a href='https://doi.org/10.1186/s12870-021-03301-1' target='_blank'><code>10.1186/s12870-021-03301-1</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2021.649634' target='_blank'><code>10.3389/fpls.2021.649634</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>Molecular breeding : new strategies in plant improvement</td><td><a href='https://doi.org/10.1007/s11032-021-01224-1' target='_blank'><code>10.1007/s11032-021-01224-1</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>Molecular breeding : new strategies in plant improvement</td><td><a href='https://doi.org/10.1007/s11032-021-01237-w' target='_blank'><code>10.1007/s11032-021-01237-w</code></a></td><td>1</td></tr>
+<tr><td>2021</td><td>Molecular breeding : new strategies in plant improvement</td><td><a href='https://doi.org/10.1007/s11032-021-01235-y' target='_blank'><code>10.1007/s11032-021-01235-y</code></a></td><td>1</td></tr>
+<tr><td>2020</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2020.00272' target='_blank'><code>10.3389/fpls.2020.00272</code></a></td><td>1</td></tr>
+<tr><td>2020</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2020.00429' target='_blank'><code>10.3389/fpls.2020.00429</code></a></td><td>1</td></tr>
+<tr><td>2020</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2020.593999' target='_blank'><code>10.3389/fpls.2020.593999</code></a></td><td>1</td></tr>
+<tr><td>2019</td><td>BMC plant biology</td><td><a href='https://doi.org/10.1186/s12870-019-2117-z' target='_blank'><code>10.1186/s12870-019-2117-z</code></a></td><td>3</td></tr>
+<tr><td>2019</td><td>PloS one</td><td><a href='https://doi.org/10.1371/journal.pone.0226116' target='_blank'><code>10.1371/journal.pone.0226116</code></a></td><td>3</td></tr>
+<tr><td>2018</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2018.00995' target='_blank'><code>10.3389/fpls.2018.00995</code></a></td><td>1</td></tr>
+<tr><td>2018</td><td>Frontiers in plant science</td><td><a href='https://doi.org/10.3389/fpls.2018.01867' target='_blank'><code>10.3389/fpls.2018.01867</code></a></td><td>2</td></tr>
+<tr><td>2018</td><td>Nature genetics</td><td><a href='https://doi.org/10.1038/s41588-018-0229-2' target='_blank'><code>10.1038/s41588-018-0229-2</code></a></td><td>4</td></tr>
+<tr><td>2017</td><td>Genome biology</td><td><a href='https://doi.org/10.1186/s13059-017-1289-9' target='_blank'><code>10.1186/s13059-017-1289-9</code></a></td><td>10</td></tr>
+<tr><td>2017</td><td>Nature genetics</td><td><a href='https://doi.org/10.1038/ng.3819' target='_blank'><code>10.1038/ng.3819</code></a></td><td>12</td></tr>
+<tr><td>2017</td><td>PloS one</td><td><a href='https://doi.org/10.1371/journal.pone.0179554' target='_blank'><code>10.1371/journal.pone.0179554</code></a></td><td>2</td></tr>
+<tr><td>2016</td><td>PloS one</td><td><a href='https://doi.org/10.1371/journal.pone.0163012' target='_blank'><code>10.1371/journal.pone.0163012</code></a></td><td>5</td></tr></tbody></table>
+  </details>
+
+  <footer>Cluster C17 学术诚信集群扩展取证系统 · R2 只读复用 v1.1 excel_forensics.py + 定制保尾/位移引擎 · 逐格原始 XML 核验门禁</footer>
+</div>
+</body>
+</html>

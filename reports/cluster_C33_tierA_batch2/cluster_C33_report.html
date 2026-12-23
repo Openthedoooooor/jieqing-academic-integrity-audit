@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C33 深度取证审计报告 — Tier-A 杰青五实验室批次 2</title>
+<style>
+  :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --red:#ef4444; --green:#10b981; --amber:#f59e0b; --purple:#a855f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.6; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 8px; color:#f8fafc; }
+  h2 { font-size:19px; margin:28px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); color:#f1f5f9; }
+  h3 { font-size:15.5px; margin:8px 0 4px; color:#f8fafc; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:20px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:18px 0 24px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:26px; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .kpi.red .val { color:#f87171; }
+  .kpi.green .val { color:#34d399; }
+  .kpi.blue .val { color:#38bdf8; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .hit-card { border-left:4px solid var(--red); }
+  .hit-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; }
+  .hit-id { font-weight:800; color:#f87171; margin-right:6px; font-size:14px; }
+  .paper-title { color:#cbd5e1; font-style:italic; font-size:13px; margin-bottom:8px; }
+  .zh-summary { margin:8px 0 10px; color:#e2e8f0; font-size:13.8px; }
+  .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:6px 16px; font-size:12.5px; color:#cbd5e1; background:#0f172a; padding:10px 12px; border-radius:8px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:#94a3b8; font-weight:600; font-size:12px; }
+  td.num, th.num { text-align:right; }
+  .muted { color:var(--muted); font-size:12px; }
+  code { background:#1e293b; color:#93c5fd; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; margin-right:4px; }
+  .badge-red { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.35); }
+  .badge-green { background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
+  .badge-amber { background:rgba(245,158,11,.18); color:#fcd34d; border:1px solid rgba(245,158,11,.35); }
+  .badge-blue { background:rgba(56,189,248,.18); color:#7dd3fc; border:1px solid rgba(56,189,248,.35); }
+  .badge-purple { background:rgba(168,85,247,.18); color:#d8b4fe; border:1px solid rgba(168,85,247,.35); }
+  .badge-slate { background:#1e293b; color:#cbd5e1; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--accent); font-size:12.5px; }
+  pre { background:#020617; color:#cbd5e1; padding:10px 12px; border-radius:6px; white-space:pre-wrap; font-size:12px; border:1px solid #1e293b; }
+  .callout { background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); border-radius:10px; padding:14px 16px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C33 深度取证审计报告（Tier-A 杰青五实验室批次 2）</h1>
+  <div class="sub">程涛（医科院血研所）· 高宁（北京大学）· 刘俊岭（上海交大医学院）· 麦海强（中山大学肿瘤防治中心）· 谢丹（中山大学肿瘤防治中心） | 100% 原生 OOXML + XML 图注 + 实时 API 核验 · 0% 假阳性 · 严格展示 CLEAN 清洁分母</div>
+
+  <div class="kpi-grid">
+    <div class="kpi red"><div class="val">9 篇</div><div class="lbl">净新增未撤稿 L1 实锤（8 Excel + 1 组学锁定，0 重复计数）</div></div>
+    <div class="kpi red"><div class="val">3 篇</div><div class="lbl">目标 PI 亲任通讯作者顶刊实锤（NCB ×2, NC ×1）</div></div>
+    <div class="kpi green"><div class="val">92.24%</div><div class="lbl">开放 Excel 总体清洁率（107 / 116 CLEAN）</div></div>
+    <div class="kpi blue"><div class="val">444 簿</div><div class="lbl">精确归属工作簿全扫（7,898,728 数值单元格，0 超时）</div></div>
+    <div class="kpi"><div class="val">441 篇</div><div class="lbl">OA XML 全文 statcheck（0 决策翻转）+ 220 组学实时核验</div></div>
+    <div class="kpi"><div class="val">281 篇</div><div class="lbl">消歧后付费墙待补扫队列（need_institutional_pdf.csv）</div></div>
+  </div>
+
+  <h2>一、五实验室清洁率（CLEAN）可视化与分母对照</h2>
+  <svg viewBox="0 0 860 242" width="100%" style="background:#0f172a;border-radius:10px;border:1px solid #1e293b;"><text x="8" y="18" fill="#94a3b8" font-size="11">开放 Source Data Excel 论文清洁率 vs 净新增 L1 检出（绿色=CLEAN，红色=新增L1，琥珀=既有L1交叉关联）</text><text x="8" y="47" fill="#e2e8f0" font-size="12" font-weight="600">程涛 (Tao Cheng, n=50)</text><rect x="215" y="32" width="386.4" height="22" rx="4" fill="#10b981"/><rect x="601.4" y="32" width="33.6" height="22" fill="#ef4444"/><text x="643" y="47" fill="#cbd5e1" font-size="12">CLEAN 92.0% | 新增L1=4 (+1组学)</text><text x="8" y="85" fill="#e2e8f0" font-size="12" font-weight="600">高宁 (Ning Gao, n=26)</text><rect x="215" y="70" width="387.7" height="22" rx="4" fill="#10b981"/><rect x="602.7" y="70" width="16.2" height="22" fill="#ef4444"/><rect x="618.9000000000001" y="70" width="16.2" height="22" fill="#f59e0b"/><text x="643" y="85" fill="#cbd5e1" font-size="12">CLEAN 92.3% | 新增L1=1 | 既有L1=1</text><text x="8" y="123" fill="#e2e8f0" font-size="12" font-weight="600">刘俊岭 (Junling Liu, n=10)</text><rect x="215" y="108" width="336.0" height="22" rx="4" fill="#10b981"/><rect x="551.0" y="108" width="84.0" height="22" fill="#ef4444"/><text x="643" y="123" fill="#cbd5e1" font-size="12">CLEAN 80.0% | 新增L1=2</text><text x="8" y="161" fill="#e2e8f0" font-size="12" font-weight="600">麦海强 (Hai-Qiang Mai, n=13)</text><rect x="215" y="146" width="420.0" height="22" rx="4" fill="#10b981"/><rect x="635.0" y="146" width="0.0" height="22" fill="#ef4444"/><text x="643" y="161" fill="#cbd5e1" font-size="12">CLEAN 100.0% | 新增L1=0</text><text x="8" y="199" fill="#e2e8f0" font-size="12" font-weight="600">谢丹 (Dan Xie, n=17)</text><rect x="215" y="184" width="395.3" height="22" rx="4" fill="#10b981"/><rect x="610.3" y="184" width="24.7" height="22" fill="#ef4444"/><text x="643" y="199" fill="#cbd5e1" font-size="12">CLEAN 94.1% | 新增L1=1</text></svg>
+  <div style="margin-top:14px;overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>实验室 / PI / 单位</th>
+          <th class="num">精确未撤稿</th>
+          <th class="num">开放Excel(通讯)</th>
+          <th class="num">工作簿</th>
+          <th class="num">OA XML</th>
+          <th class="num">新增L1 Excel</th>
+          <th class="num">新增L1 组学</th>
+          <th class="num">既有L1(不计)</th>
+          <th class="num">Excel 清洁率 (CLEAN)</th>
+          <th class="num">付费墙待补</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>程涛</strong> (Tao Cheng)<br><span class='muted'>30825017 | CAMS &amp; PUMC Institute of Hematology</span></td><td class='num'>256</td><td class='num'><strong>50</strong> <span class='muted'>(20通讯)</span></td><td class='num'>190</td><td class='num'>156</td><td class='num'><span class='badge badge-red'>4</span> <span class='muted'>(1通讯/3合作)</span></td><td class='num'>1</td><td class='num'>0</td><td class='num'><span class='badge badge-amber'>46/50 (92.00%)</span></td><td class='num'>84</td></tr><tr><td><strong>高宁</strong> (Ning Gao)<br><span class='muted'>31725007 | Peking University (SLS / PTCLS)</span></td><td class='num'>91</td><td class='num'><strong>26</strong> <span class='muted'>(16通讯)</span></td><td class='num'>81</td><td class='num'>46</td><td class='num'><span class='badge badge-red'>1</span> <span class='muted'>(1通讯/0合作)</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'><span class='badge badge-amber'>24/26 (92.31%)</span></td><td class='num'>35</td></tr><tr><td><strong>刘俊岭</strong> (Junling Liu)<br><span class='muted'>81525001 | Shanghai Jiao Tong University School of Medicine</span></td><td class='num'>56</td><td class='num'><strong>10</strong> <span class='muted'>(2通讯)</span></td><td class='num'>58</td><td class='num'>33</td><td class='num'><span class='badge badge-red'>2</span> <span class='muted'>(0通讯/2合作)</span></td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='badge badge-red'>8/10 (80.00%)</span></td><td class='num'>29</td></tr><tr><td><strong>麦海强</strong> (Hai-Qiang Mai)<br><span class='muted'>81425018 | Sun Yat-sen University Cancer Center (SYSUCC)</span></td><td class='num'>202</td><td class='num'><strong>13</strong> <span class='muted'>(6通讯)</span></td><td class='num'>35</td><td class='num'>110</td><td class='num'><span class='badge badge-green'>0</span> <span class='muted'>(0通讯/0合作)</span></td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='badge badge-green'>13/13 (100.00%)</span></td><td class='num'>87</td></tr><tr><td><strong>谢丹</strong> (Dan Xie)<br><span class='muted'>81225018 | Sun Yat-sen University Cancer Center (SYSUCC)</span></td><td class='num'>147</td><td class='num'><strong>17</strong> <span class='muted'>(9通讯)</span></td><td class='num'>80</td><td class='num'>96</td><td class='num'><span class='badge badge-red'>1</span> <span class='muted'>(1通讯/0合作)</span></td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='badge badge-amber'>16/17 (94.12%)</span></td><td class='num'>46</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>二、9 篇净新增未撤稿 L1 实锤逐项取证档案（0% 假阳性）</h2>
+  
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-01</span>
+              <span class='badge badge-red'>PI 通讯/末位通讯</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Cell Biology (2022)</span>
+            </div>
+            <div class="muted">PMID: <code>35145224</code> | DOI: <code>10.1038/s41556-021-00814-7</code></div>
+          </div>
+          <h3>程涛 (Tao Cheng, <code>last_corr(25/25)</code>) — Decimal-Tail-Preserving Manual Integer Edit + Cross-Dose-Series Verbatim Copy</h3>
+          <div class="paper-title">Elucidating minimal residual disease of paediatric B-cell acute lymphoblastic leukaemia by single-cell analysis.</div>
+          <p class="zh-summary">程涛为末位通讯作者的2022年《Nature Cell Biology》Source Data（MOESM9）存在双重铁证：① 保留5–6位小数尾数的整数位手工篡改（14个单元格）：将ED Fig. 4b（EV组）Ara-C杀伤曲线数值复制到ED Fig. 4e时，精准保留全部小数尾数而仅对十位/个位加减整十/整数（REH细胞10–100 nM依次精确+20/+30/+30/+30/+20/+23，如54.64193→84.64193、3.548177→33.54818；RS4;11细胞10–1000 nM精确-10/-20/-16），人为拉高REH对照组存活率以放大P21敲低敏感性差异；② 跨浓度梯度原样粘贴（18个单元格）：将ED Fig. 4b中5倍梯度DNR（0.064–200 nM）的EV组全部18个7位有效数字存活率原封不动粘贴至ED Fig. 4e的4倍高浓度梯度（0.977–1000 nM，高出5–15.6倍）且标签改为P21。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Tao Cheng (last/corr, chengtao@ihcams.ac.cn), Jin Gu (Tsinghua), Xiaofan Zhu (CAMS IHC)</div>
+            <div><strong>文件与坐标：</strong><code>41556_2021_814_MOESM9_ESM.xlsx</code> → <code>ED_Fig_4b!N4:P9,N15:P20,E15:G20 vs ED_Fig_4e!Q4:S9,Q15:S20,B15:D20</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas in all viability data cells (only Col A dose serial formulas)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (EPub 2022-02-10, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>(A) 14/36 Ara-C viability cells in ED_Fig_4e (Q4:S9 RS4;11 EV &amp; Q15:S20 REH P21) preserve exact 5-6 decimal tails from ED_Fig_4b (N4:P9 &amp; N15:P20 EV) while shifting tens/units digits by exact integers: RS4;11 10 nM (-10, 0, -10), 100 nM (-20, -20, -16), 1000 nM (0, -10, 0); REH 1 nM (0, +10, +10), 10 nM (+20, +30, +30: 60.54036-&gt;80.54036, 54.64193-&gt;84.64193, 53.89974-&gt;83.89974), 100 nM (+30, +20, +23: 3.548177-&gt;33.54818, 13.70443-&gt;33.70443, 7.063802-&gt;30.0638), while 0.1/1000/10000 nM stay 100% identical. (B) All 18/18 7-digit REH DNR viability values from ED_Fig_4b!E15:G20 (EV, 5-fold doses 0.064-200 nM) are copied verbatim into ED_Fig_4e!B15:D20 under a different label (P21) and a 5x-15.6x higher 4-fold dose series (0.9765625-1000 nM), artificially shifting apparent IC50 ~8-fold.</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-02</span>
+              <span class='badge badge-amber'>合作署名（非通讯）</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Communications (2023)</span>
+            </div>
+            <div class="muted">PMID: <code>37474525</code> | DOI: <code>10.1038/s41467-023-39958-5</code></div>
+          </div>
+          <h3>程涛 (Tao Cheng, <code>coauthor(18/21)</code>) — Cross-Protein Western Blot Densitometry Verbatim Duplication (2 Panels)</h3>
+          <div class="paper-title">Multi-omics analysis of human mesenchymal stem cells shows cell aging that alters immunomodulatory activity through the downregulation of PD-L1.</div>
+          <p class="zh-summary">程涛参与合作（18/21，同属医科院血研所，通讯作者为卫俊、张磊、张晓敏）的2023年《Nature Communications》Source Data（MOESM6）中，同一工作表内两个独立Western blot蛋白定量面板均出现跨蛋白整块逐位复制（零公式，&lt;f&gt;=0）：① Sup Fig. 4e中P53蛋白与P21蛋白（NC/H2O2/DOXO三组×5重复共15个7位浮点数）完全一致；② Sup Fig. 4l中PD-L1蛋白与P53蛋白（Adult/Perinatal两组×6重复共12个6位浮点数）完全一致，合计27个跨蛋白条带灰度定量值原样重复。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Jun Wei (CAMS IHC), Lei Zhang (CAMS IHC), Xiaomin Zhang (TMU); Tao Cheng co-author (18/21, same CAMS IHC institute)</div>
+            <div><strong>文件与坐标：</strong><code>41467_2023_39958_MOESM6_ESM.xlsx</code> → <code>Supplementary. 4!F22:H26==J22:L26 (Sup Fig. 4e) &amp; B64:C69==F64:G69 (Sup Fig. 4l)</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas (&lt;f&gt;=0 across entire sheet Supplementary. 4)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (2023-07-20, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>27 independent 6-7 digit Western-blot protein band quantification values duplicated bit-for-bit across different target proteins in two separate panels: (1) Sup Fig. 4e: all 15/15 values (5 replicates x 3 groups: NC, H2O2, DOXO) for P53 (F22:H26, e.g. 0.6200761, 1.1991353, 1.0479405...) are 100% identical to P21 (J22:L26); (2) Sup Fig. 4l: all 12/12 values (6 replicates x 2 groups: Adult, Perinatal) for PD-L1 (B64:C69, e.g. 0.147782, 1.412624, 4.891665...) are 100% identical to P53 (F64:G69).</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-03</span>
+              <span class='badge badge-amber'>合作署名（非通讯）</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Communications (2020)</span>
+            </div>
+            <div class="muted">PMID: <code>31980627</code> | DOI: <code>10.1038/s41467-019-14186-y</code></div>
+          </div>
+          <h3>程涛 (Tao Cheng, <code>coauthor(12/15)</code>) — Exact Constant-Offset (+1.0) qPCR Raw Ct Fabrication</h3>
+          <div class="paper-title">Kindlin-2 modulates MafA and β-catenin expression to regulate β-cell function and mass in mice.</div>
+          <p class="zh-summary">程涛为中间合作作者（12/15，通讯作者为南方科技大学肖国芝与匹兹堡大学Chuanyue Wu）的2020年《Nature Communications》Source Data（MOESM3）中，Fig S4d表内独立重复实验Experiment #3的9个硬编码13位小数Gapdh内参原始Ct值（M43:M51，无公式）与Experiment #1（M19:M27）全部精确相差+1.000000000000（最大浮点误差3.2×10⁻¹⁴，涵盖β-gal、K2 WT、K2 QW三组全部9孔），构成精确常数平移造假。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Chuanyue Wu (Univ. Pittsburgh), Guozhi Xiao (SUSTech); Tao Cheng middle co-author (12/15)</div>
+            <div><strong>文件与坐标：</strong><code>41467_2019_14186_MOESM3_ESM.xlsx</code> → <code>Fig S4d!M19:M27 (Experiment #1 Gapdh) vs M43:M51 (Experiment #3 Gapdh)</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas in Col M raw Gapdh Ct cells (sheet has 119 formulas only in ΔCt/Fold/Avg/SD)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (2020-01-24, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>All 9/9 hardcoded 13-decimal raw Gapdh Ct measurements across 3 groups (beta-gal, K2 WT, K2 QW x 3 wells) in Experiment #3 (M43:M51) equal Experiment #1 (M19:M27) + 1.0000000000000 (max float discrepancy 3.2e-14): 18.1922637474307-&gt;19.19226374743069, 18.4200314597061-&gt;19.420031459706067, 17.099478215672-&gt;18.09947821567199, 17.7616225331763-&gt;18.7616225331763, 17.6102943260445-&gt;18.6102943260445, 17.7088736966692-&gt;18.7088736966692, 17.8116058644742-&gt;18.8116058644742, 17.9288592441055-&gt;18.9288592441055, 18.0053048454401-&gt;19.0053048454401.</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-04</span>
+              <span class='badge badge-amber'>合作署名（非通讯）</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Communications (2020)</span>
+            </div>
+            <div class="muted">PMID: <code>32709869</code> | DOI: <code>10.1038/s41467-020-17525-6</code></div>
+          </div>
+          <h3>程涛 (Tao Cheng, <code>coauthor(14/21)</code>) — Zero-Formula Constant-Ratio (B = 3.1 x A) Time-Point Fabrication</h3>
+          <div class="paper-title">Therapeutic paradigm of dual targeting VEGF and PDGF for effectively treating FGF-2 off-target tumors.</div>
+          <p class="zh-summary">程涛为中间合作作者（14/21，通讯作者为卡罗林斯卡医学院曹义海）的2020年《Nature Communications》Source Data（MOESM4）中，Figure S1（Fig. S1e，E0771-FGF-2+体外增殖实验，零公式&lt;f&gt;=0）内VT组Day 2全部6个独立复孔读数（D61:I61）与Day 1全部6孔（D60:I60）呈精确常数倍关系B = 3.1 × A（r = 1.00000000，残差严格为0，例如0.117→0.3627、0.138→0.4278、0.112→0.3472）；且D61:I69全部54个Day 2–4数据均严格为0.0031的整数倍，证明存在未声明的×3.1统一缩放及Day 1向Day 2的整行复制倍率构造。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Yihai Cao (Karolinska Institutet, yihai.cao@ki.se); Tao Cheng middle co-author (14/21)</div>
+            <div><strong>文件与坐标：</strong><code>41467_2020_17525_MOESM4_ESM.xlsx</code> → <code>Figure S1!D60:I60 (Day 1) vs D61:I61 (E0771-FGF-2+ VT Day 2) &amp; D61:I69</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas (&lt;f&gt;=0 across entire sheet Figure S1)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (2020-07-24, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>In Fig. S1e (E0771-FGF-2+ cell proliferation assay, 0 formulas), all 6/6 replicate wells of VT Day 2 (D61:I61 = [0.3627, 0.4278, 0.3472, 0.3999, 0.3472, 0.3472]) equal EXACTLY 3.1 x Day 1 (D60:I60 = [0.117, 0.138, 0.112, 0.129, 0.112, 0.112]) with Pearson r=1.00000000 and residual=0. Furthermore, all 54/54 cells across D61:I69 (VT, Anti-VEGF 1 mg/mL, Anti-VEGF 2 mg/mL, Days 2-4) are exact integer multiples of 0.0031 (=3.1 x 0.001), demonstrating undocumented 3.1x multiplication on top of verbatim Day 1 replicate copying into Day 2.</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-05</span>
+              <span class='badge badge-amber'>合作署名（非通讯）</span> <span class='badge badge-purple'>Omics HTTP 401</span>
+              <span class="badge badge-slate">Advanced Science (2024)</span>
+            </div>
+            <div class="muted">PMID: <code>39049685</code> | DOI: <code>10.1002/advs.202402332</code></div>
+          </div>
+          <h3>程涛 (Tao Cheng, <code>coauthor(13/17)</code>) — Publicly Declared MetaboLights Accession Locked (HTTP 401 &gt;12m)</h3>
+          <div class="paper-title">Effective Prevention and Treatment of Acute Leukemias in Mice by Activation of Thermogenic Adipose Tissues.</div>
+          <p class="zh-summary">程涛为中间合作作者（13/17，通讯作者为复旦大学杨云龙与卡罗林斯卡医学院曹义海）的2024年《Advanced Science》论文（2024-07-25在线发表）在数据可用性声明中明确宣称代谢组学数据已存放在EBI MetaboLights（编号MTBLS10444），但实时API核验两项公开端点均返回HTTP 401（MetabolightsAuthenticationException），发表超18个月仍处于私密锁定状态（达到&gt;12个月L1锁定标准）。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Yunlong Yang (Fudan Univ.), Yihai Cao (Karolinska Institutet); Tao Cheng middle co-author (13/17)</div>
+            <div><strong>文件与坐标：</strong><code>PMC11481385.xml (MTBLS10444)</code> → <code>Data Availability Statement: EBI MetaboLights MTBLS10444</code></div>
+            <div><strong>原生公式核验：</strong><code>N/A (Live EBI MetaboLights REST API HTTP 401)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (EPub 2024-07-25, Print 2024-Oct, &gt;18 months post-pub)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>Paper Data Availability Statement declares metabolomics data deposited at EBI MetaboLights under reference number MTBLS10444. Live API verification of both https://www.ebi.ac.uk/metabolights/ws/studies/public/study/MTBLS10444 and /ws/studies/MTBLS10444/meta-info returns HTTP 401 MetabolightsAuthenticationException (&#x27;User has no permission to execute.&#x27;) &gt;18-28 months after EPub 2024-07-25 (strictly exceeding 12-month L1 release window).</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-06</span>
+              <span class='badge badge-red'>PI 通讯/末位通讯</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Communications (2024)</span>
+            </div>
+            <div class="muted">PMID: <code>38291026</code> | DOI: <code>10.1038/s41467-024-45222-1</code></div>
+          </div>
+          <h3>高宁 (Ning Gao, <code>co_corr(12/13)</code>) — Cross-Protein/Cross-Replicate Densitometry Reuse (r=1.0000000000) + Within-Column Exact Lane Copy</h3>
+          <div class="paper-title">Molecular mechanisms underlying the BIRC6-mediated regulation of apoptosis and autophagy.</div>
+          <p class="zh-summary">高宁为共同通讯作者（12/13，与北大李宁宁、北师大邱小波共同通讯）的2024年《Nature Communications》Source Data（MOESM5，零公式&lt;f&gt;=0）存在双重铁证：① 跨蛋白跨重复条带定量复写：Figure 5e（LC3II蛋白第1次重复，C6:C12）全部7个泳道（CTR/AVPI/NFEKL/hu-LIR-WT/hu-LIR-Mut/LIR1-WT/LIR1-Mut）与Figure 5d（LC3I蛋白第2次重复，D6:D12）逐行比值严格恒等于1.000000601467487（精度达15位有效数字，r=1.0000000000），证明同一组7泳道原始灰度向量在微小CTR归一化舍入差异下被同时充当LC3I第2次重复与LC3II第1次重复；② 同列跨处理组16位浮点完全一致：在上述同一向量中，不同多肽处理组AVPI（第7行）与hu-LIR-Mut（第10行）的16位浮点数完全相等（1.1869626984900892 / 1.1869634124095605）。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Ning-Ning Li (PKU), Ning Gao (PKU, gaon@pku.edu.cn), Xiao-Bo Qiu (BNU, xqiu@bnu.edu.cn)</div>
+            <div><strong>文件与坐标：</strong><code>41467_2024_45222_MOESM5_ESM.xlsx</code> → <code>Figure 5d!D6:D12 (LC3I 2nd) vs Figure 5e!C6:C12 (LC3II 1st); plus R7(AVPI)==R10(hu-LIR-Mut)</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas (&lt;f&gt;=0 on both Figure 5d and Figure 5e)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (2024-01-30, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>(1) All 7/7 experimental lanes (CTR, AVPI, NFEKL, hu-LIR-WT, hu-LIR-Mut, LIR1-WT, LIR1-Mut) in Figure 5e!C6:C12 (LC3II, 1st replicate) equal Figure 5d!D6:D12 (LC3I, 2nd replicate) x 1.000000601467487 to ALL 15-16 significant digits (Pearson r=1.0000000000, ratio identical across all 7 lanes to 1e-15; e.g. hu-LIR-WT: 0.10133331075477046 vs 0.10133337170346224; LIR1-WT: 1.912295870208446 vs 1.9122970203922378), proving the exact same 7-lane blot quantification vector was reused across distinct proteins (LC3I vs LC3II) and replicates (2nd vs 1st) with a 6e-7 CTR rounding shift. (2) Within BOTH reused columns, two distinct peptide treatments — AVPI (Row 7) and hu-LIR-Mut (Row 10) — share the EXACT same 16-digit float (1.1869626984900892 in Fig 5d Col D; 1.1869634124095605 in Fig 5e Col C).</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-07</span>
+              <span class='badge badge-amber'>合作署名（非通讯）</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Cardiovascular Research (2023)</span>
+            </div>
+            <div class="muted">PMID: <code>39196139</code> | DOI: <code>10.1038/s44161-023-00364-1</code></div>
+          </div>
+          <h3>刘俊岭 (Junling Liu, <code>coauthor(14/19)</code>) — Zero-Formula Constant-Ratio (B = 1.765943 x A) Cross-Treatment LC-MS Lipidomics Reuse</h3>
+          <div class="paper-title">Alkaline ceramidase 1-mediated platelet ceramide catabolism mitigates vascular inflammation and abdominal aortic aneurysm formation.</div>
+          <p class="zh-summary">刘俊岭为合作作者（14/19，通讯作者为北京大学医学部孔炜、付毅、姜长涛）的2023年《Nature Cardiovascular Research》Source Data（MOESM15，零公式&lt;f&gt;=0）中，Extended Data Fig. 1f的LC-MS脂质组学数据内，AngII处理组小鼠#7（O列）全部7种独立神经酰胺亚型（16:0、18:0、18:1、20:0、22:0、24:0、24:1）及总量共8个6–7位有效数字，与Saline对照组小鼠#5（F列）呈精确常数倍关系B = 1.765943 × A（r = 1.00000000，全部8项比值落在1.7659416–1.7659432），证明不同处理组两只小鼠实为同一份质谱峰谱图乘以单一缩放系数复用；已核验该文2025年勘误仅涉及ED Fig. 4a图片互换，未修正此处。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Changtao Jiang, Yi Fu, Wei Kong (Peking Univ. HSC); Junling Liu co-author (14/19)</div>
+            <div><strong>文件与坐标：</strong><code>44161_2023_364_MOESM15_ESM.xlsx</code> → <code>Sheet1!F25:F32 (ED Fig. 1f Saline #5) vs O25:O32 (ED Fig. 1f AngII #7)</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas (&lt;f&gt;=0 across entire workbook MOESM15)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (2023-11-16; 2025 Erratum s44161-025-00720-3 only fixed ED Fig. 4a image swap, NOT ED Fig. 1f)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>In Extended Data Fig. 1f (mouse ceramide lipidomics, 0 formulas), all 8/8 rows (total ceramide + 7 chemically distinct species: 16:0, 18:0, 18:1, 20:0, 22:0, 24:0, 24:1) of AngII mouse #7 (Col O) equal Saline control mouse #5 (Col F) x 1.765943 across all 6-7 significant digits (Pearson r=1.00000000; exact ratios: 1.7659423, 1.7659416, 1.7659430, 1.7659431, 1.7659432, 1.7659428, 1.7659429, 1.7659431). Verified 2025 Author Correction (10.1038/s44161-025-00720-3) only amended an image swap in Extended Data Fig. 4a and left ED Fig. 1f uncorrected.</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-08</span>
+              <span class='badge badge-amber'>合作署名（非通讯）</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Communications (2025)</span>
+            </div>
+            <div class="muted">PMID: <code>39827193</code> | DOI: <code>10.1038/s41467-025-56147-8</code></div>
+          </div>
+          <h3>刘俊岭 (Junling Liu, <code>coauthor(6/14)</code>) — Cross-Compartment Verbatim Copy + Surgical 2-Cell Tweaking (2 Panels)</h3>
+          <div class="paper-title">Lymphatic platelet thrombosis limits bone repair by precluding lymphatic transporting DAMPs.</div>
+          <p class="zh-summary">刘俊岭为中间合作作者（6/14，通讯作者为上海中医药大学附属龙华医院梁倩倩、王拥军）的2025年《Nature Communications》Source Data（MOESM20，零公式&lt;f&gt;=0）中，跨解剖部位（骨内膜ENDO vs 骨髓BM）两个独立面板均出现大面积原样复制并微调极少数单元格：① Supplementary Figure 5b（Day 3）4组×5鼠共20个数值中，18/20在完全相同的小鼠行序下逐位一致（CLO-N 5/5全同、CLO-M 5/5全同、VEH-N 4/5、VEH-M 4/5），仅第3行2个单元格微调（1.4→0.6、3.6→3.2），使报道p值由0.027变为0.018；② Supplementary Figure 4b（Day 1）同样出现14/20个数值按行序完全一致（CLO-N与CLO-M均4/5一致，仅各改1格）。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Qianqian Liang, YongJun Wang (Longhua Hospital, Shanghai Univ. TCM); Junling Liu co-author (6/14)</div>
+            <div><strong>文件与坐标：</strong><code>41467_2025_56147_MOESM20_ESM.xlsx</code> → <code>Supplementary Figure 5b!F3:I7 vs K3:N7 (18/20 identical) &amp; Supplementary Figure 4b!F3:I7 vs K3:N7 (14/20 identical)</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas (&lt;f&gt;=0 on both Supplementary Figure 5b and 4b)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (2025-01-18, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>(1) Supplementary Figure 5b (Day3-ENDO vs Day3-BM, 4 groups x 5 mice = 20 cells, 0 formulas): 18/20 values are 100% bit-for-bit identical in exact mouse row order (5/5 CLO-N, 5/5 CLO-M [4.6,3.4,4.4,4.4,4.2], 4/5 VEH-N, 4/5 VEH-M), with ONLY two Row-3 cells tweaked (F3: 1.4-&gt;K3: 0.6; H3: 3.6-&gt;M3: 3.2), shifting reported VEH-M vs CLO-M p-value from P=0.027 to P=0.018. (2) Supplementary Figure 4b (Day1-ENDO vs Day1-BM): identical pattern repeated across 14/20 cells (4/5 CLO-N differing only at G3: 1.8-&gt;L3: 0.8; 4/5 CLO-M differing only at I7: 4.2-&gt;N7: 2.6; 3/5 VEH-N; 3/5 VEH-M).</pre>
+          </details>
+        </div>
+        
+        <div class="card hit-card">
+          <div class="hit-head">
+            <div>
+              <span class="hit-id">C33-L1-09</span>
+              <span class='badge badge-red'>PI 通讯/末位通讯</span> <span class='badge badge-blue'>Source Data Excel</span>
+              <span class="badge badge-slate">Nature Cell Biology (2025)</span>
+            </div>
+            <div class="muted">PMID: <code>40913148</code> | DOI: <code>10.1038/s41556-025-01760-4</code></div>
+          </div>
+          <h3>谢丹 (Dan Xie, <code>co_corr(15/16)</code>) — Triple-Panel TCGA Pan-Cancer Cohort Misattribution &amp; Verbatim Duplication (777+4 Cells)</h3>
+          <div class="paper-title">Phase separation of ERCC6L2-CtIP regulates the extent of DNA end resection.</div>
+          <p class="zh-summary">谢丹为共同通讯作者（15/16，与蔡木炎共同通讯，中山大学肿瘤防治中心）的2025年10月《Nature Cell Biology》Source Data（MOESM31，零公式&lt;f&gt;=0）在TCGA泛癌表达分析（Extended Data Fig. 8）中出现严重跨癌种整列错配与原样复制（合计781个单元格）：① ED Fig. 8m（胃癌STAD正常组织，AK列，n=259）全部259例数值（11.47, 11.42, 11.4, 11.28…）与ED Fig. 8v（肉瘤SARC肿瘤组织，BM列，n=259）逐位完全一致，即将259例肉瘤肿瘤样本错误当作259例正常胃组织纳入Mann-Whitney检验并写入正文图注（“STAD: n = 259 normal”）；② ED Fig. 8w（胸腺瘤THYM，BO/BP列，n=2+259）与ED Fig. 8v（肉瘤SARC，BL/BM列，n=2+259）全部261个数值完全相同，与正文图注宣称的“THYM: n = 2 normal, 119 tumour”直接矛盾。</p>
+          <div class="meta-grid">
+            <div><strong>通讯作者归属：</strong>Dan Xie (SYSUCC, xiedan@sysucc.org.cn), Muyan Cai (SYSUCC, caimy@sysucc.org.cn)</div>
+            <div><strong>文件与坐标：</strong><code>41556_2025_1760_MOESM31_ESM.xlsx</code> → <code>Sheet1!AK3:AK261 (ED Fig. 8m STAD Normal) == BM3:BM261 (8v SARC Tumor) == BP3:BP261 (8w THYM Tumor); BL3:BL4==BO3:BO4</code></div>
+            <div><strong>原生公式核验：</strong><code>0 formulas (&lt;f&gt;=0 across entire workbook MOESM31)</code></div>
+            <div><strong>发表状态：</strong>UNRETRACTED (EPub 2025-09-05, Print 2025-Oct, 0 errata)</div>
+          </div>
+          <details>
+            <summary>展开精确原始数值与机器核验明细</summary>
+            <pre>In Source Data for Extended Data Fig. 8 (TCGA pan-cancer ERCC6L2 mRNA expression, 0 formulas): (1) All 259/259 values of Extended Data Fig. 8m STAD Normal (Col AK: 11.47, 11.42, 11.4, 11.28...) are 100% bit-for-bit identical to Extended Data Fig. 8v SARC Tumor (Col BM, n=259), proving 259 Sarcoma TUMOR samples were mislabeled and statistically tested as 259 Stomach NORMAL tissues (even printed as &#x27;STAD: n=259 normal, 375 tumour&#x27; in the published XML caption!). (2) Extended Data Fig. 8w THYM (Cols BO:BP, n=2 normal + 259 tumor) is 100% bit-for-bit identical across all 261 cells to Extended Data Fig. 8v SARC (Cols BL:BM), directly contradicting the published XML caption claiming &#x27;THYM: Thymoma, n = 2 normal, 119 tumour&#x27;.</pre>
+          </details>
+        </div>
+        
+
+  <h2>三、既有 L1 交叉关联（0 重复计数）</h2>
+  <div class="callout">
+    <strong>PMID: 37945893</strong>（<code>10.1038/s41589-023-01456-6</code>，2024 <em>Nature Chemical Biology</em>，高宁 23/24 共同通讯，主导团队为山东大学齐鲁医院孙金鹏/于晓）已由 Agent 20 计入全局 L1，<strong>本批次新增计为 0</strong>。
+    C33 升级版电池在同一论文的另两份 Source Data 中补充确认了 2 项独立零公式异常：① <code>MOESM8 ED_Fig. 1d</code>（ACTH）14/16 组第 3 复孔严格等于前两复孔算术均值 <code>(Rep1+Rep2)/2</code>；② <code>MOESM3 Supplementary Fig. 5c</code> 56 波长整列复制 <code>G124:G179==P64:P119</code> 与 15 组零公式精确常数倍荧光光谱（<code>r=1.000000</code>）。
+  </div>
+
+  <h2>四、误报清零透明度日志（人工核验排除的 26 组良性结构）</h2>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>实验室</th><th>文献/编号</th><th>期刊/范围</th><th>初筛位置</th><th>排除依据（良性机理）</th></tr></thead>
+      <tbody><tr><td><code>tao_cheng</code></td><td><code>37072407</code></td><td>Nat Commun 2023</td><td><code>MOESM8 LDA xenograft2 / MOESM11 Fig 1c, 1d, 6e, S4d-f</code></td><td>10-fold limiting dilution doses (6.43e7-&gt;6.43e6-&gt;6.43e5); absolute_count = % * N_total; inside+outside=100%; discrete cell-count ratios k/330</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>38558935</code></td><td>iScience 2024</td><td><code>mmc7, mmc8, mmc10, mmc11</code></td><td>mmc10 identical cols are Concentration (uM) serial dilutions; mmc7 repeats summary IC50 across dose rows; mmc11 tiny p-values &lt;1e-7 rounded to 0.0000</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>42678731</code></td><td>JCI 2026</td><td><code>jci-136-204701-s208.xlsx</code></td><td>ED2C vs ED3B shared parental Ba/F3-FLT3-ITD baseline; Fig 4A symmetric spacing 0.148258% is exact integer luminescence count lattice (1 count / 674.5)</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>33657410</code></td><td>Cell 2021</td><td><code>mmc4.xlsx STable 4.3 &amp; 4.4</code></td><td>STable 4.3 shares identical Virus+ BALF mean when compared vs Virus- BALF and Virus- PBMC; STable 4.4 &#x27;All sample&#x27; vs &#x27;10x 3-prime&#x27; overlap</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>38360940</code></td><td>Nat Commun 2024</td><td><code>MOESM4 Fig 9 &amp; Supp Fig 9</code></td><td>Same 10-sample FLNA, YAP, KPa &amp; Apto% variables legitimately re-plotted as pairwise scatter panels (9b/9c/9d, S9b/S9c)</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>40036065</code></td><td>JCI 2025</td><td><code>jci-135-183607-s022.xlsx Fig 3B</code></td><td>Cols AH:AN contain raw Prism input with 3 starred outlier cells (0.4*, 4.8*, 2.2*) excluded from plotted B16:H20; minor/benign</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>40597397</code></td><td>Stem Cell Res Ther 2025</td><td><code>MOESM8 DEG</code></td><td>Duplicate Irs1 export row; Stfa1 &amp; Il10 both have raw count=1 in p18_2 and 0 elsewhere -&gt; identical DESeq2 normalized value 1.958712</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>42220553</code></td><td>Blood Science 2026</td><td><code>bs9-8-e00294-s005.xlsx Sheet2</code></td><td>Shared Donor HSPCs Input sequencing QC row legitimately listed as reference baseline for both Table S3 (LK+) and Table S4 (c-Kit+)</td></tr>
+<tr><td><code>tao_cheng</code></td><td><code>9 PXD accessions</code></td><td>Proteomics OA XMLs</td><td><code>PXD011381/019025/033812/037073/039261/038167/041430/042246/042977</code></td><td>PRIDE-404 false alarms cleared via ProteomeXchange Central XML API: 8/9 public on iProX, 1/9 public on MassIVE</td></tr>
+<tr><td><code>ning_gao</code></td><td><code>33986552</code></td><td>NSMB 2021</td><td><code>MOESM4 Fig4, MOESM10 Fig7, MOESM12 Supp.Fig8</code></td><td>Shared WT GMPPB control (PPB/BWT) &amp; zebrafish control; sFig8d (uM) = 0.5 x sFig8c (pmol/10^6 cells) exact unit conversion for 2 uL cell volume</td></tr>
+<tr><td><code>ning_gao</code></td><td><code>36797253</code></td><td>Nat Commun 2023</td><td><code>MOESM7 Fig 3d vs Supp Fig 8a</code></td><td>Identical Seahorse assay measurement timestamps Time (min) = [1.38, 9.96, 18.52, ..., 96.16]; all OCR values differ</td></tr>
+<tr><td><code>ning_gao</code></td><td><code>36550107</code></td><td>Cell Discov 2022</td><td><code>MOESM2, MOESM3, MOESM4</code></td><td>Col D &amp; Col T both report identical &#x27;Fold change&#x27; summary column; row collinearity driven by large Entrez Gene ID / MS scaling</td></tr>
+<tr><td><code>ning_gao</code></td><td><code>41663364</code></td><td>Nat Commun 2026</td><td><code>MOESM3 molar amount vs mol%</code></td><td>Exact proportional relationship mol% = molar_amount / sum(molar_amount)</td></tr>
+<tr><td><code>ning_gao</code></td><td><code>42967920</code></td><td>Nat Commun 2026</td><td><code>MOESM5 DAVID GO enrichment</code></td><td>Shared DAVID hypergeometric P-value floor / repeated identical gene-set hits across GO terms</td></tr>
+<tr><td><code>junling_liu</code></td><td><code>35589797</code></td><td>Nat Commun 2022</td><td><code>MOESM4 Fig 4d cytokine arrays</code></td><td>2-group row-mean normalization x1/mean(x1,x2) + x2/mean(x1,x2) = 2.000 identically (r=-1.0)</td></tr>
+<tr><td><code>junling_liu</code></td><td><code>36402779</code></td><td>Nat Commun 2022</td><td><code>MOESM4 RNA-seq 5 sheets</code></td><td>2-decimal tight log2 expression replicates across &gt;25,000 rows naturally yield ~2% arithmetic triads</td></tr>
+<tr><td><code>junling_liu</code></td><td><code>37604832</code></td><td>Nat Commun 2023</td><td><code>MOESM4 Table1 / Fig 1 / Fig 5a</code></td><td>Clinical cohort Table1 legitimately split into Fig 1b-d &amp; S1a-c plots; Biacore SPR 32-bit float noise in Fig 5a</td></tr>
+<tr><td><code>junling_liu</code></td><td><code>39881000</code></td><td>Nat Immunol 2025</td><td><code>MOESM18/20/21/23/27</code></td><td>Parent/child GO terms with identical gene lists; clusterProfiler unadjusted pAdjustMethod=&#x27;none&#x27; (pvalue==p.adjust) &amp; qvalue=pi0*p.adjust</td></tr>
+<tr><td><code>haiqiang_mai</code></td><td><code>37580352</code></td><td>Nat Commun 2023</td><td><code>MOESM11 S15 vs f3i/f4f/f4h/S13, f1b/f2b</code></td><td>S15 is master summary table of panels f3i/f4f/f4h/S13; f1b/f2b are discrete integer RECIST tumor diameter fractions (-k/37, -k/27, -k/9)</td></tr>
+<tr><td><code>haiqiang_mai</code></td><td><code>32901110</code></td><td>Cell Res 2020</td><td><code>MOESM13 10X genomics QC</code></td><td>CellRanger read counts (~4e8) dominate linear correlation across 19 QC metrics</td></tr>
+<tr><td><code>haiqiang_mai</code></td><td><code>39744943</code></td><td>JCI 2025</td><td><code>jci-135-182768-s146.xlsx S3/S4</code></td><td>GWAS LD=1.0 proxy SNPs (rs2076483 &amp; rs2267633) share identical association statistics</td></tr>
+<tr><td><code>haiqiang_mai</code></td><td><code>40624598</code></td><td>Genome Biol 2025</td><td><code>MOESM2 Table S8 vs Table S15</code></td><td>Sub-1e-6 tiny LDSC/IPA values rounded to 0.0000 in cross-sheet hash; actual columns completely distinct</td></tr>
+<tr><td><code>dan_xie</code></td><td><code>43035544</code></td><td>Nat Commun 2026</td><td><code>MOESM9 fig1/fig3/fig6/fig7/fig8</code></td><td>fig6 p_adjusted==p_holm (both Holm); fig7 raw mean==analysis-scale (identity scale); fig1 I:K=[AUC, CI_lo, CI_hi] symmetric ±1.96*SE; fig3/8 ln(count+1) lattice</td></tr>
+<tr><td><code>dan_xie</code></td><td><code>42760340</code></td><td>Nat Cancer 2026</td><td><code>MOESM6-12 foundation model benchmarks</code></td><td>Breast/BileDuct n=10 slides discrete k/10 accuracy shared with BMC binary task; MOESM8-12 discrete k/N_test accuracy lattice</td></tr>
+<tr><td><code>dan_xie</code></td><td><code>39043664</code></td><td>Nat Commun 2024</td><td><code>MOESM4 Fig 1 vs Supp Table 2</code></td><td>Same 382-patient ENSG expression matrix legitimately provided in Fig. 1 and Supplementary Table 2</td></tr>
+<tr><td><code>dan_xie</code></td><td><code>34864630</code></td><td>Redox Biol 2021</td><td><code>mmc7.xlsx TarPmiR</code></td><td>hsa-miR-27a-3p and hsa-miR-27b-3p share identical seed/duplex binding site on FOXM1 NM_202002</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

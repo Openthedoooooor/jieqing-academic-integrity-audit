@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cluster C174 — Forensic Integrity Audit Report</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:1100px;margin:28px auto;padding:0 20px;color:#1e293b;line-height:1.55;background:#f8fafc}
+h1{font-size:1.65rem;margin-bottom:4px;color:#0f172a}
+h2{font-size:1.2rem;margin-top:28px;border-bottom:2px solid #e2e8f0;padding-bottom:4px;color:#0f172a}
+.sub{color:#475569;margin-top:0;font-size:0.95rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card .k{font-size:0.8rem;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.card .v{font-size:1.5rem;font-weight:700;color:#0f172a;margin-top:2px}
+.card .v.ok{color:#15803d}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin:12px 0;font-size:0.9rem}
+th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+th{background:#f1f5f9;color:#334155;font-weight:600}
+td.num,th.num{text-align:right}
+.ok{color:#15803d}
+.callout{background:#eff6ff;border-left:4px solid #2563eb;padding:12px 16px;border-radius:6px;margin:16px 0}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:0.85em}
+footer{margin-top:32px;font-size:0.82rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px}
+</style></head><body>
+<h1>Cluster C174 — Scientific Data Integrity Audit Report</h1>
+<p class="sub">C150 Ring-1 Escalation (<code>Shu Zhu / Shu Jeffrey Zhu</code>, ZJU SRRSH / USTC) + 3 Yangtze River Delta Flagship Teaching Hospitals Ring-3 (<code>SRRSH</code>, <code>WMU1</code>, <code>SUDA1</code>)</p>
+<div class="cards">
+  <div class="card"><div class="k">Clean Papers</div><div class="v ok">78 / 78</div></div>
+  <div class="card"><div class="k">Excel Workbooks</div><div class="v">132</div></div>
+  <div class="card"><div class="k">New L1 / L2 Hits</div><div class="v ok">0 / 0</div></div>
+  <div class="card"><div class="k">Overlap (DOI/PMID)</div><div class="v ok">0 / 0</div></div>
+</div>
+<div class="callout">
+<b>Key Takeaway (0.0% FP):</b> Across <b>78 zero-overlap papers</b> (<b>45</b> Excel-bearing, <b>132</b> OOXML/BIFF8 workbooks, <b>75</b> full-text PMC XMLs) excluded against <b>40,634 DOIs / 34,596 PMIDs / 15,129 PMCIDs</b>, Cluster C174 found <b>0 new L1</b> and <b>0 new L2</b> violations (1 informational <code>L3</code> single-cell typo in <code>WMU1 10.1038/s41467-026-71232-2 Fig.4 G14=1.19</code>). The C150 Shu Zhu <i>Nature Microbiology</i> 2026 L1 (<code>10.1038/s41564-026-02411-6</code>, <code>CV=7.40e-10</code>) remains an <b>isolated single-paper finding</b> within publicly available non-seed Source Data (3/18 non-seed Shu Zhu papers deposit Excel Source Data).
+</div>
+<h2>Exact Clean Denominators per Hub</h2>
+<table><thead><tr><th>Hub</th><th>Arm</th><th>Era</th><th class="num">Papers</th><th class="num">Distinct PIs</th><th class="num">Excel Papers</th><th class="num">Workbooks</th><th class="num">XMLs</th><th class="num">L1</th><th class="num">L2</th><th class="num">L3</th><th class="num">Clean %</th></tr></thead>
+<tbody><tr><td><code>SHU_ZHU_R1</code></td><td>Arm 1 (C150 Ring-1 Escalation)</td><td>2018-2026</td><td class='num'>18</td><td class='num'>1</td><td class='num'>3</td><td class='num'>19</td><td class='num'>16</td><td class='num ok'>0</td><td class='num ok'>0</td><td class='num'>0</td><td class='num ok'><b>100.0%</b></td></tr>
+<tr><td><code>SRRSH</code></td><td>Arm 2 (Ring-3 Teaching Hospital)</td><td>2021-2026</td><td class='num'>20</td><td class='num'>20</td><td class='num'>17</td><td class='num'>43</td><td class='num'>19</td><td class='num ok'>0</td><td class='num ok'>0</td><td class='num'>0</td><td class='num ok'><b>100.0%</b></td></tr>
+<tr><td><code>WMU1</code></td><td>Arm 2 (Ring-3 Teaching Hospital)</td><td>2021-2026</td><td class='num'>20</td><td class='num'>20</td><td class='num'>13</td><td class='num'>50</td><td class='num'>20</td><td class='num ok'>0</td><td class='num ok'>0</td><td class='num'>1</td><td class='num ok'><b>100.0%</b></td></tr>
+<tr><td><code>SUDA1</code></td><td>Arm 2 (Ring-3 Teaching Hospital)</td><td>2021-2026</td><td class='num'>20</td><td class='num'>20</td><td class='num'>12</td><td class='num'>20</td><td class='num'>20</td><td class='num ok'>0</td><td class='num ok'>0</td><td class='num'>0</td><td class='num ok'><b>100.0%</b></td></tr>
+<tr style="background:#f8fafc;font-weight:700"><td colspan="3">TOTAL (C174)</td><td class="num">78</td><td class="num">61</td><td class="num">45</td><td class="num">132</td><td class="num">75</td><td class="num ok">0</td><td class="num ok">0</td><td class="num">1</td><td class="num ok">100.0%</td></tr>
+</tbody></table>
+<h2>Zero-FP Raw-Evidence Rejection Log</h2>
+<table><thead><tr><th>Hub</th><th>PMID / DOI</th><th>Detector Trigger</th><th>Raw-Evidence Verdict</th></tr></thead>
+<tbody><tr><td><code>SRRSH</code></td><td><code>42754708</code><br><small>10.1038/s41564-026-02483-4</small></td><td><code>constant_ratio_zero_f</code></td><td>BENIGN (Competitive Index normalized to inoculum CFU-Kan=565000, CFU-Chl=480000 in row 2)</td></tr>
+<tr><td><code>SRRSH</code></td><td><code>41963334</code><br><small>10.1038/s41467-026-71563-0</small></td><td><code>constant_ratio_zero_f</code></td><td>BENIGN (DESeq2/edgeR library-size normalization of raw RNA-seq read counts)</td></tr>
+<tr><td><code>SRRSH</code></td><td><code>41730886</code><br><small>10.1038/s41467-026-69705-5</small></td><td><code>constant_ratio_zero_f + exact_block_clone</code></td><td>BENIGN (k=1/ln(2)=log2(e) unit conversion; identical patients T20170001+ colored by Stage vs Tumor side)</td></tr>
+<tr><td><code>WMU1</code></td><td><code>43145064</code><br><small>10.1038/s41467-026-78868-0</small></td><td><code>constant_ratio_zero_f</code></td><td>BENIGN (exact unit/scaling factor 300x)</td></tr>
+<tr><td><code>WMU1</code></td><td><code>39994201</code><br><small>10.1038/s41467-025-57184-z</small></td><td><code>exact_block_clone</code></td><td>BENIGN (same clinical cohort: OS vs RFS follow-up in months=days/30)</td></tr>
+<tr><td><code>WMU1</code></td><td><code>38438584</code><br><small>10.1038/s42003-024-05971-7</small></td><td><code>exact_block_clone</code></td><td>BENIGN (same CHB cohort re-stratified by fibrosis stage and HAI inflammation grade)</td></tr>
+<tr><td><code>WMU1</code></td><td><code>41253784</code><br><small>10.1038/s41392-025-02489-0</small></td><td><code>double_upload</code></td><td>BENIGN (distinct supplementary tables S1a-e, S4, S6 sharing cohort gene/sample annotations)</td></tr>
+<tr><td><code>SHU_ZHU_R1</code></td><td><code>35798834</code><br><small>10.1038/s41551-022-00903-4</small></td><td><code>exact_block_clone</code></td><td>BENIGN (PCoA scatter coordinates grouped/re-listed on same sheet)</td></tr></tbody></table>
+<h2>Informational L3 Note</h2>
+<p><code>WMU1</code> — <code>10.1038/s41467-026-71232-2</code> (PMID <code>41904174</code>, <i>Nat Commun</i> 2026, Bozhi Ye): In <code>41467_2026_71232_MOESM4_ESM.xlsx</code> sheet <code>Fig.4</code>, cell <code>G14</code> (<code>GPX4oe+H/R</code>, <code>t=55s</code>) reads <b><code>1.19</code></b> between <code>G13=11.2878</code> (<code>t=50s</code>) and <code>G15=11.3975</code> (<code>t=60s</code>), while sibling replicates remain steady. Consistent with a benign dropped-digit typo; excluded from L1/L2 counts.</p>
+<footer>Generated standalone (zero-CDN) for Cluster C174 on R2 (<code>~/audit_C174_shuzhu_srrsh_wmu1_suda1/</code>). Seed paper <code>10.1038/s41564-026-02411-6</code> (PMID <code>42477069</code>) strictly excluded.</footer>
+</body></html>

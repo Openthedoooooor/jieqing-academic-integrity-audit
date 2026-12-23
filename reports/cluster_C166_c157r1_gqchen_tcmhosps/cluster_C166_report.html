@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C166 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; color: #1f2937; background: #f9fafb; line-height: 1.5; }
+  .container { max-width: 1220px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  h1 { margin-top: 0; color: #111827; font-size: 24px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+  h2 { color: #1e3a8a; font-size: 18px; margin-top: 26px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
+  .kpi { background: #f3f4f6; border-radius: 8px; padding: 12px 14px; border-left: 4px solid #2563eb; }
+  .kpi.red { border-left-color: #dc2626; }
+  .kpi.amber { border-left-color: #d97706; }
+  .kpi .val { font-size: 24px; font-weight: 700; color: #111827; }
+  .kpi .lbl { font-size: 12px; color: #4b5563; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; color: #374151; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.l1 { color: #b91c1c; font-weight: 700; }
+  td.l2 { color: #b45309; font-weight: 700; }
+  .badge-l1 { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 12px; }
+  .badge-l2 { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 12px; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 14px; border-radius: 6px; margin-top: 16px; font-size: 13px; }
+  code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C166 Forensic Audit Report</h1>
+  <p><b>Targets</b>: Arm 1 Ring-1 Escalation of C157's 3 2026 <i>Nat Commun</i> L1 Hubs (<b>Guo-Qiang Chen</b> [HNMU / SJTU-SM; Tsinghua strictly excluded], <b>Keke Wu</b> [GZMU], <b>Ting-Hua Wang</b> [ZMU / KMU / SCU West China]) + Arm 2 Top-2 National TCM Flagship Hospitals Ring-3 Baselines (<b>GDPHCM</b> &amp; <b>JSPHCM</b>).</p>
+  <p><small>Compute: R2 (max 6 threads) | Date: 2026-12-20 | Global exclusions: 8,249 DOIs / 2,313 PMIDs / 7,706 PMCIDs | <code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>pmc_overlap=0</code>, <code>tsinghua_leak_in_A1=0</code>.</small></p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="val">142</div><div class="lbl">Unique Papers Scanned (100% XML OK)</div></div>
+    <div class="kpi"><div class="val">102</div><div class="lbl">Workbooks Scanned (17 zip-rescued)</div></div>
+    <div class="kpi red"><div class="val">1</div><div class="lbl">Verified L1 Hits (Unretracted)</div></div>
+    <div class="kpi amber"><div class="val">5</div><div class="lbl">Verified L2 Hits (Harmonized)</div></div>
+    <div class="kpi"><div class="val">22/28</div><div class="lbl">Auto Alerts Rejected (0% FP Gate)</div></div>
+  </div>
+
+  <h2>1. Strict Homonym Disambiguation — Academician Guo-Qiang Chen</h2>
+  <table>
+    <tr><th>PubMed Query (2018–2026)</th><th>Count</th><th>Disposition</th></tr>
+    <tr><td>Guo-Qiang Chen AND Tsinghua (all PubMed / PMC OA)</td><td class="num"><b>145 / 38</b></td><td>100% EXCLUDED (PHB/PHA polymer homonym)</td></tr>
+    <tr><td>Guo-Qiang Chen AND Hainan Medical / SJTU School of Medicine</td><td class="num"><b>20 / 81</b></td><td>Included (non-seed OA harvested)</td></tr>
+    <tr><td>Non-medical affiliation rejections in harvest</td><td class="num">5</td><td>Excluded (<code>REJECT_NON_MED_AFF</code>)</td></tr>
+    <tr><td>Tsinghua leaks inside <code>C166_A1_HNMU_GuoQiangChen</code></td><td class="num"><b>0</b></td><td>Programmatically asserted</td></tr>
+  </table>
+
+  <h2>2. Exact Clean Denominators by Hub</h2>
+  <table>
+    <tr><th>Hub ID</th><th>Arm</th><th>Scanned</th><th>Open-XLSX</th><th>WBs (Zip)</th><th>Auto Cands</th><th>L1</th><th>L2</th><th>FP Rej</th><th>Clean (%)</th></tr>
+    <tr><td><code>C166_A1_HNMU_GuoQiangChen</code></td><td>Arm 1 (Ring-1 Escalation)</td><td class='num'>46</td><td class='num'>12</td><td class='num'>50 (2)</td><td class='num'>8</td><td class='num l1'>0</td><td class='num l2'>2</td><td class='num'>6</td><td class='num'><b>44/46 (95.7%)</b></td></tr><tr><td><code>C166_A2_GZMU_KekeWu</code></td><td>Arm 1 (Ring-1 Escalation)</td><td class='num'>6</td><td class='num'>0</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num l1'>0</td><td class='num l2'>0</td><td class='num'>0</td><td class='num'><b>6/6 (100.0%)</b></td></tr><tr><td><code>C166_A3_ZMU_TingHuaWang</code></td><td>Arm 1 (Ring-1 Escalation)</td><td class='num'>50</td><td class='num'>8</td><td class='num'>12 (2)</td><td class='num'>9</td><td class='num l1'>0</td><td class='num l2'>1</td><td class='num'>8</td><td class='num'><b>49/50 (98.0%)</b></td></tr><tr><td><code>C166_B1_GDPHCM</code></td><td>Arm 2 (Ring-3 TCM Hospital)</td><td class='num'>20</td><td class='num'>6</td><td class='num'>24 (13)</td><td class='num'>6</td><td class='num l1'>0</td><td class='num l2'>1</td><td class='num'>5</td><td class='num'><b>19/20 (95.0%)</b></td></tr><tr><td><code>C166_B2_JSPHCM</code></td><td>Arm 2 (Ring-3 TCM Hospital)</td><td class='num'>20</td><td class='num'>6</td><td class='num'>16 (0)</td><td class='num'>5</td><td class='num l1'>1</td><td class='num l2'>1</td><td class='num'>3</td><td class='num'><b>18/20 (90.0%)</b></td></tr>
+  </table>
+
+  <h2>3. Verified New Hits (6 Unique Unretracted Papers)</h2>
+  <table>
+    <tr><th>Hit ID</th><th>Tier</th><th>Hub</th><th>PMCID / PMID</th><th>Journal (Year)</th><th>PI (Role)</th><th>Modality</th><th>Verified Summary</th></tr>
+    <tr><td><code>C166-L1-01</code></td><td><span class='badge-l1'>L1</span></td><td><code>C166_B2_JSPHCM</code></td><td>PMC12901055<br><small>PMID 41520033</small></td><td><i>Communications Biology</i> (2026)</td><td>Xiqiao Zhou*<br><small>last (Ring-3 PI)</small></td><td>Source Data Excel</td><td>JSPHCM Commun Biol 2026 (Xiqiao Zhou*, last): Fig. 1A replaces 6/16 (5/8 KO + 1 WT) Week-18 mouse body weights with undisclosed live midpoint formula =(J+L)/2 (0 XML disclosure; .25/.85/.45 g leaks); Fig. 1C silently drops 1/2 ELISA standard-curve duplicates in 3/6 rows.</td></tr><tr><td><code>C166-L2-01</code></td><td><span class='badge-l2'>L2</span></td><td><code>C166_A1_HNMU_GuoQiangChen</code></td><td>PMC9170693<br><small>PMID 35668069</small></td><td><i>Cell Death &amp; Disease</i> (2022)</td><td>Guo-Qiang Chen<br><small>senior_near_last</small></td><td>ICLAC v14</td><td>SJTU-SM Cell Death Dis 2022 (Guo-Qiang Chen, senior_near_last): ICLAC v14 HeLa-derivative misidentified HCC line SMMC-7721 used as central model (35 mentions; harmonized as L2).</td></tr><tr><td><code>C166-L2-02</code></td><td><span class='badge-l2'>L2</span></td><td><code>C166_A1_HNMU_GuoQiangChen</code></td><td>PMC6602569<br><small>PMID 31069394</small></td><td><i>Nucleic Acids Research</i> (2019)</td><td>Guo-Qiang Chen<br><small>senior_near_last</small></td><td>ICLAC v14</td><td>SJTU-SM Nucleic Acids Res 2019 (Guo-Qiang Chen, senior_near_last): ICLAC v14 HeLa-derivative misidentified NPC line CNE2 used for PTPRK-L1143F validation (harmonized as L2).</td></tr><tr><td><code>C166-L2-03</code></td><td><span class='badge-l2'>L2</span></td><td><code>C166_A3_ZMU_TingHuaWang</code></td><td>PMC13561736<br><small>PMID 42729161</small></td><td><i>Translational Andrology and Urology</i> (2026)</td><td>Ting-Hua Wang*<br><small>last</small></td><td>Source Data Excel</td><td>ZMU/KMU/SCU Transl Androl Urol 2026 (Ting-Hua Wang*, last): Table S9 ddCt pools KD+NC in AVERAGE(E4:E15)/(E36:E47) and drag-fills EPB41L4A-DT into non-existent EPB41L5A-DT..9A-DT (graded L2).</td></tr><tr><td><code>C166-L2-04</code></td><td><span class='badge-l2'>L2</span></td><td><code>C166_B1_GDPHCM</code></td><td>PMC13041019<br><small>PMID 41742089</small></td><td><i>BMC Cancer</i> (2026)</td><td>Jing Xiao*<br><small>last (Ring-3 PI)</small></td><td>Closed-Form Clinical XML</td><td>GDPHCM BMC Cancer 2026 (Jing Xiao*, last): Table 1 duplicates SLND into All patients, copies SLNB percentages onto SLND counts, and yields SLNB 63+31=94 (header N=43) &amp; SLND 32+11=43 (header N=107) (graded L2).</td></tr><tr><td><code>C166-L2-05</code></td><td><span class='badge-l2'>L2</span></td><td><code>C166_B2_JSPHCM</code></td><td>PMC11700163<br><small>PMID 39755909</small></td><td><i>Scientific Reports</i> (2025)</td><td>Qingling Ren*<br><small>last (Ring-3 PI)</small></td><td>Closed-Form Clinical XML</td><td>JSPHCM Sci Rep 2025 (Qingling Ren*, last): Table 1 LSIL (N=52) has H2O2 50/52=96.2% printed as 89.3%, Sialidase 14/52=26.9% printed as 8.7% (-18.2 pp error next to P=0.028), and Leukocyte esterase 10/52=19.2% printed as 17.9% (graded L2).</td></tr>
+  </table>
+
+  <h2>4. Selected False Positives Rejected at Raw-Evidence Gate</h2>
+  <table>
+    <tr><th>PMCID</th><th>Hub</th><th>Journal</th><th>Trigger</th><th>Raw-Evidence Rejection Reason</th></tr>
+    <tr><td><code>PMC11618697</code></td><td>Guo-Qiang Chen</td><td><i>Nat Commun 2024</i></td><td><code>decimal_tail_lock / frac_tail</code></td><td>p-value &amp; FDR columns; 0 real tail-locked pairs</td></tr><tr><td><code>PMC8438024</code></td><td>Guo-Qiang Chen</td><td><i>Nat Commun 2021</i></td><td><code>seeded_stream_affine</code></td><td>FPKM vs genomic coordinate (associated_gene_end) of adjacent genes</td></tr><tr><td><code>PMC9120038</code></td><td>Guo-Qiang Chen</td><td><i>Nat Commun 2022</i></td><td><code>seeded_stream_affine</code></td><td>Cytokine array normalized pair (Control + Ptenf/f = 2.000000)</td></tr><tr><td><code>PMC9941488</code></td><td>Guo-Qiang Chen</td><td><i>Nat Commun 2023</i></td><td><code>exact_block_clone</code></td><td>Same spatial transcriptomics spots deconvolved in Fig 4ab &amp; Fig 5cd</td></tr><tr><td><code>PMC6312026</code></td><td>Guo-Qiang Chen</td><td><i>Haematologica 2019</i></td><td><code>ICLAC (ACC-2)</code></td><td>Ref #1 mentions enzyme ACC2 (acetyl-CoA carboxylase 2), not cell line</td></tr><tr><td><code>PMC11862179</code></td><td>Ting-Hua Wang</td><td><i>Cell Death Dis 2025</i></td><td><code>exact_block_clone / affine</code></td><td>Bio-Rad CFX Maestro SD==Corrected SD + live qPCR dCt formulas</td></tr><tr><td><code>PMC12717210</code></td><td>Ting-Hua Wang</td><td><i>Nat Commun 2025</i></td><td><code>clone / midpoint / affine</code></td><td>Virtual-KO Chi2/Z, CI midpoint, replotted Fig 1e==3b, Control+DS=100%</td></tr><tr><td><code>PMC7098127</code></td><td>Ting-Hua Wang</td><td><i>Chinese Medicine 2020</i></td><td><code>exact_block_clone</code></td><td>log10(20,40,60) dose axis (1.30103, 1.60206, 1.778151)</td></tr><tr><td><code>PMC9052469</code></td><td>Ting-Hua Wang</td><td><i>BMC Anesthesiol 2022</i></td><td><code>fraction_pct_mismatch</code></td><td>XML parser read col 2 n=552 instead of ALL n=640 (387/640=60.5% exact)</td></tr><tr><td><code>PMC9125846</code></td><td>Ting-Hua Wang</td><td><i>BMC Anesthesiol 2022</i></td><td><code>fraction_pct_mismatch</code></td><td>XML parser column offset by 1 (236/406=58.13% vs 58.27%)</td></tr><tr><td><code>PMC6862396</code></td><td>Ting-Hua Wang</td><td><i>Neural Regen Res 2020</i></td><td><code>ICLAC (L-02)</code></td><td>L02 is RNA-seq sample ID (L01-L04), not hepatocyte cell line</td></tr><tr><td><code>PMC8213468</code></td><td>Ting-Hua Wang</td><td><i>Neural Plasticity 2021</i></td><td><code>ICLAC (ECV-304)</code></td><td>Citation only (Li et al. Pharmacology 2008) in Discussion</td></tr><tr><td><code>PMC11143340</code></td><td>GDPHCM</td><td><i>Sci Rep 2024</i></td><td><code>fraction_pct_mismatch</code></td><td>NHANES survey-weighted percentages (n=31,881)</td></tr><tr><td><code>PMC12141621</code></td><td>JSPHCM</td><td><i>Sci Rep 2025</i></td><td><code>fraction_pct_mismatch</code></td><td>NHANES survey-weighted percentages</td></tr><tr><td><code>PMC12215063</code></td><td>JSPHCM</td><td><i>Sci Rep 2025</i></td><td><code>fraction_pct_mismatch</code></td><td>NHANES survey-weighted percentages</td></tr><tr><td><code>PMC12783640</code></td><td>GDPHCM</td><td><i>Commun Biol 2025</i></td><td><code>clone / midpoint / frac_tail</code></td><td>WCG methylation ratios (0, 0.25, 0.5, 0.75, 1.0) &amp; omics p-value distributions</td></tr><tr><td><code>PMC10761717</code></td><td>GDPHCM</td><td><i>Sci Rep 2024</i></td><td><code>fractional_tail_null_scored</code></td><td>MR summary-statistic beta/p-value distributions</td></tr><tr><td><code>PMC11807149</code></td><td>GDPHCM</td><td><i>Sci Rep 2025</i></td><td><code>fractional_tail_null_scored</code></td><td>Genomic epidemiology table (existing Erratum noted)</td></tr><tr><td><code>PMC13672350</code></td><td>GDPHCM</td><td><i>Nat Commun 2026</i></td><td><code>fractional_tail_null_scored</code></td><td>Supplementary Data 1 omics distribution</td></tr><tr><td><code>PMC13494044</code></td><td>JSPHCM</td><td><i>Sci Rep 2026</i></td><td><code>fractional_tail_null_scored</code></td><td>Metabolomics quantitative table distribution</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Executive Takeaway</b>: Ring-1 escalation across all three C157 2026 <i>Nat Commun</i> L1 hubs uncovered <b>0 additional unretracted L1 Source Data fabrications</b> (Guo-Qiang Chen: 0 L1, 2 ICLAC v14 L2; Keke Wu: 0 L1/L2; Ting-Hua Wang: 0 L1, 1 Excel L2). Ring-3 baselines of the Top-2 National TCM Flagship Hospitals yielded <b>1 L1</b> (JSPHCM <code>PMC12901055</code>, <i>Commun Biol</i> 2026: undisclosed live midpoint formula imputation across 6/16 mice Week 18 + 3/6 dropped insulin standard-curve duplicates) and <b>2 L2</b> clinical Table-1 errors (GDPHCM <code>PMC13041019</code>, JSPHCM <code>PMC11700163</code>).
+  </div>
+</div>
+</body>
+</html>

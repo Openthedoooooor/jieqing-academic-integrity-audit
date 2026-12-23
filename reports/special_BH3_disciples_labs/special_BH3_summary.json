@@ -1,0 +1,116 @@
+{
+  "task_force": "BH-3",
+  "title": "Bo Huang's Disciples / Former PhD Students & Postdocs Independent Labs Forensic Audit",
+  "generated_at": "2026-12-20T13:45:23Z",
+  "server": "R2 (max_workers=6)",
+  "exclusion_shield": {
+    "pmids": 33389,
+    "dois": 33542,
+    "pmcids": 14830,
+    "sources": [
+      "live_unique_l1_papers_master.csv",
+      "C107",
+      "C131",
+      "C145",
+      "C148",
+      "C163",
+      "audit.science"
+    ]
+  },
+  "overlap_assertion": {
+    "pmid_overlap": 0,
+    "doi_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "bo_huang_disambiguated_corpus_2008_2026": 218,
+  "curated_disciples_count": 18,
+  "homonyms_purged": {
+    "ustc_huafeng_zhang_papers_purged": 9,
+    "ustc_sysucc_yuying_liu_papers_purged": 3,
+    "tianzhen_zhang_external_homonyms_purged": 100
+  },
+  "bh3_unique_with_bo_huang_excel_papers": 7,
+  "bh3_unique_with_bo_huang_workbooks": 66,
+  "bh3_unique_with_bo_huang_verified_l1": 1,
+  "bh3_unique_with_bo_huang_clean_pct": 85.7,
+  "bh3_l3_borderline_note": [
+    {
+      "pmid": "31871320",
+      "doi": "10.1038/s41556-019-0440-0",
+      "year": 2020,
+      "journal": "Nature Cell Biology",
+      "reason": "3/5 shAcat1 rows in MOESM21 are exact midpoints (0.0011/0.0009/0.0013, 0.0023/0.0017/0.0011, 0.0009/0.0012/0.0015), core.xml creator='huafeng zhang', but file-wide discrete-grid null p=0.986 -> conservatively held at L3 (CLEAN denominator), NOT elevated to L1."
+    },
+    {
+      "pmid": "33432230",
+      "doi": "10.1038/s41590-020-00850-9",
+      "year": 2021,
+      "journal": "Nature Immunology",
+      "reason": "2 isolated trailing digit runs (1136.54321, 965.4321) out of 10,770 cells -> held at L3, CLEAN denominator."
+    }
+  ],
+  "bh3_true_independent_new_excel_papers": 0,
+  "c148_true_independent_clean_excel_papers": 3,
+  "true_independent_verified_l1": 0,
+  "true_independent_clean_pct": 100.0,
+  "core_xml_lineage_findings": {
+    "39261719_2024_NCB_L1": {
+      "creator": "zhang huafeng",
+      "lastModifiedBy": "zhang huafeng",
+      "wbs": "12/12"
+    },
+    "31871320_2020_NCB_L3": {
+      "creator": "huafeng zhang",
+      "lastModifiedBy": "huafeng zhang",
+      "wbs": "11/11"
+    },
+    "37919525_2023_NI_CLEAN": {
+      "creator": "86180 (15/15)",
+      "lastModifiedBy": "Bo Huang (11/15), 86180 (4/15)"
+    },
+    "33432230_2021_NI_CLEAN": {
+      "creator": "LXY (14), jackc (1)",
+      "lastModifiedBy": "admin (14), LJD [Jiadi Lv] (1)"
+    },
+    "38360940_2024_NC_CLEAN": {
+      "creator": "淑婧 (1)",
+      "lastModifiedBy": "dh w [Dianheng Wang] (1)"
+    },
+    "41927796_2026_NM_CLEAN": {
+      "creator": "Jane Chen [Jie Chen] (1)",
+      "lastModifiedBy": "Jane Chen (1)"
+    }
+  },
+  "fisher_tests": {
+    "bh3_new_wbh_vs_c148_indep": {
+      "wbh": "1/7 (14.3%)",
+      "indep": "0/3 (0.0%)",
+      "p_two_sided": 1.0,
+      "p_one_sided_greater": 0.7
+    },
+    "contextual_combined_wbh_vs_c148_indep": {
+      "wbh": "7/19 (36.8%)",
+      "indep": "0/3 (0.0%)",
+      "p_two_sided": 0.5227,
+      "p_one_sided_greater": 0.2955
+    }
+  },
+  "lineage_transmission_verdict": "NO EVIDENCE OF INDEPENDENT-LAB TRANSMISSION (0/3 = 0.0% L1, 100.0% CLEAN in true disciples' independent Excel workbooks WITHOUT Bo Huang; zero guilt-by-association!). ALL 7 confirmed L1 Nature-family papers (6 prior + 1 brand-new BH-3 PMID 39261719) occurred WITH Bo Huang as senior/co-author. However, independent open-Excel power is small (n=3 from C148; 0 additional true-disciple Nature-DOI Excel papers found in BH-3), so non-transmission cannot yet be statistically proven (Fisher p=0.517 combined, p=1.000 new-only). Critically, docProps/core.xml links creator 'zhang huafeng' / 'huafeng zhang' (Huafeng Zhang 张华锋, HUST Tongji Pathology) directly to the new 2024 Nat Cell Biol L1 (39261719).",
+  "verified_new_hits": [
+    {
+      "tier": "L1",
+      "modality": "excel_source_data",
+      "pmid": "39261719",
+      "pmcid": "",
+      "doi": "10.1038/s41556-024-01503-x",
+      "year": 2024,
+      "journal": "Nature Cell Biology",
+      "pi_name": "Bo Huang",
+      "disciple_name": "Huafeng Zhang (1st); Jingwei Ma (14th); Ke Tang (15th)",
+      "with_bo_huang": "True",
+      "institution": "HUST Tongji Medical College / CAMS IBMS",
+      "author_role": "corresponding_last (16/16 Bo Huang; 1st=Huafeng Zhang; core.xml creator='zhang huafeng')",
+      "summary_zh_or_en": "MOESM2_ESM.xlsx (raw XML <f>=0 across all 12/12 workbooks; core.xml creator='zhang huafeng', lastModifiedBy='zhang huafeng'): Bo Huang Signature (A) hardcoded symmetric midpoints across 10/11 consecutive rows of Figure 1p & Figure 1q (ATP umol/ug protein, Exp1 == (Exp2+Exp3)/2 within <=0.005): Figure 1p (7/7 rows, p_Exp1=1.12e-9, p_any_pos=2.44e-6): R125 Tn [5.05, 4.84, 5.26] (exact +/-0.21), R126 day2 [9.23, 8.78, 9.68] (exact +/-0.45), R127 day4 [9.22, 9.11, 9.33] (exact +/-0.11), R128 day6 [8.80, 8.95, 8.65] (exact +/-0.15), R129 day8 [8.61, 8.46, 8.77] (err=0.005), R130 day10 [6.08, 6.18, 5.99] (err=0.005), R131 day12 [3.12, 2.73, 3.51] (exact +/-0.39). Figure 1q (3/4 rows, p_Exp1=1.62e-5, p_any_pos=4.39e-4): R136 0mM [7.74, 7.31, 8.16] (err=0.005), R137 2mM [7.79, 7.32, 8.27] (err=0.005), R138 5mM [6.97, 6.67, 7.28] (err=0.005). Combined p_Exp1 = 1.81e-14. Live unretracted, zero errata."
+    }
+  ]
+}

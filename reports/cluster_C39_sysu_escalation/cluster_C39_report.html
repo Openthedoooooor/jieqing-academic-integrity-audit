@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C39 专项升级集群审计报告 — 中山大学四大资深课题组全量排查</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #fff; --text: #1b2430; --muted: #5a677a; --border: #dfe6ef;
+    --red: #c62828; --red-bg: #fdecec; --amber: #b45309; --amber-bg: #fef3c7;
+    --blue: #1d4ed8; --blue-bg: #dbeafe; --green: #166534; --green-bg: #dcfce7;
+    --purple: #6b21a8; --purple-bg: #f3e8ff; --dark: #111827;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; margin: 0; padding: 24px;
+  }
+  .container { max-width: 1220px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #991b1b 100%);
+    color: #fff; border-radius: 14px; padding: 28px 32px; margin-bottom: 22px;
+    box-shadow: 0 10px 26px rgba(15,23,42,.18);
+  }
+  header h1 { margin: 0 0 8px 0; font-size: 1.52rem; line-height: 1.35; }
+  header .sub { color: #cbd5e1; font-size: 0.91rem; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .kpi .val { font-size: 1.72rem; font-weight: 800; line-height: 1.15; }
+  .kpi .lbl { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
+  .kpi.danger .val { color: var(--red); }
+  .kpi.ok .val { color: var(--green); }
+  .kpi.info .val { color: var(--blue); }
+  section {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  h2 { margin: 0 0 14px 0; font-size: 1.2rem; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; color: #0f172a; }
+  h3 { margin: 12px 0 8px 0; font-size: 1.03rem; color: #0f172a; }
+  .muted { color: var(--muted); font-size: 0.82rem; }
+  code {
+    background: #f1f5f9; padding: 1px 5px; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.89rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total-row td { background: #fef2f2; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.77rem; font-weight: 700; margin-right: 4px;
+  }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-blue { background: var(--blue-bg); color: var(--blue); }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple); }
+  .badge-dark { background: var(--dark); color: #fff; }
+  .callout-red {
+    background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px 16px;
+    border-radius: 6px; margin: 12px 0; font-size: 0.92rem;
+  }
+  .callout-green {
+    background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 16px;
+    border-radius: 6px; margin: 12px 0; font-size: 0.92rem;
+  }
+  .hit-card {
+    border: 1px solid var(--border); border-left: 5px solid var(--amber);
+    border-radius: 10px; padding: 15px 18px; margin-bottom: 15px; background: #fff;
+  }
+  .hit-card.hit-unflagged { border-left-color: var(--red); background: #fffafa; }
+  .hit-card.hit-l2 { border-left-color: var(--purple); background: #fcfaff; }
+  .hit-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .hit-date { font-size: 0.87rem; color: var(--muted); font-weight: 600; }
+  .hit-card h3 a { color: var(--blue); text-decoration: none; }
+  .hit-card h3 a:hover { text-decoration: underline; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 6px 18px; font-size: 0.87rem; color: #334155; margin: 10px 0;
+  }
+  .evidence-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 10px 14px; font-size: 0.89rem; color: #1e293b;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.83rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>C39 专项升级集群审计报告：中山大学四大独立资深课题组全量排查</h1>
+    <div class="sub">
+      刘强/松阳洲 &middot; 崔隽 &middot; 项鹏 &middot; 曾维安/欧阳汉栋（2016–2026，严格剔除 C7/C16/C25/C33 全部 1,685 PMID 重叠） &middot;
+      生成时间：2026-12-15T19:06:20Z &middot; 复核标准：全量原始 XML <code>&lt;f&gt;=0</code> 人工逐格门禁（0% 误报）
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi danger">
+      <div class="val">12 L1 + 2 L2</div>
+      <div class="lbl">新确认未撤稿异常论文（全部来自 108 篇非重叠开放 Excel 论文）</div>
+    </div>
+    <div class="kpi danger">
+      <div class="val">10 / 12</div>
+      <div class="lbl">完全零 Editor's Note 的新 L1（83.3% 尚未被期刊标记！）</div>
+    </div>
+    <div class="kpi danger">
+      <div class="val">35.0% (7/20)</div>
+      <div class="lbl">崔隽组（Lab 2）新 L1 命中率（含 L2 为 40.0%，累计 3 份 Nature 子刊 Editor's Note）</div>
+    </div>
+    <div class="kpi ok">
+      <div class="val">22 / 22</div>
+      <div class="lbl">松阳洲（Zhou Songyang）独立审计 100.0% CLEAN（零株连！）</div>
+    </div>
+    <div class="kpi ok">
+      <div class="val">94 / 108</div>
+      <div class="lbl">总体核实 CLEAN 分母（87.0%；215/215 GSE 全活，0 误报）</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一、四大独立课题组总盘点与零株连拆分</h2>
+    <div class="callout-red">
+      <strong>系统性震中（Lab 2 崔隽，中山大学生命科学学院，国家杰青）：</strong>
+      在严格排除 C16 种子 <em>Nature Cancer</em> 2025 后，20 篇含开放 Excel 论文中竟捕获 <strong>7 篇 L1 铁证 + 1 篇 L2</strong>！包括 <em>Nat Commun</em> 2021（13 张子图 96 组第 3 复孔按 <code>(Rep1+Rep2)/2 + c</code> 伪造，P &lt; 10<sup>&minus;300</sup>）、<em>Nat Cardiovasc Res</em> 2023（<code>SeV = 2.5&times;Unstimu + 15.36</code> 零误差克隆 + 8/8 中点复孔 + 整数偏移）、<em>Nat Commun</em> 2023（1-MT 与 CH223191 跨药 189/192 肿瘤体积原样克隆 + <code>IFNA4 = 0.855437&times;IFNB1</code>）、<em>Nat Microbiol</em> 2023（心/脾/肺三器官 144 格全同 + 整数偏移）及 <em>Nat Metab</em> 2022、<em>JCI</em> 2024、<em>eLife</em> 2025。
+    </div>
+    <div class="callout-green">
+      <strong>严格遵循“零株连”原则：</strong>
+      Lab 1 内部 <strong>松阳洲（Zhou Songyang）22 / 22（100.0%）全部核实 CLEAN</strong>；Lab 1 全部 2 篇未撤稿 L1（<em>Nat Aging</em> 2025、<em>NSMB</em> 2024）及 1 篇 2025-12-31 官方撤稿均归属刘强（Quentin Liu）肿瘤干细胞方向（刘强 33/35 CLEAN）。Lab 3 项鹏组 19/21（90.5%）CLEAN；Lab 4 曾维安/欧阳汉栋组 8/10（80.0%）CLEAN。
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>课题组（PI / 机构）</th><th class="num">独立论文池</th><th class="num">撤稿 / 勘误</th>
+          <th class="num">审计 Excel（文件）</th><th class="num">审计 XML</th><th class="num">新未撤稿 L1</th>
+          <th class="num">新 L2</th><th class="num">核实 CLEAN 分母</th><th class="num">零警示新 L1</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>Quentin Liu (刘强) &amp; Zhou Songyang (松阳洲)</strong><br><span class='muted'>SYSUCC / SYSU 7th / DMU &amp; SYSU SLS</span></td><td class='num'>237<br><span class='muted'>Nat:52</span></td><td class='num'>1 / 18</td><td class='num'><strong>57</strong> (206)</td><td class='num'>155</td><td class='num'><span class='badge badge-red'>2 (3.5%)</span></td><td class='num'>0</td><td class='num'><strong>55 / 57</strong> (96.5%)</td><td class='num'><strong>2 / 2</strong></td></tr><tr><td><strong>Jun Cui (崔隽)</strong><br><span class='muted'>School of Life Sciences, Sun Yat-sen University</span></td><td class='num'>114<br><span class='muted'>Nat:29</span></td><td class='num'>0 / 13</td><td class='num'><strong>20</strong> (104)</td><td class='num'>54</td><td class='num'><span class='badge badge-red'>7 (35.0%)</span></td><td class='num'>1</td><td class='num'><strong>12 / 20</strong> (60.0%)</td><td class='num'><strong>5 / 7</strong></td></tr><tr><td><strong>Andy Peng Xiang (项鹏)</strong><br><span class='muted'>Zhongshan School of Medicine, Sun Yat-sen University</span></td><td class='num'>141<br><span class='muted'>Nat:32</span></td><td class='num'>0 / 1</td><td class='num'><strong>21</strong> (76)</td><td class='num'>102</td><td class='num'><span class='badge badge-red'>1 (4.8%)</span></td><td class='num'>1</td><td class='num'><strong>19 / 21</strong> (90.5%)</td><td class='num'><strong>1 / 1</strong></td></tr><tr><td><strong>Weian Zeng (曾维安) &amp; Handong Ouyang (欧阳汉栋)</strong><br><span class='muted'>SYSUCC / Sun Yat-sen Memorial Hosp Anesthesiology</span></td><td class='num'>88<br><span class='muted'>Nat:6</span></td><td class='num'>0 / 1</td><td class='num'><strong>10</strong> (22)</td><td class='num'>55</td><td class='num'><span class='badge badge-red'>2 (20.0%)</span></td><td class='num'>0</td><td class='num'><strong>8 / 10</strong> (80.0%)</td><td class='num'><strong>2 / 2</strong></td></tr><tr class='total-row'><td><strong>四大课题组合计（0% 与 C7/C16/C25/C33 重叠）</strong></td><td class='num'><strong>580</strong></td><td class='num'><strong>1 / 33</strong></td><td class='num'><strong>108 (408)</strong></td><td class='num'><strong>366</strong></td><td class='num'><span class='badge badge-red'>12 (11.1%)</span></td><td class='num'><strong>2</strong></td><td class='num'><strong>94 / 108</strong> (87.0%)</td><td class='num'><strong>10 / 12 (83.3%)</strong></td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>二、全部 14 篇新确认未撤稿异常档案（12 L1 铁证 + 2 L2，全部原始 XML <code>&lt;f&gt;=0</code> 核验）</h2>
+    
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-01</span>
+              <span class="badge badge-blue">Quentin Liu (刘强)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Aging</em> (2025-09-10)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s43587-025-00956-5" target="_blank" rel="noopener">10.1038/s43587-025-00956-5</a> — Senescent-like border-associated macrophages regulate cognitive aging via migrasome-mediated induction of paracrine senescence in microglia.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>40931113</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Mengyan Hu, Xinmei Kang, Zhiruo Liu；末作 Liling Yuan, Quentin Liu, Zhengqi Lu, Wei Cai</div>
+            <div><strong>元数据：</strong><code>MOESM16 &amp; MOESM18 (.xlsx): creator=&#x27;a707&#x27;, lastModifiedBy=&#x27;胡梦颜&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>Cross-protein 100% verbatim Source Data duplication in TWO separate panels (Cle-PARP9 == NAMPT [8/8] &amp; γH2AX == Cle-PARP1 [27/27])</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) MOESM16::Extended fig 6f (&lt;f&gt;=0): Cle-PARP9 (PBS &amp; AIM, cols 9–10, R4:R7 = [0.952089, 0.759177, 1.10939, 1.227255] &amp; [1.609676, 1.243438, 2.28811, 2.621125]) is 100.0% bit-for-bit identical across ALL 8/8 6-decimal cells to NAMPT (cols 12–13, R4:R7) — two completely different proteins! (2) MOESM18::Extended fig 7e (&lt;f&gt;=0): gh2ax (R4:R6 × 9 timepoints/conditions = 27/27 9-decimal cells, 0.996043512..6.22160548) is 100.0% bit-for-bit identical to Cle-PARP1 (R10:R12 × 9 cols = 27/27 cells)! Confirmed 2025-11 Author Correction (10.1038/s43587-025-00994-z) did NOT mention or correct Extended Data Fig. 6f or 7e.</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-02</span>
+              <span class="badge badge-blue">Quentin Liu (刘强)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Structural &amp; Molecular Biology</em> (2024-01-04)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41594-023-01165-7" target="_blank" rel="noopener">10.1038/s41594-023-01165-7</a> — Aurora kinase A-mediated phosphorylation triggers structural alteration of Rab1A to enhance ER complexity during mitosis.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>38177680</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Wei Zhang, Zijian Zhang, Yun Xiang；末作 Yidong Shen, Junjie Hu, Song Gao, Quentin Liu</div>
+            <div><strong>元数据：</strong><code>MOESM12 (cols K/L &lt;f&gt;=0) &amp; MOESM17 (all &lt;f&gt;=0)</code></div>
+            <div><strong>缺陷归类：</strong>99 exact 9-decimal 3D-SIM ER-element length measurements transplanted verbatim from Mutant cells (Fig. 7a Mut #1 &amp; #2) into Vehicle control cells (Extended Data Fig. 4b DMSO #1 &amp; #2)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>MOESM12::Source Data Fig. 7 (Fig. 7a Mut #1 col K [n=50] &amp; Mut #2 col L [n=52]; ET-XML verified &lt;f&gt;=0 in cols K/L) vs MOESM17::Source Data ED Fig. 4 (Extended Data Fig. 4b DMSO #1 col C [n=60] &amp; DMSO #2 col D [n=55]; &lt;f&gt;=0): 50/50 exact 9-decimal floats of Mut #1 (1.728078756, 0.938306711, 2.336700664, 0.459516865, 1.857373931, ...) appear in IDENTICAL order in DMSO #1, and 49/52 exact 9-decimal floats of Mut #2 (0.807395586, 1.030572837, 1.367156838, 1.265190994, 0.4504889, 2.696996825, ...) appear in IDENTICAL order (shifted by 2 rows) in DMSO #2; whereas Cells #3..#8 share 0/330 values, proving these are two distinct 8-cell experiments (Rab1A mutant vs MDA-MB-231 DMSO control), NOT a shared control dataset.</div>
+        </div>
+        
+        <div class="hit-card hit-flagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-03</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-amber'>Active Nature Microbiology Editor&#x27;s Note（未撤稿）</span>
+            </div>
+            <div class="hit-date"><em>Nature Microbiology</em> (2023-04-20)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41564-023-01357-3" target="_blank" rel="noopener">10.1038/s41564-023-01357-3</a> — Modulation of virus-induced neuroinflammation by the autophagy receptor SHISA9 in mice.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>37081201</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Yanyan Zheng, Liqiu Wang, Qingxiang Liu；末作 Sihui Cai, Shuai Yang, Shouheng Jin, Jun Cui</div>
+            <div><strong>元数据：</strong><code>MOESM4 &amp; MOESM24 (.xlsx): creator=&#x27;zhengyy&#x27;, lastModifiedBy=&#x27;zhengyy&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>3 distinct mouse organs (heart/spleen/lung) 100% bit-exact across 8 genes (144 cells) + cross-gene exact integer/0.1-offset fabrication preserving 6 decimals + WT/KO verbatim swap (ccl7 vs ifng)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) MOESM4::figure 1 (Fig 1a, &lt;f&gt;=0): ALL 8 Shisa genes (Shisa2–Shisa9 × 6 replicates = 48 6-decimal cells) are 100.0% bit-for-bit identical across THREE completely different mouse organs: heart-/heart+ == spleen-/spleen+ == lung-/lung+ (144 cells total, e.g., Shisa2: -0.40832, -0.87779, -1.22162, -0.12139, -2.31977, 0.582171 repeated 3×!). (2) MOESM24::Extended Data 5 (&lt;f&gt;=0): ccl7 (R45:R48) vs ifng (R75:R78): R45-&gt;R75 5/6 identical with 1 exact -0.100000 edit (0.257127-&gt;0.157127); R46-&gt;R76 ALL 6/6 cells of ifng generated by adding exact integer/0.1 offsets (+4, +5.2, +4, +8, +10.9, +13) to ccl7 while preserving ALL 6 decimal digits (2.445281-&gt;6.445281, ..., 2.938337-&gt;15.938337); R47-&gt;R77 WT and KO literally SWAPPED verbatim ([1.385109, 1.647182, 1.510473] &lt;-&gt; [0.82932, 0.858565, 0.843816]); R48-&gt;R78 ALL 6/6 cells generated via exact integer/0.5 offsets (+1, +3, +1, +2, +3.5, +5) preserving all 6 decimal digits.</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-04</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Cardiovascular Research</em> (2023-08-11)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s44161-023-00314-x" target="_blank" rel="noopener">10.1038/s44161-023-00314-x</a> — MCM8-mediated mitophagy protects vascular health in response to nitric oxide signaling in a mouse model of Kawasaki disease.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>39195969</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Meng Lin, Huifang Xian, Zhanghua Chen；末作 Jun Cui, Yuzhang Wu, Xiaoqiong Gu, Yuxia Zhang</div>
+            <div><strong>元数据：</strong><code>44161_2023_314_MOESM4_ESM.xlsx: creator=&#x27;Meng Lin&#x27;, lastModifiedBy=&#x27;Meng Lin&#x27;, ALL 16 sheets &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>4 independent L1 signatures in one workbook: exact affine clone (SeV = 2.5×Unstimu + 15.36, 0.00e0 error), 8/8 fabricated midpoint 3rd replicates (ED_9a), exact integer-offset tail-locks across stimuli (ED_2e &amp; Fig_2), &amp; keyboard-smashed decimals (chi2=164.7)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>MOESM4 (&lt;f&gt;=0 across ALL 16 sheets): (1) Extended_9 (ED_9d, R10:R15): ALL 6/6 replicates of SeV equal EXACT 2.5 × Unstimu + 15.36 with ZERO residual error (0.00e+00) to 5 decimal places (16.056-&gt;55.5, 14.2357-&gt;50.94925, 16.0774-&gt;55.5535, 13.2497-&gt;48.48425, 12.382-&gt;46.315, 19.679-&gt;64.5575)! (2) Extended_9 (ED_9a Nitric oxide, R4:R6): ALL 8/8 columns have Replicate 3 fabricated as the EXACT midpoint (Rep1 + Rep2)/2 to 6 decimals (e.g., (151.56015+126.8545)/2 = 139.207325, (803.50215+1002.147)/2 = 902.824575). (3) Extended_2 (ED_2e, R33 SeV vs R41 Poly(dA:dT), IFI16 sgRNA): ALL 6/6 replicates shifted by exact integers (-40, -40, -40, -100, -70, -80) preserving 6–7 decimal tails (65.826145-&gt;25.826145, 139.127578-&gt;39.127578) + keyboard-smashed decimals chi2=164.70 (P=7.83e-31). (4) Fig_2 (Fig. 2h vs 2i): SeV 10h Ctrl shifted by (-2, +1, -1) preserving 6–7 decimals (37.569485-&gt;35.569485), and SeV 16h MCM8 KO replicates are 233.875327, 253.875327 (+20), 243.875327 (+10) sharing exact .875327 tail!</div>
+        </div>
+        
+        <div class="hit-card hit-flagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-05</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-amber'>Active Nature Metabolism Editor&#x27;s Note（未撤稿）</span>
+            </div>
+            <div class="hit-date"><em>Nature Metabolism</em> (2022-03-14)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s42255-022-00547-3" target="_blank" rel="noopener">10.1038/s42255-022-00547-3</a> — Ifnar gene variants influence gut microbial production of palmitoleic acid and host immune responses to tuberculosis.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>35288721</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Lingming Chen, Guoliang Zhang, Guobao Li；末作 Xinchun Chen, Baoxue Ge, Zheng W Chen, Gucheng Zeng (Jun Cui co-author)</div>
+            <div><strong>元数据：</strong><code>MOESM17/MOESM10/MOESM5 (.xlsx): creator=&#x27;chenlm&#x27;, lastModifiedBy=&#x27;WPS_1616468563&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>Exact integer-offset fabrication preserving 6–8 decimal places across Medium vs M.tb lysates (ED Fig. 6c vs 6e) + exact -0.10/-0.09 hand edits across Fig. 2b vs Fig. 6a</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) MOESM17::Extended Data Fig.6 (&lt;f&gt;=0): ED Fig. 6c (Medium, C2..C7) vs ED Fig. 6e (M.tb lysates+BHI, C24..C29): IL-2 (R3): ALL 6/6 replicates shifted by exact integers (0, +1, +1, +5, +5, 0) preserving all 6 decimal digits (18.027943-&gt;19.027943, 17.028296-&gt;18.028296, 15.028649-&gt;20.028649); IL-4 (R4): 5/6 replicates shifted by (+1, 0, +3, 0, +4) preserving 6 decimals; IL-10 (R8): ALL 6/6 replicates shifted by (-2, 0, +3, 0, -0.6, -11) preserving ALL 8 decimal digits (12.59978619-&gt;10.59978619, 7.56823264-&gt;10.56823264, 20.59471091-&gt;9.59471091). (2) MOESM5::Fig.2b vs MOESM10::Fig.6a (&lt;f&gt;=0): Day 18 A. muciniphila values hand-edited by exact -0.100000 / -0.0900000 preserving 6–7 decimals (0.421828-&gt;0.321828, 0.4786615-&gt;0.3886615, 0.4757561-&gt;0.3757561).</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-06</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Communications</em> (2023-09-05)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41467-023-41218-5" target="_blank" rel="noopener">10.1038/s41467-023-41218-5</a> — AhR diminishes the efficacy of chemotherapy via suppressing STING dependent type-I interferon in bladder cancer.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>37670034</code> &middot; PMCID <code>PMC10480448</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Zikun Ma, Zhiyong Li, Yize Mao；末作 Chen Wei, Jun Cui, Zhuowei Liu, Xiaoyu Liang</div>
+            <div><strong>元数据：</strong><code>41467_2023_41218_MOESM10_ESM.xlsx: creator=&#x27;Zikun Ma&#x27;, lastModifiedBy=&#x27;Zikun Ma&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>189/192 (98.4%) tumor-volume cells cloned verbatim across TWO DIFFERENT DRUG experiments (1-MT vs CH223191) with 3 minor hand-edits + exact 0.855437× linear scaling between distinct genes IFNB1 and IFNA4</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) MOESM10::Fig 3 (Fig3J: sg GFP+Cis, sg GFP+Cis+1-MT, sg STING+Cis, sg STING+Cis+1-MT; 4 arms × 6 mice × 8 days = 192 cells) vs MOESM10::Fig 4 (Fig4Q: sg GFP+Cis, sg GFP+Cis+CH223191, sg STING+Cis, sg STING+Cis+CH223191; 192 cells) (&lt;f&gt;=0): 189 OF 192 CELLS (98.4%!), INCLUDING BOTH DIFFERENT-DRUG ARMS (IDO1 inhibitor 1-MT vs AhR inhibitor CH223191 across 6 mice × 8 timepoints Day 10–24), ARE 100.0% IDENTICAL, differing in ONLY 3 hand-edited cells (481.72-&gt;481.92, 481.92-&gt;476.12, 742.52-&gt;742.82)! (2) MOESM10::Fig 1 (Fig1P, &lt;f&gt;=0): ALL 6/6 biological replicates of IFNA4 (sg IFNAR1-1+Cis: 0.595404..1.528315) equal EXACT 0.855437 × IFNB1 (0.696024..1.786589), with every single ratio in [0.8554360, 0.8554376]!</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-07</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Communications</em> (2021-05-18)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41467-021-23201-0" target="_blank" rel="noopener">10.1038/s41467-021-23201-0</a> — Perfluoroalkyl substance pollutants activate the innate immune system through the AIM2 inflammasome.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>34006824</code> &middot; PMCID <code>PMC8131593</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Li-Qiu Wang, Tao Liu, Shuai Yang；末作 Qing Bao, Guang-Hui Dong, Chun-Wei Li, Jun Cui</div>
+            <div><strong>元数据：</strong><code>41467_2021_23201_MOESM4_ESM.xlsx: creator=&#x27;ryota&#x27;, lastModifiedBy=&#x27;ryota&#x27;, &lt;f&gt;=0 on all 12 affected sheets</code></div>
+            <div><strong>缺陷归类：</strong>Systemic whole-paper fabrication of Replicate 3 as exact (Rep1 + Rep2)/2 + constant offset across 96 triplets spanning 13 separate figure sheets (P &lt; 10^-300)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>MOESM4 (&lt;f&gt;=0 across Fig 1–5 &amp; Sup Fig 3–10): 96 independent n=3 biological-replicate triplets across 13 separate sheets (28 exact midpoints &lt;1e-4 + 68 constant-offset midpoints &lt;0.01) have Replicate 3 fabricated as (Rep1+Rep2)/2 + c: Sup Fig 8 (11 triplets, exact c=0: [54.14142, 44.84848, 49.49495], [10.90909, 13.06397, 11.98653], [47.48, 60.34, 53.91], [0.76, 2.17, 1.465]); Sup Fig 5 (6 triplets, exact c=0); Sup Fig 4 (3 exact c=0 + 3 c=+0.000125); Fig 1 (5/5 triplets all c=+0.000022); Fig 2 (c=+0.001021); Fig 3 (c=+0.005120 &amp; +0.007500); Sup Fig 3 (3/3 c=+0.000139); Sup Fig 7 (20 triplets all c=+0.005000); Sup Fig 9 (16 triplets c=0 &amp; +0.001220); Sup Fig 10 (4/4 c=+0.000124). Confirmed 2022 Author Correction (10.1038/s41467-022-33408-4) ONLY replaced a lung IHC image in Sup Fig 13b.</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-08</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Journal of Clinical Investigation</em> (2024-12-02)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1172/jci177924" target="_blank" rel="noopener">10.1172/jci177924</a> — Palmitoylation acts as a checkpoint for MAVS aggregation to promote antiviral innate immune responses.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>39621307</code> &middot; PMCID <code>PMC11601910</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Liqiu Wang, Mengqiu Li, Guangyu Lian；末作 Jing Cai, Zhe Cai, Yaoxing Wu, Jun Cui</div>
+            <div><strong>元数据：</strong><code>jci-134-177924-s010.xlsx: creator=&#x27;Li-Qiu Wang&#x27;, lastModifiedBy=&#x27;Li-Qiu Wang&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>Verbatim intra-column single-cell FRET efficiency block duplication in BOTH arms of Fig 3D (inflating single-cell sample size n)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>jci-134-177924-s010.xlsx::Fig 3D (&lt;f&gt;=0, single-cell FRET efficiency, n=14 cells per group): (1) +SeV arm (col 2, R3:R16): 5 consecutive 3-decimal single-cell values R6:R10 = [0.467, 0.262, 0.318, 0.857, 0.313] are duplicated verbatim in R11:R15 = [0.467, 0.262, 0.318, 0.857, 0.313] (probability &lt; 10^-14)! (2) -SeV arm (col 1, R3:R16): 3 consecutive 3-decimal single-cell values R3:R5 = [0.336, 0.048, 0.095] are duplicated verbatim in R6:R8 = [0.336, 0.048, 0.095]! Note: Same #1 first author (Liqiu Wang) as C39-L1-07 (Nat Commun 2021) &amp; #2 co-first of C39-L1-03 (Nat Microbiol 2023).</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-09</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>eLife</em> (2025-05-27)</div>
+          </div>
+          <h3><a href="https://doi.org/10.7554/elife.100601" target="_blank" rel="noopener">10.7554/elife.100601</a> — Phase transition of WTAP regulates m6A modification of interferon-stimulated genes.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>40424294</code> &middot; PMCID <code>PMC12113268</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Sihui Cai, Jie Zhou, Xiaotong Luo；末作 Chenqiu Zhang, Shouheng Jin, Jian Ren, Jun Cui</div>
+            <div><strong>元数据：</strong><code>elife-100601-fig1-data1.xlsx &amp; elife-100601-fig2-data3.xlsx: creator=&#x27;Natalie Choi&#x27;, lastModifiedBy=&#x27;Natalie Cai&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>Two separate Source Data workbooks duplicate entire 45-point and 101-point 6-decimal FRAP single-cell fluorescence recovery traces verbatim (146/146 exact cells)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) elife-100601-fig1-data1.xlsx::g (&lt;f&gt;=0, IFN-β FRAP recovery curves): col 21 == col 22 across ALL 45/45 timepoints to 6 decimal places (1, 0.559411, 0.632317, 0.636172, 0.654399, 0.724851, 0.607431, 0.606379, 0.808272, ...). (2) elife-100601-fig2-data3.xlsx::g (&lt;f&gt;=0, 5ST-D FRAP recovery curves): col 11 == col 12 across ALL 101/101 non-empty timepoints to 6 decimal places (1, 0.303937, 0.334646, 0.361417, 0.349606, ...).</div>
+        </div>
+        
+        <div class="hit-card hit-l2">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L2-01</span>
+              <span class="badge badge-blue">Jun Cui (崔隽)</span>
+              <span class='badge badge-purple'>L2 保守定级</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Science Advances</em> (2018-05-02)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1126/sciadv.aar2824" target="_blank" rel="noopener">10.1126/sciadv.aar2824</a> — Broad and diverse mechanisms used by deubiquitinase family members in regulating the type I interferon signaling pathway during antiviral responses.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>29732405</code> &middot; PMCID <code>PMC5931765</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Qingxiang Liu, Yaoxing Wu, Yunfei Qin；末作 Jiajia Hu, Weihong Xie, F Xiao-Feng Qin, Jun Cui</div>
+            <div><strong>元数据：</strong><code>aar2824_TableS1.xlsx: &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>Exact 6-timepoint 9-decimal row duplication between adjacent distinct genes (USP25 == USP26) in one stimulation arm (classified conservatively as L2 pending original Ct verification)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>aar2824_TableS1.xlsx::Sheet1 (cols 18–23, 3rd stimulation arm, &lt;f&gt;=0): R27 (USP25) and R28 (USP26) share ALL 6 timepoints (0, 12, 15, 18, 21, 24 h) identically to 9 decimal places: [1, 1.777685362, 1.453972517, 1.404444876, 1.925188886, 2.928171392], whereas arms 1 and 2 differ completely. Conservatively graded L2 as an isolated 1-row adjacent copy-paste anomaly.</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-10</span>
+              <span class="badge badge-blue">Andy Peng Xiang (项鹏)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Communications</em> (2020-10-15)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41467-020-19042-y" target="_blank" rel="noopener">10.1038/s41467-020-19042-y</a> — Transplantation of hPSC-derived pericyte-like cells promotes functional recovery in ischemic stroke mice.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>33060592</code> &middot; PMCID <code>PMC7566513</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Jiaqi Sun, Yinong Huang, Jin Gong；末作 Xiaoping Li, Wei Zhang, Andy Peng Xiang, Weiqiang Li</div>
+            <div><strong>元数据：</strong><code>41467_2020_19042_MOESM8_ESM.xlsx: creator=&#x27;sunjiaqi&#x27;, lastModifiedBy=&#x27;lwq&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>100% verbatim 4/4 replicate duplication (5 decimal places) between two distinct cell types (+CNC PCs vs +HBVPs) in Figure 5j transcytosis assay</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>MOESM8::Figure 5 (Figure 5j Transcytosis of Alexa 488-tagged 10-kDa dextran across HBMECs, R51:R54, &lt;f&gt;=0): ALL 4/4 biological replicates of +CNC PCs (hPSC-derived neural crest pericyte-like cells: [46.93343, 42.85069, 41.48135, 45.2895]) are 100.0% bit-for-bit identical to +HBVPs (primary human brain vascular pericytes: [46.93343, 42.85069, 41.48135, 45.2895]), reported alongside HBMECs control ([111.0469, 97.42209, 92.33493, 99.1961]) to claim equivalent barrier function between engineered CNC PCs and primary HBVPs.</div>
+        </div>
+        
+        <div class="hit-card hit-l2">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L2-02</span>
+              <span class="badge badge-blue">Andy Peng Xiang (项鹏)</span>
+              <span class='badge badge-purple'>L2 保守定级</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Communications</em> (2025-03-26)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41467-025-58275-7" target="_blank" rel="noopener">10.1038/s41467-025-58275-7</a> — Evolutionary divergence in CTCF-mediated chromatin topology drives transcriptional innovation in humans.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>40140405</code> &middot; PMCID <code>PMC11947266</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Xia Wu, Dan Xiong, Rong Liu；末作 Wenjun Xin, Tianyun Wang, Andy Peng Xiang, Zhonghui Tang</div>
+            <div><strong>元数据：</strong><code>41467_2025_58275_MOESM8_ESM.xlsx: &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>2 exact 12-replicate cross-species RNA-seq rows assigned to conflicting gene/loop entries in Fig. 4m (conservatively graded L2 as likely table-join/paste error)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>MOESM8::Fig. 4 (Fig. 4m, 4 primate species × 3 replicates = 12 9-decimal floats, &lt;f&gt;=0): (1) R53 (Gained | LY86) == R141 (Lost | LPIN1): ALL 12/12 values identical (12.88852212, 12.95870559, ..., 10.78988914), contradicting R52 (Gained | LPIN1 = 19.41035037, ...). (2) R87 (Gained | SLC17A9) == R167 (Lost | SFXN2): ALL 12/12 values identical. Conservatively classified L2 (erratum-grade bioinformatics table join error).</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-11</span>
+              <span class="badge badge-blue">Handong Ouyang (欧阳汉栋)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Communications Biology</em> (2023-07-17)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s42003-023-05106-4" target="_blank" rel="noopener">10.1038/s42003-023-05106-4</a> — Selective activation of AKAP150/TRPV1 in ventrolateral periaqueductal gray GABAergic neurons facilitates conditioned place aversion in male mice.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>37460788</code> &middot; PMCID <code>PMC10352381</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Xiaohui Bai, Kun Zhang, Chaopeng Ou；末作 Jingxiu Huang, Handong Ouyang, Minghui Cao, Wan Huang</div>
+            <div><strong>元数据：</strong><code>42003_2023_5106_MOESM4_ESM.xlsx: ALL 8 sheets &lt;f&gt;=0 (EXACT same first/senior authors as C16/Lab 4 Seed 10.1038/s41467-026-77923-0!)</code></div>
+            <div><strong>缺陷归类：</strong>40/40 velocity measurements duplicated verbatim across two distinct genetic cohorts (S2-D vs S2-H) + 20/20 Pinch Post-test Control values reused verbatim as Morphine Pre-test Control (Fig 1f vs Fig 1i)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) MOESM4::Supplementary Figure 2 (&lt;f&gt;=0): ALL 40/40 locomotor velocity measurements (20 mice × Pre-virus &amp; Post-virus, R12:R13 vs R23:R24) are 100.0% identical between S2-D (AKAP150 flox mice + CMV-EGFP: Pre=[2.4, 3.2, 2.9, 2.7, ..., 2.6], Post=[2.2, 2.5, 1.9, 2.5, ..., 2.9]) and S2-H (Vgat1-shRNA-NC + Vgat1-TRPV1-shRNA: Pre=[2.4, 3.2, 2.9, 2.7, ..., 2.6], Post=[2.2, 2.5, 1.9, 2.5, ..., 2.9]) — two completely different genetic mouse cohorts and viral constructs! (2) MOESM4::Figure 1 (&lt;f&gt;=0, caption verified in PMC10352381): ALL 20/20 compartment-time values (10 mice × chambers a &amp; b) of Fig. 1f Control (Post-test Pinch CPA: a=[433, 478, 550, 549, 439, 295, 466, 225, 527, 501]) are 100.0% identical to Fig. 1i Control (Pre-test Morphine Withdrawal CPA); additionally, 3 Morphine Post-test mice (#1=694, #5=717, #7=627) exactly match Pinch Post-test mice (#1, #5, #7).</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C39-L1-12</span>
+              <span class="badge badge-blue">Weian Zeng (曾维安)</span>
+              <span class='badge badge-red'>L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Journal of Clinical Investigation</em> (2024-02-06)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1172/jci174847" target="_blank" rel="noopener">10.1172/jci174847</a> — METTL14-mediated m6A epitranscriptomic modification contributes to chemotherapy-induced neuropathic pain by stabilizing GluN2A expression via IGF2BP2.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>38319733</code> &middot; PMCID <code>PMC10940092</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>核心作者：</strong>一作 Weicheng Lu, Xiaohua Yang, Weiqiang Zhong；末作 Weian Zeng, Junting Huang, Huijie Ma, Jingdun Xie</div>
+            <div><strong>元数据：</strong><code>jci-134-174847-s178.xlsx: creator=&#x27;weicheng lu&#x27;, lastModifiedBy=&#x27;weicheng lu&#x27;, &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>3 consecutive behavioral test days 100% identical across all 13 rats (39/39 cells in Fig. 4D PCX+siMETTL14) + Rats 1–4 copied verbatim into Rats 5–8 across 4–5 days in SAL &amp; SAL+siNC + duplicate multi-day rows in Fig. 4B &amp; Fig. 6H</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证：</strong>(1) jci-134-174847-s178.xlsx::Fig. 4D (Cold allodynia, &lt;f&gt;=0): In PCX+siMETTL14 (n=13 rats, C67:C79), ALL 13/13 individual rat scores are 100.0% IDENTICAL across THREE separate testing days: Day 4 == Day 7 == Day 10 = [0, 4, 2, 6, 0, 1, 1, 6, 6, 7, 8, 5, 3] (39/39 cells)! (2) In the same sheet Fig. 4D, Group SAL (n=10) has Rats 1–4 == Rats 5–8 on ALL 5/5 testing days (20/20 cells: Day -3 [1,0,0,1], Day 0 [0,0,0,1], Day 4 [0,1,1,0], Day 7 [0,0,1,1], Day 10 [0,1,0,1]), and Group SAL+siNC (n=10) has Rats 1–4 == Rats 5–8 on 4/5 days (16/16 cells: Day -3/0 [0,1,1,2], Day 4 [2,1,0,0], Day 7 [1,1,0,0]), while PCX contains excluded-outlier asterisks (&#x27;2*&#x27;,&#x27;6*&#x27;,&#x27;9*&#x27;). (3) Additional full-group cross-day row duplicates in Fig. 4B (R4==R5, 10/10 rats) and Fig. 6H (R6==R7, 10/10 rats).</div>
+        </div>
+        
+  </section>
+
+  <section>
+    <h2>三、GEO/SRA 实时在线活性、<code>statcheck</code> 与零误报门禁排除记录</h2>
+    <p>对 366 篇全文 XML 提取的 <strong>215 个唯一 GEO <code>GSE</code> 登录号</strong>逐一实时查询 NCBI GDS，<strong>215 / 215（100.0%）均公开在线可用</strong>。全部 14 项经人工核验排雷并诚实计入 CLEAN 分母的自动化告警（含 1 例经回算 <code>Fig. 3l</code> 原始数据证伪的 <code>statcheck</code> 误报）列示如下：</p>
+    <table>
+      <thead><tr><th>课题组</th><th>DOI</th><th>期刊</th><th>人工核验排除原因（良性机制）</th></tr></thead>
+      <tbody><tr><td>Lab 1</td><td><code>10.1038/s41418-025-01657-7</code></td><td>Cell Death Differ (2026)</td><td>Shared KMT2D expression column across the same 35 lung cancer cell lines correlated against Osimertinib vs Gefitinib IC50 (benign).</td></tr>
+<tr><td>Lab 1</td><td><code>10.1038/s41392-025-02159-1</code></td><td>STTT (2025)</td><td>Same metagenomic abundance row of s__Akkermansia_muciniphila plotted in both Fig 2d heatmap and Fig 2e relative abundance panel (benign).</td></tr>
+<tr><td>Lab 1</td><td><code>10.1093/carcin/bgx099</code></td><td>Carcinogenesis (2017)</td><td>LC-MS/MS proteomics calc. pI and MW [kDa] software output columns (benign Proteome Discoverer output).</td></tr>
+<tr><td>Lab 1</td><td><code>10.1186/s12935-021-01975-z &amp; 02127-z</code></td><td>Cancer Cell Int (2021)</td><td>Cross-paper match is the same annotated clinical lung cancer cohort (SampleID 3439, 3338, 3284... OS_month) analyzed in two follow-up studies.</td></tr>
+<tr><td>Lab 1</td><td><code>10.1038/s41556-025-01809-4</code></td><td>Nat Cell Biol (2025)</td><td>Fig 2c DEXDc/HELICc are co-occurring helicase domains in the exact same RNA helicase proteins (benign domain percentage table).</td></tr>
+<tr><td>Lab 1</td><td><code>10.1038/s41467-020-16880-8</code></td><td>Nat Commun (2020)</td><td>r=1.000 in Fig 7b is driven by 1 single high-leverage outlier (19,710 vs 0.5–1.8); remaining points uncorrelated.</td></tr>
+<tr><td>Lab 1</td><td><code>10.1038/s41467-022-32957-y</code></td><td>Nat Commun (2022)</td><td>MOESM8_ESM.xlsx and _2.xlsx were two copies from Nature+S3 with slightly different metadata; internal Fig 6 r=0.99999 driven by 100/200/300 concentration column.</td></tr>
+<tr><td>Lab 1</td><td><code>10.1038/s41556-023-01165-1</code></td><td>Nat Cell Biol (2023)</td><td>MAGeCK CRISPR screen RRA p-value / FDR discretization (0.99995, 0.99947) in Lib_A/Lib_B.</td></tr>
+<tr><td>Lab 2</td><td><code>10.1038/s41564-025-02107-3</code></td><td>Nat Microbiol (2025)</td><td>Extended Fig. 3b &amp; 3c col 1 is a shared time axis (1.306, 7.788, 14.260, 20.861... min) for two paired Seahorse traces.</td></tr>
+<tr><td>Lab 2</td><td><code>10.1016/j.bioactmat.2025.11.035</code></td><td>Bioact Mater (2026)</td><td>Shared baseline RNA-seq count vectors across Fig 3D/3E (with vs without rRNA) and Fig 3I/4I reference arm.</td></tr>
+<tr><td>Lab 3</td><td><code>10.1038/s43587-024-00613-3</code></td><td>Nat Aging (2024)</td><td>Repeating rational decimals (/7, /19, /23) from integer cell-proportion denominators &amp; IEEE-754 float tails (...999999).</td></tr>
+<tr><td>Lab 3</td><td><code>10.1093/humrep/deae199</code></td><td>Hum Reprod (2024)</td><td>Ratio 1.44270 = 1/ln(2) converting natural-log FC to log2FC; tiny scRNA-seq p-value leading zeros caused D5 chi2 inflation.</td></tr>
+<tr><td>Lab 4</td><td><code>10.1038/s41467-021-21731-1</code></td><td>Nat Commun (2021)</td><td>STATCHECK FALSE POSITIVE DISPROVED: Recomputing one-way ANOVA on Fig. 3l Day 14 raw Source Data yields F(2,25)=6.8048, P=0.00437 (consistent with post-hoc P=0.0171/0.0074); printed F=1.112 is the overall 2-way RM-ANOVA group main effect across Days 0–14. Fig. 5o duplicates are 0.0225 pA patch-clamp ADC quantization steps.</td></tr>
+<tr><td>Lab 4</td><td><code>10.3389/fnins.2022.994575 &amp; fpsyt.2022.1004945</code></td><td>Frontiers (2022)</td><td>GO/KEGG enrichment p-value vs Benjamini-Hochberg FDR constant-ratio scaling.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、付费墙待补审计队列（<code>need_institutional_pdf.csv</code>）</h2>
+    <p>共登记 <strong>131 篇</strong>无开放 PMCID 且非开放 ESM 的去重付费墙论文（<strong>HIGH 优先级 56 篇</strong>、STANDARD 75 篇），已按高影响力期刊排序输出至 <code>need_institutional_pdf.csv</code>，建议优先调阅崔隽课题组 28 篇付费墙高影响力论文。</p>
+  </section>
+
+  <footer>
+    Cluster-Expansion Specialist Team C39 &middot; 严格 0% 分母重叠 &middot; 0% 误报 &middot; 全部交付文件 &lt; 5 MB
+  </footer>
+</div>
+</body>
+</html>

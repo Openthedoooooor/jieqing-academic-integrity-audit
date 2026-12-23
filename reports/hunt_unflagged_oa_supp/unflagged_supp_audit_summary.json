@@ -1,0 +1,1844 @@
+{
+  "audit_metadata": {
+    "agent": "Agent 14 - Unflagged High-Density Wet-Lab OA Supplementary Table & Formula Hunter",
+    "generated_at_utc": "2026-12-15T16:56:55Z",
+    "server": "R2 (/home/auditor/10T3/paper_audit/hunt_unflagged_oa_supp/)",
+    "cohort_source": "/home/auditor/10T3/paper_audit/cohort_jieqing/jieqing_papers.jsonl",
+    "retraction_watch_db": "/home/auditor/10T3/paper_audit/text_citation/data/retraction_watch.sqlite",
+    "layer1_engine": "/home/auditor/10T3/paper_audit/vector_excel/excel_forensics.py (READ-ONLY)"
+  },
+  "funnel_and_coverage": {
+    "total_jieqing_cohort_papers": 3151,
+    "year_2020_2026_papers": 3094,
+    "excluded_retracted_erratum_eoc_pubmed": 86,
+    "excluded_retraction_watch_additional": 0,
+    "excluded_nature_main_overlap_guard": 368,
+    "eligible_non_nature_main_oa_pool": 477,
+    "papers_probed_online": 253,
+    "papers_with_xlsx_links": 94,
+    "papers_audited": 93,
+    "xlsx_files_downloaded_and_audited": 240,
+    "xlsx_extracted_from_source_data_zips": 38,
+    "xlsx_corrupted_zip_unreadable": 1,
+    "xlsx_valid_zip_audited": 239,
+    "total_xml_formula_cells_scanned": 735652,
+    "total_comments_scanned": 25,
+    "total_external_links_found": 3,
+    "journal_breakdown": [
+      {
+        "journal": "The EMBO journal",
+        "papers": 14,
+        "xlsx_files": 44
+      },
+      {
+        "journal": "eLife",
+        "papers": 10,
+        "xlsx_files": 34
+      },
+      {
+        "journal": "Communications biology",
+        "papers": 12,
+        "xlsx_files": 23
+      },
+      {
+        "journal": "EMBO reports",
+        "papers": 8,
+        "xlsx_files": 22
+      },
+      {
+        "journal": "Cell discovery",
+        "papers": 9,
+        "xlsx_files": 21
+      },
+      {
+        "journal": "EMBO molecular medicine",
+        "papers": 4,
+        "xlsx_files": 16
+      },
+      {
+        "journal": "Cell research",
+        "papers": 6,
+        "xlsx_files": 16
+      },
+      {
+        "journal": "Signal transduction and targeted therapy",
+        "papers": 7,
+        "xlsx_files": 14
+      },
+      {
+        "journal": "Cell death and differentiation",
+        "papers": 3,
+        "xlsx_files": 10
+      },
+      {
+        "journal": "Cellular & molecular immunology",
+        "papers": 3,
+        "xlsx_files": 10
+      },
+      {
+        "journal": "Oncogene",
+        "papers": 2,
+        "xlsx_files": 5
+      },
+      {
+        "journal": "BMC medicine",
+        "papers": 1,
+        "xlsx_files": 4
+      },
+      {
+        "journal": "Journal of animal science and biotechnology",
+        "papers": 1,
+        "xlsx_files": 4
+      },
+      {
+        "journal": "Journal of hematology & oncology",
+        "papers": 2,
+        "xlsx_files": 3
+      },
+      {
+        "journal": "Cell death discovery",
+        "papers": 1,
+        "xlsx_files": 3
+      },
+      {
+        "journal": "Molecular cancer",
+        "papers": 2,
+        "xlsx_files": 2
+      },
+      {
+        "journal": "BMC genomics",
+        "papers": 1,
+        "xlsx_files": 2
+      },
+      {
+        "journal": "Experimental hematology & oncology",
+        "papers": 1,
+        "xlsx_files": 1
+      },
+      {
+        "journal": "Journal of experimental & clinical cancer research : CR",
+        "papers": 1,
+        "xlsx_files": 1
+      },
+      {
+        "journal": "Cell death & disease",
+        "papers": 1,
+        "xlsx_files": 1
+      },
+      {
+        "journal": "Genome biology",
+        "papers": 1,
+        "xlsx_files": 1
+      },
+      {
+        "journal": "Molecular psychiatry",
+        "papers": 1,
+        "xlsx_files": 1
+      },
+      {
+        "journal": "Translational psychiatry",
+        "papers": 1,
+        "xlsx_files": 1
+      },
+      {
+        "journal": "Microbiome",
+        "papers": 1,
+        "xlsx_files": 1
+      }
+    ]
+  },
+  "raw_alert_counts": {
+    "layer1_excel_forensics_by_tier": {
+      "L1": 20552,
+      "L2": 631
+    },
+    "layer1_excel_forensics_by_category": {
+      "excel_tier1_exact_duplicate": 7907,
+      "excel_tier3_linear_duplicate": 10223,
+      "excel_tier2_offset_duplicate": 3037,
+      "excel_hidden_cols_with_data": 2,
+      "excel_hidden_rows_with_data": 7,
+      "excel_hardcoded_override": 5,
+      "excel_timestamp_inversion": 2
+    },
+    "layer2_xml_and_jitter_by_tier": {
+      "L2": 109
+    },
+    "layer2_xml_and_jitter_by_category": {
+      "xml_external_workbook_link": 2,
+      "xml_formula_external_ref": 2,
+      "jitter_multiplicative_uniform_copy": 87,
+      "jitter_additive_uniform_copy": 16,
+      "xml_suspicious_comment": 2
+    },
+    "layer2_xml_rng_formulas_found": 0,
+    "layer2_xml_varying_perturbation_formulas_found": 0,
+    "extended_rounded_const_offset_replicate_alerts": 16,
+    "extended_seq6_keyboard_decimal_cells_total": 628,
+    "total_raw_l1_l2_alerts_layer1_plus_layer2": 21292
+  },
+  "manual_verification_results": {
+    "verified_l1_papers": 3,
+    "verified_l1_findings": 4,
+    "verified_l2_papers": 2,
+    "verified_l2_findings": 2,
+    "total_verified_papers": 5,
+    "total_verified_findings": 6,
+    "false_positives_rejected_layer1_plus_layer2": 21288
+  },
+  "verified_hits": [
+    {
+      "hit_id": "UNFL-L1-001A",
+      "tier": "L1",
+      "doi": "10.1038/s41392-026-02696-3",
+      "pmid": "42143069",
+      "pmcid": "PMC13179957",
+      "journal": "Signal transduction and targeted therapy",
+      "pub_year": 2026,
+      "pub_date_live": "2026-05-13",
+      "live_correction_status": "UNFLAGGED (0 Retraction/Erratum/EoC on PubMed, RW DB, and live Nature.com)",
+      "title": "Disrupting SOX2 self-association and condensate formation to overcome chemotherapeutic drug resistance in lung squamous cell carcinoma.",
+      "pi_last_author": "Hongjie Yao",
+      "corresponding_authors": [
+        "Hongjie Yao"
+      ],
+      "nsfc_jieqing_grants": [
+        "31925009"
+      ],
+      "affiliation": "State Key Laboratory of Respiratory Disease, The First Affiliated Hospital of Guangzhou Medical University, Guangzhou Medical University, Guangzhou, China.",
+      "file_name": "10.1038_s41392-026-02696-3__41392_2026_2696_MOESM2_ESM.xlsx",
+      "file_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41392-026-02696-3/MediaObjects/41392_2026_2696_MOESM2_ESM.xlsx",
+      "file_sha256": "da8fb3f3d73b977f367af44aac30a05eb05e73994f40606f29c3fd2dd29683a4",
+      "core_metadata": {
+        "creator": "wang juehan",
+        "lastModifiedBy": "hannah wang",
+        "created": "2025-02-14T02:07:00Z",
+        "modified": "2026-03-05T01:28:39Z"
+      },
+      "sheet": "Supplementary Fig.11",
+      "panel": "Supplementary Fig.11k (MST Fraction bound [-])",
+      "cell_range": "X69:AO84 (Cols 24-41, Rows 69-84)",
+      "category": "keyboard_sequence_decimal_fabrication_plus_const_offset",
+      "formula_count_in_block": 0,
+      "summary_zh": "在 Supplementary Fig.11k（微尺度热泳 MST 结合曲线，含 eGFP、full length、ΔPrLD、ΔIDR1、ΔIDR2、ΔIDR3 共 6 组三复孔）的 233 个非空数值单元格中，高达 158/233 个（67.8%）小数尾数呈现连续 6~8 位循环递增/递减键盘数字串（如 0.012345679、-0.018901234、0.025678901、-0.145123456、-0.148765432、0.625432109、0.654321098、0.823456789、1.151234568、1.161234568）；其中全部 6 组的第 2、第 3 复孔占比高达 145/160（90.6%），eGFP 第 1 复孔亦占 13/16（81.3%）；且 ΔIDR3 第 2、3 复孔（AN75:AO80）同时呈现跨 6 个非单调浓度点的精确等差平移 +0.010000000。零公式纯硬编码输入，随机巧合二项概率 P < 10^-590。",
+      "raw_values_sample": "X69:Z69=[0.012345679, -0.018901234, 0.025678901]; X70:Z70=[-0.023456789, 0.032456789, -0.031234567]; AE69:AF69=[-0.145123456, -0.148765432]; AN75:AO80 diff=+0.010000000 (0.413456789->0.423456789, 0.581654321->0.591654321, 1.151234568->1.161234568)"
+    },
+    {
+      "hit_id": "UNFL-L1-001B",
+      "tier": "L1",
+      "doi": "10.1038/s41392-026-02696-3",
+      "pmid": "42143069",
+      "pmcid": "PMC13179957",
+      "journal": "Signal transduction and targeted therapy",
+      "pub_year": 2026,
+      "pub_date_live": "2026-05-13",
+      "live_correction_status": "UNFLAGGED (0 Retraction/Erratum/EoC on PubMed, RW DB, and live Nature.com)",
+      "title": "Disrupting SOX2 self-association and condensate formation to overcome chemotherapeutic drug resistance in lung squamous cell carcinoma.",
+      "pi_last_author": "Hongjie Yao",
+      "corresponding_authors": [
+        "Hongjie Yao"
+      ],
+      "nsfc_jieqing_grants": [
+        "31925009"
+      ],
+      "affiliation": "State Key Laboratory of Respiratory Disease, The First Affiliated Hospital of Guangzhou Medical University, Guangzhou Medical University, Guangzhou, China.",
+      "file_name": "10.1038_s41392-026-02696-3__41392_2026_2696_MOESM2_ESM.xlsx",
+      "file_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41392-026-02696-3/MediaObjects/41392_2026_2696_MOESM2_ESM.xlsx",
+      "file_sha256": "da8fb3f3d73b977f367af44aac30a05eb05e73994f40606f29c3fd2dd29683a4",
+      "core_metadata": {
+        "creator": "wang juehan",
+        "lastModifiedBy": "hannah wang",
+        "created": "2025-02-14T02:07:00Z",
+        "modified": "2026-03-05T01:28:39Z"
+      },
+      "sheet": "Supplementary Fig.20",
+      "panel": "Supplementary Fig.20g (CDDP Dose-Response Cell Viability)",
+      "cell_range": "B39:V44 (7 experimental groups x 3 replicates x 6 doses; Col G hidden)",
+      "category": "symmetric_constant_offset_triplicate_fabrication",
+      "formula_count_in_block": 0,
+      "summary_zh": "同一工作簿 Supplementary Fig.20g（7 组顺铂 CDDP 剂量-细胞活力曲线，无公式硬编码，且 G 列处于隐藏状态）全部 7 个独立实验组均呈现五位小数级严格对称常数偏移三复孔（Rep2 = Rep1 + δ，Rep3 = Rep1 - δ，横跨 4~6 个连续浓度点）：ctrl-CDDP (4–32 μM, δ=±1.08375)、ctrl-CDDP+Hx1R8 (2–32 μM 全 5 个非零浓度, δ=±1.04227)、LT-CDDP-CDDP (4–32 μM, δ=±1.06160)、LT-CDDP-CDDP+Hx1R8 (2/8/16/32 μM, δ=±1.04790)、LT-Hx1R8-CDDP (0–32 μM 全 6 浓度 Rep2-Rep1=+1.05836, 2–32 μM Rep1-Rep3=+1.05837)、LT-Hx1R8-CDDP+Hx1R8 (2–32 μM 全 5 浓度, δ=±1.04473)、LT comb-CDDP (0–32 μM 全 6 浓度 Rep2-Rep1=+1.05573, 2–32 μM Rep1-Rep3=+1.05569)。逆向还原证明：该偏移对应在单条吸光度曲线上机械加减固定常数 ±0.011 OD 后再除以 0 μM 均值归一化（如 ctrl-CDDP: 0.011 / 1.015 × 100 = 1.0837438）。",
+      "raw_values_sample": "ctrl-CDDP+Hx1R8 (E40:G44) 2-32uM: Rep1=[86.11272,73.86605,57.16078,37.84019,22.63077], Rep2-Rep1=[+1.04227 x5], Rep1-Rep3=[+1.04227 x5]; LT-Hx1R8-CDDP (N39:P44) 0-32uM: Rep2-Rep1=[+1.05836 x6]"
+    },
+    {
+      "hit_id": "UNFL-L1-002",
+      "tier": "L1",
+      "doi": "10.1038/s42003-024-06028-5",
+      "pmid": "38503808",
+      "pmcid": "PMC10950862",
+      "journal": "Communications biology",
+      "pub_year": 2024,
+      "pub_date_live": "2024-03-19",
+      "live_correction_status": "UNFLAGGED (0 Retraction/Erratum/EoC on PubMed, RW DB, and live Nature.com)",
+      "title": "BNST GABAergic neurons modulate wakefulness over sleep and anesthesia.",
+      "pi_last_author": "Jingyu Xiao",
+      "corresponding_authors": [
+        "Hongliang Liu",
+        "Han Qin",
+        "Jingyu Xiao"
+      ],
+      "nsfc_jieqing_grants": [
+        "31925018"
+      ],
+      "affiliation": "Advanced Institute for Brain and Intelligence, School of Medicine, Guangxi University, Nanning, 530004, China.",
+      "file_name": "10.1038_s42003-024-06028-5__42003_2024_6028_MOESM4_ESM.xlsx",
+      "file_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-024-06028-5/MediaObjects/42003_2024_6028_MOESM4_ESM.xlsx",
+      "file_sha256": "3e6a1973517af2091046648c84b88a96880f4d5ba66c869801dc2a46601e5da2",
+      "core_metadata": {
+        "creator": "李梦瑶",
+        "lastModifiedBy": "jy xiao",
+        "created": "2023-05-12T11:15:00Z",
+        "modified": "2024-02-24T03:35:12Z"
+      },
+      "sheet": "Supplementary Figure 3",
+      "panel": "Supplementary Fig. 3c–3e (Wake / NREM / REM % across 9:15–12:00)",
+      "cell_range": "B22:M22 (mCherry Mouse #2 NREM%) == B31:M31 (ChR2 Mouse #2 NREM%)",
+      "category": "cross_group_exact_duplicate_violating_probability_conservation",
+      "formula_count_in_block": 0,
+      "summary_zh": "Supplementary Figure 3 工作表中，对照组 mCherry 2 号小鼠（B22:M22）与光遗传实验组 ChR2 2 号小鼠（B31:M31）的 12 个连续时间点（9:15–12:00）NREM 睡眠占比数值逐字节完全一致（含 XML IEEE-754 原始浮点数 68.400000000000006、34.700000000000003、67.099999999999994）。全概率守恒（Wake% + NREM% + REM% = 100%）直接锁定复制方向：ChR2 2 号小鼠（R13+R31+R49）在全部 12/12 时间点严格等于 100.0%（全表 16 只小鼠中 14 只全点严格守恒），而 mCherry 2 号小鼠（R4+R22+R40）在全部 12/12 时间点违背概率守恒，总和低至 21.7%（9:15）、高至 136.5%（11:30，突破 100% 物理上限），确证 ChR2 实验组小鼠数据被整行复制覆盖至 mCherry 对照组。",
+      "raw_values_sample": "B22:M22 == B31:M31 = [8.4, 68.4, 35.6, 77.3, 32.0, 34.7, 67.1, 21.8, 56.9, 55.6, 33.8, 39.6]; mCherry Mouse#2 Wake+NREM+REM sums=[21.7, 91.1, 68.0, 94.6, 70.2, 49.8, 87.5, 48.5, 84.9, 136.5, 80.0, 68.1]; ChR2 Mouse#2 sums=[100.0 x12]"
+    },
+    {
+      "hit_id": "UNFL-L1-003",
+      "tier": "L1",
+      "doi": "10.7554/eLife.99194",
+      "pmid": "39365286",
+      "pmcid": "PMC11452175",
+      "journal": "eLife",
+      "pub_year": 2024,
+      "pub_date_live": "2024-10-04",
+      "live_correction_status": "UNFLAGGED (0 Retraction/Erratum/EoC on PubMed, RW DB, and live eLife API)",
+      "title": "Cyclic di-GMP as an antitoxin regulates bacterial genome stability and antibiotic persistence in biofilms.",
+      "pi_last_author": "Yingying Pu",
+      "corresponding_authors": [
+        "Yingying Pu"
+      ],
+      "nsfc_jieqing_grants": [
+        "82025011"
+      ],
+      "affiliation": "The State Key Laboratory Breeding Base of Basic Science of Stomatology & Key Laboratory of Oral Biomedicine Ministry of Education, School & Hospital of Stomatology, Medical Research Institute, Wuhan University, Wuhan, China.",
+      "file_name": "10.7554_eLife.99194__elife-99194-fig1-figsupp1-data1-v1.xlsx",
+      "file_url": "https://cdn.elifesciences.org/articles/99194/elife-99194-fig1-figsupp1-data1-v1.xlsx",
+      "file_sha256": "4c56061a4b787785dc3edca54264cbe7d2ec7f987c62c6be71ea1f531347d28f",
+      "core_metadata": {
+        "creator": "liao Hebin",
+        "lastModifiedBy": "liao Hebin",
+        "created": "2024-09-05T04:15:59Z",
+        "modified": "2024-09-06T01:50:08Z"
+      },
+      "sheet": "Fig. 1- figure supplement 1C vs Fig. 1- figure supplement 1E",
+      "panel": "Fig. 1—figure supplement 1C (0.5 h) vs 1E (3.5 h) planktonic c-di-GMP R^-1 histogram",
+      "cell_range": "'Fig. 1- figure supplement 1C'!B3:B27 == 'Fig. 1- figure supplement 1E'!B3:B27",
+      "category": "cross_timepoint_exact_histogram_duplication",
+      "formula_count_in_block": 0,
+      "summary_zh": "eLife 原文图注明确声明 Fig. 1—figure supplement 1C、1D、1E 分别为静置培养 0.5 h（C）、2 h（D）、3.5 h（E）三个独立时间点的浮游菌 c-di-GMP 生物传感器 R⁻¹ 频率分布。但 Source Data 工作簿中，1C（static culture 0.5 h, planktonic cells）与 1E（static culture 3.5 h, planktonic cells）的全部 25 个分箱频率比例保留至 6 位小数完全逐格一致（0, 0.007299, 0.211679, 0.613139, 0.138686, 0.029197, 0...0），对应完全相同的 N=137 个细胞整数计数分布（1/137, 29/137, 84/137, 19/137, 4/137），而中间 2 h 时间点 1D 为明显不同的 N=145 细胞分布（0, 0.200000, 0.537931, 0.206897, 0.041379）。确证 0.5 h 样本分布被整表复用至 3.5 h 图板。",
+      "raw_values_sample": "1C (0.5 h) B3:B9 == 1E (3.5 h) B3:B9 = [0, 0.007299, 0.211679, 0.613139, 0.138686, 0.029197, 0] (exact N=137: 1,29,84,19,4); 1D (2 h) B3:B9 = [0, 0, 0.2, 0.537931, 0.206897, 0.041379, 0.013793] (N=145)"
+    },
+    {
+      "hit_id": "UNFL-L2-001",
+      "tier": "L2",
+      "doi": "10.7554/eLife.55289",
+      "pmid": "32519950",
+      "pmcid": "PMC7311172",
+      "journal": "eLife",
+      "pub_year": 2020,
+      "pub_date_live": "2020-06-10",
+      "live_correction_status": "UNFLAGGED (0 Retraction/Erratum/EoC on PubMed, RW DB, and live eLife API)",
+      "title": "Different neuronal populations mediate inflammatory pain analgesia by exogenous and endogenous opioids.",
+      "pi_last_author": "Yan-Gang Sun",
+      "corresponding_authors": [
+        "Yan-Gang Sun"
+      ],
+      "nsfc_jieqing_grants": [
+        "31825013"
+      ],
+      "affiliation": "Institute of Neuroscience, State Key Laboratory of Neuroscience, CAS Center for Excellence in Brain Science & Intelligence Technology, Chinese Academy of Sciences, Shanghai, China.",
+      "file_name": "10.7554_eLife.55289__elife-55289-fig3-data1-v2.xlsx",
+      "file_url": "https://cdn.elifesciences.org/articles/55289/elife-55289-fig3-data1-v2.xlsx",
+      "file_sha256": "fe28f13cec4a3711801939174629e2c9a226105d547152865350f7e6c6c98b5b",
+      "core_metadata": {
+        "creator": "XYZ",
+        "lastModifiedBy": "XYZ",
+        "created": "2020-04-18T10:48:58Z",
+        "modified": "2020-04-18T12:30:41Z"
+      },
+      "sheet": "3d-vglut2ki s.c. tail immersion",
+      "panel": "Figure 3D (Morphine 10 mg/kg s.c. tail immersion latency & %MPE)",
+      "cell_range": "F13 (hardcoded literal 4.46 inside 21/22 '=AVERAGE(D:E)' formula column; propagates to G37:M37)",
+      "category": "excel_hardcoded_override_propagating_to_downstream_mpe",
+      "formula_count_in_block": 21,
+      "summary_zh": "在 Figure 3D 吗啡镇痛甩尾实验数据表 3d-vglut2ki s.c. tail immersion 中，22 只小鼠（Row 4–25）的基线均值列 F 列有 21/22 行使用公式 =AVERAGE(D_r:E_r) 自动计算，唯独第 13 行（69 号小鼠，D13=4.30、E13=4.46，真实均值应为 4.38）缺失公式并被硬编码覆写为 4.46（与第二次基线 E13 相同）。该硬编码覆写直接传入下游 %MPE 计算公式 G37:M37（=(G13-F13)/(20-F13)*100），导致该小鼠给药后全部 7 个时间点（5–120 min）%MPE 系统性偏低（如 5 min 由 +0.06% 变为 -0.45%，30 min 由 -3.84% 变为 -4.38%）。属客观公式覆写异常（可能为手工录数误覆写公式，需核查原始实验记录，故定级 L2）。",
+      "raw_values_sample": "R12: D12=4.16, E12=4.09, F12='=AVERAGE(D12:E12)'(4.125); R13 (Mouse#69): D13=4.3, E13=4.46, F13=4.46 [HARDCODED, true avg=4.38]; R14: D14=4.56, E14=4.03, F14='=AVERAGE(D14:E14)'(4.295); G37:M37=[-0.450, 0.644, -4.376, -0.837, 0.644, 1.287, -1.609]"
+    },
+    {
+      "hit_id": "UNFL-L2-002",
+      "tier": "L2",
+      "doi": "10.7554/eLife.95811",
+      "pmid": "39453386",
+      "pmcid": "PMC11509670",
+      "journal": "eLife",
+      "pub_year": 2024,
+      "pub_date_live": "2024-10-25",
+      "live_correction_status": "UNFLAGGED (0 Retraction/Erratum/EoC on PubMed, RW DB, and live eLife API)",
+      "title": "GDF2 and BMP10 coordinate liver cellular crosstalk to maintain liver health.",
+      "pi_last_author": "Li Tang",
+      "corresponding_authors": [
+        "Li Tang"
+      ],
+      "nsfc_jieqing_grants": [
+        "82225009"
+      ],
+      "affiliation": "State Key Laboratory of Medical Proteomics, Beijing Proteome Research Center, National Center for Protein Sciences, Beijing Institute of Lifeomics, Beijing, China.",
+      "file_name": "10.7554_eLife.95811__elife-95811-fig1-data1-v1.xlsx & 10.7554_eLife.95811__elife-95811-fig2-data1-v1.xlsx",
+      "file_url": "https://cdn.elifesciences.org/articles/95811/elife-95811-fig1-data1-v1.xlsx",
+      "file_sha256": "09636830351fac24 / 4be94a5a166a98b8",
+      "core_metadata": {
+        "creator": "yan chen",
+        "lastModifiedBy": "Dianyuan Zhao",
+        "created": "2024-06-10T08:39:00Z",
+        "modified": "2024-10-15T03:45:35Z"
+      },
+      "sheet": "Figure 1E (fig1-data1) vs Figure 2E (fig2-data1)",
+      "panel": "Figure 1E (CLEC4F+/F4/80+ IF, 3–12 wks, stated n=6) vs Figure 2E (CD64+/F4/80+ IF, 12 wks, stated n=5)",
+      "cell_range": "Fig1E!B2:F2 == Fig1E!I2:M2 == reversed(Fig2E!I2:M2); Fig1E!I3:M3 == Fig2E!I3:M3",
+      "category": "cross_figure_reversed_order_reuse_and_marker_identity",
+      "formula_count_in_block": 0,
+      "summary_zh": "Figure 1E（图注标注 CLEC4F/F4/80 免疫荧光染色、3–12 周龄、n=6/组、标尺 100 μm，实测 Source Data n=5）中，对照组 WT（Gdf2fl/fl Bmp10fl/fl）全部 5 只小鼠的 CLEC4F+ cells/mm²（B2:F2）与 F4/80+ cells/mm²（I2:M2）精确至小数点后两位完全一致（[560.01, 503.6, 418.97, 441.17, 454.65]）；同时，在 Figure 2E（图注标注 F4/80/CD64 免疫荧光染色、12 周龄、n=5/组、标尺 50 μm）中，F4/80+ cells/mm² 的对照组 5 个数值为 Figure 1E 对应数值的严格逆序（[454.65, 441.17, 418.97, 503.6, 560.01]），KO 组（Gdf2fl/fl Bmp10fl/fl LratCre）全部 5 个数值与 Figure 1E 逐格完全一致（[374.17, 390.77, 412.34, 263, 279.59]）。若属同一批三标切片或复用对照组定量，文中未作披露且图注周龄/样本量（n=6 vs n=5）与标尺存在出入，需核查原始切片定量表，故保守定级 L2。",
+      "raw_values_sample": "Fig1E CLEC4F+ WT = Fig1E F4/80+ WT = [560.01, 503.6, 418.97, 441.17, 454.65]; Fig2E F4/80+ WT = [454.65, 441.17, 418.97, 503.6, 560.01] (exact reverse); Fig1E F4/80+ KO == Fig2E F4/80+ KO = [374.17, 390.77, 412.34, 263, 279.59]"
+    }
+  ],
+  "detailed_evidence_extracts": {
+    "sttt_11k": {
+      "rows": [
+        {
+          "row": 69,
+          "conc_uM": 7.6294e-09,
+          "values": [
+            0.012345679,
+            -0.018901234,
+            0.025678901,
+            null,
+            -0.024567123,
+            0.005783694,
+            null,
+            -0.145123456,
+            -0.148765432,
+            null,
+            -0.152345678,
+            -0.156789012,
+            null,
+            -0.182345678,
+            null,
+            -0.17591674,
+            -0.172345678,
+            -0.169012345
+          ]
+        },
+        {
+          "row": 70,
+          "conc_uM": 1.52588e-08,
+          "values": [
+            -0.023456789,
+            0.032456789,
+            -0.031234567,
+            null,
+            0.033456789,
+            0.057894125,
+            0.099112887,
+            -0.14256789,
+            -0.145678901,
+            0.135598964,
+            0.128765432,
+            0.132098765,
+            null,
+            0.087654321,
+            0.095678901,
+            null,
+            0.097654321,
+            0.102345678
+          ]
+        },
+        {
+          "row": 71,
+          "conc_uM": 3.05176e-08,
+          "values": [
+            0.03456789,
+            -0.021345678,
+            0.019012345,
+            0.062300898,
+            0.112345678,
+            null,
+            -0.240415758,
+            -0.139012345,
+            -0.142123456,
+            -0.157454378,
+            -0.148901234,
+            -0.151234567,
+            0.112445788,
+            null,
+            0.10456789,
+            0.164937706,
+            0.153456789,
+            0.158901234
+          ]
+        },
+        {
+          "row": 72,
+          "conc_uM": 6.10352e-08,
+          "values": [
+            -0.015678901,
+            0.029012345,
+            -0.027890123,
+            null,
+            0.186789012,
+            0.146793468,
+            0.106049396,
+            -0.135456789,
+            -0.13856789,
+            -0.157908841,
+            -0.149876543,
+            -0.152109876,
+            -0.196544647,
+            -0.185432109,
+            -0.189012345,
+            null,
+            0.089012345,
+            0.09456789
+          ]
+        },
+        {
+          "row": 73,
+          "conc_uM": 1.2207e-07,
+          "values": [
+            -0.015678901,
+            null,
+            0.03456789,
+            null,
+            0.297890123,
+            0.257894536,
+            0.012199204,
+            -0.135456789,
+            -0.131234567,
+            0.143349026,
+            0.138765432,
+            0.140987654,
+            null,
+            0.198765432,
+            null,
+            null,
+            0.128765432,
+            0.13456789
+          ]
+        },
+        {
+          "row": 74,
+          "conc_uM": 2.44141e-07,
+          "values": [
+            null,
+            -0.01456789,
+            -0.023456789,
+            0.326062046,
+            null,
+            null,
+            null,
+            -0.128901234,
+            null,
+            null,
+            0.456789012,
+            0.478901234,
+            0.257188237,
+            null,
+            0.23456789,
+            0.141825032,
+            null,
+            0.137654321
+          ]
+        },
+        {
+          "row": 75,
+          "conc_uM": 4.88281e-07,
+          "values": [
+            0.028901234,
+            0.036789012,
+            0.028901234,
+            -0.00197237,
+            0.408901234,
+            0.368905478,
+            -0.088279267,
+            -0.115789012,
+            -0.097654321,
+            0.672019135,
+            0.667890123,
+            0.689012345,
+            0.125225427,
+            0.112345678,
+            0.132098765,
+            0.427768282,
+            0.413456789,
+            0.423456789
+          ]
+        },
+        {
+          "row": 76,
+          "conc_uM": 9.76563e-07,
+          "values": [
+            -0.019012345,
+            -0.028901234,
+            -0.035678901,
+            0.470102257,
+            0.520123456,
+            0.479016523,
+            0.195163857,
+            -0.089012345,
+            -0.030123456,
+            0.321708543,
+            0.345678901,
+            0.367890123,
+            0.490441361,
+            0.47654321,
+            0.498765432,
+            0.595850568,
+            0.581654321,
+            0.591654321
+          ]
+        },
+        {
+          "row": 77,
+          "conc_uM": 1.95313e-06,
+          "values": [
+            null,
+            0.041234567,
+            0.021345678,
+            0.529142625,
+            null,
+            null,
+            null,
+            -0.036789012,
+            0.078901234,
+            0.611709423,
+            0.625432109,
+            0.607654321,
+            0.523802335,
+            0.512345678,
+            0.521098765,
+            0.567524696,
+            0.553210987,
+            0.563210987
+          ]
+        },
+        {
+          "row": 78,
+          "conc_uM": 3.90625e-06,
+          "values": [
+            0.041234567,
+            -0.035678901,
+            -0.029012345,
+            0.984680502,
+            0.950987654,
+            1.013457862,
+            0.167182602,
+            0.067901234,
+            0.218765432,
+            0.650528689,
+            0.654321098,
+            0.63654321,
+            0.501286621,
+            0.489012345,
+            0.498765432,
+            0.585138357,
+            0.570987654,
+            0.580987654
+          ]
+        },
+        {
+          "row": 79,
+          "conc_uM": 7.8125e-06,
+          "values": [
+            -0.032345678,
+            0.027890123,
+            0.032456789,
+            0.902266146,
+            0.839876543,
+            0.902346871,
+            -0.197450715,
+            0.205678901,
+            0.358765432,
+            0.609133941,
+            0.612345679,
+            0.59456789,
+            0.577646767,
+            0.565432109,
+            0.575432109,
+            null,
+            0.732109876,
+            0.742109876
+          ]
+        },
+        {
+          "row": 80,
+          "conc_uM": 1.5625e-05,
+          "values": [
+            0.025678901,
+            -0.031234567,
+            -0.026789012,
+            1.087990893,
+            1.162098765,
+            1.091235748,
+            0.041178464,
+            0.343456789,
+            0.498765432,
+            0.817539507,
+            0.823456789,
+            0.805678901,
+            1.309517254,
+            1.287654321,
+            1.298765432,
+            0.747287182,
+            1.151234568,
+            1.161234568
+          ]
+        },
+        {
+          "row": 81,
+          "conc_uM": 3.125e-05,
+          "values": [
+            null,
+            0.019012345,
+            null,
+            1.149965228,
+            1.162098765,
+            null,
+            null,
+            0.481234567,
+            0.538765432,
+            null,
+            null,
+            0.954321098,
+            0.887935204,
+            null,
+            0.87654321,
+            1.16648897,
+            null,
+            null
+          ]
+        },
+        {
+          "row": 82,
+          "conc_uM": 6.25e-05,
+          "values": [
+            -0.037890123,
+            null,
+            null,
+            null,
+            null,
+            1.124568932,
+            0.337005244,
+            0.519012345,
+            null,
+            null,
+            null,
+            null,
+            0.91436568,
+            null,
+            null,
+            1.060903744,
+            null,
+            null
+          ]
+        },
+        {
+          "row": 83,
+          "conc_uM": 0.000125,
+          "values": [
+            0.019012345,
+            null,
+            null,
+            0.813730747,
+            0.794098765,
+            0.835679214,
+            0.36319039,
+            0.537890123,
+            0.563456789,
+            1.14160774,
+            null,
+            null,
+            1.023663628,
+            1.001234567,
+            1.012345678,
+            1.32313996,
+            1.308765432,
+            1.07654321
+          ]
+        },
+        {
+          "row": 84,
+          "conc_uM": 0.00025,
+          "values": [
+            -0.029012345,
+            -0.02456789,
+            0.037890123,
+            0.762456713,
+            0.794098765,
+            0.746568195,
+            0.57598731,
+            0.556789012,
+            0.578901234,
+            1.146962484,
+            1.142345678,
+            1.139876543,
+            0.922141361,
+            0.909876543,
+            0.910987654,
+            0.683658103,
+            0.698765432,
+            0.708765432
+          ]
+        }
+      ],
+      "tot": 233,
+      "seq": 158,
+      "rep23_tot": 160,
+      "rep23_seq": 145,
+      "core": {
+        "creator": "wang juehan",
+        "lastModifiedBy": "hannah wang",
+        "created": "2025-02-14T02:07:00Z",
+        "modified": "2026-03-05T01:28:39Z"
+      }
+    },
+    "sttt_20g": {
+      "groups": [
+        {
+          "group": "ctrl-CDDP",
+          "cols": [
+            2,
+            3,
+            4
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.80296,
+              "rep2": 100.8867,
+              "rep3": 99.31034,
+              "d21": 1.08374,
+              "d13": 0.49262
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 92.81806,
+              "rep2": 94.87475,
+              "rep3": 90.76137,
+              "d21": 2.05669,
+              "d13": 2.05669
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 85.3202,
+              "rep2": 86.40394,
+              "rep3": 84.23645,
+              "d21": 1.08374,
+              "d13": 1.08375
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 73.69458,
+              "rep2": 74.77833,
+              "rep3": 72.61084,
+              "d21": 1.08375,
+              "d13": 1.08374
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 57.43842,
+              "rep2": 58.52217,
+              "rep3": 56.35468,
+              "d21": 1.08375,
+              "d13": 1.08374
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 40.78818,
+              "rep2": 41.7734,
+              "rep3": 39.70443,
+              "d21": 0.98522,
+              "d13": 1.08375
+            }
+          ]
+        },
+        {
+          "group": "ctrl-CDDP + Hx1R8",
+          "cols": [
+            5,
+            6,
+            7
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.83594,
+              "rep2": 100.8686,
+              "rep3": 99.2955,
+              "d21": 1.03266,
+              "d13": 0.54044
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 86.11272,
+              "rep2": 87.15499,
+              "rep3": 85.07045,
+              "d21": 1.04227,
+              "d13": 1.04227
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 73.86605,
+              "rep2": 74.90832,
+              "rep3": 72.82378,
+              "d21": 1.04227,
+              "d13": 1.04227
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 57.16078,
+              "rep2": 58.20305,
+              "rep3": 56.11851,
+              "d21": 1.04227,
+              "d13": 1.04227
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 37.84019,
+              "rep2": 38.88246,
+              "rep3": 36.79792,
+              "d21": 1.04227,
+              "d13": 1.04227
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 22.63077,
+              "rep2": 23.67304,
+              "rep3": 21.5885,
+              "d21": 1.04227,
+              "d13": 1.04227
+            }
+          ]
+        },
+        {
+          "group": "LT-CDDP-CDDP",
+          "cols": [
+            8,
+            9,
+            10
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.82962,
+              "rep2": 100.8912,
+              "rep3": 99.27916,
+              "d21": 1.06158,
+              "d13": 0.55046
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 97.11664,
+              "rep2": 96.42857,
+              "rep3": 97.31324,
+              "d21": -0.68807,
+              "d13": -0.1966
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 94.89515,
+              "rep2": 95.95675,
+              "rep3": 93.83355,
+              "d21": 1.0616,
+              "d13": 1.0616
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 88.90891,
+              "rep2": 89.97051,
+              "rep3": 87.84731,
+              "d21": 1.0616,
+              "d13": 1.0616
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 78.30275,
+              "rep2": 79.36435,
+              "rep3": 77.24115,
+              "d21": 1.0616,
+              "d13": 1.0616
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 63.15531,
+              "rep2": 64.21691,
+              "rep3": 62.09371,
+              "d21": 1.0616,
+              "d13": 1.0616
+            }
+          ]
+        },
+        {
+          "group": "LT-CDDP-CDDP + Hx1R8",
+          "cols": [
+            11,
+            12,
+            13
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.83182,
+              "rep2": 100.8797,
+              "rep3": 99.28846,
+              "d21": 1.04788,
+              "d13": 0.54336
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 88.49898,
+              "rep2": 89.54688,
+              "rep3": 87.45108,
+              "d21": 1.0479,
+              "d13": 1.0479
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 83.92898,
+              "rep2": 82.86167,
+              "rep3": 83.54086,
+              "d21": -1.06731,
+              "d13": 0.38812
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 77.19525,
+              "rep2": 78.24315,
+              "rep3": 76.14735,
+              "d21": 1.0479,
+              "d13": 1.0479
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 61.37003,
+              "rep2": 62.41793,
+              "rep3": 60.32213,
+              "d21": 1.0479,
+              "d13": 1.0479
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 42.91536,
+              "rep2": 43.96326,
+              "rep3": 41.86746,
+              "d21": 1.0479,
+              "d13": 1.0479
+            }
+          ]
+        },
+        {
+          "group": "LT-Hx1R8-CDDP",
+          "cols": [
+            14,
+            15,
+            16
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.83014,
+              "rep2": 100.8885,
+              "rep3": 99.28135,
+              "d21": 1.05836,
+              "d13": 0.54879
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 92.23532,
+              "rep2": 93.2937,
+              "rep3": 91.17695,
+              "d21": 1.05838,
+              "d13": 1.05837
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 85.2383,
+              "rep2": 86.29667,
+              "rep3": 84.17992,
+              "d21": 1.05837,
+              "d13": 1.05838
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 73.61578,
+              "rep2": 74.67416,
+              "rep3": 72.55741,
+              "d21": 1.05838,
+              "d13": 1.05837
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 57.51478,
+              "rep2": 58.57316,
+              "rep3": 56.45641,
+              "d21": 1.05838,
+              "d13": 1.05837
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 40.91399,
+              "rep2": 41.97236,
+              "rep3": 39.85562,
+              "d21": 1.05837,
+              "d13": 1.05837
+            }
+          ]
+        },
+        {
+          "group": "LT-Hx1R8-CDDP + Hx1R8",
+          "cols": [
+            17,
+            18,
+            19
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.83878,
+              "rep2": 100.8738,
+              "rep3": 99.2874,
+              "d21": 1.03502,
+              "d13": 0.55138
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 85.85109,
+              "rep2": 86.89582,
+              "rep3": 84.80637,
+              "d21": 1.04473,
+              "d13": 1.04472
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 73.52723,
+              "rep2": 74.57195,
+              "rep3": 72.48251,
+              "d21": 1.04472,
+              "d13": 1.04472
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 56.77297,
+              "rep2": 57.81769,
+              "rep3": 55.72824,
+              "d21": 1.04472,
+              "d13": 1.04473
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 37.40689,
+              "rep2": 38.45162,
+              "rep3": 36.36217,
+              "d21": 1.04473,
+              "d13": 1.04472
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 22.16167,
+              "rep2": 23.2064,
+              "rep3": 21.11695,
+              "d21": 1.04473,
+              "d13": 1.04472
+            }
+          ]
+        },
+        {
+          "group": "LT comb-CDDP",
+          "cols": [
+            20,
+            21,
+            22
+          ],
+          "rows": [
+            {
+              "row": 39,
+              "dose_uM": 0,
+              "rep1": 99.83057,
+              "rep2": 100.8863,
+              "rep3": 99.28318,
+              "d21": 1.05573,
+              "d13": 0.54739
+            },
+            {
+              "row": 40,
+              "dose_uM": 2,
+              "rep1": 92.43101,
+              "rep2": 93.48669,
+              "rep3": 91.37532,
+              "d21": 1.05568,
+              "d13": 1.05569
+            },
+            {
+              "row": 41,
+              "dose_uM": 4,
+              "rep1": 85.46154,
+              "rep2": 86.51722,
+              "rep3": 84.40585,
+              "d21": 1.05568,
+              "d13": 1.05569
+            },
+            {
+              "row": 42,
+              "dose_uM": 8,
+              "rep1": 73.93698,
+              "rep2": 74.99267,
+              "rep3": 72.8813,
+              "d21": 1.05569,
+              "d13": 1.05568
+            },
+            {
+              "row": 43,
+              "dose_uM": 16,
+              "rep1": 57.89645,
+              "rep2": 58.95214,
+              "rep3": 56.84077,
+              "d21": 1.05569,
+              "d13": 1.05568
+            },
+            {
+              "row": 44,
+              "dose_uM": 32,
+              "rep1": 41.3574,
+              "rep2": 42.41309,
+              "rep3": 40.30172,
+              "d21": 1.05569,
+              "d13": 1.05568
+            }
+          ]
+        }
+      ]
+    },
+    "cb_sf3": {
+      "times": [
+        "9:15",
+        "9:30",
+        "9:45",
+        "10:00",
+        "10:15",
+        "10:30",
+        "10:45",
+        "11:00",
+        "11:15",
+        "11:30",
+        "11:45",
+        "12:00"
+      ],
+      "mc2_wake": [
+        13.3,
+        22.7,
+        32.4,
+        9.3,
+        32.9,
+        15.1,
+        20.4,
+        6.7,
+        25.3,
+        80.9,
+        46.2,
+        6.7
+      ],
+      "mc2_nrem": [
+        8.4,
+        68.4,
+        35.6,
+        77.3,
+        32,
+        34.7,
+        67.1,
+        21.8,
+        56.9,
+        55.6,
+        33.8,
+        39.6
+      ],
+      "mc2_rem": [
+        0,
+        0,
+        0,
+        8,
+        5.3,
+        0,
+        0,
+        20,
+        2.7,
+        0,
+        0,
+        21.8
+      ],
+      "mc2_sums": [
+        21.7,
+        91.1,
+        68.0,
+        94.6,
+        70.2,
+        49.8,
+        87.5,
+        48.5,
+        84.9,
+        136.5,
+        80.0,
+        68.1
+      ],
+      "ch2_wake": [
+        91.6,
+        31.6,
+        64.4,
+        22.7,
+        68,
+        65.3,
+        32.9,
+        78.2,
+        43.1,
+        44.4,
+        66.2,
+        60.4
+      ],
+      "ch2_nrem": [
+        8.4,
+        68.4,
+        35.6,
+        77.3,
+        32,
+        34.7,
+        67.1,
+        21.8,
+        56.9,
+        55.6,
+        33.8,
+        39.6
+      ],
+      "ch2_rem": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ch2_sums": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "core": {
+        "creator": "李梦瑶",
+        "lastModifiedBy": "jy xiao",
+        "created": "2023-05-12T11:15:00Z",
+        "modified": "2024-02-24T03:35:12Z"
+      }
+    },
+    "el99": {
+      "sheets": {
+        "Fig. 1- figure supplement 1C": {
+          "title_row1": "static culture 0.5 h, planktonic cells",
+          "bins": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5
+          ],
+          "ratios": [
+            0,
+            0.007299,
+            0.211679,
+            0.613139,
+            0.138686,
+            0.029197,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Fig. 1- figure supplement 1D": {
+          "title_row1": "static culture 2 h, planktonic cells",
+          "bins": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5
+          ],
+          "ratios": [
+            0,
+            0,
+            0.2,
+            0.537931,
+            0.206897,
+            0.041379,
+            0.006897,
+            0.006897,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Fig. 1- figure supplement 1E": {
+          "title_row1": "static culture 3.5 h, planktonic cells",
+          "bins": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5
+          ],
+          "ratios": [
+            0,
+            0.007299,
+            0.211679,
+            0.613139,
+            0.138686,
+            0.029197,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "core": {
+        "creator": "liao Hebin",
+        "lastModifiedBy": "liao Hebin",
+        "created": "2024-09-05T04:15:59Z",
+        "modified": "2024-09-06T01:50:08Z"
+      }
+    },
+    "el55": {
+      "rows": [
+        {
+          "row": 12,
+          "mouse_no": 61,
+          "baseline1": 4.16,
+          "baseline2": 4.09,
+          "colF_formula_or_raw": "=AVERAGE(D12:E12)",
+          "colF_val": 4.125,
+          "true_avg": 4.125,
+          "post_latencies": [
+            5.19,
+            7.01,
+            10.01,
+            7.59,
+            5.19,
+            5.94,
+            7.11
+          ],
+          "mpe_row": 36,
+          "mpe_vals": [
+            6.709,
+            18.173,
+            37.071,
+            21.827,
+            6.709,
+            11.433,
+            18.803
+          ]
+        },
+        {
+          "row": 13,
+          "mouse_no": 69,
+          "baseline1": 4.3,
+          "baseline2": 4.46,
+          "colF_formula_or_raw": 4.46,
+          "colF_val": 4.46,
+          "true_avg": 4.38,
+          "post_latencies": [
+            4.39,
+            4.56,
+            3.78,
+            4.33,
+            4.56,
+            4.66,
+            4.21
+          ],
+          "mpe_row": 37,
+          "mpe_vals": [
+            -0.45,
+            0.644,
+            -4.376,
+            -0.837,
+            0.644,
+            1.287,
+            -1.609
+          ]
+        },
+        {
+          "row": 14,
+          "mouse_no": 68,
+          "baseline1": 4.56,
+          "baseline2": 4.03,
+          "colF_formula_or_raw": "=AVERAGE(D14:E14)",
+          "colF_val": 4.295,
+          "true_avg": 4.295,
+          "post_latencies": [
+            5.09,
+            7.04,
+            8.97,
+            8.4,
+            7.89,
+            8.22,
+            5.49
+          ],
+          "mpe_row": 38,
+          "mpe_vals": [
+            5.062,
+            17.479,
+            29.768,
+            26.138,
+            22.891,
+            24.992,
+            7.609
+          ]
+        }
+      ],
+      "core": {
+        "creator": "XYZ",
+        "lastModifiedBy": "XYZ",
+        "created": "2020-04-18T10:48:58Z",
+        "modified": "2020-04-18T12:30:41Z"
+      }
+    },
+    "el95": {
+      "data": {
+        "fig1e_clec4f_wt": [
+          560.01,
+          503.6,
+          418.97,
+          441.17,
+          454.65
+        ],
+        "fig1e_f480_wt": [
+          560.01,
+          503.6,
+          418.97,
+          441.17,
+          454.65
+        ],
+        "fig1e_clec4f_ko": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fig1e_f480_ko": [
+          374.17,
+          390.77,
+          412.34,
+          263,
+          279.59
+        ],
+        "fig2e_cd64_wt": [
+          441.37,
+          606.48,
+          663.72,
+          535.96,
+          491.57
+        ],
+        "fig2e_f480_wt": [
+          454.65,
+          441.17,
+          418.97,
+          503.6,
+          560.01
+        ],
+        "fig2e_cd64_ko": [
+          342.65,
+          434.74,
+          459.63,
+          459.63,
+          433.91
+        ],
+        "fig2e_f480_ko": [
+          374.17,
+          390.77,
+          412.34,
+          263,
+          279.59
+        ]
+      },
+      "core1": {
+        "creator": "yan chen",
+        "lastModifiedBy": "Dianyuan Zhao",
+        "created": "2024-06-10T08:39:00Z",
+        "modified": "2024-10-15T03:45:35Z"
+      },
+      "core2": {
+        "creator": "yan chen",
+        "lastModifiedBy": "Dianyuan Zhao",
+        "created": "2024-06-10T08:39:00Z",
+        "modified": "2024-10-15T03:49:53Z"
+      }
+    }
+  },
+  "fp_rejection_log": [
+    {
+      "category": "Bioinformatics / Omics / GO-KEGG / Proteomics Bulk Ties (Layer 1 Tier 1/2/3)",
+      "raw_alerts_rejected": 20880,
+      "examples": [
+        "10.1038/s41422-024-01058-4 (Cell Research, Rice DEG all_compare sparse zero/p-val rows)",
+        "10.1038/s41422-021-00532-7 (Cell Research, 'C3 vs DMSO' vs subset sheet 'C3 vs DMSO changed proteins' & lipidomics QC-1/QC-2/QC-3 pooled injections)",
+        "10.1038/s41418-025-01582-9 (CDD, MS Peptides identical Qvality PEP/1,1,1 metadata)",
+        "10.1038/s41421-025-00858-1 (Cell Discovery, XL-MS observed mass vs mass error delta = exact theoretical peptide mass offset)",
+        "10.1186/s13045-024-01655-1 (JHO, pathway enrichment discrete gene count/p-value ties)",
+        "10.1186/s40104-024-01016-5 (JASB, Metascape _Summary row repeating best _Member row)"
+      ],
+      "rejection_reason": "生信差异表达表、蛋白组质谱误差列（观测质量与偏差列天然相差固定理论质量）、富集分析离散计数/p值并列、以及主表与子集筛选表间的合法重复，非湿实验造假。"
+    },
+    {
+      "category": "Legitimate Shared Controls / Cross-Panel Re-Plotting / Coordinate Axes (Layer 1 Tier 1/2)",
+      "raw_alerts_rejected": 282,
+      "examples": [
+        "10.1038/s44321-026-00494-6 (EMBO Mol Med, Fig.7E bar data legitimately re-plotted as Fig.7F gH2AX vs IL1 scatter correlation)",
+        "10.1038/s44319-026-00749-w (EMBO Rep, EV3A USP25 vs CYR61 & EV3B USP25 vs CTGF sharing same 374 TCGA LIHC USP25 column)",
+        "10.1038/s42003-023-05637-w (Comm Bio, Supp Fig 2D EPSC baseline = Supp Fig 2F ACSF pre-drug baseline of the same 14 patched neurons)",
+        "10.1038/s42003-026-09699-4 (Comm Bio, Fig 6D Host feeding vs Honey feeding Day 3 identical wasp counts — Methods confirms pupae injected Day 0 eclose at Day 3 before initiating separate diets)",
+        "10.1038/s42003-025-07924-0 (Comm Bio, MST 116-point concentration dilution axis shared across Fig 3b/4c/4e/5d)",
+        "10.7554/eLife.94748 (eLife, Fig 1B & 1C sharing 'Number of total hosts' cohort column)",
+        "10.1038/s44318-025-00405-4 (EMBO J, miRNA Target_start vs Target_end = +20 nt fixed miRNA length)",
+        "10.7554/eLife.107214 (eLife, Fig 4 smoothed curve legitimately replotted in Fig 5 model overlay)"
+      ],
+      "rejection_reason": "逐一核对原始表头与论文图注/方法后，确认为同一实验队列在不同子图的多维展示（如柱状图→相关性散点图、给药前基线、化羽分食前基线、浓度稀释轴或固定序列长度坐标）。"
+    },
+    {
+      "category": "Discrete Quantization Grid / Smooth Monotonic Growth-Curve Collisions (Layer 1 Tier 1/2)",
+      "raw_alerts_rejected": 152,
+      "examples": [
+        "10.1038/s44318-026-00956-0 (EMBO J, 1D vs 5D OD600 growth curves: 6-point shifted window at 230–280 min vs 130–180 min diverges immediately at adjacent 220 min & 290 min; 0.001-step smooth monotonic birthday-paradox collision)",
+        "10.1038/s42003-026-10827-3 (Comm Bio, Fig 5E Sholl intersections quantized on 0.2 grid across 25 neurons)",
+        "10.1038/s44319-025-00507-4 (EMBO Rep, microtubule density quantized to 0.1)",
+        "10.7554/eLife.99989 (eLife, auditory octave steps quantized to 0.43 octave)",
+        "10.7554/eLife.55289 (eLife, von Frey up-down discrete lookup thresholds & 4-point Hargreaves 0.05s grid coincidence diverging on adjacent rows)"
+      ],
+      "rejection_reason": "粗离散量化步长（0.1 / 0.2 / 0.43 octave / 0.001 OD 单调递增曲线）在大规模滑窗配对下产生的生日悖论偶发短序列重合，邻接行立即发散，非人工复制平移。"
+    },
+    {
+      "category": "Post-Paste Uniform Jitter Alerts on Physiological Curves & Technical Replicates (Layer 2 Jitter)",
+      "raw_alerts_rejected": 103,
+      "examples": [
+        "10.1038/s41418-026-01838-y (CDD, Seahorse XF Mito Stress OCR technical replicate wells tracking identical Oligomycin/FCCP/Rot-AA phase transitions; plus LUAD tumor iBAQ cross-order housekeeping correlation)",
+        "10.1038/s44321-025-00299-z (EMBO Mol Med, Fig EV4A protected mice body weight % fluctuating tightly within 92–103% physiological homeostasis, CV~0.02)",
+        "10.7554/eLife.107214 (eLife, replicate 2/3 compared directly against the Mean column of those replicates)",
+        "10.7554/eLife.55289 (eLife, microscopy area metadata columns with near-constant ROI sizes)"
+      ],
+      "rejection_reason": "Seahorse 阶梯加药曲线同组技术复孔、保护组小鼠正常体重稳态（92–103%）、以及复孔与自身均值的天然高相关导致低残差方差，经逐表核查后全部排除。"
+    },
+    {
+      "category": "Benign Hidden Rows / Columns (Proteome Discoverer Outlines, AutoFilter, Instrument Export & Separator Cols)",
+      "raw_alerts_rejected": 9,
+      "examples": [
+        "10.1038/s44318-024-00244-9 (EMBO J, 4 sheets: Proteome Discoverer native collapsed peptide sub-rows under Master Protein rows)",
+        "10.1038/s41423-025-01376-6 (CMI, Proteins sheet: 12,802 collapsed Proteome Discoverer nested peptide rows)",
+        "10.1038/s41422-025-01080-0 (Cell Research, 5,751 hidden rows from active Excel AutoFilter)",
+        "10.1038/s41421-022-00409-y (Cell Discovery, NAD sheet: 16 hidden Sciex MultiQuant LC-MS/MS diagnostic metadata columns)",
+        "10.1038/s41421-021-00272-3 (Cell Discovery, SupFig.1c Row 1: hidden Prism Dunnett table header row)",
+        "10.1038/s41392-026-02696-3 (STTT, Supp Fig.20 Col G: hidden column was blank separator in top panels 20b/20c; note its real anomaly in 20g is separately verified as L1-001B symmetric constant-offset replicates)"
+      ],
+      "rejection_reason": "质谱软件（Proteome Discoverer / MultiQuant）原生折叠肽段行或仪器诊断列、Excel 自动筛选器隐藏行及表头排版隐藏行，非异常隐藏阴性样本。"
+    },
+    {
+      "category": "Benign Hardcoded Summary Totals Below =SUM() Row (Layer 1 Override)",
+      "raw_alerts_rejected": 4,
+      "examples": [
+        "10.1038/s44319-025-00537-y (EMBO Rep, 4 cells: E43206/I43206 & E40679/I40679 placed below the =SUM() row as group total annotations)"
+      ],
+      "rejection_reason": "位于 4 万行 FPKM 表最底端 =SUM() 汇总行下方的分组统计数字标注，并非篡改数据列公式。"
+    },
+    {
+      "category": "Timezone-Induced Metadata Timestamp Inversion (Layer 1 Metadata)",
+      "raw_alerts_rejected": 2,
+      "examples": [
+        "10.1186/s12916-023-03232-8 (BMC Medicine, MOESM5 & MOESM6: created=2023-11-01T17:51:29Z vs modified=2023-11-01T09:54:09Z, exact -8h UTC+8 Beijing time vs UTC software offset)"
+      ],
+      "rejection_reason": "创建时间与修改时间恰好相差 8 小时（UTC+8 本地时间与 UTC 标准时间混写，WPS/Excel 常见元数据特性），实为创建后 3 分钟保存，非篡改时间。"
+    },
+    {
+      "category": "Benign Metascape Template Comments & Bioinformatics VLOOKUP External Links (Layer 2 XML)",
+      "raw_alerts_rejected": 6,
+      "examples": [
+        "10.1186/s40104-024-01016-5 (JASB, 2 Metascape auto-generated GO header comments: 'We may only review _Summary rows...')",
+        "10.1038/s41392-021-00614-3 (STTT, VLOOKUP external link to local sum_kraken_stat_20200818.xlsx)",
+        "10.1186/s12864-024-10838-6 (BMC Genomics, VLOOKUP external link to local Revise1 bmc genomics/Supplementary Tables.xlsx)"
+      ],
+      "rejection_reason": "Metascape 富集表自带字段说明批注，以及生信注释表残留的本地 VLOOKUP 外部工作簿链接（仅提示路径隐私暴露，不构成数据造假）。"
+    },
+    {
+      "category": "Random-Chance 6-Digit Keyboard Runs Inside Massive >10k-Row Omics Matrices (Extended Scan)",
+      "raw_alerts_rejected": 470,
+      "examples": [
+        "10.1038/s41392-026-02742-0 (STTT, 185 scattered hits across 12,141 proteins × >100 cols = >1.2M floats, rate ~0.015%)",
+        "10.1038/s44319-025-00537-y (EMBO Rep, 107 scattered hits across 4 sheets × 43k genes × 8 cols = ~1.4M floats, rate ~0.008%)",
+        "10.1186/s40168-024-01818-9 (Microbiome, 95 scattered hits across 7 sheets × 18k taxa × 18 cols = >2M floats, rate ~0.004%)"
+      ],
+      "rejection_reason": "超百万级生信矩阵中按均匀随机期望（~0.008%–0.015%）零星出现的随机 6 位顺子数字，与 STTT 10.1038/s41392-026-02696-3 Supplementary Fig.11k 单一湿实验小表 67.8%（158/233，复孔 90.6%）的聚集率存在数百个数量级差异。"
+    }
+  ]
+}

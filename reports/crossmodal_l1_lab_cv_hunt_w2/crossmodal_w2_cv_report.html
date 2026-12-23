@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Wave-2 跨模态全分辨率图像深度取证报告（浙大邵逸夫 Ring-1 + 六大高勘误序列-L1 震中组）</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background:#f5f7fa; color:#1f2937; margin:0; padding:24px; line-height:1.62; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.07); overflow:hidden; }
+  .hero { background:linear-gradient(135deg,#172554,#1e3a8a); color:#fff; padding:28px 34px; }
+  .hero h1 { margin:0 0 8px 0; font-size:23px; }
+  .hero p { margin:4px 0; color:#dbeafe; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; padding:20px 34px; background:#f8fafc; border-bottom:1px solid #e2e8f0; }
+  .kpi { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; }
+  .kpi .v { font-size:22px; font-weight:700; color:#1e3a8a; }
+  .kpi .k { font-size:12px; color:#64748b; margin-top:2px; }
+  .sec { padding:22px 34px; border-bottom:1px solid #eef2f7; }
+  h2 { margin:0 0 14px 0; font-size:18px; color:#0f172a; border-left:4px solid #2563eb; padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid #e2e8f0; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; color:#334155; font-weight:600; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700; }
+  .badge-clean { background:#dcfce7; color:#166534; }
+  .badge-l2 { background:#fef3c7; color:#92400e; }
+  .case { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:18px 22px; }
+  .case h3 { margin:0 0 10px 0; color:#92400e; font-size:16px; }
+  .ev-img { max-width:100%; border:1px solid #cbd5e1; border-radius:8px; margin-top:12px; display:block; }
+  .callout { background:#eff6ff; border-left:4px solid #3b82f6; padding:12px 16px; border-radius:4px; font-size:13.5px; margin-top:12px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>跨模态全分辨率图像深度取证第二波（Wave-2）报告</h1>
+    <p>Priority 1：浙大邵逸夫医院 Ring-1（金洪传* / 蒋志农*，排除 PMC13139036） &nbsp;|&nbsp; Priority 2：六大高勘误序列-L1 Excel 震中课题组</p>
+    <p>UTC 生成时间：2026-12-15T20:00:38Z &nbsp;|&nbsp; R2 24核 RootSIFT + FLANN(灰度+RGB) + RANSAC(D4) + 伪彩(R↔G) + Bio-HP-NCC &nbsp;|&nbsp; 100% 视觉复核（0% FP）</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v">112</div><div class="k">严格去重核验新论文（剔除 93 篇同名）</div></div>
+    <div class="kpi"><div class="v">6,917</div><div class="k">全分辨率净图（612 张荧光拆分）</div></div>
+    <div class="kpi"><div class="v">2,482,196</div><div class="k">筛查图像对（14,000 次 RANSAC）</div></div>
+    <div class="kpi"><div class="v">0 L1 / 1 L2</div><div class="k">新增实锤（100% 视觉复核）</div></div>
+    <div class="kpi"><div class="v">6 / 7 CLEAN</div><div class="k">六大高勘误震中组全员清白</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>一、实锤取证档案：W2-IMG-01（L2 — 浙大邵逸夫医院 Ring-1）</h2>
+    <div class="case">
+      <h3>W2-IMG-01 [实锤 L2] — 金洪传*（jinhc@zju.edu.cn，浙大医学院附属邵逸夫医院）| <i>Theranostics</i> (2019) PMC6568185</h3>
+      <p><b>论文</b>：Metabolic enzyme PDK3 forms a positive feedback loop with transcription factor HSF1 to drive chemoresistance. | DOI: <a href="https://doi.org/10.7150/thno.31301">10.7150/thno.31301</a>（未撤稿）</p>
+      <p><b>问题位置</b>：<b>Fig. 3I</b>（DCA 裸鼠移植瘤水平 4 行图） vs. <b>Fig. 8E</b>（KNK437 裸鼠移植瘤逆时针旋转 90° 竖排 4 列图）。</p>
+      <p><b>像素级差分实锤</b>：将 Fig. 8E 顺时针旋转 90° 并单应性配准（110/146 内点，det=0.9934）后，<b>顶部金属尺（Raw-NCC=0.9730, HP=0.8730）、第 1 行 Control 5 枚肿瘤（Raw-NCC=0.9949, HP=0.9560）与第 3 行 DDP 5 枚肿瘤（Raw-NCC=0.9952, HP=0.9400）完全出自同一张原始数码相片</b>；而中间第 2 行（DCA vs KNK437, HP=0.0496）与第 4 行（联合组, HP=-0.1153）为完全不同的肿瘤，被无缝数字裁行拼接至同一块白板中，无任何拼接分割线，且两张图注均未披露 90° 旋转复用共享对照组及数字拼接。</p>
+      <p><b>严谨定级（L2，非 L1 造假）</b>：XML 原文 Methods 明确记载该实验系单次 6 组平行实验（1# Control、2# KNK437、3# DCA、4# DDP、5# KNK437+DDP、6# DCA+DDP），且 Fig. 3L vs Fig. 8H IHC 视野已核验确为不同视野，故严格定级为 <b>L2 勘误级未披露拼接与共享对照复用</b>。</p>
+      <img class="ev-img" src="evidence/w2_01_SRRSH_PMC6568185_Fig3I_vs_Fig8E_L2_spliced_composite.jpg" alt="PMC6568185 Fig 3I vs Fig 8E L2 evidence">
+    </div>
+    <div class="callout"><b>跨模态方法学洞察</b>：在六大高勘误序列-L1 Excel 震中课题组（齐鲁心内、南方医白晓春、中山大崔隽、武大医研院钟波/舒红兵、中科大/华工张华凤/高平、中科院生物物理所范祖森）的 90 篇近期未撤稿 OA 论文、183.8 万个图像对中，全量视觉核验录得 <b>0 例 L1 / 0 例 L2</b>；唯一新增命中直接落在 Wave-1 图像 L1 种子实验室（浙大邵逸夫金洪传组 Ring-1），凸显<b>“按图像种子顺藤摸瓜 + 诚实披露跨模态阴性分母”</b>的科学审计价值。</div>
+  </div>
+
+  <div class="sec">
+    <h2>二、全部 7 个 Wave-2 审计课题组统计总表</h2>
+    <table>
+      <thead><tr><th>Lab ID</th><th>PI 与机构</th><th>预剔除同名</th><th>核验新论文</th><th>净图数</th><th>筛查图像对</th><th>镜像/EMBO Bug</th><th>真实候选复核</th><th>最终 CV 结论</th></tr></thead>
+      <tbody><tr>
+      <td><code>w2_01_srrsh_jin_jiang</code></td>
+      <td><b>Hongchuan Jin / Zhinong Jiang (金洪传 / 蒋志农)</b><br><small>Sir Run Run Shaw Hospital, Medical School of Zhejiang University</small></td>
+      <td class="num">8</td>
+      <td class="num"><b>22</b></td>
+      <td class="num">1,292</td>
+      <td class="num">643,737</td>
+      <td class="num">86</td>
+      <td class="num">27/27</td>
+      <td><span class="badge badge-l2">VERIFIED_L2_SPLICED_COMPOSITE (0 NEW L1)</span></td>
+    </tr><tr>
+      <td><code>w2_02_qilu_cardiology</code></td>
+      <td><b>Yun Zhang / Yu-Guo Chen / Cheng Zhang / Ming-Xiang Zhang (张运 / 陈玉国 / 张澄 / 张铭湘)</b><br><small>Qilu Hospital of Shandong University</small></td>
+      <td class="num">23</td>
+      <td class="num"><b>15</b></td>
+      <td class="num">946</td>
+      <td class="num">250,394</td>
+      <td class="num">0</td>
+      <td class="num">22/22</td>
+      <td><span class="badge badge-clean">CLEAN</span></td>
+    </tr><tr>
+      <td><code>w2_03_smu_xiaochun_bai</code></td>
+      <td><b>Xiaochun Bai (白晓春)</b><br><small>Southern Medical University</small></td>
+      <td class="num">17</td>
+      <td class="num"><b>15</b></td>
+      <td class="num">1,085</td>
+      <td class="num">424,776</td>
+      <td class="num">0</td>
+      <td class="num">19/19</td>
+      <td><span class="badge badge-clean">CLEAN</span></td>
+    </tr><tr>
+      <td><code>w2_04_sysu_jun_cui</code></td>
+      <td><b>Jun Cui (崔隽)</b><br><small>School of Life Sciences, Sun Yat-sen University</small></td>
+      <td class="num">22</td>
+      <td class="num"><b>15</b></td>
+      <td class="num">1,029</td>
+      <td class="num">414,684</td>
+      <td class="num">220</td>
+      <td class="num">14/14</td>
+      <td><span class="badge badge-clean">CLEAN</span></td>
+    </tr><tr>
+      <td><code>w2_05_whu_zhong_shu</code></td>
+      <td><b>Bo Zhong / Hong-Bing Shu (钟波 / 舒红兵)</b><br><small>Medical Research Institute / College of Life Sciences, Wuhan University</small></td>
+      <td class="num">14</td>
+      <td class="num"><b>15</b></td>
+      <td class="num">819</td>
+      <td class="num">177,481</td>
+      <td class="num">51</td>
+      <td class="num">17/17</td>
+      <td><span class="badge badge-clean">CLEAN</span></td>
+    </tr><tr>
+      <td><code>w2_06_ustc_scut_zhang_gao</code></td>
+      <td><b>Huafeng Zhang / Ping Gao (张华凤 / 高平)</b><br><small>USTC / South China University of Technology</small></td>
+      <td class="num">8</td>
+      <td class="num"><b>15</b></td>
+      <td class="num">840</td>
+      <td class="num">278,008</td>
+      <td class="num">28</td>
+      <td class="num">11/11</td>
+      <td><span class="badge badge-clean">CLEAN</span></td>
+    </tr><tr>
+      <td><code>w2_07_ibp_zusen_fan</code></td>
+      <td><b>Zusen Fan (范祖森)</b><br><small>Institute of Biophysics, Chinese Academy of Sciences</small></td>
+      <td class="num">1</td>
+      <td class="num"><b>15</b></td>
+      <td class="num">906</td>
+      <td class="num">293,116</td>
+      <td class="num">0</td>
+      <td class="num">6/6</td>
+      <td><span class="badge badge-clean">CLEAN</span></td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2>三、零假阳性防线：良性剔除与 Springer-EMBO 出版商 Bug 审计日志</h2>
+    <table>
+      <thead><tr><th>类别</th><th>数量</th><th>核验依据与典型样本</th><th>处置</th></tr></thead>
+      <tbody><tr><td><b>S3 Multi-Version Mirror Duplicates (PMC*.1/ vs PMC*.2/)</b></td><td class='num'>257</td><td>257 raw hits across PMC6799834 (w2_01: 86), PMC11535055/PMC11574294 (w2_04: 142), and PMC11904033 (w2_05: 29) were mathematically verified via S3 source_url version prefixes (PMCxxxxx.1/ vs PMCxxxxx.2/) to be archive mirrors of the same article.</td><td><code>EXCLUDED_ARCHIVE_MIRROR</code></td></tr><tr><td><b>Springer-EMBO PMC Packaging Bug (Byte-Identical MD5 Main vs Expanded View Files)</b></td><td class='num'>128</td><td>128 raw hits across 4 Springer-hosted EMBO J / EMBO Rep papers (PMC11535055, PMC11574294, PMC11904033, PMC11445549) proved via raw MD5 + XML &lt;fig&gt; inspection to be byte-identical JPEG blobs duplicated by Springer&#x27;s PMC XML deposit pipeline (e.g., PMC11445549 Fig2_HTML.jpg == Fig3_HTML.jpg MD5 cf3f509845f7). Publisher pipeline bug, NOT author misconduct.</td><td><code>EXCLUDED_PUBLISHER_BUG</code></td></tr><tr><td><b>Full-Res Zoomed Western Blots Matched Strictly on Identical Labels/Frames</b></td><td class='num'>15</td><td>Zoom-verified distinct gels/bands: w2_01 PMC10242978 Fig. 4B vs 4D (FDX1/GAPDH) &amp; PMC10411459 Fig. 5A/5G (Withaferin A vs Thioridazine; Huh-7 vs MHCC-97H Co-IP); w2_04 PMC11601910 MAVS-KO C79S vs C79F; w2_05 PMC12157864 s004.tiff (IP vs Lysate) &amp; g005/g002/g006, PMC13079926 PNAS HA-Ub vs HA-actin, PMC9165487 LPS vs poly(I:C); w2_06 PMC9008731 Fig. 2C/D &amp; 3F (FCCP vs -Glc), PMC8487431 Beclin1/DHFR, PMC13400630 EMBO Rep 2026.</td><td><code>REJECTED_BENIGN</code></td></tr><tr><td><b>Full-Res Zoomed Immunofluorescence (Distinct Fields or Split-Channel vs Merge)</b></td><td class='num'>32</td><td>w2_01 PMC6756068 &amp; PMC11234273 (split vs merge); w2_02 PMC13281548 Fig. 4M vs 4O (distinct aortic plaques), PMC13655177 Fig. 5i/6h (distinct COVID-19 lung fields matched on /DAPI text), PMC13134731 (Merge vs DAPI/PLA); w2_03 PMC13771049 Fig. 3/p07 Panel N vs O (distinct Tdtomato cells/scales), PMC10977966 (DAPI toggle), PMC12909930 (distinct Cartilage/Synovium grids); w2_05 PMC12818749 IFNAR1/2 &amp; PMC12857359; w2_07 PMC12955892 Fig. 7J Merge vs Lgr5.</td><td><code>REJECTED_BENIGN</code></td></tr><tr><td><b>Bar Charts, Schematics, Correlation Matrices, IC50 Curves &amp; Axis Labels</b></td><td class='num'>68</td><td>All remaining genuine candidates across w2_01..w2_07 (incl. w2_01 PMC9927946 schematic, w2_02 PMC13017434 correlation matrices &amp; PMC13281548 Fig. 8/Graphical Abstract, w2_06 PMC5424160/PMC5686148/PMC12246778 curves/schematics, w2_07 PMC8515748/PMC12245033 bar plots) visually verified 100% benign.</td><td><code>REJECTED_BENIGN</code></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

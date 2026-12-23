@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paper-audit.local/schemas/finding_schema.v1.json",
+  "title": "Unified Multi-Modal Paper Data Integrity Audit Finding Schema",
+  "description": "Standardized finding schema emitted by all 5 detection modules (image_gpu, vector_excel, seq_reagent, omics_forensics, text_citation) and consumed by unified_report.py. Every finding describes an objective, reproducible technical anomaly/discrepancy, never a subjective accusation of intent.",
+  "type": "object",
+  "required": [
+    "paper_id",
+    "doi",
+    "modality",
+    "engine",
+    "tier",
+    "category",
+    "confidence",
+    "summary_zh",
+    "technical_evidence",
+    "artifact_paths",
+    "repro_command"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "description": "Unique identifier for this finding (auto-generated SHA-256 prefix if omitted)."
+    },
+    "paper_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical paper folder identifier (e.g. PMC7094941 or sanitized DOI key 10.1038__s41586-025-08835-0)."
+    },
+    "doi": {
+      "type": ["string", "null"],
+      "description": "Normalized DOI without https://doi.org/ prefix (e.g. 10.1038/s41586-025-08835-0), or null if unavailable."
+    },
+    "pmcid": {
+      "type": ["string", "null"],
+      "description": "PubMed Central ID (e.g. PMC7094941)."
+    },
+    "pmid": {
+      "type": ["string", "null"],
+      "description": "PubMed ID."
+    },
+    "paper_title": {
+      "type": "string",
+      "description": "Article title for display in reports."
+    },
+    "journal": {
+      "type": "string",
+      "description": "Journal or venue display name."
+    },
+    "year": {
+      "type": ["integer", "null"],
+      "description": "Publication year."
+    },
+    "corresponding_author": {
+      "type": ["string", "null"],
+      "description": "Disambiguated corresponding author / lab group key."
+    },
+    "modality": {
+      "type": "string",
+      "enum": [
+        "image_forensics",
+        "vector_spectra",
+        "excel_stats",
+        "seq_reagent",
+        "omics_forensics",
+        "text_citation"
+      ],
+      "description": "Audit modality aligned with Phase 1 taxonomy."
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Specific detector/module name and version (e.g. 'image_gpu.dinov2_lightglue:v1.0', 'vector_excel.excel_diff_auditor:v1.0', 'seq_reagent.seek_blastn:v1.0', 'omics_forensics.sourmash_ngscheckmate:v1.0', 'text_citation.citation_pps_auditor:v1.0')."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["L1", "L2", "L3"],
+      "description": "Evidence strength tier: L1 = high-certainty objective technical anomaly; L2 = moderate-to-high anomaly requiring raw data inspection; L3 = triage/priority risk signal only."
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Structured anomaly category code (e.g. 'wb_flip_duplication', 'microscopy_fov_overlap', 'cross_paper_image_reuse', 'facs_pointcloud_duplication', 'vector_spectra_noise_correlation', 'excel_constant_offset_copy', 'excel_exact_block_copy', 'grim_arithmetic_mismatch', 'primer_wrong_gene_target', 'primer_species_mismatch', 'iclac_misidentified_cell_line', 'fastq_genotype_identity_match', 'fastq_header_flowcell_collision', 'sra_accession_inaccessible', 'hallucinated_citation_doi', 'tortured_phrases', 'llm_prompt_artifact', 'retracted_work_or_citation')."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Calibrated numeric confidence score in [0.0, 1.0]."
+    },
+    "summary_zh": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Neutral, objective Chinese technical description of the anomaly (facts & measurements only; no accusation of intent)."
+    },
+    "location": {
+      "type": "object",
+      "description": "Exact location pointer inside paper or supplementary files.",
+      "properties": {
+        "file": { "type": "string" },
+        "page": { "type": ["integer", "string", "null"] },
+        "figure_or_table": { "type": ["string", "null"] },
+        "sheet": { "type": ["string", "null"] },
+        "cells_or_bbox": { "type": ["string", "array", "object", "null"] },
+        "paired_paper_id": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "technical_evidence": {
+      "type": "object",
+      "description": "Structured quantitative metrics & machine-verifiable evidence (e.g. correlation r, offset delta, matched cells, RANSAC inliers, BLAST alignment identity/e-value, NGSCheckMate correlation, HTTP status).",
+      "additionalProperties": true
+    },
+    "artifact_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Relative or absolute paths to visual overlay images, residual plots, cropped panels, BLAST tables, or JSON dumps for human dual-reviewer inspection."
+    },
+    "repro_command": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact CLI command enabling independent verification and reproduction of this finding."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp."
+    },
+    "review": {
+      "type": "object",
+      "description": "Dual-reviewer human sign-off metadata.",
+      "properties": {
+        "reviewer_1": { "type": ["string", "null"] },
+        "reviewer_1_verdict": { "type": ["string", "null"], "enum": ["confirmed", "needs_raw_data", "false_positive", "pending", null] },
+        "reviewer_2": { "type": ["string", "null"] },
+        "reviewer_2_verdict": { "type": ["string", "null"], "enum": ["confirmed", "needs_raw_data", "false_positive", "pending", null] },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

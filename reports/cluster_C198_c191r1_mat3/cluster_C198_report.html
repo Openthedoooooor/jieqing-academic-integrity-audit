@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C198 Forensic Audit Report</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:1120px;margin:28px auto;padding:0 20px;color:#1e293b;background:#f8fafc;line-height:1.55}
+  h1,h2,h3{color:#0f172a}
+  .banner{background:#0f172a;color:#fff;padding:22px 26px;border-radius:10px;margin-bottom:22px}
+  .banner h1{color:#fff;margin:0 0 6px 0;font-size:24px}
+  .meta{color:#cbd5e1;font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+  .kpi{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;text-align:center}
+  .kpi .v{font-size:24px;font-weight:700;color:#0f172a}
+  .kpi .v.hit{color:#dc2626}
+  .kpi .l{font-size:12px;color:#64748b;margin-top:4px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px 24px;margin:18px 0}
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;background:#dc2626;margin-right:8px}
+  .badge-ok{background:#16a34a}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+  th,td{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}
+  th{background:#f1f5f9;font-weight:600}
+  td.num,th.num{text-align:right}
+  img{max-width:100%;border:1px solid #cbd5e1;border-radius:6px;margin:10px 0}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .note{background:#fefce8;border-left:4px solid #eab308;padding:10px 14px;border-radius:4px;font-size:13px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="banner">
+  <h1>Cluster C198 Forensic Audit Report</h1>
+  <div class="meta">C191 Ring-1 Escalations (HUST Mingkui Wang*, HUST Xiaoyan Wang*, Tongji Honghan Fei*) + 3 Major Chinese Materials/ChemEng Schools Ring-3 (ZJU, SJTU, SYSU) | Server: R2 | Date: 2026-12-20 UTC | Zero-CDN Standalone</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">68</div><div class="l">Clean OA Papers</div></div>
+  <div class="kpi"><div class="v">54</div><div class="l">Open-Excel Papers</div></div>
+  <div class="kpi"><div class="v">82</div><div class="l">Excel Workbooks</div></div>
+  <div class="kpi"><div class="v">0 / 0 / 0</div><div class="l">DOI / PMID / PMC Overlap</div></div>
+  <div class="kpi"><div class="v hit">2 L1</div><div class="l">3.77% Arm 2 Rate (0% FP)</div></div>
+</div>
+
+<div class="card">
+  <h2>1. Zero-Overlap Shield &amp; Per-Hub Breakdown</h2>
+  <p>Exclusion shield merged from <strong>576</strong> R2 + local master manifests: <code>142,266</code> DOIs, <code>250,484</code> PMIDs, <code>91,162</code> PMCIDs (explicitly excluding C191 seeds <code>PMC13554244</code>, <code>PMC13039698</code>, <code>PMC12914057</code>). Verified overlap: <code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>pmcid_overlap=0</code>.</p>
+  <table>
+    <thead><tr><th>Hub ID</th><th>Arm</th><th class="num">XML</th><th class="num">Excel</th><th class="num">Last PIs</th><th class="num">WBs</th><th class="num">Raw Alerts</th><th class="num">CF</th><th class="num">ICLAC</th><th class="num">L1</th><th class="num">L2</th></tr></thead>
+    <tbody>
+      <tr><td><code>R1_HUST_MingkuiWang</code></td><td>Arm1_Ring1</td><td class="num">10</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0*</td><td class="num">0</td><td class="num">0/0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td><code>R1_HUST_XiaoyanWang</code></td><td>Arm1_Ring1</td><td class="num">5</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0/0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td><code>R1_Tongji_HonghanFei</code></td><td>Arm1_Ring1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0/0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td><code>R3_ZJU_MatChemEng</code></td><td>Arm2_Ring3</td><td class="num">20</td><td class="num">20</td><td class="num">20</td><td class="num">45</td><td class="num">6,171</td><td class="num">0</td><td class="num">0/0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td><code>R3_SJTU_MatChem</code></td><td>Arm2_Ring3</td><td class="num">20</td><td class="num">20</td><td class="num">20</td><td class="num">20</td><td class="num">7,772</td><td class="num">0</td><td class="num">0/0</td><td class="num"><strong>1</strong></td><td class="num">0</td></tr>
+      <tr><td><code>R3_SYSU_ChemMat</code></td><td>Arm2_Ring3</td><td class="num">13</td><td class="num">13</td><td class="num">13</td><td class="num">16</td><td class="num">13,901</td><td class="num">0</td><td class="num">0/0</td><td class="num"><strong>1</strong></td><td class="num">0</td></tr>
+      <tr style="font-weight:700;background:#f8fafc"><td>Total</td><td>—</td><td class="num">68</td><td class="num">54</td><td class="num">56</td><td class="num">82</td><td class="num">27,844</td><td class="num">0</td><td class="num">0/0</td><td class="num">2</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <div class="note">*Direct nature.com ESM lookup recovered <code>41467_2026_68730_MOESM5_ESM.xlsx</code> (53 MB) for Arm 1 <code>PMC12957456</code> (Mingkui Wang*, Nature Communications 2026); scanned via <code>04_clean_rescan_c198.py</code> and cleared after SI p. 16 visual audit.</div>
+</div>
+
+<div class="card">
+  <h2><span class="badge">L1</span>2.1 R3_SJTU_MatChem — PMC12589619 (Hongliang Zhong*)</h2>
+  <p><strong>Paper:</strong> <em>Chemoselective synthesis of fluoroacetonitrile-containing terminal groups for stable organic solar cells</em>, <em>Nature Communications</em> <strong>16</strong>, 9781 (2025)<br>
+  <strong>IDs:</strong> DOI <a href="https://doi.org/10.1038/s41467-025-64755-7">10.1038/s41467-025-64755-7</a> | PMID <code>41193465</code> | PMCID <code>PMC12589619</code> | <span class="badge badge-ok">Unretracted (Crossref updated-by=0)</span><br>
+  <strong>Source File:</strong> <code>41467_2025_64755_MOESM10_ESM.xlsx</code> | Sheets <code>Figure 3g</code> &amp; <code>Figure 3h</code> | Formulas: <code>0</code> | <code>creator='SIYUAN'</code>, <code>lastModifiedBy='Si-Yuan Li'</code></p>
+  <ul>
+    <li><strong>Fig. 3g (<code>Z-2IFC-F film</code>) — Exact bit-identical clone:</strong> Col <code>K</code> (<code>48 h</code>) == Col <code>L</code> (<code>60 h</code>), <strong>1,261/1,261 (100.00%)</strong> IEEE-754 floats (<code>1,245</code> unique, <code>max|diff|=0.0</code>).</li>
+    <li><strong>Fig. 3g — Exact constant scalar scaling across all 1,261 wavelengths:</strong> <code>1 h / 0 h = 0.991500</code> (range <code>0.991332–0.991681</code>, spread <code>0.000350</code>); <code>4 h / 2 h = 0.981464</code> (range <code>0.981170–0.981701</code>, spread <code>0.000531</code>).</li>
+    <li><strong>Fig. 3h (<code>E-2IFC-F film</code>) — Exact constant scalar scaling:</strong> <code>24 h / 12 h = 0.992202</code> (range <code>0.992086–0.992523</code>, spread <code>0.000437</code>).</li>
+  </ul>
+  <img src="evidence/SJTU_PMC12589619_Fig3gh_scale_clone_plot.jpg" alt="SJTU PMC12589619 forensic plot">
+  <img src="evidence/SJTU_PMC12589619_Fig3_p5-05.jpg" alt="SJTU PMC12589619 published Fig 3">
+</div>
+
+<div class="card">
+  <h2><span class="badge">L1</span>2.2 R3_SYSU_ChemMat — PMC13062084 (Fei Peng*)</h2>
+  <p><strong>Paper:</strong> <em>Photochemical nanomotors reverse anxiety- and depressive-related behaviors via polarity-driven neuronal modulation</em>, <em>Nature Communications</em> <strong>17</strong>, 3237 (2026)<br>
+  <strong>IDs:</strong> DOI <a href="https://doi.org/10.1038/s41467-026-70003-3">10.1038/s41467-026-70003-3</a> | PMID <code>41748578</code> | PMCID <code>PMC13062084</code> | <span class="badge badge-ok">Unretracted (Crossref updated-by=0)</span><br>
+  <strong>Source File:</strong> <code>41467_2026_70003_MOESM10_ESM.xlsx</code> | Sheet <code>Figure 6e</code> | Formulas: <code>0</code> | <code>creator='bin chen'</code></p>
+  <ul>
+    <li><strong>Cross-group 100.00% bit-identical GCaMP6s calcium fluorescence duplication:</strong> Col <code>C</code> (<code>His-ICG &amp; Light</code>) == Col <code>E</code> (<code>Blank</code>) across <strong>ALL 183/183 timestamps</strong> (<code>183/183</code> unique values, <code>max|diff|=0.0</code>). Adjacent experimental traces <code>B</code> and <code>D</code> are distinct.</li>
+    <li>Visually confirmed spike-for-spike identical on published <strong>Fig. 6e</strong> (p. 9).</li>
+  </ul>
+  <img src="evidence/SYSU_PMC13062084_Fig6e_clone_plot.jpg" alt="SYSU PMC13062084 forensic plot">
+  <img src="evidence/SYSU_PMC13062084_Fig6_p9-09.jpg" alt="SYSU PMC13062084 published Fig 6 p9">
+</div>
+
+<div class="card">
+  <h2>3. Conservative Exclusions &amp; 0.0% FP Gate</h2>
+  <ul>
+    <li><strong><code>R1_HUST_MingkuiWang PMC12957456</code> (<code>Mingkui Wang*</code>, SFig. 15):</strong> <code>15a!D == 15b!D == 15d!C</code> (642/642) — benign optimal baseline condition (<code>15 mM Mo, 6 mM Fe, 90°C</code>) intentionally replotted across all three one-factor sweeps (SI p. 16).</li>
+    <li><strong><code>R3_SJTU_MatChem PMC13346644</code> (<code>Wei Yu*</code>, Fig. 4c):</strong> <code>C/D == E/F</code> in <code>data.xlsx</code> — published Fig. 4c shows three distinct curves (<code>ThiolPNC</code>, <code>MIIPNC</code>, <code>EpoxyPNC</code>), confirming a Source Data paste omission only.</li>
+    <li><strong>Other benign physics/normalization hits cleared:</strong> <code>PMC13280385</code> (<code>SPO = J·V</code>), <code>PMC13369499</code> (<code>PCE = -J·V</code>), <code>PMC13172341</code> (<code>ZJU-X100-SO4</code> reference), <code>PMC12627673</code> (<code>RuAl</code> reference), <code>PMC12069523</code> (<code>O-LZU-190</code> reference), <code>PMC12218330</code> (unbent SE baseline), <code>PMC9968311</code> (shared <code>Potential/V</code> x-axis).</li>
+  </ul>
+</div>
+</body>
+</html>

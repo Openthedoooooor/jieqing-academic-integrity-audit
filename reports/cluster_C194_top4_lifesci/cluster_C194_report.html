@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C194 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 1180px; padding: 0 1.2rem; color: #1e293b; background: #f8fafc; line-height: 1.5; }
+  h1 { font-size: 1.55rem; margin-bottom: .3rem; color: #0f172a; }
+  h2 { font-size: 1.15rem; margin-top: 1.8rem; border-bottom: 2px solid #e2e8f0; padding-bottom: .25rem; color: #0f172a; }
+  .meta { font-size: .86rem; color: #475569; margin-bottom: 1.2rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; margin: 1rem 0 1.5rem; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: .9rem 1rem; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .card .lbl { font-size: .78rem; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+  .card .val { font-size: 1.45rem; font-weight: 700; margin-top: .2rem; color: #0f172a; }
+  .card.hit .val { color: #b91c1c; }
+  .card.clean .val { color: #047857; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; font-size: .85rem; }
+  th, td { padding: .52rem .65rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; }
+  tr.pooled td { background: #f0fdf4; font-weight: 700; }
+  .dossier { background: #fff; border-left: 4px solid #b91c1c; border: 1px solid #fecaca; border-left-width: 4px; border-radius: 8px; padding: 1rem 1.2rem; margin-top: .8rem; }
+  .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: .6rem .85rem; font-size: .85rem; margin-top: .8rem; }
+</style>
+</head>
+<body>
+<h1>Cluster C194 — SYSU ZSSOM Cliff Y. Yang Ring-1 &amp; Top-4 Life Sciences / Basic Med Ring-3</h1>
+<div class="meta">Date: 2026-12-20 &bull; Compute: R1 (<code>max_workers=6</code>) &bull; Zero-Overlap Shield: <code>doi_overlap=0, pmid_overlap=0, pmcid_overlap=0</code> (seed <code>PMC13039115</code> excluded)</div>
+
+<div class="cards">
+  <div class="card hit"><div class="lbl">Arm 1: Cliff Y. Yang Non-Seed</div><div class="val">1 / 2 (50.00%)</div><div>Open-Excel; 1 / 5 all genuine OA</div></div>
+  <div class="card clean"><div class="lbl">Arm 2: Top-4 LifeSci / BasicMed</div><div class="val">0 / 75 (0.00%)</div><div>95% CI: 0.00%–4.87% (4.73M cells)</div></div>
+  <div class="card"><div class="lbl">Fisher p vs CAMS (4/13 = 30.77%)</div><div class="val">3.07e-04</div><div>Two-sided (parsed n=75)</div></div>
+  <div class="card"><div class="lbl">Seed core.xml ('耗子'/'孜艳')</div><div class="val">0 / 2</div><div>Non-seed Yang CY workbooks</div></div>
+</div>
+
+<h2>Per-Hub Benchmark Table</h2>
+<table>
+<thead><tr><th>Hub</th><th>Harvested</th><th>Parsed Excel</th><th>Workbooks</th><th>Sheets</th><th>Numeric Cells</th><th>Formulas</th><th>L1 Hits</th><th>Rate (95% CI)</th><th>p vs CAMS</th><th>p vs CAS</th></tr></thead>
+<tbody>
+<tr><td>SYSU ZSSOM: Cliff Y. Yang (Ring-1, 2019-2026, excl. seed PMC13039115)</td><td class='num'>5</td><td class='num'>2</td><td class='num'>2</td><td class='num'>29</td><td class='num'>9,542</td><td class='num'>0</td><td class='num'>1</td><td class='num'>50.00% (9.45%–90.55%)</td><td class='mono'>1.0000e+00</td><td class='mono'>3.3193e-02</td></tr>
+<tr><td>Peking Univ. School of Life Sciences (campus, excl. HSC/hospitals)</td><td class='num'>20</td><td class='num'>20</td><td class='num'>93</td><td class='num'>367</td><td class='num'>738,318</td><td class='num'>2,686</td><td class='num'>0</td><td class='num'>0.00% (0.00%–16.11%)</td><td class='mono'>1.7473e-02</td><td class='mono'>1.0000e+00</td></tr>
+<tr><td>Tsinghua Univ. School of Life Sciences (excl. School of Med/Min Peng/Chen Dong)</td><td class='num'>20</td><td class='num'>20</td><td class='num'>78</td><td class='num'>368</td><td class='num'>947,151</td><td class='num'>2,608</td><td class='num'>0</td><td class='num'>0.00% (0.00%–16.11%)</td><td class='mono'>1.7473e-02</td><td class='mono'>1.0000e+00</td></tr>
+<tr><td>Fudan Univ. School of Life Sciences (excl. SHMC/hospitals)</td><td class='num'>20</td><td class='num'>20</td><td class='num'>104</td><td class='num'>297</td><td class='num'>2,535,563</td><td class='num'>41</td><td class='num'>0</td><td class='num'>0.00% (0.00%–16.11%)</td><td class='mono'>1.7473e-02</td><td class='mono'>1.0000e+00</td></tr>
+<tr><td>Zhejiang Univ. School of Basic Med / LSI (excl. hospitals)</td><td class='num'>16</td><td class='num'>15</td><td class='num'>55</td><td class='num'>239</td><td class='num'>506,465</td><td class='num'>2,346</td><td class='num'>0</td><td class='num'>0.00% (0.00%–20.39%)</td><td class='mono'>3.4921e-02</td><td class='mono'>1.0000e+00</td></tr>
+<tr class="pooled"><td>Pooled China Top-4 LifeSci / Basic Med Ring-3 (PKU+THU+Fudan+ZJU)</td><td class='num'>76</td><td class='num'>75</td><td class='num'>330</td><td class='num'>1271</td><td class='num'>4,727,497</td><td class='num'>7,681</td><td class='num'>0</td><td class='num'>0.00% (0.00%–4.87%)</td><td class='mono'>3.0662e-04</td><td class='mono'>1.0000e+00</td></tr>
+
+</tbody>
+</table>
+
+<h2>Verified New L1 Hit — Forensic Dossier</h2>
+<div class="dossier">
+  <strong>C194-L1-01 &mdash; 10.1038/s41467-021-24352-w</strong> (<code>PMID: 34210975</code>, <code>PMCID: PMC8253787</code>)<br>
+  <em>The RNase MCPIP3 promotes skin inflammation by orchestrating myeloid cytokine response</em> &mdash; <em>Nature Communications</em> (2021-07-02)<br>
+  <strong>PI:</strong> Cliff Y. Yang (Yang CY) (Zhongshan School of Medicine, Sun Yat-sen University)<br>
+  <strong>Source Data:</strong> <code>41467_2021_24352_MOESM3_ESM.xlsx (sheet: Figure 8, panel Fig8.d; &lt;f&gt;=0; Microsoft Excel 16.0300; creator=Bo Liu, lastModifiedBy=Cliff Yang; modified=2021-04-26T11:43:28Z; NO &#x27;耗子&#x27;/&#x27;孜艳&#x27; signature)</code><br>
+  <strong>Live Status:</strong> <code>status=200, update-to=[], relation={} (live, un-retracted, no correction as of 2026-12-20)</code>
+  <p><strong>Fig. 8d Verbatim Cross-Construct Duplication (18/18 identical 7-digit values, 0 diffs):</strong><br>
+  <code>Zc3h12c-3UTR (1272~2541bp)</code> [C9–C11, R68–R73] == <code>Zc3h12c-3UTR (2542~3794bp)</code> [C12–C14, R68–R73] across Vehicle, Regnase-1-WT, and Regnase-1-D141N.</p>
+  <div class="note"><strong>Fair Attribution:</strong> Source Data duplication alone cannot prove whether it arose from an inadvertent copy-paste during compilation or intentional duplication. Because the same PI's 2026 <em>Nature Communications</em> paper (<code>PMC13039115</code>, <code>C183-L1-01</code>) independently carries multi-panel fabricated Source Data, this constitutes a recurring live Ring-1 Source Data anomaly warranting editorial/raw-data inspection.</div>
+</div>
+
+<h2>0.0% FP Gate &mdash; Verified Benign Negative Controls</h2>
+<ul><li>PMC10762000 (10.1038/s41467-023-43650-z, SYSU Yang CY / Zhao J 2024): D4 single hit in Figure1; core.xml creator=Bo Liu, lastModifiedBy=Hai Ni; live Crossref clean.</li>
+<li>PMC8253787 (Supplementary Fig. 2 Figs2.e vs Figs2.g &amp; Supplementary Fig. 6): Cross-panel reference of same Bone Marrow pDC% data and standard qPCR 2^(-ddCt) baseline=1 values.</li>
+<li>PMC10504243 (10.1038/s41467-023-41489-y, ZJU Zhou R): D2/D3 = LDH assay blank subtraction (-0.19) &amp; cytotoxicity % formula; Supp Fig 14 = % of Day 1 body weight.</li>
+<li>PMC12489096 (10.1038/s41467-025-63841-0, ZJU Mao C): D1 = re-layout of Supp Fig 1a/1b with appended P value column.</li>
+<li>PMC12658066 (10.1038/s41467-025-65578-2, Fudan Ma J): D3_seeded_stream_affine = genuine LDH release assay (WT ~25.7%, ASC-/- ~0.9%, rescue ~17.4%, mutants ~0-2%).</li>
+<li>PMC11743212 (10.1038/s41467-025-56129-w, PKU Li Y): D2/D3 = time axes (k=1.0035, +10s), fast+slow=1, and calibration curve.</li>
+<li>PMC10698201 (10.1038/s41467-023-43272-5, ZJU Tian B): D3 = Raman shift &amp; Magnetic field (G) spectrometer x-axes.</li>
+<li>PMC13736671 (10.1038/s41592-026-03244-1, THU Wang HW): D3 = cryo-EM / microscopy x (µm) and resolution (Å^-1) axes.</li>
+<li>PMC9636173 (10.1038/s41467-022-34427-x, ZJU Fan HY): D3 = microscopy line-scan Distance (µm) x-axes.</li>
+<li>PMC12929792 (10.1038/s42003-025-09471-0, Fudan Wang K): D3 = qpAdm 2-way ancestry proportions (Proportion 1 + Proportion 2 = 1).</li>
+<li>PMC13439532 (10.1038/s41467-026-74582-z, Fudan Jia H): D3 = SE = SD/sqrt(100) and Mean = Total/10.</li>
+<li>PMC12905319 (10.1038/s41467-026-68305-7, Fudan Hu W): D3 = clusterProfiler p.adjust vs qvalue.</li>
+<li>PMC12514245 (10.1038/s44321-025-00297-1, PKU Ibáñez CF): D2 = live-formula background subtraction (without background).</li>
+<li>PMC11880454 (PKU Ji X), PMC13284366 (Fudan Li L), PMC11538519 (ZJU Tao L), PMC12909830 (Fudan Wang J): RNA-seq read counts/TPM/DGE and proteomics RT/MZ tables.</li>
+</ul>
+</body></html>

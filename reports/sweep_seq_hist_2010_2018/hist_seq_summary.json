@@ -1,0 +1,2077 @@
+{
+  "cohort": "NSFC Historical Distinguished Young Scholars (Jieqing) 2010-2018 (31025*-31825* & 81025*-81825*)",
+  "server": "R1 (blastn --threads 12, read-only blast_db + seq_reagent venv)",
+  "sampling_and_filtering": {
+    "pmc_oa_pool_2010_2018": {
+      "Medicine_810_818": {
+        "2010": 4,
+        "2011": 15,
+        "2012": 27,
+        "2013": 63,
+        "2014": 79,
+        "2015": 122,
+        "2016": 157,
+        "2017": 147,
+        "2018": 158
+      },
+      "LifeSci_310_318": {
+        "2010": 8,
+        "2011": 13,
+        "2012": 18,
+        "2013": 43,
+        "2014": 63,
+        "2015": 72,
+        "2016": 83,
+        "2017": 91,
+        "2018": 93
+      }
+    },
+    "total_xmls_downloaded": 250,
+    "verified_jieqing_grant_papers": 167,
+    "excluded_non_jieqing_number_collisions": 83,
+    "excluded_retracted_or_non_article": 2,
+    "excluded_retracted_records": [
+      {
+        "pmcid": "PMC3884778",
+        "pmid": "24490154",
+        "doi": "10.1155/2013/318698",
+        "year": 2013,
+        "title": "Construction and Immunogenicity of DNA Vaccines Encoding Fusion Protein of Porcine IFN-λ1 and GP5 Gene of Porcine Reproductive and Respiratory Syndrome Virus",
+        "xml_flag_reasons": [
+          "related_article=retraction-forward"
+        ],
+        "pubmed_retraction_flags": [
+          "pubtype:Retracted Publication",
+          "ref:Retraction in"
+        ]
+      },
+      {
+        "pmcid": "PMC4450327",
+        "pmid": "25860291",
+        "doi": "10.1038/bcj.2015.27",
+        "year": 2015,
+        "title": "Sorafenib improves rituximab and ofatumumab efficacy by decreasing the expression of complement regulatory proteins",
+        "xml_flag_reasons": [
+          "article_type=letter"
+        ],
+        "pubmed_retraction_flags": []
+      }
+    ],
+    "eligible_unflagged_2010_2018_papers": 166,
+    "primary_research_articles": 160,
+    "review_articles_in_corpus": 6,
+    "papers_with_supp_files": 54,
+    "total_supp_files_parsed": 96,
+    "papers_with_extracted_sequences": 119,
+    "total_sequences_extracted": 2210,
+    "unique_sequences_blasted": 2120,
+    "sequences_from_bioc_supplements": 1209
+  },
+  "verified_l1_primer_summary": {
+    "verified_l1_papers": 11,
+    "verified_l1_reagent_errors": 15,
+    "verified_l1_oligo_sequences_total": 28,
+    "verified_l1_rate_among_all_papers_pct": 6.63,
+    "verified_l1_rate_among_seq_papers_pct": 9.24,
+    "by_error_type": {
+      "WRONG_GENE": 12,
+      "SPECIES_MISMATCH": 2,
+      "NO_MATCH_NONSENSE": 1
+    },
+    "all_verified_l1_non_retracted": true,
+    "dual_hit_papers_both_l1_and_iclac_t1": [
+      "PMC3038148",
+      "PMC3492136",
+      "PMC5789414"
+    ],
+    "verified_l1_records": [
+      {
+        "error_id": "HIST-L1-01",
+        "pmcid": "PMC3038148",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-PCR primer pair",
+        "source_location": "XML Methods (RT-PCR)",
+        "claimed_species": "human",
+        "claimed_gene": "GAPDH",
+        "forward_seq": "AGCCGTTCGGAGGATTATTCG",
+        "reverse_seq": "CTTCTCCTCAGCAGCCAGAG",
+        "actual_species": "human",
+        "actual_gene": "PTEN",
+        "actual_transcript": "ENST00000700022.1",
+        "amplicon_bp": "75",
+        "blast_evidence": "F: 21/21 nt (0mm, +119..139) & R: 20/20 nt (0mm, -193..174) on human PTEN; 0 hit on GAPDH. (Paper uses separate valid GAPDH primers in TaqMan paragraph.)",
+        "xml_quote": "The forward primer for GAPDH was 5-'AGCCGTTCGGAGGATTATTCG'-3, the reverse primer was CTTCTCCTCAGCAGCCAGAG.",
+        "retraction_status": "Unflagged (non-retracted; unrelated 2026 Correction 10.1186/s12943-026-02709-3)",
+        "pmid": "21276221",
+        "doi": "10.1186/1476-4598-10-10",
+        "year": 2011,
+        "journal": "Molecular Cancer",
+        "title": "Bmi-1 promotes invasion and metastasis, and its elevated expression is correlated with an advanced stage of breast cancer",
+        "nsfc_jieqing_grants": "81025014",
+        "domains": "Medicine",
+        "corresponding_authors": "Mu-Sheng Zeng",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "raw_affiliation": "State Key Laboratory of Oncology in South China and Department of Experimental Research, Sun Yat-Sen University Cancer Center, Guangzhou, PR China"
+      },
+      {
+        "error_id": "HIST-L1-02",
+        "pmcid": "PMC3492136",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "Supplementary Table S1 (pone.0048958.s006.doc)",
+        "claimed_species": "human",
+        "claimed_gene": "ARHGEF7",
+        "forward_seq": "TGATGACGCCTCTAAG",
+        "reverse_seq": "TGAAAGCGGATCTGTA",
+        "actual_species": "human",
+        "actual_gene": "UGGT1",
+        "actual_transcript": "ENST00000418197.1",
+        "amplicon_bp": "147",
+        "blast_evidence": "F: 16/16 nt (0mm, +163..178) & R: 16/16 nt (0mm, -309..294) on human UGGT1; 0 hit on ARHGEF7.",
+        "xml_quote": "Table S1 The primer sequences for real-time PCR: ARHGEF7 Sense 5'-TGATGACGCCTCTAAG-3' / Antisense 5'-TGAAAGCGGATCTGTA-3'",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "23145039",
+        "doi": "10.1371/journal.pone.0048958",
+        "year": 2012,
+        "journal": "PLoS ONE",
+        "title": "MicroRNA-550a Acts as a Pro-Metastatic Gene and Directly Targets Cytoplasmic Polyadenylation Element-Binding Protein 4 in Hepatocellular Carcinoma",
+        "nsfc_jieqing_grants": "81125016",
+        "domains": "Medicine",
+        "corresponding_authors": "Xianghuo He",
+        "institution": "上海交通大学 (Shanghai Jiao Tong Univ.)",
+        "raw_affiliation": "State Key Laboratory of Oncogenes and Related Genes, Shanghai Cancer Institute, Renji Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, China"
+      },
+      {
+        "error_id": "HIST-L1-03",
+        "pmcid": "PMC3865307",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Table 1 (row IL-10)",
+        "claimed_species": "mouse",
+        "claimed_gene": "IL-10 (Il10)",
+        "forward_seq": "AGTTGCCTTCTTGGGACTGA",
+        "reverse_seq": "TGGGTGGTATCCTCTGTGAAG",
+        "actual_species": "mouse",
+        "actual_gene": "Il6",
+        "actual_transcript": "ENSMUST00000199765",
+        "amplicon_bp": "87",
+        "blast_evidence": "Exact copy-paste of IL-6 row immediately above in Table 1: F 20/20 nt (0mm, +69..88) & R 18/21 nt (-155..138) on mouse Il6; 0 hit on Il10 (yet Fig 5E plots IL-10 mRNA).",
+        "xml_quote": "Table 1: IL-6 | 5'-AGTTGCCTTCTTGGGACTGA-3' | 5'-TGGGTGGTATCCTCTGTGAAG-3' ; IL-10 | 5'-AGTTGCCTTCTTGGGACTGA-3' | 5'-TGGGTGGTATCCTCTGTGAAG-3'",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "24358274",
+        "doi": "10.1371/journal.pone.0083310",
+        "year": 2013,
+        "journal": "PLoS ONE",
+        "title": "Notch γ-Secretase Inhibitor Dibenzazepine Attenuates Angiotensin II-Induced Abdominal Aortic Aneurysm in ApoE Knockout Mice by Multiple Mechanisms",
+        "nsfc_jieqing_grants": "81025001",
+        "domains": "Medicine",
+        "corresponding_authors": "Yue-Hong Zheng; Hui-Hua Li",
+        "institution": "中国医学科学院/北京协和医学院 (CAMS/PUMC)",
+        "raw_affiliation": "Department of Vascular Surgery, Peking Union Medical Hospital, Beijing, China"
+      },
+      {
+        "error_id": "HIST-L1-04",
+        "pmcid": "PMC3865307",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Table 1 (row GAPDH)",
+        "claimed_species": "mouse",
+        "claimed_gene": "GAPDH (Gapdh)",
+        "forward_seq": "TGTACCGTCTAGCATATCTCCGAC",
+        "reverse_seq": "ATGATGTGCTCTAGCTCTGGGTG",
+        "actual_species": "mouse",
+        "actual_gene": "Rb1",
+        "actual_transcript": "ENSMUST00000022701",
+        "amplicon_bp": "79",
+        "blast_evidence": "F: 24/24 nt (0mm, +2121..2144) & R: 23/23 nt (0mm, -2199..2177) on mouse Rb1; 0 hit on mouse Gapdh (claimed as qPCR internal control for all figures).",
+        "xml_quote": "Table 1: GAPDH | 5'-TGTACCGTCTAGCATATCTCCGAC-3' | 5'-ATGATGTGCTCTAGCTCTGGGTG-3'",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "24358274",
+        "doi": "10.1371/journal.pone.0083310",
+        "year": 2013,
+        "journal": "PLoS ONE",
+        "title": "Notch γ-Secretase Inhibitor Dibenzazepine Attenuates Angiotensin II-Induced Abdominal Aortic Aneurysm in ApoE Knockout Mice by Multiple Mechanisms",
+        "nsfc_jieqing_grants": "81025001",
+        "domains": "Medicine",
+        "corresponding_authors": "Yue-Hong Zheng; Hui-Hua Li",
+        "institution": "中国医学科学院/北京协和医学院 (CAMS/PUMC)",
+        "raw_affiliation": "Department of Vascular Surgery, Peking Union Medical Hospital, Beijing, China"
+      },
+      {
+        "error_id": "HIST-L1-05",
+        "pmcid": "PMC4011338",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "siRNA pool (3 sequences)",
+        "source_location": "XML Methods (siRNA knockdown)",
+        "claimed_species": "human",
+        "claimed_gene": "Rad51 (RAD51)",
+        "forward_seq": "GGCAGTAGATGTGCAGATA; GGGACATGCTGCTACAATA; CTGCTACAATACGGCTAAT",
+        "reverse_seq": "(3 single-strand siRNA target sequences w/ dTdT)",
+        "actual_species": "human",
+        "actual_gene": "RAD51C",
+        "actual_transcript": "ENST00000413590.5",
+        "amplicon_bp": "N/A (siRNA)",
+        "blast_evidence": "ALL THREE siRNAs match human RAD51C (chr17q22) at 19/19 nt (0mm: pos 52-70, 553-571, 561-579); 0 hit on human RAD51 (chr15q15.1) despite cloning/antibody targeting RAD51.",
+        "xml_quote": "Rad51 (5′-GGCAGUAGAUGUGCAGAUAdTdT-3′, 5′-GGGACAUGCUGCUACAAUAdTdT-3′, 5′-CUGCUACAAUACGGCUAAUdTdT-3)′",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "24662483",
+        "doi": "10.1038/cr.2014.36",
+        "year": 2014,
+        "journal": "Cell Research",
+        "title": "Ago2 facilitates Rad51 recruitment and DNA double-strand break repair by homologous recombination",
+        "nsfc_jieqing_grants": "31225015",
+        "domains": "Life_Sciences",
+        "corresponding_authors": "Yun-Gui Yang; Yijun Qi",
+        "institution": "中国科学院 (CAS)",
+        "raw_affiliation": "Laboratory of Genome Variations and Precision Biomedicine, Beijing Institute of Genomics, Chinese Academy of Sciences, Beijing 100101, China"
+      },
+      {
+        "error_id": "HIST-L1-06",
+        "pmcid": "PMC4649834",
+        "error_type": "SPECIES_MISMATCH",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "Supplementary Table S1 (cddis2014518x1.pdf)",
+        "claimed_species": "human",
+        "claimed_gene": "HPRT (HPRT1)",
+        "forward_seq": "ATACAAAGCCTAAGATGAG",
+        "reverse_seq": "GATAAGCGACAATCTACC",
+        "actual_species": "mouse",
+        "actual_gene": "Hprt (mouse-only R)",
+        "actual_transcript": "ENSMUST00000026723",
+        "amplicon_bp": "240 (mouse)",
+        "blast_evidence": "Reverse primer GATAAGCGACAATCTACC matches ONLY mouse Hprt (18/18 nt, 0mm, -971..954; 240 bp mouse amplicon) with 0 hit on human HPRT1, despite qRT-PCR being run on human HCC tissues & Huh7/Hep3B cells.",
+        "xml_quote": "Supplementary Table 1: HPRT mRNA Forward 5'-ATACAAAGCCTAAGATGAG-3' Reverse 5'-GATAAGCGACAATCTACC-3'",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "25476897",
+        "doi": "10.1038/cddis.2014.518",
+        "year": 2014,
+        "journal": "Cell Death & Disease",
+        "title": "A novel biomarker Linc00974 interacting with KRT19 promotes proliferation and metastasis in hepatocellular carcinoma",
+        "nsfc_jieqing_grants": "81225017",
+        "domains": "Medicine",
+        "corresponding_authors": "F Zhang; B Sun",
+        "institution": "南京医科大学 (Nanjing Med. Univ.)",
+        "raw_affiliation": "Liver Transplantation Center of the First Affiliated Hospital and State Key Laboratory of Reproductive Medicine, Nanjing Medical University, Nanjing, Jiangsu Province, P.R. China"
+      },
+      {
+        "error_id": "HIST-L1-07",
+        "pmcid": "PMC4649834",
+        "error_type": "SPECIES_MISMATCH",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "Supplementary Table S1 (cddis2014518x1.pdf)",
+        "claimed_species": "human",
+        "claimed_gene": "GAPDH",
+        "forward_seq": "GGCATCTTGGGCTACACT",
+        "reverse_seq": "GCCGAGTTGGGATAGGG",
+        "actual_species": "mouse",
+        "actual_gene": "Gapdh (mouse-only R)",
+        "actual_transcript": "ENSMUST00000073605",
+        "amplicon_bp": "436 (mouse)",
+        "blast_evidence": "Forward matches mouse Gapdh (18/18 0mm; 1mm to human) & Reverse GCCGAGTTGGGATAGGG matches ONLY mouse Gapdh (17/17 nt, 0mm) with 0 hit on human GAPDH (claimed internal control for human HCC qRT-PCR).",
+        "xml_quote": "Supplementary Table 1: GAPDH Forward 5'-GGCATCTTGGGCTACACT-3' Reverse 5'-GCCGAGTTGGGATAGGG-3'",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "25476897",
+        "doi": "10.1038/cddis.2014.518",
+        "year": 2014,
+        "journal": "Cell Death & Disease",
+        "title": "A novel biomarker Linc00974 interacting with KRT19 promotes proliferation and metastasis in hepatocellular carcinoma",
+        "nsfc_jieqing_grants": "81225017",
+        "domains": "Medicine",
+        "corresponding_authors": "F Zhang; B Sun",
+        "institution": "南京医科大学 (Nanjing Med. Univ.)",
+        "raw_affiliation": "Liver Transplantation Center of the First Affiliated Hospital and State Key Laboratory of Reproductive Medicine, Nanjing Medical University, Nanjing, Jiangsu Province, P.R. China"
+      },
+      {
+        "error_id": "HIST-L1-08",
+        "pmcid": "PMC4348640",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Methods (Real-time PCR)",
+        "claimed_species": "human",
+        "claimed_gene": "ERRγ (ESRRG)",
+        "forward_seq": "TGACACTGGCAAAACAATGCA",
+        "reverse_seq": "GGTCCTTTTCACCAGCAAGCT",
+        "actual_species": "human",
+        "actual_gene": "HPRT1",
+        "actual_transcript": "ENST00000298556.8",
+        "amplicon_bp": "94",
+        "blast_evidence": "F: 21/21 nt (0mm, +558..578) & R: 21/21 nt (0mm, -651..631) on human HPRT1 (canonical HPRT1 housekeeping primer pair); 0 hit on ESRRG (ERRγ).",
+        "xml_quote": "ERRγ Forward: 5′TGACACTGGCAAAACAATGCA3′, Reverse: 5′GGTCCTTTTCACCAGCAAGCT3′;",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "25736597",
+        "doi": "10.1038/srep08735",
+        "year": 2015,
+        "journal": "Scientific Reports",
+        "title": "MicroRNA-320a sensitizes tamoxifen-resistant breast cancer cells to tamoxifen by targeting ARPP-19 and ERRγ*",
+        "nsfc_jieqing_grants": "81125005",
+        "domains": "Medicine",
+        "corresponding_authors": "Tao Zhu; Fei Sun",
+        "institution": "中国科学技术大学 (USTC)",
+        "raw_affiliation": "Institute of Immunology and CAS Key Laboratory of Innate Immunity and Chronic Disease, Innovation Center for Cell Biology, School of Life Sciences and Medical Center, University of Science and Technology of China, Hefei, Anhui 230027, People's Republic of Chin"
+      },
+      {
+        "error_id": "HIST-L1-09",
+        "pmcid": "PMC4598844",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "Supplementary Table 2 (ncomms9471-s1.pdf)",
+        "claimed_species": "human",
+        "claimed_gene": "Actin (human ACTB)",
+        "forward_seq": "CAGGCTGCCTACCAACTCAT",
+        "reverse_seq": "GTTCCCGAACCATCTCATTC",
+        "actual_species": "human",
+        "actual_gene": "PUM1",
+        "actual_transcript": "ENST00000257075.9",
+        "amplicon_bp": "211",
+        "blast_evidence": "F: 20/20 nt (0mm, +2753..2772) & R: 20/20 nt (0mm, -2963..2944) on human PUM1 (11 isoforms, 211 bp amplicon); 0 hit on ACTB/ACTG1.",
+        "xml_quote": "Supplementary Table 2 (RT-qPCR): Actin-F (human) CAGGCTGCCTACCAACTCAT | Actin-R (human) GTTCCCGAACCATCTCATTC",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "26419610",
+        "doi": "10.1038/ncomms9471",
+        "year": 2015,
+        "journal": "Nature Communications",
+        "title": "BAP1 promotes breast cancer cell proliferation and metastasis by deubiquitinating KLF5",
+        "nsfc_jieqing_grants": "81325016",
+        "domains": "Medicine",
+        "corresponding_authors": "Ceshi Chen",
+        "institution": "中国科学院 (CAS)",
+        "raw_affiliation": "Key Laboratory of Animal Models and Human Disease Mechanisms of Chinese Academy of Sciences and Yunnan Province, Kunming Institute of Zoology, Chinese Academy of Sciences, Collaborative Innovation Center for Cancer Medicine, Kunming, Yunnan 650223, China"
+      },
+      {
+        "error_id": "HIST-L1-10",
+        "pmcid": "PMC4729775",
+        "error_type": "NO_MATCH_NONSENSE",
+        "reagent_type": "siRNA (corrupted/non-targeting)",
+        "source_location": "XML Methods (Profilin-1 siRNA)",
+        "claimed_species": "mouse",
+        "claimed_gene": "profilin-1 (Pfn1)",
+        "forward_seq": "CGTTACGGACGCGGCCATCG",
+        "reverse_seq": "CAGCGTGCGTGATGTTGACGA",
+        "actual_species": "none (corrupted)",
+        "actual_gene": "NO_MATCH (6mm / 0-hit mPfn1)",
+        "actual_transcript": "NONE (ENSMUST00000108549)",
+        "amplicon_bp": "N/A (siRNA)",
+        "blast_evidence": "Published as mouse Pfn1 RNA duplex in MOVAS cells, yet written as non-complementary DNA oligos ~86 bp apart: Seq1 has 6 mismatches to mouse Pfn1 (only 14/20 3' match); Seq2 has 0 10-mer match to mouse Pfn1 (mutated human PFN1 minus-strand primer).",
+        "xml_quote": "The sequence of the mouse profilin-1siRNA (5' to 3') was as follows (RNA): 5'-CGTTACGGACGCGGCCATCG-3'; 5'-CAGCGTGCGTGATGTTGACGA-3'.",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "26877785",
+        "doi": "10.7150/thno.13350",
+        "year": 2016,
+        "journal": "Theranostics",
+        "title": "In vivo MR and Fluorescence Dual-modality Imaging of Atherosclerosis Characteristics in Mice Using Profilin-1 Targeted Magnetic Nanoparticles",
+        "nsfc_jieqing_grants": "81325009",
+        "domains": "Medicine",
+        "corresponding_authors": "Yundai Chen; Feng Cao",
+        "institution": "军事医学科学院/解放军总医院 (AMMS/PLAGH)",
+        "raw_affiliation": ". Department of Cardiology, Chinese PLA General Hospital, Beijing, 100853, China"
+      },
+      {
+        "error_id": "HIST-L1-11",
+        "pmcid": "PMC4783467",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "shRNA target sequence",
+        "source_location": "XML Methods (pSuper.Retro-RNAi)",
+        "claimed_species": "human",
+        "claimed_gene": "Mex3D (MEX3D)",
+        "forward_seq": "GCCATCCGAATATTCTCCT",
+        "reverse_seq": "(single shRNA target sequence)",
+        "actual_species": "human",
+        "actual_gene": "MEX3A",
+        "actual_transcript": "ENST00000532414.3",
+        "amplicon_bp": "N/A (shRNA)",
+        "blast_evidence": "19/19 nt (0mm, +2010..2028) exact match on human MEX3A; 0 hit on human MEX3D in top 80 hits. Used to claim Mex3D knockdown does not affect TLR3/IFN-β signaling (Fig S6B).",
+        "xml_quote": "The targeted sequences for the other three human Mex3s were as follows: GACCAACACCTACATCAAG (Mex3A); GGAAGTGGCTCTACAGATT (Mex3C); GCCATCCGAATATTCTCCT (Mex3D).",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "26823206",
+        "doi": "10.1038/cr.2016.16",
+        "year": 2016,
+        "journal": "Cell Research",
+        "title": "The RNA-binding protein Mex3B is a coreceptor of Toll-like receptor 3 in innate antiviral response",
+        "nsfc_jieqing_grants": "31425010",
+        "domains": "Life_Sciences",
+        "corresponding_authors": "Yan-Yi Wang",
+        "institution": "中国科学院 (CAS)",
+        "raw_affiliation": "Wuhan Institute of Virology, State Key Laboratory of Virology, Chinese Academy of Sciences, Hubei 430071, China"
+      },
+      {
+        "error_id": "HIST-L1-12",
+        "pmcid": "PMC5789414",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Methods (Real-time PCR)",
+        "claimed_species": "human",
+        "claimed_gene": "hYAP (YAP1)",
+        "forward_seq": "GCATGATCTGCCCTAAGGC",
+        "reverse_seq": "TGACCGCCGAGTACACCAT",
+        "actual_species": "human",
+        "actual_gene": "NYAP1",
+        "actual_transcript": "ENST00000300179.7",
+        "amplicon_bp": "117",
+        "blast_evidence": "F: 19/19 nt (0mm, +1445..1463) & R: 19/19 nt (0mm, -1561..1543) on human NYAP1 (neuronal PI3K adaptor on chr7); 0 hit on YAP1 (Hippo effector on chr11).",
+        "xml_quote": "hYAP: forward, 5′-GCATGATCTGCCCTAAGGC-3′, and reverse, 5′-TGACCGCCGAGTACACCAT-3′;",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "29339449",
+        "doi": "10.1084/jem.20171116",
+        "year": 2018,
+        "journal": "The Journal of Experimental Medicine",
+        "title": "Targeting IRF3 as a YAP agonist therapy against gastric cancer",
+        "nsfc_jieqing_grants": "81725014",
+        "domains": "Medicine",
+        "corresponding_authors": "Shi Jiao; Zhaocai Zhou",
+        "institution": "中国科学院 (CAS)",
+        "raw_affiliation": "State Key Laboratory of Cell Biology, CAS Center for Excellence in Molecular Cell Science, Shanghai Institute of Biochemistry and Cell Biology, Shanghai Institutes for Biological Sciences, Chinese Academy of Sciences, Shanghai, China"
+      },
+      {
+        "error_id": "HIST-L1-13",
+        "pmcid": "PMC5789414",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Methods (Real-time PCR)",
+        "claimed_species": "mouse",
+        "claimed_gene": "mGAPDH (Gapdh)",
+        "forward_seq": "AATGGATTTGGACGCATTGGT",
+        "reverse_seq": "TTTGCACTGGTACGTGTTGAT",
+        "actual_species": "mouse",
+        "actual_gene": "Gapdhs (spermatogenic)",
+        "actual_transcript": "ENSMUST00000074758",
+        "amplicon_bp": "213",
+        "blast_evidence": "F: 21/21 nt (0mm, +382..402) & R: 21/21 nt (0mm, -594..574) on mouse Gapdhs (testis/spermatogenic-specific isozyme); 0 hit on somatic mouse Gapdh in top 80 hits.",
+        "xml_quote": "mGAPDH: forward, 5′-AATGGATTTGGACGCATTGGT-3′, and reverse, 5′-TTTGCACTGGTACGTGTTGAT-3′.",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "29339449",
+        "doi": "10.1084/jem.20171116",
+        "year": 2018,
+        "journal": "The Journal of Experimental Medicine",
+        "title": "Targeting IRF3 as a YAP agonist therapy against gastric cancer",
+        "nsfc_jieqing_grants": "81725014",
+        "domains": "Medicine",
+        "corresponding_authors": "Shi Jiao; Zhaocai Zhou",
+        "institution": "中国科学院 (CAS)",
+        "raw_affiliation": "State Key Laboratory of Cell Biology, CAS Center for Excellence in Molecular Cell Science, Shanghai Institute of Biochemistry and Cell Biology, Shanghai Institutes for Biological Sciences, Chinese Academy of Sciences, Shanghai, China"
+      },
+      {
+        "error_id": "HIST-L1-14",
+        "pmcid": "PMC6251386",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Table 2 (row h-TNF-α)",
+        "claimed_species": "human",
+        "claimed_gene": "h-TNF-α (TNF)",
+        "forward_seq": "TTGCTGCCACTCAGAAACAG",
+        "reverse_seq": "ATCTGCCACAGTCCACCTG",
+        "actual_species": "human",
+        "actual_gene": "TGFA",
+        "actual_transcript": "ENST00000444975.5",
+        "amplicon_bp": "70",
+        "blast_evidence": "F: 20/20 nt (0mm, +871..890) & R: 19/19 nt (0mm, -940..922) on human TGFA (Transforming Growth Factor Alpha); 0 hit on human TNF (Tumor Necrosis Factor Alpha).",
+        "xml_quote": "Table 2: h-TNF-α | 5′-TTGCTGCCACTCAGAAACAG-3′ / 5′-ATCTGCCACAGTCCACCTG-3′",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "30519240",
+        "doi": "10.3389/fimmu.2018.02647",
+        "year": 2018,
+        "journal": "Frontiers in Immunology",
+        "title": "ALS-Associated E478G Mutation in Human OPTN (Optineurin) Promotes Inflammation and Induces Neuronal Cell Death",
+        "nsfc_jieqing_grants": "81525019",
+        "domains": "Medicine",
+        "corresponding_authors": "Hui Xie; Ronggui Hu",
+        "institution": "中南大学 (Central South Univ.)",
+        "raw_affiliation": "Movement System Injury and Repair Research Center, Xiangya Hospital, Central South University, Changsha, China"
+      },
+      {
+        "error_id": "HIST-L1-15",
+        "pmcid": "PMC6251386",
+        "error_type": "WRONG_GENE",
+        "reagent_type": "RT-qPCR primer pair",
+        "source_location": "XML Table 2 (row h-GAPDH)",
+        "claimed_species": "human",
+        "claimed_gene": "h-GAPDH (GAPDH)",
+        "forward_seq": "CTGGGGACGACATGGAGAAAA",
+        "reverse_seq": "AAGGAAGGCTGGAAGAGTGC",
+        "actual_species": "human",
+        "actual_gene": "ACTB",
+        "actual_transcript": "ENST00000646664.1",
+        "amplicon_bp": "562",
+        "blast_evidence": "F matches human ACTB (+319..340, 18/21 nt with 1 extra G typo in CTGGG[G]ACGACATGGAGAAAA) & R matches human ACTB 20/20 nt (0mm, -880..861); 0 hit on human GAPDH.",
+        "xml_quote": "Table 2: h-GAPDH | 5′-CTGGG GACGACATGGAGAAAA-3′ / 5′-AAGGAAGGCTGGAAGAGTGC-3′",
+        "retraction_status": "Unflagged (non-retracted)",
+        "pmid": "30519240",
+        "doi": "10.3389/fimmu.2018.02647",
+        "year": 2018,
+        "journal": "Frontiers in Immunology",
+        "title": "ALS-Associated E478G Mutation in Human OPTN (Optineurin) Promotes Inflammation and Induces Neuronal Cell Death",
+        "nsfc_jieqing_grants": "81525019",
+        "domains": "Medicine",
+        "corresponding_authors": "Hui Xie; Ronggui Hu",
+        "institution": "中南大学 (Central South Univ.)",
+        "raw_affiliation": "Movement System Injury and Repair Research Center, Xiangya Hospital, Central South University, Changsha, China"
+      }
+    ]
+  },
+  "verified_iclac_summary": {
+    "raw_iclac_hits": 71,
+    "raw_iclac_papers": 40,
+    "verified_iclac_t1_papers": 13,
+    "verified_iclac_t1_instances": 28,
+    "verified_iclac_t1_rate_all_papers_pct": 7.83,
+    "verified_iclac_t1_rate_research_articles_pct": 8.12,
+    "verified_iclac_t2_risk_papers": 2,
+    "verified_iclac_t1_plus_t2_papers": 15,
+    "verified_iclac_t1_plus_t2_rate_all_pct": 9.04,
+    "verified_iclac_t1_plus_t2_rate_research_pct": 9.38,
+    "str_paradox_papers_claiming_str_while_using_hela_t1": [
+      "PMC4745723",
+      "PMC4767473",
+      "PMC5577134"
+    ],
+    "t1_cell_line_counts": {
+      "SMMC-7721": 4,
+      "CNE-2": 3,
+      "L-02": 3,
+      "SUNE2": 2,
+      "5-8F": 2,
+      "MDA-MB-435S": 1,
+      "BCaP-37": 1,
+      "HEp-2": 1,
+      "Tca8113": 1,
+      "TSCCa": 1,
+      "QGY-7703": 1,
+      "2008/C13*5.25": 1,
+      "OV2008": 1,
+      "HO-8910": 1,
+      "SUNE1": 1,
+      "SLK": 1,
+      "BGC-823": 1,
+      "MGC-803": 1,
+      "SGC-7901": 1
+    },
+    "t1_contaminant_counts": {
+      "HeLa": 23,
+      "ME-180": 2,
+      "M14": 1,
+      "Caki-1": 1,
+      "Hybrid, HeLa / unknown": 1
+    },
+    "verified_iclac_t1_records": [
+      {
+        "pmcid": "PMC3038148",
+        "pmid": "21276221",
+        "doi": "10.1186/1476-4598-10-10",
+        "year": 2011,
+        "journal": "Molecular Cancer",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "BCaP-37",
+        "matched_text": "BCAP-37",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3038148",
+        "pmid": "21276221",
+        "doi": "10.1186/1476-4598-10-10",
+        "year": 2011,
+        "journal": "Molecular Cancer",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "MDA-MB-435S",
+        "matched_text": "MDA-MB-435S",
+        "contaminating_cell_line": "M14",
+        "occurrence_count": 23,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3398043",
+        "pmid": "22815795",
+        "doi": "10.1371/journal.pone.0040704",
+        "year": 2012,
+        "journal": "PLoS ONE",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "HEp-2",
+        "matched_text": "HEp2",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 68,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3398043",
+        "pmid": "22815795",
+        "doi": "10.1371/journal.pone.0040704",
+        "year": 2012,
+        "journal": "PLoS ONE",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "TSCCa",
+        "matched_text": "TSCCa",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 3,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3398043",
+        "pmid": "22815795",
+        "doi": "10.1371/journal.pone.0040704",
+        "year": 2012,
+        "journal": "PLoS ONE",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "Tca8113",
+        "matched_text": "Tca8113",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 17,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3492136",
+        "pmid": "23145039",
+        "doi": "10.1371/journal.pone.0048958",
+        "year": 2012,
+        "journal": "PLoS ONE",
+        "institution": "上海交通大学 (Shanghai Jiao Tong Univ.)",
+        "grants": [
+          "81125016"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SMMC-7721",
+        "matched_text": "SMMC-7721",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 12,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3777465",
+        "pmid": "22176775",
+        "doi": "10.5732/cjc.011.10317",
+        "year": 2012,
+        "journal": "Chinese Journal of Cancer",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "5-8F",
+        "matched_text": "5-8F",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 10,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3777465",
+        "pmid": "22176775",
+        "doi": "10.5732/cjc.011.10317",
+        "year": 2012,
+        "journal": "Chinese Journal of Cancer",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "CNE-2",
+        "matched_text": "CNE-2",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 5,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3777465",
+        "pmid": "22176775",
+        "doi": "10.5732/cjc.011.10317",
+        "year": 2012,
+        "journal": "Chinese Journal of Cancer",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81025014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SUNE2",
+        "matched_text": "SUNE2",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 61,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3775511",
+        "pmid": "23984917",
+        "doi": "10.1042/BSR20130001",
+        "year": 2013,
+        "journal": "Bioscience Reports",
+        "institution": "复旦大学 (Fudan Univ.)",
+        "grants": [
+          "81125001"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "QGY-7703",
+        "matched_text": "QGY-7703",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 4,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3775511",
+        "pmid": "23984917",
+        "doi": "10.1042/BSR20130001",
+        "year": 2013,
+        "journal": "Bioscience Reports",
+        "institution": "复旦大学 (Fudan Univ.)",
+        "grants": [
+          "81125001"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SMMC-7721",
+        "matched_text": "SMMC-7721",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 3,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3789083",
+        "pmid": "24137356",
+        "doi": "10.3892/ol.2013.1393",
+        "year": 2013,
+        "journal": "Oncology Letters",
+        "institution": "华中科技大学 (HUST)",
+        "grants": [
+          "81025011"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "2008/C13*5.25",
+        "matched_text": "C13",
+        "contaminating_cell_line": "ME-180",
+        "occurrence_count": 4,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3789083",
+        "pmid": "24137356",
+        "doi": "10.3892/ol.2013.1393",
+        "year": 2013,
+        "journal": "Oncology Letters",
+        "institution": "华中科技大学 (HUST)",
+        "grants": [
+          "81025011"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "HO-8910",
+        "matched_text": "HO8910",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 1,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC3789083",
+        "pmid": "24137356",
+        "doi": "10.3892/ol.2013.1393",
+        "year": 2013,
+        "journal": "Oncology Letters",
+        "institution": "华中科技大学 (HUST)",
+        "grants": [
+          "81025011"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "OV2008",
+        "matched_text": "OV2008",
+        "contaminating_cell_line": "ME-180",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC4745723",
+        "pmid": "26335051",
+        "doi": "10.18632/oncotarget.5074",
+        "year": 2015,
+        "journal": "Oncotarget",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81125015"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "CNE-2",
+        "matched_text": "CNE2",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 1,
+        "claims_str_while_using_hela": true
+      },
+      {
+        "pmcid": "PMC4745723",
+        "pmid": "26335051",
+        "doi": "10.18632/oncotarget.5074",
+        "year": 2015,
+        "journal": "Oncotarget",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81125015"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SUNE1",
+        "matched_text": "Sune1",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 1,
+        "claims_str_while_using_hela": true
+      },
+      {
+        "pmcid": "PMC4767473",
+        "pmid": "26540343",
+        "doi": "10.18632/oncotarget.5970",
+        "year": 2015,
+        "journal": "Oncotarget",
+        "institution": "南京医科大学 (Nanjing Med. Univ.)",
+        "grants": [
+          "81225017"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "L-02",
+        "matched_text": "L02",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": true
+      },
+      {
+        "pmcid": "PMC4767473",
+        "pmid": "26540343",
+        "doi": "10.18632/oncotarget.5970",
+        "year": 2015,
+        "journal": "Oncotarget",
+        "institution": "南京医科大学 (Nanjing Med. Univ.)",
+        "grants": [
+          "81225017"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SMMC-7721",
+        "matched_text": "SMMC-7721",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": true
+      },
+      {
+        "pmcid": "PMC5190001",
+        "pmid": "27304186",
+        "doi": "10.18632/oncotarget.7160",
+        "year": 2016,
+        "journal": "Oncotarget",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81325001"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "5-8F",
+        "matched_text": "5-8F",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 3,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC5190001",
+        "pmid": "27304186",
+        "doi": "10.18632/oncotarget.7160",
+        "year": 2016,
+        "journal": "Oncotarget",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81325001"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SUNE2",
+        "matched_text": "SUNE2",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 10,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC5577134",
+        "pmid": "28855504",
+        "doi": "10.1038/s41467-017-00419-5",
+        "year": 2017,
+        "journal": "Nature Communications",
+        "institution": "中国科学院 (CAS)",
+        "grants": [
+          "81425022"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "CNE-2",
+        "matched_text": "CNE2",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 1,
+        "claims_str_while_using_hela": true
+      },
+      {
+        "pmcid": "PMC5577134",
+        "pmid": "28855504",
+        "doi": "10.1038/s41467-017-00419-5",
+        "year": 2017,
+        "journal": "Nature Communications",
+        "institution": "中国科学院 (CAS)",
+        "grants": [
+          "81425022"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "L-02",
+        "matched_text": "L02",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 1,
+        "claims_str_while_using_hela": true
+      },
+      {
+        "pmcid": "PMC5619820",
+        "pmid": "28957431",
+        "doi": "10.1371/journal.ppat.1006580",
+        "year": 2017,
+        "journal": "PLoS Pathogens",
+        "institution": "武汉大学 (Wuhan Univ.)",
+        "grants": [
+          "81425017"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SLK",
+        "matched_text": "SLK",
+        "contaminating_cell_line": "Caki-1",
+        "occurrence_count": 40,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC5789414",
+        "pmid": "29339449",
+        "doi": "10.1084/jem.20171116",
+        "year": 2018,
+        "journal": "The Journal of Experimental Medicine",
+        "institution": "中国科学院 (CAS)",
+        "grants": [
+          "81725014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "BGC-823",
+        "matched_text": "BGC-823",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 17,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC5789414",
+        "pmid": "29339449",
+        "doi": "10.1084/jem.20171116",
+        "year": 2018,
+        "journal": "The Journal of Experimental Medicine",
+        "institution": "中国科学院 (CAS)",
+        "grants": [
+          "81725014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "MGC-803",
+        "matched_text": "MGC-803",
+        "contaminating_cell_line": "Hybrid, HeLa / unknown",
+        "occurrence_count": 3,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC5789414",
+        "pmid": "29339449",
+        "doi": "10.1084/jem.20171116",
+        "year": 2018,
+        "journal": "The Journal of Experimental Medicine",
+        "institution": "中国科学院 (CAS)",
+        "grants": [
+          "81725014"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SGC-7901",
+        "matched_text": "SGC-7901",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC6984767",
+        "pmid": "30205729",
+        "doi": "10.1080/15548627.2018.1501134",
+        "year": 2018,
+        "journal": "Autophagy",
+        "institution": "浙江大学 (Zhejiang Univ.)",
+        "grants": [
+          "81625024"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "L-02",
+        "matched_text": "HL-7702",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": false
+      },
+      {
+        "pmcid": "PMC6984767",
+        "pmid": "30205729",
+        "doi": "10.1080/15548627.2018.1501134",
+        "year": 2018,
+        "journal": "Autophagy",
+        "institution": "浙江大学 (Zhejiang Univ.)",
+        "grants": [
+          "81625024"
+        ],
+        "domains": [
+          "Medicine"
+        ],
+        "canonical_name": "SMMC-7721",
+        "matched_text": "SMMC-7721",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 2,
+        "claims_str_while_using_hela": false
+      }
+    ],
+    "verified_iclac_t2_records": [
+      {
+        "pmcid": "PMC5351638",
+        "pmid": "28031526",
+        "doi": "10.18632/oncotarget.14088",
+        "year": 2016,
+        "journal": "Oncotarget",
+        "institution": "北京大学 (Peking Univ.)",
+        "grants": [
+          "81125011"
+        ],
+        "canonical_name": "U-87 MG",
+        "contaminating_cell_line": "Unknown, referred to as U-87 MG ATCC",
+        "occurrence_count": 13
+      },
+      {
+        "pmcid": "PMC5479030",
+        "pmid": "28633632",
+        "doi": "10.1186/s12943-017-0669-9",
+        "year": 2017,
+        "journal": "Molecular Cancer",
+        "institution": "中山大学 (Sun Yat-sen Univ.)",
+        "grants": [
+          "81325013"
+        ],
+        "canonical_name": "Eca-109",
+        "contaminating_cell_line": "HeLa",
+        "occurrence_count": 9
+      }
+    ]
+  },
+  "fp_filtering_breakdown": {
+    "raw_l1_sequences_total": 486,
+    "raw_l1_sequence_adjudication": {
+      "FP_TABLE_OR_PROSE_LABEL_BLEED": 142,
+      "FP_GENOMIC_SNP_CHIP_OR_CLONING": 195,
+      "FP_NON_HUMAN_MOUSE_OR_MICROBE_MODEL": 91,
+      "VERIFIED_L1": 23,
+      "BORDERLINE_CONSERVATIVELY_EXCLUDED": 4,
+      "FP_GENE_ALIAS_OR_SYMBOL_NORM": 16,
+      "FP_MULTI_SPECIES_DOC_INFERENCE": 15
+    },
+    "raw_l1_by_verdict_adjudication": {
+      "WRONG_GENE": {
+        "FP_TABLE_OR_PROSE_LABEL_BLEED": 123,
+        "FP_GENOMIC_SNP_CHIP_OR_CLONING": 114,
+        "VERIFIED_L1": 19,
+        "FP_NON_HUMAN_MOUSE_OR_MICROBE_MODEL": 32,
+        "BORDERLINE_CONSERVATIVELY_EXCLUDED": 1,
+        "FP_GENE_ALIAS_OR_SYMBOL_NORM": 16
+      },
+      "NO_MATCH_NONSENSE": {
+        "FP_NON_HUMAN_MOUSE_OR_MICROBE_MODEL": 57,
+        "FP_GENOMIC_SNP_CHIP_OR_CLONING": 77,
+        "FP_TABLE_OR_PROSE_LABEL_BLEED": 10,
+        "VERIFIED_L1": 2,
+        "BORDERLINE_CONSERVATIVELY_EXCLUDED": 1
+      },
+      "SPECIES_MISMATCH": {
+        "FP_NON_HUMAN_MOUSE_OR_MICROBE_MODEL": 2,
+        "FP_TABLE_OR_PROSE_LABEL_BLEED": 4,
+        "FP_MULTI_SPECIES_DOC_INFERENCE": 15,
+        "FP_GENOMIC_SNP_CHIP_OR_CLONING": 4,
+        "VERIFIED_L1": 2,
+        "BORDERLINE_CONSERVATIVELY_EXCLUDED": 2
+      },
+      "NC_TARGETS_REAL_GENE": {
+        "FP_TABLE_OR_PROSE_LABEL_BLEED": 5
+      }
+    },
+    "additional_pair_mate_oligos_confirmed_via_xml": 5,
+    "raw_l1_non_na_pairs_total": 9,
+    "raw_l1_pair_fp_breakdown": {
+      "FP_SIRNA_DUPLEX_PAIRED_AS_PCR": 2,
+      "FP_SEQUENOM_MASSARRAY_SNP_UEP": 4,
+      "FP_NESTED_CLONING_LATERAL_INSIDE": 2,
+      "FP_SHRNA_HAIRPIN_ANNEALED_OLIGOS": 1
+    },
+    "raw_iclac_hits_total": 71,
+    "raw_iclac_adjudication": {
+      "VERIFIED_ICLAC_TABLE1_UNDISCLOSED": 28,
+      "EXCLUDED_REVIEW_ARTICLE_CITATION": 4,
+      "FP_DUPLICATE_SYNONYM_ENTRY": 1,
+      "FP_TOKEN_SUBSTRING_COLLISION": 32,
+      "EXCLUDED_DISCUSSION_ONLY_CITATION": 2,
+      "EXCLUDED_TABLE2_AUTHENTIC_STOCK_STANDARD": 2,
+      "VERIFIED_ICLAC_TABLE2_CONTAMINATED_RISK": 2
+    },
+    "iclac_token_fp_detail": {
+      "HEK": 13,
+      "MCF-7/AdrR": 4,
+      "SH-2": 2,
+      "SH-3": 2,
+      "NS-3": 2,
+      "Grey": 2,
+      "CaOV": 1,
+      "McCoy": 1,
+      "2008/C13*5.25": 1,
+      "EPC": 1,
+      "YAP": 1,
+      "CHB": 1,
+      "MDS": 1
+    },
+    "borderline_conservatively_excluded_cases": [
+      {
+        "pmcid": "PMC6107287",
+        "year": 2018,
+        "gene": "Mvh (Ddx4)",
+        "reason": "Forward primer matches human DDX4 22/22 (0mm) and mouse Ddx4 on 3' 18/22 nt (5' 4-bp mismatch); still amplifies mouse Ddx4."
+      },
+      {
+        "pmcid": "PMC6220530",
+        "year": 2018,
+        "gene": "Tollip cDNA cloning",
+        "reason": "EcoRI-overhang cloning primer; Methods states 'human Tollip cDNA' twice while Fig 3A states 'mouse Tollip cDNA' and R matches mouse Tollip 22/22 (0mm) only. Excluded per cloning-primer rule."
+      },
+      {
+        "pmcid": "PMC5789414",
+        "year": 2018,
+        "gene": "mIRF3 F",
+        "reason": "Matches mouse Irf3 on 3' 16/20 nt (5' 4-bp mismatch); paper already carries 2 ironclad VERIFIED_L1 errors (hYAP->NYAP1 & mGAPDH->Gapdhs)."
+      },
+      {
+        "pmcid": "PMC3859948",
+        "year": 2013,
+        "gene": "shsiscramble",
+        "reason": "Matches mouse Smad4 19/19 (0mm) but has 0 strong match in human transcriptome; experiments performed exclusively in human RCC cell lines."
+      }
+    ]
+  },
+  "temporal_evolution_2010_2018": {
+    "yearly": [
+      {
+        "year": "2010",
+        "papers_scanned": 2,
+        "research_articles": 2,
+        "medicine_papers": 2,
+        "lifesci_papers": 0,
+        "papers_with_sequences": 2,
+        "iclac_t1_papers": 0,
+        "iclac_t1_rate_all_pct": 0.0,
+        "iclac_t1_rate_research_pct": 0.0,
+        "iclac_t1_instances": 0,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 0,
+        "iclac_t1_plus_t2_rate_all_pct": 0.0,
+        "iclac_lines_detected": "",
+        "verified_l1_papers": 0,
+        "verified_l1_errors": 0,
+        "l1_rate_all_pct": 0.0,
+        "l1_rate_seq_papers_pct": 0.0
+      },
+      {
+        "year": "2011",
+        "papers_scanned": 13,
+        "research_articles": 13,
+        "medicine_papers": 8,
+        "lifesci_papers": 5,
+        "papers_with_sequences": 7,
+        "iclac_t1_papers": 1,
+        "iclac_t1_rate_all_pct": 7.69,
+        "iclac_t1_rate_research_pct": 7.69,
+        "iclac_t1_instances": 2,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 1,
+        "iclac_t1_plus_t2_rate_all_pct": 7.69,
+        "iclac_lines_detected": "BCaP-37; MDA-MB-435S",
+        "verified_l1_papers": 1,
+        "verified_l1_errors": 1,
+        "l1_rate_all_pct": 7.69,
+        "l1_rate_seq_papers_pct": 14.29
+      },
+      {
+        "year": "2012",
+        "papers_scanned": 22,
+        "research_articles": 20,
+        "medicine_papers": 17,
+        "lifesci_papers": 5,
+        "papers_with_sequences": 16,
+        "iclac_t1_papers": 3,
+        "iclac_t1_rate_all_pct": 13.64,
+        "iclac_t1_rate_research_pct": 15.0,
+        "iclac_t1_instances": 7,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 3,
+        "iclac_t1_plus_t2_rate_all_pct": 13.64,
+        "iclac_lines_detected": "5-8F; CNE-2; HEp-2; SMMC-7721; SUNE2; TSCCa; Tca8113",
+        "verified_l1_papers": 1,
+        "verified_l1_errors": 1,
+        "l1_rate_all_pct": 4.55,
+        "l1_rate_seq_papers_pct": 6.25
+      },
+      {
+        "year": "2013",
+        "papers_scanned": 19,
+        "research_articles": 16,
+        "medicine_papers": 14,
+        "lifesci_papers": 5,
+        "papers_with_sequences": 16,
+        "iclac_t1_papers": 2,
+        "iclac_t1_rate_all_pct": 10.53,
+        "iclac_t1_rate_research_pct": 12.5,
+        "iclac_t1_instances": 5,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 2,
+        "iclac_t1_plus_t2_rate_all_pct": 10.53,
+        "iclac_lines_detected": "2008/C13*5.25; HO-8910; OV2008; QGY-7703; SMMC-7721",
+        "verified_l1_papers": 1,
+        "verified_l1_errors": 2,
+        "l1_rate_all_pct": 5.26,
+        "l1_rate_seq_papers_pct": 6.25
+      },
+      {
+        "year": "2014",
+        "papers_scanned": 22,
+        "research_articles": 21,
+        "medicine_papers": 12,
+        "lifesci_papers": 10,
+        "papers_with_sequences": 13,
+        "iclac_t1_papers": 0,
+        "iclac_t1_rate_all_pct": 0.0,
+        "iclac_t1_rate_research_pct": 0.0,
+        "iclac_t1_instances": 0,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 0,
+        "iclac_t1_plus_t2_rate_all_pct": 0.0,
+        "iclac_lines_detected": "",
+        "verified_l1_papers": 2,
+        "verified_l1_errors": 3,
+        "l1_rate_all_pct": 9.09,
+        "l1_rate_seq_papers_pct": 15.38
+      },
+      {
+        "year": "2015",
+        "papers_scanned": 24,
+        "research_articles": 24,
+        "medicine_papers": 17,
+        "lifesci_papers": 7,
+        "papers_with_sequences": 18,
+        "iclac_t1_papers": 2,
+        "iclac_t1_rate_all_pct": 8.33,
+        "iclac_t1_rate_research_pct": 8.33,
+        "iclac_t1_instances": 4,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 2,
+        "iclac_t1_plus_t2_rate_all_pct": 8.33,
+        "iclac_lines_detected": "CNE-2; L-02; SMMC-7721; SUNE1",
+        "verified_l1_papers": 2,
+        "verified_l1_errors": 2,
+        "l1_rate_all_pct": 8.33,
+        "l1_rate_seq_papers_pct": 11.11
+      },
+      {
+        "year": "2016",
+        "papers_scanned": 24,
+        "research_articles": 24,
+        "medicine_papers": 14,
+        "lifesci_papers": 10,
+        "papers_with_sequences": 17,
+        "iclac_t1_papers": 1,
+        "iclac_t1_rate_all_pct": 4.17,
+        "iclac_t1_rate_research_pct": 4.17,
+        "iclac_t1_instances": 2,
+        "iclac_t2_risk_papers": 1,
+        "iclac_t1_plus_t2_papers": 2,
+        "iclac_t1_plus_t2_rate_all_pct": 8.33,
+        "iclac_lines_detected": "5-8F; SUNE2",
+        "verified_l1_papers": 2,
+        "verified_l1_errors": 2,
+        "l1_rate_all_pct": 8.33,
+        "l1_rate_seq_papers_pct": 11.76
+      },
+      {
+        "year": "2017",
+        "papers_scanned": 18,
+        "research_articles": 18,
+        "medicine_papers": 12,
+        "lifesci_papers": 6,
+        "papers_with_sequences": 14,
+        "iclac_t1_papers": 2,
+        "iclac_t1_rate_all_pct": 11.11,
+        "iclac_t1_rate_research_pct": 11.11,
+        "iclac_t1_instances": 3,
+        "iclac_t2_risk_papers": 1,
+        "iclac_t1_plus_t2_papers": 3,
+        "iclac_t1_plus_t2_rate_all_pct": 16.67,
+        "iclac_lines_detected": "CNE-2; L-02; SLK",
+        "verified_l1_papers": 0,
+        "verified_l1_errors": 0,
+        "l1_rate_all_pct": 0.0,
+        "l1_rate_seq_papers_pct": 0.0
+      },
+      {
+        "year": "2018",
+        "papers_scanned": 22,
+        "research_articles": 22,
+        "medicine_papers": 15,
+        "lifesci_papers": 8,
+        "papers_with_sequences": 16,
+        "iclac_t1_papers": 2,
+        "iclac_t1_rate_all_pct": 9.09,
+        "iclac_t1_rate_research_pct": 9.09,
+        "iclac_t1_instances": 5,
+        "iclac_t2_risk_papers": 0,
+        "iclac_t1_plus_t2_papers": 2,
+        "iclac_t1_plus_t2_rate_all_pct": 9.09,
+        "iclac_lines_detected": "BGC-823; L-02; MGC-803; SGC-7901; SMMC-7721",
+        "verified_l1_papers": 2,
+        "verified_l1_errors": 4,
+        "l1_rate_all_pct": 9.09,
+        "l1_rate_seq_papers_pct": 12.5
+      }
+    ],
+    "three_year_eras": [
+      {
+        "era": "2010-2012",
+        "papers_scanned": 37,
+        "research_articles": 35,
+        "papers_with_sequences": 25,
+        "iclac_t1_papers": 4,
+        "iclac_t1_rate_all_pct": 10.81,
+        "iclac_t1_rate_research_pct": 11.43,
+        "iclac_t1_plus_t2_papers": 4,
+        "iclac_t1_plus_t2_rate_all_pct": 10.81,
+        "verified_l1_papers": 2,
+        "verified_l1_errors": 2,
+        "l1_rate_all_pct": 5.41,
+        "l1_rate_seq_papers_pct": 8.0
+      },
+      {
+        "era": "2013-2015",
+        "papers_scanned": 65,
+        "research_articles": 61,
+        "papers_with_sequences": 47,
+        "iclac_t1_papers": 4,
+        "iclac_t1_rate_all_pct": 6.15,
+        "iclac_t1_rate_research_pct": 6.56,
+        "iclac_t1_plus_t2_papers": 4,
+        "iclac_t1_plus_t2_rate_all_pct": 6.15,
+        "verified_l1_papers": 5,
+        "verified_l1_errors": 7,
+        "l1_rate_all_pct": 7.69,
+        "l1_rate_seq_papers_pct": 10.64
+      },
+      {
+        "era": "2016-2018",
+        "papers_scanned": 64,
+        "research_articles": 64,
+        "papers_with_sequences": 47,
+        "iclac_t1_papers": 5,
+        "iclac_t1_rate_all_pct": 7.81,
+        "iclac_t1_rate_research_pct": 7.81,
+        "iclac_t1_plus_t2_papers": 7,
+        "iclac_t1_plus_t2_rate_all_pct": 10.94,
+        "verified_l1_papers": 4,
+        "verified_l1_errors": 6,
+        "l1_rate_all_pct": 6.25,
+        "l1_rate_seq_papers_pct": 8.51
+      }
+    ]
+  },
+  "domain_breakdown": {
+    "Medicine": {
+      "papers_scanned": 111,
+      "research_articles": 107,
+      "papers_with_sequences": 82,
+      "iclac_t1_papers": 13,
+      "iclac_t1_rate_all_pct": 11.71,
+      "iclac_t1_rate_research_pct": 12.15,
+      "iclac_t1_plus_t2_papers": 15,
+      "verified_l1_papers": 9,
+      "verified_l1_errors": 13,
+      "l1_rate_all_pct": 8.11,
+      "l1_rate_seq_papers_pct": 10.98
+    },
+    "Life_Sciences": {
+      "papers_scanned": 56,
+      "research_articles": 54,
+      "papers_with_sequences": 38,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_all_pct": 0.0,
+      "iclac_t1_rate_research_pct": 0.0,
+      "iclac_t1_plus_t2_papers": 0,
+      "verified_l1_papers": 2,
+      "verified_l1_errors": 2,
+      "l1_rate_all_pct": 3.57,
+      "l1_rate_seq_papers_pct": 5.26
+    }
+  },
+  "institutional_breakdown": [
+    {
+      "institution": "中国科学院 (CAS)",
+      "papers_scanned": 38,
+      "papers_with_sequences": 25,
+      "iclac_t1_papers": 2,
+      "iclac_t1_rate_pct": 5.3,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "BGC-823",
+        "CNE-2",
+        "L-02",
+        "MGC-803",
+        "SGC-7901"
+      ],
+      "verified_l1_papers": 4,
+      "verified_l1_errors": 5,
+      "l1_rate_all_pct": 10.5,
+      "l1_pmcids": [
+        "PMC4011338",
+        "PMC4598844",
+        "PMC4783467",
+        "PMC5789414"
+      ],
+      "iclac_t1_pmcids": [
+        "PMC5577134",
+        "PMC5789414"
+      ]
+    },
+    {
+      "institution": "中山大学 (Sun Yat-sen Univ.)",
+      "papers_scanned": 18,
+      "papers_with_sequences": 10,
+      "iclac_t1_papers": 5,
+      "iclac_t1_rate_pct": 27.8,
+      "iclac_t2_papers": 1,
+      "iclac_lines": [
+        "5-8F",
+        "BCaP-37",
+        "CNE-2",
+        "HEp-2",
+        "MDA-MB-435S",
+        "SUNE1",
+        "SUNE2",
+        "TSCCa",
+        "Tca8113"
+      ],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 1,
+      "l1_rate_all_pct": 5.6,
+      "l1_pmcids": [
+        "PMC3038148"
+      ],
+      "iclac_t1_pmcids": [
+        "PMC3038148",
+        "PMC3398043",
+        "PMC3777465",
+        "PMC4745723",
+        "PMC5190001"
+      ]
+    },
+    {
+      "institution": "南京医科大学 (Nanjing Med. Univ.)",
+      "papers_scanned": 7,
+      "papers_with_sequences": 6,
+      "iclac_t1_papers": 1,
+      "iclac_t1_rate_pct": 14.3,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "L-02",
+        "SMMC-7721"
+      ],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 2,
+      "l1_rate_all_pct": 14.3,
+      "l1_pmcids": [
+        "PMC4649834"
+      ],
+      "iclac_t1_pmcids": [
+        "PMC4767473"
+      ]
+    },
+    {
+      "institution": "上海交通大学 (Shanghai Jiao Tong Univ.)",
+      "papers_scanned": 6,
+      "papers_with_sequences": 4,
+      "iclac_t1_papers": 1,
+      "iclac_t1_rate_pct": 16.7,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "SMMC-7721"
+      ],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 1,
+      "l1_rate_all_pct": 16.7,
+      "l1_pmcids": [
+        "PMC3492136"
+      ],
+      "iclac_t1_pmcids": [
+        "PMC3492136"
+      ]
+    },
+    {
+      "institution": "复旦大学 (Fudan Univ.)",
+      "papers_scanned": 10,
+      "papers_with_sequences": 8,
+      "iclac_t1_papers": 1,
+      "iclac_t1_rate_pct": 10.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "QGY-7703",
+        "SMMC-7721"
+      ],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": [
+        "PMC3775511"
+      ]
+    },
+    {
+      "institution": "浙江大学 (Zhejiang Univ.)",
+      "papers_scanned": 9,
+      "papers_with_sequences": 6,
+      "iclac_t1_papers": 1,
+      "iclac_t1_rate_pct": 11.1,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "L-02",
+        "SMMC-7721"
+      ],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": [
+        "PMC6984767"
+      ]
+    },
+    {
+      "institution": "中南大学 (Central South Univ.)",
+      "papers_scanned": 5,
+      "papers_with_sequences": 5,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 2,
+      "l1_rate_all_pct": 20.0,
+      "l1_pmcids": [
+        "PMC6251386"
+      ],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "军事医学科学院/解放军总医院 (AMMS/PLAGH)",
+      "papers_scanned": 5,
+      "papers_with_sequences": 4,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 1,
+      "l1_rate_all_pct": 20.0,
+      "l1_pmcids": [
+        "PMC4729775"
+      ],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "武汉大学 (Wuhan Univ.)",
+      "papers_scanned": 4,
+      "papers_with_sequences": 4,
+      "iclac_t1_papers": 1,
+      "iclac_t1_rate_pct": 25.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "SLK"
+      ],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": [
+        "PMC5619820"
+      ]
+    },
+    {
+      "institution": "中国医学科学院/北京协和医学院 (CAMS/PUMC)",
+      "papers_scanned": 3,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 2,
+      "l1_rate_all_pct": 33.3,
+      "l1_pmcids": [
+        "PMC3865307"
+      ],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "中国科学技术大学 (USTC)",
+      "papers_scanned": 3,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 1,
+      "verified_l1_errors": 1,
+      "l1_rate_all_pct": 33.3,
+      "l1_pmcids": [
+        "PMC4348640"
+      ],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "华中科技大学 (HUST)",
+      "papers_scanned": 2,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 1,
+      "iclac_t1_rate_pct": 50.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [
+        "2008/C13*5.25",
+        "HO-8910",
+        "OV2008"
+      ],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": [
+        "PMC3789083"
+      ]
+    },
+    {
+      "institution": "北京大学 (Peking Univ.)",
+      "papers_scanned": 7,
+      "papers_with_sequences": 4,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 1,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "首都医科大学 (Capital Med. Univ.)",
+      "papers_scanned": 6,
+      "papers_with_sequences": 4,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "南京大学 (Nanjing Univ.)",
+      "papers_scanned": 5,
+      "papers_with_sequences": 5,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "江南大学 (Jiangnan Univ.)",
+      "papers_scanned": 4,
+      "papers_with_sequences": 3,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "四川省医学科学院/省人民医院",
+      "papers_scanned": 3,
+      "papers_with_sequences": 3,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "山东大学 (Shandong Univ.)",
+      "papers_scanned": 3,
+      "papers_with_sequences": 3,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "第四军医大学/空军军医大学 (FMMU)",
+      "papers_scanned": 3,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "East China University",
+      "papers_scanned": 2,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "Jiangxi Agricultural University",
+      "papers_scanned": 2,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "中国农业大学 (China Agric. Univ.)",
+      "papers_scanned": 2,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "华中农业大学 (Huazhong Agric. Univ.)",
+      "papers_scanned": 2,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "同济大学 (Tongji Univ.)",
+      "papers_scanned": 2,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "清华大学 (Tsinghua Univ.)",
+      "papers_scanned": 2,
+      "papers_with_sequences": 0,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "第二军医大学/海军军医大学 (SMMU)",
+      "papers_scanned": 2,
+      "papers_with_sequences": 2,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "Beijing Academy",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "Beijing Cancer Hospital",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "Guangxi University",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "Nanjing Agricultural University",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "Tianjin University",
+      "papers_scanned": 1,
+      "papers_with_sequences": 0,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "东南大学 (Southeast Univ.)",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "南方医科大学 (Southern Med. Univ.)",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "吉林大学 (Jilin Univ.)",
+      "papers_scanned": 1,
+      "papers_with_sequences": 0,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "天津医科大学 (Tianjin Med. Univ.)",
+      "papers_scanned": 1,
+      "papers_with_sequences": 0,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "第三军医大学/陆军军医大学 (TMMU)",
+      "papers_scanned": 1,
+      "papers_with_sequences": 1,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    },
+    {
+      "institution": "西安交通大学 (Xi'an Jiaotong Univ.)",
+      "papers_scanned": 1,
+      "papers_with_sequences": 0,
+      "iclac_t1_papers": 0,
+      "iclac_t1_rate_pct": 0.0,
+      "iclac_t2_papers": 0,
+      "iclac_lines": [],
+      "verified_l1_papers": 0,
+      "verified_l1_errors": 0,
+      "l1_rate_all_pct": 0.0,
+      "l1_pmcids": [],
+      "iclac_t1_pmcids": []
+    }
+  ],
+  "timing": {
+    "extract_sec": 99.7,
+    "human_blast_sec": 154.682,
+    "mouse_blast_sec": 127.369,
+    "total_blast_sec": 282.051,
+    "total_sweep_sec": 514.19
+  }
+}

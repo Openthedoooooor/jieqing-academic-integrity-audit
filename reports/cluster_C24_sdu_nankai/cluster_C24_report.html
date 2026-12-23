@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C24 专项核查报告 — 山大齐鲁/省立医院与山师大/南开溯源</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --green:#15803d; --blue:#1d4ed8; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); margin:0; padding:24px; line-height:1.65; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:24px; }
+  .hero h1 { margin:0 0 8px 0; font-size:24px; }
+  .hero p { margin:4px 0; color:#cbd5e1; font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .kpi .lbl { font-size:12px; color:var(--muted); }
+  .kpi .val { font-size:26px; font-weight:700; margin-top:4px; }
+  .kpi.danger .val { color:var(--red); }
+  .kpi.ok .val { color:var(--green); }
+  .kpi.warn .val { color:var(--amber); }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+  h2 { margin:0 0 14px 0; font-size:19px; border-left:4px solid var(--blue); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; white-space:nowrap; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tr.row-sub td { background:#f8fafc; border-top:1.5px solid #cbd5e1; }
+  tr.row-total td { background:#eff6ff; border-top:2px solid #1d4ed8; font-weight:600; }
+  .badge-l1 { display:inline-block; background:#fee2e2; color:#b91c1c; font-weight:700; padding:2px 8px; border-radius:999px; font-size:12px; }
+  .badge-l2 { display:inline-block; background:#fef3c7; color:#92400e; font-weight:700; padding:2px 8px; border-radius:999px; font-size:12px; }
+  .badge-geo { display:inline-block; background:#e0e7ff; color:#3730a3; font-weight:700; padding:2px 8px; border-radius:999px; font-size:12px; }
+  .badge-clean { display:inline-block; background:#dcfce7; color:#166534; font-weight:700; padding:2px 8px; border-radius:999px; font-size:12px; }
+  .clean-hi { color:var(--green); font-weight:700; }
+  .clean-mid { color:#0369a1; font-weight:600; }
+  .clean-warn { color:var(--red); font-weight:700; }
+  .card { border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:16px; background:#fff; }
+  .card-l1 { border-left:5px solid var(--red); }
+  .card-head { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
+  .card-head .meta { font-size:13px; color:var(--muted); }
+  .card h3 { margin:4px 0 10px 0; font-size:16px; }
+  .card p { margin:6px 0; font-size:14px; }
+  .proof-box { background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:10px 12px; font-size:12.5px; color:#7f1d1d; margin-top:10px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; word-break:break-all; }
+  .callout { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:14px 16px; margin-top:14px; font-size:14px; color:#065f46; }
+  .table-wrap { overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Cluster C24 学术诚信专项核查报告</h1>
+    <p>山东大学齐鲁医学院（生理学 / 生殖医学 / 山东省立医院）与山东师范大学 / 南开大学升级溯源</p>
+    <p>生成时间：2026-12-15T19:32:47Z ｜ 零误报逐格复核（0% FP）｜ 严格剔除 C2 已审 21 篇及 1 篇重复 bioRxiv 预印本，C14/C38 重叠 0 篇</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">2016–2026 精确消歧发表文献</div><div class="val">466</div></div>
+    <div class="kpi"><div class="lbl">全新审计 Source Data 论文</div><div class="val">75 篇</div><div class="lbl">484 簿 · 9,573,216 单元格</div></div>
+    <div class="kpi danger"><div class="lbl">全新发现未撤稿 L1 造假</div><div class="val">5 篇</div><div class="lbl">Jun Zhou 4 篇 + Zhiming Lu 1 篇</div></div>
+    <div class="kpi warn"><div class="lbl">全新发现未撤稿 L2 异常</div><div class="val">4 篇</div><div class="lbl">3 篇源数据复制 + 1 篇未公开 BioProject</div></div>
+    <div class="kpi ok"><div class="lbl">全批次 SD 清洁率</div><div class="val">89.33%</div><div class="lbl">C24-A 全部 25 篇 100.00% 干净</div></div>
+    <div class="kpi"><div class="lbl">Retraction Watch 历史撤稿</div><div class="val">1 篇</div><div class="lbl">Zhiming Lu (PMID 34916848)</div></div>
+  </div>
+
+  <section>
+    <h2>一、分 PI 与分亚群审计统计（严格披露干净分母）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>亚群</th><th>目标 PI</th><th>2016–2026发表</th><th>剔除C2</th><th>新增池</th><th>RW撤稿</th><th>PubMed勘误</th><th>新增SD</th><th>工作簿/单元格</th><th>新L1(SD)</th><th>新L2(SD)</th><th>新L2(GEO)</th><th>SD干净/清洁率</th></tr>
+        </thead>
+        <tbody><tr><td>C24-A</td><td><strong>Jingxin Li</strong></td><td class='num'>78</td><td class='num'>1</td><td class='num'>77</td><td class='num'>0</td><td class='num'>5 (6.4%)</td><td class='num'>11</td><td class='num'>57 / 742,947</td><td class='num'><span class='badge-clean'>0</span></td><td class='num'>0</td><td class='num'>0</td><td class='num clean-hi'>11/11 (100.00%)</td></tr><tr><td>C24-A</td><td><strong>Xiang Gao</strong></td><td class='num'>42</td><td class='num'>1</td><td class='num'>41</td><td class='num'>0</td><td class='num'>3 (7.1%)</td><td class='num'>14</td><td class='num'>74 / 709,262</td><td class='num'><span class='badge-clean'>0</span></td><td class='num'>0</td><td class='num'>0</td><td class='num clean-hi'>14/14 (100.00%)</td></tr><tr><td>C24-A</td><td><strong>Dawei Chen</strong></td><td class='num'>19</td><td class='num'>1</td><td class='num'>18</td><td class='num'>0</td><td class='num'>1 (5.3%)</td><td class='num'>5</td><td class='num'>10 / 690,781</td><td class='num'><span class='badge-clean'>0</span></td><td class='num'>0</td><td class='num'>0</td><td class='num clean-hi'>5/5 (100.00%)</td></tr><tr><td>C24-B</td><td><strong>Jun Zhou</strong></td><td class='num'>206</td><td class='num'>2</td><td class='num'>204</td><td class='num'>0</td><td class='num'>5 (2.4%)</td><td class='num'>33</td><td class='num'>196 / 1,165,478</td><td class='num'><span class='badge-l1'>4</span></td><td class='num'>2</td><td class='num'>1</td><td class='num clean-warn'>27/33 (81.82%)</td></tr><tr><td>C24-B</td><td><strong>Yunfan Yang</strong></td><td class='num'>22</td><td class='num'>1</td><td class='num'>21</td><td class='num'>0</td><td class='num'>0 (0.0%)</td><td class='num'>4</td><td class='num'>101 / 79,368</td><td class='num'><span class='badge-clean'>0</span></td><td class='num'>1</td><td class='num'>0</td><td class='num clean-warn'>3/4 (75.00%)</td></tr><tr><td>C24-C</td><td><strong>Hongbin Liu</strong></td><td class='num'>74</td><td class='num'>18</td><td class='num'>56</td><td class='num'>0</td><td class='num'>2 (2.7%)</td><td class='num'>8</td><td class='num'>40 / 2,303,976</td><td class='num'><span class='badge-clean'>0</span></td><td class='num'>1</td><td class='num'>0</td><td class='num clean-mid'>7/8 (87.50%)</td></tr><tr><td>C24-C</td><td><strong>Zhiming Lu</strong></td><td class='num'>63</td><td class='num'>1</td><td class='num'>62</td><td class='num'>1</td><td class='num'>1 (1.6%)</td><td class='num'>8</td><td class='num'>41 / 4,674,505</td><td class='num'><span class='badge-l1'>1</span></td><td class='num'>0</td><td class='num'>0</td><td class='num clean-mid'>7/8 (87.50%)</td></tr><tr class='row-sub'><td>C24-A</td><td><strong>Sub-Cluster C24-A (Jingxin Li / Xiang Gao / Dawei Chen — Dedup)</strong></td><td class='num'>123</td><td class='num'>1</td><td class='num'>122</td><td class='num'>0</td><td class='num'>8 (6.5%)</td><td class='num'>25</td><td class='num'>131 / 1,452,209</td><td class='num'><strong>0</strong></td><td class='num'>0</td><td class='num'>0</td><td class='num'><strong>25/25 (100.00%)</strong></td></tr><tr class='row-sub'><td>C24-B</td><td><strong>Sub-Cluster C24-B (Jun Zhou / Yunfan Yang — Dedup)</strong></td><td class='num'>211</td><td class='num'>2</td><td class='num'>209</td><td class='num'>0</td><td class='num'>5 (2.4%)</td><td class='num'>35</td><td class='num'>284 / 1,230,798</td><td class='num'><strong>4</strong></td><td class='num'>2</td><td class='num'>1</td><td class='num'><strong>29/35 (82.86%)</strong></td></tr><tr class='row-sub'><td>C24-C</td><td><strong>Sub-Cluster C24-C (Hongbin Liu / Zhiming Lu — Dedup)</strong></td><td class='num'>137</td><td class='num'>19</td><td class='num'>118</td><td class='num'>1</td><td class='num'>3 (2.2%)</td><td class='num'>16</td><td class='num'>81 / 6,978,481</td><td class='num'><strong>1</strong></td><td class='num'>1</td><td class='num'>0</td><td class='num'><strong>14/16 (87.50%)</strong></td></tr><tr class='row-total'><td>ALL</td><td><strong>Cluster C24 Grand Total (Deduplicated, Excl. C2/C14/C38 &amp; 1 Preprint)</strong></td><td class='num'>466</td><td class='num'>21</td><td class='num'>445</td><td class='num'>1</td><td class='num'>16 (3.4%)</td><td class='num'>75</td><td class='num'>484 / 9,573,216</td><td class='num'><strong>5</strong></td><td class='num'>3</td><td class='num'>1</td><td class='num'><strong>67/75 (89.33%)</strong></td></tr></tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>无连坐核心结论：</strong>Sub-Cluster C24-A（<strong>Jingxin Li、Xiang Gao、Dawei Chen</strong>）全部 <strong>25/25（100.00%）</strong>新审计已发表 Source Data 论文与 OA XML 完全干净（0 新 L1、0 新 L2）；<strong>Hongbin Liu</strong> 未覆盖部分 <strong>7/8（87.50%）</strong>干净（0 新 L1）；<strong>Yunfan Yang</strong> 独立方向 0 新 L1（3/4 = 75.00% 干净）。系统性造假高度集中于 <strong>Jun Zhou 实验室</strong>（新增 4 篇未撤稿 L1 横跨 3 位独立第一作者，连同 C2 种子达 5 篇）及 <strong>Zhiming Lu 实验室</strong>（1 篇历史撤稿 + 1 篇未撤稿 L1，其余 7/8 干净）。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、全新发现的 5 篇未撤稿 L1 确凿源数据造假（逐格复核）</h2>
+    
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge-l1">C24-B-L1-01 · L1 未撤稿</span>
+            <span class="meta">PMID 40593606 · <em>Nature Communications</em> (2025) · DOI: 10.1038/s41467-025-60677-6</span>
+          </div>
+          <h3>CFAP100 couples microtubule glutamylation to spindle pole integrity and acts as a tumor suppressor in breast cancer</h3>
+          <p><strong>涉事 PI 与角色：</strong>Jun Zhou（Last &amp; Corresponding Author (First Author: Shuang Sun)）</p>
+          <p><strong>文件与位置：</strong><code>41467_2025_60677_MOESM4_ESM.xlsx</code> ｜ <code>Fig. 5d/5f (A2:B32), Fig. 3b (WT A2:A31 &amp; KO B2:B31), Fig. 3e/3h (B16:B25→B2:B11), Fig. 5b/5h (B2:B33→C2:C17 &amp; A15:A27), Fig. 3m/6j</code></p>
+          <p><strong>OOXML 元数据：</strong><code>creator=Shuang Sun; lastModifiedBy=Shuang Sun; formulas=0</code></p>
+          <p><strong>逐格鉴证结论：</strong>五重零公式系统性造假（第一作者Shuang Sun，末位通讯Jun Zhou）：(1) Fig.5f Flag对照组直接抄袭Fig.5d siControl（25/30相同，仅手改5格），且Fig.5f Flag-CFAP100列28/30格为分段精确常数倍增（1.29×/1.45×/1.20×/1.50×），其中R15=2.96235=1.45×2.043、R26=0.6144=1.20×0.512直接套用了手改前的Fig.5d原始值，锁定“先乘倍率再手改对照”的伪造时序；(2) Fig.3b WT前12格为12个整数除以76，后18格直接用同一组整数改除以66（11/12精确）与86（6/6精确）扩充样本，且剩余5个WT整数（580,728,531,526,668）除以86后跨组贴入KO列R27:R31；(3) Fig.3e→Fig.3h连续10/10格精确平移-0.500；(4) Fig.5b→Fig.5h 8格精确-1.000、7格0.000，另12/13格跨组复制；(5) Fig.3m→Fig.6j 11/11原样复制及批量+0.1/-0.3精确平移。</p>
+          <div class="proof-box"><strong>数值指纹：</strong>(1) Fig.5f Col B (Flag-CFAP100) 28/30 cells = exact piecewise multiples (1.29x x9, 1.45x x8, 1.20x x8, 1.50x x3) of shifted Fig.5f Col A / PRE-EDIT Fig.5d Col A (R15=2.96235=1.45*2.043 [Fig.5d!A16 before hand-edit to 1.543]; R26=0.6144=1.20*0.512 [Fig.5d!A27 before hand-edit to 0.912]), while Fig.5f!A copies Fig.5d!A (siControl) in 25/30 cells; (2) Fig.3b WT R2:R13 = 12 integers/76 cloned to R14:R25 via /66 (11/12 exact), R26:R31 via /86 (6/6 exact), AND the remaining 5 WT numerators (580,728,531,526,668)/86 pasted into KO R27:R31; (3) Fig.3h!B2:B11 - Fig.3e!B16:B25 = exact -0.500 (10/10); (4) Fig.5h!C2:C17 vs Fig.5b!B2:B17 = 8x(-1.000), 7x(0.000), 1x(-0.600) &amp; Fig.5h!A15:A27 == Fig.5b!B21:B33 (12/13 exact); (5) Fig.3m!E15:E25 == Fig.6j!D21:D31 (11/11), 3m!D14:D25 vs 6j!A20:A31 (10/12 exact), 3m!C11:C25 vs 6j!B17:B31 (+0.1 x4, -0.3 x8).</div>
+        </div>
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge-l1">C24-B-L1-02 · L1 未撤稿</span>
+            <span class="meta">PMID 42764307 · <em>Nature Communications</em> (2026) · DOI: 10.1038/s41467-026-76995-2</span>
+          </div>
+          <h3>CFAP100 forms phase-separated condensates to regulate ciliary assembly and male fertility</h3>
+          <p><strong>涉事 PI 与角色：</strong>Jun Zhou（Co-Corresponding Author (Co-corr: Min Liu; SAME First Author: Shuang Sun)）</p>
+          <p><strong>文件与位置：</strong><code>41467_2026_76995_MOESM7_ESM.xlsx</code> ｜ <code>Fig.2k (C61:C150) &amp; Fig.S12c (A3:A10, B53:B195, D145:D168, E34:E100, F36:F134, G42:G49)</code></p>
+          <p><strong>OOXML 元数据：</strong><code>creator=Shuang Sun; lastModifiedBy=Shuang Sun; formulas=0</code></p>
+          <p><strong>逐格鉴证结论：</strong>同一第一作者Shuang Sun跨年度连续造假（0公式，与C24-B-L1-01同课题组同蛋白CFAP100）：Fig.S12c中4个不同点突变组（F5S/F2S/F3S/6A）共190+单元格由对照组精确常数平移伪造——F5S(D145:D168)=Fig.2k!C127:C150精确减0.600（连续24/24格残差0.000000）；F2S(E57:E100)=KO-GFP(B53:B96)精确加0.500（连续44/44格）；F3S(F36:F134)=KO-GFP(B97:B195)精确加1.000（连续99/99格）；F2S另15格为Fig.2k!C精确±0.232平移；6A(G42:G49)与RPE1-GFP(A3:A10) 8/8逐位雷同。</p>
+          <div class="proof-box"><strong>数值指纹：</strong>190+ cells across 4 CFAP100 point-mutant groups fabricated via zero-residual constant offsets (0 formulas): (1) Fig.S12c!D145:D168 (F5S) - Fig.2k!C127:C150 = exact -0.600 across ALL 24/24 consecutive 3-decimal cells (max residual 0.000000); (2) Fig.S12c!E57:E100 (F2S) - Fig.S12c!B53:B96 (KO-GFP) = exact +0.500 across ALL 44/44 consecutive cells; (3) Fig.S12c!F36:F134 (F3S) - Fig.S12c!B97:B195 (KO-GFP) = exact +1.000 across ALL 99/99 consecutive cells; (4) Fig.S12c!E34:E38 (-0.232 x5), E39:E43 (-0.232 x5), E50:E54 (+0.232 x5) from Fig.2k!C (15/15 exact ±0.232); (5) Fig.S12c!G42:G49 (6A) == Fig.S12c!A3:A10 (RPE1-GFP) 8/8 verbatim.</div>
+        </div>
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge-l1">C24-B-L1-03 · L1 未撤稿</span>
+            <span class="meta">PMID 39621784 · <em>PLoS Biology</em> (2024) · DOI: 10.1371/journal.pbio.3002940</span>
+          </div>
+          <h3>Melanocortin 1 receptor mediates melanin production by interacting with the BBSome in primary cilia</h3>
+          <p><strong>涉事 PI 与角色：</strong>Jun Zhou（Last &amp; Corresponding Author (First Author: Xiaoyu Tian)）</p>
+          <p><strong>文件与位置：</strong><code>pbio.3002940.s011.xlsx</code> ｜ <code>Figure 1 (X101:X120) &amp; Figure 2 (G26:G49, H3:H101, I3:I50, J3:J50, L27:L94, Q3:Q101)</code></p>
+          <p><strong>OOXML 元数据：</strong><code>creator=xiaoyu tian; lastModifiedBy=xiaoyu tian; formulas=0</code></p>
+          <p><strong>逐格鉴证结论：</strong>独立第一作者Xiaoyu Tian（末位通讯Jun Zhou，0公式）：(1) Fig.2C KO1 α-MSH列由KO1 Mock列分段精确平移伪造（-0.34连续13格、+0.10共11格、-0.22连续10格、-0.20连续9格、+0.15共6格）；(2) Fig.2F WT α-MSH(Q列)较Fig.2C WT α-MSH(H列)中98/99格精确平移-0.125（两位小数呈-0.13×42与-0.12×41交替）或-(k+0.125)（含-2.125/-3.125/-6.125），实为将同一数据集刻意减偏移伪装为独立重复实验；(3) Fig.1J Mock DMSO(X101:X120)跨图精确平移+0.10(6格)与-0.34(连续13格)至Fig.2C KO2 α-MSH(L75:L94)，且G26:G49→L27:L50同样精确+0.10(11格)与-0.34(13格)。</p>
+          <div class="proof-box"><strong>数值指纹：</strong>(1) Fig.2C Col J (KO1 a-MSH) - Col I (KO1 Mock): piecewise exact offsets across 49+ consecutive cells (-0.34 x13, +0.10 x11, -0.22 x10, -0.20 x9, +0.15 x6); (2) Fig.2F Col Q (WT a-MSH) - Fig.2C Col H (WT a-MSH): 98/99 cells = exact -0.125 (rounded 2dp: -0.13 x42, -0.12 x41) or integer-shifted -(k+0.125) (-2.13/-2.12 x10, -3.13/-3.12 x3, -1.13 x1, -6.12 x1); (3) Fig.1J Mock DMSO (Figure 1!X101:X120) -&gt; Fig.2C KO2 a-MSH (Figure 2!L75:L94): +0.10 x6 followed by exact -0.34 x13 consecutive cells; (4) Figure 2!G26:G49 -&gt; L27:L50: exact +0.10 x11 consecutive + exact -0.34 x13 consecutive.</div>
+        </div>
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge-l1">C24-B-L1-04 · L1 未撤稿</span>
+            <span class="meta">PMID 41559041 · <em>Nature Communications</em> (2026) · DOI: 10.1038/s41467-026-68492-3</span>
+          </div>
+          <h3>The UFL1-AKT positive feedback loop promotes breast cancer progression by enhancing lipid synthesis</h3>
+          <p><strong>涉事 PI 与角色：</strong>Jun Zhou（Co-Corresponding Author (Co-corr: Yan Chen; First Author: Fei Meng)）</p>
+          <p><strong>文件与位置：</strong><code>41467_2026_68492_MOESM4_ESM.xlsx</code> ｜ <code>Fig. 5J vs Fig. 6O (n=20), Fig. 5N vs Fig. 6S (n=20), Fig. 5M vs Fig. 6P (n=20), Fig. 1I vs Fig. 6L, Supp Fig. 2B/2C/2N</code></p>
+          <p><strong>OOXML 元数据：</strong><code>lastModifiedBy=陈 颜 (Yan Chen, co-corresponding author); formulas=0</code></p>
+          <p><strong>逐格鉴证结论：</strong>第三位独立第一作者Fei Meng（共通讯Jun Zhou &amp; Yan Chen，文件最后修改者即为共通讯作者“陈 颜”）：刻意“保均值改高位小数”跨基因跨抗体伪造——(1) Fig.5J（shAKT1油红O）与Fig.6O（shUFL1#1油红O，不同基因回补）20个9位小数中17个逐位完全一致，仅第1/3格手改-0.100000000与+0.100000000使shSC均值严丝合缝维持1.0000000000，第19格+0.020000000；(2) Fig.5N（shAKT1组p-AKT1 S473）与Fig.6S（shUFL1组p-UFL1 T426，基因与检测抗体均完全不同！）20个9位小数中13个逐位一致，其余7格仅改百分位（前4格-0.04/+0.10/-0.05/-0.01之和=0.00，shSC均值保持1.0000000002），7位随机尾数纹丝不动；(3) 另伴Fig.5M vs 6P Ki67 10/20相同、Fig.1I vs 6L肿瘤体积跨3天平移及Supp Fig.2B/2C/2N重复列I==J完全复制。</p>
+          <div class="proof-box"><strong>数值指纹：</strong>(1) Fig.5J (shAKT1 ORO, n=20) vs Fig.6O (shUFL1#1 ORO, different gene rescue, n=20): 17/20 nine-digit floats bit-for-bit identical; cells #1 &amp; #3 edited by exact -0.100000000 / +0.100000000 keeping shSC mean=1.0000000000 (+ cell #19 +0.020000000, 7 trailing digits untouched); (2) Fig.5N (p-AKT1 S473 in shAKT1) vs Fig.6S (p-UFL1 T426 in shUFL1 — DIFFERENT GENE &amp; DIFFERENT ANTIBODY!): 13/20 nine-digit floats identical; all 7 edited cells change ONLY 2nd decimal (-0.04,+0.10,-0.05,-0.01 summing to 0.00 so shSC mean=1.0000000002; plus -0.02,+0.01,-0.02) keeping ALL 7 trailing digits (3619322,8608508,5075703,297765,8680606,4015862,5594809) bit-for-bit identical; (3) Fig.5M vs Fig.6P (Ki67): 10/20 exact integer matches; (4) Fig.1I (Day 30-51) vs Fig.6L (Day 27-48): first 5 volumes identical (25.5,37.4,52.7,71.5,94.4) shifted 3 days; Supp Fig.2B/2C/2N Col I == Col J identically.</div>
+        </div>
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge-l1">C24-C-L1-01 · L1 未撤稿</span>
+            <span class="meta">PMID 35821145 · <em>Journal of Neuroinflammation</em> (2022) · DOI: 10.1186/s12974-022-02548-1</span>
+          </div>
+          <h3>MicroRNA-22-3p ameliorates Alzheimer&#x27;s disease by targeting SOX9 through the NF-κB signaling pathway in the hippocampus</h3>
+          <p><strong>涉事 PI 与角色：</strong>Zhiming Lu（Last &amp; Corresponding Author (First Author: Pengcheng Xia; PI has 1 prior 2022 Retraction Watch retraction PMID 34916848)）</p>
+          <p><strong>文件与位置：</strong><code>12974_2022_2548_MOESM14_ESM.xlsx</code> ｜ <code>Raw results of fluorescence int (Table S12, E3:F5 Luc &amp; E8:F10 Rluc) + xl/externalLinks/_rels/externalLink1.xml.rels</code></p>
+          <p><strong>OOXML 元数据：</strong><code>creator=xpc (Pengcheng Xia); lastModifiedBy=xpc; externalLink=/Users/xpc/Desktop/SA20220314010-刘跃-夏鹏程-miRNA靶点验证-实验数据 m-Sox9.xlsx</code></p>
+          <p><strong>逐格鉴证结论：</strong>末位通讯Zhiming Lu（山东省立医院检验科，2022年已有1篇Retraction Watch撤稿PMID 34916848）：Table S12双荧光素酶原始光度仪读数全部6/6格（Firefly Luc 3格 + Renilla Rluc 3格）由m-Sox9-MUT+NC精确减10,000（5次：379688→369688、540593→530593、495975→485975、120556→110556、123448→113448）或减1,000（1次：86084→85084）伪造而成（自然随机概率约10^-23）；工作簿内嵌外部链接路径保留原始订单命名“/Users/xpc/Desktop/SA20220314010-刘跃-夏鹏程-miRNA靶点验证-实验数据 m-Sox9.xlsx”（xpc对应第一作者Pengcheng Xia）。</p>
+          <div class="proof-box"><strong>数值指纹：</strong>ALL 6/6 raw luminometer photon counts of m-Sox9-MUT + mmu-miR-22-3p (Col F) equal m-Sox9-MUT + NC (Col E) minus EXACT 10,000 (5/6) or EXACT 1,000 (1/6) (random coincidence p ~ 1e-23): Luc: 379688-&gt;369688 (-10000), 540593-&gt;530593 (-10000), 495975-&gt;485975 (-10000); Rluc: 86084-&gt;85084 (-1000), 120556-&gt;110556 (-10000), 123448-&gt;113448 (-10000). Embedded external link preserves desktop filename SA20220314010-刘跃-夏鹏程-miRNA靶点验证-实验数据 m-Sox9.xlsx (matching 1st author Pengcheng Xia).</div>
+        </div>
+  </section>
+
+  <section>
+    <h2>三、全新发现的 4 篇未撤稿 L2 异常（3 篇源数据复制 + 1 篇未公开 BioProject）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>编号</th><th>亚群</th><th>目标 PI 与角色</th><th>文献信息</th><th>核验详情</th></tr></thead>
+        <tbody><tr><td><span class='badge-l2'>C24-B-L2-01</span></td><td>C24-B</td><td><strong>Jun Zhou, Yunfan Yang</strong><br><small>Co-Corresponding Authors (Jun Zhou &amp; Yunfan Yang)</small></td><td>PMID 38351372<br><em>EMBO Reports</em> 2024<br><code>10.1038/s44319-024-00092-y</code></td><td>Jun Zhou与Yunfan Yang共同通讯：Source Data中两种独立血清肝酶指标Fig.EV3F（AST U/mL）与Fig.EV3G（ALT U/mL）全部16/16个数值逐位完全相同（另见Fig.1D第5行存在1000倍小数点误植6439）。</td></tr><tr><td><span class='badge-l2'>C24-B-L2-02</span></td><td>C24-B</td><td><strong>Jun Zhou</strong><br><small>Middle Co-Author (pos 6/8; Last Author: Yidong Shen, SIBCB/CAS)</small></td><td>PMID 33741976<br><em>Nature Communications</em> 2021<br><code>10.1038/s41467-021-22065-8</code></td><td>外部主导合作论文（末位通讯Yidong Shen，Jun Zhou第6/8位共同作者）：Supplementary Fig. 4b qPCR中两个不同基因daf-19c与daf-10在全部4个实验组（WT/oe day1与day10）的12/12个9位小数重复值、4个均值、4个SD及2个P值（0.000378、0.002209）完全逐位相同（高度提示制表粘贴误置，需与主导实验室核实）。</td></tr><tr><td><span class='badge-l2'>C24-C-L2-01</span></td><td>C24-C</td><td><strong>Hongbin Liu</strong><br><small>Middle Co-Author (pos 7/11; Last Author: Huijie Zhao)</small></td><td>PMID 42417609<br><em>eLife</em> 2026<br><code>10.7554/elife.110601</code></td><td>外部主导合作论文（末位作者Huijie Zhao，Hongbin Liu第7/11位共同作者）：Source_data_for_1E__G__H__K.xlsx表1H中，雄性小鼠体重矩阵（R14:R20，2-8周×18只小鼠，含6 HET/6 WT/6 KO）与雌性小鼠体重矩阵（R3:R9）全部126/126个数值100%逐位完全一致（Hongbin Liu本批次其余7/8篇未覆盖Source Data论文均完全干净）。</td></tr><tr><td><span class='badge-geo'>C24-B-GEO-01</span></td><td>C24-B</td><td><strong>Jun Zhou</strong><br><small>Co-Corresponding Author (Co-corr: Yan Chen — SAME co-corr pair as L1-04 PMID 41559041)</small></td><td>PMID 41178464<br><em>Advanced Science</em> 2026<br><code>10.1002/advs.202513380</code></td><td>Jun Zhou与Yan Chen共同通讯（与L1-04 PMID 41559041为同一对共通讯作者）：文章于2025-11-03在线发表（距今已逾13个月），数据可用性声明宣称本研究自测RNA-seq已上传NCBI编号PRJNA1244068，但实时检索NCBI BioProject与SRA均返回0条记录（未公开或编号无效）。</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、人工复核排除的假阳性与边界记录（0% 误报档案）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>亚群</th><th>PI</th><th>文献</th><th>自动化初筛信号</th><th>人工逐格排除依据</th></tr></thead>
+        <tbody><tr><td>C24-A</td><td>Xiang Gao</td><td>PMID 42909602 (<em>Gut Microbes 2026</em>)</td><td>PRJNA1507262 / SRR40408787 / SAMN62158796</td><td>实时查询NCBI SRA确认SRR40408787(SRX35013266)已入库且处于status=&#x27;hup&#x27;（发表后待解禁期，文章2026-10-23刚上线），排除失踪数据误报；Xiang Gao全组0 L1/0 L2</td></tr><tr><td>C24-B</td><td>Yunfan Yang</td><td>PMID 34819664 (<em>Nature 2021</em>)</td><td>EDF 1b vs Fig 1a/1b (BMI &amp; IL-27)</td><td>两图共享同一临床受试者队列（Supplementary Table 1）绘制BMI与IL-27相关性散点图，属正常共享原始队列</td></tr><tr><td>C24-B</td><td>Yunfan Yang</td><td>PMID 38649537 (<em>Nat Commun 2024</em>)</td><td>Excel比例预警</td><td>工作簿内含活体公式=B2/$B13标准qPCR相对表达归一化，非手工伪造</td></tr><tr><td>C24-B</td><td>Jun Zhou</td><td>PMID 34567042 (<em>Front Plant Sci 2021</em>)</td><td>茄子皮刺合作论文身份核验</td><td>XML内嵌Frontiers Loop ID 423153与Jun Zhou(junzhou@sdnu.edu.cn)已确认论文PMC5415602/PMC7333185完全一致，确认属实且数据100%干净，保留于清洁分母</td></tr><tr><td>C24-B</td><td>Jun Zhou</td><td>PMID 33627667 / 39333556 / 34608154 (<em>Nat Commun 2021/2024</em>)</td><td>尾数序列/精确分数</td><td>分别为高速摄影帧率离散化纤毛摆动频率、890/81=10.98765%细胞占比、1000/81=12.34568 Hz有理数，非人工造假</td></tr><tr><td>C24-B</td><td>Jun Zhou</td><td>PMID 34608154 vs 41372633 (<em>Nat Commun 2021 vs EMBO Rep 2025</em>)</td><td>跨论文5浮点滑窗共享1,041处</td><td>后续论文表头明确标注&#x27;Data Ref Liu et al 2021&#x27;，属公开透明引用前作基准曲线，排除跨论文剽窃误报</td></tr><tr><td>C24-A</td><td>Jingxin Li</td><td>PMID 38082149 / 40394046 / 35446958 (<em>Nat Commun / Cell</em>)</td><td>等差序列/对称三元组</td><td>分别为SEC洗脱体积(mL)横坐标、药物剂量梯度及基因组侧翼±10 bp与置信区间对称性</td></tr><tr><td>C24-A</td><td>Xiang Gao</td><td>PMID 40027708 (<em>bioRxiv 2025</em>)</td><td>预印本重复计入筛查</td><td>为本队列已审同行评审论文PMID 41513997(PNAS 2026, CLEAN)之预印本（1簿10表4,286格均CLEAN），已从已发表分母严格剔除避免重复计数</td></tr><tr><td>C24-A</td><td>Dawei Chen</td><td>PMID 42642398 / 42381596 (<em>Nat Commun 2026</em>)</td><td>转换零行/常数比率</td><td>DESeq2文库大小标准化因子与转换零行，非异常</td></tr><tr><td>C24-C</td><td>Hongbin Liu</td><td>PMID 38655179 / 42823533 / 42608584 (<em>Nat Commun / eLife</em>)</td><td>0.4765432 / 79.012346 / TWAS权重</td><td>分别为精确有理分数386/810、19200/243、1700/81及公开TWAS Z-score共享权重</td></tr><tr><td>C24-C</td><td>Zhiming Lu</td><td>PMID 36918839 / 38506087 / 38979515 (<em>J Neuroinflamm / BMC</em>)</td><td>共享GEO对照/Cytoscape节点/GSE1113002</td><td>GSE11882/GSE48350为正常共享公共脑组织对照；Cytoscape对称布局坐标；GSE1113002为引用公共库1位笔误；5个PRJNA为GEO退役镜像</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "protocol_name": "Three-Ring Cluster-Expansion Forensic Audit Protocol",
+  "version": "1.0",
+  "trigger_rules": {
+    "strict_l1_required": true,
+    "valid_triggers": [
+      "Verified L1 Source Data Excel residual RNG/fabrication formula or constant-offset/jitter duplication",
+      "Verified L1 image duplication/overlap/splice/single-channel reuse (human/script verified)",
+      "Verified L1 PDF vector spectral noise correlation (r > 0.90) or scatter overlap",
+      "Verified L1 primer/siRNA wrong-gene or NC-targets-real-gene BLAST mismatch",
+      "Verified L1 FASTQ genotype/MinHash cross-condition reuse or synthetic/jittered expression matrix",
+      "Verified prior Retraction Watch retraction or multiple image/data-related Errata in the target PI's Jieqing cohort"
+    ],
+    "forbidden_triggers": [
+      "L3 triage-only signal (e.g. Benford/terminal digit alone, high publication volume alone, ICLAC cell line alone)",
+      "Unverified raw heuristic hit before false-positive filtering"
+    ]
+  },
+  "expansion_rings": {
+    "ring_1_seed_pi": {
+      "description": "Full 10-year disambiguated publication portfolio of the seed PI (ORCID + OpenAlex Author ID + corresponding email)",
+      "modalities": ["cross_year_gpu_image_dedup", "excel_formula_offset_rng", "pdf_vector", "blast_primers", "omics_geo_sra_matrix", "citation_retraction"],
+      "agent_budget_per_case": "1 dedicated lead agent + queued GPU/R1/R2 workers"
+    },
+    "ring_2_core_lab_and_collaborators": {
+      "description": "Top 5-10 frequent co-corresponding authors, co-first authors who established independent labs, and shared key-lab collaborators",
+      "cross_lab_checks": ["cross_pi_image_pool_dedup", "shared_source_data_blocks", "shared_primer_fingerprints", "shared_sra_geo_sourmash_index"],
+      "agent_budget_per_case": "1-2 collaborator-network expansion agents"
+    },
+    "ring_3_same_school_department": {
+      "description": "Same school / college / key laboratory (学院/重点实验室) public OA life-science works (last 5-8 years) via OpenAlex ROR + affiliation string",
+      "screening_strategy": "Low-cost R2 wide-net fast screen (Retraction Watch + Errata rate + Excel/Formula/Offset + statcheck + GEO compliance + PPS/hallucinated citations) -> escalate ONLY newly confirmed L1 labs to Ring 1/2",
+      "statistical_output": "Compute school-level anomaly rate vs peer national baseline; honestly record CLEAN labs in denominator (zero guilt-by-association)"
+    }
+  },
+  "max_concurrent_cluster_agents": 16
+}

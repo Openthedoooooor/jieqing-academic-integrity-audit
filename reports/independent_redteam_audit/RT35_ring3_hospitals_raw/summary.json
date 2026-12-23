@@ -1,0 +1,45 @@
+{
+  "audit_id": "RT-35",
+  "date": "2026-12-21",
+  "total_entries_in_claim": 12,
+  "unique_dois_audited": 11,
+  "raw_xlsx_downloaded_and_verified": 11,
+  "raw_ooxml_reproduction_rate": "11/11 (100.0%)",
+  "verdict_counts_unique_dois": {
+    "CONFIRMED_PRIORITY_L1": 11,
+    "QUALIFIED_L1_ALT_POSSIBLE": 0,
+    "DEMOTE_TO_L2": 0,
+    "ALREADY_CORRECTED_OR_EOC": 0,
+    "ALREADY_RETRACTED": 0,
+    "RETRACT_CLAIM_FP": 0,
+    "NON_MAINLAND_LEAK": 0,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 0
+  },
+  "quantitative_fp_rate": 0.0,
+  "ring1b_side_note": {
+    "doi": "10.1002/advs.202512494",
+    "verdict": "ALREADY_CORRECTED_OR_EOC",
+    "correction_doi": "10.1002/advs.76534",
+    "in_ring3_denominator": false
+  },
+  "critical_structural_defects_found": {
+    "cross_cluster_double_count": "10.1038/s42003-026-09518-w (PMC12905121) is counted as L1 in BOTH C5 sister (3/6, SMU 3rd Hosp) AND C11 primary (5/32, ZZU1H). All 3 corresponding authors are SMU 3rd Hosp / 2nd Xiangya CSU; ZZU1H is 1st author only.",
+    "misattributed_primary_hospital_hit": "10.1038/s41467-026-70492-2 (PMC13212896) is counted as ZZU1H primary L1 in C11 (5/32), but ALL 4 corresponding authors are GD2H / IOZ CAS. ZZU1H is only tertiary affil of #2 author Lin-Li Yang (also GD2H / SMU 2nd School).",
+    "formula_count_doc_defects": [
+      {"id": "C3-L1-03", "actual_wb_total": 109, "actual_shared": 104, "target_range": 0, "reported": "omitted"},
+      {"id": "C5-L1-07", "actual_wb_total": 273, "actual_shared": 128, "target_range": 0, "reported": 0},
+      {"id": "C5-L1-09", "actual_wb_total": 140, "actual_shared": 97, "target_range": 0, "reported": 0}
+    ],
+    "minor_cell_count_error": "C5-L1-05 (10.1038/s41467-026-78662-y) has 9/18 exact 2.0x ratios (2d: 4/6, 14d: 5/6, 7d: 0/6), NOT 12/18 as claimed in cluster CSV."
+  },
+  "exact_two_sided_fisher_tests": {
+    "headline_primary_unfiltered": {"campus": "0/58", "hosp": "9/98", "pct": 9.18, "p_two_sided": 0.026857},
+    "headline_primary_plus_sister_raw_double_counted": {"campus": "0/58", "hosp": "12/104", "pct": 11.54, "p_two_sided": 0.004524},
+    "drop_misattributed_C11_R3_5_PMC13212896": {"campus": "0/58", "hosp": "8/97", "pct": 8.25, "p_two_sided": 0.025536},
+    "strict_same_hospital_corr_author_only_drop_PMC13212896_and_PMC12905121": {"campus": "0/58", "hosp": "7/96", "pct": 7.29, "p_two_sided": 0.045377},
+    "deduplicated_primary_plus_sister_union_drop_PMC13212896": {"campus": "0/58", "hosp": "10/102", "pct": 9.80, "p_two_sided": 0.014209},
+    "zzu1h_vs_biomed_nature_unfiltered": {"zzu1h": "5/32", "biomed": "4/228", "p_two_sided": 0.001840},
+    "zzu1h_vs_biomed_nature_drop_PMC13212896": {"zzu1h": "4/31", "biomed": "4/228", "p_two_sided": 0.008442},
+    "zzu1h_vs_biomed_nature_corr_author_only": {"zzu1h": "3/30", "biomed": "4/228", "p_two_sided": 0.036128}
+  }
+}

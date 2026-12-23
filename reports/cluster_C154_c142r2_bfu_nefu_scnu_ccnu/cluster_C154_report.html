@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C154 Report — C142 Escalation + BFU / NEFU / SCNU / CCNU</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px auto; max-width: 1200px; color: #1f2937; line-height: 1.5; padding: 0 16px; }
+  h1 { font-size: 1.6em; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+  h2 { font-size: 1.2em; margin-top: 28px; color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; }
+  .kpi .val { font-size: 1.5em; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 0.82em; color: #64748b; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88em; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; }
+  td.num { text-align: right; }
+  td.hit { color: #b91c1c; background: #fef2f2; }
+  .badge { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 0.85em; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 0.92em; }
+  .note { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 14px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<h1>Cluster C154 Report — C142 Escalation &amp; Quadruple 211 Ring-3 Baselines</h1>
+<p><strong>Generated (UTC):</strong> <code>2026-12-20T12:25:10.376635+00:00</code> &nbsp;|&nbsp; <strong>Compute:</strong> Server R2 (max 6 threads) &nbsp;|&nbsp; <strong>Zero-Overlap:</strong> <code>doi=0, pmid=0, pmcid=0, rw=0</code></p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">297</div><div class="lbl">OA Papers Screened</div></div>
+  <div class="kpi"><div class="val">117</div><div class="lbl">Open-Excel Papers Audited</div></div>
+  <div class="kpi"><div class="val">336</div><div class="lbl">OOXML Workbooks Scanned</div></div>
+  <div class="kpi"><div class="val">3</div><div class="lbl">Verified New L1 Hits (0% FP)</div></div>
+  <div class="kpi"><div class="val">3/105 (2.86%)</div><div class="lbl">4-Univ Ring-3 L1 Rate</div></div>
+</div>
+<div class="note"><strong>Zero Guilt-by-Association:</strong> JSU School of Chemistry &amp; Chemical Engineering Ring-2 collaborators (other PIs) are <strong>11/11 (100.0%) CLEAN</strong> (<code>0.00%</code> L1), isolating the <code>Huo/Yan</code> 2024 <em>Nat Commun</em> pair (<code>2/4 = 50.0%</code> incl. C128+C142) as a lab-specific repeat-offender cluster.</div>
+<h2>1. Per-Hub Clean Denominators</h2>
+<table>
+<thead><tr><th>Arm</th><th>Hub</th><th>Screened OA</th><th>Excel Papers</th><th>Workbooks</th><th>Auto-Flagged</th><th>L1</th><th>L2</th><th>Clean</th><th>L1 Rate</th></tr></thead>
+<tbody><tr><td>Arm1_C142_Escalation</td><td><code>JSU_HuoYan_R1</code></td><td class='num'>12</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num '><strong>0</strong></td><td class='num'>0</td><td class='num'>1</td><td class='num'>0.0%</td></tr>
+<tr><td>Arm1_C142_Escalation</td><td><code>JSU_ChemEng_R2</code></td><td class='num'>17</td><td class='num'>11</td><td class='num'>16</td><td class='num'>10</td><td class='num '><strong>0</strong></td><td class='num'>0</td><td class='num'>11</td><td class='num'>0.0%</td></tr>
+<tr><td>Arm1_C142_Escalation</td><td><code>HUBU_Yi_Liu_R1</code></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num '><strong>0</strong></td><td class='num'>0</td><td class='num'>0</td><td class='num'>N/A</td></tr>
+<tr><td>Arm1_C142_Escalation</td><td><code>NFU_Xiaofei_Yang_R1</code></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num '><strong>0</strong></td><td class='num'>0</td><td class='num'>0</td><td class='num'>N/A</td></tr>
+<tr><td>Arm2_Ring3_211</td><td><code>BFU_R3</code></td><td class='num'>56</td><td class='num'>20</td><td class='num'>74</td><td class='num'>11</td><td class='num hit'><strong>1</strong></td><td class='num'>0</td><td class='num'>19</td><td class='num'>5.0%</td></tr>
+<tr><td>Arm2_Ring3_211</td><td><code>NEFU_R3</code></td><td class='num'>78</td><td class='num'>28</td><td class='num'>150</td><td class='num'>19</td><td class='num '><strong>0</strong></td><td class='num'>0</td><td class='num'>28</td><td class='num'>0.0%</td></tr>
+<tr><td>Arm2_Ring3_211</td><td><code>SCNU_R3</code></td><td class='num'>66</td><td class='num'>27</td><td class='num'>40</td><td class='num'>18</td><td class='num hit'><strong>1</strong></td><td class='num'>0</td><td class='num'>26</td><td class='num'>3.7%</td></tr>
+<tr><td>Arm2_Ring3_211</td><td><code>CCNU_R3</code></td><td class='num'>68</td><td class='num'>30</td><td class='num'>55</td><td class='num'>20</td><td class='num hit'><strong>1</strong></td><td class='num'>0</td><td class='num'>29</td><td class='num'>3.33%</td></tr>
+<tr><td>Arm1_Subtotal</td><td><code>C154_ARM1_SUBTOTAL</code></td><td class='num'>29</td><td class='num'>12</td><td class='num'>17</td><td class='num'>11</td><td class='num '><strong>0</strong></td><td class='num'>0</td><td class='num'>12</td><td class='num'>0.0%</td></tr>
+<tr><td>Arm2_Subtotal</td><td><code>C154_R3_SUBTOTAL</code></td><td class='num'>268</td><td class='num'>105</td><td class='num'>319</td><td class='num'>68</td><td class='num hit'><strong>3</strong></td><td class='num'>0</td><td class='num'>102</td><td class='num'>2.86%</td></tr></tbody>
+</table>
+<h2>2. Verified New Hits (100% Unretracted, 0 Errata)</h2>
+<table>
+<thead><tr><th>Hit ID</th><th>Hub</th><th>Tier</th><th>PMCID / DOI</th><th>Journal / PI</th><th>Raw-XML Evidence</th></tr></thead>
+<tbody><tr><td><code>C154-L1-01</code></td><td><code>CCNU_R3</code></td><td><span class='badge'>L1</span></td><td><code>PMC12749790</code><br><a href='https://doi.org/10.1038/s41467-025-66489-y'>10.1038/s41467-025-66489-y</a></td><td>2025 <em>Nature Communications</em><br>Guangming Tao*</td><td>Double zero-formula (&lt;f&gt;=0 on both sheets) multiplicative synthesis in 41467_2025_66489_MOESM8_ESM.xlsx (creator=&#x27;wujiawei&#x27;, lastModifiedBy=&#x27;吴嘉威&#x27;): (1) Supplementary Fig. 8b (MIR emissivity of MetaMask, n=510 wavelengths): Col B (4.1 mm) vs Col C (5 mm) obey y = 1.13792353*x - 0.00000341 with r=1.0000000000, max_abs_resid=1.018e-05, rel_resid=5.908e-06; internal negative controls on the exact same sheet show r=0.9383 (5.2 mm, rel_resid=1.015), r=0.9500 (5.5 mm), r=0.9498 (5.7 mm), r=0.9299 (6 mm). (2) Supplementary Fig. 13b (Temperature variations error bars yEr±, n=801 timepoints): Col C (Metamask yEr±) vs Col M (Spacer fabric yEr±) obey y = 0.79999981*x (exact 0.8x, r=0.9999999997, max_resid=8.17e-06); Col C (Metamask yEr±) vs Col K (Polyester yEr±) obey y = 0.30000013*x (exact 0.3x, r=0.9999999988, max_resid=6.20e-06); internal negative controls show Commercial mask r=0.0755, Cotton r=0.7395, Wool r=0.1097.</td></tr>
+<tr><td><code>C154-L1-02</code></td><td><code>SCNU_R3</code></td><td><span class='badge'>L1</span></td><td><code>PMC13745501</code><br><a href='https://doi.org/10.1038/s41467-026-78513-w'>10.1038/s41467-026-78513-w</a></td><td>2026 <em>Nature Communications</em><br>Renchao Che*</td><td>Zero-formula (&lt;f&gt;=0) integer-offset decimal-tail-locked error bars in 41467_2026_78513_MOESM7_ESM.xlsx (creator/lastModifiedBy=&#x27;xw lv&#x27;), sheet &#x27;SI-Fig. 22a&#x27; (n=14 points per series): (1) Col C (y1(error)) vs Col I (y3(error)): 12/14 rows differ by exact integers (-1, -3, -2, -2, -1, +2, -1, -1, -1, +1, +1, +1) while preserving all 5 decimal digits (.68179, .55778, .31246, .74166, .86744, .24722, .85861, .64280, .29983, .47140, .62467, .44949). (2) Col F (y2(error)) vs Col L (y4(error)): 9/14 rows differ by exact integers (-1, +1, +2, -1, -2, -1, -1, +1, ...) preserving all 5 decimal digits (.54606, .26599, .24722, .09121, .29983, .69967). Binomial p &lt; 1e-40 vs 1e-4 null; live PubMed/Crossref confirmed Unretracted, 0 errata.</td></tr>
+<tr><td><code>C154-L1-03</code></td><td><code>BFU_R3</code></td><td><span class='badge'>L1</span></td><td><code>PMC12328635</code><br><a href='https://doi.org/10.1038/s41467-025-62448-9'>10.1038/s41467-025-62448-9</a></td><td>2025 <em>Nature Communications</em><br>Xinli Xia*</td><td>Multi-sheet IEEE-754 decimal-tail-locked constant-offset cloning in 41467_2025_62448_MOESM8_ESM.xlsx (creator=&#x27;郭联龙&#x27;, lastModifiedBy=&#x27;LX&#x27;; live formulas exist only in bottom AVERAGE() summary rows, 0 formulas in data cells): (1) Sheet &#x27;Figure3&#x27;, Col I (&#x27;35/49L-6-CK&#x27;) vs Col N (&#x27;35cr/49L-2-CK&#x27;, distinct transgenic genotypes, R97-R146): 48/50 biological replicate rows differ by exact -0.031000000000000 preserving 15 IEEE-754 digits (e.g. R97: -0.030900000000000018 -&gt; -0.06189999999999999; R98: -0.029899999999999989 -&gt; -0.060899999999999989). (2) Sheet &#x27;Figure2&#x27;, Col AE vs Col AF (bZIP49Lox-4-Nacl region, R105-R154): 43/50 rows differ by exact +0.006933333333333 preserving 15 IEEE-754 digits (e.g. R105: 0.10250666666666668 -&gt; 0.10944; R106: 0.11158933333333333 -&gt; 0.11852266666666667). Live PubMed/Crossref confirmed Unretracted, 0 errata.</td></tr></tbody>
+</table>
+</body>
+</html>

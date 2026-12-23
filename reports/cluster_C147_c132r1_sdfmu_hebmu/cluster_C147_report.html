@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Cluster C147 Report — C132 Ring-1 + SDFMU &amp; HEBMU Ring-3</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; color: #1f2937; background: #f8fafc; line-height: 1.5; }
+  .container { max-width: 1180px; margin: 0 auto; background: #fff; padding: 28px 32px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  h1 { margin-top: 0; font-size: 22px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+  h2 { font-size: 16px; color: #1e3a8a; margin-top: 26px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 12px 14px; border-left: 4px solid #3b82f6; }
+  .kpi.alert { border-left-color: #dc2626; background: #fef2f2; }
+  .kpi.ok { border-left-color: #16a34a; background: #f0fdf4; }
+  .kpi .val { font-size: 22px; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: .04em; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hit { background: #fee2e2; color: #991b1b; font-weight: 700; }
+  .card { border: 1px solid #fca5a5; background: #fef2f2; border-radius: 8px; padding: 16px 18px; margin: 14px 0; }
+  .card h3 { margin: 0 0 8px 0; color: #991b1b; font-size: 15px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  .meta { font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C147 Report — C132 Ring-1 Escalation + SDFMU &amp; HEBMU Ring-3 Baselines</h1>
+  <div class="meta">R2 Server (<code>~/audit_C147/</code>, max 6 threads, .zip/.rar recursively unpacked) &bull; Dedup asserted: <code>doi_overlap=0</code>, <code>pmid_overlap=0</code> &bull; Strict 0.0% FP Raw-Evidence Gate</div>
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Papers Audited</div><div class="val">94</div></div>
+    <div class="kpi"><div class="lbl">Excel Workbooks</div><div class="val">169</div></div>
+    <div class="kpi alert"><div class="lbl">Verified New L1</div><div class="val">1</div></div>
+    <div class="kpi"><div class="lbl">Verified L2 / ICLAC</div><div class="val">0 / 0</div></div>
+    <div class="kpi ok"><div class="lbl">Overall Clean</div><div class="val">98.9%</div></div>
+  </div>
+  <h2>1. Per-Hub Denominators &amp; Yields</h2>
+  <table>
+    <thead><tr><th>Hub ID</th><th>Stratum</th><th>Papers</th><th>XML</th><th>Excel Papers</th><th>Workbooks</th><th>Auto-Flags</th><th>L1</th><th>L2</th><th>Clean (Total)</th><th>Clean (Excel)</th></tr></thead>
+    <tbody><tr><td><code>C147_A1_XJTU2_GuilianZhang</code></td><td>Ring1_C132_H01_XJTU2</td><td class='num'>8</td><td class='num'>8</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num '>0</td><td class='num'>0</td><td class='num'>8/8 (100.0%)</td><td class='num'>0/0 (N/A)</td></tr><tr><td><code>C147_A2_SHU_QingxunHu</code></td><td>Ring1_C132_H03_SHU</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num '>0</td><td class='num'>0</td><td class='num'>0/0 (N/A)</td><td class='num'>0/0 (N/A)</td></tr><tr><td><code>C147_A3_NNU_ChenWang_YaQianLan</code></td><td>Ring1_C132_H04_NNU_SCNU</td><td class='num'>15</td><td class='num'>15</td><td class='num'>10</td><td class='num'>12</td><td class='num'>9</td><td class='num '>0</td><td class='num'>0</td><td class='num'>15/15 (100.0%)</td><td class='num'>10/10 (100.0%)</td></tr><tr><td><code>C147_A4_NNU_XiaomanSun_HeHuang</code></td><td>Ring1_C132_H05_NNU</td><td class='num'>13</td><td class='num'>13</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num '>0</td><td class='num'>0</td><td class='num'>13/13 (100.0%)</td><td class='num'>1/1 (100.0%)</td></tr><tr><td><code>C147_A5_QDU_YuZhou</code></td><td>Ring1_C132_H02_QDU</td><td class='num'>18</td><td class='num'>17</td><td class='num'>2</td><td class='num'>143</td><td class='num'>2</td><td class='num '>0</td><td class='num'>0</td><td class='num'>18/18 (100.0%)</td><td class='num'>2/2 (100.0%)</td></tr><tr><td><code>C147_B1_SDFMU_Ring3</code></td><td>Ring3_Baseline_SDFMU</td><td class='num'>20</td><td class='num'>20</td><td class='num'>5</td><td class='num'>9</td><td class='num'>3</td><td class='num hit'>1</td><td class='num'>0</td><td class='num'>19/20 (95.0%)</td><td class='num'>4/5 (80.0%)</td></tr><tr><td><code>C147_B2_HEBMU_Ring3</code></td><td>Ring3_Baseline_HEBMU</td><td class='num'>20</td><td class='num'>20</td><td class='num'>3</td><td class='num'>4</td><td class='num'>2</td><td class='num '>0</td><td class='num'>0</td><td class='num'>20/20 (100.0%)</td><td class='num'>3/3 (100.0%)</td></tr></tbody>
+  </table>
+  <h2>2. Verified New L1 Hit (0.0% FP)</h2>
+  <div class="card">
+    <h3>C147-H01 [L1 | UNRETRACTED] — Shandong First Medical University (SDFMU Ring-3)</h3>
+    <p><strong>Communications Biology (2026)</strong> &bull; <code>PMID 42243457</code> / <code>PMC13554194</code> / <code>10.1038/s42003-026-10332-7</code><br/>
+    <strong>Authors:</strong> Qian Cheng (1st) &bull; <strong>Zhiming Lu*</strong> (<code>luzhiming@sdu.edu.cn</code>, Shandong Provincial Hospital Affiliated to SDFMU) &bull; <strong>Grants:</strong> NSFC 82272414, 82572653<br/>
+    <strong>Artifact:</strong> <code>42003_2026_10332_MOESM2_ESM.xlsx :: Sheet1</code> (<code>creator/lastModifiedBy='Qiancheng.0699@outlook.com'</code>, <strong>0 formulas</strong> in R15:R36)</p>
+    <ul>
+      <li><strong>Shifted 9-cell vector cloning (P &lt; 1e-60):</strong> <code>miR-18a-3p</code> (<code>L16:T16</code>) == <code>miR-766-3p</code> (<code>B17:J17</code>, shifted left 10 columns): <code>[35.3272, 29.94505, 13.89557, 19.03259, 2.255546, 26.63064, 20.29015, 5.857965, 45.87482]</code>.</li>
+      <li><strong>Cross-miRNA &amp; cross-age-group recycling (Fig. 2F):</strong> <strong>45 distinct &ge;5-decimal floats</strong> recur across R15:R36 with <code>&lt;f&gt;=None</code> (e.g. <code>B16=F30=126.340108</code>, <code>I15=C31=10.03746287</code>, <code>K15=E35=12.75929394</code>, <code>T15=E29=16.56882820</code>, <code>M15=L18=B35=34.95247583</code>, <code>K18=D29=B34=39.93634614</code>).</li>
+      <li><strong>Workbook-wide duplication:</strong> 921 distinct &ge;4-decimal floats duplicated in <code>R37+</code> (e.g. <code>5.023157 &times;10</code>, <code>4.132154 &times;8</code>, <code>340.488300 &times;6</code>).</li>
+    </ul>
+  </div>
+  <h2>3. Honest Clean Lab Exonerations (Zero-FP Gate Rejections)</h2>
+  <table>
+    <thead><tr><th>Hub</th><th>PMCID (PMID)</th><th>Journal</th><th>Auto-Flag</th><th>Raw-Evidence Verdict</th></tr></thead>
+    <tbody><tr><td><code>C147_A5_QDU_YuZhou</code></td><td><code>PMC12436609</code> (40702315)</td><td>The EMBO Journal (2025)</td><td><code>EXACT_CLONE_BLOCK / ANY_POSITION_MIDPOINT</code></td><td>CLEAN (Benign instrument quantization: pump infusion-rate step / mouse body weight in Fig 2C &amp; Appendix Fig S9C; 0.411 area bin step in Fig 8K)</td></tr><tr><td><code>C147_A5_QDU_YuZhou</code></td><td><code>PMC11484987</code> (39415032)</td><td>Communications Biology (2024)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN (Shared aav-DIO-eGFP control cohort between main Fig. 1 and Fig. S1)</td></tr><tr><td><code>C147_A4_NNU_XiaomanSun_HeHuang</code></td><td><code>PMC11217415</code> (38951487)</td><td>Nature Communications (2024)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN (Shared Free INU-NH2&amp;E-NH2 t=0 baseline reference between Fig. 4f and Supplementary Fig. 36c)</td></tr><tr><td><code>C147_A3_NNU_ChenWang_YaQianLan</code></td><td><code>PMC8568903</code> (34737317)</td><td>Nature Communications (2021)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN (Shared Cu-DBC reference catalyst curve between Fig. 2b and Fig. 3c; other A3 flags were XRD 2-theta / NMR ppm / EPR Gauss X-axes)</td></tr><tr><td><code>C147_B1_SDFMU_Ring3</code></td><td><code>PMC13519002</code> (42649135)</td><td>Nature Communications (2026)</td><td><code>AFFINE_1D_SYNTHESIS</code></td><td>CLEAN (SEC chromatogram elution volume X-axis in mL)</td></tr><tr><td><code>C147_B2_HEBMU_Ring3</code></td><td><code>PMC13639083</code> (42834048)</td><td>Nature Communications (2026)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN (Identical MICE_RCSA_prob / RCSA_original_complete_case_prob model prediction vectors plotted in Supp Fig 5A &amp; 5B)</td></tr><tr><td><code>C147_B2_HEBMU_Ring3</code></td><td><code>PMC13402401</code> (42173988)</td><td>Scientific Reports (2026)</td><td><code>youden_mismatch (closed-form XML)</code></td><td>CLEAN (False-positive regex: 0.122 is the optimal probability CUTOFF value, not Youden index J = 0.876+0.924-1 = 0.800)</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

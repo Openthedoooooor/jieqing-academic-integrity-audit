@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2019–2024 旗舰期刊未标红杰青论文图像取证报告 — Wave-2（Agent 19）</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1a2234; --muted: #5a657a;
+    --navy: #1d3557; --amber: #9c4a12; --amber-bg: #fff9f2;
+    --plum: #6b1d45; --plum-bg: #fdf4f8; --border: #dfe5ef; --ok: #1b7f4d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 60px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, #1d3557 0%, #6b1d45 100%); color: #fff;
+    border-radius: 14px; padding: 28px 32px; box-shadow: 0 10px 28px rgba(20,30,50,0.14); margin-bottom: 24px; }
+  .hero h1 { margin: 0 0 8px; font-size: 25px; }
+  .hero .sub { opacity: 0.92; font-size: 14px; margin: 0; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+    padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi.warn { border-color: #e5b88f; background: var(--amber-bg); }
+  .kpi.gt { border-color: #d8a6bf; background: var(--plum-bg); }
+  .kpi .val { font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .kpi.warn .val { color: var(--amber); }
+  .kpi.gt .val { color: var(--plum); }
+  .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(15,25,45,0.04); }
+  h2 { margin: 0 0 14px; font-size: 19px; color: var(--navy); border-left: 4px solid var(--plum); padding-left: 10px; }
+  h3 { margin: 16px 0 8px; font-size: 15.5px; color: #24344d; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  th { background: #f1f4f9; color: var(--navy); font-weight: 700; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .hit-box { border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+  .hit-box.l2 { border: 1.5px solid #e3b286; background: var(--amber-bg); }
+  .hit-box.gt { border: 1.5px solid #d6a2bc; background: var(--plum-bg); }
+  .hit-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 10px; margin-bottom: 12px; }
+  .pill { color: #fff; font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; }
+  .pill.l2 { background: var(--amber); }
+  .pill.gt { background: var(--plum); }
+  .pill-ok { background: #e6f5ed; color: var(--ok); border: 1px solid #b8e3cd;
+    font-weight: 700; padding: 2px 9px; border-radius: 6px; font-size: 12px; margin-right: 6px; display: inline-block; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 18px; font-size: 13.5px; margin-bottom: 10px; }
+  .metrics-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .chip { background: #eef3fa; border: 1px solid #d4dfee; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #1f3354; }
+  .chip.strong { background: #fdebd8; border-color: #e6b88e; color: #7c3709; }
+  .chip.gt { background: #f8e4ee; border-color: #dfa9c3; color: #65183f; }
+  .evidence-wrap { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+  .evidence-wrap img { display: block; width: 100%; height: auto; }
+  .evidence-cap { padding: 9px 14px; font-size: 12.5px; color: var(--muted); background: #f8f9fc; border-top: 1px solid var(--border); }
+  .callout { background: #eef5ff; border-left: 4px solid #1d4ed8; padding: 13px 16px; border-radius: 6px; font-size: 13.5px; margin-bottom: 18px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-family: Consolas, Menlo, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>2019–2024 旗舰期刊未标红杰青论文图像取证报告 — Wave-2（Agent 19）</h1>
+    <p class="sub">120 篇严格排除 Wave-1 的互斥 C9/985 附属医院旗舰杰青论文全量盲扫 · 12 核 R1 算力 · 零截断尾部补扫 · 100% 人工目视零误报</p>
+    <div class="badge-row">
+      <span class="badge">Wave-1 严格 0 重叠</span>
+      <span class="badge">100% 医院/医学院队列 (96.7% C9/985 附属医院)</span>
+      <span class="badge">881,778 对子图全量评估</span>
+      <span class="badge">跨波次精准回指杰青 81925021</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">120 篇</div><div class="lbl">严格互斥旗舰杰青 OA 论文（871 张唯一高清图）</div></div>
+    <div class="kpi"><div class="val">96.7%</div><div class="lbl">C9/985 附属医院占比（116/120 + 4 顶尖医科医院）</div></div>
+    <div class="kpi"><div class="val">881,778</div><div class="lbl">累计比对对数（篇内 463,312 + 跨篇 411,262 + 精审 7,204）</div></div>
+    <div class="kpi warn"><div class="val">1 处 L2</div><div class="lbl">未发现/未标红水平镜像翻转（PMC11792037 · 杰青 81925021）</div></div>
+    <div class="kpi gt"><div class="val">1 处真值 L1</div><div class="lbl">9.5% 边角盲扫重现（PMC10558635 · 2025-05 已官方勘误）</div></div>
+    <div class="kpi"><div class="val">0 误报</div><div class="lbl">跨篇 0 · WB CSTD 0 · 误报 0</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>跨波次（200 篇独立盲扫）核心情报收敛：</strong>在 Wave-1（80 篇）与 Wave-2（120 篇）共 <strong>200 篇严格互斥</strong>旗舰杰青论文中，<strong>NSFC 杰青项目 <code>81925021</code>（通讯作者 Qiang Zhao，南开大学）</strong>成为唯一在两个独立盲扫波次中连续触发目视确证图像异常的项目（Wave-1 <code>PMC7359093</code> 双 L1 跨组/跨模型荧光复制 + Wave-2 <code>PMC11792037</code> 未发现 L2 水平镜像翻转）。同时，Wave-2 零截断尾部补扫盲扫重现了 <code>PMC10558635</code> Fig. 7C 仅 9.5% 边角重叠的真实 H&amp;E 复制（经 Wiley 2025 年 5 月勘误 <code>10.1002/advs.202500244</code> 逐字证实），直接验证了系统极微弱局部复制的检出灵敏度。
+  </div>
+
+  <div class="card">
+    <h2>一、目视确证异常档案（严苛分级 · 零误报）</h2>
+
+    <div class="hit-box l2">
+      <div class="hit-header">
+        <div><span class="pill l2">W2-L2-01 · 严格未发现 / 未标红</span> &nbsp;<strong>同样本单通道与合并荧光图水平镜像翻转缺陷（hflip）</strong></div>
+        <div style="font-size:12.5px;color:#5a657a;">Pass 2 <code>W2P2_021 &amp; W2P2_024</code> + Pass 3（2,926 对）</div>
+      </div>
+      <div class="meta-grid">
+        <div><b>论文标识：</b><code>PMC11792037</code> ｜ PMID <code>39656938</code> ｜ DOI <code>10.1002/advs.202409744</code></div>
+        <div><b>期刊与年份：</b><em>Advanced Science</em>（2024-12 epub / 2025 print）</div>
+        <div><b>国家杰青项目号：</b><code>81925021</code>（与 Wave-1 <code>PMC7359093</code> 同一杰青项目！）</div>
+        <div><b>通讯作者（PI）：</b>Adam C. Midgley, Guohao Dai, Qiang Zhao（南开大学 / 北京大学医学部）</div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <span class="pill-ok">Retraction Watch: 无记录</span>
+        <span class="pill-ok">PubMed / PMC: 无撤稿 / 无勘误</span>
+        <span class="pill-ok">PubPeer: 0 条曝光（纯新发现）</span>
+      </div>
+      <div class="metrics-strip">
+        <span class="chip strong">Green OC HFLIP Inliers: 125 / 130 (96.2%)</span>
+        <span class="chip strong">Green OC 400% NCC: 0.0926 → HFLIP 0.8701 (HP 0.7410)</span>
+        <span class="chip strong">Red Sca-1 HFLIP Inliers: 108 / 113 (95.6%)</span>
+        <span class="chip strong">Red Sca-1 400% NCC: 0.1122 → HFLIP 0.8591 (HP 0.7646)</span>
+      </div>
+      <p style="font-size:13.5px;margin:4px 0 0;">
+        <strong>取证定性：</strong>Fig. 2E <code>3M VP</code> 行公开发表的 <code>OC Sca-1 DAPI</code> 合并图相对其左侧紧邻的单通道 <code>OC</code> 与 <code>Sca-1</code> 发生精确左右镜像翻转（而下方 <code>3M CP</code> 行完全未翻转）。因发生于同一样本通道拼图之间，严格分级为 <strong>L2</strong>，不夸大为跨组造假。
+      </p>
+      <div class="evidence-wrap">
+        <img src="evidence/L2_01_PMC11792037_Fig2E_VP_hflip_Merge_vs_SingleChannels.jpg" alt="L2-01 PMC11792037 Fig 2E VP hflip">
+        <div class="evidence-cap">图 1：W2-L2-01 400% 放大核验图（含绿光 OC 与红光 Sca-1 水平镜像红青全白叠合及 Fig. 2E 上下两行原图对照；212.4 KB）。</div>
+      </div>
+    </div>
+
+    <div class="hit-box gt">
+      <div class="hit-header">
+        <div><span class="pill gt">W2-L1-GT-01 · 盲扫真值重现（2025-05 已勘误）</span> &nbsp;<strong>Fig. 7C 仅 9.5% 边角 H&amp;E 跨组重叠复制</strong></div>
+        <div style="font-size:12.5px;color:#5a657a;">Pass 2 零截断尾部补扫 <code>W2TAIL_003</code> + Pass 3 4× 精审</div>
+      </div>
+      <div class="meta-grid">
+        <div><b>论文标识：</b><code>PMC10558635</code> ｜ PMID <code>37544917</code> ｜ DOI <code>10.1002/advs.202304020</code></div>
+        <div><b>期刊与年份：</b><em>Advanced Science</em>（2023）</div>
+        <div><b>国家杰青项目号：</b><code>82025019</code></div>
+        <div><b>通讯作者（PI）：</b>Xiao Zhu, Ying Mao, Xiao-Yong Zhang, Zuhai Lei, Cong Li（复旦大学附属华山医院/中山医院）</div>
+      </div>
+      <div class="metrics-strip">
+        <span class="chip gt">4× Inliers: 66 / 88 (75.0%) ｜ 缩放 1.078× ｜ 误差 0.121 px</span>
+        <span class="chip gt">仅 9.5% 边角重叠 RGB NCC: 0.9456 (R 0.9480 / G 0.9503 / B 0.8918)</span>
+        <span class="chip gt">HP-NCC: 0.8970 ｜ Wiley 2025-05 勘误 PMC12097088 逐字证实</span>
+      </div>
+      <p style="font-size:13.5px;margin:4px 0 0;">
+        <strong>透明核验与方法学意义：</strong>零截断尾部补扫盲扫发现 Fig. 7C <code>pH 5.5–6.0</code>（右下角）与 <code>pH 6.1–6.5</code>（左上角）共享 9.5% 同一切片区域；经实时检索证实 Wiley 已于 2025 年 5 月发布勘误 <code>10.1002/advs.202500244</code> 明确承认该处误用。为严守学术规范，单列为“盲扫真值重现”，不计入未发现 L1。
+      </p>
+      <div class="evidence-wrap">
+        <img src="evidence/L1_GT_01_PMC10558635_Fig7C_HE_pH55_60_vs_pH61_65.jpg" alt="L1-GT-01 PMC10558635 Fig 7C H&E">
+        <div class="evidence-cap">图 2：W2-L1-GT-01 600% 边角放大与反色细胞核红青叠合验证图（223.5 KB）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二、Wave-2 120 篇互斥队列画像与三轮扫描明细</h2>
+    <div class="two-col">
+      <div>
+        <h3>12 种旗舰期刊分布</h3>
+        <table>
+          <thead><tr><th>旗舰期刊</th><th class="num">论文数</th><th class="num">占比</th></tr></thead>
+          <tbody>
+            <tr><td><em>Advanced Science</em></td><td class="num">28</td><td class="num">23.3%</td></tr>
+            <tr><td><em>Nature Communications</em></td><td class="num">28</td><td class="num">23.3%</td></tr>
+            <tr><td><em>Cell Discovery</em></td><td class="num">21</td><td class="num">17.5%</td></tr>
+            <tr><td><em>Signal Transduction and Targeted Therapy</em></td><td class="num">17</td><td class="num">14.2%</td></tr>
+            <tr><td><em>Theranostics</em></td><td class="num">11</td><td class="num">9.2%</td></tr>
+            <tr><td><em>Cell Death &amp; Disease</em></td><td class="num">8</td><td class="num">6.7%</td></tr>
+            <tr><td><em>Mol Ther Nucleic Acids</em></td><td class="num">2</td><td class="num">1.7%</td></tr>
+            <tr><td><em>Mol Cancer / Mol Ther / Oncogene / Cancer Res / JECCR</em></td><td class="num">各 1 (5)</td><td class="num">4.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>扫描规模与重点否决误报</h3>
+        <table>
+          <thead><tr><th>取证环节</th><th class="num">实测数值</th></tr></thead>
+          <tbody>
+            <tr><td>S3 探活 / 验证杰青 OA / 下载（剔除 57 重复版本）</td><td class="num">799 / 564 / 120 (871 图)</td></tr>
+            <tr><td>Pass 1 粗粒度子图 / 评估对数 / 人工复核</td><td class="num">2,873 / 163,001 / 28+15 CSTD</td></tr>
+            <tr><td>Pass 2 1px 原子切图 / 评估对数（篇内 + 跨篇）</td><td class="num">8,820 / 711,573 (416,697+294,876)</td></tr>
+            <tr><td>Pass 2 零截断尾部补扫对数 / 救回尾部候选</td><td class="num">411,616 / 36（含 PMC10558635）</td></tr>
+            <tr><td>Pass 3 重点深审对数（PMC11792037 + PMC10558635）</td><td class="num">7,204 (2,926 + 4,278)</td></tr>
+            <tr><td>人工目视严格否决高分近似误报</td><td class="num">PMC10758046 / PMC8922107 / PMC10721848 等</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "cluster_id": "C161",
+  "title": "C149 Ring-1 Escalation (Shaochong Zhang* & Xiaorui Wang*) + National Top-4 Ophthalmology Flagships Ring-3 Benchmark",
+  "date": "2026-12-20",
+  "compute_host": "R2 (max 6 threads)",
+  "exclusions": {
+    "global_dois_excluded": 37191,
+    "global_pmids_excluded": 27785,
+    "global_pmcids_excluded": 12380,
+    "sources": [
+      "audit_C149_natcommun_4domain/global_exclusions.json",
+      "audit_C149_natcommun_4domain/results/manifest.json",
+      "reports/cluster_C149_natcommun_4domain/verified_new_hits.csv",
+      "reports/cluster_C47_image_L1_labs/verified_new_hits.csv",
+      "reports/cluster_C124_fengtian_fdeent_wave5_primers_excel/verified_new_hits.csv",
+      "live_unique_l1_papers_master.csv",
+      "data/external/audit_science/findings_all_dedup.csv"
+    ],
+    "doi_overlap": 0,
+    "pmid_overlap": 0
+  },
+  "cohort_totals_c161_only": {
+    "total_non_overlap_papers": 148,
+    "valid_excel_papers": 47,
+    "parsed_workbooks": 147,
+    "oa_xmls_audited": 148,
+    "excel_score_gt0_raw": 28,
+    "closedform_xml_raw_hits": 6,
+    "iclac_v14_table1_hits": 0
+  },
+  "verified_hits_summary": {
+    "new_L1_excel": 1,
+    "new_L2_excel": 1,
+    "new_L2_closedform_xml": 2,
+    "new_L2_iclac": 0,
+    "total_new_L1": 1,
+    "total_new_L2": 3,
+    "false_positives_rejected": {
+      "PMC12644131_Table_S8": "n=6 small-sample Spearman rank ties (23/35, 31/35, etc.)",
+      "PMC10657376_Fig_3f": "Signed symmetric DaNs vs Gluts differential expression mirror table",
+      "PMC13789818_Figure_2": "Fig 2o (raw MCI) replotted as Fig 2p (cumulative % of MCI)",
+      "PMC11685811_Supp_Fig2": "MSigDB identical gene-set enrichment scores (gomf_rna_directed_dna_polymerase_activity vs gomf_telomerase_activity)",
+      "PMC7090076_Supp_Fig16": "Evenly spaced theoretical titration protonation % x-axis",
+      "PMC12069675_Fig5f_5i": "Delta-Delta-Ct definition (slope=1.0, intercept=-mean_ctrl) and shared Actin control",
+      "PMC11399327_Supp_Fig16": "observed vs percent.observed unit conversion",
+      "PMC11971355_Supp_Fig5": "ROC TPR plotted across paired panels 5A/5G and 5B/5H",
+      "PMC9489707_Cell_dist": "Complementary percentage identity x+y=100%",
+      "PMC12780006_Fig5d": "2-fold serial dilution concentration grid (0, 3.125, ..., 200)",
+      "PMC13645735_body_12_302_146_388": "XML concatenation of '<0.001' + adjacent counts 2/302 & 46/388",
+      "PMC13234981_Table1": "Parser double-counted Mean/SD sub-headers (76+116=192)"
+    }
+  },
+  "national_top5_ophthalmology_comparison": [
+    {"hub": "ZOC (SYSU)", "distinct_pis": 20, "excel_papers": 20, "excel_L1": 0, "excel_L2": 1, "xml_L2": 1, "excel_clean_pct": 95.0, "source": "C161"},
+    {"hub": "WMU Eye Hospital", "distinct_pis": 16, "excel_papers": 16, "excel_L1": 1, "excel_L2": 0, "xml_L2": 0, "excel_clean_pct": 93.8, "source": "C161"},
+    {"hub": "Beijing Tongren (CCMU)", "distinct_pis": 20, "excel_papers": 6, "excel_L1": 0, "excel_L2": 0, "xml_L2": 0, "excel_clean_pct": 100.0, "source": "C161"},
+    {"hub": "Shenzhen Eye (excl. SZ)", "distinct_pis": 20, "excel_papers": 2, "excel_L1": 0, "excel_L2": 0, "xml_L2": 0, "excel_clean_pct": 100.0, "source": "C161"},
+    {"hub": "Fudan EENT (C124 ref)", "distinct_pis": 15, "excel_papers": 15, "excel_L1": 0, "excel_L2": 1, "xml_L2": 0, "excel_clean_pct": 93.3, "source": "C124"}
+  ]
+}

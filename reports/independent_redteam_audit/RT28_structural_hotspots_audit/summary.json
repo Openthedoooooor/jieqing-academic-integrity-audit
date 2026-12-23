@@ -1,0 +1,54 @@
+{
+  "agent_id": "RT28_structural_hotspots_audit",
+  "audit_date": "2026-12-21",
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 35,
+    "QUALIFIED_L1_ALT_POSSIBLE": 3,
+    "NON_MAINLAND_LEAK": 1,
+    "RETRACT_CLAIM_FP": 0,
+    "ALREADY_RETRACTED": 0,
+    "ALREADY_CORRECTED_OR_EOC": 0
+  },
+  "headline_hotspots_comparison": [
+    {
+      "hotspot": "ZZU1H (C11 Ring-3)",
+      "claimed_ratio": "5/32 (15.62%)",
+      "audited_ratio": "5/32 (15.62%)",
+      "fisher_vs_biomed_4_228": "OR=10.370, p=0.0018",
+      "critical_caveats": "Raw workbooks not cached in ~/audit_C11* on R1/R2; 1/5 (PMC13212896) has Guangdong 2nd Prov. Hosp. last author Ou XH (collaborator)."
+    },
+    {
+      "hotspot": "ZZU Chem/Mat (C250+C253)",
+      "claimed_ratio": "4/39 (10.26%)",
+      "audited_ratio": "3/29 (10.34%)",
+      "fisher_vs_biomed_4_228": "OR=6.462, p=0.0333",
+      "fisher_vs_211_10_156": "OR=1.685, p=0.4328",
+      "critical_caveats": "9 DUPLICATE CLEAN PAPERS between C250.ZZU_Campus (20) and C253.ZZU_ChemMat_R2 (19) -> dedup N=30; PLUS PMC9256667 (Miao Du) is Tianjin Normal Univ + Zhengzhou University OF LIGHT INDUSTRY (ZZULI), NOT ZZU -> 3/29!"
+    },
+    {
+      "hotspot": "Nature Chemistry (C238+C247)",
+      "claimed_ratio": "4/40 (10.00%, claimed p=0.0195*; exact=0.0192)",
+      "audited_ratio": "3/39 (7.69%)",
+      "fisher_vs_biomed_4_228": "OR=4.667, p=0.0665 (NO LONGER p<0.05!)",
+      "critical_caveats": "FP-10 NON_MAINLAND_LEAK: 10.1038/s41557-026-02233-3 (Jian He, jianhe@hku.hk) is The University of Hong Kong (HKU), NOT Mainland China! Also Grand Report v3 rounded/printed p=0.0195* vs exact p=0.0192."
+    },
+    {
+      "hotspot": "C9 Phys/Eng/Mat (C240+C242) vs 211 Tech Chem/Mat (C219+C226)",
+      "claimed_ratio": "C9 11/160 (6.88%) vs 211 10/156 (6.41%), p=1.00",
+      "audited_ratio": "C9 10/158 (6.33%) vs 211 10/156 (6.41%), p=1.00 [or C9 11/160 vs 211 9/154, p=0.8186]",
+      "critical_caveats": "2 cross-cohort duplicate papers: PMC12749790 (L1 hit, double-counted in BOTH C226 CCNU and C242 HUST!) and PMC12953597 (C219 NanjingTech & C242 SYSU). Also 3 formula-count reporting defects (C219_PMC12397247: 116 total/93 shared, 0 target; C240_PMC13824453: 67 total/58 shared, 0 target; C242_PMC13575235: 20 total, 0 target)."
+    },
+    {
+      "hotspot": "HMU Pharmacology (C227)",
+      "claimed_ratio": "3/11 (27.27%) vs 0/20, p=0.0367*",
+      "audited_ratio": "Non-seed only: 1/7 (14.29%) vs 0/20, p=0.2593 (NOT significant!)",
+      "critical_caveats": "Grand Report v3 headline '3/11, p=0.0367*' pools 2 prior trigger seeds (PMC13473089, PMC11439048) back into the numerator & denominator — classic post-selection / seed-inclusion bias!"
+    }
+  ],
+  "formula_reporting_defects": [
+    {"paper": "C219_PMC12397247", "claimed_formulas": 0, "actual_wb_total": 116, "actual_shared": 93, "actual_target_range": 0},
+    {"paper": "C240_PMC13824453", "claimed_formulas": 0, "actual_wb_total": 67, "actual_shared": 58, "actual_target_range": 0},
+    {"paper": "C242_PMC13575235", "claimed_formulas": 0, "actual_wb_total": 20, "actual_shared": 0, "actual_target_range": 0}
+  ],
+  "bottom_line": "Zero quantitative raw-workbook false positives (0 RETRACT_CLAIM_FP, 0 retractions, 0 errata), BUT 4 serious methodological/attribution defects deflate or invalidate 3 of the 5 headline p-values/denominators: (1) Nature Chemistry loses statistical significance (p=0.0195* -> p=0.0665) after removing HKU leak s41557-026-02233-3; (2) HMU Pharmacology loses statistical significance (p=0.0367* -> p=0.2593) after removing its 2 trigger seeds; (3) ZZU Chem/Mat drops from 4/39 to 3/29 due to 9 duplicate clean papers + 1 wrong-university leak (ZZULI vs ZZU); (4) C9 vs 211 double-counts L1 hit PMC12749790."
+}

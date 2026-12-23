@@ -1,0 +1,121 @@
+{
+  "agent_id": "RT36_temporal_m16_m35",
+  "audit_date": "2026-12-21",
+  "scope": ["M16_natcommun_3era_temporal", "M21_nonnature_3era_temporal", "M26_nature_flagship_firewall", "M29_gbd_nhanes_faers", "M35_half_patched_errata_audit"],
+  "wave_verdicts": {
+    "M16_natcommun_3era_temporal": {
+      "status": "QUALIFIED_SURVIVES_WITH_STATISTICAL_FRAGILITY",
+      "total_papers": 240,
+      "era_counts": {"Era1_2020_2022": 80, "Era2_2023_2024": 80, "Era3_2025_2026": 80},
+      "unique_dois": 240,
+      "workbooks_per_paper_by_era": {"Era1_2020_2022": 4.60, "Era2_2023_2024": 2.61, "Era3_2025_2026": 2.55},
+      "ascertainment_note": "Format shifted from per-figure xlsx files (4.60/paper) to consolidated multi-tab workbooks (2.55/paper); total sheets/paper rose modestly (19.0 -> 20.0 -> 21.7).",
+      "recomputed_trends": {
+        "all_modalities_2_5_8_of_80": {"cochran_armitage_z": 1.9596, "cochran_armitage_p": 0.05004, "fisher_e1_vs_e3_p": 0.09833, "significant_at_005": false},
+        "excel_only_1_5_7_of_80": {"cochran_armitage_z": 2.0956, "cochran_armitage_p": 0.03611, "fisher_e1_vs_e3_p": 0.06350, "significant_at_005_trend_only": true},
+        "excel_only_drop_73512_1_5_6_of_80": {"cochran_armitage_z": 1.8137, "cochran_armitage_p": 0.06973, "fisher_e1_vs_e3_p": 0.11675, "significant_at_005": false}
+      },
+      "critical_findings": [
+        "All-modalities trend (p=0.05004) and Fisher E1 vs E3 (p=0.09833) are NOT significant at alpha=0.05.",
+        "Only brand-new discovery 10.1038/s41467-026-73512-3 (Era 3) has raw midpoint values verified on R2 (S55 R68 diff=1.42e-14, S56 R67 diff=0.0, S58 R9 diff=0.0; wb_<f>=1 on S51, target_sheets_<f>=0), BUT RT07 downgraded it to QUALIFIED_L1_ALT_POSSIBLE due to co-corresponding NUS Singapore author Qianqian Ni (FP-10 caveat). Dropping just this 1 paper collapses M16 Excel-only trend from p=0.03611 to p=0.06973 (NS).",
+        "10.1038/s41467-025-59664-8 (Era 3, non-Excel ML closed-form) was NOT in main PMC XML per RT13/ADV-14 (located in Supp PDF Fig S5 p16)."
+      ]
+    },
+    "M21_nonnature_3era_temporal": {
+      "status": "QUALIFIED_SURVIVES_AS_UNDERPOWERED_REPLICATION",
+      "total_papers": 159,
+      "era_journal_matrix": {
+        "Era1_2020_2022": {"JCI": 11, "PLOS_Biology": 20, "eLife": 17, "total": 48},
+        "Era2_2023_2024": {"JCI": 20, "PLOS_Biology": 20, "eLife": 15, "total": 55},
+        "Era3_2025_2026": {"JCI": 20, "PLOS_Biology": 20, "eLife": 16, "total": 56}
+      },
+      "raw_artifact_recovery": "All 5 hit Excel sets verified present on R2 (PMC13075795 1/1, PMC13557500 7/7, PMC10699804 17/17, PMC10883538 3/3, PMC11014670 1/1), resolving RT08 UNVERIFIABLE_NO_RAW_ARTIFACT flags on pbio.3003750 and elife.88874.",
+      "recomputed_trends": {
+        "m21_standalone_0_3_2": {"cochran_armitage_z": 0.9843, "cochran_armitage_p": 0.32497, "fisher_e1_vs_e3_p": 0.49813, "significant_at_005": false},
+        "pooled_m16ex_m21_1_8_9": {"cochran_armitage_z": 2.2659, "cochran_armitage_p": 0.02346, "fisher_e1_vs_e3_p": 0.01974},
+        "pooled_drop_pbio3003973_1_8_8": {"cochran_armitage_z": 2.0299, "cochran_armitage_p": 0.04237, "fisher_e1_vs_e3_p": 0.03647},
+        "pooled_drop_pbio3003973_and_73512_1_8_7": {"fisher_e1_vs_e3_p": 0.06693, "significant_at_005": false}
+      },
+      "critical_findings": [
+        "Standalone M21 is NOT statistically significant (p=0.3250). Pooled meta-curve (M16+M21) loses Fisher significance (p=0.06693) if both pbio.3003973 (flagged NON_MAINLAND_LEAK by RT08) and s41467-026-73512-3 (FP-10 caveat by RT07) are excluded.",
+        "Era 1 JCI denominator is incomplete (11/20) because JCI Supporting Data Values xlsx policy ramped up in late 2021-2022 (ascertainment/journal-mix asymmetry across eras)."
+      ]
+    },
+    "M26_nature_flagship_firewall": {
+      "status": "CONFIRMED_SURVIVES_STRONG",
+      "total_papers": 200,
+      "regions": {"CN": 100, "US/EU": 100},
+      "journals": 13,
+      "blinding_lock_sha256_verified": true,
+      "blinding_lock_sha256": "c3f033666f0cc92752c39cc233a4cecb25ecea7220bc3d4b39666ceaa24ce017",
+      "recomputed_fisher": {"CN_vs_USEU_L1_p": 0.24623, "CN_vs_USEU_L1_L2_p": 0.62120},
+      "critical_findings": [
+        "Blinding lock SHA-256 matches reported hash exactly.",
+        "All 4 flagged workbooks verified on R1 with wb_<f>=0 and exact cell reproduction (including M26-052 Hi-C Table S1 exact 1.13396080 constant-ratio scaling).",
+        "Minor report text typo in M26-051: report wrote R03 EV as '5.934, -9.340, 1.220' whereas actual raw cells are 0.05934, -0.00934, 0.00122 (100x formatting typo in prose; R11==R12 9/9 clone confirmed).",
+        "CN vs US/EU difference (3/100 vs 0/100 L1, p=0.24623) is NOT statistically significant due to small denominator."
+      ]
+    },
+    "M29_gbd_nhanes_faers": {
+      "status": "DOWNGRADED_L1_INFLATION_CONFIRMED",
+      "total_papers": 800,
+      "reported_cn_l1": 11,
+      "reported_intl_l1": 1,
+      "verified_hardcore_cn_l1_per_rt13": 7,
+      "downgraded_to_qualified_alt_possible_per_rt13": 4,
+      "strict_l1_precision_pct": 63.64,
+      "recomputed_fisher": {"ALL_L1_p": 0.31235, "ALL_L1_L2_p": 0.03140},
+      "critical_findings": [
+        "M29 claims '0.0% FP', but cross-checking its 11 CN L1 hits against RT13/verdict_by_doi reveals 4/11 (36.4%) were already downgraded to QUALIFIED_ALTERNATIVE_POSSIBLE (10.1017/s2045796024000295 reversed UI display convention; 10.3164/jcbn.25-251 single-row typo; 10.1038/s41387-025-00370-1 likely 1.05->0.55 typo; 10.1016/j.ocarto.2024.100453 likely 0.01->0.1 typo).",
+        "7/11 CN L1 hits survive as hard-core L1 (including flagship clones 10.3389/ijph.2025.1608392, 10.1186/s12889-025-24541-y, and 10.3389/ebm.2025.10815).",
+        "L1 CN vs INTL (11/600 vs 1/200, p=0.31235) is NOT statistically significant; only pooled L1+L2 (39/600 vs 5/200, p=0.03140) reaches alpha=0.05."
+      ]
+    },
+    "M35_half_patched_errata_audit": {
+      "status": "QUALIFIED_SURVIVES_WITH_JOURNAL_MIX_CONFOUNDING",
+      "total_papers": 100,
+      "cn_n": 60,
+      "useu_n": 40,
+      "recomputed_fisher": {"CN_vs_USEU_L1_p": 0.64792, "CN_vs_USEU_sensitivity_p": 0.13970},
+      "journal_mix_confounding": {
+        "CN_NatCommun": "30/60 (50.0%)",
+        "USEU_NatCommun": "5/40 (12.5%)",
+        "CN_Nature_flagship": "4/60 (6.7%)",
+        "USEU_Nature_flagship": "8/40 (20.0%)"
+      },
+      "critical_findings": [
+        "All 4 primary L1 hits (M35-055, M35-104, M35-096, M35-031) reproduced bit-for-bit from live post-correction Excel workbooks on R2.",
+        "REPORTING ERROR in M35-104 (10.1038/s41467-026-71327-w): M35 claims 'wb_<f>=0', whereas actual raw workbook has wb_<f>=73 (target ranges AB4:AD7 and G68:I71 confirmed 0 formulas / hardcoded floats).",
+        "SEVERE JOURNAL-MIX CONFOUNDING: CN cohort is 50.0% Nature Communications (30/60) vs 12.5% US/EU (5/40), while US/EU is 20.0% Nature flagship (8/40) vs 6.7% CN (4/60). Regional comparisons (3/60 vs 1/40, p=0.64792; sensitivity 7/60 vs 1/40, p=0.13970) are both NS and confounded by journal tier."
+      ]
+    }
+  },
+  "paper_verdicts": [
+    {"wave": "M16", "doi": "10.1038/s41467-026-73512-3", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "wb_formulas": 1, "target_formulas": 0, "notes": "Midpoints reproduced (S55 R68 diff=1.42e-14, S56 R67 diff=0.0, S58 R9 diff=0.0); co-corresponding NUS Singapore author Qianqian Ni (FP-10 caveat per RT07)."},
+    {"wave": "M16", "doi": "10.1038/s41467-025-59664-8", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "Non-Excel ML closed-form; values not in main PMC XML per RT13/ADV-14 (located in Supp PDF Fig S5 p16)."},
+    {"wave": "M21", "doi": "10.1172/jci172468", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "Raw xlsx present on R2; confirmed by RT02."},
+    {"wave": "M21", "doi": "10.1371/journal.pbio.3002518", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "3/3 raw xlsx present on R2; prior ADV-10 redirect issue."},
+    {"wave": "M21", "doi": "10.1371/journal.pbio.3003750", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "Raw xlsx pbio.3003750.s014.xlsx verified present on R2 (resolving RT08 UNVERIFIABLE)."},
+    {"wave": "M21", "doi": "10.1371/journal.pbio.3003973", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "7/7 raw xlsx present on R2; dual/foreign PI name Amir Arastehfar (flagged NON_MAINLAND_LEAK by RT08, though manifest lists Shanghai Changzheng Hospital)."},
+    {"wave": "M21", "doi": "10.7554/elife.88874", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "17/17 raw xlsx present on R2 (resolving RT08 UNVERIFIABLE)."},
+    {"wave": "M26", "doi": "10.1038/s43018-025-00928-z", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 0, "target_formulas": 0, "notes": "R11==R12 9/9 exact clone reproduced; minor 100x text typo in M26 report for R03 EV values."},
+    {"wave": "M26", "doi": "10.1038/s41590-024-01834-9", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 0, "target_formulas": 0, "notes": "ED Fig.7 R13==R25 (12/12) and Fig.3 R28==R32 (12/12) reproduced."},
+    {"wave": "M26", "doi": "10.1038/s41590-025-02330-4", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 0, "target_formulas": 0, "notes": "Hi-C Table S1 col O == round(1.13396080 * col B) reproduced to exact integer."},
+    {"wave": "M26", "doi": "10.1038/s42255-023-00919-3", "verdict": "DEMOTE_TO_L2", "wb_formulas": 0, "target_formulas": 0, "notes": "US control; UDP-GLCNAc == UDP-Gal isotopologue values reproduced, appropriately graded L2."},
+    {"wave": "M29", "doi": "10.1017/s2045796024000295", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "All 93 95% UIs printed [upper, lower] reversed formatting convention; zero numeric fabrication (RT13)."},
+    {"wave": "M29", "doi": "10.3164/jcbn.25-251", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "Single-row typo/copy alternative (RT13/ADV-14)."},
+    {"wave": "M29", "doi": "10.1038/s41387-025-00370-1", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "Likely 1.05->0.55 single-digit typo (RT13/ADV-14)."},
+    {"wave": "M29", "doi": "10.1016/j.ocarto.2024.100453", "verdict": "QUALIFIED_L1_ALT_POSSIBLE", "notes": "Likely dropped zero 0.01->0.1 typo (RT13/ADV-14)."},
+    {"wave": "M29", "doi": "10.3389/ijph.2025.1608392", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "45/45 cross-risk-factor clone HAP==APM (RT13 verified)."},
+    {"wave": "M29", "doi": "10.1186/s12889-025-24541-y", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "Pakistan==Philippines 14/14 + MENA==France 14/14 (RT13 verified)."},
+    {"wave": "M29", "doi": "10.3389/ebm.2025.10815", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "NLR==SIRI 24/24 clone (RT13 verified)."},
+    {"wave": "M29", "doi": "10.18332/tid/204742", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "4 regions ASDR fell 11-26% yet EAPC 95% CI strictly positive (RT13 verified)."},
+    {"wave": "M29", "doi": "10.3389/fped.2025.1629229", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "Multiple out-of-CI & copied CI rows (RT13 verified)."},
+    {"wave": "M29", "doi": "10.3389/fpubh.2024.1504481", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "Multiple out-of-CI and inverted UI rows (RT13 verified)."},
+    {"wave": "M29", "doi": "10.1097/md.0000000000046578", "verdict": "CONFIRMED_PRIORITY_L1", "notes": "HR=1.2 (0.97, 1.49), P<.001 vs true Wald P=0.096 (RT13 verified)."},
+    {"wave": "M35", "doi": "10.1038/s41590-023-01687-8", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 0, "target_formulas": 0, "notes": "V4:V7==W4:W7 reproduced; Author Correction only fixed qPCR primer typo."},
+    {"wave": "M35", "doi": "10.1038/s41467-026-71327-w", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 73, "target_formulas": 0, "notes": "AB4:AD7==G68:I71 12/12 reproduced as hardcoded floats; M35 report erroneously claimed wb_<f>=0."},
+    {"wave": "M35", "doi": "10.1038/s43587-025-00956-5", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 0, "target_formulas": 0, "notes": "I4:J7==L4:M7 8/8 reproduced; pre-existing master L1 left unpatched by image correction."},
+    {"wave": "M35", "doi": "10.1038/s41586-025-09415-y", "verdict": "CONFIRMED_PRIORITY_L1", "wb_formulas": 0, "target_formulas": 0, "notes": "US control; Ifng B39:D42==Il10 B45:D48 12/12 reproduced to 15 dp; properly quarantined."}
+  ]
+}

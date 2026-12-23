@@ -1,0 +1,67 @@
+{
+  "cluster": "C196",
+  "title": "C188 Ring-1 Escalation: Harbin Medical University Zhenwei Pan + 3 Northeast China Flagship Hospitals Ring-3 (CMU1, JLU1, HMU2)",
+  "server": "R2 (auditor@remote-host, ~/audit_C196_zhenweipan_ne3/)",
+  "max_workers": 6,
+  "zero_overlap_shield": {
+    "sources_ingested": 204,
+    "excluded_dois": 148153,
+    "excluded_pmids": 250474,
+    "excluded_pmcids": 91138,
+    "explicit_seed_excluded": ["PMC13473089", "10.1038/s41467-026-75125-2"],
+    "doi_overlap": 0,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "totals": {
+    "xml_papers_scanned": 422,
+    "excel_papers_audited": 62,
+    "distinct_excel_pis": 62,
+    "unique_workbooks_sha256": 106,
+    "triage_excel_flagged": 26,
+    "triage_xml_flagged": 40,
+    "core_xml_sig_zhangyingzi_mie": 0,
+    "verified_l1_hits": 0,
+    "verified_l2_hits": 1
+  },
+  "per_hub": {
+    "R1_HMU_ZhenweiPan": {"xml": 27, "excel_papers": 1, "distinct_excel_pis": 1, "uniq_wbs_sha256": 2, "triage_excel_flagged": 1, "triage_xml_flagged": 2, "core_sig": 0, "verified_l1": 0, "verified_l2": 1},
+    "CMU1": {"xml": 161, "excel_papers": 20, "distinct_excel_pis": 20, "uniq_wbs_sha256": 42, "triage_excel_flagged": 10, "triage_xml_flagged": 16, "core_sig": 0, "verified_l1": 0, "verified_l2": 0},
+    "JLU1": {"xml": 72, "excel_papers": 21, "distinct_excel_pis": 21, "uniq_wbs_sha256": 32, "triage_excel_flagged": 8, "triage_xml_flagged": 9, "core_sig": 0, "verified_l1": 0, "verified_l2": 0},
+    "HMU2": {"xml": 162, "excel_papers": 20, "distinct_excel_pis": 20, "uniq_wbs_sha256": 30, "triage_excel_flagged": 7, "triage_xml_flagged": 13, "core_sig": 0, "verified_l1": 0, "verified_l2": 0}
+  },
+  "verified_hits": [
+    {
+      "hit_id": "C196-L2-001",
+      "hub": "R1_HMU_ZhenweiPan",
+      "tier": "L2",
+      "pmcid": "PMC7822959",
+      "doi": "10.1038/s41467-020-20844-3",
+      "journal": "Nature Communications",
+      "pub_year": 2021,
+      "last_author": "Pan Z",
+      "workbook": "41467_2020_20844_MOESM5_ESM.xlsx",
+      "f_tags": 0,
+      "core_creator": "MM7692",
+      "core_last_modified_by": "MM7692",
+      "crossref_retracted": false,
+      "crossref_eoc": false,
+      "crossref_correction": false,
+      "cross_sheet_4cell_blocks": 68,
+      "disclosure_found": false
+    }
+  ],
+  "key_fp_rejections": [
+    "PMC11814266 (JLU1, Sci Rep 2025): keyboard_walk_decimal (.33/.67) caused by 3-rater averages of integer scores ('1.00, 1.33, 1.67...').",
+    "PMC12015331 (CMU1, Sci Rep 2025): AR_SCORE merges AR_POLYA_SCORE/AR_CAPTURE_SCORE; GO enrichment BH p/padj/qval tail lock.",
+    "PMC10959922 (CMU1, Sci Rep 2024): DAVID Bonferroni/Benjamini/FDR columns.",
+    "PMC9925750 (CMU1, Sci Rep 2023): 1 duplicated 4-cell probability summary block across comparison tabs (f_tags=246).",
+    "PMC11467427 (JLU1, Sci Rep 2024): Two-Sample MR shared exposure SNP beta/eaf columns.",
+    "PMC12092795 (JLU1, Sci Rep 2025): Monocle p_value vs q_value BH tail lock.",
+    "PMC12015256 (JLU1, Sci Rep 2025): MR summary egger_intercept/Q_MR_Egger repeated across MR methods.",
+    "PMC13681949 (HMU2, BMC Med 2026): GSEA enrichmentScore == NES and GO/GSEA BH p/padj/qval.",
+    "PMC10838437 (HMU2, Cardiovasc Diabetol 2024): Two-Sample MR shared ApoB/ApoA1 exposure SNP instruments (f_tags=1830).",
+    "PMC13782063 (HMU2, Cell Biol Toxicol 2026): KEGG Pvalue vs Padjust BH correction.",
+    "PMC11312373 (HMU2, BMC Public Health 2024): Actuarial life table linear scaling IRao = HR * qx."
+  ]
+}

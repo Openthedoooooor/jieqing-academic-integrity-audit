@@ -1,0 +1,1880 @@
+{
+  "generated_at_utc": "2026-12-15T16:24:16Z",
+  "cohort_summary": {
+    "candidates_discovered_total": 739,
+    "papers_checked_http200": 115,
+    "national_nsfc_jieqing_checked": 79,
+    "papers_with_sourcedata_downloaded": 78,
+    "national_nsfc_jieqing_with_sourcedata": 59,
+    "provincial_or_other_dys_with_sourcedata": 19,
+    "total_excel_files_downloaded_and_audited": 349,
+    "journals_with_sourcedata": {
+      "Nature": 19,
+      "Nature Communications": 15,
+      "Nature Metabolism": 11,
+      "Nature Cell Biology": 6,
+      "Nature Immunology": 6,
+      "Nature Genetics": 5,
+      "Nature Chemical Biology": 4,
+      "Nature Aging": 3,
+      "Nature Microbiology": 3,
+      "Nature Cancer": 3,
+      "Nature Neuroscience": 1,
+      "Nature Plants": 1,
+      "Nature Medicine": 1
+    }
+  },
+  "xml_and_forensic_scan_totals": {
+    "rng_formulas_detected_L1": 0,
+    "formula_vs_cached_v_mismatch_L1": 0,
+    "external_workbook_links": 0,
+    "suspicious_comments": 0,
+    "total_comments_inspected_and_cleared": 1,
+    "hidden_sheets_with_conflicting_data": 0,
+    "hidden_sheets_inspected_and_cleared_benign": 1,
+    "malicious_perturbation_formulas_verified": 0,
+    "benign_perturbation_formulas_cleared": 89,
+    "verified_unretracted_L1_papers": 4,
+    "verified_unretracted_L1_national_nsfc_jieqing_papers": 3,
+    "verified_retracted_positive_control_L1_papers": 1,
+    "verified_L2_review_needed_papers": 1
+  },
+  "verified_cases": [
+    {
+      "case_id": "SD-L1-01",
+      "tier": "L1",
+      "publication_status": "UNRETRACTED (Published 2025-07-31)",
+      "doi": "10.1038/s43587-025-00927-w",
+      "url": "https://www.nature.com/articles/s43587-025-00927-w",
+      "journal": "Nature Aging",
+      "pub_date": "2025-07-31",
+      "title": "Stress granule clearance mediated by V-ATPase-interacting protein NCOA7 mitigates ovarian aging",
+      "institution": "山东大学 (Shandong University)",
+      "corresponding_authors": [
+        "Ting Dong",
+        "Yingying Qin",
+        "Zi-Jiang Chen",
+        "Hongxiang Lou",
+        "Xue Jiao"
+      ],
+      "jieqing_confirmed": true,
+      "jieqing_type": "国家杰出青年科学基金 (NSFC Jieqing)",
+      "jieqing_grants": [
+        "82125014 (to Y.Y.Q.)"
+      ],
+      "other_grants": [
+        "ZR2022YQ68 (Shandong DYS to X.J.)",
+        "82421004",
+        "82293682",
+        "2022YFC2703800"
+      ],
+      "excel_file": "43587_2025_927_MOESM4_ESM.xlsx",
+      "core_xml_metadata": {
+        "creator": "HUAWEI",
+        "lastModifiedBy": "lny",
+        "created": "2015-06-05T18:19:00Z",
+        "modified": "2025-06-17T23:14:50Z"
+      },
+      "anomaly_type": "L1-C / Copy+Jitter: 全表180个临床患者细胞增殖数据按常数 0.780439 跨实验缩放复制 + 人工键入尾数微扰",
+      "summary_zh": "在 Extended Data Fig. 8 中，独立临床治疗实验 Extended Data Fig. 8h（N7 mRNA-LNP 处理 POI 及中老年患者颗粒细胞，4组×5例患者×3复孔×3天=180个数值）几乎全部由 Extended Data Fig. 8c（雷帕霉素 rapamycin 处理实验的180个数值）乘以固定系数 0.780439 生成：4组整体相关系数 r=0.99999965–0.99999988，177/180 个细胞比值落在 [0.77, 0.79]，170/180 落在 [0.778, 0.783]。其中 Aged+LNP 组比值精确锁定在 0.780439（6位有效数字一致）；POI 及 POI+LNP 组小数位由原表固定3位突变为5–7位，且出现33个以键盘连续数字（875/765/745/756/576）结尾的人工微扰尾数。",
+      "evidence_groups": [
+        {
+          "group": "POI (B3:P5 → B18:P20)",
+          "n_cells": 45,
+          "in_077_079": 43,
+          "in_0778_0783": 41,
+          "ratio_mean": 0.780891,
+          "ratio_std": 0.005995,
+          "ratio_min": 0.7575,
+          "ratio_max": 0.8125,
+          "pearson_r": 0.99999982,
+          "sample_pairs": [
+            [
+              "B3",
+              1.199,
+              "B18",
+              0.935863,
+              0.780536
+            ],
+            [
+              "B4",
+              0.682,
+              "B19",
+              0.5324,
+              0.780645
+            ],
+            [
+              "B5",
+              0.177,
+              "B20",
+              0.1384,
+              0.781921
+            ],
+            [
+              "C3",
+              1.469,
+              "C18",
+              1.14672,
+              0.780613
+            ],
+            [
+              "C4",
+              0.554,
+              "C19",
+              0.4325,
+              0.780686
+            ],
+            [
+              "C5",
+              0.119,
+              "C20",
+              0.0927654,
+              0.779541
+            ],
+            [
+              "D3",
+              1.357,
+              "D18",
+              1.05872,
+              0.780192
+            ],
+            [
+              "D4",
+              0.622,
+              "D19",
+              0.4852,
+              0.780064
+            ]
+          ]
+        },
+        {
+          "group": "POI+rapa → POI+LNP (T3:AH5 → T18:AH20)",
+          "n_cells": 45,
+          "in_077_079": 45,
+          "in_0778_0783": 45,
+          "ratio_mean": 0.780424,
+          "ratio_std": 0.000296,
+          "ratio_min": 0.779609,
+          "ratio_max": 0.780976,
+          "pearson_r": 0.99999965,
+          "sample_pairs": [
+            [
+              "T3",
+              1.331,
+              "T18",
+              1.038753,
+              0.780431
+            ],
+            [
+              "T4",
+              1.023,
+              "T19",
+              0.798737,
+              0.780779
+            ],
+            [
+              "T5",
+              0.549,
+              "T20",
+              0.42843,
+              0.780383
+            ],
+            [
+              "U3",
+              1.262,
+              "U18",
+              0.984756,
+              0.780314
+            ],
+            [
+              "U4",
+              1.073,
+              "U19",
+              0.83765,
+              0.780662
+            ],
+            [
+              "U5",
+              0.672,
+              "U20",
+              0.524458,
+              0.780443
+            ],
+            [
+              "V3",
+              1.332,
+              "V18",
+              1.039576,
+              0.780462
+            ],
+            [
+              "V4",
+              0.939,
+              "V19",
+              0.73287,
+              0.780479
+            ]
+          ]
+        },
+        {
+          "group": "Aged (AI3:AW5 → AI18:AW20)",
+          "n_cells": 45,
+          "in_077_079": 44,
+          "in_0778_0783": 39,
+          "ratio_mean": 0.781095,
+          "ratio_std": 0.002341,
+          "ratio_min": 0.77908,
+          "ratio_max": 0.793333,
+          "pearson_r": 0.99999988,
+          "sample_pairs": [
+            [
+              "AI3",
+              1.249,
+              "AI18",
+              0.97477,
+              0.78044
+            ],
+            [
+              "AI4",
+              0.735,
+              "AI19",
+              0.57362,
+              0.780435
+            ],
+            [
+              "AI5",
+              0.103,
+              "AI20",
+              0.08039,
+              0.780485
+            ],
+            [
+              "AJ3",
+              1.353,
+              "AJ18",
+              1.05593,
+              0.780436
+            ],
+            [
+              "AJ4",
+              0.745,
+              "AJ19",
+              0.58143,
+              0.780443
+            ],
+            [
+              "AJ5",
+              0.174,
+              "AJ20",
+              0.1358,
+              0.78046
+            ],
+            [
+              "AK3",
+              1.242,
+              "AK18",
+              0.96931,
+              0.780443
+            ],
+            [
+              "AK4",
+              0.684,
+              "AK19",
+              0.53382,
+              0.780439
+            ]
+          ]
+        },
+        {
+          "group": "Aged+rapa → Aged+LNP (BA3:BO5 → AX18:BL20)",
+          "n_cells": 45,
+          "in_077_079": 45,
+          "in_0778_0783": 45,
+          "ratio_mean": 0.780476,
+          "ratio_std": 0.000295,
+          "ratio_min": 0.779679,
+          "ratio_max": 0.781185,
+          "pearson_r": 0.99999973,
+          "sample_pairs": [
+            [
+              "BA3",
+              1.142,
+              "AX18",
+              0.891261,
+              0.780439
+            ],
+            [
+              "BA4",
+              0.863,
+              "AX19",
+              0.673519,
+              0.780439
+            ],
+            [
+              "BA5",
+              0.346,
+              "AX20",
+              0.270032,
+              0.780439
+            ],
+            [
+              "BB3",
+              1.004,
+              "AY18",
+              0.783561,
+              0.780439
+            ],
+            [
+              "BB4",
+              0.856,
+              "AY19",
+              0.668056,
+              0.780439
+            ],
+            [
+              "BB5",
+              0.453,
+              "AY20",
+              0.353539,
+              0.780439
+            ],
+            [
+              "BC3",
+              1.052,
+              "AZ18",
+              0.821022,
+              0.780439
+            ],
+            [
+              "BC4",
+              0.795,
+              "AZ19",
+              0.620449,
+              0.780439
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SD-L1-02",
+      "tier": "L1",
+      "publication_status": "UNRETRACTED (Published 2026-03-05)",
+      "doi": "10.1038/s41467-026-70222-8",
+      "url": "https://www.nature.com/articles/s41467-026-70222-8",
+      "journal": "Nature Communications",
+      "pub_date": "2026-03-05",
+      "title": "Genetic variations interact with polybrominated diphenyl ether exposure to alter lipid homeostasis",
+      "institution": "武汉大学公共卫生学院 / 泰康生命医学中心 & 中国疾控中心 (Wuhan University & China CDC)",
+      "corresponding_authors": [
+        "Ying Zhu",
+        "Yuebin Lv",
+        "Jianbo Tian",
+        "Xiaoping Miao",
+        "Xiaoming Shi"
+      ],
+      "jieqing_confirmed": true,
+      "jieqing_type": "国家杰出青年科学基金 (NSFC Jieqing)",
+      "jieqing_grants": [
+        "82025030"
+      ],
+      "other_grants": [
+        "NSFC-82322058 (优青)",
+        "82388102",
+        "82230111",
+        "2022YFA0806600"
+      ],
+      "linked_retracted_paper": "10.1038/s43018-025-01031-z (Nature Cancer, 同课题组通讯作者 Jianbo Tian & Xiaoping Miao, 已于2026-12-08撤稿)",
+      "excel_file": "41467_2026_70222_MOESM13_ESM.xlsx",
+      "core_xml_metadata": {
+        "creator": "乃范 胡",
+        "lastModifiedBy": "乃范 胡",
+        "created": "2025-12-04T07:06:14Z",
+        "modified": "2026-01-28T01:56:15Z"
+      },
+      "anomaly_type": "L1-B 常数平移复制 (Exact 0.1-multiple Constant-Offset Fabrication across 3 Lipid Traits & Misaligned TFs)",
+      "summary_zh": "在 Fig.3d（4种血脂表型 TC、LDL-C、HDL-C、TG 的59个转录因子结合位点富集分析）中：LDL-C 组与 TC 组在相同转录因子下，59/59（100%）的 -log10P 数值及 37/59（62.7%）的 OR 数值具有完全一致的后4–5位小数尾数，差值精确为 0.1 的整数倍（如 BHLHE40 -log10P: 53.92373→48.52373 差 -5.4；ESRRA OR: 2.674091→2.574091 差 -0.100000）。更惊人的是，TG 组 L36:L51 连续16行6位小数 OR 值精确等于 TC 组 C40:C55 加 +0.100000（残差=0.0），且因整体错位4行导致数值被张冠李戴到完全不同的转录因子上（如 PKNOX1→JUND, RCOR1→TBP, NFIC→EP300, ARID1B→RFX5 等）；TG 与 TC 共有19个 OR 和19个 -log10P 呈精确 0.1 整数倍平移。注：该文通讯作者 Jianbo Tian、Xiaoping Miao 与本批次盲测命中的已撤稿 Nature Cancer 论文 (10.1038/s43018-025-01031-z) 为同一武汉大学课题组。",
+      "evidence_tg_vs_tc_16rows": [
+        {
+          "tc_cell": "A40:C40",
+          "tc_tf": "PKNOX1",
+          "tc_neglog10p": 7.673316,
+          "tc_or": 2.567568,
+          "tg_cell": "J36:L36",
+          "tg_tf": "JUND",
+          "tg_neglog10p": 8.073316,
+          "tg_or": 2.667568,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.4
+        },
+        {
+          "tc_cell": "A41:C41",
+          "tc_tf": "RCOR1",
+          "tc_neglog10p": 7.514348,
+          "tc_or": 2.754937,
+          "tg_cell": "J37:L37",
+          "tg_tf": "TBP",
+          "tg_neglog10p": 7.914348,
+          "tg_or": 2.854937,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.4
+        },
+        {
+          "tc_cell": "A42:C42",
+          "tc_tf": "NFIC",
+          "tc_neglog10p": 7.331274,
+          "tc_or": 2.121374,
+          "tg_cell": "J38:L38",
+          "tg_tf": "EP300",
+          "tg_neglog10p": 7.731274,
+          "tg_or": 2.221374,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.4
+        },
+        {
+          "tc_cell": "A43:C43",
+          "tc_tf": "ARID1B",
+          "tc_neglog10p": 7.14473,
+          "tc_or": 1.701912,
+          "tg_cell": "J39:L39",
+          "tg_tf": "RFX5",
+          "tg_neglog10p": 7.54473,
+          "tg_or": 1.801912,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.4
+        },
+        {
+          "tc_cell": "A44:C44",
+          "tc_tf": "FOS",
+          "tc_neglog10p": 6.995598,
+          "tc_or": 1.754901,
+          "tg_cell": "J40:L40",
+          "tg_tf": "NFIC",
+          "tg_neglog10p": 7.095598,
+          "tg_or": 1.854901,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A45:C45",
+          "tc_tf": "ZNF143",
+          "tc_neglog10p": 6.438451,
+          "tc_or": 2.550932,
+          "tg_cell": "J41:L41",
+          "tg_tf": "PKNOX1",
+          "tg_neglog10p": 6.738451,
+          "tg_or": 2.650932,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.3
+        },
+        {
+          "tc_cell": "A46:C46",
+          "tc_tf": "MEIS2",
+          "tc_neglog10p": 6.317129,
+          "tc_or": 2.151346,
+          "tg_cell": "J42:L42",
+          "tg_tf": "RCOR1",
+          "tg_neglog10p": 6.617129,
+          "tg_or": 2.251346,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.3
+        },
+        {
+          "tc_cell": "A47:C47",
+          "tc_tf": "RFX1",
+          "tc_neglog10p": 6.131028,
+          "tc_or": 2.462785,
+          "tg_cell": "J43:L43",
+          "tg_tf": "ZNF143",
+          "tg_neglog10p": 6.231028,
+          "tg_or": 2.562785,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A48:C48",
+          "tc_tf": "ZNF24",
+          "tc_neglog10p": 6.10066,
+          "tc_or": 1.933492,
+          "tg_cell": "J44:L44",
+          "tg_tf": "ARID1B",
+          "tg_neglog10p": 6.20066,
+          "tg_or": 2.033492,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A49:C49",
+          "tc_tf": "TRIM24",
+          "tc_neglog10p": 5.99222,
+          "tc_or": 2.153714,
+          "tg_cell": "J45:L45",
+          "tg_tf": "RFX1",
+          "tg_neglog10p": 6.09222,
+          "tg_or": 2.253714,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A50:C50",
+          "tc_tf": "CREB1",
+          "tc_neglog10p": 5.957134,
+          "tc_or": 1.402194,
+          "tg_cell": "J46:L46",
+          "tg_tf": "CREM",
+          "tg_neglog10p": 6.057134,
+          "tg_or": 1.502194,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A51:C51",
+          "tc_tf": "TCF7L2",
+          "tc_neglog10p": 5.904919,
+          "tc_or": 2.143782,
+          "tg_cell": "J47:L47",
+          "tg_tf": "ARID3A",
+          "tg_neglog10p": 6.004919,
+          "tg_or": 2.243782,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A52:C52",
+          "tc_tf": "ARID3A",
+          "tc_neglog10p": 5.699471,
+          "tc_or": 2.224365,
+          "tg_cell": "J48:L48",
+          "tg_tf": "MEIS2",
+          "tg_neglog10p": 5.799471,
+          "tg_or": 2.324365,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A53:C53",
+          "tc_tf": "JUN",
+          "tc_neglog10p": 5.392854,
+          "tc_or": 2.816352,
+          "tg_cell": "J49:L49",
+          "tg_tf": "FOS",
+          "tg_neglog10p": 5.492854,
+          "tg_or": 2.916352,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A54:C54",
+          "tc_tf": "FOXA2",
+          "tc_neglog10p": 4.900339,
+          "tc_or": 1.932516,
+          "tg_cell": "J50:L50",
+          "tg_tf": "JUN",
+          "tg_neglog10p": 5.000339,
+          "tg_or": 2.032516,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.1
+        },
+        {
+          "tc_cell": "A55:C55",
+          "tc_tf": "MAFK",
+          "tc_neglog10p": 4.565027,
+          "tc_or": 1.356488,
+          "tg_cell": "J51:L51",
+          "tg_tf": "CREB1",
+          "tg_neglog10p": 4.765027,
+          "tg_or": 1.456488,
+          "delta_or": 0.1,
+          "delta_neglog10p": 0.2
+        }
+      ],
+      "evidence_ldl_vs_tc_samples": [
+        {
+          "tf": "BHLHE40",
+          "tc_row": 4,
+          "ldl_row": 60,
+          "tc_neglog10p": 53.92373,
+          "ldl_neglog10p": 48.52373,
+          "delta_p": -5.4,
+          "tc_or": 4.502198,
+          "ldl_or": 4.120654,
+          "delta_or": -0.381544
+        },
+        {
+          "tf": "FOXA1",
+          "tc_row": 5,
+          "ldl_row": 54,
+          "tc_neglog10p": 32.76002,
+          "ldl_neglog10p": 34.86002,
+          "delta_p": 2.1,
+          "tc_or": 3.268068,
+          "ldl_or": 3.598745,
+          "delta_or": 0.330677
+        },
+        {
+          "tf": "CTCF",
+          "tc_row": 7,
+          "ldl_row": 57,
+          "tc_neglog10p": 23.80686,
+          "ldl_neglog10p": 25.30686,
+          "delta_p": 1.5,
+          "tc_or": 2.372795,
+          "ldl_or": 3.836529,
+          "delta_or": 1.463734
+        },
+        {
+          "tf": "MAZ",
+          "tc_row": 8,
+          "ldl_row": 51,
+          "tc_neglog10p": 21.79709,
+          "ldl_neglog10p": 22.29709,
+          "delta_p": 0.5,
+          "tc_or": 3.059604,
+          "ldl_or": 3.14582,
+          "delta_or": 0.086216
+        },
+        {
+          "tf": "MNT",
+          "tc_row": 9,
+          "ldl_row": 56,
+          "tc_neglog10p": 21.68059,
+          "ldl_neglog10p": 22.28059,
+          "delta_p": 0.6,
+          "tc_or": 2.930077,
+          "ldl_or": 3.694203,
+          "delta_or": 0.764126
+        },
+        {
+          "tf": "NRF1",
+          "tc_row": 10,
+          "ldl_row": 26,
+          "tc_neglog10p": 21.09168,
+          "ldl_neglog10p": 21.59168,
+          "delta_p": 0.5,
+          "tc_or": 2.570025,
+          "ldl_or": 2.089856,
+          "delta_or": -0.480169
+        },
+        {
+          "tf": "ESRRA",
+          "tc_row": 26,
+          "ldl_row": 40,
+          "tc_neglog10p": 12.12535,
+          "ldl_neglog10p": 12.02535,
+          "delta_p": -0.1,
+          "tc_or": 2.674091,
+          "ldl_or": 2.574091,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "IKZF1",
+          "tc_row": 27,
+          "ldl_row": 43,
+          "tc_neglog10p": 11.95754,
+          "ldl_neglog10p": 11.85754,
+          "delta_p": -0.1,
+          "tc_or": 2.79345,
+          "ldl_or": 2.69345,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "ZNF384",
+          "tc_row": 28,
+          "ldl_row": 34,
+          "tc_neglog10p": 11.82209,
+          "ldl_neglog10p": 11.72209,
+          "delta_p": -0.1,
+          "tc_or": 2.421567,
+          "ldl_or": 2.321567,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "YY1",
+          "tc_row": 30,
+          "ldl_row": 13,
+          "tc_neglog10p": 11.54005,
+          "ldl_neglog10p": 11.44005,
+          "delta_p": -0.1,
+          "tc_or": 1.777534,
+          "ldl_or": 1.677534,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "GABPA",
+          "tc_row": 31,
+          "ldl_row": 36,
+          "tc_neglog10p": 10.98061,
+          "ldl_neglog10p": 10.88061,
+          "delta_p": -0.1,
+          "tc_or": 2.456783,
+          "ldl_or": 2.356783,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "TEAD4",
+          "tc_row": 34,
+          "ldl_row": 32,
+          "tc_neglog10p": 9.80812,
+          "ldl_neglog10p": 9.70812,
+          "delta_p": -0.1,
+          "tc_or": 2.378294,
+          "ldl_or": 2.278294,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "PKNOX1",
+          "tc_row": 40,
+          "ldl_row": 39,
+          "tc_neglog10p": 7.673316,
+          "ldl_neglog10p": 7.573316,
+          "delta_p": -0.1,
+          "tc_or": 2.567568,
+          "ldl_or": 2.467568,
+          "delta_or": -0.1
+        },
+        {
+          "tf": "RCOR1",
+          "tc_row": 41,
+          "ldl_row": 42,
+          "tc_neglog10p": 7.514348,
+          "ldl_neglog10p": 7.414348,
+          "delta_p": -0.1,
+          "tc_or": 2.754937,
+          "ldl_or": 2.654937,
+          "delta_or": -0.1
+        }
+      ],
+      "pairwise_summary": {
+        "LDL-C vs TC (-log10P exact 0.1-multiple + 4-dec tail)": "59 / 59 (100%)",
+        "LDL-C vs TC (OR exact 0.1-multiple + 4-dec tail)": "37 / 59 (62.7%)",
+        "TG vs TC (OR exact +0.100000 contiguous block C40:C55 -> L36:L51)": "16 / 16 (residual=0.0, misaligned TFs)",
+        "TG vs TC (total exact 0.1-multiple + 4-dec tail)": "19/59 OR, 19/59 -log10P",
+        "HDL-C vs TC (control comparison)": "1/59 -log10P, 0/59 OR (independent)"
+      }
+    },
+    {
+      "case_id": "SD-L1-03",
+      "tier": "L1",
+      "publication_status": "UNRETRACTED (Published 2022-08-22)",
+      "doi": "10.1038/s42255-022-00616-7",
+      "url": "https://www.nature.com/articles/s42255-022-00616-7",
+      "journal": "Nature Metabolism",
+      "pub_date": "2022-08-22",
+      "title": "Long non-coding RNA SNHG6 couples cholesterol sensing with mTORC1 activation in hepatocellular carcinoma",
+      "institution": "浙江大学生命科学学院 (College of Life Sciences, Zhejiang University)",
+      "corresponding_authors": [
+        "Tianhua Zhou",
+        "Aifu Lin"
+      ],
+      "jieqing_confirmed": false,
+      "jieqing_type": "浙江省杰出青年科学基金 (Provincial DYS) + NSFC面上项目（注：非国家杰青8位编号，如实标注）",
+      "jieqing_grants": [],
+      "other_grants": [
+        "LR18C060002 (Zhejiang Provincial Distinguished Young Scholars)",
+        "81672791",
+        "81872300",
+        "2021YFC2700903"
+      ],
+      "excel_files": [
+        "42255_2022_616_MOESM5_ESM.xlsx",
+        "42255_2022_616_MOESM7_ESM.xlsx",
+        "42255_2022_616_MOESM9_ESM.xlsx"
+      ],
+      "core_xml_metadata": {
+        "creator": "86152",
+        "lastModifiedBy": "86152",
+        "created": "2022-06-30T09:41:41Z",
+        "modified": "2022-06-30T09:41:50Z"
+      },
+      "anomaly_type": "L1-B 典型 2025 Nature 风格 +0.200 / +0.100 精确常数平移复制（跨组、跨图、跨基因敲降共96个数据点）",
+      "summary_zh": "教科书级的 +0.200 / +0.100 精确常数平移复制：(1) Figure 4B（MOESM7, SNHG6-positive mTOR signals）中，Cholesterol(+) 组 E8:E26 连续19个细胞测量值精确等于 Cholesterol(-) 组 D8:D26 加 +0.200（残差=0.000000），且首行 D7=0.334→E7=0.634 精确加 +0.300；(2) Figure 3H（MOESM5, SNHG6-positive LAMP1 signals, shScr/shmTOR, J14:M33）与 Figure 5B（MOESM9, mTOR-positive LAMP2 signals, sgCtrl/sgSNHG6, A6:D25）虽属完全不同的共定位分子靶标与完全不同的基因敲降/敲除体系，但4个实验组共80个细胞测量值中有 77/80 个精确满足 Fig.5B = Fig.3H + 0.100（残差=0.000000；其中 K→B 20/20、L→C 20/20、M→D 20/20、J→A 17/20）。全篇15个 Source Data 文件均已完成完整核查。",
+      "evidence_fig4b": [
+        {
+          "cell_a": "D7",
+          "val_a": 0.334,
+          "cell_b": "E7",
+          "val_b": 0.634,
+          "delta": 0.3
+        },
+        {
+          "cell_a": "D8",
+          "val_a": 0.354,
+          "cell_b": "E8",
+          "val_b": 0.554,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D9",
+          "val_a": 0.235,
+          "cell_b": "E9",
+          "val_b": 0.435,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D10",
+          "val_a": 0.342,
+          "cell_b": "E10",
+          "val_b": 0.542,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D11",
+          "val_a": 0.323,
+          "cell_b": "E11",
+          "val_b": 0.523,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D12",
+          "val_a": 0.294,
+          "cell_b": "E12",
+          "val_b": 0.494,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D13",
+          "val_a": 0.374,
+          "cell_b": "E13",
+          "val_b": 0.574,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D14",
+          "val_a": 0.234,
+          "cell_b": "E14",
+          "val_b": 0.434,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D15",
+          "val_a": 0.295,
+          "cell_b": "E15",
+          "val_b": 0.495,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D16",
+          "val_a": 0.32,
+          "cell_b": "E16",
+          "val_b": 0.52,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D17",
+          "val_a": 0.259,
+          "cell_b": "E17",
+          "val_b": 0.459,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D18",
+          "val_a": 0.264,
+          "cell_b": "E18",
+          "val_b": 0.464,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D19",
+          "val_a": 0.335,
+          "cell_b": "E19",
+          "val_b": 0.535,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D20",
+          "val_a": 0.352,
+          "cell_b": "E20",
+          "val_b": 0.552,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D21",
+          "val_a": 0.339,
+          "cell_b": "E21",
+          "val_b": 0.539,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D22",
+          "val_a": 0.284,
+          "cell_b": "E22",
+          "val_b": 0.484,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D23",
+          "val_a": 0.293,
+          "cell_b": "E23",
+          "val_b": 0.493,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D24",
+          "val_a": 0.385,
+          "cell_b": "E24",
+          "val_b": 0.585,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D25",
+          "val_a": 0.352,
+          "cell_b": "E25",
+          "val_b": 0.552,
+          "delta": 0.2
+        },
+        {
+          "cell_a": "D26",
+          "val_a": 0.346,
+          "cell_b": "E26",
+          "val_b": 0.546,
+          "delta": 0.2
+        }
+      ],
+      "evidence_fig3h_vs_fig5b_exact01_count": "77 / 80",
+      "evidence_fig3h_vs_fig5b_sample": [
+        {
+          "row_fig3": 14,
+          "row_fig5": 6,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.356,
+              "v_fig5": 0.456,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.583,
+              "v_fig5": 0.683,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.234,
+              "v_fig5": 0.334,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.376,
+              "v_fig5": 0.476,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 15,
+          "row_fig5": 7,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.398,
+              "v_fig5": 0.498,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.622,
+              "v_fig5": 0.722,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.22,
+              "v_fig5": 0.32,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.357,
+              "v_fig5": 0.457,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 16,
+          "row_fig5": 8,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.412,
+              "v_fig5": 0.412,
+              "delta": 0.0
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.662,
+              "v_fig5": 0.762,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.198,
+              "v_fig5": 0.298,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.367,
+              "v_fig5": 0.467,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 17,
+          "row_fig5": 9,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.458,
+              "v_fig5": 0.378,
+              "delta": -0.08
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.539,
+              "v_fig5": 0.639,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.178,
+              "v_fig5": 0.278,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.301,
+              "v_fig5": 0.401,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 18,
+          "row_fig5": 10,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.318,
+              "v_fig5": 0.418,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.692,
+              "v_fig5": 0.792,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.288,
+              "v_fig5": 0.388,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.312,
+              "v_fig5": 0.412,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 19,
+          "row_fig5": 11,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.421,
+              "v_fig5": 0.521,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.549,
+              "v_fig5": 0.649,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.312,
+              "v_fig5": 0.412,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.349,
+              "v_fig5": 0.449,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 20,
+          "row_fig5": 12,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.398,
+              "v_fig5": 0.498,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.612,
+              "v_fig5": 0.712,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.22,
+              "v_fig5": 0.32,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.327,
+              "v_fig5": 0.427,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 21,
+          "row_fig5": 13,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.377,
+              "v_fig5": 0.477,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.633,
+              "v_fig5": 0.733,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.244,
+              "v_fig5": 0.344,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.409,
+              "v_fig5": 0.509,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 22,
+          "row_fig5": 14,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.469,
+              "v_fig5": 0.569,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.629,
+              "v_fig5": 0.729,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.278,
+              "v_fig5": 0.378,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.412,
+              "v_fig5": 0.512,
+              "delta": 0.1
+            }
+          ]
+        },
+        {
+          "row_fig3": 23,
+          "row_fig5": 15,
+          "pairs": [
+            {
+              "group": "shScr(-)→sgCtrl(-)",
+              "v_fig3": 0.311,
+              "v_fig5": 0.411,
+              "delta": 0.1
+            },
+            {
+              "group": "shScr(+)→sgCtrl(+)",
+              "v_fig3": 0.656,
+              "v_fig5": 0.756,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(-)→sgSNHG6(-)",
+              "v_fig3": 0.301,
+              "v_fig5": 0.401,
+              "delta": 0.1
+            },
+            {
+              "group": "shmTOR(+)→sgSNHG6(+)",
+              "v_fig3": 0.313,
+              "v_fig5": 0.413,
+              "delta": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SD-L1-04",
+      "tier": "L1",
+      "publication_status": "UNRETRACTED (Published 2025-03-03)",
+      "doi": "10.1038/s41556-025-01610-3",
+      "url": "https://www.nature.com/articles/s41556-025-01610-3",
+      "journal": "Nature Cell Biology",
+      "pub_date": "2025-03-03",
+      "title": "PRMT5-mediated arginine methylation stabilizes GPX4 to suppress ferroptosis in cancer",
+      "institution": "西安交通大学第一附属医院 (The First Affiliated Hospital of Xi'an Jiaotong University; 合作通讯: Harvard Medical School / MD Anderson)",
+      "corresponding_authors": [
+        "Wenyi Wei",
+        "Boyi Gan",
+        "Lei Li"
+      ],
+      "jieqing_confirmed": true,
+      "jieqing_type": "国家杰出青年科学基金 (NSFC Jieqing)",
+      "jieqing_grants": [
+        "81925028 (to L.L.)"
+      ],
+      "other_grants": [
+        "82230097",
+        "2023YFC3404104"
+      ],
+      "excel_file": "41556_2025_1610_MOESM19_ESM.xlsx",
+      "core_xml_metadata": {
+        "created": "2015-06-05T18:19:34Z",
+        "modified": "2025-01-15T16:51:16Z"
+      },
+      "anomaly_type": "L1-A + L1-B 跨细胞系、跨药物整块数据复用 + 精确常数平移（+22.71007% / +4,+8,+4 / +0.909091%）",
+      "summary_zh": "在单本 Source Data 工作簿中发现多处跨细胞系、跨药物的精确复制与常数平移：(1) Extended Data Fig. 1b 中，HEK-293T 细胞 RSL3 处理 shScr 组（K6:M13，8个浓度×3复孔=24个数据点，6–7位有效数字）与 HeLa 细胞 IKE 处理 shScr 组（C17:E24，24/24个数据点）100% 逐格完全一致——不同细胞系且不同诱导药物；(2) 同表 Extended Data Fig. 1b 中，HEK-293T RSL3 shMAT2A 组（N6:P13）与 HeLa RSL3 shMAT2A 组（N17:P24）24个数据点中有19个完全一致，其余5个中有4个精确上移 +22.71007%（对应原始 OD 精确加 +0.100）；(3) Extended Data Fig. 1p（R211:R213）与 Extended Data Fig. 1x（THP-1 细胞，R292:R294）的24个细胞死亡率数据中有18个（含 Erastin 全部12个数据点及 Vehicle Met/SAM）逐格完全一致，而 Vehicle CM 列3个复孔在保留完全一致的6位小数尾数（.96988 / .487952 / .518072）基础上分别精确加上整数 +4、+8、+4；(4) Figure 4c（HeLa, shPRMT5-2, J50:J57 vs K50:K57）连续8个 Erastin 浓度点复孔3精确等于复孔2加 +0.909091%（+3/330）。",
+      "evidence_edf1b_shscr": [
+        {
+          "hek_row": 6,
+          "hek_rsl3_uM": 0,
+          "hek_vals": [
+            97.85032,
+            100.7166,
+            101.4331
+          ],
+          "hela_row": 17,
+          "hela_ike_uM": 0,
+          "hela_vals": [
+            97.85032,
+            100.7166,
+            101.4331
+          ]
+        },
+        {
+          "hek_row": 7,
+          "hek_rsl3_uM": 0.1,
+          "hek_vals": [
+            94.02866,
+            98.08917,
+            99.28344
+          ],
+          "hela_row": 18,
+          "hela_ike_uM": 1,
+          "hela_vals": [
+            94.02866,
+            98.08917,
+            99.28344
+          ]
+        },
+        {
+          "hek_row": 8,
+          "hek_rsl3_uM": 0.5,
+          "hek_vals": [
+            81.36943,
+            82.56369,
+            83.75796
+          ],
+          "hela_row": 19,
+          "hela_ike_uM": 2.5,
+          "hela_vals": [
+            81.36943,
+            82.56369,
+            83.75796
+          ]
+        },
+        {
+          "hek_row": 9,
+          "hek_rsl3_uM": 0.75,
+          "hek_vals": [
+            79.21975,
+            79.69745,
+            77.78662
+          ],
+          "hela_row": 20,
+          "hela_ike_uM": 5,
+          "hela_vals": [
+            79.21975,
+            79.69745,
+            77.78662
+          ]
+        },
+        {
+          "hek_row": 10,
+          "hek_rsl3_uM": 1,
+          "hek_vals": [
+            58.43949,
+            71.09873,
+            51.75159
+          ],
+          "hela_row": 21,
+          "hela_ike_uM": 10,
+          "hela_vals": [
+            58.43949,
+            71.09873,
+            51.75159
+          ]
+        },
+        {
+          "hek_row": 11,
+          "hek_rsl3_uM": 2,
+          "hek_vals": [
+            42.91401,
+            44.10828,
+            42.19745
+          ],
+          "hela_row": 22,
+          "hela_ike_uM": 20,
+          "hela_vals": [
+            42.91401,
+            44.10828,
+            42.19745
+          ]
+        },
+        {
+          "hek_row": 12,
+          "hek_rsl3_uM": 5,
+          "hek_vals": [
+            38.3758,
+            33.35987,
+            30.01592
+          ],
+          "hela_row": 23,
+          "hela_ike_uM": 50,
+          "hela_vals": [
+            38.3758,
+            33.35987,
+            30.01592
+          ]
+        },
+        {
+          "hek_row": 13,
+          "hek_rsl3_uM": 10,
+          "hek_vals": [
+            2.786624,
+            0.31847,
+            2.46815
+          ],
+          "hela_row": 24,
+          "hela_ike_uM": 100,
+          "hela_vals": [
+            2.786624,
+            0.31847,
+            2.46815
+          ]
+        }
+      ],
+      "evidence_edf1b_shmat2a": [
+        {
+          "dose_rsl3_uM": 0,
+          "hek_vals": [
+            100.6056,
+            99.6972,
+            99.6972
+          ],
+          "hela_vals": [
+            100.6056,
+            99.6972,
+            99.6972
+          ],
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dose_rsl3_uM": 0.1,
+          "hek_vals": [
+            90.84027,
+            104.9205,
+            106.056
+          ],
+          "hela_vals": [
+            90.84027,
+            104.9205,
+            106.056
+          ],
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dose_rsl3_uM": 0.5,
+          "hek_vals": [
+            50.87055,
+            50.41635,
+            53.59576
+          ],
+          "hela_vals": [
+            73.58062,
+            66.9947,
+            76.30583
+          ],
+          "deltas": [
+            22.71007,
+            16.57835,
+            22.71007
+          ]
+        },
+        {
+          "dose_rsl3_uM": 0.75,
+          "hek_vals": [
+            42.92203,
+            40.87812,
+            22.25587
+          ],
+          "hela_vals": [
+            42.92203,
+            63.58819,
+            44.96593
+          ],
+          "deltas": [
+            0.0,
+            22.71007,
+            22.71006
+          ]
+        },
+        {
+          "dose_rsl3_uM": 1,
+          "hek_vals": [
+            12.03634,
+            11.35503,
+            5.223316
+          ],
+          "hela_vals": [
+            12.03634,
+            11.35503,
+            5.223316
+          ],
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dose_rsl3_uM": 2,
+          "hek_vals": [
+            6.131718,
+            3.40651,
+            0.2271
+          ],
+          "hela_vals": [
+            6.131718,
+            3.40651,
+            0.2271
+          ],
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dose_rsl3_uM": 5,
+          "hek_vals": [
+            2.725208,
+            1.1355,
+            2.04391
+          ],
+          "hela_vals": [
+            2.725208,
+            1.1355,
+            2.04391
+          ],
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dose_rsl3_uM": 10,
+          "hek_vals": [
+            3.40651,
+            0.2271,
+            3.17941
+          ],
+          "hela_vals": [
+            3.40651,
+            0.2271,
+            3.17941
+          ],
+          "deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "evidence_edf1p_vs_1x": [
+        {
+          "row_1p": 211,
+          "row_1x": 292,
+          "vals_1p": [
+            0.96988,
+            16.11446,
+            3.012048,
+            9.939759,
+            32.83133,
+            67.16867,
+            31.62651,
+            68.9759
+          ],
+          "vals_1x": [
+            4.96988,
+            16.11446,
+            3.012048,
+            11.44578,
+            32.83133,
+            67.16867,
+            31.62651,
+            68.9759
+          ],
+          "deltas": [
+            4.0,
+            0.0,
+            0.0,
+            1.506021,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "row_1p": 212,
+          "row_1x": 293,
+          "vals_1p": [
+            1.487952,
+            10.09036,
+            4.819277,
+            6.325301,
+            37.04819,
+            77.56024,
+            36.59639,
+            77.71084
+          ],
+          "vals_1x": [
+            9.487952,
+            10.09036,
+            4.819277,
+            13.85542,
+            37.04819,
+            77.56024,
+            36.59639,
+            77.71084
+          ],
+          "deltas": [
+            8.0,
+            0.0,
+            0.0,
+            7.530119,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "row_1p": 213,
+          "row_1x": 294,
+          "vals_1p": [
+            0.518072,
+            15.66265,
+            1.656627,
+            2.710843,
+            28.31325,
+            70.63253,
+            33.43373,
+            70.63253
+          ],
+          "vals_1x": [
+            4.518072,
+            15.66265,
+            1.656627,
+            13.25301,
+            28.31325,
+            70.63253,
+            33.43373,
+            70.63253
+          ],
+          "deltas": [
+            4.0,
+            0.0,
+            0.0,
+            10.542167,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "evidence_fig4c": [
+        {
+          "row": 50,
+          "erastin_uM": 2.5,
+          "rep2_J": 27.57576,
+          "rep3_K": 28.48485,
+          "delta": 0.90909
+        },
+        {
+          "row": 51,
+          "erastin_uM": 5,
+          "rep2_J": 21.21212,
+          "rep3_K": 22.12121,
+          "delta": 0.90909
+        },
+        {
+          "row": 52,
+          "erastin_uM": 7.5,
+          "rep2_J": 9.393939,
+          "rep3_K": 10.30303,
+          "delta": 0.909091
+        },
+        {
+          "row": 53,
+          "erastin_uM": 10,
+          "rep2_J": 4.848485,
+          "rep3_K": 5.757576,
+          "delta": 0.909091
+        },
+        {
+          "row": 54,
+          "erastin_uM": 15,
+          "rep2_J": 7.575758,
+          "rep3_K": 8.484848,
+          "delta": 0.90909
+        },
+        {
+          "row": 55,
+          "erastin_uM": 20,
+          "rep2_J": 5.757576,
+          "rep3_K": 6.666667,
+          "delta": 0.909091
+        },
+        {
+          "row": 56,
+          "erastin_uM": 25,
+          "rep2_J": 0.30303,
+          "rep3_K": 1.212121,
+          "delta": 0.909091
+        },
+        {
+          "row": 57,
+          "erastin_uM": 50,
+          "rep2_J": 0.30303,
+          "rep3_K": 1.212121,
+          "delta": 0.909091
+        }
+      ]
+    },
+    {
+      "case_id": "SD-L1-PC01",
+      "tier": "L1 (BLIND POSITIVE CONTROL — ALREADY RETRACTED)",
+      "publication_status": "RETRACTED on 2026-12-08 (Retraction Note: 10.1038/s43018-026-01317-w)",
+      "doi": "10.1038/s43018-025-01031-z",
+      "url": "https://www.nature.com/articles/s43018-025-01031-z",
+      "journal": "Nature Cancer",
+      "pub_date": "2025-08-25",
+      "title": "RETRACTED ARTICLE: Characterization of cis-regulatory elements and functional variants in colorectal cancer using epigenomics and CRISPRi screenings",
+      "institution": "武汉大学公共卫生学院 / 泰康生命医学中心 (Wuhan University)",
+      "corresponding_authors": [
+        "Jianbo Tian",
+        "Xiaoping Miao"
+      ],
+      "jieqing_confirmed": true,
+      "jieqing_type": "国家杰出青年科学基金 (NSFC Jieqing)",
+      "jieqing_grants": [
+        "81925032 (to X.M.)"
+      ],
+      "other_grants": [
+        "NSFC-82322058 (优青 to J.T.)",
+        "82130098"
+      ],
+      "excel_files": [
+        "43018_2025_1031_MOESM8_ESM.xlsx",
+        "43018_2025_1031_MOESM10_ESM.xlsx",
+        "43018_2025_1031_MOESM13_ESM.xlsx"
+      ],
+      "anomaly_type": "盲测阳性对照验证：自动检出 166 处精确复制 + 2 处常数平移 (+0.211)",
+      "summary_zh": "本流程在盲测中自动捕获该篇已于 2026-12-08 撤稿的 Nature Cancer 国家杰青论文（166 处高精浮点复制及 Fig.5i IgG [0.012,0.022,0.025,0.024] vs Fig.8e CD69 [0.223,0.233,0.236,0.235] 精确 +0.211 常数平移），为本筛选引擎提供了独立的真实世界阳性对照验证；并由此揭示该课题组同一通讯作者于 2026-03-05 发表的 Nature Communications 论文（SD-L1-02）存在同类高度系统性常数平移异常。"
+    },
+    {
+      "case_id": "SD-L2-01",
+      "tier": "L2 (待作者澄清 / 高度疑似样本重复)",
+      "publication_status": "UNRETRACTED (Published 2025-01-08)",
+      "doi": "10.1038/s41591-024-03405-9",
+      "url": "https://www.nature.com/articles/s41591-024-03405-9",
+      "journal": "Nature Medicine",
+      "pub_date": "2025-01-08",
+      "title": "The gut–brain axis underlying hepatic encephalopathy in liver cirrhosis",
+      "institution": "南方医科大学珠江医院 (Zhujiang Hospital, Southern Medical University)",
+      "corresponding_authors": [
+        "Jinjun Chen",
+        "Xiaolong Qi",
+        "Jie Gao",
+        "Hongwei Zhou"
+      ],
+      "jieqing_confirmed": true,
+      "jieqing_type": "国家杰出青年科学基金 (NSFC Jieqing)",
+      "jieqing_grants": [
+        "81925026 (to H.Z.)"
+      ],
+      "other_grants": [
+        "82130068",
+        "2022YFA0806400"
+      ],
+      "excel_file": "41591_2024_3405_MOESM8_ESM.xlsx",
+      "anomaly_type": "L2-C 高度近重复生物样本 (snRNA-seq 9类脑细胞比例 r=0.99999549)",
+      "summary_zh": "在 Fig. 5g（HE+PDCI 组 snRNA-seq 脑细胞比例，共8列样本 U–AB）中，样本列 W9:W17（和=0.881650）与样本列 AB9:AB17（和=0.882520）在全部9种脑细胞类型上相关系数高达 r=0.99999549，其中8/9种细胞类型差值 < 0.0005（最大差值仅 0.00175），而同组其余6例样本间差异为 0.05–0.19。保守归类为 L2（需澄清是否为同一小鼠脑组织的二次建库/技术重复误列为独立生物学重复，尚不构成 L1 伪造定论）。",
+      "evidence_rows": [
+        {
+          "cell_type": "VLC",
+          "W": 0.008992621,
+          "AB": 0.008830386,
+          "delta": -0.0001622
+        },
+        {
+          "cell_type": "EC",
+          "W": 0.034610535,
+          "AB": 0.034084511,
+          "delta": -0.000526
+        },
+        {
+          "cell_type": "ODC",
+          "W": 0.046342945,
+          "AB": 0.046407682,
+          "delta": 6.47e-05
+        },
+        {
+          "cell_type": "Astrocyte",
+          "W": 0.205759742,
+          "AB": 0.205620308,
+          "delta": -0.0001394
+        },
+        {
+          "cell_type": "Microglia",
+          "W": 0.064390462,
+          "AB": 0.064336199,
+          "delta": -5.43e-05
+        },
+        {
+          "cell_type": "IIN",
+          "W": 0.138551346,
+          "AB": 0.138709649,
+          "delta": 0.0001583
+        },
+        {
+          "cell_type": "Neuron",
+          "W": 0.357083296,
+          "AB": 0.358830668,
+          "delta": 0.0017474
+        },
+        {
+          "cell_type": "ODC-P",
+          "W": 0.014841992,
+          "AB": 0.014763168,
+          "delta": -7.88e-05
+        },
+        {
+          "cell_type": "Pericyte",
+          "W": 0.011077432,
+          "AB": 0.010937704,
+          "delta": -0.0001397
+        }
+      ]
+    }
+  ],
+  "cleared_benign_artifacts": [
+    {
+      "doi": "10.1038/s41586-023-06332-w",
+      "journal": "Nature (2023)",
+      "flag": "Hidden sheet 'Fig. 4g'",
+      "clearance_reason": "核实隐藏表 'Fig. 4g' (MOESM5) 与同文公开可见表 'Fig. 4g' (MOESM6) 全部数值 100% 一致，属作者拆分单图工作簿时隐藏无关页签所致（良性）。"
+    },
+    {
+      "doi": "10.1038/s41586-024-08225-y",
+      "journal": "Nature (2024)",
+      "flag": "47 perturbation formulas & 14 literal overrides",
+      "clearance_reason": "核实 Extended Data Fig. 7d/7f 的 '=F2-10.61' 等系 qPCR ΔΔCt = ΔCt − Control均值手动填入；Extended Data Fig. 6c 的硬编码 1/0 系对照组归一化基线；Extended Data Fig. 6i 的 '=B3-42' 等系扣除 IgG 整数部分做 ChIP 背景校正（属粗放计算而非造假）。"
+    },
+    {
+      "doi": "10.1038/s41467-025-68017-4",
+      "journal": "Nature Communications (2026)",
+      "flag": "22 offset dups & 40 mul formulas",
+      "clearance_reason": "核实 Fig.3b/3c 行标签明确标注为 'replicate 1-background'（扣除固定荧光本底 -1104.0），乘法公式系除以对照均值归一化（良性）。"
+    },
+    {
+      "doi": "10.1038/s41590-024-01945-3",
+      "journal": "Nature Immunology (2024)",
+      "flag": "1 offset dup (-0.069)",
+      "clearance_reason": "核实为 'AUPR' 与 'AUPR corrected' 扣除基线阳性率 0.069（良性）。"
+    },
+    {
+      "doi": "10.1038/s41586-026-11151-w",
+      "journal": "Nature (2026)",
+      "flag": "3 offset dups (-1.470588)",
+      "clearance_reason": "核实为气孔密度（整数计数除以视野面积 1.36 mm²，步长 2/1.36=1.4705882），属离散整数归一化碰撞（良性）。"
+    },
+    {
+      "doi": "10.1038/s41586-024-08022-7",
+      "journal": "Nature (2024)",
+      "flag": "ED1 adjacent row exact match & Fig4/ED6 match",
+      "clearance_reason": "核实 ED1 为离散频数归一化直方图相邻箱偶发同频数；Fig 4p 与 ED Fig 6i 为同一 DMSO 对照组跨面板合法共用（良性）。"
+    },
+    {
+      "doi": "10.1038/s42255-023-00826-7",
+      "journal": "Nature Metabolism (2023)",
+      "flag": "1 cell comment",
+      "clearance_reason": "核实批注内容为作者 Min-Dian Li 记录的 RAIN 节律基因筛选 q-value 阈值说明（完全良性）。"
+    },
+    {
+      "doi": "10.1038/s41467-026-74962-5",
+      "journal": "Nature Communications (2026)",
+      "flag": "9 linear hits in Fig4",
+      "clearance_reason": "核实为同一列纵向堆叠 Fig4F (0.2–1.3) 与 Fig4G (78–190) 导致的单点高杠杆 Pearson r 伪相关（良性）。"
+    },
+    {
+      "doi": "10.1038/s41590-024-02059-6 & s41589-023-01497-x",
+      "journal": "Nat Immunol / Nat Chem Biol",
+      "flag": "Linear p.adjust vs qvalue",
+      "clearance_reason": "核实为 Storey qvalue = π₀ × BH p.adjust 的数学定义关系（良性）。"
+    }
+  ]
+}

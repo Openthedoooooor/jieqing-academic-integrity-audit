@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>论文数据完整性审查项目（第一阶段）—— 造假图谱、多模态检测技术与项目总体规划</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #263348;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: #0b1222;
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+    }
+    nav h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 14px 0;
+    }
+    nav a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      transition: all 0.15s;
+    }
+    nav a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .meta-box {
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    main {
+      padding: 36px 46px 80px;
+      max-width: 1280px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #172554 0%, #1e293b 55%, #1e1b4b 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 34px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .b-blue { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+    .b-green { background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.35); }
+    .b-amber { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.35); }
+    .b-red { background: rgba(248,113,113,0.16); color: var(--red); border: 1px solid rgba(248,113,113,0.35); }
+    .b-purple { background: rgba(192,132,252,0.16); color: var(--purple); border: 1px solid rgba(192,132,252,0.35); }
+    header.hero h1 {
+      margin: 12px 0 8px;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    header.hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 22px 0 30px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 22px; font-weight: 700; margin: 4px 0; color: var(--accent); }
+    .kpi .sub { font-size: 12px; color: #cbd5e1; }
+    section {
+      margin-bottom: 38px;
+      scroll-margin-top: 20px;
+    }
+    section h2 {
+      font-size: 20px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    section h3 {
+      font-size: 16px;
+      color: var(--accent);
+      margin: 20px 0 10px;
+    }
+    .callout {
+      background: rgba(56,189,248,0.08);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+    .callout.warn {
+      background: rgba(251,191,36,0.09);
+      border-left-color: var(--amber);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h4 { margin: 0 0 8px; font-size: 15.5px; color: #fff; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
+    .card li { margin-bottom: 5px; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .filter-bar input { min-width: 260px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    thead th {
+      background: #162033;
+      color: #f8fafc;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #dbe4f0;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(56,189,248,0.05); }
+    code {
+      background: #0b1222;
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .phase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .phase.p1 { border-top-color: var(--green); }
+    .phase.p2 { border-top-color: var(--accent); }
+    .phase.p3 { border-top-color: var(--amber); }
+    .phase.p4 { border-top-color: var(--purple); }
+    .phase h4 { margin: 4px 0 8px; font-size: 15px; }
+    .phase p, .phase li { font-size: 13px; color: #cbd5e1; }
+    .phase ul { padding-left: 16px; margin: 6px 0 0; }
+    .decision-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .decision {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .decision strong { color: #fff; }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; height: auto; }
+      .kpi-grid, .card-grid, .roadmap { grid-template-columns: 1fr; }
+      main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <h2>项目导航</h2>
+    <a href="#summary">一、执行摘要与定位</a>
+    <a href="#infra">二、本地与 R1/R2 实测环境</a>
+    <a href="#platforms">三、全球打假平台与数据源</a>
+    <a href="#matrix">四、六大模态造假与技术矩阵</a>
+    <a href="#benchmarks">五、第三阶段标杆复现库</a>
+    <a href="#roadmap">六、四阶段路线图与证据分级</a>
+    <a href="#decisions">七、待确认的 5 项决策</a>
+    <div class="meta-box">
+      <div><strong>报告编号：</strong>PHASE1-RPT-001</div>
+      <div><strong>编制日期：</strong>2026-12-15</div>
+      <div><strong>状态：</strong>第一阶段已完成</div>
+      <div><strong>核心原则：</strong>实测不编造 · 客观取证 · 人工复核闭环</div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="summary">
+      <div>
+        <span class="badge b-green">Phase 1 完成</span>
+        <span class="badge b-blue">多模态学术数据取证</span>
+        <span class="badge b-purple">本地 GPU + R1/R2 协同架构</span>
+      </div>
+      <h1>论文数据完整性审查项目：造假手法全景图谱与多模态检测技术规划</h1>
+      <p>面向既往已发表论文（图像、PDF 矢量图谱、Source Data 补充表格、统计数值、核酸引物与细胞系、高通量测序与多组学、文本与引文）的系统化取证技术蓝图与实施路线。</p>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">覆盖审查模态</div>
+        <div class="val">6 大模态</div>
+        <div class="sub">图像 / 矢量谱图 / Excel统计 / 核酸试剂 / 测序组学 / 文本引文</div>
+      </div>
+      <div class="kpi">
+        <div class="label">本地深度学习算力</div>
+        <div class="val">RTX 5060</div>
+        <div class="sub">8 GB VRAM · i7-14700 (28T) · 32 GB RAM</div>
+      </div>
+      <div class="kpi">
+        <div class="label">R1 + R2 集群总算力</div>
+        <div class="val">152 线程 / 753G</div>
+        <div class="sub">R1: 48T/250G/11T(含BLAST+NGSCheckMate) · R2: 104T/503G/7T+</div>
+      </div>
+      <div class="kpi">
+        <div class="label">风控与验收底线</div>
+        <div class="val">L1 / L2 / L3</div>
+        <div class="sub">客观技术异常分级 · 阳性+阴性基准复现 · 双人人工复核</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>核心方法论边界：</strong>自动化系统仅输出<strong>可独立复现的客观技术异常与数据不一致</strong>（如像素级几何匹配、高频噪声残差相关性、Excel 恒定偏移复制、引物 BLAST 靶向错配、测序基因型同源），<strong>绝不以算法得分直接替代对“主观造假意图”的定性</strong>。所有拟采信发现必须通过 Phase 3 低误报基准校验及人工双人独立复核。
+    </div>
+
+    <section id="infra">
+      <h2>二、本地与 R1/R2 实测算力环境盘点</h2>
+      <p style="color:var(--muted);font-size:14px;">以下硬件、系统与软件清单均经终端只读命令实测核验（严禁编造），直接决定 Phase 2 各取证模块的部署落点。</p>
+      <div class="card-grid">
+        <div class="card">
+          <span class="badge b-green">深度学习图像主节点</span>
+          <h4 style="margin-top:8px;">本地工作站（Windows）</h4>
+          <ul>
+            <li><strong>CPU：</strong>Intel Core i7-14700（20核 / 28线程）</li>
+            <li><strong>内存：</strong>32 GB（实测 ~31.7 GiB）</li>
+            <li><strong>GPU：</strong><strong>NVIDIA GeForce RTX 5060（8151 MiB）</strong></li>
+            <li><strong>软件：</strong>Python 3.11.9</li>
+            <li><strong>磁盘余量：</strong>C: 68.0G · D: 80.9G · E: 377.9G</li>
+            <li><strong>承担任务：</strong>DINOv2 特征提取、SuperPoint+LightGlue 精排、TruFor 篡改定位、DocLayout-YOLO 切图、可视化复核界面</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-blue">BLAST / 基因型 / Docker 节点</span>
+          <h4 style="margin-top:8px;">R1 服务器（端口 <R1_PORT> · 实测 hostname <code>Lu-1</code>）</h4>
+          <ul>
+            <li><strong>OS：</strong>CentOS Linux 7 (Core)（※文档原注名与实测不同）</li>
+            <li><strong>算力：</strong>48 线程 / 250 GiB RAM（237G 可用）/ 无 GPU</li>
+            <li><strong>推荐大盘：</strong><code>/home/auditor/data4</code>（<strong>11 TB 可用</strong>）</li>
+            <li><strong>已预装利器：</strong><strong><code>/biotools/blast</code></strong>、<strong><code>/biotools/NGSCheckMate</code></strong>、<code>sratoolkit.2.9.6</code>、<code>docker</code>、<code>seqkit</code>、<code>star</code>、<code>R4</code>、<code>aspera-cli</code></li>
+            <li><strong>承担任务：</strong>Seek &amp; Blastn 引物本地库核验、NGSCheckMate 基因型同源/样本互换鉴定、Docker 容器化开源取证工具</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-purple">超大规模并发与大内存主节点</span>
+          <h4 style="margin-top:8px;">R2 服务器（端口 <R2_PORT> · <code><REMOTE_SRV></code>）</h4>
+          <ul>
+            <li><strong>OS：</strong>CentOS Linux 8 (8.5)</li>
+            <li><strong>算力：</strong><strong>104 线程 / 503 GiB RAM（496G 可用）</strong>/ 无 GPU</li>
+            <li><strong>推荐大盘：</strong><code>/home/auditor/10T3</code>（<strong>7.0 TB 可用</strong>，另 <code>sanyuan20T1</code> 4.8T）</li>
+            <li><strong>已预装利器：</strong><code>/opt/miniconda3</code> (Py3.13)、<strong><code>sratoolkit.3.2.1</code></strong>、<code>RNAseq</code>/<code>fastp</code>/<code>rnaseq_de</code>/<code>epigenomics</code>/<code>gwas</code> 等环境（无 Docker）</li>
+            <li><strong>承担任务：</strong>批量文献与 Source Data 采集、超大内存 FAISS 跨文检索、批量 PDF 矢量与 Excel 解析、SRA 抽样与 <code>sourmash</code> k-mer 查重</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px;">
+        <strong>隧道稳定性提示：</strong>R1 与 R2 均经 frp 隧道连接，偶发 SSH 断连（<code>exit 255</code>）。全部批量任务必须采用 <code>nohup setsid &lt;cmd&gt; &gt; log 2&gt;&amp;1 &lt; /dev/null &amp; disown</code> 后台运行并实现任务级断点续传；严禁向 <code>/home</code> 写入大文件。
+      </div>
+    </section>
+
+    <section id="platforms">
+      <h2>三、全球主流打假平台与开放数据源图谱</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">平台 / 数据源</th>
+            <th style="width:16%;">类型</th>
+            <th style="width:34%;">核心覆盖问题与情报价值</th>
+            <th style="width:30%;">程序化接入与本项目用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PubPeer</strong></td>
+            <td>后发表同行评议社区</td>
+            <td>生物医学图像重复、流式散点雷同、Excel 数值偏移、XRD 噪声复制、测序样本复用的全球首发主阵地</td>
+            <td>提取公开已确证案例构建 Phase 3 基准库；交叉检索目标论文是否已有社区存疑记录</td>
+          </tr>
+          <tr>
+            <td><strong>Retraction Watch DB</strong></td>
+            <td>权威撤稿数据库（Crossref 托管）</td>
+            <td>收录超 70,000 条撤稿记录，细致标注撤稿原因（图像重复、论文工厂、数据伪造、虚假审稿等）</td>
+            <td>通过 <strong>Crossref REST API / 官方全量 CSV</strong> 免费离线挂载，自动核查撤稿引用与历史前科</td>
+          </tr>
+          <tr>
+            <td><strong>For Better Science</strong></td>
+            <td>独立深度调查媒体</td>
+            <td>深度拆解顶级院校/院长/院士级实验室系统性问题、光谱矢量造假与跨国论文工厂网络</td>
+            <td>提炼高阶、隐蔽性造假手法（如矢量图伪造、跨文图片库复用）转化为检测规则</td>
+          </tr>
+          <tr>
+            <td><strong>Problematic Paper Screener</strong></td>
+            <td>自动化筛查平台</td>
+            <td>聚焦“扭曲短语（Tortured Phrases）”、引物错误（Seek &amp; Blastn）、误认细胞系、AI 残留文本</td>
+            <td>复用开源扭曲短语词库（如 <code>torturedcheck</code>）及 <code>Seek &amp; Blastn</code> 方法论</td>
+          </tr>
+          <tr>
+            <td><strong>Science Integrity Digest</strong></td>
+            <td>Elisabeth Bik 图像取证库</td>
+            <td>创立 <em>mBio</em> (2016) 三级图像重复分类法（20,621 篇中发现 782 篇/3.8% 图像重复）</td>
+            <td>作为图像取证分级体系与公开基准测试样本来源</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAlex / PMC OA / Europe PMC / BioC</strong></td>
+            <td>开放学术基础设施</td>
+            <td>作者-机构关系、撤稿状态、开放全文 PDF/XML 及 <strong>官方补充材料 / Source Data Excel</strong></td>
+            <td>通过 OpenAlex API/S3、PMC OA AWS S3、NCBI BioC Supplementary API 合法合规批量获取</td>
+          </tr>
+          <tr>
+            <td><strong>ICLAC / Cellosaurus</strong></td>
+            <td>细胞系认证登记库</td>
+            <td>维护国际公认误认/交叉污染细胞系清单（国内多类高频误认系均在列）</td>
+            <td>本地下载官方 CSV/Excel 表实现毫秒级全文自动核查</td>
+          </tr>
+          <tr>
+            <td><strong>NSFC / 科技部通报</strong></td>
+            <td>国内官方诚信公告</td>
+            <td>披露买卖论文、第三方代写代投、篡改图片/编造实验数据的国内高发模式</td>
+            <td>补充本土化高危特征（如特定第三方模板特征、高频涉事流程）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="matrix">
+      <h2>四、六大模态造假/违规手法与成熟开源检测技术矩阵</h2>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="输入关键词过滤（如 WB、Excel、XRD、BLAST、流式、测序、AI）..." />
+        <select id="modalityFilter">
+          <option value="ALL">全部模态</option>
+          <option value="图像">模态一：图像与实验照片</option>
+          <option value="矢量">模态二：PDF 矢量图谱与统计图</option>
+          <option value="表格统计">模态三：Source Data Excel 与统计数值</option>
+          <option value="核酸试剂">模态四：核酸序列、试剂与细胞系</option>
+          <option value="测序组学">模态五：高通量测序与多组学</option>
+          <option value="文本引文">模态六：文本、引文与论文工厂</option>
+        </select>
+        <select id="levelFilter">
+          <option value="ALL">全部证据强度</option>
+          <option value="L1">L1 高确定性硬伤</option>
+          <option value="L2">L2 中高可疑需查原始数据</option>
+          <option value="L3">L3 风险预警与初筛排序</option>
+        </select>
+      </div>
+
+      <table id="techTable">
+        <thead>
+          <tr>
+            <th style="width:13%;">模态 / 细分类型</th>
+            <th style="width:27%;">典型造假 / 数据违规手法</th>
+            <th style="width:32%;">成熟开源检测技术与工具栈</th>
+            <th style="width:12%;">推荐部署</th>
+            <th style="width:16%;">证据等级与防误报要点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-modality="图像" data-level="L1">
+            <td><strong>图像</strong><br>Western Blot / 电泳胶图</td>
+            <td>条带整排或单条带跨图/跨文复用；水平/垂直翻转、180°旋转伪装；无标识切胶拼接；背景“魔棒”涂抹擦除杂带（漂浮条带）；与补充材料全膜不符</td>
+            <td><code>PyMuPDF</code> 无损提图 + <code>DocLayout-YOLO</code> 子图切分；<strong><code>SuperPoint + LightGlue</code></strong> + <code>RootSIFT + RANSAC</code>（含翻转/旋转全覆盖）；<strong><code>RSIIL</code></strong> (CSTD 锐利拼接线检测)；<strong><code>TruFor</code></strong> (<code>Noiseprint++</code> 涂抹/克隆定位与可靠性图)；极端色阶假彩拉伸辅助核验</td>
+            <td>本地 RTX 5060 + R2 索引</td>
+            <td><span class="badge b-red">L1 / L2</span><br>WB 纹理稀疏，须结合背景噪点相关性与 TruFor 可靠性掩码降误报</td>
+          </tr>
+          <tr data-modality="图像" data-level="L1">
+            <td><strong>图像</strong><br>显微 / 病理 / 细胞 / 肿瘤照片</td>
+            <td>HE/IHC/免疫荧光/划痕/Transwell/克隆形成/裸鼠照片出现视野局部重叠（FOV overlap）、旋转镜像复用；免疫荧光<strong>单通道复用</strong>（仅 DAPI 相同）；图内局部细胞/菌落克隆</td>
+            <td><strong><code>DINOv2</code> + <code>FAISS</code></strong> 跨论文/跨作者全局粗排；<strong>RGB 分通道拆解比对</strong>；<code>SuperPoint + LightGlue</code> 单应矩阵精排验证；DINOv2 Dense Patch 自相似矩阵（Recod.ai 思路）+ <code>TruFor</code> 抓图内 Copy-Move</td>
+            <td>本地 RTX 5060 + R2 建库</td>
+            <td><span class="badge b-red">L1</span><br>须要求仿射/刚体变换一致且重叠区高分辨率像素 NCC 达标</td>
+          </tr>
+          <tr data-modality="图像" data-level="L1">
+            <td><strong>图像</strong><br>流式细胞术（FACS）</td>
+            <td>不同组散点图孤立离群噪点与密度轮廓重合；局部点云克隆；四象限百分比之和偏离 100% 或显著违背圈门统计；篡改 <code>.fcs</code> 原始文件</td>
+            <td>自动裁剪去除坐标轴/刻度线/象限十字线后比对纯点云密度与孤立点坐标；OCR 提取象限数值做算术核验；<code>fcsparser</code> / <code>FlowKit</code> 审计 <code>.fcs</code> 文件头时间戳与事件矩阵哈希</td>
+            <td>本地 / R2</td>
+            <td><span class="badge b-red">L1</span><br><strong>关键：必须先去坐标框线</strong>，避免仪器固定模板导致的误报</td>
+          </tr>
+          <tr data-modality="图像" data-level="L1">
+            <td><strong>图像</strong><br>电镜与材料形貌（TEM / SEM / HR-TEM）</td>
+            <td>不同材料配方复用同一电镜视野（裁剪/旋转）；局部纳米颗粒克隆制造单分散假象；HR-TEM 晶格条纹拼贴或 FFT 伪造；比例尺篡改</td>
+            <td><code>DINOv2</code> + <code>LightGlue</code> + <code>TruFor</code>；多尺度 PatchMatch / DINOv2 自相似热力图抓颗粒克隆；2D FFT 频谱周期性伪影检验</td>
+            <td>本地 RTX 5060</td>
+            <td><span class="badge b-red">L1</span><br>HR-TEM 晶格具天然周期性，须重点核查非周期性背景噪点同步重复</td>
+          </tr>
+          <tr data-modality="矢量" data-level="L1">
+            <td><strong>矢量图谱</strong><br>XRD / FTIR / Raman / XPS / NMR / CV 曲线</td>
+            <td>不同样品曲线共享完全一致的高频随机噪声毛刺（平移/拉伸复用）；人工样条画峰或异常死平基线；局部镜面对称噪声；跨文换标签复用谱图</td>
+            <td><strong><code>PyMuPDF</code> / <code>pdfplumber</code> 直接抽取 PDF 矢量路径精确 <code>(x,y)</code> 坐标</strong>；Savitzky-Golay 滤波剥离峰形提取<strong>高频噪声残差</strong>；滑动窗口 NCC 与线性变换（<code>y2 = a*y1 + b</code>）互相关检测</td>
+            <td>R2 批量 + 本地复核</td>
+            <td><span class="badge b-red">L1 铁证</span><br>物理随机噪声不可重复，残差高相关极难自然发生（需排除仪器共模扣背底）</td>
+          </tr>
+          <tr data-modality="矢量" data-level="L1">
+            <td><strong>矢量图谱</strong><br>散点图 / 柱状图 / KM 生存曲线 / UMAP</td>
+            <td>不同实验组散点矢量坐标重合或整体平移；叠加散点计算的均值/SD 与柱高/误差棒矛盾；KM 生存曲线删失刻度与 Number-at-Risk 表算术冲突</td>
+            <td><code>PyMuPDF</code> 解析矢量标记点坐标与误差棒端点；组间点云坐标集平移不变匹配；反算 Mean/SD 验证误差棒；KM 台阶与风险表递减算术校验</td>
+            <td>R2 / 本地</td>
+            <td><span class="badge b-red">L1 / L2</span><br>须 OCR 校准对数轴与线性轴刻度映射</td>
+          </tr>
+          <tr data-modality="表格统计" data-level="L1">
+            <td><strong>表格统计</strong><br>Source Data Excel / 补充附表</td>
+            <td>跨组复制连续浮点数值块（≥4 连续值）；<strong>系统性恒定偏移复制（如整体 +0.2 / +0.3）或线性变换复制</strong>；公式与缓存值矛盾；隐藏 Sheet/行列残留真数据；XML 作者与时间戳穿帮</td>
+            <td><code>openpyxl</code> + <strong>原生 ZIP/XML 解析保留 15 位浮点精度</strong>与 <code>docProps/core.xml</code>；三层查重：精确滑动窗 + <strong>一阶差分查重（专杀 +c 偏移）</strong> + 标准化线性查重；重算统计量比对正文星号</td>
+            <td>R2 批量扫描</td>
+            <td><span class="badge b-red">L1 铁证</span><br>须排除时间轴、浓度梯度、整数索引及归一化参考列（全 1.0）</td>
+          </tr>
+          <tr data-modality="表格统计" data-level="L2">
+            <td><strong>表格统计</strong><br>正文统计表 / RCT 基线表 / P 值</td>
+            <td>均值或标准差与样本量颗粒度数学矛盾；报告的 <code>t/F/χ²</code> 统计量与 p 值不符；RCT 基线表各组均值方差异常均匀；人工造数的末位数字偏好与恒定 CV%</td>
+            <td>R <strong><code>scrutiny</code></strong> 包（GRIM / GRIMMER / DEBIT / 重复审计）；<strong>SPRITE</strong> 分布重构；<strong><code>statcheck</code></strong> 重算 p 值；<strong>Carlisle-Stouffer-Fisher</strong> RCT 基线检验；末位数字 χ² 检验与 Benford 检验</td>
+            <td>R1 (R4) / R2</td>
+            <td><span class="badge b-amber">L2 / L3</span><br>须严格验证量表整型前提与四舍五入容差，GRIM/statcheck 确切冲突置信度高</td>
+          </tr>
+          <tr data-modality="核酸试剂" data-level="L1">
+            <td><strong>核酸试剂</strong><br>引物 / siRNA / shRNA / sgRNA / 探针</td>
+            <td>声称靶向基因 A 实测靶向基因 B 或无靶标；物种错配；阴性对照实际靶向人类关键基因；正反向引物无法扩增；跨课题组共用同一条错误序列</td>
+            <td>复刻 <strong>Seek &amp; Blastn</strong>：正则 + 上下文提取全文/附表序列；直接调用 <strong>R1 预装 <code>/biotools/blast/bin/blastn</code></strong>（<code>-task blastn-short</code>）比对本地 RefSeq/GRCh38/GRCm39 库 + 电子 PCR；跨文引物指纹库</td>
+            <td><strong>R1 服务器</strong></td>
+            <td><span class="badge b-red">L1 硬伤</span><br>误报极低，需维护 HGNC/MGI 历史基因别名映射表避免别名误判</td>
+          </tr>
+          <tr data-modality="核酸试剂" data-level="L3">
+            <td><strong>核酸试剂</strong><br>细胞系与抗体/试剂货号</td>
+            <td>使用已被证实交叉污染/误认的细胞系（如 BEL-7402、SMMC-7721、BGC-823、MGC-803、SGC-7901、L-02 等）仍按原组织立论；虚构抗体货号</td>
+            <td>内置最新 <strong>ICLAC 误认细胞系表</strong> + Cellosaurus 毫秒级扫描；RRID / Antibody Registry 公开接口核验货号与靶标</td>
+            <td>R2 / 本地</td>
+            <td><span class="badge b-amber">L2 / L3</span><br>需检查正文是否已说明细胞系背景；停产老货号需人工确认</td>
+          </tr>
+          <tr data-modality="测序组学" data-level="L1">
+            <td><strong>测序组学</strong><br>FASTQ / BAM 跨样本复用与基因型互换</td>
+            <td>同一 FASTQ 换名跨论文/跨实验组复用；声称不同独立患者/细胞系实为同一遗传个体；肿瘤-癌旁错配；截取公共 SRA 冒充自测</td>
+            <td><code>sratoolkit 3.2.1</code>（R2）先抽样前 10 万 reads 快筛；<strong><code>sourmash</code></strong> MinHash k-mer 毫秒级跨库查重；直接调用 <strong>R1 预装 <code>NGSCheckMate</code></strong> + 部署 <strong><code>Somalier</code></strong> 基因型指纹鉴定；<code>seqkit</code> Read ID 交集检验</td>
+            <td><strong>R1 + R2 协同</strong></td>
+            <td><span class="badge b-red">L1 铁证</span><br>抽样快筛省流量省硬盘，命中高度同源后再拉全量深度确证</td>
+          </tr>
+          <tr data-modality="测序组学" data-level="L1">
+            <td><strong>测序组学</strong><br>FASTQ Header / 物种 / 性别 / 表达矩阵</td>
+            <td>宣称不同年份/医院队列的测序读段共享同一测序仪/Flowcell/Lane；小鼠实验测出人源读段；临床性别与 <code>XIST</code>/Y 基因表达相反；表达矩阵非整数、列相关性 r &gt; 0.9995 或 TCGA 样本数造假</td>
+            <td>FASTQ <code>@</code> Header 仪器指纹聚类；<code>Kraken2</code> / <code>FastQ Screen</code> 物种与支原体检测；<code>XIST</code> + Y 基因性别推断；Count/TPM 矩阵查重与偏移扫描；官方 TCGA 真实样本数对照表 + <code>rnaseq_de</code> 复现核验</td>
+            <td><strong>R2 服务器</strong></td>
+            <td><span class="badge b-red">L1 / L2</span><br>区分合法混池建库（Multiplex）与跨年/跨院矛盾；注意肿瘤 LOY（Y 染色体丢失）</td>
+          </tr>
+          <tr data-modality="测序组学" data-level="L2">
+            <td><strong>测序组学</strong><br>GEO / SRA / GSA / PRIDE 登录号与质谱原始数据</td>
+            <td>登录号不存在/404/长期私有不可访问；库中样本数、物种、平台与正文不符；蛋白质组 <code>.raw</code>/<code>.mzML</code> MD5 或扫描谱图数重复</td>
+            <td>NCBI E-utilities / ENA / GEOparse / GSA / PRIDE API 自动化元数据核对；<code>.mzML</code> 元数据与 TIC 曲线相关性脚本</td>
+            <td>R2 服务器</td>
+            <td><span class="badge b-amber">L2</span><br>适合作为含组学论文的零成本前置必检项</td>
+          </tr>
+          <tr data-modality="文本引文" data-level="L1">
+            <td><strong>文本引文</strong><br>AI 残留提示词与幻觉虚假引文</td>
+            <td>正文残留 LLM 对话片段（如 <em>"Certainly, here is..."</em>、<em>"Regenerate response"</em>）；参考文献 DOI 不存在或作者/标题/期刊由大模型幻觉捏造</td>
+            <td>规则引擎扫描 AI 残留词；解析全部参考文献批量调用 <strong>Crossref + OpenAlex + PubMed API</strong> 核验 DOI、标题相似度、作者与年份</td>
+            <td>R2 服务器</td>
+            <td><span class="badge b-red">L1 硬伤</span><br><strong>严禁仅凭“AI 写作风格分”定性</strong>，仅采信残留提示词与客观不存在的幻觉引文</td>
+          </tr>
+          <tr data-modality="文本引文" data-level="L3">
+            <td><strong>文本引文</strong><br>扭曲短语、已撤稿引用与作者网络画像</td>
+            <td>论文工厂机翻留下的“扭曲短语”；核心论据大量引用已撤稿文献；异常高产、跨领域突兀跳变、与高危撤稿群频繁合著、非机构邮箱</td>
+            <td><strong>PPS 扭曲短语词表</strong>正则引擎；离线挂载 <strong>Crossref Retraction Watch 撤稿库</strong>；基于 <strong>OpenAlex</strong> 构建作者-机构-引文异常画像</td>
+            <td>R2 服务器</td>
+            <td><span class="badge b-purple">L3 初筛雷达</span><br>用于全量论文队列的优先级排序（Triage），引导 GPU 与测序深度算力投入</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="benchmarks">
+      <h2>五、第三阶段（Phase 3）标杆复现案例库规划</h2>
+      <p style="color:var(--muted);font-size:14px;">在启动任何“新发现”之前，所有模块必须通过“公开阳性标杆库（测 Recall 召回率）+ 规范阴性对照组（测 FPR 误报率）”的双盲基准验收。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">基准维度</th>
+            <th style="width:34%;">公开经典标杆数据源 / 案件</th>
+            <th style="width:24%;">检验的核心异常形态</th>
+            <th style="width:24%;">量化验收标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 图像重复与篡改</strong></td>
+            <td>① <strong>RSIID</strong> 开源数据集（Zenodo <code>15095089</code>）；② Elisabeth Bik <em>mBio</em> (2016) Cat I/II/III 样本；③ Sylvain Lesné (2006 <em>Nature</em>)、Dana-Farber (2024) 及公开已撤稿 WB/显微案例</td>
+            <td>WB 翻转/拼接/抹除、显微视野重叠、图内克隆、跨篇复用</td>
+            <td>明确检出并精准红框定位；阴性规范论文对照组 FPR 受控</td>
+          </tr>
+          <tr>
+            <td><strong>2. 流式细胞术</strong></td>
+            <td>PubPeer 已公开确证/已撤稿的流式散点图复用与象限算术异常论文（10–15 篇）</td>
+            <td>散点孤立点重合、象限点云克隆、四象限百分比矛盾</td>
+            <td>去框线后准确命中复用对，不因同款仪器坐标轴误报</td>
+          </tr>
+          <tr>
+            <td><strong>3. PDF 矢量光谱</strong></td>
+            <td>Maarten van Kampen 等在 PubPeer / For Better Science 披露的 XRD/FTIR/Raman 光谱噪声重复撤稿案例</td>
+            <td>矢量坐标提取、高频噪声残差高相关、曲线平移缩放复用</td>
+            <td>自动输出噪声残差 <code>r</code> 值及对齐叠加可视化验证图</td>
+          </tr>
+          <tr>
+            <td><strong>4. Source Data Excel</strong></td>
+            <td><strong>2025 年 4 月 <em>Nature</em> (Histone H1 deamidation...)</strong> 公开 Source Data 案例（Nicholas Brown 等披露）及其他已撤稿附表</td>
+            <td>≥4 连续数值块重复、<strong><code>+0.2/+0.3</code> 恒定偏移复制</strong>、线性变换</td>
+            <td>一阶差分查重精确复现已曝光重复对与单元格坐标清单</td>
+          </tr>
+          <tr>
+            <td><strong>5. 引物与细胞系</strong></td>
+            <td>Jennifer Byrne &amp; Cyril Labbé (Seek &amp; Blastn) 公开错误引物清单 + ICLAC 误认系案例</td>
+            <td>基因靶向错误、物种不符、阴性对照靶向人类基因、HeLa 误认</td>
+            <td>R1 本地 <code>blastn</code> 自动 100% 复现错误靶点识别</td>
+          </tr>
+          <tr>
+            <td><strong>6. 测序与文本引文</strong></td>
+            <td>PubPeer 公开 SRA/GEO 复用案例（含合成同源对照测试）；PPS 公开扭曲短语与 2025–2026 幻觉引文案例</td>
+            <td>FASTQ <code>sourmash</code>/<code>NGSCheckMate</code> 同源命中、扭曲短语、虚假 DOI</td>
+            <td>抽样 10 万 reads 秒级检出同源；准确标出无效 DOI 与撤稿引用</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="roadmap">
+      <h2>六、四阶段实施路线图与分级复核机制</h2>
+      <div class="roadmap">
+        <div class="phase p1">
+          <span class="badge b-green">Phase 1 · 已完成</span>
+          <h4>图谱调研与架构设计</h4>
+          <ul>
+            <li>盘点本地 RTX 5060 + R1 + R2 实测环境</li>
+            <li>梳理 6 大模态造假手法与成熟开源技术栈</li>
+            <li>制定证据分级标准与标杆复现库清单</li>
+          </ul>
+        </div>
+        <div class="phase p2">
+          <span class="badge b-blue">Phase 2 · 工具落地</span>
+          <h4>五大引擎模块化实现</h4>
+          <ul>
+            <li><strong>模块 A (R2)</strong>：公开文献/附表采集与作者消歧</li>
+            <li><strong>模块 B (本地+R2)</strong>：图像切分+DINOv2+LightGlue+TruFor</li>
+            <li><strong>模块 C (R2+R1)</strong>：矢量光谱 + Excel 偏移 + 统计引擎</li>
+            <li><strong>模块 D (R1+R2)</strong>：Seek&amp;Blastn + ICLAC + 幻觉引文</li>
+            <li><strong>模块 E (R1+R2)</strong>：NGSCheckMate + Somalier + sourmash</li>
+          </ul>
+        </div>
+        <div class="phase p3">
+          <span class="badge b-amber">Phase 3 · 标杆复现</span>
+          <h4>案例复现与误报校准</h4>
+          <ul>
+            <li>逐模态复现经典已曝光公开打假案例</li>
+            <li>引入规范顶刊论文作为阴性对照组</li>
+            <li>量化 Recall / Precision / FPR 并锁定告警阈值</li>
+          </ul>
+        </div>
+        <div class="phase p4">
+          <span class="badge b-purple">Phase 4 · 批量新发现</span>
+          <h4>分层筛查与复核闭环</h4>
+          <ul>
+            <li><strong>L3 快筛层</strong>：全量元信息/引文/Excel/登录号扫描</li>
+            <li><strong>深度层</strong>：同通讯作者/课题组跨年份全量图像与测序跨篇查重</li>
+            <li><strong>复核层</strong>：生成 L1/L2 可视化证据包 → 人工双人独立复核</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>目标学术队列构建的 4 项工程与合规原则</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>1. 跨年份/跨论文“课题组库”查重</h4>
+          <p style="font-size:13.5px;color:#cbd5e1;margin:0;">资深通讯作者与大型实验室最常暴露的问题并非单篇内误贴，而是<strong>不同年份、不同学生论文间的跨篇复用</strong>（一图多用、共用旧测序样本）。以通讯作者/课题组为单位建库检索，命中价值远高于单篇孤立扫描。</p>
+        </div>
+        <div class="card">
+          <h4>2. 严格中文姓名消歧</h4>
+          <p style="font-size:13.5px;color:#cbd5e1;margin:0;">中文学者拼音重名极高，必须联合 <strong>ORCID + OpenAlex Author ID + 机构 ROR ID + 通讯邮箱 + 学科方向</strong> 做多因子消歧，严防将重名学者的论文错误归入目标专家名下。</p>
+        </div>
+        <div class="card">
+          <h4>3. 公开合法源与可复现审计链</h4>
+          <p style="font-size:13.5px;color:#cbd5e1;margin:0;">所有数据均取自公开学术数据库与开放获取通道；每条异常输出必须固化代码版本、随机种子、页码/单元格坐标与原始数据链接，做到<strong>任何第三方皆可独立复现核实</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <h2>七、进入 Phase 2 前待您确认的 5 项决策</h2>
+      <div class="decision-list">
+        <div class="decision">
+          <strong>决策 1 — 协同执行模式（衔接 <code>chief_data_analyst_skill.md</code>）：</strong>
+          您希望我严格按工作区 <code>chief_data_analyst_skill.md</code> 规范，为 Phase 2 的 5 个模块输出各自的 <code>skill.md</code>、<code>task.md</code> 与独立窗口 Prompt 由您分发执行；还是由我在当前会话直接统筹编写代码并在本地与 R1/R2 落地推进？
+        </div>
+        <div class="decision">
+          <strong>决策 2 — Phase 2 首批优先落地模块：</strong>
+          建议分两批快速见效——<strong>第一批</strong>先落地“硬证据最强”的 ① 图像取证引擎（本地 RTX 5060）+ ② Source Data Excel 偏移查重 &amp; PDF 矢量光谱查重（R2）+ ③ 引物 BLAST &amp; 幻觉引文核查（R1/R2）；<strong>第二批</strong>再落地测序原始数据取证（R1/R2）与大规模文献采集管线。是否同意此优先级？
+        </div>
+        <div class="decision">
+          <strong>决策 3 — 主攻学科边界：</strong>
+          首批优先聚焦<strong>生物医学与临床医学</strong>（WB/显微/流式/引物/测序/Source Data），还是同时覆盖<strong>材料、化学与新能源</strong>（XRD/FTIR/XPS/TEM/SEM），或全学科通吃？
+        </div>
+        <div class="decision">
+          <strong>决策 4 — 论文全文与原始数据获取方式：</strong>
+          主要依托公开开放获取渠道（PMC OA、Europe PMC、arXiv/bioRxiv、Nature/Cell/Science 开放 Source Data、GEO/SRA/GSA），还是您另有本地已有 PDF 文献库 / 合法机构订阅下载通道？
+        </div>
+        <div class="decision">
+          <strong>决策 5 — 三端工程目录与独立环境授权：</strong>
+          是否确认在本地 <code>d:\coding\论文审查\</code>、R1 <code>/home/auditor/data4/paper_audit/</code>、R2 <code>/home/auditor/10T3/paper_audit/</code> 建立项目目录，并在 R1/R2 创建独立的 conda 环境（避免影响现有生信项目）？
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const modalityFilter = document.getElementById('modalityFilter');
+  const levelFilter = document.getElementById('levelFilter');
+  const rows = Array.from(document.querySelectorAll('#techTable tbody tr'));
+
+  function applyFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    const mod = modalityFilter.value;
+    const lvl = levelFilter.value;
+    rows.forEach(tr => {
+      const text = tr.innerText.toLowerCase();
+      const rowMod = tr.getAttribute('data-modality');
+      const rowLvl = tr.getAttribute('data-level');
+      const okQ = !q || text.includes(q);
+      const okM = mod === 'ALL' || rowMod === mod;
+      const okL = lvl === 'ALL' || rowLvl === lvl;
+      tr.style.display = (okQ && okM && okL) ? '' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  modalityFilter.addEventListener('change', applyFilter);
+  levelFilter.addEventListener('change', applyFilter);
+</script>
+</body>
+</html>

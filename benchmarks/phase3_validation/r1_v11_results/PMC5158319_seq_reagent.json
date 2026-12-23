@@ -1,0 +1,1875 @@
+{
+  "schema_version": "finding_schema.v1",
+  "generated_at": "2026-12-15T16:38:55.647704+00:00",
+  "paper_meta": {
+    "paper_id": "PMC5158319",
+    "doi": "10.1371/journal.pone.0167857",
+    "pmcid": "PMC5158319",
+    "pmid": null,
+    "paper_title": "",
+    "journal": "",
+    "year": null,
+    "corresponding_author": null,
+    "files_scanned": [
+      "/tmp/phase3_seq_bench/PMC5158319.txt"
+    ]
+  },
+  "summary": {
+    "corpus_species": "human",
+    "total_sequences": 11,
+    "valid_sequences": 11,
+    "total_primer_pairs": 4,
+    "valid_primer_pairs": 0,
+    "iclac_cell_line_hits": 2,
+    "total_findings": 6,
+    "l1_findings": 0,
+    "l2_findings": 6,
+    "l3_findings": 0
+  },
+  "timing": {
+    "human_blast_sec": 1.533,
+    "mouse_blast_sec": 1.478,
+    "total_blast_sec": 3.011,
+    "unique_sequences": 11,
+    "total_sequences": 11,
+    "threads": 8
+  },
+  "db_info": {
+    "db_dir": "/home/auditor/data4/paper_audit/blast_db",
+    "human_db": "/home/auditor/data4/paper_audit/blast_db/human_transcripts",
+    "mouse_db": "/home/auditor/data4/paper_audit/blast_db/mouse_transcripts",
+    "gene_alias_db": "/home/auditor/data4/paper_audit/blast_db/gene_aliases.sqlite",
+    "iclac_source": "Cross-Contaminations_v14_distribution.xlsx",
+    "fingerprint_db": "/home/auditor/data4/paper_audit/blast_db/primer_fingerprints.sqlite"
+  },
+  "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+  "findings": [
+    {
+      "finding_id": "SEQ-0ECA6C3BD073",
+      "paper_id": "PMC5158319",
+      "doi": "10.1371/journal.pone.0167857",
+      "pmcid": "PMC5158319",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `MGC-803`（文中写作 `MGC803`，共出现 7 次；登记号 ICLAC-00588，Table 1（无已知真实原始株））：常被误用作「Gastric carcinoma」，实际已被证实为 `Hybrid, HeLa / unknown`（Hybrid, cervical adenocarcinoma / unknown）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC5158319.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "MGC-803",
+        "matched_text": "MGC803",
+        "registration_id": "ICLAC-00588",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_5334",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Gastric carcinoma",
+        "contaminating_cell_line": "Hybrid, HeLa / unknown",
+        "actual_species": "Human",
+        "actual_cell_type": "Hybrid, cervical adenocarcinoma / unknown",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "28107433, 28851942, 37543987, 38079103",
+        "occurrence_count": 7,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "g to the IS. High expression of FBP1 was defined as detectable immunoreactions in the cytoplasm with IS≥4 [ 15 ]. Cell culture The human GC cell lines, AGS and MGC803 were originally obtained from the American Type Culture Collection (Manassas, VA, USA). The c",
+          "sequences were inserted into a pLKO.1 expression vector to produce pLKO.1-shFBP1. The shRNA target sequences for FBP1 was 5′-CGACCTGGTTATGAACATGTT-3′ . AGS and MGC803 cells were transfected with pCDH-FBP1 or the control vector. The MNK45 and SGC7901 were trans",
+          "al, χ 2 = 12.401, P &lt;0.001. FBP1 inhibits GC proliferation and invasion To evaluate the effect of FBP1 on GC cells, we ectopically expressed FBP1 in AGS and MGC803 cells, which have low endogenous FBP1 expression, and silenced FBP1 expression in MNK45 and S",
+          "liferation and growth. Transwell migration assay and Matrigel invasion assay showed that ectopic expression of FBP1 inhibited migration and invasion of AGS and MGC803 cells with statistically significant difference. Conversely, silencing FBP1 expression in MNK"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+      "created_at": "2026-12-15T16:38:55.647378+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-A4706401364F",
+      "paper_id": "PMC5158319",
+      "doi": "10.1371/journal.pone.0167857",
+      "pmcid": "PMC5158319",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `SGC-7901`（文中写作 `SGC7901`，共出现 4 次；登记号 ICLAC-00577，Table 1（无已知真实原始株））：常被误用作「Gastric carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC5158319.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "SGC-7901",
+        "matched_text": "SGC7901",
+        "registration_id": "ICLAC-00577",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_0520",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Gastric carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "26116706, 28107433, 28851942",
+        "occurrence_count": 4,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "The shRNA target sequences for FBP1 was 5′-CGACCTGGTTATGAACATGTT-3′ . AGS and MGC803 cells were transfected with pCDH-FBP1 or the control vector. The MNK45 and SGC7901 were transfected with shRNA-FBP1 or scramble sequence. The cells were selected using puromyc",
+          "f FBP1 on GC cells, we ectopically expressed FBP1 in AGS and MGC803 cells, which have low endogenous FBP1 expression, and silenced FBP1 expression in MNK45 and SGC7901 cells, which exhibis high endogenous FBP1 expression ( Fig 4A ). Western blot and qRT-PCR we",
+          "of FBP1 inhibited migration and invasion of AGS and MGC803 cells with statistically significant difference. Conversely, silencing FBP1 expression in MNK45 and SGC7901 cells had opposite effects ( Fig 4F and 4G ) ( P &lt;0.05). 10.1371/journal.pone.0167857.g004",
+          "ancer cells AGS and MGC803 were used to be transfected with pCDH-FBP1 or control (empty vector), and the endogenous high FBP1 expression cancer cells MNK45 and SGC7901 were used to be transfected with FBP1-shRNA or scramble control. Western blot (B) and qRT-PC"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+      "created_at": "2026-12-15T16:38:55.647378+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-372E640D1B40",
+      "paper_id": "PMC5158319",
+      "doi": "10.1371/journal.pone.0167857",
+      "pmcid": "PMC5158319",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.insilico_pcr:v1.0",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "summary_zh": "正/反向引物标签互换提示：在 `CDH1`（ENST00000422392.6）上可形成 201–201 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "figure_or_table": "PMC5158319.txt::prose::CDH1::human"
+      },
+      "technical_evidence": {
+        "pair_group": "PMC5158319.txt::prose::CDH1::human",
+        "claimed_gene": "CDH1",
+        "claimed_species": "human",
+        "forward_seq_id": "SEQ_0005",
+        "reverse_seq_id": "SEQ_0004",
+        "forward_seq": "AGGATGGTGTAAGCGATGGC",
+        "reverse_seq": "CGGGAATGCAGTTGAGGATC",
+        "verdict": "SWAPPED_FR_LABELS",
+        "species_checked": "human",
+        "amplicon_lengths": [
+          201
+        ],
+        "matched_transcripts": [
+          {
+            "transcript_id": "ENST00000422392.6",
+            "gene_symbol": "CDH1",
+            "biotype": "protein_coding",
+            "f_pos": [
+              978,
+              959
+            ],
+            "r_pos": [
+              778,
+              797
+            ],
+            "amplicon_bp": 201,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000261769.10",
+            "gene_symbol": "CDH1",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1038,
+              1019
+            ],
+            "r_pos": [
+              838,
+              857
+            ],
+            "amplicon_bp": 201,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000562836.5",
+            "gene_symbol": "CDH1",
+            "biotype": "protein_coding_CDS_not_defined",
+            "f_pos": [
+              985,
+              966
+            ],
+            "r_pos": [
+              785,
+              804
+            ],
+            "amplicon_bp": 201,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000566612.5",
+            "gene_symbol": "CDH1",
+            "biotype": "nonsense_mediated_decay",
+            "f_pos": [
+              1018,
+              999
+            ],
+            "r_pos": [
+              818,
+              837
+            ],
+            "amplicon_bp": 201,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000566510.5",
+            "gene_symbol": "CDH1",
+            "biotype": "nonsense_mediated_decay",
+            "f_pos": [
+              822,
+              803
+            ],
+            "r_pos": [
+              622,
+              641
+            ],
+            "amplicon_bp": 201,
+            "orientation": "swapped_convergent"
+          }
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+      "created_at": "2026-12-15T16:38:55.647378+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-6FA569F06B4C",
+      "paper_id": "PMC5158319",
+      "doi": "10.1371/journal.pone.0167857",
+      "pmcid": "PMC5158319",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.insilico_pcr:v1.0",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "summary_zh": "正/反向引物标签互换提示：在 `CDH2`（ENST00000676445.1）上可形成 152–152 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "figure_or_table": "PMC5158319.txt::prose::CDH2::human"
+      },
+      "technical_evidence": {
+        "pair_group": "PMC5158319.txt::prose::CDH2::human",
+        "claimed_gene": "CDH2",
+        "claimed_species": "human",
+        "forward_seq_id": "SEQ_0007",
+        "reverse_seq_id": "SEQ_0006",
+        "forward_seq": "TCAGTCATCACCTCCACCAT",
+        "reverse_seq": "TGTTTGACTATGAAGGCAGTGG",
+        "verdict": "SWAPPED_FR_LABELS",
+        "species_checked": "human",
+        "amplicon_lengths": [
+          152
+        ],
+        "matched_transcripts": [
+          {
+            "transcript_id": "ENST00000676445.1",
+            "gene_symbol": "CDH2",
+            "biotype": "protein_coding",
+            "f_pos": [
+              2745,
+              2726
+            ],
+            "r_pos": [
+              2594,
+              2615
+            ],
+            "amplicon_bp": 152,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000269141.8",
+            "gene_symbol": "CDH2",
+            "biotype": "protein_coding",
+            "f_pos": [
+              2829,
+              2810
+            ],
+            "r_pos": [
+              2678,
+              2699
+            ],
+            "amplicon_bp": 152,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000399380.7",
+            "gene_symbol": "CDH2",
+            "biotype": "protein_coding",
+            "f_pos": [
+              2665,
+              2646
+            ],
+            "r_pos": [
+              2514,
+              2535
+            ],
+            "amplicon_bp": 152,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000430882.6",
+            "gene_symbol": "CDH2",
+            "biotype": "protein_coding",
+            "f_pos": [
+              2911,
+              2892
+            ],
+            "r_pos": [
+              2760,
+              2781
+            ],
+            "amplicon_bp": 152,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000675708.1",
+            "gene_symbol": "CDH2",
+            "biotype": "nonsense_mediated_decay",
+            "f_pos": [
+              3471,
+              3452
+            ],
+            "r_pos": [
+              3320,
+              3341
+            ],
+            "amplicon_bp": 152,
+            "orientation": "swapped_convergent"
+          }
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+      "created_at": "2026-12-15T16:38:55.647378+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-47586D4B1429",
+      "paper_id": "PMC5158319",
+      "doi": "10.1371/journal.pone.0167857",
+      "pmcid": "PMC5158319",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.insilico_pcr:v1.0",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "summary_zh": "正/反向引物标签互换提示：在 `VIM`（ENST00000224237.9）上可形成 91–91 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "figure_or_table": "PMC5158319.txt::prose::VIM::human"
+      },
+      "technical_evidence": {
+        "pair_group": "PMC5158319.txt::prose::VIM::human",
+        "claimed_gene": "VIM",
+        "claimed_species": "human",
+        "forward_seq_id": "SEQ_0009",
+        "reverse_seq_id": "SEQ_0008",
+        "forward_seq": "GCTTCAACGGCAAAGTTCTC",
+        "reverse_seq": "CCCTCACCTGTGAAGTGGAT",
+        "verdict": "SWAPPED_FR_LABELS",
+        "species_checked": "human",
+        "amplicon_lengths": [
+          91
+        ],
+        "matched_transcripts": [
+          {
+            "transcript_id": "ENST00000224237.9",
+            "gene_symbol": "VIM",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1209,
+              1190
+            ],
+            "r_pos": [
+              1119,
+              1138
+            ],
+            "amplicon_bp": 91,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000544301.7",
+            "gene_symbol": "VIM",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1495,
+              1476
+            ],
+            "r_pos": [
+              1405,
+              1424
+            ],
+            "amplicon_bp": 91,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000469543.5",
+            "gene_symbol": "VIM",
+            "biotype": "nonsense_mediated_decay",
+            "f_pos": [
+              1147,
+              1128
+            ],
+            "r_pos": [
+              1057,
+              1076
+            ],
+            "amplicon_bp": 91,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000487938.5",
+            "gene_symbol": "VIM",
+            "biotype": "nonsense_mediated_decay",
+            "f_pos": [
+              1209,
+              1190
+            ],
+            "r_pos": [
+              1119,
+              1138
+            ],
+            "amplicon_bp": 91,
+            "orientation": "swapped_convergent"
+          }
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+      "created_at": "2026-12-15T16:38:55.647378+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-66BD965DF0A2",
+      "paper_id": "PMC5158319",
+      "doi": "10.1371/journal.pone.0167857",
+      "pmcid": "PMC5158319",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.insilico_pcr:v1.0",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "summary_zh": "正/反向引物标签互换提示：在 `ACTB`（ENST00000674681.1）上可形成 385–497 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "figure_or_table": "PMC5158319.txt::prose::Β-ACTIN::human"
+      },
+      "technical_evidence": {
+        "pair_group": "PMC5158319.txt::prose::Β-ACTIN::human",
+        "claimed_gene": "β-actin",
+        "claimed_species": "human",
+        "forward_seq_id": "SEQ_0011",
+        "reverse_seq_id": "SEQ_0010",
+        "forward_seq": "GATGGAGCCGCCGATCCACACGG",
+        "reverse_seq": "CTACGTCGCCCTGGACTTCGAGC",
+        "verdict": "SWAPPED_FR_LABELS",
+        "species_checked": "human",
+        "amplicon_lengths": [
+          385,
+          396,
+          497
+        ],
+        "matched_transcripts": [
+          {
+            "transcript_id": "ENST00000674681.1",
+            "gene_symbol": "ACTB",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1122,
+              1100
+            ],
+            "r_pos": [
+              738,
+              760
+            ],
+            "amplicon_bp": 385,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000642480.2",
+            "gene_symbol": "ACTB",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1327,
+              1305
+            ],
+            "r_pos": [
+              943,
+              965
+            ],
+            "amplicon_bp": 385,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000675515.1",
+            "gene_symbol": "ACTB",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1230,
+              1208
+            ],
+            "r_pos": [
+              846,
+              868
+            ],
+            "amplicon_bp": 385,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000493945.6",
+            "gene_symbol": "ACTB",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1190,
+              1168
+            ],
+            "r_pos": [
+              806,
+              828
+            ],
+            "amplicon_bp": 385,
+            "orientation": "swapped_convergent"
+          },
+          {
+            "transcript_id": "ENST00000646664.1",
+            "gene_symbol": "ACTB",
+            "biotype": "protein_coding",
+            "f_pos": [
+              1119,
+              1097
+            ],
+            "r_pos": [
+              735,
+              757
+            ],
+            "amplicon_bp": 385,
+            "orientation": "swapped_convergent"
+          }
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC5158319_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC5158319 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC5158319.txt",
+      "created_at": "2026-12-15T16:38:55.647378+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    }
+  ],
+  "sequence_verifications": [
+    {
+      "seq_id": "SEQ_0001",
+      "sequence_dna": "CGACCTGGTTATGAACATGTT",
+      "length": 21,
+      "claimed_gene": "FBP1",
+      "claimed_gene_raw": "FBP1",
+      "claimed_species": "human",
+      "role": "shrna",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": null,
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "FBP1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000414122.1",
+        "gene_symbol": "FBP1",
+        "ensg_id": "ENSG00000165140.12",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 21,
+        "qlen": 21,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 161,
+        "send": 181,
+        "evalue": 0.000459,
+        "bitscore": 42.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000066760",
+        "gene_symbol": "Senp3",
+        "ensg_id": "ENSMUSG00000005204",
+        "biotype": "protein_coding",
+        "pident": 89.474,
+        "align_len": 19,
+        "qlen": 21,
+        "qcov": 0.9048,
+        "mismatch": 2,
+        "gapopen": 0,
+        "effective_mismatches": 4,
+        "sstrand": "plus",
+        "sstart": 1299,
+        "send": 1317,
+        "evalue": 279.0,
+        "bitscore": 22.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CGACCTGGTTATGAACATGTT` 正确匹配人源目标基因 `FBP1`（声明 `FBP1`，ENST00000414122.1，一致性 100.0%，21/21 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 12102
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "d into a pLKO.1 expression vector to produce pLKO.1-shFBP1. The shRNA target sequences for FBP1 was 5′-CGACCTGGTTATGAACATGTT-3′ . AGS and MGC803 cells were transfected with pCDH-FBP1 or the control vector. T"
+    },
+    {
+      "seq_id": "SEQ_0002",
+      "sequence_dna": "CGCGCACCTCTATGGCATT",
+      "length": 19,
+      "claimed_gene": "FBP1",
+      "claimed_gene_raw": "FBP1",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::FBP1::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "FBP1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000415431.5",
+        "gene_symbol": "FBP1",
+        "ensg_id": "ENSG00000165140.12",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 19,
+        "qlen": 19,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 392,
+        "send": 410,
+        "evalue": 0.006,
+        "bitscore": 38.2,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000165322",
+        "gene_symbol": "Arih1",
+        "ensg_id": "ENSMUSG00000025234",
+        "biotype": "protein_coding",
+        "pident": 93.75,
+        "align_len": 16,
+        "qlen": 19,
+        "qcov": 0.8421,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 4,
+        "sstrand": "minus",
+        "sstart": 1270,
+        "send": 1255,
+        "evalue": 47.0,
+        "bitscore": 24.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CGCGCACCTCTATGGCATT` 正确匹配人源目标基因 `FBP1`（声明 `FBP1`，ENST00000415431.5，一致性 100.0%，19/19 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 12928
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "facto. All reactions were performed in triplicate. The primers used for amplification of FBP1 were 5′- CGCGCACCTCTATGGCATT -3′ (Forward) and 5′- TTCTTCTGACACGAGAACACAC -3′ (Reverse), E-cadherin were 5′-CGGG"
+    },
+    {
+      "seq_id": "SEQ_0003",
+      "sequence_dna": "TTCTTCTGACACGAGAACACAC",
+      "length": 22,
+      "claimed_gene": "FBP1",
+      "claimed_gene_raw": "FBP1",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::FBP1::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "FBP1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000414122.1",
+        "gene_symbol": "FBP1",
+        "ensg_id": "ENSG00000165140.12",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 22,
+        "qlen": 22,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 221,
+        "send": 200,
+        "evalue": 0.000139,
+        "bitscore": 44.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000092888",
+        "gene_symbol": "Fbp1",
+        "ensg_id": "ENSMUSG00000069805",
+        "biotype": "protein_coding",
+        "pident": 90.476,
+        "align_len": 21,
+        "qlen": 22,
+        "qcov": 0.9545,
+        "mismatch": 2,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 536,
+        "send": 516,
+        "evalue": 21.0,
+        "bitscore": 26.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `TTCTTCTGACACGAGAACACAC` 正确匹配人源目标基因 `FBP1`（声明 `FBP1`，ENST00000414122.1，一致性 100.0%，22/22 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 12970
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "iplicate. The primers used for amplification of FBP1 were 5′- CGCGCACCTCTATGGCATT -3′ (Forward) and 5′- TTCTTCTGACACGAGAACACAC -3′ (Reverse), E-cadherin were 5′-CGGGAATGCAGTTGAGGATC-3′ (Forward) and 5′-AGGATGGT"
+    },
+    {
+      "seq_id": "SEQ_0004",
+      "sequence_dna": "CGGGAATGCAGTTGAGGATC",
+      "length": 20,
+      "claimed_gene": "CDH1",
+      "claimed_gene_raw": "E-cadherin",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::CDH1::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "CDH1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000562836.5",
+        "gene_symbol": "CDH1",
+        "ensg_id": "ENSG00000039068.20",
+        "biotype": "protein_coding_CDS_not_defined",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 785,
+        "send": 804,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000099840",
+        "gene_symbol": "Olfr74",
+        "ensg_id": "ENSMUSG00000075142",
+        "biotype": "protein_coding",
+        "pident": 94.444,
+        "align_len": 18,
+        "qlen": 20,
+        "qcov": 0.9,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 175,
+        "send": 158,
+        "evalue": 3.8,
+        "bitscore": 28.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CGGGAATGCAGTTGAGGATC` 正确匹配人源目标基因 `CDH1`（声明 `CDH1`，ENST00000562836.5，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13028
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "5′- CGCGCACCTCTATGGCATT -3′ (Forward) and 5′- TTCTTCTGACACGAGAACACAC -3′ (Reverse), E-cadherin were 5′-CGGGAATGCAGTTGAGGATC-3′ (Forward) and 5′-AGGATGGTGTAAGCGATGGC-3′ (Reverse), N-cadherin were 5′- TGTTTGA"
+    },
+    {
+      "seq_id": "SEQ_0005",
+      "sequence_dna": "AGGATGGTGTAAGCGATGGC",
+      "length": 20,
+      "claimed_gene": "CDH1",
+      "claimed_gene_raw": "E-cadherin",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::CDH1::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "CDH1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000562836.5",
+        "gene_symbol": "CDH1",
+        "ensg_id": "ENSG00000039068.20",
+        "biotype": "protein_coding_CDS_not_defined",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 985,
+        "send": 966,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000167688",
+        "gene_symbol": "Cdh1",
+        "ensg_id": "ENSMUSG00000000303",
+        "biotype": "protein_coding",
+        "pident": 94.444,
+        "align_len": 18,
+        "qlen": 20,
+        "qcov": 0.9,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 1034,
+        "send": 1017,
+        "evalue": 3.8,
+        "bitscore": 28.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `AGGATGGTGTAAGCGATGGC` 正确匹配人源目标基因 `CDH1`（声明 `CDH1`，ENST00000562836.5，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13069
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "5′- TTCTTCTGACACGAGAACACAC -3′ (Reverse), E-cadherin were 5′-CGGGAATGCAGTTGAGGATC-3′ (Forward) and 5′-AGGATGGTGTAAGCGATGGC-3′ (Reverse), N-cadherin were 5′- TGTTTGACTATGAAGGCAGTGG-3′ (Forward) and 5′- TCAG"
+    },
+    {
+      "seq_id": "SEQ_0006",
+      "sequence_dna": "TGTTTGACTATGAAGGCAGTGG",
+      "length": 22,
+      "claimed_gene": "CDH2",
+      "claimed_gene_raw": "N-cadherin",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::CDH2::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "CDH2"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000430882.6",
+        "gene_symbol": "CDH2",
+        "ensg_id": "ENSG00000170558.10",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 22,
+        "qlen": 22,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 2760,
+        "send": 2781,
+        "evalue": 0.000139,
+        "bitscore": 44.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000218069",
+        "gene_symbol": "Gm48792",
+        "ensg_id": "ENSMUSG00000112783",
+        "biotype": "TEC",
+        "pident": 94.444,
+        "align_len": 18,
+        "qlen": 22,
+        "qcov": 0.8182,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 5,
+        "sstrand": "minus",
+        "sstart": 2425,
+        "send": 2408,
+        "evalue": 5.3,
+        "bitscore": 28.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `TGTTTGACTATGAAGGCAGTGG` 正确匹配人源目标基因 `CDH2`（声明 `CDH2`，ENST00000430882.6，一致性 100.0%，22/22 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13123
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "were 5′-CGGGAATGCAGTTGAGGATC-3′ (Forward) and 5′-AGGATGGTGTAAGCGATGGC-3′ (Reverse), N-cadherin were 5′- TGTTTGACTATGAAGGCAGTGG-3′ (Forward) and 5′- TCAGTCATCACCTCCACCAT-3′ (Reverse), Vimentin were 5′- CCCTCACC"
+    },
+    {
+      "seq_id": "SEQ_0007",
+      "sequence_dna": "TCAGTCATCACCTCCACCAT",
+      "length": 20,
+      "claimed_gene": "CDH2",
+      "claimed_gene_raw": "N-cadherin",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::CDH2::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "CDH2",
+        "GLRX",
+        "TIE1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000430882.6",
+        "gene_symbol": "CDH2",
+        "ensg_id": "ENSG00000170558.10",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 2911,
+        "send": 2892,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000039431",
+        "gene_symbol": "Ntrk3",
+        "ensg_id": "ENSMUSG00000059146",
+        "biotype": "protein_coding",
+        "pident": 94.444,
+        "align_len": 18,
+        "qlen": 20,
+        "qcov": 0.9,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 8331,
+        "send": 8314,
+        "evalue": 3.8,
+        "bitscore": 28.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `TCAGTCATCACCTCCACCAT` 正确匹配人源目标基因 `CDH2`（声明 `CDH2`，ENST00000430882.6，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13167
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "d 5′-AGGATGGTGTAAGCGATGGC-3′ (Reverse), N-cadherin were 5′- TGTTTGACTATGAAGGCAGTGG-3′ (Forward) and 5′- TCAGTCATCACCTCCACCAT-3′ (Reverse), Vimentin were 5′- CCCTCACCTGTGAAGTGGAT-3′ (Forward) and 5′- GCTTCAAC"
+    },
+    {
+      "seq_id": "SEQ_0008",
+      "sequence_dna": "CCCTCACCTGTGAAGTGGAT",
+      "length": 20,
+      "claimed_gene": "VIM",
+      "claimed_gene_raw": "Vimentin",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::VIM::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "VIM",
+        "ENSG00000234961"
+      ],
+      "top_mouse_genes": [
+        "Vim",
+        "Olfml3"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000224237.9",
+        "gene_symbol": "VIM",
+        "ensg_id": "ENSG00000026025.16",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 1119,
+        "send": 1138,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000193675",
+        "gene_symbol": "Vim",
+        "ensg_id": "ENSMUSG00000026728",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 18,
+        "qlen": 20,
+        "qcov": 0.9,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 2,
+        "sstrand": "plus",
+        "sstart": 1127,
+        "send": 1144,
+        "evalue": 0.015,
+        "bitscore": 36.2,
+        "hit_quality": "near_perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CCCTCACCTGTGAAGTGGAT` 正确匹配人源目标基因 `VIM`（声明 `VIM`，ENST00000224237.9，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13220
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "re 5′- TGTTTGACTATGAAGGCAGTGG-3′ (Forward) and 5′- TCAGTCATCACCTCCACCAT-3′ (Reverse), Vimentin were 5′- CCCTCACCTGTGAAGTGGAT-3′ (Forward) and 5′- GCTTCAACGGCAAAGTTCTC-3′ (Reverse), β-actin were 5′-CTACGTCGCC"
+    },
+    {
+      "seq_id": "SEQ_0009",
+      "sequence_dna": "GCTTCAACGGCAAAGTTCTC",
+      "length": 20,
+      "claimed_gene": "VIM",
+      "claimed_gene_raw": "Vimentin",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::VIM::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "VIM"
+      ],
+      "top_mouse_genes": [
+        "Vim"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000224237.9",
+        "gene_symbol": "VIM",
+        "ensg_id": "ENSG00000026025.16",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 1209,
+        "send": 1190,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000193675",
+        "gene_symbol": "Vim",
+        "ensg_id": "ENSMUSG00000026728",
+        "biotype": "protein_coding",
+        "pident": 90.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 2,
+        "gapopen": 0,
+        "effective_mismatches": 2,
+        "sstrand": "minus",
+        "sstart": 1215,
+        "send": 1196,
+        "evalue": 59.0,
+        "bitscore": 24.3,
+        "hit_quality": "near_perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `GCTTCAACGGCAAAGTTCTC` 正确匹配人源目标基因 `VIM`（声明 `VIM`，ENST00000224237.9，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13262
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "and 5′- TCAGTCATCACCTCCACCAT-3′ (Reverse), Vimentin were 5′- CCCTCACCTGTGAAGTGGAT-3′ (Forward) and 5′- GCTTCAACGGCAAAGTTCTC-3′ (Reverse), β-actin were 5′-CTACGTCGCCCTGGACTTCGAGC-3′ (Forward) and 5′- GATGGAG"
+    },
+    {
+      "seq_id": "SEQ_0010",
+      "sequence_dna": "CTACGTCGCCCTGGACTTCGAGC",
+      "length": 23,
+      "claimed_gene": "β-actin",
+      "claimed_gene_raw": "β-actin",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::Β-ACTIN::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:alias_or_ortholog(ACTB)",
+      "top_human_genes": [
+        "ACTG1",
+        "ACTB",
+        "KANTR",
+        "ACTA1",
+        "ACTBL2"
+      ],
+      "top_mouse_genes": [
+        "Actbl2"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000647275.1",
+        "gene_symbol": "ACTB",
+        "ensg_id": "ENSG00000075624.17",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 23,
+        "qlen": 23,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 369,
+        "send": 391,
+        "evalue": 4.12e-05,
+        "bitscore": 46.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000054716",
+        "gene_symbol": "Actbl2",
+        "ensg_id": "ENSMUSG00000055194",
+        "biotype": "protein_coding",
+        "pident": 91.304,
+        "align_len": 23,
+        "qlen": 23,
+        "qcov": 1.0,
+        "mismatch": 2,
+        "gapopen": 0,
+        "effective_mismatches": 2,
+        "sstrand": "plus",
+        "sstart": 774,
+        "send": 796,
+        "evalue": 1.5,
+        "bitscore": 30.2,
+        "hit_quality": "near_perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CTACGTCGCCCTGGACTTCGAGC` 正确匹配人源目标基因 `ACTB`（声明 `β-actin`，ENST00000647275.1，一致性 100.0%，23/23 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13314
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "were 5′- CCCTCACCTGTGAAGTGGAT-3′ (Forward) and 5′- GCTTCAACGGCAAAGTTCTC-3′ (Reverse), β-actin were 5′-CTACGTCGCCCTGGACTTCGAGC-3′ (Forward) and 5′- GATGGAGCCGCCGATCCACACGG-3′ . β-actin was used as an internal"
+    },
+    {
+      "seq_id": "SEQ_0011",
+      "sequence_dna": "GATGGAGCCGCCGATCCACACGG",
+      "length": 23,
+      "claimed_gene": "β-actin",
+      "claimed_gene_raw": "β-actin",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC5158319.txt::prose::Β-ACTIN::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:alias_or_ortholog(ACTB)",
+      "top_human_genes": [
+        "ACTB",
+        "AMY2B",
+        "ACTL9",
+        "POTEM",
+        "ACTL7A",
+        "ACTL7B",
+        "POTEE",
+        "POTEJ"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000432588.6",
+        "gene_symbol": "ACTB",
+        "ensg_id": "ENSG00000075624.17",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 23,
+        "qlen": 23,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 1257,
+        "send": 1235,
+        "evalue": 4.12e-05,
+        "bitscore": 46.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000034453",
+        "gene_symbol": "Acta1",
+        "ensg_id": "ENSMUSG00000031972",
+        "biotype": "protein_coding",
+        "pident": 95.238,
+        "align_len": 21,
+        "qlen": 23,
+        "qcov": 0.913,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 1113,
+        "send": 1093,
+        "evalue": 0.098,
+        "bitscore": 34.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `GATGGAGCCGCCGATCCACACGG` 正确匹配人源目标基因 `ACTB`（声明 `β-actin`，ENST00000432588.6，一致性 100.0%，23/23 nt）。",
+      "location": {
+        "file": "PMC5158319.txt",
+        "char_offset": 13358
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippet": "and 5′- GCTTCAACGGCAAAGTTCTC-3′ (Reverse), β-actin were 5′-CTACGTCGCCCTGGACTTCGAGC-3′ (Forward) and 5′- GATGGAGCCGCCGATCCACACGG-3′ . β-actin was used as an internal reference. The relative expression levels wer"
+    }
+  ],
+  "primer_pair_checks": [
+    {
+      "pair_group": "PMC5158319.txt::prose::CDH1::human",
+      "claimed_gene": "CDH1",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0005",
+      "reverse_seq_id": "SEQ_0004",
+      "forward_seq": "AGGATGGTGTAAGCGATGGC",
+      "reverse_seq": "CGGGAATGCAGTTGAGGATC",
+      "verdict": "SWAPPED_FR_LABELS",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        201
+      ],
+      "min_amplicon_bp": 201,
+      "max_amplicon_bp": 201,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000422392.6",
+          "gene_symbol": "CDH1",
+          "biotype": "protein_coding",
+          "f_pos": [
+            978,
+            959
+          ],
+          "r_pos": [
+            778,
+            797
+          ],
+          "amplicon_bp": 201,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000261769.10",
+          "gene_symbol": "CDH1",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1038,
+            1019
+          ],
+          "r_pos": [
+            838,
+            857
+          ],
+          "amplicon_bp": 201,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000562836.5",
+          "gene_symbol": "CDH1",
+          "biotype": "protein_coding_CDS_not_defined",
+          "f_pos": [
+            985,
+            966
+          ],
+          "r_pos": [
+            785,
+            804
+          ],
+          "amplicon_bp": 201,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000566612.5",
+          "gene_symbol": "CDH1",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            1018,
+            999
+          ],
+          "r_pos": [
+            818,
+            837
+          ],
+          "amplicon_bp": 201,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000566510.5",
+          "gene_symbol": "CDH1",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            822,
+            803
+          ],
+          "r_pos": [
+            622,
+            641
+          ],
+          "amplicon_bp": 201,
+          "orientation": "swapped_convergent"
+        }
+      ],
+      "summary_zh": "正/反向引物标签互换提示：在 `CDH1`（ENST00000422392.6）上可形成 201–201 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。"
+    },
+    {
+      "pair_group": "PMC5158319.txt::prose::CDH2::human",
+      "claimed_gene": "CDH2",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0007",
+      "reverse_seq_id": "SEQ_0006",
+      "forward_seq": "TCAGTCATCACCTCCACCAT",
+      "reverse_seq": "TGTTTGACTATGAAGGCAGTGG",
+      "verdict": "SWAPPED_FR_LABELS",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        152
+      ],
+      "min_amplicon_bp": 152,
+      "max_amplicon_bp": 152,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000676445.1",
+          "gene_symbol": "CDH2",
+          "biotype": "protein_coding",
+          "f_pos": [
+            2745,
+            2726
+          ],
+          "r_pos": [
+            2594,
+            2615
+          ],
+          "amplicon_bp": 152,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000269141.8",
+          "gene_symbol": "CDH2",
+          "biotype": "protein_coding",
+          "f_pos": [
+            2829,
+            2810
+          ],
+          "r_pos": [
+            2678,
+            2699
+          ],
+          "amplicon_bp": 152,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000399380.7",
+          "gene_symbol": "CDH2",
+          "biotype": "protein_coding",
+          "f_pos": [
+            2665,
+            2646
+          ],
+          "r_pos": [
+            2514,
+            2535
+          ],
+          "amplicon_bp": 152,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000430882.6",
+          "gene_symbol": "CDH2",
+          "biotype": "protein_coding",
+          "f_pos": [
+            2911,
+            2892
+          ],
+          "r_pos": [
+            2760,
+            2781
+          ],
+          "amplicon_bp": 152,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000675708.1",
+          "gene_symbol": "CDH2",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            3471,
+            3452
+          ],
+          "r_pos": [
+            3320,
+            3341
+          ],
+          "amplicon_bp": 152,
+          "orientation": "swapped_convergent"
+        }
+      ],
+      "summary_zh": "正/反向引物标签互换提示：在 `CDH2`（ENST00000676445.1）上可形成 152–152 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。"
+    },
+    {
+      "pair_group": "PMC5158319.txt::prose::VIM::human",
+      "claimed_gene": "VIM",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0009",
+      "reverse_seq_id": "SEQ_0008",
+      "forward_seq": "GCTTCAACGGCAAAGTTCTC",
+      "reverse_seq": "CCCTCACCTGTGAAGTGGAT",
+      "verdict": "SWAPPED_FR_LABELS",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        91
+      ],
+      "min_amplicon_bp": 91,
+      "max_amplicon_bp": 91,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000224237.9",
+          "gene_symbol": "VIM",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1209,
+            1190
+          ],
+          "r_pos": [
+            1119,
+            1138
+          ],
+          "amplicon_bp": 91,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000544301.7",
+          "gene_symbol": "VIM",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1495,
+            1476
+          ],
+          "r_pos": [
+            1405,
+            1424
+          ],
+          "amplicon_bp": 91,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000469543.5",
+          "gene_symbol": "VIM",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            1147,
+            1128
+          ],
+          "r_pos": [
+            1057,
+            1076
+          ],
+          "amplicon_bp": 91,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000487938.5",
+          "gene_symbol": "VIM",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            1209,
+            1190
+          ],
+          "r_pos": [
+            1119,
+            1138
+          ],
+          "amplicon_bp": 91,
+          "orientation": "swapped_convergent"
+        }
+      ],
+      "summary_zh": "正/反向引物标签互换提示：在 `VIM`（ENST00000224237.9）上可形成 91–91 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。"
+    },
+    {
+      "pair_group": "PMC5158319.txt::prose::Β-ACTIN::human",
+      "claimed_gene": "β-actin",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0011",
+      "reverse_seq_id": "SEQ_0010",
+      "forward_seq": "GATGGAGCCGCCGATCCACACGG",
+      "reverse_seq": "CTACGTCGCCCTGGACTTCGAGC",
+      "verdict": "SWAPPED_FR_LABELS",
+      "tier": "L2",
+      "category": "primer_pair_swapped_labels",
+      "confidence": 0.88,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        385,
+        396,
+        497
+      ],
+      "min_amplicon_bp": 385,
+      "max_amplicon_bp": 497,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000674681.1",
+          "gene_symbol": "ACTB",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1122,
+            1100
+          ],
+          "r_pos": [
+            738,
+            760
+          ],
+          "amplicon_bp": 385,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000642480.2",
+          "gene_symbol": "ACTB",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1327,
+            1305
+          ],
+          "r_pos": [
+            943,
+            965
+          ],
+          "amplicon_bp": 385,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000675515.1",
+          "gene_symbol": "ACTB",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1230,
+            1208
+          ],
+          "r_pos": [
+            846,
+            868
+          ],
+          "amplicon_bp": 385,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000493945.6",
+          "gene_symbol": "ACTB",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1190,
+            1168
+          ],
+          "r_pos": [
+            806,
+            828
+          ],
+          "amplicon_bp": 385,
+          "orientation": "swapped_convergent"
+        },
+        {
+          "transcript_id": "ENST00000646664.1",
+          "gene_symbol": "ACTB",
+          "biotype": "protein_coding",
+          "f_pos": [
+            1119,
+            1097
+          ],
+          "r_pos": [
+            735,
+            757
+          ],
+          "amplicon_bp": 385,
+          "orientation": "swapped_convergent"
+        }
+      ],
+      "summary_zh": "正/反向引物标签互换提示：在 `ACTB`（ENST00000674681.1）上可形成 385–497 bp 合法扩增子，但标注为 Forward 的引物位于负链、Reverse 位于正链（可能为表格 F/R 列标反）。"
+    }
+  ],
+  "cell_line_hits": [
+    {
+      "canonical_name": "MGC-803",
+      "matched_text": "MGC803",
+      "registration_id": "ICLAC-00588",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_5334",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Gastric carcinoma",
+      "contaminating_cell_line": "Hybrid, HeLa / unknown",
+      "actual_species": "Human",
+      "actual_cell_type": "Hybrid, cervical adenocarcinoma / unknown",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "28107433, 28851942, 37543987, 38079103",
+      "reported_by": "Huang et al, 2017; Bian et al, 2017; Cao et al, 2024; Yang et al, 2024",
+      "occurrence_count": 7,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippets": [
+        "g to the IS. High expression of FBP1 was defined as detectable immunoreactions in the cytoplasm with IS≥4 [ 15 ]. Cell culture The human GC cell lines, AGS and MGC803 were originally obtained from the American Type Culture Collection (Manassas, VA, USA). The c",
+        "sequences were inserted into a pLKO.1 expression vector to produce pLKO.1-shFBP1. The shRNA target sequences for FBP1 was 5′-CGACCTGGTTATGAACATGTT-3′ . AGS and MGC803 cells were transfected with pCDH-FBP1 or the control vector. The MNK45 and SGC7901 were trans",
+        "al, χ 2 = 12.401, P &lt;0.001. FBP1 inhibits GC proliferation and invasion To evaluate the effect of FBP1 on GC cells, we ectopically expressed FBP1 in AGS and MGC803 cells, which have low endogenous FBP1 expression, and silenced FBP1 expression in MNK45 and S",
+        "liferation and growth. Transwell migration assay and Matrigel invasion assay showed that ectopic expression of FBP1 inhibited migration and invasion of AGS and MGC803 cells with statistically significant difference. Conversely, silencing FBP1 expression in MNK"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `MGC-803`（文中写作 `MGC803`，共出现 7 次；登记号 ICLAC-00588，Table 1（无已知真实原始株））：常被误用作「Gastric carcinoma」，实际已被证实为 `Hybrid, HeLa / unknown`（Hybrid, cervical adenocarcinoma / unknown）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    },
+    {
+      "canonical_name": "SGC-7901",
+      "matched_text": "SGC7901",
+      "registration_id": "ICLAC-00577",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_0520",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Gastric carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "26116706, 28107433, 28851942",
+      "reported_by": "Ye et al, 2015; Huang et al, 2017; Bian et al, 2017",
+      "occurrence_count": 4,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC5158319.txt",
+      "context_snippets": [
+        "The shRNA target sequences for FBP1 was 5′-CGACCTGGTTATGAACATGTT-3′ . AGS and MGC803 cells were transfected with pCDH-FBP1 or the control vector. The MNK45 and SGC7901 were transfected with shRNA-FBP1 or scramble sequence. The cells were selected using puromyc",
+        "f FBP1 on GC cells, we ectopically expressed FBP1 in AGS and MGC803 cells, which have low endogenous FBP1 expression, and silenced FBP1 expression in MNK45 and SGC7901 cells, which exhibis high endogenous FBP1 expression ( Fig 4A ). Western blot and qRT-PCR we",
+        "of FBP1 inhibited migration and invasion of AGS and MGC803 cells with statistically significant difference. Conversely, silencing FBP1 expression in MNK45 and SGC7901 cells had opposite effects ( Fig 4F and 4G ) ( P &lt;0.05). 10.1371/journal.pone.0167857.g004",
+        "ancer cells AGS and MGC803 were used to be transfected with pCDH-FBP1 or control (empty vector), and the endogenous high FBP1 expression cancer cells MNK45 and SGC7901 were used to be transfected with FBP1-shRNA or scramble control. Western blot (B) and qRT-PC"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `SGC-7901`（文中写作 `SGC7901`，共出现 4 次；登记号 ICLAC-00577，Table 1（无已知真实原始株））：常被误用作「Gastric carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    }
+  ]
+}

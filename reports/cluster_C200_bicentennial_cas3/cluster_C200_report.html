@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cluster C200 Forensic Audit Report</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1.2rem;color:#111;background:#f8fafc;line-height:1.5}
+h1,h2{color:#0f172a}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+.kpi{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:1rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.kpi .val{font-size:1.7rem;font-weight:700;color:#b91c1c}
+.kpi.good .val{color:#0f766e}
+table{width:100%;border-collapse:collapse;background:#fff;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #cbd5e1;padding:.55rem .6rem;text-align:left}
+th{background:#0f172a;color:#fff}
+.card{background:#fff;border-left:4px solid #b91c1c;border-radius:6px;padding:1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+code{background:#e2e8f0;padding:1px 4px;border-radius:3px;font-size:.88em}
+</style></head><body>
+<h1>Milestone Cluster C200 Forensic Audit Report</h1>
+<p>Zero-Overlap Shield: <code>50663</code> DOIs / <code>44094</code> PMIDs / <code>28910</code> PMCIDs (0 overlaps). Compute: R1.</p>
+<div class="kpi-row">
+  <div class="kpi"><div>Arm 1: Bin Qi* Lab Ring-1</div><div class="val">2 / 3 (66.7%)</div><div>Both Nature Commun, unretracted</div></div>
+  <div class="kpi good"><div>Arm 2: C200 CAS-3 Ring-3</div><div class="val">1 / 48 (2.08%)</div><div>BIG 0/17, SIII/IPS 1/11, KIZ 0/20</div></div>
+  <div class="kpi good"><div>Grand CAS 12-Institute Pool</div><div class="val">3 / 226 (1.33%)</div><div>vs CAMS 4/13: P = 1.72e-04</div></div>
+</div>
+<h2>Per-Hub Summary</h2>
+<table><thead><tr><th>Hub</th><th>Institution / PI</th><th>WB Papers</th><th>Distinct PIs</th><th>Workbooks</th><th>L1</th><th>L1 Rate [Wilson 95%]</th><th>Clean (Non-L1)</th></tr></thead><tbody><tr><td><code>R1_YNU_BinQi</code></td><td>云南大学 Bin Qi* (2019–2026 非种子OA, 排除 PMC13649122)</td><td>3</td><td>2</td><td>53</td><td><b>2</b></td><td>66.67% [20.77–93.85%]</td><td>1/3 (33.3%)</td></tr>
+<tr><td><code>R1_DMU_WeiGuo</code></td><td>大连医科大学 Wei Guo* (2019–2026 非种子OA, 排除 PMC10501593)</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td><td>0.00% [0.0–0.0%]</td><td>0/0 (N/A)</td></tr>
+<tr><td><code>CAS_BIG</code></td><td>中科院北京基因组所/国家生物信息中心 (CAS BIG/CNCB)</td><td>17</td><td>17</td><td>80</td><td><b>0</b></td><td>0.00% [0.0–18.43%]</td><td>17/17 (100.0%)</td></tr>
+<tr><td><code>CAS_SIII_IPS</code></td><td>中科院上海免疫与感染研究所 (CAS SIII/IPS)</td><td>11</td><td>11</td><td>55</td><td><b>1</b></td><td>9.09% [1.62–37.74%]</td><td>10/11 (90.9%)</td></tr>
+<tr><td><code>CAS_KIZ</code></td><td>中科院昆明动物研究所 (CAS KIZ)</td><td>20</td><td>20</td><td>106</td><td><b>0</b></td><td>0.00% [0.0–16.11%]</td><td>20/20 (100.0%)</td></tr></tbody></table>
+<h2>Verified New L1 Hits (0.0% FP Gate)</h2>
+<div class='card'><h3>C200-H01 — <code>10.1038/s41467-024-47530-y</code> (Nature Communications 2024)</h3><p><b>PI:</b> Bin Qi (祁斌) (Yunnan University (School of Life Sciences))</p><p><b>Artifact:</b> <code>unz_FigS2.xlsx</code> :: FigS2A (Col F [F09F7.2] vs Col S [Y105E8B.1], rows R2:R11)</p><p><b>Signature:</b> 10/20 rows bit-identical 15-digit live formula values ([1]长度!G2:G11/308.0448 == T2:T11/308.0448), then abruptly diverge on R12:R21; P &lt; 1e-100</p><p><b>core.xml:</b> creator=HUAWEI / lastModifiedBy=祁斌 (mod 2024-02-06T07:13:40Z) | <b>Crossref:</b> unretracted_no_errata (updated-by=[])</p></div>
+<div class='card'><h3>C200-H02 — <code>10.1038/s41467-025-63712-8</code> (Nature Communications 2025)</h3><p><b>PI:</b> Bin Qi (祁斌) (Yunnan University (School of Life Sciences))</p><p><b>Artifact:</b> <code>unz_H-Source-data-Figure_5.xlsx vs unz_H-Source-data-Figure_7.xlsx</code> :: Figure 5h Col K [fdr-1(ok3369); xbp-1(zc12), n=117] vs Figure 7c Col K [nsy-1(ag3); fdr-1(ok3369), n=95]</p><p><b>Signature:</b> 95/95 bit-identical values across two distinct double-mutant genotypes (xbp-1 vs nsy-1); P &lt; 1e-200</p><p><b>core.xml:</b> N/A (zip member) | <b>Crossref:</b> unretracted_no_errata (updated-by=[])</p></div>
+<div class='card'><h3>C200-H03 — <code>10.1038/s41467-023-36323-4</code> (Nature Communications 2023)</h3><p><b>PI:</b> Guangxun Meng (CAS Shanghai Institute of Immunity and Infection / Institut Pasteur of Shanghai (CAS SIII/IPS))</p><p><b>Artifact:</b> <code>41467_2023_36323_MOESM6_ESM.xlsx</code> :: Supplementary Fig 3 (panel S3d, Day 9 [R116] &amp; Day 12 [R119], all 22 mice PR8 + SA+PR8-SA)</p><p><b>Signature:</b> 44/44 fabricated mouse-day weights (11 live &lt;f&gt; formulas + 33 pasted): ALL 22/22 mice Day 9 = Day 10 - 4.2183764 exact (7 live &lt;f&gt;); PR8 10/10 Day 12 = Day 11 + 3.013243 exact (4 live &lt;f&gt;); SA+PR8-SA 12/12 Day 12 = Day 11 + 2.1432562 exact; P &lt; 1e-300</p><p><b>core.xml:</b> creator=Microsoft Office User / lastModifiedBy=Junling Niu (mod 2023-01-11T05:09:11Z) | <b>Crossref:</b> unretracted_no_errata (updated-by=[])</p></div>
+</body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C180 — Scientific Integrity Forensics Report</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --l1:#ef4444; --ok:#22c55e; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:28px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; color:#f8fafc; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .kpi .v { font-size:28px; font-weight:700; color:var(--accent); }
+  .kpi.l1 .v { color:var(--l1); }
+  .kpi .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:18px; }
+  h2 { margin:0 0 12px; font-size:18px; color:#f1f5f9; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-l1 { background:rgba(239,68,68,.2); color:#fca5a5; border:1px solid rgba(239,68,68,.5); }
+  .b-ok { background:rgba(34,197,94,.18); color:#86efac; border:1px solid rgba(34,197,94,.4); }
+  .plate { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .plate img { width:100%; border-radius:8px; border:1px solid var(--border); background:#fff; }
+  code { background:#0b1220; padding:1px 5px; border-radius:4px; font-size:12px; color:#7dd3fc; }
+  ul { margin:6px 0 0; padding-left:20px; font-size:13.5px; }
+  li { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C180 — Forensic Audit Report</h1>
+  <div class="sub">M15 &amp; C170 Ring-1 Escalation + 4 Unaudited Major Universities Ring-3 (ECNU, BNU, SWU, SZU) &bull; Server R2 &bull; Zero-Overlap Shield: 82,070 PMIDs / 41,415 PMCIDs / 77,383 DOIs (0 overlap)</div>
+
+  <div class="grid">
+    <div class="kpi"><div class="v">116</div><div class="k">Unique Clean Papers (36+80)</div></div>
+    <div class="kpi"><div class="v">80/80</div><div class="k">Arm 2 Distinct Primary-Last PIs</div></div>
+    <div class="kpi l1"><div class="v">2</div><div class="k">Verified Unretracted L1 Hits</div></div>
+    <div class="kpi l1"><div class="v">2.50%</div><div class="k">Arm 2 Open-Excel L1 Rate (2/80)</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Per-Hub Clean Denominators</h2>
+    <table>
+      <thead><tr><th>Hub</th><th>Arm</th><th>Institution</th><th>XML</th><th>Open-Excel</th><th>Distinct PIs</th><th>Workbooks</th><th>Raw Alerts</th><th>L1</th><th>L2</th><th>L1 Rate</th></tr></thead>
+      <tbody>
+        <tr><td><code>R1_HZ1H_XuShang</code></td><td>Arm 1</td><td>Hangzhou First People's Hosp (Westlake/ZJU)</td><td>33</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td></tr>
+        <tr><td><code>R1_SNNU_XiaolinZhu</code></td><td>Arm 1</td><td>Shaanxi Normal Univ (SNNU)</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>N/A</td></tr>
+        <tr><td><code>ECNU</code></td><td>Arm 2</td><td>East China Normal Univ (985)</td><td>20</td><td>20</td><td>20</td><td>25</td><td>4,975</td><td><span class="badge b-l1">1 L1</span></td><td>0</td><td><strong>5.00%</strong></td></tr>
+        <tr><td><code>BNU</code></td><td>Arm 2</td><td>Beijing Normal Univ (985)</td><td>20</td><td>20</td><td>20</td><td>40</td><td>10,946</td><td><span class="badge b-ok">0</span></td><td>0</td><td>0.00%</td></tr>
+        <tr><td><code>SWU</code></td><td>Arm 2</td><td>Southwest Univ (211)</td><td>20</td><td>20</td><td>20</td><td>27</td><td>883</td><td><span class="badge b-l1">1 L1</span></td><td>0</td><td><strong>5.00%</strong></td></tr>
+        <tr><td><code>SZU</code></td><td>Arm 2</td><td>Shenzhen Univ</td><td>20</td><td>20</td><td>20</td><td>26</td><td>6,331</td><td><span class="badge b-ok">0</span></td><td>0</td><td>0.00%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Verified Live Unretracted L1 Hits</h2>
+    <h3><span class="badge b-l1">L1 #1</span> SWU &mdash; Chong Li (<em>Nature Communications</em>, 2025) &bull; <code>PMC11986143</code> &bull; <code>PMID 40210849</code> &bull; <code>10.1038/s41467-025-58746-x</code></h3>
+    <ul>
+      <li><strong>Workbook:</strong> <code>41467_2025_58746_MOESM7_ESM.xlsx</code> (total <code>&lt;f&gt;=0</code>; <code>core.xml</code>: <code>kaicheng tang</code>, modified <code>2025-03-22T07:40:43Z</code>).</li>
+      <li><strong>Finding (Sheet <code>Supplementary Fig. 4</code>, panel <code>Fig. S5d</code>, FRET titration, <em>n</em>=137):</strong> <code>400 nM = (0 nM) / 1.1</code> (<strong>137/137 exact 2-dp</strong>, mean ratio <code>0.90908867</code>, CV=<code>1.45e-5</code>); <code>800 nM = (400 nM) / 1.1</code> (<strong>137/137 within &plusmn;0.011</strong>, 105/137 exact 2-dp, CV=<code>2.27e-5</code>); <code>1600 nM = (800 nM) / 1.2</code> (48/137 within &plusmn;0.011, 40/137 exact 2-dp, deviates at R50).</li>
+      <li><strong>Live Status:</strong> Unretracted (Crossref <code>updated-by=0</code>; PubMed <code>['Journal Article']</code>). Directly feeds panel <code>e</code> (<code>KD = 9.50 &mu;M</code>).</li>
+    </ul>
+    <h3><span class="badge b-l1">L1 #2</span> ECNU &mdash; Zhonghai Zhang (<em>Nature Communications</em>, 2024) &bull; <code>PMC11470939</code> &bull; <code>PMID 39396084</code> &bull; <code>10.1038/s41467-024-53154-z</code></h3>
+    <ul>
+      <li><strong>Workbook:</strong> <code>41467_2024_53154_MOESM6_ESM.xlsx</code> (total <code>&lt;f&gt;=0</code>; <code>core.xml</code>: creator <code>Fiona Gillespie</code>, lastModifiedBy <code>中海 张</code>, modified <code>2024-09-26T02:56:27Z</code>).</li>
+      <li><strong>Finding (Sheet <code>Figure 3</code>):</strong> <code>Fig. 3h</code> col <code>C</code> (<code>Cu1-TiO2-x/TET</code>) and <code>Fig. 3i</code> col <code>I</code> (<code>Cu1-TiO2-x/Z-MOF/TET/BSA</code>) share <strong>1,799/1,800 (99.944%) bit-identical IEEE-754 floating-point values</strong> (R3&ndash;R1801, 1,168 unique values), differing only at R2 (<code>t=0.1 s</code>: <code>0.5673</code> vs <code>0.8190</code>).</li>
+      <li><strong>Live Status:</strong> Unretracted (Crossref <code>updated-by=0</code>; PubMed <code>['Journal Article', "Research Support, Non-U.S. Gov't"]</code>). Directly serves as the core antifouling proof in <code>Fig. 3j</code>.</li>
+    </ul>
+    <div class="plate">
+      <div><img src="evidence/SWU_PMC11986143_SuppFig4-14.png" alt="SWU PMC11986143 Supp Fig 4d"></div>
+      <div><img src="evidence/ECNU_PMC11470939_Fig3_p5-05.png" alt="ECNU PMC11470939 Fig 3h vs 3i"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>0.0% FP Gate &mdash; Verified Benign Exclusions</h2>
+    <ul>
+      <li><code>BNU PMC13469592</code> ICLAC <code>"222"</code> &rarr; citation superscript on <code>Mg3(Bi,Sb)2</code>.</li>
+      <li><code>BNU PMC13168333</code> <code>const_ratio_affine</code> &rarr; header-row scan-rate outlier; actual CV curves independent (<code>r_diff=0.894&ndash;0.987</code>).</li>
+      <li><code>BNU PMC13181028</code> <code>body_scalar_scaling</code> &rarr; shifted <code>Time (ns)</code> x-axis columns; actual photon-counting decays independent.</li>
+      <li><code>ECNU PMC13720032</code> <code>const_ratio_affine</code> &rarr; R3 <code>Time/fs</code> header outlier; actual TA spectra independent (<code>r_diff=0.25&ndash;0.58</code>).</li>
+      <li><code>SZU PMC13796323</code> <code>const_ratio_affine</code> &rarr; exact <code>count/percentage</code> ratio (<code>152.79</code>, <code>118.93</code>).</li>
+      <li><code>ECNU PMC11014942</code>, <code>BNU PMC13478288</code>, <code>SZU PMC13518900</code>, <code>SZU PMC12715192</code> &rarr; legitimate proportion/unit/coordinate formulas.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

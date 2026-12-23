@@ -1,0 +1,926 @@
+{
+  "schema_version": "finding_schema.v1",
+  "generated_at": "2026-12-15T16:38:46.438755+00:00",
+  "paper_meta": {
+    "paper_id": "PMC11929837",
+    "doi": "10.1038/s41598-025-94968-1",
+    "pmcid": "PMC11929837",
+    "pmid": null,
+    "paper_title": "",
+    "journal": "",
+    "year": null,
+    "corresponding_author": null,
+    "files_scanned": [
+      "/tmp/phase3_seq_bench/PMC11929837.txt"
+    ]
+  },
+  "summary": {
+    "corpus_species": "human",
+    "total_sequences": 6,
+    "valid_sequences": 6,
+    "total_primer_pairs": 3,
+    "valid_primer_pairs": 3,
+    "iclac_cell_line_hits": 4,
+    "total_findings": 4,
+    "l1_findings": 0,
+    "l2_findings": 4,
+    "l3_findings": 0
+  },
+  "timing": {
+    "human_blast_sec": 0.961,
+    "mouse_blast_sec": 0.818,
+    "total_blast_sec": 1.779,
+    "unique_sequences": 6,
+    "total_sequences": 6,
+    "threads": 8
+  },
+  "db_info": {
+    "db_dir": "/home/auditor/data4/paper_audit/blast_db",
+    "human_db": "/home/auditor/data4/paper_audit/blast_db/human_transcripts",
+    "mouse_db": "/home/auditor/data4/paper_audit/blast_db/mouse_transcripts",
+    "gene_alias_db": "/home/auditor/data4/paper_audit/blast_db/gene_aliases.sqlite",
+    "iclac_source": "Cross-Contaminations_v14_distribution.xlsx",
+    "fingerprint_db": "/home/auditor/data4/paper_audit/blast_db/primer_fingerprints.sqlite"
+  },
+  "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC11929837 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC11929837.txt",
+  "findings": [
+    {
+      "finding_id": "SEQ-044755605586",
+      "paper_id": "PMC11929837",
+      "doi": "10.1038/s41598-025-94968-1",
+      "pmcid": "PMC11929837",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `5-8F`（文中写作 `5-8F`，共出现 10 次；登记号 ICLAC-00596，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC11929837.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "5-8F",
+        "matched_text": "5-8F",
+        "registration_id": "ICLAC-00596",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_C528",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Nasal pharynx, carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "26116706",
+        "occurrence_count": 10,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "ce. To investigate the role of LSM5 in the development of nasopharyngeal carcinoma, We efficiently transfected three small interfering Rnas targeting LSM5 into 5-8F and CNE2 cells, and verified the transfection effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e)",
+          "sfection effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e). Clonogenesis and EdU assays showed that LSM5 knockdown inhibited the viability and proliferation of 5-8F and CNE2 cells (Fig. 7 f–j). Wound healing and invasion assays demonstrated that downregulation",
+          "efit more from a chemotherapeutic regimen that includes these agents. Furthermore, we performed RT-qPCR and western blot analysis using seven cell lines (NP69, 5-8F, 6-10B, CNE-2Z, CNE1, S18, and S26) to verify mRNA and protein levels of prognostic genes. As e",
+          "onstructed based on the String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchas"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC11929837 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC11929837.txt",
+      "created_at": "2026-12-15T16:38:46.438513+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-0D02CFB233A5",
+      "paper_id": "PMC11929837",
+      "doi": "10.1038/s41598-025-94968-1",
+      "pmcid": "PMC11929837",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `CNE-2`（文中写作 `CNE2`，共出现 9 次；登记号 ICLAC-00474，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC11929837.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "CNE-2",
+        "matched_text": "CNE2",
+        "registration_id": "ICLAC-00474",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_6889",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Nasal pharynx, carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "18196576, 24991015",
+        "occurrence_count": 9,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "vestigate the role of LSM5 in the development of nasopharyngeal carcinoma, We efficiently transfected three small interfering Rnas targeting LSM5 into 5-8F and CNE2 cells, and verified the transfection effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e). Clonoge",
+          "effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e). Clonogenesis and EdU assays showed that LSM5 knockdown inhibited the viability and proliferation of 5-8F and CNE2 cells (Fig. 7 f–j). Wound healing and invasion assays demonstrated that downregulation of LSM5 ",
+          "cted based on the String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchased fro",
+          "ture medium for human NPC cells and NP69 cell was RPMI-1640 supplemented with 10% fetal bovine serum and K-SFM containing 10% fetal bovine serum, respectively. CNE2 and 5-8F cells were cultured under standard conditions to ensure that the cells were in good co"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC11929837 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC11929837.txt",
+      "created_at": "2026-12-15T16:38:46.438513+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-8708030CD778",
+      "paper_id": "PMC11929837",
+      "doi": "10.1038/s41598-025-94968-1",
+      "pmcid": "PMC11929837",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `6-10B`（文中写作 `6-10B`，共出现 4 次；登记号 ICLAC-00597，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC11929837.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "6-10B",
+        "matched_text": "6-10B",
+        "registration_id": "ICLAC-00597",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_C529",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Nasal pharynx, carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "26116706",
+        "occurrence_count": 4,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "ore from a chemotherapeutic regimen that includes these agents. Furthermore, we performed RT-qPCR and western blot analysis using seven cell lines (NP69, 5-8F, 6-10B, CNE-2Z, CNE1, S18, and S26) to verify mRNA and protein levels of prognostic genes. As expecte",
+          "on the String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchased from the BeNa ",
+          "ormal nasopharyngeal epithelial cells (NP69), while the experimental group included different nasopharyngeal carcinoma cell lines such as CNE1, S18, S26, 5-8F, 6-10B, and CNE2. After cell growth to the logarithmic phase, RNA was extracted using TRIzol reagent ",
+          "pithelial cells (NP69) were used as the control group, and the experimental group included different nasopharyngeal carcinoma cell lines (CNE1, S18, S26, 5-8F, 6-10b, and CNE2). All cells were cultured in medium at 37 °C, 5% CO₂. Cells in the logarithmic growt"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC11929837 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC11929837.txt",
+      "created_at": "2026-12-15T16:38:46.438513+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-22C3D8C9927F",
+      "paper_id": "PMC11929837",
+      "doi": "10.1038/s41598-025-94968-1",
+      "pmcid": "PMC11929837",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `CNE-1`（文中写作 `CNE1`，共出现 4 次；登记号 ICLAC-00473，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC11929837.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "CNE-1",
+        "matched_text": "CNE1",
+        "registration_id": "ICLAC-00473",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_6888",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Nasal pharynx, carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "18196576, 24991015",
+        "occurrence_count": 4,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "otherapeutic regimen that includes these agents. Furthermore, we performed RT-qPCR and western blot analysis using seven cell lines (NP69, 5-8F, 6-10B, CNE-2Z, CNE1, S18, and S26) to verify mRNA and protein levels of prognostic genes. As expected, the expressi",
+          "String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchased from the BeNa Culture",
+          "l group consisted of normal nasopharyngeal epithelial cells (NP69), while the experimental group included different nasopharyngeal carcinoma cell lines such as CNE1, S18, S26, 5-8F, 6-10B, and CNE2. After cell growth to the logarithmic phase, RNA was extracted",
+          "ormal nasopharyngeal epithelial cells (NP69) were used as the control group, and the experimental group included different nasopharyngeal carcinoma cell lines (CNE1, S18, S26, 5-8F, 6-10b, and CNE2). All cells were cultured in medium at 37 °C, 5% CO₂. Cells in"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC11929837_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC11929837 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC11929837.txt",
+      "created_at": "2026-12-15T16:38:46.438513+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    }
+  ],
+  "sequence_verifications": [
+    {
+      "seq_id": "SEQ_0001",
+      "sequence_dna": "TGTCCGATTCCTTCACCTCC",
+      "length": 20,
+      "claimed_gene": "LSM5",
+      "claimed_gene_raw": "LSM5",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC11929837.txt::prose::LSM5::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "LSM5"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000409952.3",
+        "gene_symbol": "LSM5",
+        "ensg_id": "ENSG00000106355.10",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 173,
+        "send": 192,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000206499",
+        "gene_symbol": "Ccdc61",
+        "ensg_id": "ENSMUSG00000074358",
+        "biotype": "protein_coding",
+        "pident": 94.444,
+        "align_len": 18,
+        "qlen": 20,
+        "qcov": 0.9,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 48,
+        "send": 31,
+        "evalue": 3.8,
+        "bitscore": 28.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `TGTCCGATTCCTTCACCTCC` 正确匹配人源目标基因 `LSM5`（声明 `LSM5`，ENST00000409952.3，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC11929837.txt",
+        "char_offset": 54554
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippet": "om Tsingke Biotechnology Co., Ltd. Beijing, China. Human specific primers for LSM5, Forward primer: 5′-TGTCCGATTCCTTCACCTCC-3′, reverse primer 5′-CATTTGTCCACAAGCTCTCACC-3′. Human specific primers for RBM20,"
+    },
+    {
+      "seq_id": "SEQ_0002",
+      "sequence_dna": "CATTTGTCCACAAGCTCTCACC",
+      "length": 22,
+      "claimed_gene": "LSM5",
+      "claimed_gene_raw": "LSM5",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC11929837.txt::prose::LSM5::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "LSM5"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000409952.3",
+        "gene_symbol": "LSM5",
+        "ensg_id": "ENSG00000106355.10",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 22,
+        "qlen": 22,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 275,
+        "send": 254,
+        "evalue": 0.000139,
+        "bitscore": 44.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000176595",
+        "gene_symbol": "Lsm5",
+        "ensg_id": "ENSMUSG00000091625",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 18,
+        "qlen": 22,
+        "qcov": 0.8182,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 4,
+        "sstrand": "minus",
+        "sstart": 77,
+        "send": 60,
+        "evalue": 0.022,
+        "bitscore": 36.2,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CATTTGTCCACAAGCTCTCACC` 正确匹配人源目标基因 `LSM5`（声明 `LSM5`，ENST00000409952.3，一致性 100.0%，22/22 nt）。",
+      "location": {
+        "file": "PMC11929837.txt",
+        "char_offset": 54597
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippet": "China. Human specific primers for LSM5, Forward primer: 5′-TGTCCGATTCCTTCACCTCC-3′, reverse primer 5′-CATTTGTCCACAAGCTCTCACC-3′. Human specific primers for RBM20, Forward primer: 5′-CCTCCCTTGAGCTCTCTCGC-3′,"
+    },
+    {
+      "seq_id": "SEQ_0003",
+      "sequence_dna": "CCTCCCTTGAGCTCTCTCGC",
+      "length": 20,
+      "claimed_gene": "RBM20",
+      "claimed_gene_raw": "RBM20",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC11929837.txt::prose::RBM20::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "RBM20",
+        "VGF"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000369519.4",
+        "gene_symbol": "RBM20",
+        "ensg_id": "ENSG00000203867.8",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 73,
+        "send": 92,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000163533",
+        "gene_symbol": "Rcbtb2",
+        "ensg_id": "ENSMUSG00000022106",
+        "biotype": "protein_coding",
+        "pident": 94.118,
+        "align_len": 17,
+        "qlen": 20,
+        "qcov": 0.85,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 4,
+        "sstrand": "plus",
+        "sstart": 6,
+        "send": 22,
+        "evalue": 15.0,
+        "bitscore": 26.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `CCTCCCTTGAGCTCTCTCGC` 正确匹配人源目标基因 `RBM20`（声明 `RBM20`，ENST00000369519.4，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC11929837.txt",
+        "char_offset": 54677
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippet": "-3′, reverse primer 5′-CATTTGTCCACAAGCTCTCACC-3′. Human specific primers for RBM20, Forward primer: 5′-CCTCCCTTGAGCTCTCTCGC-3′, reverse primer 5′-AGCTTGGCGGCATTTTGGAT-3′. GAPDH, Forward primer: 5′-GAAAGCCTG"
+    },
+    {
+      "seq_id": "SEQ_0004",
+      "sequence_dna": "AGCTTGGCGGCATTTTGGAT",
+      "length": 20,
+      "claimed_gene": "RBM20",
+      "claimed_gene_raw": "RBM20",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC11929837.txt::prose::RBM20::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "RBM20"
+      ],
+      "top_mouse_genes": [
+        "Rbm20"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000369519.4",
+        "gene_symbol": "RBM20",
+        "ensg_id": "ENSG00000203867.8",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 322,
+        "send": 303,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000164202",
+        "gene_symbol": "Rbm20",
+        "ensg_id": "ENSMUSG00000043639",
+        "biotype": "protein_coding",
+        "pident": 95.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 1,
+        "sstrand": "minus",
+        "sstart": 299,
+        "send": 280,
+        "evalue": 0.24,
+        "bitscore": 32.2,
+        "hit_quality": "near_perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `AGCTTGGCGGCATTTTGGAT` 正确匹配人源目标基因 `RBM20`（声明 `RBM20`，ENST00000369519.4，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC11929837.txt",
+        "char_offset": 54720
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippet": "CC-3′. Human specific primers for RBM20, Forward primer: 5′-CCTCCCTTGAGCTCTCTCGC-3′, reverse primer 5′-AGCTTGGCGGCATTTTGGAT-3′. GAPDH, Forward primer: 5′-GAAAGCCTGCCGGTGACTAA-3′, reverse primer 5′-GCCCAATAC"
+    },
+    {
+      "seq_id": "SEQ_0005",
+      "sequence_dna": "GAAAGCCTGCCGGTGACTAA",
+      "length": 20,
+      "claimed_gene": "GAPDH",
+      "claimed_gene_raw": "GAPDH",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC11929837.txt::prose::GAPDH::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "GAPDH"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000396858.5",
+        "gene_symbol": "GAPDH",
+        "ensg_id": "ENSG00000111640.15",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 36,
+        "send": 55,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000030724",
+        "gene_symbol": "Sesn2",
+        "ensg_id": "ENSMUSG00000028893",
+        "biotype": "protein_coding",
+        "pident": 94.118,
+        "align_len": 17,
+        "qlen": 20,
+        "qcov": 0.85,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 4,
+        "sstrand": "plus",
+        "sstart": 1225,
+        "send": 1241,
+        "evalue": 15.0,
+        "bitscore": 26.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `GAAAGCCTGCCGGTGACTAA` 正确匹配人源目标基因 `GAPDH`（声明 `GAPDH`，ENST00000396858.5，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC11929837.txt",
+        "char_offset": 54771
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippet": "imer: 5′-CCTCCCTTGAGCTCTCTCGC-3′, reverse primer 5′-AGCTTGGCGGCATTTTGGAT-3′. GAPDH, Forward primer: 5′-GAAAGCCTGCCGGTGACTAA-3′, reverse primer 5′-GCCCAATACGACCAAATCAGAG-3′. Western Blot (WB) assay Normal na"
+    },
+    {
+      "seq_id": "SEQ_0006",
+      "sequence_dna": "GCCCAATACGACCAAATCAGAG",
+      "length": 22,
+      "claimed_gene": "GAPDH",
+      "claimed_gene_raw": "GAPDH",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC11929837.txt::prose::GAPDH::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "GAPDH"
+      ],
+      "top_mouse_genes": [
+        "Gapdh"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000396858.5",
+        "gene_symbol": "GAPDH",
+        "ensg_id": "ENSG00000111640.15",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 22,
+        "qlen": 22,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 185,
+        "send": 164,
+        "evalue": 0.000139,
+        "bitscore": 44.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000182670",
+        "gene_symbol": "Gapdh",
+        "ensg_id": "ENSMUSG00000057666",
+        "biotype": "processed_transcript",
+        "pident": 95.455,
+        "align_len": 22,
+        "qlen": 22,
+        "qcov": 1.0,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 1,
+        "sstrand": "minus",
+        "sstart": 284,
+        "send": 263,
+        "evalue": 0.022,
+        "bitscore": 36.2,
+        "hit_quality": "near_perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `GCCCAATACGACCAAATCAGAG` 正确匹配人源目标基因 `GAPDH`（声明 `GAPDH`，ENST00000396858.5，一致性 100.0%，22/22 nt）。",
+      "location": {
+        "file": "PMC11929837.txt",
+        "char_offset": 54814
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippet": "rimer 5′-AGCTTGGCGGCATTTTGGAT-3′. GAPDH, Forward primer: 5′-GAAAGCCTGCCGGTGACTAA-3′, reverse primer 5′-GCCCAATACGACCAAATCAGAG-3′. Western Blot (WB) assay Normal nasopharyngeal epithelial cells (NP69) were use"
+    }
+  ],
+  "primer_pair_checks": [
+    {
+      "pair_group": "PMC11929837.txt::prose::LSM5::human",
+      "claimed_gene": "LSM5",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0001",
+      "reverse_seq_id": "SEQ_0002",
+      "forward_seq": "TGTCCGATTCCTTCACCTCC",
+      "reverse_seq": "CATTTGTCCACAAGCTCTCACC",
+      "verdict": "VALID_AMPLICON",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        103
+      ],
+      "min_amplicon_bp": 103,
+      "max_amplicon_bp": 103,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000409952.3",
+          "gene_symbol": "LSM5",
+          "biotype": "protein_coding",
+          "f_pos": [
+            173,
+            192
+          ],
+          "r_pos": [
+            275,
+            254
+          ],
+          "amplicon_bp": 103,
+          "orientation": "convergent"
+        }
+      ],
+      "summary_zh": "电子 PCR 验证通过：正/反向引物在 human 基因 `LSM5`（ENST00000409952.3）上呈异链相对扩增，预期扩增子长度 103–103 bp（合法范围 50–1500 bp）。"
+    },
+    {
+      "pair_group": "PMC11929837.txt::prose::RBM20::human",
+      "claimed_gene": "RBM20",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0003",
+      "reverse_seq_id": "SEQ_0004",
+      "forward_seq": "CCTCCCTTGAGCTCTCTCGC",
+      "reverse_seq": "AGCTTGGCGGCATTTTGGAT",
+      "verdict": "VALID_AMPLICON",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        250
+      ],
+      "min_amplicon_bp": 250,
+      "max_amplicon_bp": 250,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000369519.4",
+          "gene_symbol": "RBM20",
+          "biotype": "protein_coding",
+          "f_pos": [
+            73,
+            92
+          ],
+          "r_pos": [
+            322,
+            303
+          ],
+          "amplicon_bp": 250,
+          "orientation": "convergent"
+        }
+      ],
+      "summary_zh": "电子 PCR 验证通过：正/反向引物在 human 基因 `RBM20`（ENST00000369519.4）上呈异链相对扩增，预期扩增子长度 250–250 bp（合法范围 50–1500 bp）。"
+    },
+    {
+      "pair_group": "PMC11929837.txt::prose::GAPDH::human",
+      "claimed_gene": "GAPDH",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0005",
+      "reverse_seq_id": "SEQ_0006",
+      "forward_seq": "GAAAGCCTGCCGGTGACTAA",
+      "reverse_seq": "GCCCAATACGACCAAATCAGAG",
+      "verdict": "VALID_AMPLICON",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        150
+      ],
+      "min_amplicon_bp": 150,
+      "max_amplicon_bp": 150,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000396858.5",
+          "gene_symbol": "GAPDH",
+          "biotype": "protein_coding",
+          "f_pos": [
+            36,
+            55
+          ],
+          "r_pos": [
+            185,
+            164
+          ],
+          "amplicon_bp": 150,
+          "orientation": "convergent"
+        }
+      ],
+      "summary_zh": "电子 PCR 验证通过：正/反向引物在 human 基因 `GAPDH`（ENST00000396858.5）上呈异链相对扩增，预期扩增子长度 150–150 bp（合法范围 50–1500 bp）。"
+    }
+  ],
+  "cell_line_hits": [
+    {
+      "canonical_name": "5-8F",
+      "matched_text": "5-8F",
+      "registration_id": "ICLAC-00596",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_C528",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Nasal pharynx, carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "26116706",
+      "reported_by": "Ye et al, 2015",
+      "occurrence_count": 10,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippets": [
+        "ce. To investigate the role of LSM5 in the development of nasopharyngeal carcinoma, We efficiently transfected three small interfering Rnas targeting LSM5 into 5-8F and CNE2 cells, and verified the transfection effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e)",
+        "sfection effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e). Clonogenesis and EdU assays showed that LSM5 knockdown inhibited the viability and proliferation of 5-8F and CNE2 cells (Fig. 7 f–j). Wound healing and invasion assays demonstrated that downregulation",
+        "efit more from a chemotherapeutic regimen that includes these agents. Furthermore, we performed RT-qPCR and western blot analysis using seven cell lines (NP69, 5-8F, 6-10B, CNE-2Z, CNE1, S18, and S26) to verify mRNA and protein levels of prognostic genes. As e",
+        "onstructed based on the String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchas"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `5-8F`（文中写作 `5-8F`，共出现 10 次；登记号 ICLAC-00596，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    },
+    {
+      "canonical_name": "CNE-2",
+      "matched_text": "CNE2",
+      "registration_id": "ICLAC-00474",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_6889",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Nasal pharynx, carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "18196576, 24991015",
+      "reported_by": "Chan et al, 2008; Strong et al, 2014",
+      "occurrence_count": 9,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippets": [
+        "vestigate the role of LSM5 in the development of nasopharyngeal carcinoma, We efficiently transfected three small interfering Rnas targeting LSM5 into 5-8F and CNE2 cells, and verified the transfection effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e). Clonoge",
+        "effect with WB (Fig. 7 d) and RT-qPCR. (Fig. 7 e). Clonogenesis and EdU assays showed that LSM5 knockdown inhibited the viability and proliferation of 5-8F and CNE2 cells (Fig. 7 f–j). Wound healing and invasion assays demonstrated that downregulation of LSM5 ",
+        "cted based on the String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchased fro",
+        "ture medium for human NPC cells and NP69 cell was RPMI-1640 supplemented with 10% fetal bovine serum and K-SFM containing 10% fetal bovine serum, respectively. CNE2 and 5-8F cells were cultured under standard conditions to ensure that the cells were in good co"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `CNE-2`（文中写作 `CNE2`，共出现 9 次；登记号 ICLAC-00474，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    },
+    {
+      "canonical_name": "6-10B",
+      "matched_text": "6-10B",
+      "registration_id": "ICLAC-00597",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_C529",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Nasal pharynx, carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "26116706",
+      "reported_by": "Ye et al, 2015",
+      "occurrence_count": 4,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippets": [
+        "ore from a chemotherapeutic regimen that includes these agents. Furthermore, we performed RT-qPCR and western blot analysis using seven cell lines (NP69, 5-8F, 6-10B, CNE-2Z, CNE1, S18, and S26) to verify mRNA and protein levels of prognostic genes. As expecte",
+        "on the String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchased from the BeNa ",
+        "ormal nasopharyngeal epithelial cells (NP69), while the experimental group included different nasopharyngeal carcinoma cell lines such as CNE1, S18, S26, 5-8F, 6-10B, and CNE2. After cell growth to the logarithmic phase, RNA was extracted using TRIzol reagent ",
+        "pithelial cells (NP69) were used as the control group, and the experimental group included different nasopharyngeal carcinoma cell lines (CNE1, S18, S26, 5-8F, 6-10b, and CNE2). All cells were cultured in medium at 37 °C, 5% CO₂. Cells in the logarithmic growt"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `6-10B`（文中写作 `6-10B`，共出现 4 次；登记号 ICLAC-00597，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    },
+    {
+      "canonical_name": "CNE-1",
+      "matched_text": "CNE1",
+      "registration_id": "ICLAC-00473",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_6888",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Nasal pharynx, carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "18196576, 24991015",
+      "reported_by": "Chan et al, 2008; Strong et al, 2014",
+      "occurrence_count": 4,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC11929837.txt",
+      "context_snippets": [
+        "otherapeutic regimen that includes these agents. Furthermore, we performed RT-qPCR and western blot analysis using seven cell lines (NP69, 5-8F, 6-10B, CNE-2Z, CNE1, S18, and S26) to verify mRNA and protein levels of prognostic genes. As expected, the expressi",
+        "String website ( https://cn.string-db.org/ ), and the screening threshold was set at 0.4. Cell culture and transfection Human NPC cells 5-8F, CNE2, S18, 6-10B, CNE1, S26 along with human nasopharyngeal epithelial cell NP69, were purchased from the BeNa Culture",
+        "l group consisted of normal nasopharyngeal epithelial cells (NP69), while the experimental group included different nasopharyngeal carcinoma cell lines such as CNE1, S18, S26, 5-8F, 6-10B, and CNE2. After cell growth to the logarithmic phase, RNA was extracted",
+        "ormal nasopharyngeal epithelial cells (NP69) were used as the control group, and the experimental group included different nasopharyngeal carcinoma cell lines (CNE1, S18, S26, 5-8F, 6-10b, and CNE2). All cells were cultured in medium at 37 °C, 5% CO₂. Cells in"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `CNE-1`（文中写作 `CNE1`，共出现 4 次；登记号 ICLAC-00473，Table 1（无已知真实原始株））：常被误用作「Nasal pharynx, carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    }
+  ]
+}

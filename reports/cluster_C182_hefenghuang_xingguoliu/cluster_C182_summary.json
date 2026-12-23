@@ -1,0 +1,126 @@
+{
+  "cluster": "C182",
+  "title": "C171 Flagship Ring-1 & Ring-2/3 Escalation: Hefeng Huang (ZJU/Fudan ObGyn) + Xingguo Liu (CAS GIBH) + Sister PIs",
+  "server": "R1 (Lu-1, 48 CPUs, max_workers=6)",
+  "seeds_excluded": [
+    {
+      "pmid": "35585240",
+      "doi": "10.1038/s41586-022-04756-4",
+      "pi": "Hefeng Huang",
+      "journal": "Nature 2022"
+    },
+    {
+      "pmid": "32839595",
+      "doi": "10.1038/s42255-020-0267-9",
+      "pi": "Xingguo Liu",
+      "journal": "Nature Metabolism 2020"
+    }
+  ],
+  "zero_overlap_shield": {
+    "master_exclusions_dois": 43613,
+    "master_exclusions_pmids": 37264,
+    "master_exclusions_pmcids": 22961,
+    "doi_overlap": 0,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "totals": {
+    "total_papers_evaluated": 338,
+    "excel_papers_scanned": 65,
+    "excel_workbooks_scanned": 272,
+    "xml_papers_scanned": 228,
+    "distinct_r3_excel_pis": 50,
+    "raw_excel_flagged": 30,
+    "verified_L1": 1,
+    "verified_L2": 0,
+    "false_positive_rate_after_gate": "0.0%",
+    "excel_l1_rate_overall": "1/65 (1.54%)",
+    "excel_l1_rate_r3_gibh": "1/29 (3.45%)"
+  },
+  "arms": [
+    {
+      "arm": "R1_HefengHuang",
+      "scope": "Academician Hefeng Huang (non-seed 2018-2026; ZJU Women's Hosp / Fudan Obs&Gyn Hosp / IPMCH SJTU)",
+      "total_oa_nature_candidates": 189,
+      "excel_papers_scanned": 10,
+      "excel_workbooks_scanned": 39,
+      "xml_papers_scanned": 180,
+      "distinct_excel_last_authors": 3,
+      "raw_excel_flagged_any": 4,
+      "raw_excel_flagged_critical": 0,
+      "verified_L1": 0,
+      "verified_L2": 0,
+      "fp_cleared_after_manual_ooxml": 4,
+      "notes": "Seed PMID 35585240 (Nature 2022) excluded. All 4 flagged Excels (incl. 2026 Nat Metab PMID 42888303 qPCR ddCt) verified benign. 0 Bin metadata hits. 0 ICLAC v14, 0 k/N pct, 0 statcheck hits across 180 XMLs."
+    },
+    {
+      "arm": "R1_XingguoLiu",
+      "scope": "Xingguo Liu (non-seed 2018-2026; CAS GIBH / Bioland Laboratory Guangzhou)",
+      "total_oa_nature_candidates": 43,
+      "excel_papers_scanned": 6,
+      "excel_workbooks_scanned": 21,
+      "xml_papers_scanned": 32,
+      "distinct_excel_last_authors": 2,
+      "raw_excel_flagged_any": 0,
+      "raw_excel_flagged_critical": 0,
+      "verified_L1": 0,
+      "verified_L2": 0,
+      "fp_cleared_after_manual_ooxml": 0,
+      "notes": "Seed PMID 32839595 (Nat Metab 2020) excluded. 0 Excel anomalies, 0 Bin metadata hits, 0 ICLAC v14 / k/N / statcheck hits across 32 XMLs."
+    },
+    {
+      "arm": "R3_ZJU_Fudan_ObGyn_Hosps",
+      "scope": "Sister PIs excl. Hefeng Huang (2022-2026; Women's Hosp ZJU + Obs&Gyn Hosp Fudan Univ)",
+      "total_oa_nature_candidates": 64,
+      "excel_papers_scanned": 20,
+      "excel_workbooks_scanned": 76,
+      "xml_papers_scanned": 7,
+      "distinct_excel_last_authors": 21,
+      "raw_excel_flagged_any": 11,
+      "raw_excel_flagged_critical": 0,
+      "verified_L1": 0,
+      "verified_L2": 0,
+      "fp_cleared_after_manual_ooxml": 11,
+      "notes": "All 11 flagged Excels verified benign (genomic coord ratios, ROC grids, TCGA metadata, P@100=R@100). BinMeta flag on PMID 41708805 was substring 'bin' in 'bingjie lu'."
+    },
+    {
+      "arm": "R3_CAS_GIBH",
+      "scope": "Sister PIs excl. Xingguo Liu (2021-2026; CAS GIBH Guangzhou)",
+      "total_oa_nature_candidates": 42,
+      "excel_papers_scanned": 29,
+      "excel_workbooks_scanned": 136,
+      "xml_papers_scanned": 9,
+      "distinct_excel_last_authors": 29,
+      "raw_excel_flagged_any": 15,
+      "raw_excel_flagged_critical": 2,
+      "verified_L1": 1,
+      "verified_L2": 0,
+      "fp_cleared_after_manual_ooxml": 14,
+      "notes": "1 CONFIRMED UNRETRACTED L1: PMID 39256555 (Commun Biol 2024, Jinxin Xu & Jinsong Liu, CAS Key Lab of Regenerative Biology, GIBH) — FRAP live formulas =C9+0.08/=C9-0.09 + 30/30 exact 9-dp shifts + negative fluorescence. 14 other flagged Excels verified benign."
+    }
+  ],
+  "verified_hits": [
+    {
+      "tier": "L1",
+      "modality": "excel_source_data",
+      "arm": "R3_CAS_GIBH",
+      "pmid": "39256555",
+      "pmcid": "PMC11387744",
+      "doi": "10.1038/s42003-024-06820-3",
+      "year": "2024",
+      "journal": "Communications Biology",
+      "pi_name": "Jinxin Xu; Jinsong Liu",
+      "institution": "CAS Key Laboratory of Regenerative Biology / State Key Laboratory of Respiratory Disease, Guangzhou Institutes of Biomedicine and Health (GIBH), Chinese Academy of Sciences, Guangzhou, China",
+      "author_role": "last/corresponding (independent sister PI, excl. Xingguo Liu)",
+      "retraction_status": "UNRETRACTED_NO_ERRATUM (PubMed CommentsCorrections=[]; Crossref update-to=None, relation={})",
+      "workbook": "42003_2024_6820_MOESM7_ESM.xlsx",
+      "sheet": "Fig5G",
+      "p_value": "<1e-300",
+      "summary_zh_or_en": "UNRETRACTED, NO ERRATUM (Communications Biology 2024-09-10). Synthetic FRAP replicate fabrication in 42003_2024_6820_MOESM7_ESM.xlsx (sheet 'Fig5G', columns B-I, ROI.01/ROI.02/ROI.03): (1) Live OOXML fabrication formulas in rows 9-10: F9='=C9+0.08' (0.088553609), F10='=C10+0.08' (0.153121473), I9='=C9-0.09' (-0.081446391, physically impossible negative fluorescence), I10='=C10-0.09' (-0.016878527, physically impossible negative fluorescence); (2) Rows 11-38 pasted as values (<f>=None), yet ALL 30/30 post-bleach timepoints (t=31.090s-201.486s) satisfy ROI.02-ROI.01=+0.080000000 EXACT and ROI.03-ROI.01=-0.090000000 EXACT preserving all 9 decimal places; (3) Pre-bleach ROI.02 rows 4-7 shifted by -0.010 from ROI.01 (rounded to 5 dp). Internal negative controls: sibling sheets Fig1F, Fig4B, Fig4D, Fig6H show 0 formulas and 0 constant shifts. No guilt by association: Xingguo Liu is NOT an author on this paper."
+    }
+  ],
+  "minor_non_l1_notes": [
+    "R1_HefengHuang PMID 42888303 (2026 Nature Metabolism, Fig.2b): Benign qPCR ddCt formula; 4 raw Ct replicates labeled '(excluded)' directly in cell text.",
+    "R3_ZJU_Fudan_ObGyn_Hosps PMID 41708805 (2026 Scientific Reports): 'bin' substring match was author 'bingjie lu' (not 'Bin')."
+  ]
+}

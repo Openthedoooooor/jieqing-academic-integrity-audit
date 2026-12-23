@@ -1,0 +1,104 @@
+{
+  "cluster_id": "C237",
+  "server": "R2 (104 CPUs, 503G RAM)",
+  "mission": "Clustered escalation on Tianjin University Chemistry & Chemical Engineering from C190 + C204",
+  "global_exclusion_set": {
+    "dois": 143995,
+    "pmids": 252072,
+    "pmcids": 92717,
+    "explicit_c190_c204_tju_papers": 25
+  },
+  "critical_attribution_correction": {
+    "hit_id": "C204-L1-03",
+    "pmcid": "PMC12748915",
+    "doi": "10.1038/s41467-025-66293-8",
+    "prior_c204_label": "Hao Yu (Yu H), Tianjin University",
+    "verified_actual_author": "Hongwei Yu (yuhw@email.tjut.edu.cn)",
+    "verified_actual_institution": "Tianjin Key Laboratory of Functional Crystal Materials, Tianjin University of Technology (TJUT), Tianjin, China",
+    "note": "PMC11271512 (Hongwei Yu @ TJUT, 2024 Nature Commun) shares the exact same core.xml workbook creator ('Yujie Zhang') as C204-L1-03 PMC12748915, and was verified 0/1 L1 (clean)."
+  },
+  "totals": {
+    "scanned_clean": 13,
+    "workbooks_parsed": 36,
+    "sheets_scanned": 397,
+    "numeric_cells": 10084766,
+    "formula_cells": 7119,
+    "L1": 1,
+    "L2": 0,
+    "l1_rate_pct": 7.69,
+    "arm1_tju_yifu_yu_scanned": 2,
+    "arm1_tju_yifu_yu_L1": 1,
+    "arm1_tju_yifu_yu_rate_pct": 50.0,
+    "arm1_tju_hao_yu_scanned": 0,
+    "arm1_tjut_hongwei_yu_scanned": 1,
+    "arm1_tjut_hongwei_yu_L1": 0,
+    "arm2_r3_tju_scanned": 10,
+    "arm2_r3_tju_L1": 0,
+    "arm2_r3_tju_rate_pct": 0.0,
+    "arm2_r3_tju_wilson_95_ci_pct": [0.0, 27.75],
+    "fp_rate_pct": 0.0
+  },
+  "per_hub": [
+    {
+      "hub_id": "R1_TJU_YifuYu",
+      "scanned_clean": 2,
+      "L1": 1,
+      "L2": 0,
+      "papers": [
+        {"pmcid": "PMC13100173", "has_bin_zhang": true, "role": "coauthor (with Bin Zhang; last: Kian Ping Loh)", "verdict": "L1"},
+        {"pmcid": "PMC11246534", "has_bin_zhang": true, "role": "coauthor (last: Bin Zhang)", "verdict": "CLEAN"}
+      ]
+    },
+    {
+      "hub_id": "R1_TJU_HaoYu",
+      "scanned_clean": 0,
+      "L1": 0,
+      "L2": 0,
+      "note": "7 TJU-matched OA papers had 0 Excel Source Data workbooks; C204-L1-03 was actually Hongwei Yu (TJUT)"
+    },
+    {
+      "hub_id": "R1_TJU_HongweiYu_TJUT",
+      "scanned_clean": 1,
+      "L1": 0,
+      "L2": 0,
+      "papers": [
+        {"pmcid": "PMC11271512", "verdict": "CLEAN (mirror -1x simulated XRD and 297 K room-temp XRD re-plot are benign)"}
+      ]
+    },
+    {
+      "hub_id": "R3_TJU_ChemEng_MatSci",
+      "scanned_clean": 10,
+      "distinct_pis": 10,
+      "L1": 0,
+      "L2": 0,
+      "note": "10/10 independent-PI Nature Communications papers (2021-2022) audited with ZERO global overlap; 4 benign cross-figure re-plots cleared (PMC9250524, PMC9758126, PMC8371096, PMC9072325). Remaining 10 papers to reach N=20 were exhausted in strict non-excluded Nature Communications/Communications/npj pool via Europe PMC + doi.org."
+    }
+  ],
+  "verified_new_hits": [
+    {
+      "hit_id": "C237-L1-01",
+      "pmcid": "PMC13100173",
+      "pmid": "42014396",
+      "doi": "10.1038/s41467-026-71694-4",
+      "journal": "Nature Communications",
+      "pub_year": 2026,
+      "pub_date": "2026-04-21",
+      "volume_article": "17:3614",
+      "last_author": "Kian Ping Loh",
+      "coauthors_of_interest": ["Yifu Yu", "Bin Zhang", "Shuhe Han (first author)"],
+      "workbook": "41467_2026_71694_MOESM5_ESM.xlsx",
+      "ooxml_formula_tags": 0,
+      "core_xml_author": "creator=APUser; lastModifiedBy=Shuhe Han; modified=2026-03-05T13:57:59Z",
+      "crossref_status": "Live / Unretracted (updated-by=None, update-to=None)",
+      "evidence_image": "evidence/PMC13100173_evidence.jpg"
+    }
+  ],
+  "benign_ruled_out": [
+    "PMC13100173 Fig. 5c (E vs SHE): pH-dependent Nernst potential x-axis shift (benign).",
+    "PMC13100173 Fig. 1f vs SI Fig. 15: simulated XRD stick pattern scaled by 0.2x (benign).",
+    "PMC11271512 (Hongwei Yu @ TJUT): SI Fig. 1C vs 4a:L/4b:B (-1x mirror-image simulated XRD) and SI Fig. 1B vs 4b:C (same 297 K room-temp XRD re-plot).",
+    "PMC9250524 (R3): Fig.2b/Fig.3d DCOM XRD (-29.7114 stacked offset) and Fig.S4/Fig.S10 DCOM FTIR (+0.56742 stacked offset).",
+    "PMC9758126 (R3): Fig.2b vs SI Fig.8b LiFeHCF-1..5 same-sample cross-figure re-plot.",
+    "PMC8371096 (R3): Fig.3b vs SI Fig.3 geneM- same-dataset cross-figure re-plot."
+  ]
+}

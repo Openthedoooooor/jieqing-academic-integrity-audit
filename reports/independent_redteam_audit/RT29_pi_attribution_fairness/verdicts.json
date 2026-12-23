@@ -1,0 +1,242 @@
+{
+  "audit_id": "RT-29",
+  "title": "Named PI Serial-Lab Attribution, Chinese Homonym Collision & Middle-Author Fairness Audit",
+  "date": "2026-12-21",
+  "data_sources": {
+    "pubmed_xml_fetched": 295,
+    "openalex_json_fetched": 302,
+    "top100_csv": "d:\\coding\\论文审查\\ledger\\macro_analysis\\top100_p0_serial_labs.csv",
+    "master_l1_csv": "d:\\coding\\论文审查\\ledger\\macro_analysis\\live_unique_l1_papers_master.csv",
+    "cluster_matrix_csv": "d:\\coding\\论文审查\\ledger\\macro_analysis\\live_cluster_comparison_matrix.csv",
+    "shortlist_script": "d:\\coding\\论文审查\\src\\collector\\build_p0_campus_shortlist.py"
+  },
+  "confirmed_true_homonym_collisions_master_l1": [
+    {
+      "name": "Wei Li",
+      "total_rows": 6,
+      "distinct_scientists": 2,
+      "substring_false_matches": 1,
+      "details": [
+        {"scientist": "Wei Li #1 (CAS-IOZ/GWCMC, leways@ioz.ac.cn, 0000-0002-6235-0749)", "dois": ["10.1083/jcb.202108015", "10.1038/s41467-021-25227-w", "10.15252/embj.2020106864", "10.1002/advs.201900739"]},
+        {"scientist": "Wei Li #2 (Shandong Provincial Hospital / SDU, 0009-0001-5051-7791)", "dois": ["10.1126/sciadv.adg3365"], "note": "Also carries Erratum/EOC notice"},
+        {"scientist": "NOT Wei Li (Chun-Wei Li)", "dois": ["10.1038/s41467-021-23201-0"], "note": "Regex substring collision"}
+      ]
+    },
+    {
+      "name": "Lei Zhang",
+      "total_rows": 4,
+      "distinct_scientists": 4,
+      "details": [
+        {"scientist": "Nantong University (School of Medicine)", "dois": ["10.1016/j.chmed.2026.05.011"]},
+        {"scientist": "SDFMU (Orthopedic Surgery, 1818@sdhospital.com.cn, 0000-0002-9061-289X)", "dois": ["10.1038/s44321-026-00373-0"]},
+        {"scientist": "Chinese Academy of Forestry (Tree Genetics, leizhang1142@caf.ac.cn)", "dois": ["10.1038/s41467-026-71946-3"]},
+        {"scientist": "Shanghai University (School of Medicine, Leizhang100@163.com, 0000-0002-2494-5696)", "dois": ["10.1038/s41589-022-01014-6"]}
+      ]
+    },
+    {
+      "name": "Jing Zhang",
+      "total_rows": 3,
+      "distinct_scientists": 3,
+      "details": [
+        {"scientist": "SYSU Third Affiliated Hospital (Infectious Diseases, 0000-0003-0375-7095)", "dois": ["10.1186/s12967-026-08962-w"]},
+        {"scientist": "NJUPT (Flexible Electronics, iamjingzhang@njupt.edu.cn, 0000-0003-3666-1460)", "dois": ["10.1038/s41557-026-02168-9"]},
+        {"scientist": "WHU Zhongnan Hospital (Cancer Precision Diagnosis, 0000-0001-6438-9113)", "dois": ["10.15252/embj.2023113743"]}
+      ]
+    },
+    {
+      "name": "Yan Zhang",
+      "total_rows": 3,
+      "distinct_scientists": 3,
+      "details": [
+        {"scientist": "PKU (Cardiology, 0000-0002-8322-467X)", "dois": ["10.1002/advs.78526"]},
+        {"scientist": "Guangdong Women & Children Hospital / SUSTech (Radiology, doctorzhangyan@vip.163.com, 0000-0003-0159-9062)", "dois": ["10.1186/s12880-025-01711-3"]},
+        {"scientist": "ZJU Sir Run Run Shaw Hospital (Biophysics, zhang_yan@zju.edu.cn, 0000-0003-2189-0244)", "dois": ["10.1038/s41467-022-33851-3"]}
+      ]
+    },
+    {
+      "name": "Li Zhang",
+      "total_rows": 3,
+      "distinct_scientists": 3,
+      "non_mainland_leak_count": 1,
+      "details": [
+        {"scientist": "SJTU Xinhua Hospital (Cardiology, li.zhang@shsmu.edu.cn, 0000-0002-6906-3275)", "dois": ["10.1038/s44321-026-00476-8"]},
+        {"scientist": "Jinan University (Brain Science, zhangli@jnu.edu.cn, 0000-0003-1489-0879)", "dois": ["10.1038/s41467-024-47266-9"]},
+        {"scientist": "US NIH/NIAAA Bethesda MD USA (lzhang@mail.nih.gov, 0000-0002-7700-7345)", "dois": ["10.1038/s42255-021-00357-z"], "verdict": "NON_MAINLAND_LEAK"}
+      ]
+    },
+    {
+      "name": "Chao Liu",
+      "total_rows": 4,
+      "distinct_scientists": 2,
+      "details": [
+        {"scientist": "CAS-IOZ/GWCMC (Reproductive Health, 0000-0002-8844-0697 / 0000-0003-0237-0139)", "dois": ["10.1073/pnas.2517398123", "10.15252/embj.2020106864", "10.1002/advs.201900739"]},
+        {"scientist": "Xiamen University School of Public Health (liuchao66888@xmu.edu.cn, 0000-0003-1951-2375)", "dois": ["10.1038/s41467-026-71363-6"]}
+      ]
+    },
+    {
+      "name": "Yong Liu",
+      "total_rows": 7,
+      "distinct_scientists": 2,
+      "middle_non_corr_count": 2,
+      "details": [
+        {"scientist": "WHU Life Sciences (liuyong31279@whu.edu.cn, 0000-0001-7771-4181)", "dois": ["10.1038/s41467-025-68276-1", "10.1038/s41556-024-01418-7", "10.1038/s41467-023-39713-w", "10.1038/s41467-023-40571-9", "10.1038/s42255-022-00631-8", "10.1038/s41586-021-04127-5"]},
+        {"scientist": "Nankai University (y.liu@nankai.edu.cn, 0000-0003-1738-7857)", "dois": ["10.1038/s41467-025-60570-2"]}
+      ]
+    },
+    {
+      "name": "Wen Liu",
+      "total_rows": 8,
+      "distinct_scientists": 2,
+      "middle_non_corr_count": 1,
+      "details": [
+        {"scientist": "Xiamen University Pharm Sci (w2liu@xmu.edu.cn, 0000-0003-3434-4162)", "dois": ["10.1038/s41419-026-08499-2", "10.1073/pnas.2607452123", "10.1038/s41392-026-02742-0", "10.1038/s43018-025-00958-7", "10.1002/advs.202206663", "10.1158/1078-0432.ccr-22-3836", "10.1038/s41467-021-21963-1"]},
+        {"scientist": "Qilu Hospital Qingdao SDU Stomatology (0000-0002-7364-0469)", "dois": ["10.3389/fimmu.2026.1921455"]}
+      ]
+    },
+    {
+      "name": "Xiao Yu",
+      "total_rows": 6,
+      "distinct_scientists": 2,
+      "details": [
+        {"scientist": "SDU Physiology (yuxiao@sdu.edu.cn, 0000-0003-1119-8334)", "dois": ["10.1038/s41589-023-01456-6", "10.1038/s42255-023-00899-4", "10.1038/s41589-022-01084-6", "10.1038/s41467-022-33851-3"]},
+        {"scientist": "GDPH/SMU Clinical Lab Med (0000-0003-2491-9110)", "dois": ["10.1371/journal.pbio.3002961", "10.7554/elife.87935"]}
+      ]
+    },
+    {
+      "name": "Yong Xu",
+      "total_rows": 7,
+      "distinct_scientists": 3,
+      "middle_non_corr_count": 1,
+      "details": [
+        {"scientist": "NMU Cardiovascular (yjxu@njmu.edu.cn, 0000-0003-1470-9371)", "dois": ["10.1038/s44321-025-00305-4", "10.1002/advs.202101957", "10.3389/fcell.2021.705302", "10.1016/j.redox.2021.102079", "10.3389/fcell.2020.00340"]},
+        {"scientist": "NMU Affiliated Eye Hospital (yxu4696@njmu.edu.cn, 0000-0002-8361-9970)", "dois": ["10.1016/j.redox.2023.102952"]},
+        {"scientist": "NMU Jiangning Hospital Lab Med (pos 3/9 middle)", "dois": ["10.5114/aoms.2020.98425"], "note": "AI correctly annotated NOT 81725001 in rawPI"}
+      ]
+    },
+    {
+      "name": "Wei Zhao",
+      "total_rows": 5,
+      "distinct_scientists": 3,
+      "middle_non_corr_count": 2,
+      "details": [
+        {"scientist": "SDU Pathogenic Biology (wzhao@sdu.edu.cn, 0000-0001-8440-2274)", "dois": ["10.1038/s44321-026-00373-0", "10.1371/journal.ppat.1011902", "10.1371/journal.ppat.1011314"]},
+        {"scientist": "SDU Qilu Hospital Clinical Trials (zhao4wei2@hotmail.com, 0000-0002-1830-338X)", "dois": ["10.1038/s41467-026-70764-x"]},
+        {"scientist": "XJTU Stomatology (pos 2/14 middle)", "dois": ["10.1038/s41467-026-72821-x"]}
+      ]
+    },
+    {
+      "name": "Wei Zhang",
+      "total_rows": 3,
+      "distinct_scientists": 3,
+      "details": [
+        {"scientist": "PKU Institute of Ecology (A5121956013)", "dois": ["10.1002/advs.202518072"]},
+        {"scientist": "Tsinghua IDG/McGovern (wei_zhang@mail.tsinghua.edu.cn, 0000-0002-1648-3364)", "dois": ["10.1038/s41467-025-68275-2"]},
+        {"scientist": "Guangdong Pharm Univ 1st Hosp (0000-0002-4832-6961, pos 21/23 middle)", "dois": ["10.1038/s41467-020-19042-y"]}
+      ]
+    },
+    {
+      "name": "Bin Li",
+      "total_rows": 4,
+      "distinct_scientists": 2,
+      "details": [
+        {"scientist": "Soochow Univ Orthopedics (binli@suda.edu.cn, 0000-0001-8516-9953)", "dois": ["10.1038/s41467-025-58059-z", "10.1186/s12951-024-02823-8", "10.12336/biomatertransl.2023.01.005"]},
+        {"scientist": "SJTU Ruijin Hospital (0000-0002-7640-8884)", "dois": ["10.15252/embr.202050308"]}
+      ]
+    },
+    {
+      "name": "Sheng Wang",
+      "total_rows": 5,
+      "distinct_scientists": 2,
+      "substring_false_matches": 2,
+      "details": [
+        {"scientist": "USTC 1st Affil Hosp Anesthesiology (iamsheng2020@ustc.edu.cn, 0000-0003-0723-8495)", "dois": ["10.1186/s13041-026-01312-3", "10.1038/s41467-025-67765-7"]},
+        {"scientist": "CAS-CEMCS (wangsheng@sibcb.ac.cn, 0000-0003-4176-8844)", "dois": ["10.1038/s41593-021-00971-w"]},
+        {"scientist": "NOT Sheng Wang (Lian-Sheng Wang / Guang-Sheng Wang)", "dois": ["10.1038/s41419-026-09231-w", "10.1038/s41467-025-68035-2"]}
+      ]
+    },
+    {
+      "name": "Tao Wang",
+      "total_rows": 3,
+      "distinct_scientists": 2,
+      "details": [
+        {"scientist": "WHUT Materials Science (twang@whut.edu.cn, 0000-0002-5887-534X)", "dois": ["10.1038/s41467-024-51359-w", "10.1038/s41467-023-42071-2"]},
+        {"scientist": "SYSU 7th Affil Hosp Shenzhen (wangtao@sysush.com, 0000-0002-2678-7521)", "dois": ["10.1186/s12943-025-02554-w"]}
+      ]
+    },
+    {
+      "name": "Ji Li",
+      "total_rows": 4,
+      "distinct_scientists": 2,
+      "details": [
+        {"scientist": "CSU Xiangya Dermatology (liji_xy@csu.edu.cn, 0000-0003-0931-5562)", "dois": ["10.1038/s41467-026-70153-4", "10.1002/ctm2.1660", "10.1038/s41467-024-50970-1"]},
+        {"scientist": "Southwest Medical Univ Cardiology (0009-0008-4484-4041)", "dois": ["10.1096/fba.2026-00164"]}
+      ]
+    },
+    {
+      "name": "Yang Hou",
+      "total_rows": 3,
+      "distinct_scientists": 2,
+      "details": [
+        {"scientist": "ZJU Chemical Engineering (yhou@zju.edu.cn, 0000-0001-9795-8503)", "dois": ["10.1038/s41467-026-73899-z", "10.1038/s41467-025-62290-z"]},
+        {"scientist": "CMU Shengjing Hospital Radiology", "dois": ["10.21037/qims-24-15"]}
+      ]
+    },
+    {
+      "name": "Yan Liu",
+      "total_rows": 5,
+      "distinct_scientists": 2,
+      "middle_non_corr_count": 3,
+      "non_mainland_leak_count": 1,
+      "details": [
+        {"scientist": "NMU Stem Cell & Neural Regeneration (0000-0003-2918-5398)", "dois": ["10.1111/cpr.70207", "10.1172/jci196094", "10.1038/s41593-025-02117-8", "10.1038/s41467-019-12758-6"], "note": "s41593-025-02117-8 is NON_MAINLAND_CORR & pos 10/14 middle"},
+        {"scientist": "XJTU Endocrinology (pos 2/11 middle)", "dois": ["10.1038/s41418-026-01927-y"]}
+      ]
+    }
+  ],
+  "non_mainland_leaks_detected": [
+    {"doi": "10.1038/s42255-021-00357-z", "pi_listed": "Li Zhang", "verdict": "NON_MAINLAND_LEAK", "evidence": "Last/corresponding author at US NIH/NIAAA, Bethesda, MD, USA (lzhang@mail.nih.gov)"},
+    {"doi": "10.1038/s41467-023-38443-3", "pi_listed": "Jing Liu (1st), Gordon J Freeman", "verdict": "NON_MAINLAND_LEAK", "evidence": "First author Jing Liu at Harvard Medical School / BIDMC, Boston, MA, USA; corresponding Gordon J Freeman (USA)"},
+    {"doi": "10.1038/s41586-022-05030-3", "pi_listed": "Yihai Cao (Karolinska); Yuguo Chen", "verdict": "NON_MAINLAND_LEAK", "evidence": "Non-CN corresponding author (Karolinska Institutet, Sweden)"},
+    {"doi": "10.1038/s41593-025-02117-8", "pi_listed": "刘妍 (Yan Liu)", "verdict": "NON_MAINLAND_LEAK", "evidence": "Non-CN corresponding author; Yan Liu is middle author 10/14"},
+    {"doi": "10.1038/s41467-020-17525-6", "pi_listed": "Tao Cheng", "verdict": "NON_MAINLAND_LEAK", "evidence": "Non-CN corresponding author; Tao Cheng is middle author 14/21"}
+  ],
+  "middle_author_fairness_flags_master_l1": [
+    {"name": "Dali Li", "middle_non_corr": 3, "total": 3, "dois": ["10.1038/s43856-026-01598-3", "10.1038/s41467-022-33932-3", "10.1038/s41467-019-11839-w"]},
+    {"name": "Tao Cheng", "middle_non_corr": 2, "total": 3, "dois": ["10.1038/s41467-023-39958-5", "10.1038/s41467-020-17525-6"]},
+    {"name": "Jun Cui", "middle_non_corr": 2, "total": 8, "dois": ["10.1038/s44161-023-00314-x", "10.1038/s42255-022-00547-3"]},
+    {"name": "Xiaoping Miao", "middle_non_corr": 2, "total": 7, "dois": ["10.1038/s41418-026-01838-y", "10.1038/s41467-025-62826-3"]},
+    {"name": "Yong Liu", "middle_non_corr": 2, "total": 7, "dois": ["10.1038/s41467-023-40571-9", "10.1038/s41586-021-04127-5"]},
+    {"name": "Bo Huang", "middle_non_corr": 1, "total": 11, "dois": ["10.1038/s41467-019-13700-6"]},
+    {"name": "Peng Jiang", "middle_non_corr": 1, "total": 7, "dois": ["10.1038/s41467-020-15819-3"], "note": "Correctly labeled co-author in rawPI"},
+    {"name": "Bo Zhong", "middle_non_corr": 1, "total": 6, "dois": ["10.1038/s41467-025-59621-5"]},
+    {"name": "Wen Liu", "middle_non_corr": 1, "total": 8, "dois": ["10.1073/pnas.2607452123"], "note": "Correctly labeled #13/19 co-author in rawPI"},
+    {"name": "Xinyang Hu", "middle_non_corr": 1, "total": 3, "dois": ["10.1038/s41467-023-37291-5"]},
+    {"name": "Chaojun Li", "middle_non_corr": 1, "total": 3, "dois": ["10.1038/s43587-025-00946-7"]}
+  ],
+  "false_homonym_alarms_acquitted": [
+    "Bo Huang (same tjhuangbo@hotmail.com, CAMS/PUMCH+HUST dual affiliation)",
+    "Zi-Jiang Chen (same chenzijiang@hotmail.com, 0000-0001-6637-6631, SDU+SJTU)",
+    "Xinyang Hu (same hxy0507@zju.edu.cn, ZJU-2AH)",
+    "Guozhi Xiao (same xiaogz@sustech.edu.cn, SUSTech)",
+    "Zhi Zhang (same zhizhang@ustc.edu.cn, USTC Anesthesiology)",
+    "Zhiqiang Liu (same 0000-0002-0677-8097 moved TMU -> SDFMU)",
+    "Hui Xie (same huixie@csu.edu.cn, CSU Xiangya)",
+    "Tao Cheng (same PUMCH/CAMS State Key Lab of Experimental Hematology)",
+    "Lei Zheng (same Nanfang Hospital SMU Lab Med; advs.202512494 has CORRECTION notice)",
+    "Aifu Lin (same linaifu@zju.edu.cn, 0000-0002-3968-3617, ZJU)"
+  ],
+  "top100_p0_serial_labs_verdicts": {
+    "overlap_with_live_l1_master": "0/100 (100% are paywalled PDF shortlist items from need_institutional_pdf_master.csv)",
+    "substring_bug": "build_p0_campus_shortlist.py gives +50 serial-lab score on bare substrings 'lin', 'jiang', 'hong', etc.",
+    "rank34_homonym_misattribution": {
+      "doi": "10.1021/acsnano.0c06656",
+      "title": "Few-Layer Bismuthene for Checkpoint Knockdown Enhanced Cancer Immunotherapy",
+      "credited_to": "Hub C66-C1: Jiayang Li / Hong Yu (李家洋/余泓) [CAS-IGDB plant biologists]",
+      "actual": "Jiayang Li at USTC/PUMCH/CAMS (pos 12/15 middle author); Hong Yu is NOT even on the paper!"
+    },
+    "middle_non_corr_pairs": 18,
+    "author_not_found_pairs": 11,
+    "retracted": 0,
+    "erratum_or_eoc_notices": 31
+  }
+}

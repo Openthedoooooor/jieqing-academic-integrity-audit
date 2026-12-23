@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C170 Forensic Integrity Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 20px; color: #1e293b; background: #f8fafc; line-height: 1.55; }
+  h1, h2, h3 { color: #0f172a; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px 24px; margin: 18px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .badge-l1 { background: #dc2626; color: #fff; padding: 3px 9px; border-radius: 5px; font-weight: 700; font-size: 0.85em; }
+  .badge-ok { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 5px; font-size: 0.82em; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 12px 14px; text-align: center; }
+  .kpi .val { font-size: 1.6em; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 0.82em; color: #475569; }
+  .alert { border-left: 5px solid #dc2626; }
+</style>
+</head>
+<body>
+  <h1>Cluster C170 Forensic Integrity Audit Report</h1>
+  <p><strong>Arm 1:</strong> BIT <code>Shoujun Zheng*</code> Ring-1 escalation (seed <code>PMC13500700</code> excluded, 2020–2026)<br>
+  <strong>Arm 2:</strong> 4 Unaudited Double-First-Class Universities Ring-3 (NENU, SNNU, CNU, CUG; 2022–2026; strict 1 paper / distinct primary-last PI)<br>
+  <strong>Zero-Overlap Assertion:</strong> <span class="badge-ok">PASS</span> <code>pmid_overlap=0</code>, <code>pmcid_overlap=0</code>, <code>doi_overlap=0</code> vs 63,326 PMIDs / 23,147 PMCIDs / 58,655 DOIs.</p>
+
+  <div class="grid">
+    <div class="kpi"><div class="val">79</div><div class="lbl">Papers Audited</div></div>
+    <div class="kpi"><div class="val">76</div><div class="lbl">Arm-2 Distinct Last PIs</div></div>
+    <div class="kpi"><div class="val">171</div><div class="lbl">Workbooks Scanned</div></div>
+    <div class="kpi"><div class="val" style="color:#dc2626">1</div><div class="lbl">Verified Unretracted L1</div></div>
+    <div class="kpi"><div class="val">98.68%</div><div class="lbl">Arm-2 Clean Rate (75/76)</div></div>
+  </div>
+
+  <div class="card">
+    <h2>1. Exact Clean Denominators</h2>
+    <table>
+      <tr><th>Hub ID</th><th>Institution</th><th>Years</th><th class="num">Papers</th><th class="num">Distinct PIs</th><th class="num">Workbooks</th><th class="num">Raw Alerts</th><th class="num">CF / ICLAC</th><th class="num">L1</th><th class="num">L2</th><th class="num">Clean Rate</th></tr>
+      <tr><td><code>A1_ShoujunZheng_BIT</code></td><td>BIT (<code>Shoujun Zheng*</code>)</td><td>2021–2025</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0 / 0</td><td class="num">0</td><td class="num">0</td><td class="num">100.0% (no Excel SI)</td></tr>
+      <tr><td><code>A2_NENU_R3</code></td><td>Northeast Normal Univ (NENU)</td><td>2023–2026</td><td class="num">20</td><td class="num">20</td><td class="num">69</td><td class="num">1,445</td><td class="num">0 / 0</td><td class="num">0</td><td class="num">0</td><td class="num">20/20 (100.0%)</td></tr>
+      <tr><td><code>A2_SNNU_R3</code></td><td>Shaanxi Normal Univ (SNNU)</td><td>2022–2026</td><td class="num">20</td><td class="num">20</td><td class="num">31</td><td class="num">10,186</td><td class="num">0 / 0</td><td class="num" style="color:#dc2626;font-weight:700">1</td><td class="num">0</td><td class="num">19/20 (95.0%)</td></tr>
+      <tr><td><code>A2_CNU_R3</code></td><td>Capital Normal Univ (CNU)</td><td>2022–2026</td><td class="num">16</td><td class="num">16</td><td class="num">40</td><td class="num">1,880</td><td class="num">0 / 0</td><td class="num">0</td><td class="num">0</td><td class="num">16/16 (100.0%)</td></tr>
+      <tr><td><code>A2_CUG_R3</code></td><td>China Univ of Geosciences (CUG)</td><td>2025–2026</td><td class="num">20</td><td class="num">20</td><td class="num">31</td><td class="num">3,227</td><td class="num">0 / 0</td><td class="num">0</td><td class="num">0</td><td class="num">20/20 (100.0%)</td></tr>
+    </table>
+  </div>
+
+  <div class="card alert">
+    <h2><span class="badge-l1">L1</span> PMC12701061 &mdash; Shaanxi Normal University (SNNU), <em>Nature Communications</em> (2025)</h2>
+    <p><strong>PMID:</strong> <code>41387959</code> &nbsp;|&nbsp; <strong>DOI:</strong> <code>10.1038/s41467-025-66852-z</code> &nbsp;|&nbsp; <strong>PI:</strong> <code>Xiaolin Zhu*</code> (<code>primary_last</code>) &nbsp;|&nbsp; <strong>Status:</strong> Unretracted (Crossref <code>updated-by=[]</code>; PubMed <code>Journal Article</code>)</p>
+    <p><strong>Evidence:</strong> <code>41467_2025_66852_MOESM11_ESM.xlsx</code> (total workbook formulas <code>&lt;f&gt;=0</code>; <code>core.xml</code>: <code>creator='274356126'</code>, <code>lastModifiedBy='BIng.'</code>, modified <code>2025-11-09</code>). Across <code>n=301</code> wavelengths in <code>Fig. S44a</code> (Flu-DADK) and <code>Fig. S44b</code> (Py-DADK), five temperature-dependent PL spectra (220K–300K) are exact zero-formula scalar multiples of 220K (scaling even random CCD noise identically, <code>r_diff=0.999999999999–1.000000000000</code>), and <code>260K</code> is a bit-identical duplicate of <code>240K</code> in Flu-DADK. Adjacent authentic acquisitions (310K–350K) in the exact same sheet show independent noise (<code>r_diff=0.268–0.377</code>). These spectra feed the Arrhenius fits for the reported exciton binding energies (<code>E_b = 118.5</code> and <code>130.3 meV</code>) in Supplementary Fig. 45.</p>
+    <table>
+      <tr><th>Sheet</th><th>Spectrum Pair</th><th class="num">n</th><th class="num">Pearson r</th><th class="num">First-Diff r<sub>diff</sub></th><th class="num">Mean Ratio</th><th class="num">CV(ratio)</th></tr>
+      <tr><td><code>Fig. S44a</code></td><td>240K (C) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">0.999999999999</td><td class="num">0.9568121060</td><td class="num">1.067e-07</td></tr>
+      <tr><td><code>Fig. S44a</code></td><td>260K (D) / 240K (C)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">1.000000000000</td><td class="num">1.0000000000</td><td class="num">0.000e+00</td></tr>
+      <tr><td><code>Fig. S44a</code></td><td>280K (E) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">0.999999999999</td><td class="num">0.9139868611</td><td class="num">8.791e-08</td></tr>
+      <tr><td><code>Fig. S44a</code></td><td>300K (F) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">0.999999999999</td><td class="num">0.7923580024</td><td class="num">1.126e-07</td></tr>
+      <tr><td><code>Fig. S44a</code></td><td><em>310K (G) / 220K (B) — control</em></td><td class="num">301</td><td class="num">0.999150</td><td class="num">0.3213</td><td class="num">0.7650</td><td class="num">7.122e-02</td></tr>
+      <tr><td><code>Fig. S44b</code></td><td>240K (C) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">1.000000000000</td><td class="num">0.9881980286</td><td class="num">4.894e-08</td></tr>
+      <tr><td><code>Fig. S44b</code></td><td>260K (D) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">1.000000000000</td><td class="num">0.9694970870</td><td class="num">4.553e-08</td></tr>
+      <tr><td><code>Fig. S44b</code></td><td>280K (E) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">1.000000000000</td><td class="num">0.8582317436</td><td class="num">4.646e-08</td></tr>
+      <tr><td><code>Fig. S44b</code></td><td>300K (F) / 220K (B)</td><td class="num">301</td><td class="num">1.000000000000</td><td class="num">1.000000000000</td><td class="num">0.7186194229</td><td class="num">4.923e-08</td></tr>
+    </table>
+    <p><strong>Secondary anomaly in same workbook:</strong> Sheet <code>Figure 2a</code> (FT-IR): <code>TPM-Br</code> (Col B) and <code>TPM-DADK</code> (Col C) share <code>936/2,518 (37.17%)</code> bit-identical 5-dp values while differing up to <code>99.44</code> elsewhere.</p>
+    <h3>Published PDF Visual Verification (<code>MOESM1_ESM.pdf</code>, p. 44)</h3>
+    <img src="PMC12701061_SuppFig44_p44.png" alt="PMC12701061 Supplementary Fig. 44 and 45">
+  </div>
+
+  <div class="card">
+    <h2>2. Clean Exonerations (0% FP Verification Gate)</h2>
+    <p>All other high-scoring automated alerts across 171 workbooks were inspected at raw OOXML header/formula level and rejected as benign: <code>PMC13620147</code> (Luminance vs L/L0%), <code>PMC13874409</code> / <code>PMC13093992</code> / <code>PMC11906883</code> / <code>PMC13377043</code> (<code>p.adjust</code> vs <code>qvalue</code> &amp; complementary counts), <code>PMC11779845</code> (<code>0.004/0.008</code> quantization), <code>PMC12800267</code> (<code>k/11</code> quantization &amp; <code>23-x</code> complement), <code>PMC10776613</code> (<code>n.umi</code> vs <code>Size_Factor</code>), <code>PMC12698680</code> (normalization formulas), <code>PMC12660683</code> (depth-age model), <code>PMC12328812</code> (geotechnical formula <code>0.11+0.0037*H2</code>), and <code>PMC13620137</code> (wavenumber vs index).</p>
+  </div>
+</body>
+</html>

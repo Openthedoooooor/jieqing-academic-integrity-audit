@@ -1,0 +1,114 @@
+{
+  "audit_id": "ADV-9",
+  "scope": "Stratified Random Sample (N=40, SEED=20261209) of Nature Flagship Sub-Journal L1 Papers OUTSIDE Top-100, excluding main-journal Nature, Nature Communications / Communications*, and Bo Huang's 21 papers",
+  "eligible_pool_size": 149,
+  "sample_size": 40,
+  "seed": 20261209,
+  "pool_modality_composition": {
+    "Source Data Excel": 149,
+    "BLAST": 0,
+    "Other": 0
+  },
+  "counts": {
+    "PRIORITY_INVESTIGATION": 34,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE": 4,
+    "ALREADY_CORRECTED_EOC_OR_RETRACTED": 2,
+    "RETRACT_CLAIM_FP": 0
+  },
+  "survival_metrics": {
+    "non_fp_rate_of_40": 1.0,
+    "non_fp_wilson_95ci": [
+      0.9124,
+      1.0
+    ],
+    "unretracted_anomaly_survival_of_40": 0.95,
+    "unretracted_anomaly_survival_of_40_wilson_95ci": [
+      0.835,
+      0.9862
+    ],
+    "strict_priority_rate_of_40": 0.85,
+    "strict_priority_wilson_95ci": [
+      0.7093,
+      0.9294
+    ],
+    "unretracted_survival_excl_corrected": 1.0,
+    "unretracted_survival_excl_corrected_wilson_95ci": [
+      0.9082,
+      1.0
+    ]
+  },
+  "guardrail_1_pmid_corrections": [
+    {
+      "adv9_id": "ADV9-36",
+      "doi": "10.1038/s43018-020-0089-4",
+      "ledger_pmid": "35121853",
+      "live_pubmed_pmid": "35122046",
+      "issue": "wrong_pmid_in_ledger"
+    },
+    {
+      "adv9_id": "ADV9-10",
+      "doi": "10.1038/s41557-024-01480-6",
+      "ledger_pmid": "",
+      "live_pubmed_pmid": "38641678",
+      "issue": "missing_pmid_populated"
+    },
+    {
+      "adv9_id": "ADV9-11",
+      "doi": "10.1038/s41557-026-02168-9",
+      "ledger_pmid": "",
+      "live_pubmed_pmid": "42209739",
+      "issue": "missing_pmid_populated"
+    },
+    {
+      "adv9_id": "ADV9-24",
+      "doi": "10.1038/s43018-026-01284-2",
+      "ledger_pmid": "",
+      "live_pubmed_pmid": "43126908",
+      "issue": "missing_pmid_populated"
+    }
+  ],
+  "half_patched_or_unrelated_errata": [
+    {
+      "adv9_id": "ADV9-26",
+      "doi": "10.1038/s43587-026-01075-5",
+      "corr_doi": "10.1038/s43587-026-01156-5",
+      "note": "HALF-PATCHED: Correction fixed LTP traces & images, but live MOESM16 AJ182:AK187 remains 6/6 exact clone"
+    },
+    {
+      "adv9_id": "ADV9-04",
+      "doi": "10.1038/s42255-021-00524-2",
+      "corr_doi": "10.1038/s42255-022-00598-6",
+      "note": "UNRELATED: fixed ED Fig. 2a image only"
+    },
+    {
+      "adv9_id": "ADV9-06",
+      "doi": "10.1038/s41477-022-01197-9",
+      "corr_doi": "10.1038/s41477-023-01352-w",
+      "note": "UNRELATED: fixed GSA accession code only"
+    },
+    {
+      "adv9_id": "ADV9-15",
+      "doi": "10.1038/s41593-024-01754-9",
+      "corr_doi": "10.1038/s41593-024-01785-2",
+      "note": "UNRELATED: fixed Fig. 6h scale bars only"
+    },
+    {
+      "adv9_id": "ADV9-32",
+      "doi": "10.1038/s41590-020-0730-5",
+      "corr_doi": "10.1038/s41590-020-0803-5",
+      "note": "UNRELATED: fixed Fig. 2d/3d/5d/5e/6b/ED 5h labels/images only"
+    },
+    {
+      "adv9_id": "ADV9-40",
+      "doi": "10.1038/s42255-023-00808-9",
+      "corr_doi": "10.1038/s42255-026-01468-1",
+      "note": "UNRELATED: fixed citations, GEO code, Fig. 3f color swap, ED 10k image only"
+    }
+  ],
+  "fp_taxonomy": {},
+  "dois_to_purge_fp": [],
+  "dois_already_corrected_to_segregate": [
+    "10.1038/s41587-026-03054-y",
+    "10.1038/s42255-023-00866-z"
+  ]
+}

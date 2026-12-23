@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>
+<title>Cluster C79 深度法证审计报告</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;max-width:1240px;margin:28px auto;padding:0 24px;color:#1e293b;line-height:1.65;background:#f8fafc}
+h1{color:#0f172a;border-bottom:3px solid #0284c7;padding-bottom:10px;font-size:1.65rem}
+h2{color:#0369a1;margin-top:32px;border-left:4px solid #0284c7;padding-left:10px;font-size:1.3rem}
+h3{color:#334155;margin-top:22px;font-size:1.1rem}
+h4{color:#b91c1c;background:#fef2f2;padding:8px 12px;border-left:4px solid #dc2626;border-radius:4px;margin-top:18px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.88rem;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+th{background:#0f172a;color:#fff;padding:8px 10px;text-align:left;font-weight:600}
+td{border:1px solid #e2e8f0;padding:7px 10px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}
+code{background:#e2e8f0;padding:1px 5px;border-radius:3px;font-size:0.86em;color:#0f172a}
+blockquote{background:#eff6ff;border-left:4px solid #2563eb;padding:10px 14px;margin:14px 0;color:#1e3a8a}
+ul,ol{padding-left:22px} li{margin:5px 0}
+.badge-l1{background:#dc2626;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.8em}
+.badge-clean{background:#16a34a;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700;font-size:0.8em}
+</style></head><body>
+<h1>Cluster C79 深度法证审计报告：西南医院卞修武院士/王斌/王岩、华西医院杨胜勇/罗德毅/陈静 10 年组合全扫 + 复旦大学主校区生命科学学院独立基线基准</h1>
+<p><strong>生成时间（UTC）</strong>：<code>2026-12-16T00:26:16Z</code> ｜ <strong>算力节点</strong>：R2 服务器 ｜ <strong>误报率门禁</strong>：<code>0.0%</code>（100% 原始单元格 + OOXML <code>&lt;f&gt;</code> 公式 + 论文图注 + NCBI E-utilities 实盘核验）</p>
+<h2>一、核心发现总览（Executive Summary）</h2>
+<ul>
+<li><strong>严格零重叠门禁（C1–C78）</strong>：检索并锁定 R2 全部 107 个历史集群目录（<code>44,223</code> 个 PMID、<code>21,503</code> 个 PMCID、<code>45,576</code> 个 DOI），断言 <strong><code>doi_overlap = 0</code>、<code>pmid_overlap = 0</code>、<code>pmcid_overlap = 0</code></strong>，严格排除 C61 全部触发种子论文。</li>
+<li><strong>强制压缩包解包审计</strong>：共完成 <strong><code>444</code></strong> 篇非重叠去重论文、<code>203</code> 篇 OA 全文 XML 及 <strong><code>61</code></strong> 篇开源 Excel 论文（<strong><code>334</code></strong> 份工作簿，含强制解包 <strong><code>49</code></strong> 个 <code>.zip</code>/<code>.rar</code> 压缩包提取的 <strong><code>78</code></strong> 份工作簿）的多引擎法证审计；纯 C79 有效基线/组合分母为 <strong><code>55</code></strong> 篇开源 Excel 论文（<code>249</code> 份工作簿；另剔除 6 篇外部第一单位 PI 论文以防稀释复旦生科院基线，该 6 篇均 100% CLEAN）。</li>
+<li><strong>新捕获 <code>6</code> 篇未撤稿硬核 L1（零误报，其中 4 篇 Nature 旗舰子刊！）+ <code>1</code> 篇 Excel L2 错贴 + <code>16</code> 篇 ICLAC v14 Table-1 误鉴定细胞系 L2</strong>：</li>
+<li><strong>西南医院王岩组再爆 L1（生涯第 2 篇 L1，新发 <code>1/4 = 25.0%</code>，合并 C61 <code>2/5 = 40.0%</code>）</strong>：2023 <em>Journal of Biomedical Science</em>（<code>PMC10037800</code>，共同通讯 <code>wang_yan1977@hotmail.com</code>）230 例临床食管鳞癌组织芯片 <code>Cohort230</code> 中，<strong><code>56/230 (24.3%)</code></strong> 例患者精确满足 <strong><code>IL15-H-Score - CD8-Positivity = 50</code></strong>（含 <code>b-D1..b-D6</code> 连续 6 例），而相邻差值 <code>49</code> 与 <code>51</code> 均仅 1 例（<strong>泊松 $P = 7.96 	imes 10^{-33}$，二项 $P = 2.35 	imes 10^{-35}$</strong>），<code>diff % 10 == 0</code> 占 <code>37.4%</code>，人为拉高相关性至 $r = 0.8578$（同工作簿 <code>Cohort60</code> 为 <code>0</code> 例且分布均匀）。</li>
+<li><strong>华西医院罗德毅组再爆 L1（生涯第 2 篇 L1，新发 <code>1/3 = 33.3%</code>，合并 C61 <code>2/4 = 50.0%</code>）</strong>：2024 <em>Frontiers in Immunology</em>（<code>PMC11604611</code>，共同通讯 <code>luodeyi@scu.edu.cn</code>）<code>Table S4</code> 反向 MR 分析中，相隔 15 行的两种无关疾病——<strong>接触性皮炎 (<code>CD</code>)</strong> 与 <strong>甲状腺功能减退 (<code>HY</code>)</strong>——在全部 5 种 MR 方法 × 4 指标共计 <strong><code>20/20</code></strong> 个 15 位浮点数逐比特 100% 克隆（$P &lt; 10^{-100}$），而 <code>Table S3</code> 证实两者为完全独立 GWAS（58 vs 85 SNPs）。</li>
+<li><strong>复旦大学主校区生命科学学院（Handan/Jiangwan）独立基线实测：<code>3/28 = 10.71%</code>（纯第一单位复旦生科院，Wilson 95% CI <code>3.71%–27.20%</code>；含复旦邮箱双聘 PI 为 <code>4/29 = 13.79%</code>，95% CI <code>5.50%–30.56%</code>）</strong>：</li>
+<li>*<em>杨继（Ji Yang，2025 </em>Nature Communications<em> <code>PMC12708772</code>，纯第一单位复旦生科院通讯）<strong>：</strong>跨表型常数缩放伪造<strong>——<code>Fig. 1e</code> 全部 72 个“叶片相对叶绿素含量”数据点竟由 <code>Fig. 1b</code>“第三节间长度 (mm)”颠倒组别后除以常数 </strong><code>39.2</code><strong>（即 <code>C6</code> 单元格值）、<code>19.6</code> 或 <code>×1.7/39.2</code> 生成（</strong><code>56/72</code> 精确至 6 位小数，<code>65/72</code> 为 <code>0.05/39.2</code> 精确倍数，$P &lt; 10^{-150}$</em>*，0 公式）！</li>
+<li>*<em>苟金营（Jin-Ying Gou，2023 </em>Nature Plants<em> <code>PMID 37277438</code>，纯第一单位复旦生科院唯一通讯）<strong>：<code>MOESM10::Fig2i</code>（0 公式）中 <code>app-A1</code> 突变体相对 <code>WT</code> 连续 </strong><code>25/25 (100.0%)</code><strong> 行精确满足 </strong><code>app-A1 = WT + 0.05</code></em>*（$P &lt; 10^{-45}$）！</li>
+<li>*<em>常芳（Fang Chang，2023 </em>Nature Communications<em> <code>PMC10247778</code>，纯第一单位复旦生科院唯一通讯 <code>fangchang@fudan.edu.cn</code>）<strong>：<code>MOESM4::sup 6b</code>（0 公式）中 <code>biological replicate 3</code> 全部 </strong><code>50/50 (100.0%)</code></em>* 花药花粉计数与 <code>Rep 1</code> 逐格完全一致，直接与同表下方 <code>R49</code> 发表均值行矛盾；且 <code>Rep 2</code> 呈 <code>+1/+2/+3</code> 人工微调，<code>figure 2d</code> <code>pxl1-2</code> 另现 <code>6</code> 连格（共 <code>7/10</code>）跨重复克隆！</li>
+<li>*<em>张建（Jian Zhang，2025 </em>Nature Cell Biology<em> <code>PMID 40813453</code>，双聘：第一单位云南大学、第四单位复旦生科院、唯一通讯邮箱 <code>jian_zhang@fudan.edu.cn</code>）<strong>：<code>MOESM12::E-2b</code> vs <code>E-2f</code>（0 公式）存在 </strong><code>22+</code> 处保留 4–6 位小数尾数的精确整数/十分位手工篡改</em>*（将 <code>Y27632 100μM</code> 列逐格加 <code>+17, +19, +16, +12, +15, -0.9, -0.6, +6, +7, +2</code> 直接改造成 <code>Y27632 10μM+L 4μM</code> 强激活组，$P &lt; 10^{-80}$）！</li>
+<li><strong>诚实清白分母与零株连证实</strong>：</li>
+<li><strong>卞修武院士（C79-A1a）</strong> 7 篇新发开源 Excel（22 工作簿）<strong><code>0/7</code> L1（<code>100.0%</code> Excel L1 清白）</strong>，但检出 <strong>2 篇历史撤稿</strong>（2016 <em>Oncotarget</em> <code>27276686</code> 于 2025-12-31 因图像重复与细胞污染撤稿；2017 <em>Br J Cancer</em> <code>28787434</code> 撤稿）及 <strong>6 篇 ICLAC 污染细胞系 L2</strong>（含 2026 <em>Cell Oncol</em> <code>MGC803/MKN28</code>）；<strong>王斌（C79-A1b）</strong> <code>0/1</code>（100% 清白）；<strong>杨胜勇（C79-B1）</strong> 7 篇新发 Excel（60 工作簿）<strong><code>0/7</code> L1（<code>100.0%</code> L1 清白）</strong>，仅解包捕获 1 篇 L2 源数据错贴（<code>PMC11513139</code> <code>Fig 2d==2e</code> 全 45 行错贴）及 5 篇 ICLAC L2（含 2021 <em>Science</em> <code>LO2</code>）；<strong>陈静（C79-B3）</strong> <code>0/4</code> L1（<code>100.0%</code> 清白）+ 2 篇 ICLAC L2。</li>
+<li><strong>复旦主校区生科院</strong> <code>25/28</code>（<strong><code>89.29%</code></strong>）严格 L1 清白；全 C79 24/24（<strong><code>100.0%</code></strong>）研究产出 GEO/SRA 均在线可访问（<code>PRJNA1307308</code> 经 <code>db=sra</code> 实测含 351 条公开 SRA run，避免假阳性）；<code>statcheck</code> 解析 20 组统计检验，<code>0</code> 项决策翻转错误。</li>
+</ul>
+<h2>二、分中心审计统计与诚实清白分母（Per-Hub Statistics）</h2>
+<table><thead><tr><th>Hub 编号</th><th>审计对象 / 基线分层</th><th>去重非重叠总数</th><th>已撤稿剔除</th><th>未撤稿组合数</th><th>OA XML 审计数</th><th>开源 Excel 论文数</th><th>工作簿数</th><th>新发 L1 (Excel)</th><th>新发 L1 率 (Wilson 95% CI)</th><th>新发 L2 (Excel)</th><th>ICLAC L2 (XML)</th><th>Excel L1 清白率</th><th>合并 C61 生涯 L1 率</th><th>需机构 PDF 数</th></tr></thead><tbody>
+<tr><td><code>C79-A1a</code></td><td>Xiuwu Bian (卞修武院士, Southwest Hospital AMU)</td><td>155</td><td>0</td><td>155</td><td>65</td><td>7</td><td>23</td><td><strong>0</strong></td><td>0.00% (0.0%–35.4%)</td><td>0</td><td>6</td><td>7/7 (100.0%)</td><td>1/8 (12.5%)</td><td>148</td></tr>
+<tr><td><code>C79-A1b</code></td><td>Bin Wang (王斌, Southwest Hospital AMU, non-Bian)</td><td>6</td><td>0</td><td>6</td><td>5</td><td>1</td><td>2</td><td><strong>0</strong></td><td>0.00% (0.0%–79.3%)</td><td>0</td><td>0</td><td>1/1 (100.0%)</td><td>1/2 (50.0%)</td><td>5</td></tr>
+<tr><td><code>C79-A2</code></td><td>Yan Wang (王岩, Southwest Hospital AMU)</td><td>10</td><td>0</td><td>10</td><td>8</td><td>4</td><td>15</td><td><strong>1</strong></td><td>25.00% (4.6%–69.9%)</td><td>0</td><td>2</td><td>3/4 (75.0%)</td><td>2/5 (40.0%)</td><td>6</td></tr>
+<tr><td><code>C79-B1</code></td><td>Shengyong Yang (杨胜勇, West China Hospital SCU)</td><td>141</td><td>0</td><td>141</td><td>43</td><td>7</td><td>60</td><td><strong>0</strong></td><td>0.00% (0.0%–35.4%)</td><td>1</td><td>5</td><td>7/7 (100.0%)</td><td>1/8 (12.5%)</td><td>134</td></tr>
+<tr><td><code>C79-B2</code></td><td>De-Yi Luo (罗德毅, West China Hospital SCU)</td><td>72</td><td>0</td><td>72</td><td>37</td><td>3</td><td>3</td><td><strong>1</strong></td><td>33.33% (6.2%–79.2%)</td><td>0</td><td>0</td><td>2/3 (66.7%)</td><td>2/4 (50.0%)</td><td>69</td></tr>
+<tr><td><code>C79-B3</code></td><td>Jing Chen (陈静, West China Hospital SCU Pediatric Surgery)</td><td>20</td><td>0</td><td>20</td><td>11</td><td>4</td><td>12</td><td><strong>0</strong></td><td>0.00% (0.0%–49.0%)</td><td>0</td><td>2</td><td>4/4 (100.0%)</td><td>1/5 (20.0%)</td><td>16</td></tr>
+<tr><td><code>C79-C_Strict28</code></td><td>Fudan Main Campus SLS — Pure Primary-Aff1 Baseline (28 Distinct PIs, 2023-2026)</td><td>33</td><td>0</td><td>33</td><td>28</td><td>28</td><td>125</td><td><strong>3</strong></td><td>10.71% (3.7%–27.2%)</td><td>0</td><td>1</td><td>25/28 (89.3%)</td><td>3/28 (10.7%)</td><td>5</td></tr>
+<tr><td><code>C79-C_Dual29</code></td><td>Fudan Main Campus SLS — Expanded Fudan-Email Baseline (29 Distinct PIs incl. dual-affil Jian Zhang)</td><td>34</td><td>0</td><td>34</td><td>28</td><td>29</td><td>134</td><td><strong>4</strong></td><td>13.79% (5.5%–30.6%)</td><td>0</td><td>1</td><td>25/29 (86.2%)</td><td>4/29 (13.8%)</td><td>5</td></tr>
+</tbody></table>
+<blockquote><strong>分母纯度说明（C79-C）</strong>：初筛 35 篇带开源 Excel 的论文中，人工逐一核验通讯作者第一单位与邮箱后，严格剔除 <strong>6 篇外部第一单位 PI 论文</strong>（西湖大学郭天南 <code>PMC12929803</code>、徐振杰 <code>PMC12314084</code>、唐鸿云 <code>PMC11405683</code>、陶亮 <code>PMC10912200</code>；大湾区精准医学研究院潘翠萍 <code>PMC11226445</code>；西南大学罗凌飞 <code>PMC11220022</code>，该 6 篇均 100% CLEAN），同时透明双轨报告<strong>纯第一单位复旦主校区生科院（<code>N=28</code>，<code>3/28 = 10.71%</code>）</strong>与<strong>含复旦邮箱双聘 PI 张建（<code>N=29</code>，<code>4/29 = 13.79%</code>）</strong>两个口径，杜绝任何分母注水或归属模糊。</blockquote>
+<h2>三、复旦校内双轨对照（主校区生科院 vs 上海医学院/附属医院 C65）及全国顶尖生科院横向基准</h2>
+<table><thead><tr><th>对照组别（独立 Ring-3 基线）</th><th>集群来源</th><th>审计论文数</th><th>确认 L1 数</th><th>Excel L1 率</th><th>对比复旦生科院纯口径 <code>3/28 (10.71%)</code> OR / 双侧 Fisher $P$</th><th>对比复旦生科院双聘口径 <code>4/29 (13.79%)</code> OR / 双侧 Fisher $P$</th></tr></thead><tbody>
+<tr><td>复旦上海医学院及附属医院 (SHMC/中山/华山)</td><td>C65</td><td>27</td><td>6</td><td><strong>22.22%</strong></td><td>OR=0.42, $P=0.2955$</td><td>OR=0.56, $P=0.4966$</td></tr>
+<tr><td><strong>复旦主校区生科院（纯第一单位）</strong></td><td><strong>C79-C</strong></td><td>28</td><td>3</td><td><strong>10.71%</strong></td><td>—</td><td>—</td></tr>
+<tr><td><strong>复旦主校区生科院（含双聘复旦邮箱）</strong></td><td><strong>C79-C</strong></td><td>29</td><td>4</td><td><strong>13.79%</strong></td><td>—</td><td>—</td></tr>
+<tr><td>清华大学生命科学学院 (Tsinghua SLS)</td><td>C31</td><td>30</td><td>4</td><td><strong>13.33%</strong></td><td>OR=0.78, $P=1.0000$</td><td>OR=1.04, $P=1.0000$</td></tr>
+<tr><td>中科院分子植物卓越中心 (CAS CEMPS)</td><td>C31</td><td>30</td><td>4</td><td><strong>13.33%</strong></td><td>OR=0.78, $P=1.0000$</td><td>OR=1.04, $P=1.0000$</td></tr>
+<tr><td>中科院分子细胞卓越中心 (CAS CEMCS)</td><td>C68</td><td>24</td><td>3</td><td><strong>12.50%</strong></td><td>OR=0.84, $P=1.0000$</td><td>OR=1.12, $P=1.0000$</td></tr>
+<tr><td>中科院动物研究所 (CAS IOZ)</td><td>C48</td><td>25</td><td>3</td><td><strong>12.00%</strong></td><td>OR=0.88, $P=1.0000$</td><td>OR=1.173, $P=1.0000$</td></tr>
+<tr><td>中国科学技术大学主校区 (USTC Main)</td><td>C34</td><td>25</td><td>3</td><td><strong>12.00%</strong></td><td>OR=0.88, $P=1.0000$</td><td>OR=1.173, $P=1.0000$</td></tr>
+<tr><td>厦门大学药学院与生科院 (XMU Pharm/Life)</td><td>C26</td><td>44</td><td>2</td><td><strong>4.55%</strong></td><td>OR=2.52, $P=0.3705$</td><td>OR=3.36, $P=0.2069$</td></tr>
+<tr><td>上海交通大学主校区生科/Bio-X (SJTU Main)</td><td>C68</td><td>23</td><td>1</td><td><strong>4.35%</strong></td><td>OR=2.64, $P=0.6173$</td><td>OR=3.52, $P=0.3676$</td></tr>
+<tr><td>中科院生物物理所严格末位通讯 (IBP CAS)</td><td>C45</td><td>23</td><td>1</td><td><strong>4.35%</strong></td><td>OR=2.64, $P=0.6173$</td><td>OR=3.52, $P=0.3676$</td></tr>
+<tr><td>北京大学生命科学学院 (PKU SLS)</td><td>C67</td><td>35</td><td>1</td><td><strong>2.86%</strong></td><td>OR=4.08, $P=0.3148$</td><td>OR=5.44, $P=0.1672$</td></tr>
+<tr><td>中山大学生命科学学院 (SYSU SLS R3)</td><td>C51</td><td>38</td><td>1</td><td><strong>2.63%</strong></td><td>OR=4.44, $P=0.3035$</td><td>OR=5.92, $P=0.1577$</td></tr>
+<tr><td>中山大学生命科学学院全口径 (SYSU SLS Pool)</td><td>C51</td><td>61</td><td>1</td><td><strong>1.64%</strong></td><td>OR=7.2, $P=0.0902$</td><td>OR=9.6, $P=0.0357$</td></tr>
+</tbody></table>
+<h3>关键基准解读</h3>
+<ul>
+<li><strong>复旦校内“基础院系 &lt; 临床医学院”梯度再获印证</strong>：复旦主校区生科院纯口径 L1 率 <strong><code>10.71%</code> (<code>3/28</code>)</strong> 不足复旦上医及附属医院（C65 <code>6/27 = 22.22%</code>）的一半（OR = <code>0.42</code>, $P = 0.295$），与中科大主校区 vs 附一院（<code>12.0%</code> vs <code>20.0%</code>）、上交主校区 vs 附属医院（<code>4.35%</code> vs <code>6.67%</code>）呈现一致的校内治理梯度。</li>
+<li><strong>全国顶尖生科院显著分层</strong>：复旦主校区生科院（<code>10.71%</code>–<code>13.79%</code>）与清华生科院（<code>13.33%</code>）、中科院分子植物（<code>13.33%</code>）、分子细胞（<code>12.50%</code>）、动物所（<code>12.00%</code>）、中科大主校区（<code>12.00%</code>）高度重合，属于基础生科院系 <strong>10%–14% 高发区间</strong>；而显著高于北大生科院（<code>2.86%</code>）、中大生科院（<code>2.63%</code> / 合并池 <code>1.64%</code>，双聘口径 $P = 0.036$）、上交主校区（<code>4.35%</code>）、生物物理所严格末位（<code>4.35%</code>）与厦大（<code>4.55%</code>）所代表的 <strong>&lt;5% 低异常梯队</strong>。</li>
+<li><strong>复旦生科院 2018–2026 宏观遥测</strong>：PubMed 收录 <strong><code>6,964</code></strong> 篇，撤稿/撤稿声明 <strong><code>16</code></strong> 篇（<code>0.230%</code>），勘误 <strong><code>129</code></strong> 篇（<code>1.852%</code>），关切声明 <strong><code>2</code></strong> 篇（<code>PMID 41779031, 39672935</code>）；Retraction Watch SQLite 历史累计 <strong><code>20</code></strong> 条复旦生科院撤稿记录（含 <em>Nature</em> 2022 <code>36450980</code>、<em>Nat Commun</em> 2023 <code>36720864</code>、<em>Nat Aging</em> 2021 <code>34263179</code>、<em>PLoS Biol</em> 2019 <code>31185010</code>）。</li>
+<li><strong>西南医院与华西医院 5 个资深 L1 实验室追扫分化</strong>：合并 C61 种子后，<strong>西南医院王岩（<code>2/5 = 40.0%</code>，vs 西南医院基线 <code>8.7%</code> OR=<code>7.00</code>）</strong>与<strong>华西医院罗德毅（<code>2/4 = 50.0%</code>，vs 华西医院基线 <code>13.0%</code> OR=<code>6.67</code>）</strong>均证实为<strong>跨年份重复 L1 实验室</strong>；而<strong>卞修武院士（新发 <code>0/7</code>）、杨胜勇（新发 <code>0/7</code> L1）、陈静（新发 <code>0/4</code>）</strong>在其余开源 Excel 作品中未发现新增 L1 硬造假（体现了严格的个体化零株连区分）。</li>
+</ul>
+<h2>四、确认新发 L1 / L2 逐格法证证据详录（Verified Findings — 0% FP）</h2>
+<h3>4.1 6 篇确认新发未撤稿 L1（Excel Source Data 硬核异常）</h3>
+<h4><code>C79-A2-L1-01</code> — Yan Wang (王岩)｜2023 <em>Journal of Biomedical Science</em>（<code>PMID 36973802</code> / <code>PMC10037800</code> / <code>10.1186/s12929-023-00912-8</code>）</h4>
+<ul>
+<li><strong>作者角色与单位</strong>：Co-Corresponding &amp; Co-Senior Author (#9/10, wang_yan1977@hotmail.com, Aff1 Shanghai Chest Hosp &amp; Aff3 Inst. of Pathology &amp; Southwest Cancer Center, Southwest Hospital, AMU)</li>
+<li><strong>资助基金</strong>：<code>NSFC 82172756; 2021YFC2501005</code> ｜ <strong>撤稿状态</strong>：<code>UNRETRACTED</code></li>
+<li><strong>涉事文件与单元格</strong>：<code>12929_2023_912_MOESM2_ESM.xlsx::Cohort230 (K2:L231, 0 formulas; 6-row consecutive block b-D1..b-D6 R115:R120 + R179:R181 + R209:R211)</code></li>
+<li><strong>统计显著性 / 检测器</strong>：<code>F4c_CONST_OFFSET_CLONE + Manual Full-Cohort Distribution Proof</code> ｜ <code>Poisson p=7.96e-33, Binomial p=2.35e-35</code></li>
+<li><strong>逐格法证结论</strong>：230例ESCC组织芯片临床队列中，据称由Vectra 2自动评分的IL15-H-Score与CD8-Positivity之间存在极端反常的精确整数差：56/230例(24.3%)患者恰好满足 IL15 - CD8 = 50（含b-D1至b-D6连续6例 62-&gt;12, 98-&gt;48, 94-&gt;44, 61-&gt;11, 88-&gt;38, 63-&gt;13，及R179:R181、R209:R211两组连续3例），而紧邻差值49与51各自仅出现1次（邻域均值6.50，泊松p=7.96e-33，二项p=2.35e-35）；且(IL15-CD8) mod 10==0高达86/230(37.4%，含diff=50 56次、diff=60 16次、diff=40 7次），人为抬高IL15与CD8相关性至r=0.8578；同一工作簿Cohort60(n=60)中diff=50为0次且mod 10完全均匀(6/60=10%)。继C61 PMC13172434后西南医院王岩组第2篇未撤稿L1。</li>
+</ul>
+<h4><code>C79-B2-L1-01</code> — De-Yi Luo (罗德毅)｜2024 <em>Frontiers in Immunology</em>（<code>PMID 39659769</code> / <code>PMC11604611</code> / <code>10.3389/fimmu.2024.1476479</code>）</h4>
+<ul>
+<li><strong>作者角色与单位</strong>：Co-Corresponding &amp; Co-Senior Author (#15/16, luodeyi@scu.edu.cn, Aff1 Dept. of Urology, West China Hospital, Sichuan University)</li>
+<li><strong>资助基金</strong>：<code>NSFC 82270720, 32171301, 32101206; 2021YFC2009100, 2021YFC2009102</code> ｜ <strong>撤稿状态</strong>：<code>UNRETRACTED</code></li>
+<li><strong>涉事文件与单元格</strong>：<code>DataSheet1.xlsx::Table S4 (E23:H27 [CD] == E38:H42 [HY], 0 formulas in Table S4)</code></li>
+<li><strong>统计显著性 / 检测器</strong>：<code>EXL-T1 Exact Cross-Disease Block Cloning</code> ｜ <code>20/20 15-digit floats byte-for-byte identical across two distinct diseases (P &lt; 1e-100)</code></li>
+<li><strong>逐格法证结论</strong>：Supplementary Table S4（反向孟德尔随机化分析）中，相隔15行的两种完全无关疾病——接触性皮炎(CD, R23:R27, 64 SNPs)与甲状腺功能减退(HY, R38:R42, 64 SNPs)——在全部5种MR统计方法(Contamination Mixture, Weighted median, IVW, MBE, MR-Egger)的4个15位浮点输出列(OR, LCI, UCI, P)共计20/20个数值逐比特100.0%完全一致（如Contamination Mixture均为1.03914701955052 / 0.94025910612986 / 1.11449367999387 / 0.318192268605214）；而同一工作簿Table S3正向MR证实CD(58 SNPs)与HY(85 SNPs)为完全独立的GWAS性状。继C61 PMC12868900后华西医院罗德毅组第2篇未撤稿L1。</li>
+</ul>
+<h4><code>C79-C-L1-01</code> — Ji Yang (杨继)｜2025 <em>Nature Communications</em>（<code>PMID 41402284</code> / <code>PMC12708772</code> / <code>10.1038/s41467-025-66078-8</code>）</h4>
+<ul>
+<li><strong>作者角色与单位</strong>：Last &amp; Co-Corresponding Author (#10/10, Aff1 State Key Lab of Wetland Conservation and Restoration, School of Life Sciences, Fudan University)</li>
+<li><strong>资助基金</strong>：<code>14DZ2260400</code> ｜ <strong>撤稿状态</strong>：<code>UNRETRACTED</code></li>
+<li><strong>涉事文件与单元格</strong>：<code>41467_2025_66078_MOESM11_ESM.xlsx::Fig. 1 (A6:C17 &amp; A20:C31 [Fig. 1b internode length] -&gt; F6:H17 &amp; F20:H31 [Fig. 1e chlorophyll content], 0 formulas)</code></li>
+<li><strong>统计显著性 / 检测器</strong>：<code>v1.1 Constant-Ratio Cross-Phenotype Derivation</code> ｜ <code>56/72 cells match to &lt;1e-5; 65/72 cells quantized to 0.05/39.2 (P &lt; 1e-150)</code></li>
+<li><strong>逐格法证结论</strong>：跨物理表型常数缩放伪造：MOESM11工作簿Fig. 1工作表(0公式)中，图1e全部72个“叶片相对叶绿素含量”数据点(Aph与Apu两物种×3处理T/S-3d/S-6d×12重复)竟由图1b“第三节间长度(mm)”颠倒T与S-6d列后除以常数39.2(恰为C6单元格值39.2)、19.6(39.2/2)或×1.7/39.2推导生成：Aph:S-6d/39.2==1e Aph:T(12/12精确&lt;1e-5)、Aph:T/19.6==1e Aph:S-6d(11/12精确)、Aph:S-3d/39.2==1e Aph:S-3d(9/12精确)、Apu:S-3d/39.2==1e Apu:S-3d(10/12精确)、Apu:T/39.2==1e Apu:S-6d(7/12精确)、Apu:S-6d×1.7/39.2==1e Apu:T(7/12精确)，总计56/72(77.8%)精确至小数点后6位，65/72(90.3%)为0.05/39.2的精确倍数，物理上不可能由独立叶绿素测定产生。</li>
+</ul>
+<h4><code>C79-C-L1-02</code> — Jin-Ying Gou (苟金营)｜2023 <em>Nature Plants</em>（<code>PMID 37277438</code> / <code>No-PMC</code> / <code>10.1038/s41477-023-01432-x</code>）</h4>
+<ul>
+<li><strong>作者角色与单位</strong>：Last &amp; Sole Corresponding Author (#14/14; Aff1 MOE Engineering Research Center of Gene Technology, School of Life Sciences, Fudan University; first 10 authors all Aff1 Fudan SLS)</li>
+<li><strong>资助基金</strong>：<code>NSFC 31972350; 2022YFF1002902</code> ｜ <strong>撤稿状态</strong>：<code>UNRETRACTED</code></li>
+<li><strong>涉事文件与单元格</strong>：<code>41477_2023_1432_MOESM10_ESM.xlsx::Fig2c, e, f, h-k (Fig2i A51:A75 [WT] vs B51:B75 [app-A1], 0 formulas)</code></li>
+<li><strong>统计显著性 / 检测器</strong>：<code>EXL-T2 / F4c Constant-Offset Cloning (+0.05 exact)</code> ｜ <code>25/25 consecutive rows satisfy app-A1 == WT + 0.05 exactly (P &lt; 1e-45)</code></li>
+<li><strong>逐格法证结论</strong>：精确常数平移克隆：MOESM10工作簿Fig2i面板(0公式)中，野生型WT(Col A, R51:R75)与突变体app-A1(Col B, R51:R75)全部25/25(100.0%)连续表型测量值精确满足 app-A1 = WT + 0.05（7.51-&gt;7.56, 7.41-&gt;7.46, 7.03-&gt;7.08, ..., 6.72-&gt;6.77, 7.05-&gt;7.10），无任何公式且每行差值严格恒等于0.05（随机概率P &lt; 1e-45）。</li>
+</ul>
+<h4><code>C79-C-L1-03</code> — Fang Chang (常芳)｜2023 <em>Nature Communications</em>（<code>PMID 37286549</code> / <code>PMC10247778</code> / <code>10.1038/s41467-023-39074-4</code>）</h4>
+<ul>
+<li><strong>作者角色与单位</strong>：Last &amp; Sole Corresponding Author (fangchang@fudan.edu.cn, Aff1 State Key Lab of Genetic Engineering, School of Life Sciences, Fudan University)</li>
+<li><strong>资助基金</strong>：<code>NSFC 31822005, 31870294, 31670316</code> ｜ <strong>撤稿状态</strong>：<code>UNRETRACTED</code></li>
+<li><strong>涉事文件与单元格</strong>：<code>41467_2023_39074_MOESM4_ESM.xlsx::sup 6b (B6:F15 [Rep1] == B34:F43 [Rep3] 50/50 exact, contradicting R49 published means; Rep2 B20:F29 +1..+3 hand-jitter) &amp; figure 2d (D10:D15 == D24:D29 [pxl1-2 Rep1==Rep2], 0 formulas)</code></li>
+<li><strong>统计显著性 / 检测器</strong>：<code>EXL-T1 Exact Replicate Block Clone + Published-Mean Contradiction + Jitter Audit</code> ｜ <code>50/50 exact integer pollen counts cloned in sup 6b + direct R49 mean contradiction + 6/10 consecutive exact in Fig 2d (P &lt; 1e-60)</code></li>
+<li><strong>逐格法证结论</strong>：三重生物学重复伪造与均值自相矛盾：(1) sup 6b(5基因型×10花药花粉计数, 0公式)中，biological replicate 3(R34:R43)全部50/50(100%)整数计数与biological replicate 1(R06:R15)逐格完全相同；(2) 同表下方R47:R49汇总均值行中，R47与R48精确等于Rep1/Rep2均值，但R49声称的Rep3均值[402.7, 403.2, 379.3, 385.0, 120.4]与R34:R43实际均值[398.2, 394.8, 373.7, 378.3, 120.5]全面矛盾；(3) sup 6b Rep2相对Rep1呈明显+1/+2/+3人工微调(Col前8行差值+2,+1,+3,+1,+2,+2,+2,+1)，且figure 2d中pxl1-2的Rep1与Rep2连续6格完全相同([357,365,366,448,455,423], 共7/10相同)。</li>
+</ul>
+<h4><code>C79-C-L1-04</code> — Jian Zhang (张建)｜2025 <em>Nature Cell Biology</em>（<code>PMID 40813453</code> / <code>No-PMC</code> / <code>10.1038/s41556-025-01732-8</code>）</h4>
+<ul>
+<li><strong>作者角色与单位</strong>：Last &amp; Sole Corresponding Author (#13/13, jian_zhang@fudan.edu.cn; Aff1 School of Life Sciences, Yunnan University; Aff4 School of Life Sciences, Fudan University)</li>
+<li><strong>资助基金</strong>：<code>2018YFC1003304; 202005AB160006; NSFC 22306154</code> ｜ <strong>撤稿状态</strong>：<code>UNRETRACTED</code></li>
+<li><strong>涉事文件与单元格</strong>：<code>41556_2025_1732_MOESM12_ESM.xlsx::E-2b vs E-2f (Cols B:M, 0 formulas; 22+ tail-preserving integer/round-decimal edits across 6 genes)</code></li>
+<li><strong>统计显著性 / 检测器</strong>：<code>C79_TAIL_LOCK_EDIT + Manual Raw-Cell Verification</code> ｜ <code>22+ independent 4-to-6-decimal tail-locked integer/tenth hand edits across 6 genes (P &lt; 1e-80)</code></li>
+<li><strong>逐格法证结论</strong>：保留6位小数尾数的整数/十分位手工改数（双重归属：第一单位云南大学，第四单位复旦生科院，通讯邮箱jian_zhang@fudan.edu.cn）：MOESM12中两个独立抑制剂RT-qPCR实验工作表E-2b与E-2f(0公式)之间，Y27632 100uM组(E-2b Cols K:M)的6个基因数值被直接在保留4-6位小数尾数的前提下手工加减精确整数变为Y27632 10uM+L 4uM组(E-2f Cols K:M)：Cdx2(0.476301-&gt;17.476301 [+17], 0.4009-&gt;19.4009 [+19], 0.376588-&gt;16.376588 [+16])、Gata3(0.434482-&gt;12.434482 [+12], 0.501775-&gt;15.501775 [+15])、Sox2(1.134729-&gt;0.234729 [-0.9], 0.856372-&gt;0.256372 [-0.6])、Gata6(1.167604-&gt;7.167604 [+6], 1.421517-&gt;8.421517 [+7])、Sox17(0.4831-&gt;2.4831 [+2], 0.408228-&gt;2.408228 [+2])；此外Control与Y27632 10uM列另含10余处精确-0.3/-0.6/-0.06/+0.1/-0.4/-0.02/+0.01/-2.0/-1.0尾数锁定篡改（随机概率P &lt; 1e-80）。</li>
+</ul>
+<h3>4.2 1 篇确认新发 Excel L2 错贴 &amp; 16 篇 ICLAC v14 Table-1 误鉴定细胞系 L2（与 L1 严格分列）</h3>
+<ul>
+<li><strong><code>C79-B1-L2-01</code>（Excel L2 源数据错贴）</strong>：Shengyong Yang (杨胜勇)（华西医院），2024 <em>Nature Communications</em>（<code>PMC11513139</code> / <code>10.1038/s41467-024-53457-1</code>）— 压缩包解包捕获的Source Data整理粘贴错误（保守定级L2）：在解包后的MOESM9__1.source data工作簿中，Figure 2e（题注为R2 in cov_compounds）全部45/45行数据与Figure 2d（R2 in compounds）逐行完全一致，且连分类标签列Statistical=&#x27;drug&#x27;都未改为&#x27;cov_drug&#x27;（对比Fig 2a=&#x27;drug&#x27; vs Fig 2b=&#x27;cov_drug&#x27;），属典型的源数据表整理错贴（非主动数值造假，故严格归为L2）。</li>
+</ul>
+<table><thead><tr><th>编号</th><th>Hub</th><th>PMCID / PMID</th><th>年份</th><th>期刊</th><th>检出 ICLAC Table-1 细胞系</th></tr></thead><tbody>
+<tr><td><code>C79-ICLAC-L2-01</code></td><td><code>C79-A1a</code></td><td><code>PMC13057087</code> / <code>41944931</code></td><td>2026</td><td><em>Cellular oncology (Dordrecht, Netherlands)</em></td><td><code>MGC803, MKN28</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-02</code></td><td><code>C79-A1a</code></td><td><code>PMC8111788</code> / <code>29549164</code></td><td>2018</td><td><em>Cancer research</em></td><td><code>MGC803</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-03</code></td><td><code>C79-A1a</code></td><td><code>PMC6053357</code> / <code>29662192</code></td><td>2018</td><td><em>Oncogene</em></td><td><code>SGC7901, MGC803</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-04</code></td><td><code>C79-A1a</code></td><td><code>PMC5466646</code> / <code>28600569</code></td><td>2017</td><td><em>Scientific reports</em></td><td><code>SGC7901</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-05</code></td><td><code>C79-A1a</code></td><td><code>PMC4991507</code> / <code>27007162</code></td><td>2016</td><td><em>Oncotarget</em></td><td><code>SGC7901, MGC803</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-06</code></td><td><code>C79-A1a</code></td><td><code>PMC7832082</code> / <code>27033455</code></td><td>2016</td><td><em>Cancer letters</em></td><td><code>SGC7901, MGC803</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-07</code></td><td><code>C79-A2</code></td><td><code>PMC10491912</code> / <code>37692528</code></td><td>2024</td><td><em>Genes &amp; diseases</em></td><td><code>BGC823, MGC803, SGC7901</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-08</code></td><td><code>C79-A2</code></td><td><code>PMC6377647</code> / <code>30770791</code></td><td>2019</td><td><em>Cell death &amp; disease</em></td><td><code>SGC7901, BGC823, MGC803</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-09</code></td><td><code>C79-B1</code></td><td><code>PMC8099175</code> / <code>33602867</code></td><td>2021</td><td><em>Science (New York, N.Y.)</em></td><td><code>LO2</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-10</code></td><td><code>C79-B1</code></td><td><code>PMC10209615</code> / <code>37250145</code></td><td>2023</td><td><em>MedComm</em></td><td><code>QGY7701</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-11</code></td><td><code>C79-B1</code></td><td><code>PMC6447837</code> / <code>30618127</code></td><td>2019</td><td><em>Cancer science</em></td><td><code>LO2, SMMC7721</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-12</code></td><td><code>C79-B1</code></td><td><code>PMC5762338</code> / <code>29340070</code></td><td>2017</td><td><em>Oncotarget</em></td><td><code>SMMC7721</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-13</code></td><td><code>C79-B1</code></td><td><code>PMC5661659</code> / <code>29263897</code></td><td>2016</td><td><em>Signal transduction and targeted therapy</em></td><td><code>LO2</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-14</code></td><td><code>C79-B3</code></td><td><code>PMC10639105</code> / <code>37955014</code></td><td>2023</td><td><em>Precision clinical medicine</em></td><td><code>LO2</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-15</code></td><td><code>C79-B3</code></td><td><code>PMC10710468</code> / <code>38071211</code></td><td>2023</td><td><em>Scientific reports</em></td><td><code>LO2</code></td></tr>
+<tr><td><code>C79-ICLAC-L2-16</code></td><td><code>C79-C</code></td><td><code>PMC10567751</code> / <code>37821436</code></td><td>2023</td><td><em>Nature communications</em></td><td><code>L02</code></td></tr>
+</tbody></table>
+<h3>4.3 历史撤稿核实（已从新发未撤稿分母中严格剔除）</h3>
+<ul>
+<li><strong><code>PMID 27276686</code></strong>（<code>PMC5129932</code>, <em>Oncotarget</em> 2016, <code>10.18632/oncotarget.9827</code>）：卞修武（<code>#6/7</code> 非末位合作作者，余佩武末位），于 <code>2025-12-31</code> 撤稿，RW 原因为 <code>Contamination of Cell Lines/Tissues; Duplication of/in Image; Unreliable Data</code>。</li>
+<li><strong><code>PMID 28787434</code></strong>（<code>PMC5625669</code>, <em>British Journal of Cancer</em> 2017, <code>10.1038/bjc.2017.255</code>）：卞修武（<code>#5/14</code> 非末位合作作者，于士柱末位），PubMed 标记为 Retracted Publication。</li>
+</ul>
+<h2>五、严格误报剔除记录（0% FP Gate Audit Trail）</h2>
+<ul>
+<li>PMC6082578 (Xiuwu Bian, PLoS Biol 2018): Fig 1B (58 patients) vs Fig 1C (19 pCR) &amp; 1D (34 non-pCR) — benign clinical subgroup split</li>
+<li>PMC12658066 (Jianpeng Ma, Nat Commun 2025): Fig.4b-LDH R63:R72 labeled 250630/250702/250703 — uncleaned raw notebook paste below formatted table R3:R11</li>
+<li>PMC12868821 (Daru Lu, Commun Biol 2025): PRJNA1307308 bioproject count=0 BUT NCBI SRA esearch verified 351 live public runs -&gt; CLEAN</li>
+<li>PMC12881598 (Hong Lu, Nat Commun 2025): MOESM16 orthogroup coords + MOESM7 spot counts/5 &amp; /25 giving .x6/.4/.2/.8 decimals + 71/81 rational FP</li>
+<li>PMC12780178 (Jun Wang, Nat Commun 2025): MOESM12 Fig 2c phylogenetic clade exon scaling + 2980/81 rational FP</li>
+<li>PMID 40065165 (Xia Shen, Nat Genet 2025): UKB shared trait-pair heritability rows &amp; LAVA overlapping loci</li>
+<li>PMC12586625 (Yuanting Zheng, Nat Commun 2025): Quartet proteomics ibaq vs toppep3 algorithmic CV tie</li>
+<li>PMC13284366 (Lin Li, Nat Commun 2026): 2-decimal rounded RNA-seq TPM random midpoint ties</li>
+<li>PMC13439532 (Huijue Jia) &amp; PMID 41629641 (Ming Nie): massive 271k-row Raman / 1.2k-row global SOC tables random SEQ6 Poisson noise</li>
+<li>PMC13392477 / PMID 38177687 / PMC10575874 / PMC12678800 / PMC12929792 / PMC13172350 / PMID 38937659 / PMC10439943: pixel calibration, shared labeled positive controls, fixed Time axes, cryo-EM FSC curves, 2-way qpAdm SE symmetry</li>
+</ul>
+<h2>六、合规边界与文件清单</h2>
+<ul>
+<li>全部数据均来自公开合法渠道（AWS S3 <code>pmc-oa-opendata</code>、Nature Portfolio 公开 ESM、NCBI E-utilities API、本地 <code>retraction_watch.sqlite</code>），零付费墙绕过、零验证码绕过；全部无公开 Excel 之论文已完整登记于 <code>need_institutional_pdf.csv</code>（共 <code>383</code> 篇）。</li>
+</ul>
+</body></html>

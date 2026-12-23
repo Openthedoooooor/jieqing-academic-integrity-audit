@@ -1,0 +1,72 @@
+{
+  "cluster": "C213",
+  "title": "Zero-Pre-Subtraction Source Data Excel Forensic Benchmark across 4 Uncovered 985 Universities (LZU, DUT, SCUT, BNU)",
+  "server": "R2",
+  "date_audit": "2026-12-21",
+  "journal_scope": "2023-2026 Nature / Nature Communications / Communications Biology / Communications Chemistry / Nature family OA with Source Data Excels",
+  "zero_pre_subtraction": true,
+  "denominators": {
+    "campus_paper_slots": 80,
+    "unique_pmcids": 79,
+    "shared_cross_campus": {
+      "PMC12488885": ["LZU", "DUT"]
+    },
+    "unique_workbooks_scanned": 112,
+    "total_ooxml_formulas": 883,
+    "suspicious_rng_volatile_formulas": 0,
+    "scanned_clean": 77,
+    "L1_verified": 2,
+    "L2_notes": 1,
+    "retractions": 0,
+    "corrections_errata": 2
+  },
+  "per_hub": {
+    "LZU": {"n": 20, "workbooks": 33, "scanned_clean": 20, "L1": 0, "L2": 0, "retractions": 0, "corrections": 1},
+    "DUT": {"n": 20, "workbooks": 25, "scanned_clean": 18, "L1": 2, "L2": 0, "retractions": 0, "corrections": 0},
+    "SCUT": {"n": 20, "workbooks": 30, "scanned_clean": 20, "L1": 0, "L2": 0, "retractions": 0, "corrections": 0},
+    "BNU": {"n": 20, "workbooks": 24, "scanned_clean": 19, "L1": 0, "L2": 1, "retractions": 0, "corrections": 1}
+  },
+  "verified_L1_hits": [
+    {
+      "hit_id": "C213-L1-01",
+      "hub_id": "DUT",
+      "pmcid": "PMC13396357",
+      "pmid": "42236728",
+      "doi": "10.1038/s41467-026-73899-z",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "first_author": "Senlin Chu",
+      "last_author": "Yang Hou",
+      "workbook": "41467_2026_73899_MOESM5_ESM.xlsx",
+      "sheet": "Figure S19",
+      "proof": "Exact scalar scaling (-0.3 V = 5/6 * -0.2 V, 560/560 pts, max residual 3.33e-6, 0/560 vs 370/560 non-integers) AND bit-identical curve duplication (-0.9 V == -0.8 V, 560/560 integer counts, uniq=513).",
+      "visual_verified_300dpi": true
+    },
+    {
+      "hit_id": "C213-L1-02",
+      "hub_id": "DUT",
+      "pmcid": "PMC13507094",
+      "pmid": "42642384",
+      "doi": "10.1038/s41467-026-75849-1",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "first_author": "Fenghou Yuan",
+      "last_author": "Tian Liu",
+      "workbook": "41467_2026_75849_MOESM7_ESM.xlsx",
+      "sheet": "Figure 2i-j; Figure 6a",
+      "proof": "Exact replicate-wise constant scaling of FCSP-1/MIX across 39/40 FRAP time points in all 3 replicates: Rep1=3.8000x, Rep2=4.2000x, Rep3=4.2000x, duplicated across both Fig. 2i-j and Fig. 6a.",
+      "visual_verified_300dpi": true
+    }
+  ],
+  "corrections_errata": [
+    {"hub_id": "LZU", "pmcid": "PMC12549830", "doi": "10.1038/s41467-025-64399-7", "notice_doi": "10.1038/s41467-026-69148-y"},
+    {"hub_id": "BNU", "pmcid": "PMC12800267", "doi": "10.1038/s41467-025-67157-x", "notice_doi": "10.1038/s41467-026-78748-7"}
+  ],
+  "ruled_out_benign_highlights": [
+    "LZU PMC13279947 ICLAC hit '222' -> (222) XRD crystal plane of Y2O3:Eu3+ (benign FP).",
+    "DUT PMC13022499 live formulas '=AG4+54*10000000' -> stacked chromatogram y-axis offset; baseline-subtracted peaks are distinct (benign FP).",
+    "BNU PMC13778210 live formula '=B7+65' -> Sequence length = encode sequence length + 65 bp adapter (benign FP).",
+    "DUT/LZU PMC12488885 Fig.4a 'CE-Rb RS' vs Supp Fig 28b 'Rinsed by mixed RS' -> same sample J-V curve replotted (benign cross-panel reuse).",
+    "SCUT PMC12368018 Fig.3g '25 C' vs Fig.3i 'In air' -> same ambient control stress-strain curve replotted (benign FP)."
+  ]
+}

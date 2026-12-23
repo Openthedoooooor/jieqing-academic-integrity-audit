@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cluster C201 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; background: #f8fafc; margin: 0; padding: 24px; line-height: 1.55; }
+  .wrap { max-width: 1120px; margin: 0 auto; background: #fff; padding: 32px 38px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15,23,42,.08); }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #0f172a; }
+  h2 { margin-top: 28px; font-size: 19px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  h3 { margin-top: 20px; font-size: 15.5px; color: #1e3a8a; }
+  .meta { color: #475569; font-size: 13.5px; margin-bottom: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
+  .kpi { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+  .kpi .v { font-size: 22px; font-weight: 700; color: #0f172a; }
+  .kpi .l { font-size: 12px; color: #475569; text-transform: uppercase; letter-spacing: .03em; }
+  .kpi.ok .v { color: #15803d; }
+  .kpi.warn .v { color: #b45309; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 9px; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  tr.tot td { font-weight: 700; background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .b-ok { background: #dcfce7; color: #166534; }
+  .b-excl { background: #fef3c7; color: #92400e; }
+  .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; margin: 14px 0; background: #fcfcfd; }
+  .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .imgs img { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  a { color: #1d4ed8; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C201 Forensic Audit Report</h1>
+  <div class="meta">
+    <b>Scope:</b> C198 Ring-1 Escalations (<code>SJTU Hongliang Zhong*</code> &amp; <code>SYSU Fei Peng*</code>, excl. <code>PMC12589619</code> &amp; <code>PMC13062084</code>) + CAS Physical/Materials/Catalysis Flagship Triad Ring-3 (<code>CAS_IMR</code>, <code>CAS_SIC</code>, <code>CAS_DICP</code>, 2023–2026)<br>
+    <b>Server:</b> R2 (<code>~/audit_C201_cas_phys3_c198r1/</code>, <code>max_workers=6</code>) &nbsp;|&nbsp; <b>Date (UTC):</b> <code>2026-12-20</code> &nbsp;|&nbsp; <b>Overlap Check:</b> <span class="badge b-ok">doi=0 | pmid=0 | pmcid=0</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">58</div><div class="l">Clean Papers Audited</div></div>
+    <div class="kpi"><div class="v">22</div><div class="l">Open-Excel Papers</div></div>
+    <div class="kpi"><div class="v">54</div><div class="l">Workbooks Audited</div></div>
+    <div class="kpi"><div class="v">10,382</div><div class="l">Raw Excel Alerts</div></div>
+    <div class="kpi"><div class="v">592</div><div class="l">Raw OOXML Rescan Hits</div></div>
+    <div class="kpi warn"><div class="v">3</div><div class="l">SD Paste Omission Excl.</div></div>
+    <div class="kpi ok"><div class="v">0 / 0</div><div class="l">Verified L1 / L2</div></div>
+  </div>
+
+  <h2>1. Per-Hub Denominators (<code>per_hub_stats.csv</code>)</h2>
+  <table>
+    <thead>
+      <tr><th>Hub ID</th><th>Arm</th><th>XML/OA Papers</th><th>Excel Papers</th><th>Distinct Last PIs</th><th>Workbooks</th><th>Raw Excel Alerts</th><th>Rescan Hits</th><th>CF</th><th>ICLAC (raw/ver)</th><th>SD Omission Excl</th><th>L1</th><th>L2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>R1_SJTU_HongliangZhong</code></td><td>Arm1_Ring1</td><td>9</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td><code>R1_SYSU_FeiPeng</code></td><td>Arm1_Ring1</td><td>28</td><td>1</td><td>5</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td><code>CAS_IMR</code></td><td>Arm2_Ring3</td><td>8</td><td>8</td><td>7</td><td>11</td><td>6,786</td><td>539</td><td>0</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td><code>CAS_SIC</code></td><td>Arm2_Ring3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td><code>CAS_DICP</code></td><td>Arm2_Ring3</td><td>13</td><td>13</td><td>13</td><td>42</td><td>3,596</td><td>53</td><td>0</td><td>1/0</td><td>3</td><td>0</td><td>0</td></tr>
+      <tr class="tot"><td>Total</td><td>—</td><td>58</td><td>22</td><td>28</td><td>54</td><td>10,382</td><td>592</td><td>0</td><td>1/0</td><td>3</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:#475569;">
+    Zero-overlap shield merged <b>129</b> R2 manifests (<code>143,491</code> DOIs | <code>251,545</code> PMIDs | <code>92,233</code> PMCIDs) plus explicit C198 seeds <code>PMC12589619</code> &amp; <code>PMC13062084</code>.
+    Arm 1 rate: <b>0/37 OA (0/1 Excel)</b>. Arm 2 rate: <b>0/21 Open-Excel (0.00%)</b>.
+    <code>R1_SYSU_FeiPeng PMC11890746</code> (<i>Nat Commun</i> 2025, 40 sheets, 30 MB) was recovered directly from <code>nature.com</code> and cleared with <b>0</b> Excel/rescan alerts.
+    <code>CAS_SIC</code> returned 90 EuropePMC <i>Nature Portfolio</i> records (2023–2026): 25 were already in prior manifests (incl. <code>PMC13752274</code>, skipped by zero-overlap shield) and the remaining 15 distinct last-PI candidates had PDF-only ESM.
+  </p>
+
+  <h2>2. Source Data Paste Omission Conservative Exclusions (0.0% FP Visual Gate)</h2>
+
+  <div class="card">
+    <h3><span class="badge b-excl">EXCLUDED FROM L1</span> <code>CAS_DICP PMC11711459</code> — Dehui Deng*, <i>Nature Communications</i> 16, 487 (2025)</h3>
+    <p><b>DOI:</b> <a href="https://doi.org/10.1038/s41467-024-54061-z">10.1038/s41467-024-54061-z</a> &nbsp;|&nbsp; <b>Crossref:</b> Unretracted (<code>updated-by=0</code>) &nbsp;|&nbsp; <b>Workbook:</b> <code>SourceData_Fig. 4.xlsx</code> / <code>Fig.4h</code> (<code>&lt;f&gt;=0</code>)</p>
+    <p>Excel columns <code>C</code> (<code>Light off</code>) and <code>D</code> (<code>Light on</code>) are <b>396/396 (100.00%)</b> bit-identical (<code>393</code> unique, <code>max|diff|=0.0</code>). However, the 400-DPI zoomed published <b>Fig. 4h</b> clearly displays distinct orange (<code>Light on</code>) and dark-gray (<code>Light off</code>) curves with a clear peak-height difference and edge shift in the inset. <b>Conservatively excluded as a Source Data paste omission.</b></p>
+    <div class="imgs">
+      <img src="evidence/DICP_PMC11711459_Fig4h_clone_plot.jpg" alt="PMC11711459 Fig 4h Excel clone plot">
+      <img src="evidence/DICP_PMC11711459_Fig4h_zoom.jpg" alt="PMC11711459 Fig 4h 400-DPI zoom">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge b-excl">EXCLUDED FROM L1</span> <code>CAS_DICP PMC10014850</code> — Fuxiang Zhang*, <i>Nature Communications</i> 14, 1426 (2023)</h3>
+    <p><b>DOI:</b> <a href="https://doi.org/10.1038/s41467-023-37066-y">10.1038/s41467-023-37066-y</a> &nbsp;|&nbsp; <b>Crossref:</b> Unretracted (<code>updated-by=0</code>) &nbsp;|&nbsp; <b>Workbook:</b> <code>41467_2023_37066_MOESM2_ESM.xlsx</code> / <code>Figure 2d</code> (<code>&lt;f&gt;=0</code>)</p>
+    <p>Excel columns <code>H</code> (<code>Co HSACs</code>) == <code>P</code> (<code>Co HASCs-F</code>) == <code>T</code> (<code>Co HASCs-CH3</code>) are <b>893/893 (100.00%)</b> bit-identical (<code>816</code> unique, <code>max|diff|=0.0</code>). However, the 350-DPI zoomed published <b>Fig. 2d</b> clearly shows three genuinely distinct disk-current curves. <b>Conservatively excluded as a Source Data paste omission.</b></p>
+    <div class="imgs">
+      <img src="evidence/DICP_PMC10014850_Fig2d_clone_plot.jpg" alt="PMC10014850 Fig 2d Excel clone plot">
+      <img src="evidence/DICP_PMC10014850_Fig2d_zoom.jpg" alt="PMC10014850 Fig 2d 350-DPI zoom">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge b-excl">EXCLUDED FROM L1</span> <code>CAS_DICP PMC9899253</code> — Qiang Fu*, <i>Nature Communications</i> 14, 358 (2023)</h3>
+    <p><b>DOI:</b> <a href="https://doi.org/10.1038/s41467-023-36044-8">10.1038/s41467-023-36044-8</a> &nbsp;|&nbsp; <b>Crossref:</b> Unretracted (<code>updated-by=0</code>) &nbsp;|&nbsp; <b>Workbook:</b> <code>41467_2023_36044_MOESM6_ESM.xlsx</code> / <code>Supplementary Fig. 4a </code> (<code>&lt;f&gt;=0</code>)</p>
+    <p>Raw <code>O 1s</code> XPS columns <code>F</code> (<code>10 L H2</code>) and <code>P</code> (<code>95 L H2</code>) are <b>241/241 (100.00%)</b> bit-identical (<code>59</code> unique, <code>max|diff|=0.0</code>), while <code>B</code> (<code>as prepared</code>) is distinct. Published SI <b>SFig. 4a</b> plots derived OH/OD contents showing distinct values at 10 L vs. 95 L exposure. <b>Conservatively excluded as a Source Data paste omission.</b></p>
+    <div class="imgs">
+      <img src="evidence/DICP_PMC9899253_SFig4a_clone_plot.jpg" alt="PMC9899253 SFig 4a Excel clone plot">
+      <img src="evidence/DICP_PMC9899253_SFig4_p4.jpg" alt="PMC9899253 SFig 4 published SI page 4">
+    </div>
+  </div>
+
+  <h2>3. Other Cleared Benign Alerts</h2>
+  <ul>
+    <li><b><code>CAS_DICP PMC10587105</code> (Weishen Yang*, <i>Nat Commun</i> 2023):</b> Raw ICLAC hit <code>'222'</code> is an XRD crystallographic plane <code>(222)/(200)</code> (false positive); 11 cross-sheet clones are intentional XRD reference pattern reuse.</li>
+    <li><b><code>CAS_IMR PMC13149807</code> (Wencai Ren*, <i>Nat Commun</i> 2026):</b> 3 <code>EXACT_SCALAR_SCALE</code> hits (<code>ratios 2.0, 3.0, 1.5</code>) are <code>VGS(V)</code> gate-voltage sweep x-axis grids; 528 clones all have <code>uniq &le; 25</code>.</li>
+    <li><b><code>CAS_DICP PMC10313818</code> (Yukui Zhang*, <i>Nat Commun</i> 2023):</b> 4 <code>EXACT_SCALAR_SCALE</code> hits (<code>&plusmn;0.30103 = log10(2)</code>) are the exact <code>log10(x)/log2(x)</code> identity; 11 clones are MaxQuant proteomics column identities (<code>Peptides == Razor + unique peptides</code>).</li>
+    <li><b><code>CAS_IMR PMC13789899</code> (Hui-Ming Cheng*, <i>Nat Commun</i> 2026):</b> 3 <code>EXACT_SCALAR_SCALE</code> hits (<code>ratio=-1.0</code>) are DFT spin-up vs. spin-down PDOS mirrored about <code>y=0</code>; 1 cross-sheet reference spectrum.</li>
+    <li><b><code>CAS_IMR PMC11161621</code> (Hongyang Liu*) &amp; <code>CAS_DICP PMC10050315</code> (Guangyan Qing*) &amp; <code>CAS_IMR PMC13402627</code> (Gang Liu*):</b> Cross-panel EXAFS fits, nanopore reference dataset comparisons, and XPS linear-baseline deconvolution columns.</li>
+  </ul>
+</div>
+</body>
+</html>

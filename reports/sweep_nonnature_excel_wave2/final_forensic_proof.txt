@@ -1,0 +1,230 @@
+=== RETRACTION WATCH VERIFICATION (tables=['metadata', 'retractions', 'retraction_authors', 'retraction_institutions', 'retraction_countries', 'retraction_reasons', 'retractions_fts', 'retractions_fts_data', 'retractions_fts_idx', 'retractions_fts_docsize', 'retractions_fts_config', 'sqlite_stat1', 'sqlite_stat4']) ===
+  table metadata: cols=['key', 'value']
+  table retractions: cols=['record_id', 'title', 'title_norm', 'subject', 'institution', 'journal', 'publisher', 'country', 'author', 'urls', 'article_type', 'retraction_date', 'retraction_date_iso', 'retraction_doi', 'retraction_doi_norm', 'retraction_pmid', 'original_paper_date', 'original_date_iso', 'original_doi', 'original_doi_norm', 'original_pmid', 'retraction_nature', 'retraction_nature_norm', 'reason', 'paywalled', 'notes']
+  table retraction_authors: cols=['record_id', 'author_name', 'author_norm', 'last_name_norm']
+  table retraction_institutions: cols=['record_id', 'institution', 'institution_norm']
+  table retraction_countries: cols=['record_id', 'country', 'country_norm']
+  table retraction_reasons: cols=['record_id', 'reason', 'reason_norm']
+  table retractions_fts: cols=['title', 'author', 'institution', 'reason']
+  table retractions_fts_data: cols=['id', 'block']
+  table retractions_fts_idx: cols=['segid', 'term', 'pgno']
+  table retractions_fts_docsize: cols=['id', 'sz']
+  table retractions_fts_config: cols=['k', 'v']
+  table sqlite_stat1: cols=['tbl', 'idx', 'stat']
+  table sqlite_stat4: cols=['tbl', 'idx', 'neq', 'nlt', 'ndlt', 'sample']
+  PMC10688989 (PMID=37788092, DOI=10.1172/jci169365): RW_hits=0 []
+  PMC10760972 (PMID=37934606, DOI=10.1172/jci172137): RW_hits=0 []
+  PMC10801921 (PMID=38198526, DOI=10.1073/pnas.2319335121): RW_hits=0 []
+  PMC10575737 (PMID=37843276, DOI=10.1172/jci168888): RW_hits=0 []
+  PMC10019680 (PMID=36928253, DOI=10.1371/journal.pbio.3002033): RW_hits=0 []
+  PMC12233908 (PMID=40587559, DOI=10.1371/journal.pbio.3003259): RW_hits=0 []
+  PMC11473147 (PMID=39255038, DOI=10.1172/jci177220): RW_hits=0 []
+  PMC10866652 (PMID=38175724, DOI=10.1172/jci172802): RW_hits=0 []
+  PMC12352892 (PMID=40829175, DOI=10.1172/jci188246): RW_hits=0 []
+  PMC12843542 (PMID=41592073, DOI=10.1371/journal.pbio.3003603): RW_hits=0 []
+  PMC10786390 (PMID=38091366, DOI=10.1371/journal.pbio.3002433): RW_hits=0 []
+
+=== 2. PMC10688989 (JCI 2023) Fig.6B COMPLETE PIECEWISE DIFF PROFILE ===
+  Total rows: 1956; Top 12 exact (C - B) offsets: [(-0.012991, 1051), (0.027281, 341), (-0.017192, 316), (0.025982, 42), (0.001299, 26), (0.01429, 18), (-0.016443, 2), (-0.014991, 2), (0.026281, 1), (0.024683, 1), (0.023982, 1), (0.022683, 1)]
+  Total segments=167; Contiguous constant-offset segments of len >= 10:
+    rows    3..1053 (n=1051, x=0.00..41.62 mm): exact C - B = -0.012991
+    rows 1054..1079 (n=  26, x=41.66..42.66 mm): exact C - B = +0.001299
+    rows 1080..1097 (n=  18, x=42.69..43.37 mm): exact C - B = +0.014290
+    rows 1098..1438 (n= 341, x=43.41..56.89 mm): exact C - B = +0.027281
+    rows 1440..1481 (n=  42, x=56.97..58.60 mm): exact C - B = +0.025982
+    rows 1643..1958 (n= 316, x=65.02..79.57 mm): exact C - B = -0.017192
+  Rows 1054..1958 (x=41.66..end): min(C-B)=-0.017192, max(C-B)=0.027281
+  Sample every 50 rows from row 1050..1958:
+    row=1050 x=41.50 | B=0.178786 C=0.165795 | C-B=-0.012991 | C/B=0.927338
+    row=1100 x=43.49 | B=0.529417 C=0.556698 | C-B=+0.027281 | C/B=1.051530
+    row=1150 x=45.47 | B=0.355482 C=0.382763 | C-B=+0.027281 | C/B=1.076744
+    row=1200 x=47.45 | B=0.188820 C=0.216101 | C-B=+0.027281 | C/B=1.144482
+    row=1250 x=49.43 | B=0.122886 C=0.150167 | C-B=+0.027281 | C/B=1.222003
+    row=1300 x=51.41 | B=0.098313 C=0.125594 | C-B=+0.027281 | C/B=1.277491
+    row=1350 x=53.40 | B=0.108306 C=0.135587 | C-B=+0.027281 | C/B=1.251888
+    row=1400 x=55.38 | B=0.148439 C=0.175720 | C-B=+0.027281 | C/B=1.183786
+    row=1450 x=57.36 | B=0.155336 C=0.181318 | C-B=+0.025982 | C/B=1.167263
+    row=1500 x=59.35 | B=0.115326 C=0.124719 | C-B=+0.009393 | C/B=1.081447
+    row=1550 x=61.33 | B=0.102695 C=0.086710 | C-B=-0.015985 | C/B=0.844345
+    row=1600 x=63.31 | B=0.101320 C=0.085457 | C-B=-0.015863 | C/B=0.843437
+    row=1650 x=65.29 | B=0.084584 C=0.067392 | C-B=-0.017192 | C/B=0.796746
+    row=1700 x=67.27 | B=0.065584 C=0.048392 | C-B=-0.017192 | C/B=0.737863
+    row=1750 x=69.26 | B=0.056102 C=0.038910 | C-B=-0.017192 | C/B=0.693558
+    row=1800 x=71.24 | B=0.044846 C=0.027654 | C-B=-0.017192 | C/B=0.616644
+    row=1850 x=73.22 | B=0.042459 C=0.025267 | C-B=-0.017192 | C/B=0.595092
+    row=1900 x=75.20 | B=0.044553 C=0.027361 | C-B=-0.017192 | C/B=0.614123
+    row=1950 x=77.19 | B=0.048469 C=0.031277 | C-B=-0.017192 | C/B=0.645299
+  Tail (rows 1054..1958, n=905) Pearson r(B, C) = 0.990819
+  Second constant offset (+0.001299) runs rows 1054..1079 (n=26, x=41.66..42.66)
+  Transition around end of +0.001299:
+    row=1077 x=42.58 | B=0.416048 C=0.417347 | C-B=+0.001299
+    row=1078 x=42.61 | B=0.425887 C=0.427186 | C-B=+0.001299
+    row=1079 x=42.66 | B=0.435398 C=0.436697 | C-B=+0.001299
+    row=1080 x=42.69 | B=0.432464 C=0.446754 | C-B=+0.014290
+    row=1081 x=42.74 | B=0.441927 C=0.456217 | C-B=+0.014290
+    row=1082 x=42.77 | B=0.451598 C=0.465888 | C-B=+0.014290
+    row=1083 x=42.82 | B=0.460280 C=0.474570 | C-B=+0.014290
+    row=1084 x=42.85 | B=0.468483 C=0.482773 | C-B=+0.014290
+    row=1085 x=42.89 | B=0.476805 C=0.491095 | C-B=+0.014290
+    row=1086 x=42.93 | B=0.483945 C=0.498235 | C-B=+0.014290
+    row=1087 x=42.97 | B=0.490768 C=0.505058 | C-B=+0.014290
+
+=== 3. PMC10801921 (PNAS 2024) Fig 3h ANOVA RECALCULATION WITH vs WITHOUT DUPLICATES ===
+  0 nM Col (n=26): mean=10.631204
+  0 nM ARR1-ovx-7 ALL (n=30): mean=10.133049 | MeanDiff(Col-B)=0.4982 (Published Table: 0.4982)
+  0 nM ARR1-ovx-7 DEDUP (n=22, rows 6..27): mean=10.146324 | MeanDiff(Col-B_dedup)=0.4849
+  0 nM ARR1R294Aovx-9 ALL (n=25): mean=9.059206 | MeanDiff(Col-F)=1.5720 (Published Table: 1.572)
+  0 nM ARR1R294Aovx-9 DEDUP (n=20, rows 6..25): mean=9.030817 | MeanDiff(Col-F_dedup)=1.6004
+  0 nM MeanDiff(B - F) ALL=1.0738 (Published: 1.074, p=0.0314*) vs DEDUP=1.1155
+  10 nM Col (n=26): mean=7.490838
+  10 nM ARR1-ovx-7 ALL (n=25): mean=7.855329 | MeanDiff(Col-J)=-0.3645 (Published Table: -0.3645)
+  10 nM ARR1-ovx-7 DEDUP (n=13, rows 6..18): mean=7.849682 | MeanDiff(Col-J_dedup)=-0.3588
+  Scanning ALL sheets of pnas.2319335121.sd02.xlsx for intra-column exact >=4-dec duplications:
+    Sheet=Fig 3h Col=B: 8 duplicated >=3-dec floats! sample=[(8.993237, 2), (9.210921, 2), (11.51597, 2), (8.777447, 2), (10.44887, 2), (8.828737, 2)]
+    Sheet=Fig 3h Col=F: 5 duplicated >=3-dec floats! sample=[(9.867105, 2), (9.649658, 2), (8.144895, 2), (9.620789, 2), (8.581368, 2)]
+    Sheet=Fig 3h Col=J: 12 duplicated >=3-dec floats! sample=[(8.496526, 2), (8.160711, 2), (6.628789, 2), (7.027263, 2), (7.502395, 2), (8.764684, 2)]
+    Sheet=Fig 3h Col=R: 12 duplicated >=3-dec floats! sample=[(6.849079, 2), (7.026053, 2), (5.327342, 2), (6.349158, 2), (6.426079, 2), (5.844711, 2)]
+
+=== 4. PMC12233908 (PLoS Biol 2025) Fig 3 FULL BLOCK around G55:G63 ===
+  R32: 60 | 44.8 | 37.62 | 22.54 |  | 10 | 6 | 7 | 8 |  | 56.64
+  R33: 17.36 | 0.62 | 44.16 | 40.52 |  | 5 | 6 | 7 | 4 |  | 83.55
+  R34:  | 35.4 | 32.66 | 41.48 |  |  | 4 | 6 | 8 |  | 
+  R35:  | 44.34 | 34.64 | 36.56 |  |  | 4 | 7 | 9 |  | 
+  R36:  | 29.92 | 60 | 20.12 |  |  | 5 | 5 | 11 |  | 
+  R37:  |  |  | 42.42 |  |  |  |  | 11 |  | 
+  R38:  |  |  | 60 |  |  |  |  | 8 |  | 
+  R39:  |  |  | 60 |  |  |  |  | 12 |  | 
+  R41: Figure 3E |  |  |  |  |  | Figure 3I |  |  | Figure 3J | 
+  R42: Target | NE | SE | NW | Wildtype+AAV-GFP |  | 5xFAD+AAV-GFP | 5xFAD+AAV-Gnb5-GFP |  | 5xFAD+AAV-GFP | 5xFAD+AAV-Gnb5-GFP
+  R43: 40.3 | 34.5 | 7.7 | 17.4 |  |  | 15.9 | 30.6 |  | 9 | 20.4
+  R44: 28.3 | 28.9 | 10.4 | 18.5 |  |  | 25.6 | 13.6 |  | 18.9 | 27.7
+  R45: 19 | 26.3 | 29.5 | 23.8 |  |  | 21.5 | 17.5 |  | 16.2 | 39.1
+  R46: 49.5 | 20.9 | 22.5 | 7 |  |  | 24.8 | 14.4 |  | 17.1 | 26
+  R47: 40.2 | 12.7 | 33.1 | 13.9 |  |  | 23.6 | 22.7 |  | 9.2 | 45.6
+  R48: 24.4 | 29.5 | 23.9 | 22.2 |  |  | 21.1 | 25.7 |  | 21.1 | 55.3
+  R49: 40.5 | 11.1 | 33.3 | 14.3 |  |  | 28.2 | 14.3 |  | 3 | 32.1
+  R50: 31 | 29.8 | 25.4 | 12.7 |  |  | 23.9 | 27.2 |  | 7 | 17.3
+  R51: 36.1 | 3.1 | 60.8 | 0 |  |  | 23.8 | 18.8 |  | 27.7 | 43.8
+  R52: 22.3 | 25.1 | 20.3 | 30.7 |  |  | 15.1 | 22.4 |  | 20.2 | 5.3
+  R53: 24.3 | 17.9 | 22.4 | 32.2 |  |  | 22.9 | 19.8 |  | 11.7 | 7.2
+  R54: 20 | 37.2 | 20.3 | 21.8 |  |  | 18.3 | 18.4 |  | 15.2 | 49.3
+  R55: 23.7 | 25.4 | 22.6 | 26.5 |  |  | 27.1 | 19.3 |  | 17 | 49.3
+  R56: 19.6 | 7.7 | 47.4 | 24.4 |  |  | 13.8 | 16.2 |  | 7.1 | 54.8
+  R57: 14.8 | 21.5 | 27.3 | 34.5 |  |  | 18.6 | 21.1 |  | 30.1 | 55.4
+  R58: 16.3 | 38.7 | 13.7 | 31.2 |  |  | 16.6 | 19.2 |  | 25 | 56.6
+  R59: 22.1 | 29.4 | 24.6 | 23.3 |  |  | 19.6 | 23.3 |  | 52.4 | 35.4
+  R60: 22.9 | 32.4 | 11.2 | 32.1 |  |  | 22 | 33.4 |  | 44 | 17.5
+  R61: 21.1 | 21.5 | 20 | 37.5 |  |  | 11.9 | 22.1 |  | 50.7 | 18.6
+  R62: 15.4 | 21.3 | 6.4 | 56.9 |  |  | 16.8 | 25.5 |  | 36.2 | 72.8
+  R63:  |  |  |  |  |  | 26.9 | 20.1 |  | 2.5 | 22
+  R64: 28.1 | 18.6 | 21.5 | 26.2 | Wildtype+AAV-Gnb5-GFP |  | 22.2 | 19.1 |  | 6.8 | 35.6
+
+=== 5. PMC10866652 (JCI 2024) FULL Fig 2B & Fig 5 headers ===
+  --- fig2 B (R1:14, C1:20) ---
+  R 1: Fig 2B |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R 2:  | Control |  |  |  |  |  |  |  |  | ext-s |  |  |  |  |  |  |  |  | ext-r
+  R 3: Syn1 | 1.08964 | 0.812539 | 1.09189 | 0.973151 | 1.09189 | 0.857968 | 1.09189 | 0.807241 | 1.16261 | 1.59447 | 2.21265 | 3.59509 | 1.84611 | 1.55984 | 1.85373 | 3.03668 | 1.33791 | 1.25152 | 2.40065
+  R 4: syn2a | 1.00465 | 0.976728 | 1.00465 | 1.11003 | 0.899276 | 1.00465 |  |  |  | 0.85846 | 0.73965 | 0.773247 | 0.711587 | 0.667372 |  |  |  |  | 1.26136
+  R 5: syn2b | 0.943956 | 1.16807 | 0.943956 | 1.11215 | 0.943956 | 1.0525 | 0.835416 |  |  | 1.02983 | 1.02885 | 0.940753 | 1.068 | 0.622097 | 0.616113 |  |  |  | 1.40119
+  R 6: sv-2a | 1.35268 | 0.963166 | 0.963166 | 0.744252 | 1.08725 | 0.963166 | 1.09911 | 0.827217 |  | 1.05228 | 1.25645 | 1.51743 | 1.11809 | 0.983727 | 0.81155 | 0.749017 |  |  | 0.888057
+  R 7: vamp2 | 1.04901 | 0.674179 | 1.04901 | 1.06258 | 1.04901 | 1.01819 | 1.33473 | 0.763285 |  | 1.07678 | 1.02278 | 1.0169 | 1.45007 | 0.807583 | 0.91439 | 1.05573 |  |  | 1.12641
+  R 8: snap25 | 0.979754 | 1.08996 | 0.979754 | 0.991027 | 1.02133 | 0.938177 |  |  |  | 0.962025 | 0.848613 | 0.993706 | 1.05866 | 1.07528 |  |  |  |  | 0.755056
+  R 9: a-syn | 0.955211 | 1.17915 | 0.955211 | 1.05474 | 0.855681 | 1 |  |  |  | 1.22735 | 1.02057 | 1.25414 | 0.894472 | 1.09992 |  |  |  |  | 1.01861
+  R10: gap43 | 1.01147 | 1.1339 | 1.01147 | 0.820214 | 0.996023 | 1.02692 |  |  |  | 1.0686 | 1.18815 | 1.01283 | 1.20873 | 1.08455 |  |  |  |  | 0.947405
+  R11: syp | 1.03125 | 0.839479 | 1.03125 | 1.03554 | 1.10459 | 0.957898 |  |  |  | 1.32437 | 0.900276 | 0.840409 | 0.978512 | 0.829903 |  |  |  |  | 1.41167
+  R12: syntaxin | 1.03125 | 0.839479 | 1.03125 | 1.03554 | 1.1276 | 0.934887 |  |  |  | 1.38014 | 1.01114 | 1.18421 | 1.26527 | 1.35703 |  |  |  |  | 0.745229
+  R13: syt3 | 0.982888 | 1.15338 | 0.982888 | 0.915065 | 1.08441 | 0.881364 |  |  |  | 1.00918 | 0.933217 | 1.00762 | 1.12911 | 1.13659 |  |  |  |  | 1.16954
+  --- fig5 headers (R1:10, C15:32) ---
+  R 1: R=extinction | Z=retrieval
+  R 2: O=43.8 | R=14.37143 | S=5.621429 | T=6.071429 | U=21.32857 | V=31.03571 | W=18.67143 | Z=16.84 | AA=10.88 | AB=11.04 | AC=43.5 | AD=34.48 | AE=25.64
+  R 3: O=46.8 | P=38.3 | R=56.14286 | S=53.35 | T=47.1 | U=55.96 | V=64.72143 | W=73.07857 | X=32.30714 | Z=55.56 | AA=71.88 | AB=47.2 | AC=66.9 | AD=74.08 | AE=65.24 | AF=22.79
+  R 4: O=63.4 | P=33.3 | R=35.62857 | S=73.2 | T=72.15714 | U=55.12143 | V=58.19286 | W=81.17143 | X=81.03571 | Z=51.78 | AA=69.46 | AB=77.48 | AC=44.48 | AD=52.26 | AE=78.44 | AF=60.24
+  R 5: O=33.6 | R=8.685714 | S=25.95 | T=32.23571 | U=24.91429 | V=16.14286 | W=32.86429 | Z=17.84 | AA=36.16 | AB=53.84 | AC=33.32 | AD=27.3 | AE=50.46
+  R 6: R=OE-Syn2a | Z=OE-Syn2a △E
+  R 8: O=35.6 | R=57.6 | S=69.1 | T=63.3 | U=71.9 | V=47.5 | W=37.5 | X=55.6 | Z=66.2 | AA=28.5 | AB=71.9 | AC=60.6 | AD=60.6 | AE=89 | AF=46.6
+  R 9: O=30 | R=76.6 | S=66.2 | T=30 | U=55.4 | V=98.5 | W=41.1 | X=14.15 | Z=83.2 | AA=86.1 | AB=73.8 | AC=63.4 | AD=52.2 | AE=59.2 | AF=55
+  R10: O=24.5 | R=69.3 | S=71.9 | T=49.4 | U=69.1 | V=83.3 | W=78.3 | X=21.35 | Z=52.2 | AA=77.6 | AB=77.9 | AC=35.5 | AD=59.2 | AE=89 | AF=63.8
+
+=== 6. PMC12843542 (PLoS Biol 2026) Figure.1 ALL REGIONS CD8+ vs CD8+GZMB+ ===
+  Total tumor regions=46 | IMPOSSIBLE (CD8+GZMB+ > CD8+): 1 -> [('T', 'T122_tumor core 1', 13, 19)]
+  EXACT EQUAL (CD8+GZMB+ == CD8+ > 0): 9 -> [('D', 'T112_tumor core 1', 90, 90), ('G', 'T112_tumor margin 2', 68, 68), ('O', 'T120_tumor core 1', 29, 29), ('P', 'T120_tumor core 2', 116, 116), ('Q', 'T120_tumor margin 1', 215, 215), ('R', 'T120_tumor margin 2', 154, 154), ('S', 'T120_tumor stroma 1', 65, 65), ('U', 'T122_tumor core 2', 2, 2), ('AB', 'T123_tumor margin 1', 55, 55)]
+
+=== 7. PMC10786390 (PLoS Biol 2023) Figure 3 rows 55-82 headers ===
+  R12: MCR-1  | 16 | 16 | 16 | 55.1 | 63.21 | 65.48 | 4081 | 4025 | 3938 |  |  | 
+  R13: Control | 0.25 | 0.25 | 0.25 | 2.31 | 2.4 | 2.44 | 1339 | 1476 | 1488 |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15: Figure 3D |  |  |  |  |  |  |  |  |  |  |  | 
+  R21: Figure 3E |  |  |  |  |  |  |  |  |  |  |  | 
+  R22: Affinity between lipid A |  |  |  |  |  |  |  |  |  |  |  | 
+  R23: Time (s) | Strains |  |  |  |  |  |  |  |  |  |  | 
+  R24:  | M6 |  |  |  | MCR-1 |  |  |  | BSA |  |  | 
+  R25:  | Concentrations of Kdo2-l |  |  |  |  |  |  |  |  |  |  | 
+
+=== 8. PMC10575737 (JCI 2023) Figure 8 & Figure 9 exact raw XML + cross-sheet check ===
+  Sheets in s048: ['Figure 1', 'Figure 5', 'Figure 7', 'Figure 8', 'Figure 9', 'Figure 10 ', 'Supplementary Figure 1', 'Supplementary Figure 2', 'Supplementary Figure 3', 'Supplementary Figure 4', 'Supplementary Figure 9', 'Supplementary Figure 12', 'Supplementary Figure 13', 'Supplementary Figure 15', 'Supplementary Figure 18']
+  --- Figure 8 R19:36 ---
+  R20: Figure 8F |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R21:  |  | Ww45fl/fl + AAV-Cont |  | 4.89 | 4.28 | 4.48 | 4.76 | 4.01 | 4.97 | 4.31 | 4.95 |  | 
+  R22:  |  | Ww45fl/fl + AAV-Mark |  | 5.1 | 5.32 | 5.9 | 4.78 | 4.95 | 4.76 | 4.76 |  |  | 
+  R23:  |  | Ww45ΔAlb + AAV-Contr |  | 5.6 | 6.28 | 5.35 | 5.99 | 6.43 | 5.04 | 5.53 | 5.64 | 5.82 | 
+  R24:  |  | Ww45ΔAlb + AAV-Mark2 |  | 7.06 | 6.62 | 7.07 | 8.34 | 6.81 | 6.76 | 5.9 | 7.72 | 8.37 | 
+  --- Figure 9 R20:36 ---
+  R20:  | Tumor   number | Ww45/ NumbCtr |  |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 
+  R21:  |  | Ww45/ NumbΔHep |  |  | 25 | 17 | 13 | 21 | 19 | 23 | 13 | 22 | 5
+  R22:  |  | Ww45/ NumbΔHep
+RbpjΔ |  |  | 23 | 33 | 18 | 19 | 12 | 16 | 8 | 9 | 8
+  R23:  |  | Ww45/ NumbΔHep
+YapΔH |  |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  R25: Figure 9D |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R26:  | CK19+ cells in perip | Ww45/ NumbCtr |  |  | 2.9 | 2.6 | 4.3 | 3.1 | 3.2 | 3.1 | 3.8 |  | 
+  R27:  |  | Ww45/ NumbΔHep |  |  | 39.1 | 23.6 | 29.8 | 28.5 | 27.2 | 35.7 | 30.1 |  | 
+  R28:  |  | Ww45/ NumbΔHep
+RbpjΔ |  |  | 34.3 | 40.4 | 38.1 | 28.9 | 42.8 | 25.3 | 25.3 |  | 
+  R29:  |  | Ww45/ NumbΔHep
+YapΔH |  |  | 6.3 | 12.9 | 6.3 | 3.1 | 4.9 | 8.7 | 5.5 |  | 
+  R31:  | Ki67+ cells in perip | Ww45/ NumbCtr |  |  | 1.3 | 0.4 | 0.5 | 1.6 | 0.3 | 0.3 | 0.2 |  | 
+  R32:  |  | Ww45/ NumbΔHep |  |  | 9.9 | 10.2 | 7.9 | 13.2 | 9.1 | 13 | 8.9 |  | 
+  R33:  |  | Ww45/ NumbΔHep
+RbpjΔ |  |  | 11.7 | 10.3 | 11.1 | 8.2 | 9.5 | 8.4 | 12.7 | 10.9 | 
+  R34:  |  | Ww45/ NumbΔHep
+YapΔH |  |  | 1.7 | 2.1 | 0.7 | 3.2 | 2.8 | 0.8 | 1.2 | 0.6 | 
+  R36: Figure 9E |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+=== 9. PMC FULL-TEXT CONTEXT EXTRACTION FOR KEY FINALISTS ===
+
+  --- PMC XML excerpts for PMC10760972 ---
+    [Supplemental Figure 7] ... SAC-activated BRCA2-silenced cells, but strongly killed SAC-silenced BRCA2/NSFL1C double-silenced cells (Figure 7A and Supplemental Figure 7A). As evidenced by a decrease in H3Ser10p levels, effective SAC activation could not be achieved by BRCA2-deficient VC-8 cells compared with the same VC-8 cells reconstituted with wild-type BRCA2 after low-dose nocodazole treatment (Supplemental Figure 7C), ...
+    [7E] ...ostate cancer cell line PC3M-2B4 (50). In comparison with the exogenous BRCA2 overexpression group (Supplemental Figure 7E), PC3M-2B4 cells in the blank control group exhibited a heightened sensitivity to PP2Ai (Figure 7D and Supplemental Figure 7F). In addition, the BRCA2/NSFL1C double-silenced group in LNCaP cells that silence the SAC also showed higher sensitivity compared with the control grou...
+    [7E] ...RCA2-deficient prostate cell line PC3M-2B4 had excellent sensitivity to combined treatment with PARPi and PP2Ai (Figure 7E). To better evaluate the efficacy of combined PARPi and PP2Ai therapy in vivo, we implanted PC3M-2B4 cells stably expressing luciferase into nude mice, and evaluated the effect of a single inhibitor and combination therapy on tumors. Consistent with the above results, the PARP...
+
+  --- PMC XML excerpts for PMC10019680 ---
+    [1t] ...radually decreases with aging, and is still relatively high at 10M, when is choose for subsequent experiments (S1S and S1T Fig). Previous studies have implicated SF-1 neurons, which are exclusive to hypothalamic VMH, as important metabolic regulators [7]. VMH has been shown to regulate the maintenance of energy homeostasis in whole body, VMH SF-1 neurons can respond to the nutritional status [15–1...
+    [Activity] ...RER) of age-matched male ScKO mice (10M) and control mice (10M) were measured. Exact dietary (R), water intake (S), and activity (T) were also measured. (U) Lifespan of these mice (Control mice, n = 14; ScKO mice, n = 16). (V–Z) Male mice were sacrificed at 10 months for measuring muscle (quadriceps) fiber size (V), bone mass (2), dermal thickness (X, Y), and tail tendon breaking time (Z); n = 3~9...
+    [AAV-CAG-Cre] ...glands (S4 Fig). To exclude the effects of Menin deletion in other glands, we injected cre recombinase-dependent virus (AAV-CAG-Cre) into the VMH of Men1f/f and WT mice to specifically delete Menin in VMH region (Fig 2A and 2B). Menin knockdown in neurons of VMH of AAV-CAG-Cre-Men1f/f mice without significant toxicity that results neuronal death were confirmed by western blotting, real time-PCR, a...
+    [Activity] ... male AAV-CAG-Cre mice and age-matched AAV-CAG-Cre-Men1f/f mice were measured. Exact dietary (M), water intake (N), and activity (O) were also measured. (P–R) Inflammatory factors protein expression and mRNA levels in the hypothalamus of 10 months male AAV-CAG-Cre mice and AAV-CAG-Cre-Men1f/f mice; n = 3 mice. (S–U) DEGs were identified from the hypothalamus of 13 months male ScKO mice and control...
+    [AAV-CAG-Cre] ... by measuring D-serine levels in the hypothalamus of ScKO mice and controls (Fig 4B), as well as in the hypothalamus of AAV-CAG-Cre-Men1f/f and controls (Fig 4C). We then found that the expression of PHGDH, the first rate-limiting enzyme of serine synthesis, decreased significantly in VMH of AAV-CAG-Cre-Men1f/f (Fig 4D–4H) and ScKO mice (S7 Fig) compared to controls. These data suggested that the ...
+    [AAV-CAG-Cre] ...(B, C) D-serine levels in lysates of the hypothalamus from 10 months male control and ScKO mice (B), and 10 months male AAV-CAG-Cre and AAV-CAG-Cre-Men1f/f mice (C) were determined by ELISA; n = 6 mice. (D–F) The protein and mRNA levels of PHGDH in the hypothalamus from 10 months male AAV-CAG-Cre and AAV-CAG-Cre-Men1f/f mice were measured; n = 3 mice or n = 6 mice, respectively. (G, H) Immunofluor...
+    [Activity] ...sion significantly improved the overall behavioral performance, including the impaired learning, cognition, and balance activity of old mice (Fig 5M–5S). Some of the old mice had a 0 score on T maze or Y maze test, suggesting that the low score might not only reflect aging-related cognitive decline but also aging-related decline of physical activity. To examine this possibility, we measured the fr...
+    [AAV-CAG-Cre] ... levels were significantly decreased in hippocampus of ScKO mice versus controls (Fig 6D), as well as in hippocampus of AAV-CAG-Cre-Men1f/f versus controls (Fig 6E). Meanwhile overexpression of Menin in VMH significantly increased hippocampal D-serine levels in 20 months old mice (Fig 6F). Knockdown of Menin in VMH also reduced PSD95 and Synaptophysin expression in hippocampus (Fig 6G–6J). Golgi s...
+    [AAV-CAG-Cre] ... n = 5 mice. (D–F) D-serine levels in hippocampus from 10 months male control and ScKO mice lysates (D), 10 months male AAV-CAG-Cre and AAV-CAG-Cre-Men1f/f mice lysates (E), and Menin overexpressed in the hypothalamus region of old mice (F) were determined by ELISA; n = 4 or 6 mice. (G–J) Immunofluorescent staining of synaptophysin (red) and PSD95 (green) in hippocampus from 10 months male control...
+    [AAV-CAG-Cre] ...amus of 13 months male ScKO and control mice were used for the RNA-seq tests and targeted metabolomics. Ten months male AAV-CAG-Cre mice and AAV-CAG Cre-Men1f/f mice were employed in behaviors tests and open circuit indirect calorimetry. Twenty months male Old+AAV:GFP mice and Old+AAV:Menin-GFP mice were employed in behaviors tests, open circuit indirect calorimetry, bone mass, skin thickness, and...
+
+  --- PMC XML excerpts for PMC12352892 ---
+    [Supplemental Figure 4] ...-EYFP) in the PSTh of Vglut2-Cre mice. After 2 weeks of virus expression, optical fibers were implanted above the PSTh (Supplemental Figure 4, A and B). In vitro patch-clamp recordings confirmed that blue light pulses (473 nm, 20 Hz, 5 ms) effectively depolarized ChR2-expressing PSTh glutamatergic neurons and reliably evoked spikes (Supplemental Figure 4C). We then assessed animal behaviors using ...
+    [Supplemental Figure 4] ...On the one hand, activation of PSTh glutamatergic neurons was sufficient to induce anxiety-like behavior in naive mice (Supplemental Figure 4). On the other hand, inhibiting the hyperactivity of these neurons produced an anxiolytic effect in CSDS animals (Figure 5)....
+    [Supplemental Figure 12] ...PR-SaCas9 virus containing sgRNA targeting Kcnd3 (AAV-DIO-SaCas9-sgKCND3) was infused into the PSTh of Vglut2-Cre mice (Supplemental Figure 12, A and B), resulting in increased action potentials in sgKCND3-expressing PSTh glutamatergic neurons compared with EYFP-expressing controls (Supplemental Figure 12C). Behavioral assays revealed that sgKCND3-induced Kv4.3 knockdown produced anxiogenic effect...
+    [Figure 9C] ...CND3-expressing PSTh glutamatergic neurons fired much less action potentials than EYFP-expressing neurons in CSDS mice (Figure 9C). Behaviorally, KCND3-injected CSDS mice spent significantly more time exploring open arms and the central zone and exhibited more locomotion activity compared with the EYFP-injected CSDS mice (Figure 9, D–N). Taken together, these data demonstrate that downregulated Kv...
+    [Supplemental Figure 4] ...d found that optogenetic activation of PSTh Vglut2 neurons can generate anxiety-like behavior in unstressed naive mice (Supplemental Figure 4). More importantly, inhibiting PSTh Vglut2 neurons reduced anxiety-like behavior in CSDS-exposed animals (Figure 5). Therefore, alterations in cellular and synaptic properties of PSTh neurons, along with their resultant hyperactivity following CSDS, signific...
+    [Supplemental Figure 12] ...ity of PSTh neurons by reducing the expression of Kv4.3 channels, ultimately contributing to an internal anxiety state (Supplemental Figure 12). Furthermore, we found that reexpression of Kv4.3 in PSTh glutamatergic neurons dampened their hyperexcitability and alleviated anxiety-like behavior induced by CSDS (Figure 9). These findings suggest that pharmaceutical targeting of Kv4.3 channels in the ...
+
+  --- PMC XML excerpts for PMC10866652 ---
+    [Supplemental Figure 4] ...N). Interestingly, knockdown Syn2a could affect the acquisition of fear memory and extinction retrieval in the WT mice (Supplemental Figure 4, A–C). Considering the Syn2b decrement was also apparent in the mPFC of Syn2a-E mice, we injected an AAV virus carrying the full-length mouse Syn2b (AAV2/8-hSyn1-Syn2b-mCherry, OE-2b) into the IL of Syn2a-E mice (Supplemental Figure 4D). However, no signific...
+
+  --- PMC XML excerpts for PMC11473147 ---
+    [PEP] ...As) act as core components of the translation machinery by recognizing codons on mRNAs and donating amino acids to form peptides. tRNAs are subject to various modifications, such as 1-methyladenosine, 5-methylcytosine, pseudouridylation, and 7-methylguanosine (2). These modifications guarantee optimal codon usage and effective protein synthesis. Loss of modifications disrupts tRNA structure, stabi...
+    [Supplemental Figure 13] ...ction upon Mettl1 deletion. Despite an increase of glycolysis, glucose uptake was diminished in Mettl1-deficient cells (Supplemental Figure 13A). Metabolic flux analysis using stable isotope–labeled [U-13C]glucose revealed that the amounts of 13C-labeled glycolytic intermediates were slightly increased in Prrx1Cre Mettl1fl/fl cells, whereas the contribution of [U-13C]glucose to TCA cycle intermedi...
+    [PEP] ...f Gcn2 abrogated ISR and promoted translation initiation, as shown by increased incorporation of puromycin into nascent peptides (Supplemental Figure 16C). When induced toward osteogenic differentiation, Ad-Cre Mettl1fl/fl Gcn2–/– SSCs exhibited much lower ALP activity than Ad-Cre Mettl1fl/fl Gcn2+/– SSCs (Figure 7G). Therefore, removal of Gcn2 abrogates ISR and restores protein synthesis, but agg...
+    [PEP] ...reased phosphorylation of S6 and 4E-BP1 upon Tsc1 deletion in Mettl1-deficient cells (Supplemental Figure 17B). Nascent peptide synthesis was partially restored after Tsc1 deletion as well (Supplemental Figure 17C). Both gross observation and whole-mount skeletal staining showed no obvious difference between Prrx1Cre Tsc1fl/fl and WT (Prrx1Cre Mettl1fl/+ or Mettl1fl/fl) newborn pups (Figure 7L and...
+    [pyruvate] ...e assay medium for OCR was unbuffered DMEM (pH 7.4, with or without BCAA) supplemented with 5 mM d-glucose, 1 mM sodium pyruvate, and 2 mM l-glutamine. The assay medium for ECAR was unbuffered DMEM (pH 7.4) supplemented with 2 mM l-glutamine. The Seahorse XF Cell Mito Stress Test Kit and Seahorse XF Glycolytic Rate Assay Kit were used for OCR and ECAR assays....
+    [pyruvate] ...Beyotime, China). For glucose consumption and lactate production test, cells were cultured in basal DMEM (glucose free, pyruvate free, Gibco) supplemented with 5 mM glucose, 1 mM sodium pyruvate, 10% dialyzed FBS, 100 U/mL penicillin, and 100 μg/mL streptomycin. After 24-hour culture, the culture medium was collected and tested with a glucose assay kit (Nanjing Jiancheng Bioengineering Institute) ...
+    [pyruvate] ...ity of 70%–80% were incubated with basal DMEM supplemented with 5 mM stable isotope–labeled [U-13C]glucose, 1 mM sodium pyruvate, and 10% dialyzed FBS. After 60 minutes of culture, the supernatant was discarded, and cells were rinsed 3 times with cold PBS. The extraction solution (methanol/acetonitrile, 1:1, vol/vol) was added, and cells were scraped, sonicated, and centrifuged to obtain the super...

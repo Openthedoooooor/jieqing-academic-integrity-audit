@@ -1,0 +1,518 @@
+==========================================================================================
+M2 #1 | PMC8305820 | PMID=34301205 | DOI=10.1186/s12880-021-00647-8 | BMC Medical Imaging (2021) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Preliminary study on the application of renal ultrasonography radiomics in the classification of glomerulopathy.', 'pubtype': ['Journal Article', "Research Support, Non-U.S. Gov't"]} | XML=failed | n_tables=0 | n_events=2
+CLAIM TABLE=Table 6 | ROW=SVM | obs=0.7059 exp="[0.75, 0.8889]" diff=0.0441
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.7059 strictly outside [Sens,Spec]=[0.75, 0.8889] by 0.0441.
+==========================================================================================
+M2 #2 | PMC8105820 | PMID=33987270 | DOI=10.21037/atm-21-1023 | Annals of Translational Medicine (2021) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': "An MSCT-based radiomics nomogram combined with clinical factors can identify Crohn's disease and ulcerative colitis.", 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=2 | n_events=1
+CLAIM TABLE=Table 2 | ROW=Nomogram | obs=0.7879 exp="[0.864, 0.9231]" diff=0.0761
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.7879 strictly outside [Sens,Spec]=[0.864, 0.9231] by 0.0761.
+TEXT HINTS (CV/macro/micro/multiclass): 5 class, average of 3
+--- TABLE: Table 2 | CAPTION: Performance of 5 machine learning models (LR, SVM, RF, SGD, LDA), the clinical model, and the nomogram on the test set and training set
+    FOOT: LR, logistic regression; SVM, support vector machine; RF, random forest; SGD, stochastic gradient descent; LDA, linear discriminative analysis.
+    [thead=2, total_rows=9]
+    R00: Model | Test set (n=33) | Test set (n=33) | Test set (n=33) | Test set (n=33) |  | Training set (n=132) | Training set (n=132) | Training set (n=132) | Training set (n=132)
+    R01: Model | AUC (95% CI) | Accuracy | Sensitivity | Specificity |  | AUC (95% CI) | Accuracy | Sensitivity | Specificity
+    R02: LR | 0.8077 (0.6553–0.96) | 0.697 | 0.8 | 0.5385 |  | 0.9879 (0.9719–1.0) | 0.9621 | 0.9615 | 0.963
+    R03: SVM | 0.7269 (0.5528–0.901) | 0.6061 | 0.6 | 0.6154 |  | 0.9998 (0.9991–1.0) | 0.9848 | 0.9744 | 1
+    R04: RF | 0.7346 (0.5641–0.9052) | 0.64 | 0.8 | 0.3077 |  | 1 (0.999–1.0) | 1 | 1 | 1
+    R05: SGD | 0.8 (0.646–0.954) | 0.6667 | 0.75 | 0.5385 |  | 0.9898 (0.9785–1.0) | 0.9394 | 0.9615 | 0.9074
+    R06: LDA | 0.7538 (0.5844–0.9233) | 0.7273 | 0.85 | 0.5385 |  | 0.9219 (0.8778–0.966) | 0.8182 | 0.8846 | 0.7222
+    R07: Clinical model | 0.6154 (0.4052–0.8255) | 0.5758 | 0.6 | 0.5385 |  | 0.7542 (0.671–0.8373) | 0.6742 | 0.641 | 0.7222
+    R08: Nomogram | 0.8846 (0.7678–1.0) | 0.7879 | 0.864 | 0.9231 |  | 0.9608 (0.9332–0.9884) | 0.9939 | 0.8846 | 0.9794
+==========================================================================================
+M2 #3 | PMC12448597 | PMID=39921476 | DOI=10.1210/clinem/dgaf070 | The Journal of Clinical Endocrinology and Metabolism (2025) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec;f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'Machine Learning: A Multicenter Study on Predicting Lateral Lymph Node Metastasis in cN0 Papillary Thyroid Carcinoma.', 'pubtype': ['Journal Article', 'Multicenter Study']} | XML=failed | n_tables=0 | n_events=7
+CLAIM TABLE=Table 3. | ROW=Ipsilateral lateral LNM | obs=0.728 exp="[0.807, 0.935]" diff=0.079
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.728 strictly outside [Sens,Spec]=[0.807, 0.935] by 0.0790.
+==========================================================================================
+M2 #4 | PMC8195660 | PMID=34188680 | DOI=10.1155/2021/5518717 | Journal of Oncology (2021) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Handcrafted and Deep Learning-Based Radiomic Models Can Distinguish GBM from Brain Metastasis.', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=2 | n_events=2
+CLAIM TABLE=Table 2 | ROW=T1WI-HCR | obs=0.71 exp="[0.75, 0.78]" diff=0.04
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.71 strictly outside [Sens,Spec]=[0.75, 0.78] by 0.0400.
+TEXT HINTS (CV/macro/micro/multiclass): multiclass, 10-fold, cross-validation, Cross-validation
+  CTX: The regions of interest (ROIs) on T1-weighted imaging (T1WI), T2-weighted imaging (T2WI), and contrast-enhanced T1WI (T1CE) were drawn manually, and then, HCR and DLR analyses were performed.
+  CTX: Results In multiclassifier modeling, random forest modeling showed the best distinguishing performance among all MRI modalities.
+  CTX: Lesions that show nodular or ring-shaped inhomogeneous contrast enhancement and hypointense signals on T1-weighted imaging (T1WI) and hyperintense signals on T2-weighted imaging (T2WI) are visible on conventional MRI for both diseases.
+--- TABLE: Table 2 | CAPTION: The performance comparison of multimodality and single-modality models.
+    FOOT: The bold values represent the highest accuracy and specificity.
+    [thead=1, total_rows=9]
+    R00: Models | Training AUC | Cross-validation mean AUC | Test AUC | Accuracy | Sensitivity | Specificity
+    R01: T1CE-HCR | 0.99 | 0.94 | 0.93 | 0.82 | 0.70 | 0.93
+    R02: T1CE-HCR+DLR | 0.99 | 0.95 | 0.97 | 0.85 | 0.84 | 0.93
+    R03: T1WI-HCR | 1.00 | 0.90 | 0.86 | 0.71 | 0.75 | 0.78
+    R04: T1WI-HCR+DLR | 0.99 | 0.91 | 0.87 | 0.76 | 0.75 | 0.83
+    R05: T2WI-HCR | 1.00 | 0.95 | 0.76 | 0.73 | 0.85 | 0.66
+    R06: T2WI-HCR+DLR | 1.00 | 0.96 | 0.80 | 0.78 | 0.80 | 0.83
+    R07: Multimodality-HCR | 1.00 | 0.92 | 0.81 | 0.71 | 0.70 | 0.82
+    R08: Multimodality-HCR + DLR | 1.00 | 0.96 | 0.84 | 0.75 | 0.71 | 0.91
+==========================================================================================
+M2 #5 | PMC10826273 | PMID=38287422 | DOI=10.1186/s13018-024-04569-3 | Journal of Orthopaedic Surgery and Research (2024) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec;repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'Research on automatic recognition radiomics algorithm for early sacroiliac arthritis based on sacroiliac MRI imaging.', 'pubtype': ['Randomized Controlled Trial', 'Journal Article']} | XML=failed | n_tables=0 | n_events=3
+CLAIM TABLE=Table 2 | ROW=SVM-T2WI | obs=0.933 exp="[0.75, 0.889]" diff=0.044
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.933 strictly outside [Sens,Spec]=[0.75, 0.889] by 0.0440.
+==========================================================================================
+M2 #6 | PMC12432764 | PMID=40950678 | DOI=10.21037/tcr-2025-1628 | Translational Cancer Research (2025) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Classification of chemoradiotherapy sensitivity in hypopharyngeal squamous cell carcinoma based on deep-learning and rad', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=1
+CLAIM TABLE=Table 4 | ROW=ResNet18-based | obs=0.875 exp="[0.737, 0.8]" diff=0.075
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.875 strictly outside [Sens,Spec]=[0.737, 0.8] by 0.0750.
+TEXT HINTS (CV/macro/micro/multiclass): 10-fold, cross-validation, bootstrap
+  CTX: extracted inherently three-dimensional (3D) texture features from diffusion-weighted imaging (DWI), a form of MRI, for esophageal squamous cell carcinoma patients undergoing concurrent CRT.
+  CTX: The imaging protocol included axial T1-weighted, T2-weighted, and DWI sequences.
+  CTX: Feature selection was conducted through intraclass correlation coefficient (ICC) analysis, Pearson correlation analysis, and least absolute shrinkage and selection operator (LASSO) regression combined with 10-fold nested cross-validation to avoid overfitting and data leakage.
+--- TABLE: Table 4 | CAPTION: Comparison of classification performance with different backbone networks in ablation experiments
+    FOOT: †, the best result for the corresponding evaluation metric. AUC, area under the curve.
+    [thead=1, total_rows=9]
+    R00: Model | Accuracy | Specificity | Sensitivity | AUC
+    R01: ResNet18-based | 0.875 | 0.8 | 0.737 | 0.833
+    R02: ResNet34-based | 0.708 | 0.4 | 0.789 | 0.442
+    R03: ResNet50-based | 0.833 | 0.8 | 0.789 | 0.874
+    R04: DenseNet121-based | 0.708 | 1 | 0.632 | 0.768
+    R05: GoogLeNet-based | 0.667 | 0.8 | 0.632 | 0.726
+    R06: Inception_v3-based | 0.667 | 0.8 | 0.632 | 0.8
+    R07: MobileNet_v2-based | 0.75 | 0.8 | 0.737 | 0.779
+    R08: Our model | 0.917† | 1† | 0.895† | 0.989†
+==========================================================================================
+M2 #7 | PMC10882134 | PMID=38390137 | DOI=10.1016/j.heliyon.2024.e26433 | Heliyon (2024) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Construction of machine learning models based on transrectal ultrasound combined with contrast-enhanced ultrasound to pr', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=3 | n_events=1
+CLAIM TABLE=Table 2 | ROW=Beyes | obs=0.688 exp="[0.556, 0.577]" diff=0.111
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.688 strictly outside [Sens,Spec]=[0.556, 0.577] by 0.1110.
+TEXT HINTS (CV/macro/micro/multiclass): 10-fold, cross validation, Mean ± SD
+  CTX: Therefore, this proposed research quantitatively assessed the microcirculatory perfusion status by ultrasonography to predict rectal cancer lymph node metastasis.
+  CTX: Sulfur hexafluoride (SF6) lipid-coated microbubble contrast agent SonoVue™ (Bracco SpA, Milan, Italy) was used for CEUS, which was preprocessed with 5 ml 0.
+  CTX: 0 (IBM, Armonk, New York), with quantitative data described by the mean ± standard deviation and qualitative data described by N (%).
+--- TABLE: Table 2 | CAPTION: Predictive performance of the seven machine learning models for training cohort and test cohort.
+    FOOT: Data in parentheses are 95% CI.AUC, area under the curve; Acc, accuracy; Sen, sensitivity; Spe, specificity; Pre, precision; Bayes, Bayesian network; KNN, K-nearest neighbor; MLP, multilayer perceptron; LR, Logistc regression analysis; SVM, support v
+    [thead=1, total_rows=17]
+    R00: Model | AUC | Acc | Sen | Spe | Pre | F1 score
+    R01: Training | Training | Training | Training | Training | Training | Training
+    R02: KNN | 0.583 (0.504–0.659) | 0.461 | 0.985 | 0.101 | 0.429 | 0.181
+    R03: Beyes | 0.822 (0.756–0.877) | 0.688 | 0.556 | 0.577 | 0.873 | 0.679
+    R04: MLP | 0.873 (0.812–0.919) | 0.802 | 0.676 | 0.889 | 0.807 | 0.842
+    R05: LR | 0.829 (0.764–0.883) | 0.743 | 0.544 | 0.879 | 0.755 | 0.632
+    R06: SVM | 0.827 (0.761–0.881) | 0.593 | 0.000 | 1.000 | 0.593 | 0.744
+    R07: RF | 1.000 (0.978–1.000) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000
+    R08: LightGBM | 1.000 (0.978–1.000) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000
+    R09: Test | Test | Test | Test | Test | Test | Test
+    R10: KNN | 0.517 (0.380–0.653) | 0.553 | 0.935 | 0.080 | 0.557 | 0.698
+    R11: Beyes | 0.778 (0.647–0.878) | 0.732 | 0.839 | 0.600 | 0.722 | 0.667
+    R12: MLP | 0.852 (0.731–0.932) | 0.750 | 0.613 | 0.920 | 0.905 | 0.766
+    R13: LR | 0.875 (0.759–0.948) | 0.679 | 0.483 | 0.920 | 0.882 | 0.719
+    R14: SVM | 0.867 (0.750–0.943) | 0.446 | 0.000 | 1.000 | 0.446 | 0.617
+    R15: RF | 0.879 (0.765–0.951) | 0.786 | 0.645 | 0.960 | 0.952 | 0.800
+    R16: LightGBM | 0.941 (0.843–0.986) | 0.857 | 0.806 | 0.920 | 0.926 | 0.852
+==========================================================================================
+M2 #8 | PMC10643591 | PMID=37969831 | DOI=10.21037/jgo-23-587 | Journal of Gastrointestinal Oncology (2023) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'The development and validation of pathological sections based U-Net deep learning segmentation model for the detection o', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=6 | n_events=11
+CLAIM TABLE=Table 3 | ROW=Xception | obs=0.67 exp="[0.7888, 0.8174]" diff=0.1188
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.67 strictly outside [Sens,Spec]=[0.7888, 0.8174] by 0.1188.
+TEXT HINTS (CV/macro/micro/multiclass): mean ± SD
+  CTX: The advent of digital pathology techniques, which involve the digitization of microscopic histologic slides including scanning, compression, storage, and digital display, makes the conversion of microscopic histologic slides into high resolution images possible (4,5).
+  CTX: However, when dealing with lesions or regions of interest (ROIs) that are relatively small compared to the entire sections, manually scanning of whole slide under microscopy or with WSI is a time-consuming task, even for experienced pathologists (7).
+  CTX: 2Male9 [90]5 [100]4 [80]Tumor location Middle8 [80]5 [100]3 [60] Lower2 [20]0 [0]2 [40]Clinical stage II5 [50]5 [100]4 [80] III5 [50]0 [0]1 [20]Histological grade 29 [90]3 [60]4 [80] 31 [10]2 [40]1 [20]Data are shown as mean ± SD or n [%].
+--- TABLE: Table 3 | CAPTION: The performance of segmentation system for mucosa in internal validation
+    FOOT: IOU, Intersection over Union; PPV, positive predictive value; TPR, true positive rate; DSC, dice similarity coefficient; AUC, area under the receiver operating characteristic curve; F1-Score, balanced F score.
+    [thead=1, total_rows=7]
+    R00: Models | IOU (%) | Accuracy (%) | PPV (%) | TPR (%) | Specificity (%) | DSC (%) | AUC (%) | F1-Score (%)
+    R01: U-Net | 93.81 | 96.96 | 96.45 | 96.65 | 98.41 | 96.81 | 96.11 | 96.55
+    R02: VGG16 | 75.69 | 82.75 | 87.47 | 89.87 | 89.55 | 86.16 | 82.62 | 88.65
+    R03: VGG19 | 82.52 | 90.52 | 89.35 | 90.33 | 94.77 | 90.42 | 88.65 | 89.84
+    R04: ResNet50 | 68.23 | 75.74 | 84.52 | 87.31 | 84.85 | 81.12 | 76.54 | 85.89
+    R05: Xception | 58.28 | 67.00 | 78.99 | 81.74 | 78.88 | 73.64 | 68.58 | 80.34
+    R06: No pretrained | 84.70 | 90.75 | 91.79 | 92.70 | 94.86 | 91.72 | 89.78 | 92.24
+==========================================================================================
+M2 #9 | PMC11589516 | PMID=38164893 | DOI=10.4274/dir.2023.232386 | Diagnostic and Interventional Radiology (2024) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Cystic renal mass screening: machine-learning-based radiomics on unenhanced computed tomography.', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=2
+CLAIM TABLE=Supplemantary Table S1. Comparison of the diagnostic efficiencies of 3 CT radiomic feature–based machine learning algorithms with that of a radiologist’s diagnosis | ROW=KNN | obs=0.9 exp="[0.61, 0.84]" diff=0.06
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.9 strictly outside [Sens,Spec]=[0.61, 0.84] by 0.0600.
+TEXT HINTS (CV/macro/micro/multiclass): 10-fold, cross-validation, bootstrapping, mean ± SD
+  CTX: 5 This quantitative approach to analyzing microscopic differences represents an emerging method in the pursuit of better understanding and identifying tumor phenotypes, although further research is required to establish specific feature-to-property correlations and standardize methodologies.
+  CTX: First, 10-fold cross-validation was performed to obtain the optimal parameter λ14 by 1,000 iterations.
+  CTX: A 10-fold cross-validation strategy was applied to assess the performance of the classification models.
+--- TABLE: Supplemantary Table S1. Comparison of the diagnostic efficiencies of 3 CT radiomic feature–based machine learning algorithms with that of a radiologist’s diagnosis | CAPTION: 
+    FOOT: PPV, positive predictive value; NPV, negative predictive value; RF, random forest; DT, decision tree; KNN, k-nearest neighbor; CT, computed tomography.
+    [thead=0, total_rows=5]
+    R00: Machine learning algorithm | Sensitivity | Specificity | Accuracy | PPV | NPV
+    R01:  | P value vs. radiologist | P value vs. radiologist | P value vs. radiologist | P value vs. radiologist | P value vs. radiologist
+    R02: RF | 0.35 | 0.75 | 0.50 | 0.87 | 0.35
+    R03: DT | 0.86 | 0.75 | 0.73 | 0.90 | 0.60
+    R04: KNN | 0.84 | 0.61 | 0.90 | 0.84 | 0.78
+==========================================================================================
+M2 #10 | PMC11269194 | PMID=39055558 | DOI=10.3389/fonc.2024.1403522 | Frontiers in Oncology (2024) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Predicting Ki-67 expression levels in breast cancer using radiomics-based approaches on digital breast tomosynthesis and', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=5 | n_events=1
+CLAIM TABLE=Table 2 | ROW=wavelet_HLH_ngtdm_Strength | obs=0.622 exp="[0.842, 0.842]" diff=0.22
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.622 strictly outside [Sens,Spec]=[0.842, 0.842] by 0.2200.
+TEXT HINTS (CV/macro/micro/multiclass): 10-fold, cross-validation, average of 59, Mean ± SD
+  CTX: characteristicstraining set p test set p High Ki-67Low Ki-67High Ki-67Low Ki-67(n=48)(n=56)(n=19)(n=26)Age, Mean ± SD58.
+  CTX: 1%)Tumor size(mm), Mean ± SD21.
+  CTX: The weight map of the fusion modal features is displayed in Figure 3 , of which, wavelet-LHH_glcm_ClusterShade_CC, log-sigma-3-0-mm-3D_glcm_Contrast_MLO, square_gldm_SmallDependenceLowGrayLevelEmphasis_MLO and wavelet-HLL_glszm_SizeZoneNonUniformityNormalized_US were more weighted.
+--- TABLE: Table 2 | CAPTION: Features for the prediction of the Ki-67 level in merge_SVM.
+    FOOT: AUC, Area Under Curve; ACC, accuracy; SPE, specialty; SEN, sensitivity.
+    [thead=1, total_rows=17]
+    R00: Radiomics feature | source | set | AUC | ACC | SPE | SEN
+    R01: square_gldm_SmallDependenceLowGrayLevelEmphas | DBT_CC | training | 0.634 | 0.510 | 0.821 | 0.146
+    R02: square_gldm_SmallDependenceLowGrayLevelEmphas | DBT_CC | test | 0.621 | 0.622 | 0.923 | 0.211
+    R03: wavelet_LHH_glcm_ClusterShade | DBT_CC | training | 0.620 | 0.558 | 0.911 | 0.146
+    R04: wavelet_LHH_glcm_ClusterShade | DBT_CC | test | 0.556 | 0.698 | 0.923 | 0.053
+    R05: wavelet_HLL_gldm_SmallDependenceLowGrayLevelE | DBT_CC | training | 0.613 | 0.596 | 0.857 | 0.292
+    R06: wavelet_HLL_gldm_SmallDependenceLowGrayLevelE | DBT_CC | test | 0.640 | 0.622 | 0.769 | 0.421
+    R07: log-sigma-3D_glcm_Contrast | DBT_MLO | training | 0.661 | 0.644 | 0.768 | 0.500
+    R08: log-sigma-3D_glcm_Contrast | DBT_MLO | test | 0.583 | 0.533 | 0.654 | 0.368
+    R09: log-sigma-3D_glrlm_RunLengthNonUniformity | DBT_MLO | training | 0.656 | 0.567 | 0.875 | 0.208
+    R10: log-sigma-3D_glrlm_RunLengthNonUniformity | DBT_MLO | test | 0.761 | 0.711 | 1.000 | 0.316
+    R11: square_gldm_SmallDependenceLowGrayLevelEmphas | DBT_MLO | training | 0.636 | 0.635 | 0.607 | 0.667
+    R12: square_gldm_SmallDependenceLowGrayLevelEmphas | DBT_MLO | test | 0.660 | 0.667 | 0.654 | 0.684
+    R13: wavelet_HLH_ngtdm_Strength | DBT_MLO | training | 0.624 | 0.596 | 0.357 | 0.875
+    R14: wavelet_HLH_ngtdm_Strength | DBT_MLO | test | 0.783 | 0.622 | 0.842 | 0.842
+    R15: wavelet_HLL_glszm_SizeZoneNonUniformityNormal | US | training | 0.616 | 0.538 | 0.929 | 0.083
+    R16: wavelet_HLL_glszm_SizeZoneNonUniformityNormal | US | test | 0.660 | 0.622 | 0.962 | 0.158
+==========================================================================================
+M2 #11 | PMC11956329 | PMID=40165094 | DOI=10.1186/s12880-025-01646-9 | BMC Medical Imaging (2025) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Gd-EOB-DTPA-enhanced MRI radiomics and deep learning models to predict microvascular invasion in hepatocellular carcinom', 'pubtype': ['Journal Article', 'Multicenter Study']} | XML=ncbi | n_tables=3 | n_events=3
+CLAIM TABLE=Table 3 | ROW=clinical | obs=0.625 exp="[0.7, 0.759]" diff=0.075
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.625 strictly outside [Sens,Spec]=[0.7, 0.759] by 0.0750.
+TEXT HINTS (CV/macro/micro/multiclass): mean ± SD
+  CTX: 1186/s12880-025-01646-916461ResearchGd-EOB-DTPA-enhanced MRI radiomics and deep learning models to predict microvascular invasion in hepatocellular carcinoma: a multicenter studyZhuZhu1WuKaiying1LuJian2DaiSunxian3XuDabo1FangWei1YuYixingyuyixing@163.
+  CTX: BackgroundMicrovascular invasion (MVI) is an important risk factor for early postoperative recurrence of hepatocellular carcinoma (HCC).
+  CTX: KeywordsHepatocellular carcinomaMicrovascular invasionConventional radiomicsDeep learning radiomicsMagnetic resonance imagingGd-EOB-DTPAhttp://dx.
+--- TABLE: Table 3 | CAPTION: Model performances in the training and testing cohort
+    [thead=2, total_rows=13]
+    R00: Model |  | Training cohort | Training cohort | Training cohort | Training cohort | Testing cohort | Testing cohort | Testing cohort | Testing cohort
+    R01: Model |  | AUC(95% CI) | ACC(%) | SEN(%) | SPE(%) | AUC(95% CI) | ACC(%) | SEN(%) | SPE(%)
+    R02: CR | intratumoral | 0.816(75.9–87.3) | 76.4 | 72.2 | 79.4 | 0.644(52.4–76.5) | 64.8 | 80.0 | 53.5
+    R03: CR | peritumoral | 0.813(75.5–87.2) | 77.3 | 67.8 | 84.1 | 0.641(51.4–76.8) | 71.6 | 63.3 | 65.5
+    R04: CR | bi-regional | 0.868(81.9–91.7) | 81.0 | 81.1 | 81.0 | 0.648(53.0-76.7) | 62.5 | 46.7 | 84.5
+    R05: DLR | intratumoral | 0.791(73.1–85.0) | 73.6 | 64.4 | 80.1 | 0.664(53.4–79.4) | 72.7 | 73.3 | 57.0
+    R06: DLR | peritumoral | 0.685(61.0-75.9) | 70.4 | 54.4 | 81.8 | 0.663(53.9–78.6) | 65.9 | 50.0 | 84.5
+    R07: DLR | bi-regional | 0.800(74.2–85.9) | 74.1 | 66.7 | 79.4 | 0.670(54.5–79.4) | 72.7 | 66.7 | 65.5
+    R08: CR-DLR | intratumoral | 0.839(78.5–89.1) | 76.4 | 77.8 | 75.4 | 0.696(58.2–81.0) | 64.8 | 36.7 | 91.4
+    R09: CR-DLR | peritumoral | 0.805(74.7–86.3) | 71.8 | 86.7 | 61.1 | 0.657(53.0-78.4) | 72.7 | 80.0 | 57.0
+    R10: CR-DLR | bi-regional | 0.844(79.2–89.7) | 76.9 | 87.8 | 69.1 | 0.740(62.9–85.1) | 73.9 | 50.0 | 84.5
+    R11: clinical |  | 0.758(69.4–82.2) | 70.4 | 64.4 | 74.6 | 0.655(53.7–77.2) | 62.5 | 70.0 | 75.9
+    R12: Clin-R |  | 0.853(80.1–90.6) | 81.0 | 75.6 | 84.9 | 0.672(55.4–79.0) | 63.6 | 66.7 | 62.1
+==========================================================================================
+M2 #12 | PMC8929352 | PMID=35309889 | DOI=10.3389/fnagi.2022.782036 | Frontiers in Aging Neuroscience (2022) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'MRI Radiomics Features From Infarction and Cerebrospinal Fluid for Prediction of Cerebral Edema After Acute Ischemic Str', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=3 | n_events=7
+CLAIM TABLE=TABLE 2 | ROW=nan | obs=0.76 exp="[0.82, 0.86]" diff=0.06
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.76 strictly outside [Sens,Spec]=[0.82, 0.86] by 0.0600.
+TEXT HINTS (CV/macro/micro/multiclass): cross-validation, 10-fold
+  CTX: However, ML derived diffusion weighted imaging (DWI) imaging features for predicting edema has not been reported.
+  CTX: FIGURE 2Overview of image processing with diffusion weighted imaging (DWI) and fluid attenuated inversion recovery (FLAIR) images for each patient.
+  CTX: Nested cross-validation was carried out to train the models with different ML methods.
+--- TABLE: TABLE 2 | CAPTION: The performance metrics of 7 models built with 7machine learning methods.
+    FOOT: KNN, k-nearest neighbor; NNET, neural network; RF, random forest; AUC, area under curve; NPV, negative predictive value; PPV, positive predictive value.
+    [thead=1, total_rows=15]
+    R00: Model | ML methods | AUC | Accuracy | Sensitivity | Specificity | NPV | PPV | Precision | Recall
+    R01: DWI + CSFFLAIR | Adaboost | 0.81 | 0.86 | 0.82 | 0.83 | 0.91 | 0.81 | 0.82 | 0.88
+    R02:  | KNN | 0.72 | 0.76 | 0.82 | 0.80 | 0.91 | 0.70 | 0.82 | 0.73
+    R03:  | Bayes | 0.86 | 0.85 | 0.80 | 0.85 | 0.91 | 0.83 | 0.80 | 0.88
+    R04:  | NNET | 0.80 | 0.85 | 0.84 | 0.84 | 0.92 | 0.80 | 0.84 | 0.86
+    R05:  | RF | 0.78 | 0.85 | 0.86 | 0.85 | 0.93 | 0.78 | 0.86 | 0.85
+    R06:  | svmRadial | 0.72 | 0.76 | 0.86 | 0.82 | 0.83 | 0.71 | 0.70 | 0.79
+    R07:  | svmLinear | 0.73 | 0.82 | 0.86 | 0.82 | 0.92 | 0.73 | 0.86 | 0.80
+    R08: DWI + CSFDWI | Adaboost | 0.75 | 0.80 | 0.86 | 0.82 | 0.93 | 0.70 | 0.86 | 0.77
+    R09:  | KNN | 0.76 | 0.84 | 0.76 | 0.79 | 0.88 | 0.75 | 0.76 | 0.80
+    R10:  | Bayes | 0.84 | 0.83 | 0.87 | 0.81 | 0.87 | 0.75 | 0.76 | 0.80
+    R11:  | NNET | 0.78 | 0.83 | 0.74 | 0.81 | 0.87 | 0.78 | 0.74 | 0.88
+    R12:  | RF | 0.86 | 0.84 | 0.85 | 0.86 | 0.90 | 0.80 | 0.79 | 0.84
+    R13:  | svmRadial | 0.78 | 0.81 | 0.71 | 0.77 | 0.87 | 0.77 | 0.71 | 0.87
+    R14:  | svmLinear | 0.79 | 0.82 | 0.79 | 0.81 | 0.87 | 0.79 | 0.71 | 0.87
+==========================================================================================
+M2 #13 | PMC12211452 | PMID=40597066 | DOI=10.1186/s12885-025-14488-z | BMC Cancer (2025) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'A machine learning model based on CT radiomics for preoperatively differentiating intrahepatic mass-type cholangiocarcin', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=3 | n_events=1
+CLAIM TABLE=Table 2 | ROW=Clinical | obs=0.7955 exp="[0.7, 0.735]" diff=0.0605
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.7955 strictly outside [Sens,Spec]=[0.7, 0.735] by 0.0605.
+TEXT HINTS (CV/macro/micro/multiclass): cross-validation, 2 class, overall accuracy
+  CTX: The optimal hyperparameters were identified using fivefold cross-validation and a grid search.
+  CTX: LiaoZJClinical and DCE-CT signs in predicting microvascular invasion in cHCC-ICCCancer Imaging202323111210.
+  CTX: Clinical and DCE-CT signs in predicting microvascular invasion in cHCC-ICC.
+--- TABLE: Table 2 | CAPTION: Optimal model of Clinical, Rad and Rad + Clinic
+    [thead=1, total_rows=4]
+    R00:  | Model | Accuracy | AUC | Youden Index | Sensitivity(TPR) | Specificity | FPR | cut-off
+    R01: Clinical | NB | 0.7955 | 0.736 | 0.435 | 0.735 | 0.700 | 0.300 | 0.600
+    R02: Radiomics | LGBM | 0.8636 | 0.913 | 0.753 | 0.853 | 0.900 | 0.100 | 0.346
+    R03: Rad + Clinic | LDA | 0.9091 | 0.971 | 0.912 | 0.912 | 1.000 | 0.000 | 1.000
+==========================================================================================
+M2 #14 | PMC11228685 | PMID=38983472 | DOI=10.21037/tau-23-656 | Translational Andrology and Urology (2024) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec;repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'A contrast-enhanced computed tomography-based radiomics nomogram for preoperative differentiation between benign and mal', 'pubtype': ['Journal Article']} | XML=failed | n_tables=0 | n_events=2
+CLAIM TABLE=Table 4 | ROW=Clinical model | obs=0.744 exp="[0.8, 0.897]" diff=0.056
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.744 strictly outside [Sens,Spec]=[0.8, 0.897] by 0.0560.
+==========================================================================================
+M2 #15 | PMC9394801 | PMID=35994494 | DOI=10.1371/journal.pone.0273318 | PLoS ONE (2022) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Atrous residual convolutional neural network based on U-Net for retinal vessel segmentation.', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=7
+CLAIM TABLE=Table 1 | ROW=Abdallah | obs=0.9402 exp="[0.0162, 0.6145]" diff=0.3257
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.9402 strictly outside [Sens,Spec]=[0.0162, 0.6145] by 0.3257.
+--- TABLE: Table 1 | CAPTION: Summary of related work.
+    [thead=1, total_rows=24]
+    R00: Method | Sensitivity | Specificity | Accuracy
+    R01: Mo and Zhang | 0.8147 | 0.9844 | 0.9674
+    R02: Neto et al. | 0.8344 | 0.9443 | 0.8894
+    R03: Kamble et al. | 0.7177 | 0.9664 | 0.9421
+    R04: Nugroho et al. | 0.8927 | 0.7852 | 0.9022
+    R05: Strisciuglio et al. | 0.7716 | 0.9701 | 0.9497
+    R06: Bahadar Khan etal. | 0.758 | 0.9627 | 0.9458
+    R07: Singh and Srivastava | 0.7939 | 0.9376 | 0.9270
+    R08: Zhao et al. | 0.78 | 0.978 | 0.9560
+    R09: Azzopardi et al. | 0.7716 | 0.9701 | 0.9497
+    R10: Nergiz et al. | 0.8126 | 0.9442 | 0.9312
+    R11: Mendonça | 0.6996 | 0.027 | 0.9440
+    R12: Staal | 0.697 | 0.019 | 0.9516
+    R13: Soares | 0.7165 | 0.0252 | 0.9480
+    R14: Singh and Srivastava | 0.6134 | 0.0245 | 0.9384
+    R15: Martinez-Perez | 0.7506 | 0.0431 | 0.941
+    R16: MF-FDOG | 0.7177 | 0.0247 | 0.9484
+    R17: Abdallah | 0.6145 | 0.0162 | 0.9402
+    R18: Raja et al. | 0.936 | 0.9896 | 0.9594
+    R19: Xiao et al. | 0.7147 | 0.9735 | 0.9476
+    R20: Manoj et al. | 0.9314 | 0.9884 | 0.9583
+    R21: Marín et al. | 0.6944 | 0.9819 | 0.9526
+    R22: Soares et al. | 0.7181 | 0.9765 | 0.9500
+    R23: Li et al. | 0.7843 | 0.9837 | 0.9690
+==========================================================================================
+M2 #16 | PMC12584552 | PMID=41188719 | DOI=10.1186/s12879-025-11863-w | BMC Infectious Diseases (2025) | detector=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+LIVE={'retracted': False, 'erratum': False, 'title': 'Multimodal imaging-based interpretable radiomics for differentiating brucella and tuberculosis spondylitis: a two-center', 'pubtype': ['Journal Article', 'Multicenter Study']} | XML=ncbi | n_tables=2 | n_events=1
+CLAIM TABLE=Table 2 | ROW=T2WI model | obs=0.7786 exp="[0.6892, 0.6915]" diff=0.0871
+CLAIM SUMMARY: Binary mathematical impossibility: Accuracy=0.7786 strictly outside [Sens,Spec]=[0.6892, 0.6915] by 0.0871.
+TEXT HINTS (CV/macro/micro/multiclass): cross-validation, 5-fold
+  CTX: Imaging was performed at two centers, employing standardized protocols for T1-weighted(T1WI) and T2-weighted(T2WI) and fat-suppression T2WI (FS T2WI) MRI.
+  CTX: Nine predictive models were developed and validated through nested five-fold cross-validation, assessing performance metrics such as Area Under the Curve (AUC), sensitivity, and specificity.
+  CTX: Granulation tissue and caseous necrosis are common on T2-weighted images(T2WI), and contrast-enhanced scans reveal epidural abscesses, which may cause spinal cord compression [15].
+--- TABLE: Table 2 | CAPTION: Predictive performance of nine models
+    FOOT: Area under the curve (AUC), accuracy (ACC), sensitivity (SEN), and specificity (SPE)
+    [thead=2, total_rows=11]
+    R00: Model | Training set | Training set | Training set | Training set | Validation set | Validation set | Validation set | Validation set | External Test set | External Test set | External Test set | External Test set
+    R01: Model | AUC | ACC | SEN | SPE | AUC | ACC | SEN | SPE | AUC | ACC | SEN | SPE
+    R02: CT model | 0.7835[0.7198–0.8471] | 0.6957 | 0.6694 | 0.7349 | 0.7533[0.6859–0.8207] | 0.6763 | 0.6532 | 0.7108 | 0.6368[0.4947–0.7788] | 0.6000 | 0.5385 | 0.7143
+    R03: T1WI model | 0.7267[0.6612–0.7922] | 0.6792 | 0.6918 | 0.6596 | 0.7112[0.6443–0.7781] | 0.6792 | 0.6918 | 0.6596 | 0.7448[0.6157–0.8740] | 0.6833 | 0.8462 | 0.3810
+    R04: T2WI model | 0.7511[0.6882–0.8139] | 0.7786 | 0.6892 | 0.6915 | 0.7321[0.6668–0.7974] | 0.7066 | 0.7095 | 0.7021 | 0.6923[0.5471–0.8376] | 0.6667 | 0.6154 | 0.7619
+    R05: FS T2WI model | 0.7552[0.6913–0.8191] | 0.6962 | 0.7292 | 0.6452 | 0.7258[0.6590–0.7926] | 0.6793 | 0.7222 | 0.6129 | 0.7063[0.5702–0.8425] | 0.5667 | 0.3846 | 0.9048
+    R06: T1WI, T2WI and FS T2WI model | 0.8134[0.7558–0.8711] | 0.6957 | 0.7097 | 0.6747 | 0.7486[0.6811–0.8162] | 0.6618 | 0.7016 | 0.6024 | 0.7179[0.5801–0.8558] | 0.5833 | 0.4872 | 0.7619
+    R07: CT and T1WI model | 0.8046[0.7449–0.8643] | 0.6957 | 0.7258 | 0.6506 | 0.7779[0.7139–0.8419] | 0.6908 | 0.7177 | 0.6506 | 0.7265[0.5975–0.8555] | 0.6500 | 0.6410 | 0.6667
+    R08: CT and T2WI model | 0.8134[0.7532–0.8736] | 0.7295 | 0.7742 | 0.6627 | 0.7930[0.7290–0.8570] | 0.7198 | 0.7581 | 0.6627 | 0.7021[0.5694–0.8348] | 0.6500 | 0.5128 | 0.9048
+    R09: CT and FS T2WI model | 0.8278[0.7714–0.8843] | 0.7729 | 0.8145 | 0.7108 | 0.7935[0.7312–0.8559] | 0.7295 | 0.7742 | 0.6627 | 0.7491[0.6245–0.8737] | 0.7000 | 0.5897 | 0.9048
+    R10: CT, T1WI, T2WI and FS T2WI model | 0.8604[0.8113–0.9095] | 0.7729 | 0.8065 | 0.7229 | 0.8136[0.7557–0.8715] | 0.7343 | 0.7500 | 0.7108 | 0.7509[0.6260–0.8758] | 0.7333 | 0.6923 | 0.8095
+==========================================================================================
+M2 #17 | PMC12852002 | PMID=41624023 | DOI=10.3389/fphys.2025.1694781 | Frontiers in Physiology (2025) | detector=f1_exceeds_harmonic_bound | all=accuracy_outside_sens_spec;f1_exceeds_harmonic_bound;repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'Integration of PCG spectrogram texture and deep features for the diagnosis of heart failure with preserved ejection frac', 'pubtype': ['Journal Article']} | XML=failed | n_tables=0 | n_events=18
+CLAIM TABLE=TABLE 4 | ROW=KNN | obs=0.772 exp=0.68175 diff=0.09025
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.772 > AM(P,R)=0.682 and > max(P,R)=0.695 (HM=0.68175, diff=+0.0902).
+==========================================================================================
+M2 #18 | PMC10544369 | PMID=37779188 | DOI=10.1186/s12880-023-01089-0 | BMC Medical Imaging (2023) | detector=f1_exceeds_harmonic_bound | all=f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'Predicting response to CCRT for esophageal squamous carcinoma by a radiomics-clinical SHAP model.', 'pubtype': ['Journal Article', "Research Support, Non-U.S. Gov't"]} | XML=ncbi | n_tables=6 | n_events=1
+CLAIM TABLE=Table 6 | ROW=TNM | obs=0.7 exp=0.66195 diff=0.03805
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.7 > AM(P,R)=0.665 and > max(P,R)=0.71 (HM=0.66195, diff=+0.0381).
+TEXT HINTS (CV/macro/micro/multiclass): cross-validation, bootstrapping, bootstrap
+  CTX: Primary tumor site (GTV), the primary tumor and the uninvolved lymph nodes at risk of microscopic disease (CTV) were identified as Regions of Interests (ROIs).
+  CTX: , the outlines of GTV (Gross Tumor Volume) and CTV (the primary tumor and the uninvolved lymph nodes at risk of microscopic disease),which are very critical in the outlining of the target area.
+  CTX: Next, we utilized the least absolute shrinkage and selection operator (LASSO),LassoCV() with tenfold cross-validation from sklearn package, on the training set to reduce high feature dimensionality by shrinking the coefficients of all features and discarding the coefficients of irrelevant features to zero [25].
+--- TABLE: Table 6 | CAPTION: Model performance comparison
+    [thead=1, total_rows=22]
+    R00: Model | AUC (95% CI) | Accuracy | Precision | Recall | F1-Score
+    R01: training set: | training set: | training set: | training set: | training set: | training set:
+    R02: Clinical | 0.89 (0.81–0.95) | 0.81 | 0.80 | 0.96 | 0.88
+    R03: TNM | 0.46(0.25–0.68) | 0.73 | 0.73 | 0.96 | 0.83
+    R04: CTV | 0.89 (0.80–0.96) | 0.83 | 0.81 | 0.99 | 0.88
+    R05: GTV | 0.83 (0.72–0.93) | 0.76 | 0.73 | 1.0 | 0.85
+    R06: CTV-Clinical | 0.67 (0.56–0.78) | 0.76 | 0.76 | 0.94 | 0.84
+    R07: GTV-Clinical | 0.99 (0.98–0.99) | 0.96 | 0.94 | 1.0 | 0.97
+    R08: testing set: | testing set: | testing set: | testing set: | testing set: | testing set:
+    R09: Clinical | 0.80 (0.60–0.96) | 0.75 | 0.72 | 1.0 | 0.84
+    R10: TNM | 0.64 (0.51–0.77) | 0.54 | 0.62 | 0.71 | 0.70
+    R11: CTV | 0.70(0.43–0.94) | 0.63 | 0.67 | 0.88 | 0.76
+    R12: GTV | 0.77 (0.53–0.96) | 0.75 | 0.75 | 0.94 | 0.83
+    R13: CTV-Clinical | 0.56 (0.4–0.75) | 0.67 | 0.70 | 0.86 | 0.78
+    R14: GTV-Clinical | 0.82 (0.66–0.99) | 0.71 | 0.74 | 0.88 | 0.80
+    R15: validation set: | validation set: | validation set: | validation set: | validation set: | validation set:
+    R16: Clinical | 0.82 (0.57–1.0) | 0.55 | 0.44 | 1.0 | 6.15
+    R17: TNM | 0.80 (0.50–1.0) | 0.64 | 0.50 | 1.0 | 0.67
+    R18: CTV | 0.68 (0.25–1.0) | 0.45 | 0.4 | 1.0 | 0.57
+    R19: GTV | 0.91 (0.67–1.0) | 0.73 | 0.57 | 1.0 | 0.73
+    R20: CTV-Clinical | 0.57 (0.50–0.75) | 0.54 | 0.44 | 1.0 | 0.62
+    R21: GTV-Clinical | 0.97 (0.84–1.0) | 0.72 | 0.57 | 1.0 | 0.73
+==========================================================================================
+M2 #19 | PMC12635783 | PMID=41278162 | DOI=10.3748/wjg.v31.i42.112180 | World Journal of Gastroenterology (2025) | detector=f1_exceeds_harmonic_bound | all=f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'Predicting chemotherapy-induced myelosuppression in colorectal cancer: An interpretable, machine learning-based nomogram', 'pubtype': ['Journal Article', 'Validation Study']} | XML=ncbi | n_tables=5 | n_events=1
+CLAIM TABLE=Table 4 | ROW=Clinic nomogram | obs=0.69 exp=0.35465 diff=0.33535
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.69 > AM(P,R)=0.43 and > max(P,R)=0.61 (HM=0.35465, diff=+0.3353).
+TEXT HINTS (CV/macro/micro/multiclass): 10-fold, cross-validation, mean ± SD, Cross-validation, 56-fold, 59-fold, Cross Validation
+  CTX: During model development, the more robust 10-fold cross-validation approach was adopted to fully leverage the available data, minimize random bias, and enhance both the stability and generalizability of the models.
+  CTX: Statistical analysisContinuous variables following a normal distribution were expressed as mean ± SD, whereas those not meeting the criteria for normality were reported as the median and interquartile range.
+  CTX: A: Path diagram of least absolute shrinkage and selection operator (LASSO) regression coefficients for candidate predictors; B: Cross-validation curves for LASSO.
+--- TABLE: Table 4 | CAPTION: Performance comparison of extreme gradient boosting, clinic nomogram, and clinic-machine learning nomograms
+    FOOT: AUC: Area under the curve; AUPRC: Area under the precision-recall curve; CI: Confidence interval; PPV: Positive predictive value; NPV: Negative predictive value.
+    [thead=1, total_rows=9]
+    R00: Model | AUC (95%CI) | AUPRC (95%CI) | Accuracy (%) | Sensitivity (%) | Specificity (%) | F1 score | PPV | NPV
+    R01: Training set |  |  |  |  |  |  |  | 
+    R02: Extreme gradient boosting | 1.00 (1.00-1.00) | 1.00 (0.99-1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00
+    R03: Clinic nomogram | 0.68 (0.63-0.72) | 0.49 (0.43-0.56) | 0.69 | 0.25 | 0.92 | 0.69 | 0.61 | 0.71
+    R04: Clinic-machine learning nomogram | 0.99 (0.99-1.00) | 0.99 (0.99-1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00
+    R05: Validation set |  |  |  |  |  |  |  | 
+    R06: Extreme gradient boosting | 0.97 (0.94-0.99) | 0.92 (0.83-0.99) | 0.88 | 0.79 | 0.92 | 0.79 | 0.79 | 0.92
+    R07: Clinic nomogram | 0.61 (0.52-0.71) | 0.48 (0.36-0.62) | 0.68 | 0.21 | 0.86 | 0.27 | 0.38 | 0.74
+    R08: Clinic-machine learning nomogram | 0.96 (0.92-0.98) | 0.93 (0.87-0.98) | 0.90 | 0.77 | 0.95 | 0.80 | 0.85 | 0.91
+==========================================================================================
+M2 #20 | PMC11347340 | PMID=39193382 | DOI=10.3389/fonc.2024.1400109 | Frontiers in Oncology (2024) | detector=f1_exceeds_harmonic_bound | all=f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'Hematological indicator-based machine learning models for preoperative prediction of lymph node metastasis in cervical c', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=6
+CLAIM TABLE=Table 4 | ROW=SVM | obs=0.713 exp=0.5095 diff=0.2035
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.713 > AM(P,R)=0.64 and > max(P,R)=0.929 (HM=0.5095, diff=+0.2035).
+TEXT HINTS (CV/macro/micro/multiclass): cross-validation, mean ± SD
+  CTX: ResultsRF has the best overall predictive performance for ten-fold cross-validation in the training set.
+  CTX: The ten-fold cross-validation was performed in the training set, and the AUC of the ten-fold cross-validation was used as the main evaluation metric to identify the machine learning model with the best prediction performance.
+  CTX: Statistical analysisThere are three main types of data representation: mean ± standard deviation (SD) for normal continuous data, median [interquartile range (IQR)] for non-normal continuous data, and count (percentages) for counting data.
+--- TABLE: Table 4 | CAPTION: Predictive performance of six machine learning models in the testing set.
+    FOOT: AdaBoost, Adaptive Boosting; GNB, Gaussian Naive Bayes; LR, Logistic Regression; RF, Random Forest; SVM, Support Vector Machines; XGBoost, Extreme Gradient Boosting; PPV, Positive Predictive Value; NPV, Negative Predictive Value; AUC, Area under rece
+    [thead=1, total_rows=7]
+    R00: Model | Accuracy | Specificity | Sensitivity | F1score | PPV | NPV | AUC
+    R01: AdaBoost | 0.577 | 0.491 | 0.929 | 0.642 | 0.309 | 0.966 | 0.729
+    R02: GNB | 0.761 | 0.789 | 0.643 | 0.709 | 0.429 | 0.900 | 0.707
+    R03: LR | 0.789 | 0.825 | 0.643 | 0.723 | 0.474 | 0.904 | 0.777
+    R04: RF | 0.817 | 0.807 | 0.857 | 0.831 | 0.523 | 0.958 | 0.854
+    R05: SVM | 0.648 | 0.579 | 0.929 | 0.713 | 0.351 | 0.971 | 0.776
+    R06: XGBoost | 0.774 | 0.754 | 0.857 | 0.802 | 0.500 | 0.957 | 0.842
+==========================================================================================
+M2 #21 | PMC12454058 | PMID=40994941 | DOI=10.3389/fonc.2025.1591858 | Frontiers in Oncology (2025) | detector=f1_exceeds_harmonic_bound | all=f1_exceeds_harmonic_bound;repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'Construction of a prediction model for axillary lymph node metastasis in breast cancer patients based on a multimodal fu', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=4
+CLAIM TABLE=Table 2 | ROW=ViT | obs=0.6947 exp=0.55984 diff=0.13486
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.6947 > AM(P,R)=0.56015 and > max(P,R)=0.5734 (HM=0.55984, diff=+0.1349).
+  CTX: If radiomics, which focuses on macro-level imaging features, can be combined with histopathology, which addresses micro-level characteristics, this multimodal approach will facilitate the integration of diverse information, thereby further enhancing the accuracy of predictions.
+  CTX: Suspicious sonographic features of axillary lymph node metastasis (ALNM) included irregular morphology, absence of the fatty hilum, eccentric cortical thickening (>3 mm), and microcalcifications (7, 8).
+  CTX: for oral squamous cell carcinoma analysis (19), two senior breast pathologists evaluated the H&E slides and selected representative tumor regions for microscopic imaging independently.
+--- TABLE: Table 2 | CAPTION: Predictive performance of deep learning models based on histopathological images for predicting ALN metastasis.
+    FOOT: Bold values indicates the best result in deep learning models based on histopathological images. AUC, area under the curve.
+    [thead=1, total_rows=7]
+    R00: Method | Precision | Recall | F1-score | Accuracy | AUC
+    R01: ResNet50 | 0.6875 | 0.5455 | 0.6429 | 0.7126 | 0.7185
+    R02: DenseNet | 0.625 | 0.7879 | 0.6842 | 0.6047 | 0.6188
+    R03: GoogLeNet | 0.625 | 0.6364 | 0.6364 | 0.6364 | 0.6559
+    R04: SqueezeNet | 0.5077 | 0 | 0 | 0 | 0.5000
+    R05: ViT | 0.5469 | 0.5734 | 0.6947 | 0.5323 | 0.5728
+    R06: PLNet | 0.7188 | 0.6667 | 0.7097 | 0.7186 | 0.7195
+==========================================================================================
+M2 #22 | PMC10771334 | PMID=38186857 | DOI=10.1155/2023/9965578 | International Journal of Endocrinology (2023) | detector=f1_exceeds_harmonic_bound | all=f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'Machine Learning for Predicting Distant Metastasis of Medullary Thyroid Carcinoma Using the SEER Database.', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=1
+CLAIM TABLE=Table 4 | ROW=KNN | obs=0.76 exp=0.72414 diff=0.03586
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.76 > AM(P,R)=0.725 and > max(P,R)=0.75 (HM=0.72414, diff=+0.0359).
+--- TABLE: Table 4 | CAPTION: Comparison of prediction performance between different models constructed from undersampling data.
+    FOOT: AUC, are under the receiver operating characteristic curve; DT, decision tree; SVM, support vector machine; RF, random forest; KNN, k-nearest neighbors; XGBoost, extreme gradient boosting; GBM, gradient boosting machine.
+    [thead=1, total_rows=7]
+    R00: Model | Accuracy | AUC | Precision | Recall rate | F1-score
+    R01: DT | 0.803 | 0.751 | 0.827 | 0.800 | 0.813
+    R02: RF | 0.732 | 0.769 | 0.741 | 0.766 | 0.754
+    R03: SVC | 0.750 | 0.784 | 0.750 | 0.800 | 0.774
+    R04: KNN | 0.714 | 0.789 | 0.750 | 0.700 | 0.760
+    R05: GBM | 0.785 | 0.814 | 0.781 | 0.833 | 0.806
+    R06: XGBoost | 0.767 | 0.768 | 0.774 | 0.800 | 0.786
+==========================================================================================
+M2 #23 | PMC13559463 | PMID=42724354 | DOI=10.21037/jtd-2026-1340 | Journal of Thoracic Disease (2026) | detector=f1_exceeds_harmonic_bound | all=accuracy_outside_sens_spec;f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'Noninvasive prediction of ALK fusion status in non-small cell lung cancer by a machine learning model combining CT image', 'pubtype': ['Journal Article']} | XML=failed | n_tables=0 | n_events=2
+CLAIM TABLE=Table 2 | ROW=Test | obs=0.889 exp=0.84209 diff=0.04691
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.889 > AM(P,R)=0.8425 and > max(P,R)=0.861 (HM=0.84209, diff=+0.0469).
+==========================================================================================
+M2 #24 | PMC12835305 | PMID=41608423 | DOI=10.3389/fmed.2025.1639977 | Frontiers in Medicine (2025) | detector=f1_exceeds_harmonic_bound | all=f1_exceeds_harmonic_bound
+LIVE={'retracted': False, 'erratum': False, 'title': 'A radiomic model leveraging conventional and Hessian matrix-based radiomic features from DCE-MRI for predicting efficacy', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=9
+CLAIM TABLE=Table 3 | ROW=Test cohort | obs=0.53 exp=0.47917 diff=0.05083
+CLAIM SUMMARY: Violates AM-HM theorem: F1=0.53 > AM(P,R)=0.48 and > max(P,R)=0.5 (HM=0.47917, diff=+0.0508).
+TEXT HINTS (CV/macro/micro/multiclass): cross-validation, Mean ± SD
+  CTX: Magnetic resonance acquisition protocolThe imaging protocol began with a T1-weighted image acquired prior to the administration of contrast, followed by eight post-contrast T1-weighted images, all incorporating fat saturation.
+  CTX: A fivefold cross-validation was conducted using the StratifiedKFold function from scikit-learn, which split the training cohort into five non-overlapping subsets.
+  CTX: Characteristics Overall cohort Training cohort Validation cohort P value* n 20314261Age, Mean ± SD50.
+--- TABLE: Table 3 | CAPTION: The detailed results of machine learning models based on clinicopathological factors.
+    FOOT: LR, logistic regression; MLP, multi-layer perceptron; AUC, area under curve; PPV, positive predictive value; NPV, negative predictive value.
+    [thead=1, total_rows=13]
+    R00: Machine learning model | Accuracy | AUC | 95% CI | Sensitivity | Specificity | PPV | NPV | F1-score
+    R01: LR | LR | LR | LR | LR | LR | LR | LR | LR
+    R02: Training cohort | 0.68 | 0.80 | 0.72–0.87 | 0.91 | 0.61 | 0.43 | 0.96 | 0.34
+    R03: Test cohort | 0.54 | 0.60 | 0.42–0.79 | 0.77 | 0.48 | 0.29 | 0.89 | 0.13
+    R04: Naive Bayes | Naive Bayes | Naive Bayes | Naive Bayes | Naive Bayes | Naive Bayes | Naive Bayes | Naive Bayes | Naive Bayes
+    R05: Training cohort | 0.63 | 0.78 | 0.69–0.86 | 0.91 | 0.54 | 0.40 | 0.95 | 0.02
+    R06: Test cohort | 0.71 | 0.63 | 0.46–0.81 | 0.54 | 0.75 | 0.37 | 0.86 | 0.37
+    R07: Random Forest | Random Forest | Random Forest | Random Forest | Random Forest | Random Forest | Random Forest | Random Forest | Random Forest
+    R08: Training cohort | 0.81 | 0.84 | 0.78–0.91 | 0.77 | 0.82 | 0.59 | 0.92 | 0.55
+    R09: Test cohort | 0.79 | 0.65 | 0.45–0.84 | 0.46 | 0.88 | 0.50 | 0.86 | 0.53
+    R10: MLP | MLP | MLP | MLP | MLP | MLP | MLP | MLP | MLP
+    R11: Training cohort | 0.79 | 0.84 | 0.76–0.91 | 0.77 | 0.80 | 0.56 | 0.92 | 0.41
+    R12: Test cohort | 0.59 | 0.65 | 0.47–0.82 | 0.85 | 0.52 | 0.32 | 0.93 | 0.14
+==========================================================================================
+M2 #25 | PMC10885392 | PMID=38395783 | DOI=10.1186/s12885-024-11995-3 | BMC Cancer (2024) | detector=repeated_stat_collision | all=repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'Prediction model based on MRI morphological features for distinguishing benign and malignant thyroid nodules.', 'pubtype': ['Journal Article']} | XML=failed | n_tables=0 | n_events=1
+CLAIM TABLE=Table 4 | ROW=K-TIRADS (≥ category 4) | obs={"auc": 0.769, "accuracy": 0.724, "recall": 0.953, "specificity": 0.584, "precision": 0.584, "npv": 0.953} exp="unique metric vector" diff=0.0
+CLAIM SUMMARY: Verbatim 6-metric vector (>=3 decimals) duplicated across distinct models/rows: Table 4/K-TIRADS (≥ category 4); Table 4/EU-TIRADS (≥ category 4)
+==========================================================================================
+M2 #26 | PMC13190162 | PMID=42182648 | DOI=10.21037/jtd-2025-1742 | Journal of Thoracic Disease (2026) | detector=repeated_stat_collision | all=repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'Development and validation of a simplified machine learning model based on T-SPOT.TB and routine clinical data for the d', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=5 | n_events=2
+CLAIM TABLE=Table 2 | ROW=RF | obs={"auc": 0.979, "accuracy": 0.928, "recall": 0.948, "specificity": 0.897, "precision": 0.932, "f1": 0.94, "npv": 0.921} exp="unique metric vector" diff=0.0
+CLAIM SUMMARY: Verbatim 7-metric vector (>=3 decimals) duplicated across distinct models/rows: Table 2/RF; Table 2/LR
+TEXT HINTS (CV/macro/micro/multiclass): mean ± SD, 10-fold, cross-validation, bootstrap, balanced accuracy
+  CTX: Variables exhibiting a normal distribution were summarized as mean ± SD and compared using independent samples t-tests.
+  CTX: Hyperparameter tuning was conducted using simple (non-nested) 10-fold cross-validation within the training set.
+  CTX: Specifically, LASSO LR, implemented through the glmnet package, utilized 10-fold cross-validation to identify the optimal regularization parameter (λ).
+--- TABLE: Table 2 | CAPTION: Performance metrics of the five machine learning models for distinguishing TPE from non-TPE patients in the training set
+    FOOT: AUC, area under the curve; F1, F1-score; LGBM, light gradient boosting machine; LR, logistic regression; NPV, negative predictive value; PPV, positive predictive value; RF, random forest; SVM, support vector machine; TPE, tuberculous pleural effusion
+    [thead=1, total_rows=6]
+    R00: Algorithm | AUC | Accuracy | Sensitivity | Specificity | PPV | NPV | F1
+    R01: XGBoost | 0.987 | 0.946 | 0.948 | 0.942 | 0.961 | 0.925 | 0.954
+    R02: RF | 0.979 | 0.928 | 0.948 | 0.897 | 0.932 | 0.921 | 0.940
+    R03: SVM | 0.988 | 0.941 | 0.952 | 0.923 | 0.948 | 0.929 | 0.95
+    R04: LR | 0.979 | 0.928 | 0.948 | 0.897 | 0.932 | 0.921 | 0.940
+    R05: LGBM | 0.982 | 0.933 | 0.935 | 0.930 | 0.952 | 0.906 | 0.943
+==========================================================================================
+M2 #27 | PMC10700264 | PMID=38055122 | DOI=10.1007/s12672-023-00837-6 | Discover. Oncology (2023) | detector=repeated_stat_collision | all=repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'Using machine learning-based radiomics to differentiate between glioma and solitary brain metastasis from lung cancer an', 'pubtype': ['Journal Article']} | XML=failed | n_tables=0 | n_events=3
+CLAIM TABLE=Table 2 | ROW=RF | obs={"auc": 1.0, "accuracy": 0.989, "recall": 1.0, "specificity": 0.969, "precision": 0.983} exp="unique metric vector" diff=0.0
+CLAIM SUMMARY: Verbatim 5-metric vector (>=3 decimals) duplicated across distinct models/rows: Table 2/RF; Table 2/LR
+==========================================================================================
+M2 #28 | PMC13452226 | PMID=42537429 | DOI=10.1016/j.tranon.2026.102941 | Translational Oncology (2026) | detector=repeated_stat_collision | all=repeated_stat_collision
+LIVE={'retracted': False, 'erratum': False, 'title': 'MD-Mamba: A multi-scale dilated state-space network for breast cancer histopathology image classification.', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=6 | n_events=2
+CLAIM TABLE=Table 5 | ROW=Progressive Addition | obs={"auc": 0.9941, "accuracy": 0.9538, "recall": 0.9538, "precision": 0.9547, "f1": 0.9531} exp="unique metric vector" diff=0.0
+CLAIM SUMMARY: Verbatim 5-metric vector (>=3 decimals) duplicated across distinct models/rows: Table 5/Progressive Addition; Table 5/Component Removal
+TEXT HINTS (CV/macro/micro/multiclass): macro-F1, Multi-class, multi-class, macro-average, one-vs-rest, cross-validation
+  CTX: Histopathological examination of breast tissue biopsies, visualized through hematoxylin and eosin (H&E) stained microscopy images, serves as the gold standard for definitive breast cancer diagnosis [3].
+  CTX: 87% accuracy for multi-class magnification-dependent classification [15] developed CA-BreastNet with coordinated attention mechanisms and specialized enhanced classifying strategy (SECS), reaching 99.
+  CTX: In this formulation, the multiplicative fusion encourages agreement between global architectural evidence and local morphological evidence: regions that are locally suspicious but globally inconsistent, or globally salient but locally weak, are down-weighted relative to features supported by both pathways.
+--- TABLE: Table 5 | CAPTION: Ablation study of the proposed MD-Mamba architecture. The contribution of each component was evaluated through progressive module addition and component removal experiments. Performance was measured using accuracy, precision, recall, F1-score, AUC, and Cohen’s kappa.
+    [thead=1, total_rows=11]
+    R00: Category | Configuration | Accuracy | Precision | Recall | F1 | AUC | Kappa
+    R01: Progressive Addition | Standard Mamba (Conv1D) | 91.88 | 0.9201 | 0.9188 | 0.9174 | 0.9834 | 0.8917
+    R02: Progressive Addition | + DWConv replacement | 92.50 | 0.9268 | 0.9250 | 0.9236 | 0.9856 | 0.9000
+    R03: Progressive Addition | + MDCM (Dual-path) | 94.13 | 0.9421 | 0.9413 | 0.9403 | 0.9907 | 0.9217
+    R04: Progressive Addition | + Spatial Attention | 95.38 | 0.9547 | 0.9538 | 0.9531 | 0.9941 | 0.9383
+    R05: Progressive Addition | + Channel Attention (Full) | 96.25 | 0.9654 | 0.9625 | 0.9617 | 0.9956 | 0.9500
+    R06: Component Removal | Full MD-Mamba | 96.25 | 0.9654 | 0.9625 | 0.9617 | 0.9956 | 0.9500
+    R07: Component Removal | w/o Channel Attention | 95.38 | 0.9547 | 0.9538 | 0.9531 | 0.9941 | 0.9383
+    R08: Component Removal | w/o Spatial Attention | 94.63 | 0.9471 | 0.9463 | 0.9452 | 0.9918 | 0.9283
+    R09: Component Removal | w/o MDCM | 92.88 | 0.9297 | 0.9288 | 0.9273 | 0.9867 | 0.9050
+    R10: Component Removal | w/o DWConv (Conv1D) | 93.75 | 0.9389 | 0.9375 | 0.9364 | 0.9895 | 0.9167
+==========================================================================================
+M2 #29 | PMC13456936 | PMID=42578153 | DOI=10.14740/jocmr6642 | Journal of Clinical Medicine Research (2026) | detector=tp_fp_tn_fn_rate_mismatch | all=tp_fp_tn_fn_rate_mismatch
+LIVE={'retracted': False, 'erratum': False, 'title': 'Development and Validation of an XGBoost-Based Machine Learning Model With Nomogram for Predicting Diabetic Peripheral N', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=5 | n_events=4
+CLAIM TABLE=Table 5 | ROW=Random forest | obs={"tp": 20, "fp": 5, "tn": 23, "fn": 6} exp={"recall": {"reported": 0.808, "expected": 0.76923, "diff": 0.03877}, "specificity": {"reported": 0.857, "expected": 0.82143, "diff": 0.03557}, "precision": {"reported": 0.84, "expected": 0.8, "diff": 0.04}, "npv": {"reported": 0.828, "expected": 0.7931, "diff": 0.0349}, "accuracy": {"reported": 0.833, "expected": 0.7963, "diff": 0.0367}, "f1": {"reported": 0.824, "expected": 0.78431, "diff": 0.03969}} diff=0.04
+CLAIM SUMMARY: Confusion matrix {'tp': 20, 'fp': 5, 'tn': 23, 'fn': 6} mathematically contradicts reported rates by up to 0.0400.
+TEXT HINTS (CV/macro/micro/multiclass): 1 class, 10-fold, cross-validation, bootstrap, mean ± SD, 10-Fold, Cross-Validation
+  CTX: ResultsMultivariate regression analysis screened out six independent predictive factors for DPN occurrence, including diabetes duration, glycated hemoglobin (HbA1c), microalbuminuria (MAU), low-density lipoprotein cholesterol (LDL-C), neutrophil percentage (NEUT%), and BMI (all P < 0.
+  CTX: As one of the most common and insidious microvascular complications of T2DM, diabetic peripheral neuropathy (DPN) is closely correlated with prolonged disease duration, suboptimal glycemic management, and complex metabolic disturbances [3].
+  CTX: Third, LASSO regression was applied, with the optimal regularization parameter λ determined through 10-fold cross-validation, enabling the automatic elimination of redundant variables whose regression coefficients were shrunk to zero.
+--- TABLE: Table 5 | CAPTION: Performance Comparison of Five Machine Learning Models on the Validation Set
+    FOOT: AUC: area under the curve; CI: confidence interval; FN: false negatives; FP: false positives; NPV: negative predictive value; PPV: positive predictive value; SVM: support vector machine; TN: true negatives; TP: true positives.
+    [thead=1, total_rows=6]
+    R00: Models | AUC (95% CI) | Accuracy (%) | Sensitivity (%) | Specificity (%) | PPV (%) | NPV (%) | F1 score | TP | FP | TN | FN
+    R01: XGBoost | 0.903 (0.816–0.986) | 85.2 | 84.6 | 85.7 | 84.6 | 85.7 | 0.846 | 22 | 4 | 24 | 4
+    R02: Random forest | 0.808 (0.713–0.895) | 83.3 | 80.8 | 85.7 | 84.0 | 82.8 | 0.824 | 20 | 5 | 23 | 6
+    R03: Logistic regression | 0.838 (0.755–0.957) | 79.6 | 80.8 | 78.6 | 77.8 | 81.5 | 0.793 | 19 | 6 | 22 | 7
+    R04: SVM | 0.884 (0.726–0.988) | 77.8 | 76.9 | 78.6 | 76.9 | 78.6 | 0.769 | 21 | 5 | 23 | 5
+    R05: Decision tree | 0.814 (0.683–0.933) | 74.1 | 73.1 | 75.0 | 73.1 | 75.0 | 0.731 | 18 | 7 | 21 | 8
+==========================================================================================
+M2 #30 | PMC12483861 | PMID=41040857 | DOI=10.3389/fendo.2025.1626925 | Frontiers in Endocrinology (2025) | detector=youden_mismatch | all=youden_mismatch
+LIVE={'retracted': False, 'erratum': False, 'title': 'Prevalence of diabetes and prediabetes among working-age adults and influencing factors of new-onset diabetes: a five-ye', 'pubtype': ['Journal Article']} | XML=ncbi | n_tables=4 | n_events=1
+CLAIM TABLE=Table 4 | ROW=Train Set | obs=0.182 exp=0.282 diff=0.1
+CLAIM SUMMARY: Youden index mismatch: reported=0.182 vs Sens+Spec-1=0.282 (diff=0.1000).
+TEXT HINTS (CV/macro/micro/multiclass): bootstrap
+--- TABLE: Table 4 | CAPTION: ROC curve parameters.
+    [thead=1, total_rows=7]
+    R00:  | AUC | AUC_CI_Lower | AUC_CI_Upper | Best_Threshold | youden | Sensitivity | Specificity
+    R01: MLR | 0.642 | 0.610 | 0.674 | 0.073 | 0.215 | 0.440 | 0.776
+    R02: Cox | 0.642 | 0.610 | 0.674 | 0.461 | 0.220 | 0.577 | 0.643
+    R03: GEE | 0.643 | 0.623 | 0.662 | 0.039 | 0.237 | 0.542 | 0.695
+    R04: Train Set | 0.686 | 0.653 | 0.720 | 0.062 | 0.182 | 0.563 | 0.719
+    R05: Test Set | 0.666 | 0.600 | 0.733 | 0.048 | 0.299 | 0.519 | 0.780
+    R06: Train Set | 0.705 | 0.633 | 0.778 | 0.251 | 0.338 | 0.980 | 0.358

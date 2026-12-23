@@ -1,0 +1,87 @@
+{
+  "cluster_id": "C239",
+  "title": "Clustered Escalation from C232: Ring-1 Same-PI Non-Seed Audit + Ring-3 BUAA Independent Baseline",
+  "server": "R2",
+  "parent_cluster": "C232",
+  "c232_seeds_excluded": [
+    "PMC12868616",
+    "PMC13408150",
+    "PMC13454346",
+    "PMC13106720"
+  ],
+  "c232_buaa_papers_excluded": 20,
+  "c232_buaa_pis_excluded": 20,
+  "duplicate_pi_spelling_variant_caught_and_replaced": {
+    "removed_pmcid": "PMC13601536",
+    "removed_pi": "Yongbiao Zhang (matches C232 Yong-Biao Zhang, PMC12085581)",
+    "replacement_pmcid": "PMC13280498",
+    "replacement_pi": "Shiteng Zhao"
+  },
+  "false_positive_target_pct": 0.0,
+  "total_papers_scanned": 24,
+  "total_workbooks_scanned": 86,
+  "xlsx_xlsm_scanned_clean_rescan": 84,
+  "xls_ole2_scanned_forensics_raw": 2,
+  "total_scanned_clean": 23,
+  "total_L1": 0,
+  "total_L2": 1,
+  "pooled_L1_rate_pct": 0.0,
+  "crossref_flagged_retractions_or_errata": 0,
+  "arms": {
+    "Arm1_SamePI": {
+      "papers_scanned": 4,
+      "workbooks_scanned": 4,
+      "scanned_clean": 4,
+      "L1": 0,
+      "L2": 0,
+      "L1_rate_pct": 0.0,
+      "by_pi": {
+        "Guang-Sheng Wang (BUAA)": {"scanned": 2, "workbooks": 2, "clean": 2, "L1": 0, "L2": 0, "pmcids": ["PMC12949119", "PMC11024160"]},
+        "Yi Du (BUAA)": {"scanned": 1, "workbooks": 1, "clean": 1, "L1": 0, "L2": 0, "pmcids": ["PMC13216348"]},
+        "Yingguang Li (NUAA)": {"scanned": 0, "workbooks": 0, "clean": 0, "L1": 0, "L2": 0, "pmcids": []},
+        "Di Li (ECNU)": {"scanned": 1, "workbooks": 1, "clean": 1, "L1": 0, "L2": 0, "pmcids": ["PMC11224317"]}
+      }
+    },
+    "Arm2_BUAA_R3_Baseline": {
+      "target_n": 20,
+      "papers_scanned": 20,
+      "distinct_pis": 20,
+      "last_author_count": 14,
+      "co_corr_count": 6,
+      "workbooks_scanned": 82,
+      "scanned_clean": 19,
+      "L1": 0,
+      "L2": 1,
+      "L1_rate_pct": 0.0,
+      "l2_pmcids": ["PMC10598018"]
+    }
+  },
+  "verified_L2_hits": [
+    {
+      "pmcid": "PMC10598018",
+      "doi": "10.1038/s41467-023-42053-4",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "last_author": "Shaoting Tang",
+      "hub_id": "BUAA_R3",
+      "severity": "L2",
+      "modality": "SourceData_Excel_Column_CopyPaste_Discrepancy",
+      "location": "41467_2023_42053_MOESM3_ESM.xlsx | Fig. S3!D (R_middle) vs Fig. S3!E (R_bottom)",
+      "rows_matched": "1000/1000 (15 dp, max_dev=0.000e+00, unique_vals=998, <f>=0)",
+      "evidence_jpg": "evidence/PMC10598018_figS3_p7-07.jpg",
+      "visual_verdict": "Published Supplementary Fig. S3 PDF shows 3 distinct subjects (Top r=-0.24 [0.06,0.48], Middle r=-0.41 [0.12,0.49] P=0.002, Bottom r=-0.62 [0.08,0.63] P=0.000). Source Data Excel R_bottom is an exact copy-paste duplicate of R_middle (r=-0.4094 [0.118,0.486]). Downgraded from L1 to L2."
+    }
+  ],
+  "benign_fp_traps_eliminated": [
+    {"pmcid": "PMC12949119", "hub_id": "PI_GSWang_BUAA", "reason": "const_ratio_affine slope=0.8000000 on figure 2.A/2.B is exact 2-Theta XRD angle step-grid ratio (0.01228/0.01535); intensity columns are independent."},
+    {"pmcid": "PMC11224317", "hub_id": "PI_DiLi_ECNU", "reason": "54 EXACT_CURVE_CLONE hits are benign XPS single-peak deconvolution fits (envelope == single peak) and Control/MPA/MPA-PEAI reference re-plots across Supp Figs. 5/16/17/19/20."},
+    {"pmcid": "PMC9135695", "hub_id": "BUAA_R3", "reason": "Figure 5d g_Fe-N(r) sparse radial distribution function: 184/199 entries are exact zeros; non-zero peaks are completely distinct (max_dev=1119)."},
+    {"pmcid": "PMC11079074", "hub_id": "BUAA_R3", "reason": "Supp Fig. 9 CQ vs CT ratio smoothly varies from 0.92497 to 0.93246 across 100 rows (100 unique 6-dp ratios), not a constant scalar shift; ICLAC '222' hit is a numeric match to NVD (222.6 mV cm-2 K-1)."},
+    {"pmcid": "PMC11511858", "hub_id": "BUAA_R3", "reason": "EXACT_CURVE_CLONE hits are identical subject 'age' columns across cortical vs vascular MRI cohort sheets."},
+    {"pmcid": "PMC13457886", "hub_id": "BUAA_R3", "reason": "Sheet1 vs Sheet2 identical <111>/<11-1>/<1-11>/<-111> summary sheet copies."},
+    {"pmcid": "PMC11006672", "hub_id": "BUAA_R3", "reason": "Same variables re-exported under alternate labels (AOA-testing/AOA/AOA_pred, P_y/East-West)."},
+    {"pmcid": "PMC13616967", "hub_id": "BUAA_R3", "reason": "Figure 2b RGB transmittance curves re-plotted as solid reference curves in Figure 3c."},
+    {"pmcid": "PMC13830783", "hub_id": "BUAA_R3", "reason": "Figure S11 vs Figure 4 reference curves and Figure S13 vs S15 voltage (V+) x-axis grids."},
+    {"pmcid": "PMC13785676", "hub_id": "BUAA_R3", "reason": "Theorem verification workbook (exact 0.25 scaling ratio = mathematical identity) and discrete integer topology-k sequences."}
+  ]
+}

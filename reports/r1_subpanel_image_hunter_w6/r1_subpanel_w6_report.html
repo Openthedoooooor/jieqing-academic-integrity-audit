@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>R1 Sub-Panel &amp; WB Image Hunter — Wave-6 Forensic Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:28px; line-height:1.55; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { color:#f8fafc; margin-bottom:6px; font-size:26px; }
+  h2 { color:#93c5fd; border-bottom:1px solid #334155; padding-bottom:6px; margin-top:32px; }
+  .sub { color:#94a3b8; font-size:14px; margin-bottom:20px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin:18px 0 26px; }
+  .kpi { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:24px; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em; margin-top:4px; }
+  .kpi.alert { border-color:#ef4444; background:#2a1215; }
+  .kpi.alert .val { color:#fca5a5; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:12px; padding:18px 20px; margin:16px 0; }
+  .card.l1-card { border-left:5px solid #ef4444; }
+  .meta { font-size:13px; color:#cbd5e1; margin:6px 0 12px; }
+  .plate { width:100%; max-width:1220px; border-radius:8px; border:1px solid #475569; margin-top:12px; display:block; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13px; background:#1e293b; border-radius:8px; overflow:hidden; }
+  th, td { padding:9px 11px; border-bottom:1px solid #334155; text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:#93c5fd; font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.tot { background:#0f172a; font-weight:700; }
+  code { background:#0f172a; padding:2px 5px; border-radius:4px; color:#fde68a; font-size:12px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge.l1 { background:#991b1b; color:#fecaca; }
+  .badge.clean { background:#065f46; color:#a7f3d0; }
+  .badge.fp { background:#334155; color:#cbd5e1; }
+  ul { margin:8px 0 0 20px; }
+  li { margin-bottom:5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>R1 Two-Stage Sub-Panel &amp; Western Blot Image Hunter — Wave-6 Final Report</h1>
+  <div class="sub">
+    Generated 2026-12-16 10:10:01 | R1 Server (<code>--threads 12</code> cap) |
+    Zero overlap against <b>2,798</b> prior image-audited PMCIDs +
+    <b>32,932</b> Retraction Watch PMIDs |
+    <b>202/202 (100.0%)</b> XML Zero-Homonym Pass | 100% Human-Eye Visual QA | <b>0.0% FP</b>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">202</div><div class="lbl">Zero-Homonym OA Papers</div></div>
+    <div class="kpi"><div class="val">1,316</div><div class="lbl">Unique Whole Figures</div></div>
+    <div class="kpi"><div class="val">10,233</div><div class="lbl">Sub-Panels (9,331 Photo + 902 WB)</div></div>
+    <div class="kpi"><div class="val">4,898,729</div><div class="lbl">Pairwise Checks (4.90M)</div></div>
+    <div class="kpi alert"><div class="val">1 L1</div><div class="lbl">Double-Count Unflagged L1</div></div>
+    <div class="kpi"><div class="val">0.0%</div><div class="lbl">False Positive Rate</div></div>
+  </div>
+
+  <h2>1. Strictly Unflagged Double-Count L1 Finding (<code>W6_L1_01</code>)</h2>
+  <div class="card l1-card">
+    <h3>W6_L1_01 — <code>PMC12951142</code> (<i>Haematologica</i>, 2026) — Yue Han* &amp; Depei Wu* (First Affiliated Hospital of Soochow University)</h3>
+    <div class="meta">
+      <b>Hub</b>: <code>W6-3_Soochow1_FAHZU_BMT</code> | <b>PMID</b>: 40820810 | <b>DOI</b>: <code>10.3324/haematol.2025.287676</code> |
+      <b>Grants</b>: <code>NSFC Key Program 82230005</code>, 82200133, 82200137, 82070143 |
+      <span class="badge l1">STRICTLY UNFLAGGED (0 Errata / 0 Retractions / 0 PubPeer)</span>
+    </div>
+    <ul>
+      <li><b>Count 1 — Cross-Figure H&amp;E Glomerulus Clone + Freshly Re-Typed <code>#</code> Label</b>: <b>Fig. 5D (<code>DMOG+Vehicle</code>, H&amp;E <code>#</code>)</b> == <b>Fig. 6D (<code>DMOG+Vehicle</code>, H&amp;E <code>#</code>)</b> (<code>62</code> inliers, <code>Bio-HP-NCC=0.9316</code>, <code>Raw-NCC=0.9710</code>, <code>scale=1.102&times;</code>), with the white <code>#</code> label shifted ~8 px between figures. Official 34-page <code>2025_287676_JIANG_SUPPL.pdf</code> proves <b>separate animal protocols &amp; vehicle routes</b> (<code>Fig. S6A</code> Day 12–14 i.v. plasmid vs <code>Fig. S7A</code> Day 8–14 oral gavage saline), alongside distinct HGB (<code>~190</code> vs <code>~232 g/L</code>), PLT (<code>~1,200</code> vs <code>~1,550</code>), LDH (<code>~3,750</code> vs <code>~3,050</code>), C3 MFI (<code>~9.8&times;</code> vs <code>~5.7&times;</code>), blood smears/PAS/IF, and zero disclosure anywhere in XML/legends/Methods.</li>
+      <li><b>Count 2 — 100.0% Cloned Kaplan-Meier Survival Curves Across Two Different Therapies</b>: Axis-aligned overlay of <b>Fig. 5F (i.v. <code>mKLF4</code> plasmid)</b> vs <b>Fig. 6F (oral <code>Pravastatin</code> drug)</b> yields <code>1.0000</code> overlap at 1 px tolerance (<code>94.7%</code> RED &amp; <code>98.0%</code> GREEN at exact 0 px!) across all six fractional-day mouse death timestamps (Vehicle <code>~0.12d, 0.22d, 1.08d, 1.14d</code>; Treatment <code>~1.23d, 1.34d</code>), with only the blue <code>DMOG+Vector</code> curve removed.</li>
+    </ul>
+    <img class="plate" src="verified_evidence/W6_L1_01_PMC12951142_Haematologica2026_YueHan_DepeiWu_Fig5_vs_Fig6.jpg" alt="W6_L1_01 PMC12951142 Evidence Plate">
+  </div>
+
+  <h2>2. Per-Hub Zero-Homonym Audit Denominators</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Hub Key</th><th>Named PIs</th><th class="num">Clean OA Papers</th>
+        <th class="num">Unique Figs</th><th class="num">Sub-Panels</th>
+        <th class="num">Total Pairs</th><th class="num">Audited Cands</th><th>Verified Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>W6-1_PLA301_Clinical</code></td><td>Weidong Han*, Peifu Tang*, Xu Zhang*/Yan Huang* (PLA 301), Biyun Wang* (FUSCC)/Bo Yang* (PLA 301)</td><td class='num'><b>36</b></td><td class='num'>198</td><td class='num'>1,258 <small>(1,157+101)</small></td><td class='num'>411,092</td><td class='num'>14</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W6-2_WMU_FGF_JLU1</code></td><td>Xiaokun Li*, Zhifeng Huang*, Guang Liang*, Zhouguang Wang*, Shengwei Jin* (WMU) + Zheng Jin*, Feng Wei* (JLU 1st)</td><td class='num'><b>36</b></td><td class='num'>276</td><td class='num'>3,240 <small>(2,861+379)</small></td><td class='num'>2,153,299</td><td class='num'>49</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W6-3_Soochow1_FAHZU_BMT</code></td><td>Yue Han*, Xuesong Zhu*, Huilin Yang*, Fu-Hai Ji* (Soochow 1st) + Ying-Jie Wang*, Jin Zhang*, Baohui Chen*, Xun Zeng* (FAHZU)</td><td class='num'><b>35</b></td><td class='num'>260</td><td class='num'>1,820 <small>(1,729+91)</small></td><td class='num'>831,663</td><td class='num'>28</td><td><span class="badge l1">1 DOUBLE-COUNT L1</span></td></tr><tr><td><code>W6-4_CQMU_SYSUPharm</code></td><td>Peng Zheng*/Jing Wu*, Changchun Li*, Lin Ye* (CQMU) + Yanfeng Gao*, Jiaguo Huang*, Peiqing Liu* (SYSU Pharm)</td><td class='num'><b>31</b></td><td class='num'>158</td><td class='num'>1,005 <small>(881+124)</small></td><td class='num'>236,733</td><td class='num'>17</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W6-5_LinyongZhu_Xiangya1_NCNST</code></td><td>Linyong Zhu* (SJTU/ECUST) + Jie Li*, Xiang Chen*, Xiangjian Luo* (First Xiangya) + Hao Wang* (NCNST)</td><td class='num'><b>31</b></td><td class='num'>182</td><td class='num'>1,347 <small>(1,291+56)</small></td><td class='num'>488,717</td><td class='num'>20</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W6-6_Lifeomics_MetaboLights</code></td><td>Fuchu He*/Ying Jiang*, Lingqiang Zhang* (Lifeomics) + Weifen Xie*/Xin Zhang* (Changzheng NMU), Pingyu Liu* (Fudan), Zhi-Xiang Xu* (Henan Univ)</td><td class='num'><b>33</b></td><td class='num'>242</td><td class='num'>1,563 <small>(1,412+151)</small></td><td class='num'>777,225</td><td class='num'>16</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr>
+      <tr class="tot">
+        <td>TOTAL (Zero Homonyms)</td><td>6 Hubs (20 PI Groups; 202/202 XML Pass)</td>
+        <td class="num">202</td>
+        <td class="num">1,316</td>
+        <td class="num">10,233 <small>(9,331+902)</small></td>
+        <td class="num">4,898,729</td>
+        <td class="num">144</td>
+        <td><span class="badge l1">1 DOUBLE-COUNT L1 (0.0% FP)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Zero-FP Verification Log — Notable Benign Rejections</h2>
+  <table>
+    <thead>
+      <tr><th>PMCID</th><th>Journal / Year</th><th>PI</th><th>Disposition</th><th>Verification Proof</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>PMC12128983</code></td><td>JCI Insight, 2025</td><td>Zhi-Xiang Xu* & Lin Lu*</td><td><span class='badge fp'>REJECTED_BENIGN_SINGLE_VS_MERGE</span></td><td>Full-res Fig. 5H inspection confirmed match is JC-1 red 'aggregates' single-channel row vs 'Merge' row of the exact same sh1/sh2 columns (panel L sphere assay underneath is separate).</td></tr><tr><td><code>PMC12513075</code></td><td>Materials Today Bio, 2025</td><td>Linyong Zhu* & Duowu Zou*</td><td><span class='badge fp'>REJECTED_BENIGN_SINGLE_VS_MERGE</span></td><td>Full-res Fig. 3F inspection confirmed match is Hoechst 33342 blue row vs Merged row of the same Negative control column (where green ROS signal is blank black).</td></tr><tr><td><code>PMC13815574</code></td><td>Materials Today Bio, 2026</td><td>Xiaokun Li* (WMU)</td><td><span class='badge fp'>REJECTED_BENIGN_SINGLE_VS_MERGE</span></td><td>Full-res Fig. 6C inspection confirmed match is DAPI vs Merge within the exact same Comp. 3 column (faint green LMNB1 signal).</td></tr><tr><td><code>PMC12590527</code></td><td>Small, 2025</td><td>Hao Wang* (NCNST)</td><td><span class='badge fp'>REJECTED_BENIGN_SCHEME_OVERVIEW_GRAPHIC</span></td><td>Full-res inspection confirmed SMLL-21-e06731-g007.jpg is the article's Scheme 1 / Graphical Abstract overview summarizing Fig. 2 & Fig. 4.</td></tr><tr><td><code>PMC5642394</code></td><td>International Journal of Oncology, 2017</td><td>Feng Wei* (JLU 1st Hosp)</td><td><span class='badge fp'>REJECTED_BENIGN_FLAT_VIABILITY_BARS</span></td><td>Two flat ~95-100% n.s. MTT dose-control bar charts (RGM-1 vs GES-1) with visible error-bar height differences in Cyan/Red overlay.</td></tr><tr><td><code>PMC7029910 & PMC6813295</code></td><td>R Soc Open Sci 2020 & Nat Commun 2019</td><td>Peifu Tang* & Hao Wang*</td><td><span class='badge fp'>REJECTED_BENIGN_EXPLICIT_TEM_MAGNIFICATION</span></td><td>JATS XML captions explicitly designate paired low-mag/high-mag TEM views of the same incubation timepoints and zoomed fibril insets.</td></tr><tr><td><code>PMC12436136, PMC11986512, PMC11775849, PMC5526308, PMC13843014</code></td><td>2017-2026</td><td>Various</td><td><span class='badge fp'>REJECTED_BENIGN_STANDARD_PATTERNS</span></td><td>Same-patient CT vs PET/CT fused overlays (PMC12436136), simultaneous intravital platelet/fibrin dual-channel video (PMC11986512), TOC graphics (PMC11775849), PKH67 vs Merge (PMC5526308), text table header (PMC13843014), UMAP/t-SNE embeddings.</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

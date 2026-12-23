@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cluster C197 Report — Jianqing Wu Ring-1 &amp; 3 Flagship Hospitals</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px auto; max-width: 1080px; color: #1f2937; line-height: 1.5; padding: 0 20px; }
+  h1 { border-bottom: 2px solid #0f766e; padding-bottom: 8px; color: #0f172a; }
+  h2 { color: #0f766e; margin-top: 28px; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; }
+  .card .num { font-size: 1.7rem; font-weight: 700; color: #0f172a; }
+  .card .lbl { font-size: 0.85rem; color: #475569; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #0f766e; color: #fff; }
+  tr:nth-child(even) { background: #f1f5f9; }
+  .badge-l1 { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+  .badge-l2 { background: #d97706; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+  .badge-ok { background: #059669; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+  code { background: #e2e8f0; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Cluster C197 — C187 Ring-1 Escalation (<code>Jianqing Wu</code>, JS1H) &amp; 3 Flagship Hospitals</h1>
+<p><strong>Server:</strong> R2 (<code>~/audit_C197_jianqingwu_hosp3/</code>, <code>max_workers=6</code>) &nbsp;|&nbsp; <strong>Zero-Overlap Shield:</strong> <code>208</code> manifests (<code>148,153</code> DOIs, <code>250,475</code> PMIDs, <code>91,138</code> PMCIDs) &nbsp;|&nbsp; <span class="badge-ok">0/0/0/0 OVERLAP PASS</span></p>
+<div class="kpi">
+  <div class="card"><div class="num">580</div><div class="lbl">Unique OA Papers Scanned</div></div>
+  <div class="card"><div class="num">66 / 408</div><div class="lbl">Distinct-PI Excel Papers / Workbooks</div></div>
+  <div class="card"><div class="num">0</div><div class="lbl">Verified <code>L1_EXCEL</code> Fabrications</div></div>
+  <div class="card"><div class="num">7</div><div class="lbl">Verified ICLAC v14 (1 <code>L1_FALSE_STR</code>, 6 <code>L2</code>)</div></div>
+</div>
+<h2>Per-Hub Denominators &amp; Yields</h2>
+<table>
+<tr><th>Hub</th><th>Arm</th><th>Years</th><th>Total</th><th>Excel</th><th>Distinct PIs</th><th>Workbooks</th><th><code>core.xml</code> Sig</th><th><code>L1_EXCEL</code></th><th><code>L1_ICLAC_FALSE_STR</code></th><th><code>L2_ICLAC</code></th></tr>
+<tr><td><code>R1_JS1H_JianqingWu</code></td><td>Arm1_C187_R1</td><td>2019–2026</td><td>40</td><td>1</td><td>1</td><td>12</td><td>0</td><td>0</td><td><strong>1</strong></td><td><strong>2</strong></td></tr>
+<tr><td><code>BJ_Tiantan</code></td><td>Arm2_Hosp3_R3</td><td>2022–2026</td><td>204</td><td>22</td><td>22</td><td>133</td><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+<tr><td><code>BJ_Friendship</code></td><td>Arm2_Hosp3_R3</td><td>2022–2026</td><td>246</td><td>20</td><td>20</td><td>104</td><td>0</td><td>0</td><td>0</td><td><strong>3</strong></td></tr>
+<tr><td><code>XJTU1</code></td><td>Arm2_Hosp3_R3</td><td>2022–2026</td><td>90</td><td>23</td><td>23</td><td>159</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>580</strong></td><td><strong>66</strong></td><td><strong>66</strong></td><td><strong>408</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>6</strong></td></tr>
+</table>
+<h2>Verified ICLAC v14 Findings (0.0% FP Gate)</h2>
+<table>
+<tr><th>PMCID</th><th>Hub</th><th>Journal / Year</th><th>Tier</th><th>Cell Line (HeLa Deriv.)</th><th>Key Evidence</th></tr>
+<tr><td><code>PMC10177531</code></td><td><code>R1_JS1H_JianqingWu</code></td><td><em>Cancers</em> 2023</td><td><span class="badge-l1">L1_ICLAC_FALSE_STR</span></td><td><code>SPCA1 (RRID:CVCL_6955)</code></td><td>73 mentions; co-authors <code>Wu J</code> &amp; <code>Cui J</code>; explicit STR verification claim; unretracted.</td></tr>
+<tr><td><code>PMC6536955</code></td><td><code>R1_JS1H_JianqingWu</code></td><td><em>Cancer Med</em> 2019</td><td><span class="badge-l2">L2_ICLAC</span></td><td><code>SPCA1</code></td><td>Figure 2 reporter assay; <code>PI=Wu J</code>; unretracted.</td></tr>
+<tr><td><code>PMC6891874</code></td><td><code>R1_JS1H_JianqingWu</code></td><td><em>J Biomed Res</em> 2019</td><td><span class="badge-l2">L2_ICLAC</span></td><td><code>SGC7901</code></td><td>6 mentions; cisplatin-resistant gastric cancer model; co-author <code>Wu J</code>.</td></tr>
+<tr><td><code>PMC13456463</code></td><td><code>BJ_Tiantan</code></td><td><em>Med Gas Res</em> 2026</td><td><span class="badge-l2">L2_ICLAC</span></td><td><code>LO2/L-02 (RRID:CVCL_6926)</code></td><td>22 mentions (4 valid body-only); cultured as normal liver cells; unretracted.</td></tr>
+<tr><td><code>PMC11904193</code></td><td><code>BJ_Friendship</code></td><td><em>Sci Rep</em> 2025</td><td><span class="badge-l2">L2_ICLAC</span></td><td><code>LO2/L-02</code></td><td>2 valid body-only mentions; normal liver cell comparator; unretracted.</td></tr>
+<tr><td><code>PMC10464468</code></td><td><code>BJ_Friendship</code></td><td><em>Part Fibre Toxicol</em> 2023</td><td><span class="badge-l2">L2_ICLAC</span></td><td><code>L-02/LO2</code></td><td>30 mentions (5 valid body-only); primary in vitro hepatic model; unretracted.</td></tr>
+<tr><td><code>PMC9972781</code></td><td><code>BJ_Friendship</code></td><td><em>J Transl Med</em> 2023</td><td><span class="badge-l2">L2_ICLAC</span></td><td><code>MGC803/MGC-803</code></td><td>4 valid body-only mentions; xenograft model screen; unretracted.</td></tr>
+</table>
+<h2>Key 0.0% FP Rejections</h2>
+<ul>
+  <li><code>PMC12886888</code> (<code>BJ_Tiantan</code>, <em>Commun Biol</em> 2026): <code>fractional_tail_null_scored</code> (<code>chi2=658.1</code>) rejected as benign rounded proteomics <code>P.Value</code> column (<code>0.001–0.038</code>).</li>
+  <li><code>PMC12143077</code> (<code>BJ_Friendship</code>, <em>Cell Biosci</em> 2025): <code>ACC2</code> rejected as Acetyl-CoA Carboxylase 2 protein (not cell line <code>ACC-2</code>).</li>
+  <li><code>PMC9366284</code> &amp; <code>PMC6536955</code> (<code>R1_JS1H_JianqingWu</code>): XML closed-form alerts rejected as subtotal denominator parser mismatches (actual <code>n=868</code> and <code>n=1001</code> match reported % to 0.01%).</li>
+</ul>
+</body>
+</html>

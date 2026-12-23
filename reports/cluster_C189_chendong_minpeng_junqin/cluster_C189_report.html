@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cluster C189 Integrity Audit Report</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1180px;margin:28px auto;padding:0 18px;color:#111827;background:#f8fafc;line-height:1.5}
+h1{margin:0 0 8px;font-size:24px;color:#0f172a}
+.lead{background:#eef2ff;border-left:4px solid #4338ca;padding:12px 16px;border-radius:6px;margin:14px 0 22px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:24px}
+th,td{padding:8px 10px;border:1px solid #e2e8f0;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#0f172a;color:#fff;font-weight:600}
+.card{background:#fff;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:8px;padding:14px 18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.badge{display:inline-block;background:#dc2626;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px}
+</style></head><body>
+<h1>Cluster C189 — M26 Flagship Ring-1 Escalations &amp; Westlake Ring-3 Baseline</h1>
+<div class="lead">
+<b>Zero-Overlap Verified</b> (<code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>pmcid_overlap=0</code>; 3/3 M26 seeds excluded).
+Audited <b>47 papers / 240 Excel workbooks + 10 XMLs</b>.
+Verified novel hits: <b>2 L1 (4.26%, 95% Wilson CI 1.17–14.25%)</b>, <b>0 L2</b>.
+</div>
+<h2>1. Per-Arm Clean Denominators</h2>
+<table><thead><tr><th>Arm</th><th>PubMed</th><th>Purged</th><th>Seed Excl</th><th>Overlap Excl</th><th>Manifest</th><th>w/ Excel</th><th>Workbooks</th><th>XMLs</th><th>Distinct PIs</th><th>L1</th><th>L2</th><th>L1 % (95% CI)</th></tr></thead>
+<tbody><tr><td><code>R1_Westlake_THU_ChenDong</code></td><td>313</td><td>208</td><td>1</td><td>12</td><td>92</td><td><b>7</b></td><td><b>52</b></td><td>3</td><td>1</td><td><b>0</b></td><td>0</td><td>0.00% (0.00–35.43%)</td></tr>
+<tr><td><code>R1_THU_MinPeng</code></td><td>37</td><td>24</td><td>1</td><td>1</td><td>11</td><td><b>1</b></td><td><b>1</b></td><td>0</td><td>1</td><td><b>0</b></td><td>0</td><td>0.00% (0.00–79.35%)</td></tr>
+<tr><td><code>R1_CAS_SINH_JunQin</code></td><td>84</td><td>15</td><td>1</td><td>17</td><td>51</td><td><b>11</b></td><td><b>59</b></td><td>4</td><td>1</td><td><b>1</b></td><td>0</td><td>9.09% (1.62–37.74%)</td></tr>
+<tr><td><code>R3_Westlake_LifeSci</code></td><td>300</td><td>180</td><td>0</td><td>19</td><td>28</td><td><b>28</b></td><td><b>128</b></td><td>3</td><td>20</td><td><b>1</b></td><td>0</td><td>3.57% (0.63–17.71%)</td></tr>
+
+<tr style="background:#f1f5f9;font-weight:700"><td>Pooled C189</td><td>734</td><td>427</td><td>3</td><td>49</td><td>182</td><td>47</td><td>240</td><td>10</td><td>23</td><td>2</td><td>0</td><td>4.26% (1.17–14.25%)</td></tr>
+</tbody></table>
+<h2>2. Verified Novel L1 Findings</h2>
+<div class='card'><div class='badge'>L1 · UNRETRACTED_CLEAN</div><h3>Nat Cell Biol (2019) — <code>10.1038/s41556-019-0352-z</code></h3><p><b>Arm:</b> <code>R1_CAS_SINH_JunQin</code> | <b>PMID:</b> 31332347 | <b>Mechanism:</b> <code>longitudinal_integer_shift_decimal_tail_lock</code></p><p><b>Attribution:</b> Pinglong Xu (last/corresponding, Zhejiang Univ LSI); Jian Zou (co-last, ZJU 2nd Hosp); Jun Qin (middle author [11/17], CAS SINH)</p><p><b>Evidence:</b> Sheet &#x27;Figure 7&#x27; (7C tumor growth curves, raw typed floats, 0 formulas in sheet): (1) R26 vs R27 (R281Q mice #4 vs #5) share EXACT integer deltas across 5 consecutive days (days 12-16) preserving 6-7 decimal digits: day 12 15.201376 vs 14.201376 (+1.000000), day 13 17.6256 vs 15.6256 (+2.000000), day 14 21.280896 vs 18.280896 (+3.000000), day 15 25.9475585 vs 22.9475585 (+3.0000000), day 16 30.537216 vs 27.537216 (+3.000000); (2) R34 (HER2+R281Q mouse #3) increments by EXACT integers across 4 consecutive days (days 9-12) preserving &#x27;.272256&#x27;: 18.272256 -&gt; 19.272256 (+1) -&gt; 20.272256 (+1) -&gt; 26.272256 (+6); (3) R35 (HER2+R281Q mouse #4) days 9-10: 19.36396 -&gt; 23.36396 (+4.00000). FAIR ATTRIBUTION: Primary responsibility lies with senior/lead Zhejiang University lab (Pinglong Xu / Shiying Wu), NOT middle-author Jun Qin [11/17].</p></div>
+<div class='card'><div class='badge'>L1 · UNRETRACTED_CLEAN</div><h3>Commun Biol (2026) — <code>10.1038/s42003-026-10253-5</code></h3><p><b>Arm:</b> <code>R3_Westlake_LifeSci</code> | <b>PMID:</b> 42129486 | <b>Mechanism:</b> <code>mass_gapdh_drag_fill_plus_live_backcalculation_formulas</code></p><p><b>Attribution:</b> Hongkai Shang (last, Affiliated Hangzhou First People&#x27;s Hospital / School of Medicine, Westlake Univ &amp; ZJU School of Medicine); Qiaoping Xu (co-corresponding)</p><p><b>Evidence:</b> 50 separate (+1 mod 10) integer drag-fill GAPDH/input loading-control rows across figure 3, 4, 5, and 6 (up to 12/12 consecutive lanes: e.g. figure 4 R32 [5273, 5074, 4975, 5376, 4877, 5078, 5479, 4880, 5081, 5312, 5073, 4884]; figure 3 R46 [5139, 5440, 4841, 5142, 5043, 4744]; figure 3 R56 [5167, 4868, 5369, 4670, 5271, 5072, 4773, 5274, 4975]), paired with 63 live back-calculation formula rows (=B46*B47, =C46*C47, ...) multiplying fabricated GAPDH values by target ratios to synthesize raw Western-blot numerators, PLUS live magic-multiplier rows (figure 3E: =B51*0.9871; figure 3J: =B106*0.9736), PLUS 4x exact cloned GAPDH rows (figure 5 R52 === R56 === R60 === R66: [5492, 4631, 5032, 5133, 4634, 5273, 4824, 4937, 5138, 4839, 5240, 5117]). core.xml creator=&#x27;HJ&#x27;, lastModifiedBy=&#x27;Chen&#x27;, modified=&#x27;2026-04-16T08:31:26Z&#x27;. Note: Affiliated Hangzhou First People&#x27;s Hospital (Westlake Univ / ZJU joint aff.), NOT core Westlake campus School of Life Sciences (0/19 core campus PIs).</p></div>
+
+</body></html>

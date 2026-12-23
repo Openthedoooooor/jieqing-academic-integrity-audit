@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Wave-3 R1 Seek &amp; Blastn + ESM + ICLAC v14 核查报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; line-height: 1.55; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 26px 22px 60px; }
+  header { background: linear-gradient(135deg, #0f172a, #1e40af); color: #fff; padding: 26px 30px; border-radius: 14px; margin-bottom: 22px; }
+  header h1 { margin: 0 0 8px; font-size: 23px; }
+  header p { margin: 4px 0; color: #dbeafe; font-size: 13.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: #fff; border-radius: 12px; padding: 16px 18px; border: 1px solid #e2e8f0; }
+  .kpi .lbl { font-size: 12.5px; color: #64748b; margin-bottom: 6px; }
+  .kpi .val { font-size: 25px; font-weight: 700; color: #0f172a; }
+  .kpi.alert .val { color: #b91c1c; }
+  .kpi .sub { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px 22px; margin-bottom: 22px; border: 1px solid #e2e8f0; }
+  h2 { font-size: 18px; margin: 0 0 14px; color: #0f172a; border-left: 4px solid #2563eb; padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 8px; vertical-align: top; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; color: #334155; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.4px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+  .seq-col { min-width: 210px; word-break: break-all; }
+  .muted { color: #64748b; font-size: 11.5px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.2px; font-weight: 600; white-space: nowrap; }
+  .badge-l1 { background: #fee2e2; color: #991b1b; }
+  .badge-l2 { background: #ffedd5; color: #9a3412; }
+  .badge-cat { background: #e0e7ff; color: #3730a3; font-size: 10.6px; }
+  .note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Wave-3 R1 引物序列、ESM 附表与误鉴定细胞系专项核查报告（v1.1 Seek &amp; Blastn + ICLAC v14）</h1>
+    <p>Target A：C10–C25 19 个种子实验室（305 篇 + 5 篇旗舰附表加测）｜ Target B：新增 438 篇严格未标记 2021–2026 NSFC 杰青 OA 论文（严格剔除既往 1,348 篇）</p>
+    <p>收割解析 260 份 ESM/BioC 附表（贡献 2,823 条序列，占 53.2%）｜ 10 线程 BLAST 耗时 788.843 s ｜ 生成时间（UTC）：2026-12-15T19:04:51.673281+00:00</p>
+  </header>
+  <div class="note">
+    <b>Wave-3 高危聚簇亮点：</b>(1) <b>C17a 张华凤/高平（USTC/SCUT）</b> 命中 3 篇 L1，其中 2024 <i>Nature Communications</i> <code>PMC10864387</code> 已发表附表 PDF 出现 <b>8 对错靶引物（含小鼠连续 4 行整列错位）</b>；(2) <b>C10b 刘文（厦大 82125028）</b> 累计 4 篇 L1 引物错误 + 2 篇 <code>EC9706/HeLa</code>；(3) <b>C16 张常华/尹东</b> 2024 <i>Nature</i> <code>PMC11254748</code> 等 3 篇未披露 <code>MGC-803/SGC-7901/MKN28</code>；(4) <b>Target B 厦大张杰（81925010）</b> 2 篇顶刊（2023 <i>PLOS Biol</i> / 2025 <i>Mol Psychiatry</i>）的<b>标题主基因本身</b>分别错配 <code>Menin→Hk1</code> 与 <code>Pvalb→Calb1</code>；(5) <b>华西口腔袁泉（82125006）</b> 2 篇 2024 <i>Adv Sci</i> 分别出现人→鼠与鼠→人双向 siRNA 跨物种错误。
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Wave-3 核验总论文</div><div class="val">743 + 5</div><div class="sub">Target A 305 + Target B 438（含序列 330 篇；260 份附表）</div></div>
+    <div class="kpi alert"><div class="lbl">总确认硬性 L1 错误</div><div class="val">20 篇 / 28 组</div><div class="sub">Target A 8 篇（15 组）+ Target B 12 篇（13 组，6.06%）</div></div>
+    <div class="kpi alert"><div class="lbl">ICLAC Table 1 未披露</div><div class="val">18 篇 / 25 例</div><div class="sub">Target A 10 篇（含 2024 Nature）+ Target B 8 篇（1.83%）</div></div>
+    <div class="kpi"><div class="lbl">提取与验证核酸序列</div><div class="val">5,363</div><div class="sub">ESM/BioC 附表贡献 2,823 条（53.2%）；0% 假阳性</div></div>
+  </div>
+  <div class="card">
+    <h2>一、Target A：C10–C25 19 个种子实验室扫描与检出汇总</h2>
+    <table><thead><tr><th>种子实验室（Cluster）</th><th style="text-align:right">扫描论文</th><th style="text-align:right">确认 L1 论文（试剂组）</th><th style="text-align:right">ICLAC Table 1 论文</th><th>确认命中 PMCID</th></tr></thead><tbody><tr>
+      <td><code>C10a_WeiLi_ChaoLiu_IOZ_GWCMC_81925015</code></td>
+      <td style="text-align:right">16</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C10b_WenLiu_XMU_82125028</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>3</b> (3)</td>
+      <td style="text-align:right"><b>2</b></td>
+      <td>PMC12920621, PMC13287748, PMC8007824, PMC10908791(ICLAC), PMC10924007(ICLAC)</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>3</b></td>
+      <td>PMC10394149(ICLAC), PMC8418605(ICLAC), PMC8655181(ICLAC)</td>
+    </tr><tr>
+      <td><code>C12_HongjieYao_GIBH_GZLab_31925009</code></td>
+      <td style="text-align:right">16</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C13_YoumingLu_LingQiangZhu_HUST_82325017</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C14a_JinPengSun_XiaoYu_SDU_31725007</code></td>
+      <td style="text-align:right">16</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C14b_XiaopengQi_SDU_82125021</code></td>
+      <td style="text-align:right">15</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C15_ShuaiChen_ZhenjiGan_NJU_32025019_32425019</code></td>
+      <td style="text-align:right">15</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C16_ChanghuaZhang_DongYin_SYSU7th</code></td>
+      <td style="text-align:right">17</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>3</b></td>
+      <td>PMC11254748(ICLAC), PMC12215898(ICLAC), PMC12436397(ICLAC)</td>
+    </tr><tr>
+      <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+      <td style="text-align:right">16</td>
+      <td style="text-align:right"><b>3</b> (10)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>PMC10864387, PMC11445549, PMC13400630</td>
+    </tr><tr>
+      <td><code>C17b_FanjiangKong_BaohuiLiu_GZU_31725021</code></td>
+      <td style="text-align:right">12</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C18a_XiaochunBai_SMU_81625015</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C18b_HailongWang_SDU</code></td>
+      <td style="text-align:right">14</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C19_MingzhouLi_SICAU_32225046</code></td>
+      <td style="text-align:right">14</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C20_BoZhong_DandanLin_WHU_82425027</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>2</b></td>
+      <td>PMC10810452(ICLAC), PMC12047801(ICLAC)</td>
+    </tr><tr>
+      <td><code>C21_ZhiZhang_USTC_32025017</code></td>
+      <td style="text-align:right">16</td>
+      <td style="text-align:right"><b>1</b> (1)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>PMC9337222</td>
+    </tr><tr>
+      <td><code>C22_PengHou_XJTU1st</code></td>
+      <td style="text-align:right">14</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C25a_ZusenFan_IBPCAS</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>0</b> (0)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>—</td>
+    </tr><tr>
+      <td><code>C25b_JianZheng_DongxinLin_SYSUCC_82325037</code></td>
+      <td style="text-align:right">18</td>
+      <td style="text-align:right"><b>1</b> (1)</td>
+      <td style="text-align:right"><b>0</b></td>
+      <td>PMC13601520</td>
+    </tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>二、Target A 确认硬性 L1 引物错误（8 篇，15 组试剂，30 条序列）</h2>
+    <table><thead><tr><th>编号</th><th>种子实验室</th><th>PMCID / DOI</th><th>年份 / 期刊</th><th>通讯作者 / 单位</th><th>声称靶标</th><th>错误类型</th><th>序列（5'→3'）</th><th>实际靶标与复核证据</th></tr></thead><tbody><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A01</span></td>
+              <td><code>C10b_WenLiu_XMU_82125028</code></td>
+              <td><b>PMC13287748</b><br><span class="muted">10.1038/s41392-026-02742-0</span></td>
+              <td>2026<br><i>Signal Transduction and Targeted Therapy</i></td>
+              <td>Wen Liu; Qin Lin<br><span class="muted">Xiamen University</span></td>
+              <td><b>RAD51</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">SAME_STRAND_IDENTICAL_FR</span></td>
+              <td class="seq-col"><code>F: CAACCCATTTCACGGTTAGAGC</code><br><code>R: CAACCCATTTCACGGTTAGAGC</code></td>
+              <td><b>Human RAD51 (plus:116; IDENTICAL F &amp; R on same plus strand — cannot amplify!)</b><br>ESM 附表 List of qPCR primers 中，Human RAD51 的正向与反向引物完全相同（均为 CAACCCATTTCACGGTTAGAGC，同位于正链 116 位），PCR 物理上无法扩增。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A02</span></td>
+              <td><code>C10b_WenLiu_XMU_82125028</code></td>
+              <td><b>PMC12920621</b><br><span class="muted">10.1038/s41419-026-08499-2</span></td>
+              <td>2026<br><i>Cell Death &amp; Disease</i></td>
+              <td>Juan Lin; Wen Liu; Xiao-Nan Wu; Wen-Juan Zhang<br><span class="muted">First Affiliated Hospital of Gannan Medical University</span></td>
+              <td><b>IFIT1</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CAAAGGGCAAAACGAGGCAG</code><br><code>R: CCCAGGCATAGTTTCCCCAG</code></td>
+              <td><b>Human IFIT2 (ENST00000371826.4:267..385, 0 mm/0 mm, 119 bp amplicon)</b><br>ESM 附表 Table S1 中声称检测人类 IFIT1 的正向与反向引物实际 100% (0 mm/0 mm) 匹配另一干扰素诱导基因人类 IFIT2（构成 119 bp IFIT2 扩增子），对 IFIT1 分别存在 5 处与 3 处错配。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A03</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>CD40 (Human, NM_001250.6)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: ACATACAACCAAACTTCTCCCCG</code><br><code>R: GCAAAAAGTGCTGACCCAATCA</code></td>
+              <td><b>Human CD40LG (0 mm/0 mm, 119 bp amplicon — ligand instead of receptor!)</b><br>已发表 Nature Communications 附表 Supplementary Table 2（PDF p.21）中声称靶向人类受体 CD40 (NM_001250.6) 的引物对实际 100% 匹配配体基因人类 CD40LG（119 bp），对 CD40 错配 8/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A04</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>MUC1 (Human, NM_002456.6)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CCAGTTCAAGCGACCCTTTTA</code><br><code>R: CGCTGTGGGATACTGTTGATT</code></td>
+              <td><b>Human MUC12 (0 mm/0 mm, 141 bp amplicon)</b><br>Supp Table 2 PDF p.20 中声称靶向人类 MUC1 (NM_002456.6) 的引物对实际 100% 匹配人类 MUC12（141 bp），对 MUC1 错配 7/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A05</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>Pdcd1lg2 (Mouse, NM_021396.2)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: GCTCCAAAGGACTTGTACGTG</code><br><code>R: TGATCTGAAGGGCAGCATTTC</code></td>
+              <td><b>Mouse Cd274 (0 mm/0 mm, 238 bp; exact copy-paste of Cd274 row 3 lines above!)</b><br>Supp Table 2 PDF p.21 中小鼠 Pdcd1lg2 (PD-L2) 引物对为上方第 3 行小鼠 Cd274 (PD-L1) 引物的完整复制粘贴（238 bp Cd274），对 Pdcd1lg2 错配 7/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A06</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>Cd276 (Mouse, NM_133983.4)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: TTACTGGACCAATCCAAGGAGG</code><br><code>R: AGCTGTTCTGAAAGTTCACCAC</code></td>
+              <td><b>Mouse Lgals9 (0 mm/0 mm, 105 bp; shifted 1 row down from Gal9 above!)</b><br>PDF p.21 连续 4 行小鼠引物表整列错位：声称靶向 Cd276 的引物对实际 100% 匹配上一行基因小鼠 Lgals9 (Gal9，105 bp)，对 Cd276 错配 9/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A07</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>Vtcn1 (Mouse, NM_178594.4)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CACCCTACGCTGCTCCTTTTC</code><br><code>R: CCCTCGTCGGTTACTCGGA</code></td>
+              <td><b>Mouse Cd276 (0 mm/0 mm, 216 bp; row-shifted from Cd276 above!)</b><br>PDF p.21 错位第 2 行：声称靶向小鼠 Vtcn1 的引物对实际 100% 匹配小鼠 Cd276（216 bp），对 Vtcn1 错配 6/7 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A08</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>Cd133 (Mouse Prom1, NM_001163577.1)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CATCGCACTCATCATTGGCTT</code><br><code>R: TTGAACTCGTGGACCAAACCT</code></td>
+              <td><b>Mouse Vtcn1 (0 mm/0 mm, 186 bp; row-shifted from Vtcn1 above!)</b><br>PDF p.21 错位第 3 行：声称靶向小鼠 Cd133 (Prom1) 的引物对实际 100% 匹配小鼠 Vtcn1（186 bp），对 Prom1 错配 7/7 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A09</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>Gpc3 (Mouse, NM_016697.3)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: ACTGGGGCTGTGTGGAAAG</code><br><code>R: GCATTGAAGGTATCTTGGGTCTC</code></td>
+              <td><b>Mouse Prom1 (Cd133; 0 mm/0 mm, 117 bp; row-shifted from Cd133 above!)</b><br>PDF p.21 错位第 4 行：声称靶向小鼠 Gpc3 的引物对实际 100% 匹配小鼠 Prom1 (Cd133，117 bp)，对 Gpc3 错配 7/9 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A10</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC10864387</b><br><span class="muted">10.1038/s41467-024-45712-2</span></td>
+              <td>2024<br><i>Nature Communications</i></td>
+              <td>Xianzhu Yang; Huafeng Zhang; Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>Muc1 (Mouse, NM_013605.2)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: ACCTGGCTAATGACTAGCTCA</code><br><code>R: AGACCTGTAAAGGATTTGCGTC</code></td>
+              <td><b>Mouse Muc15 (0 mm/0 mm, 133 bp amplicon)</b><br>PDF p.21 中声称靶向小鼠 Muc1 (NM_013605.2) 的引物对实际 100% 匹配小鼠 Muc15（133 bp），对 Muc1 错配 9/9 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A11</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC11445549</b><br><span class="muted">10.1038/s44318-024-00201-6</span></td>
+              <td>2024<br><i>The EMBO Journal</i></td>
+              <td>Xiuying Zhong; Ping Gao<br><span class="muted">South China University of Technology</span></td>
+              <td><b>EPCAM (Homo)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">SAME_STRAND_IDENTICAL_FR</span></td>
+              <td class="seq-col"><code>F: ATAACCTGCTCTGAGCGAGTG</code><br><code>R: ATAACCTGCTCTGAGCGAGTG</code></td>
+              <td><b>Human EPCAM (plus:695; IDENTICAL F &amp; R on same plus strand — cannot amplify!)</b><br>引物表中 Homo EPCAM 的正向与反向引物完全相同（均为 ATAACCTGCTCTGAGCGAGTG，同位于正链 695 位），PCR 物理上无法扩增。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A12</span></td>
+              <td><code>C17a_HuafengZhang_PingGao_USTC</code></td>
+              <td><b>PMC13400630</b><br><span class="muted">10.1038/s44319-026-00829-x</span></td>
+              <td>2026<br><i>EMBO Reports</i></td>
+              <td>Jin Li; Ping Gao; Tong Zhang<br><span class="muted">260463.50000 0001 2182 8825Department of Pathology and Institute of Mo</span></td>
+              <td><b>MVK (Homo)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CCTTTCGGAAGGACATGATCC</code><br><code>R: TCTCCGTGTGTCACTCACCA</code></td>
+              <td><b>Human PMVK (phosphomevalonate kinase; 0 mm/0 mm, 122 bp amplicon)</b><br>胆固醇/甲羟戊酸通路引物表中声称靶向人类甲羟戊酸激酶 MVK 的正/反向引物实际 100% 匹配下游独立基因人类磷酸甲羟戊酸激酶 PMVK（122 bp），对 MVK 错配 7/5 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A13</span></td>
+              <td><code>C21_ZhiZhang_USTC_32025017</code></td>
+              <td><b>PMC9337222</b><br><span class="muted">10.3389/fncel.2022.898346</span></td>
+              <td>2022<br><i>Frontiers in Cellular Neuroscience</i></td>
+              <td>Zhi Zhang; Yan Jin<br><span class="muted">The First Affiliated Hospital of USTC</span></td>
+              <td><b>IL6</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: GCCAACATTTTATTTCCGGGA</code><br><code>R: CCACTGAGCATATTTCTCGGG</code></td>
+              <td><b>Mouse Agtr2 (angiotensin II receptor type 2; 0 mm/0 mm, 94 bp amplicon)</b><br>Methods 声称检测小鼠炎症因子 IL6 的正/反向引物实际 100% 靶向血管紧张素 II 2 型受体小鼠 Agtr2（94 bp），对小鼠 Il6 错配 8/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-A14</span></td>
+              <td><code>C25b_JianZheng_DongxinLin_SYSUCC_82325037</code></td>
+              <td><b>PMC13601520</b><br><span class="muted">10.1038/s41467-026-76940-3</span></td>
+              <td>2026<br><i>Nature Communications</i></td>
+              <td>Dongxin Lin; Chen Wu<br><span class="muted">National Cancer Center/National Clinical Research Center/Cancer Hospit</span></td>
+              <td><b>CDKN1A (p21)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: AGGTCTGAGGAGCAGCTTCA</code><br><code>R: CAAATACCCTCAGGGGAACAGG</code></td>
+              <td><b>Human CTNNB1 (beta-catenin; 0 mm/0 mm, 100 bp; exact copy-paste of CTNNB1 R95-R96!)</b><br>2026 年 Nature Communications 附表 Supplementary Data 3 中，CDKN1A (p21) qRT-PCR 引物对整组完全复制粘贴自同表 R95-R96 行的 CTNNB1 (β-catenin，100 bp)，对 CDKN1A 错配 6/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-S01</span></td>
+              <td><code>C10b_WenLiu_XMU_82125028</code></td>
+              <td><b>PMC8007824</b><br><span class="muted">10.1038/s41467-021-21963-1</span></td>
+              <td>2021<br><i>Nature Communications</i></td>
+              <td>Wen Liu<br><span class="muted">Xiamen University</span></td>
+              <td><b>hPRMT9 (type II PRMT)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: GAAACCGGATACACAGTGGC</code><br><code>R: TTCCACCATTCTGTCCTCCC</code></td>
+              <td><b>Human FBXO11 (0 mm/0 mm, 171 bp amplicon — E3 ubiquitin ligase formerly misnamed PRMT9 in 2006!)</b><br>2021 Nature Communications 正文明确检验 II 型精氨酸甲基转移酶 PRMT9 在 PRMT7 敲低后的 mRNA 水平，但附表 Supplementary Data 11 中 hPRMT9 引物对实际 100% 匹配 F-box 泛素连接酶 Human FBXO11（171 bp，系 2006 年早已被纠错的历史误命名），对真正人类 PRMT9 (4q31) 错配 7/7 bp。</td>
+            </tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>三、Target B 新增 438 篇未标记杰青论文确认硬性 L1 错误（12 篇，13 组试剂，25 条序列）</h2>
+    <table><thead><tr><th>编号</th><th>资助号</th><th>PMCID / DOI</th><th>年份 / 期刊</th><th>通讯作者 / 单位</th><th>声称靶标</th><th>错误类型</th><th>序列（5'→3'）</th><th>实际靶标与复核证据</th></tr></thead><tbody><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B01</span></td>
+              <td><code>81925010</code></td>
+              <td><b>PMC10019680</b><br><span class="muted">10.1371/journal.pbio.3002033</span></td>
+              <td>2023<br><i>PLOS Biology</i></td>
+              <td>Lige Leng; Jie Zhang<br><span class="muted">Xiamen University</span></td>
+              <td><b>Menin (Men1 — headline paper gene!)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: TGCCATGCGGCTCTCTGATG</code><br><code>R: CTTGACGGAGGCCGTTGGGTT</code></td>
+              <td><b>Mouse Hk1 (hexokinase 1; 0 mm/0 mm, 106 bp amplicon)</b><br>论文标题核心基因 Menin (Men1) 在 Table 2 中给出的小鼠 qPCR 引物对实际 100% 靶向己糖激酶小鼠 Hk1（106 bp），对 Men1 错配 7/7 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B02</span></td>
+              <td><code>81925010</code></td>
+              <td><b>PMC12602357</b><br><span class="muted">10.1038/s41380-025-03217-4</span></td>
+              <td>2025<br><i>Molecular Psychiatry</i></td>
+              <td>Li Zhong; Li-Hua Zhang; Jie Zhang<br><span class="muted">Xiamen University</span></td>
+              <td><b>parvalbumin (Pvalb — headline paper gene!)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>s: GCTGGATGCTTTGCTGAAAGA</code></td>
+              <td><b>Mouse Calb1 (Calbindin-1; 100.0% 21/21, 0 mm, plus:765)</b><br>2025 Molecular Psychiatry 论文声称用于海马下托敲低核心基因 parvalbumin (Pvalb) 的 AAV-shRNA 序列实际 100% (21/21) 精准靶向另一钙结合蛋白小鼠 Calb1（钙结合蛋白-1），对 Pvalb 有 8 处错配。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B03</span></td>
+              <td><code>81925020</code></td>
+              <td><b>PMC10585108</b><br><span class="muted">10.3389/fncel.2023.1275771</span></td>
+              <td>2023<br><i>Frontiers in Cellular Neuroscience</i></td>
+              <td>Jiajia Yang<br><span class="muted">Tianjin University</span></td>
+              <td><b>Epha6</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: TCAAGCAGGTCAGAAAGCAGGAG</code><br><code>R: GAGCAAGCCAGGGAAAGCAAAC</code></td>
+              <td><b>Mouse Hfe (homeostatic iron regulator; F 0 mm / R 2 mm, 80 bp amplicon)</b><br>RT-qPCR 引物表中声称靶向海马差异基因 Epha6 的引物对实际匹配小鼠铁稳态基因 Hfe（F 0 mm / R 2 mm，80 bp），对小鼠及大鼠 Epha6 均存在 8/8 bp 错配。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B04</span></td>
+              <td><code>81925031</code></td>
+              <td><b>PMC10935813</b><br><span class="muted">10.1186/s13195-024-01423-w</span></td>
+              <td>2024<br><i>Alzheimer&#x27;s Research &amp; Therapy</i></td>
+              <td>Lin Cao; Jinping Cheng; Yamei Tang<br><span class="muted">Sun Yat-Sen Memorial Hospital</span></td>
+              <td><b>CXCL1</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CTACTAGGAGCTGCGACACG</code><br><code>R: AAGCCACTGGGATTCGTGAG</code></td>
+              <td><b>Mouse Cx3cl1 (fractalkine; 0 mm/0 mm, 198 bp amplicon)</b><br>ESM 附表中声称检测小鼠趋化因子 CXCL1 的正/反向引物实际 100% 匹配另一趋化因子家族基因小鼠 Cx3cl1（198 bp），对 Cxcl1 错配 8/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B05</span></td>
+              <td><code>81925031</code></td>
+              <td><b>PMC10935813</b><br><span class="muted">10.1186/s13195-024-01423-w</span></td>
+              <td>2024<br><i>Alzheimer&#x27;s Research &amp; Therapy</i></td>
+              <td>Lin Cao; Jinping Cheng; Yamei Tang<br><span class="muted">Sun Yat-Sen Memorial Hospital</span></td>
+              <td><b>Integrin a5 (Itga5)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: CCGTGGACTTCTTCGAGCC</code><br><code>R: CTGTTGAATCAAACTCAATGGGC</code></td>
+              <td><b>Mouse Itgav (integrin alpha-V; 0 mm/0 mm, 162 bp amplicon)</b><br>ESM 附表中声称检测小鼠整合素 α5 (Integrin a5 / Itga5) 的引物对实际 100% 匹配整合素 αV 基因小鼠 Itgav（162 bp），对 Itga5 错配 5/9 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B06</span></td>
+              <td><code>82025034</code></td>
+              <td><b>PMC11252459</b><br><span class="muted">10.1016/j.apsb.2024.03.030</span></td>
+              <td>2024<br><i>Acta Pharmaceutica Sinica. B</i></td>
+              <td>Huichang Bi<br><span class="muted">aNMPA Key Laboratory for Research and Evaluation of Drug Met</span></td>
+              <td><b>Rhoa</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: ATGGAGCCGGACAGAAAAGC</code><br><code>R: TGGGAGGTGTCAACATCTTCTT</code></td>
+              <td><b>Mouse Ctnnb1 (beta-catenin; 0 mm/0 mm, 193 bp amplicon)</b><br>补充材料引物表中声称检测小鼠 Rhoa 的正/反向引物实际 100% 匹配小鼠 β-catenin (Ctnnb1)，对 Rhoa 错配 6/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B07</span></td>
+              <td><code>81925027</code></td>
+              <td><b>PMC11411996</b><br><span class="muted">10.1186/s12951-024-02823-8</span></td>
+              <td>2024<br><i>Journal of Nanobiotechnology</i></td>
+              <td>Bin Li; Ling Liu; Huilin Yang<br><span class="muted">0001 0198 0694Medical 3D Printing Center</span></td>
+              <td><b>Spp1 (Osteopontin)</b><br><span class="muted">Rat</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: GCGGTTCACTTTGAGGACAC</code><br><code>R: TATGAGGCGGGGATAGTCTTT</code></td>
+              <td><b>Rat Mmp13 (NM_133530.1:1166..1273, 100.0% 0 mm/0 mm, 108 bp amplicon)</b><br>2024 J Nanobiotechnol（苏州大学骨科研究所李斌 81925027，继 Wave-1 PMC10189809 后第 2 篇）引物表中声称检测大鼠成骨标志物 Spp1 (OPN) 的引物对实际 100% 匹配大鼠基质金属蛋白酶 Mmp13 (NM_133530.1，108 bp)，对大鼠 Spp1 错配 7/9 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B08</span></td>
+              <td><code>82025033</code></td>
+              <td><b>PMC12665102</b><br><span class="muted">10.7150/thno.114179</span></td>
+              <td>2026<br><i>Theranostics</i></td>
+              <td>Honghong Yao<br><span class="muted">Southeast University</span></td>
+              <td><b>Scmh1 (linear host gene)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: ATGGTAGCTGGGATGTTAGGG</code><br><code>R: TGAGCTTTCTGATGTTTCTGCTT</code></td>
+              <td><b>Mouse Mecp2 (0 mm/0 mm, 204 bp amplicon)</b><br>2026 Theranostics 论文中紧邻合法 circSCMH1 引物列出的宿主线性基因小鼠 Scmh1 引物对，实际 100% 匹配另一独立基因小鼠 Mecp2（204 bp），对 Scmh1 错配 7/7 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B09</span></td>
+              <td><code>81625006</code></td>
+              <td><b>PMC9940402</b><br><span class="muted">10.1186/s13578-023-00983-y</span></td>
+              <td>2023<br><i>Cell &amp; Bioscience</i></td>
+              <td>Wei Chen; Ying Shen; Jian-She Wei<br><span class="muted">Zhejiang University</span></td>
+              <td><b>GAPDH</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: TGTTACCAACTGGGACGACA</code><br><code>R: AAGGAAGGCTGGAAAAGAGC</code></td>
+              <td><b>Mouse Actb (beta-actin; 0 mm/0 mm, 573 bp amplicon)</b><br>Methods 声称内参为小鼠 GAPDH 的正/反向引物实际 100% 靶向 β-肌动蛋白小鼠 Actb（573 bp），对 Gapdh 错配 6/8 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B10</span></td>
+              <td><code>81925004</code></td>
+              <td><b>PMC12018106</b><br><span class="muted">10.1016/j.jcmgh.2025.101486</span></td>
+              <td>2025<br><i>Cellular and Molecular Gastroenterology and Hepatology</i></td>
+              <td>Zhuofeng Lin; Fan Wu<br><span class="muted">Wenzhou Medical University</span></td>
+              <td><b>MCP-1 (Ccl2)</b><br><span class="muted">Mouse</span></td>
+              <td><span class="badge badge-cat">SAME_STRAND_IDENTICAL_FR_AND_WRONG_GENE</span></td>
+              <td class="seq-col"><code>F: GAATCTGGAACATTCTGTGCTGTCC</code><br><code>R: GAATCTGGAACATTCTGTGCTGTCC</code></td>
+              <td><b>Mouse Nos2 (copy-paste of INOS-R on next row into BOTH MCP-1 F &amp; R; 11 mm vs Mouse Ccl2!)</b><br>引物表中 MCP-1 (Ccl2) 的正向与反向引物完全相同，且均为下一行 INOS (Nos2) 反向引物的直接复制粘贴，对小鼠 Ccl2 错配达 11 bp 且同链无法扩增。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B11</span></td>
+              <td><code>82125006</code></td>
+              <td><b>PMC11234428</b><br><span class="muted">10.1002/advs.202308786</span></td>
+              <td>2024<br><i>Advanced Science</i></td>
+              <td>Bin Shao; Quan Yuan<br><span class="muted">State Key Laboratory of Oral Diseases &amp; National Center for Stomatolog</span></td>
+              <td><b>human TNFAIP3-siRNA-1</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">SPECIES_MISMATCH</span></td>
+              <td class="seq-col"><code>s: CAAAGCACTTATTGACAGA</code><br><code>s: AGAGACATGCCTCGAACT</code><br><code>s: GCACCTAAGCCAACGAGT</code></td>
+              <td><b>Mouse Tnfaip3 (100.0% 19/19, 0 mm; all 3 &#x27;human TNFAIP3&#x27; siRNAs are 100% Mouse!)</b><br>Methods 中明确标注为 human TNFAIP3-siRNA-1/-2/-3 的全部 3 条 siRNA（与单独列出的 mouse METTL3-siRNA 并列），实际全部 100% (0 mm) 靶向小鼠 Tnfaip3，对人类 TNFAIP3 分别错配 3/3/7 bp。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B12</span></td>
+              <td><code>82125006</code></td>
+              <td><b>PMC11653653</b><br><span class="muted">10.1002/advs.202407346</span></td>
+              <td>2024<br><i>Advanced Science</i></td>
+              <td>Yuan Wang; Qi Yin; Quan Yuan<br><span class="muted">State Key Laboratory of Oral Diseases &amp; National Center for Stomatolog</span></td>
+              <td><b>mouse Glut1 (Slc2a1)</b><br><span class="muted">Mouse (BM neutrophils)</span></td>
+              <td><span class="badge badge-cat">SPECIES_MISMATCH</span></td>
+              <td class="seq-col"><code>s: GGAATTCAATGCTGATGATGA</code></td>
+              <td><b>Human SLC2A1 (100.0% 21/21, 0 mm)</b><br>Methods 明确声称针对小鼠骨髓中性粒细胞设计的 mouse Glut1 (Slc2a1) siRNA，实际 100% (21/21) 匹配人类 SLC2A1，对小鼠 Slc2a1 在关键种子区第 5 与第 8 位存在 2 处错配。</td>
+            </tr><tr>
+              <td><span class="badge badge-l1">SEQ-W3-B13</span></td>
+              <td><code>31525016</code></td>
+              <td><b>PMC9969015</b><br><span class="muted">10.1038/s41392-023-01348-0</span></td>
+              <td>2023<br><i>Signal Transduction and Targeted Therapy</i></td>
+              <td>Shibo Jiang; Jianfeng Chen<br><span class="muted">Hangzhou Institute for Advanced Study</span></td>
+              <td><b>GAPDH (Human T-cell assay)</b><br><span class="muted">Human</span></td>
+              <td><span class="badge badge-cat">SPECIES_MISMATCH</span></td>
+              <td class="seq-col"><code>F: CCTGTTGCTGTAGCCGTATTCA</code><br><code>R: CCAGGTTGTCTCCTGCGACTT</code></td>
+              <td><b>Mouse Gapdh (100.0% 22/22, 0 mm; paired with Human TNF &amp; Human IFNG in same Human T-cell assay!)</b><br>ESM 附表人源 T 细胞 RT-qPCR 引物段落（紧接其下方的 TNF 与 IFNG 均为 100% 人类引物）中列出的内参 GAPDH-F/R 实际为 100% 小鼠 Gapdh 引物（对人类 GAPDH 无有效扩增）。</td>
+            </tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>四、确认未披露的 ICLAC v14 Table 1 误鉴定细胞系使用（18 篇 / 25 例）</h2>
+    <table><thead><tr><th>队列 / 实验室</th><th>PMCID / DOI</th><th>年份 / 期刊</th><th>资助号</th><th>通讯作者 / 单位</th><th>细胞系</th><th>ICLAC 编号</th><th>实际污染源</th><th>核查证据摘要</th></tr></thead><tbody><tr>
+      <td><code>C10b_WenLiu_XMU_82125028</code></td>
+      <td><b>PMC10924007</b><br><span class="muted">10.1007/s00018-024-05172-9</span></td>
+      <td>2024<br><i>Cellular and Molecular Life Sciences: CMLS</i></td>
+      <td><code>—</code></td>
+      <td>Chun Chen; Wen Liu; Bin Zheng<br><span class="muted">Fujian Medical University Union Hospital</span></td>
+      <td><span class="badge badge-l2">EC9706</span> (<code>EC9706</code>)</td>
+      <td><code>ICLAC-00633</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C10b 刘文通讯 2024 CMLS：食管鳞癌实验未披露使用 ICLAC Table 1 误鉴定细胞系 EC9706（ICLAC-00633，实为 HeLa）。</td>
+    </tr><tr>
+      <td><code>C10b_WenLiu_XMU_82125028</code></td>
+      <td><b>PMC10908791</b><br><span class="muted">10.1038/s41420-024-01881-z</span></td>
+      <td>2024<br><i>Cell Death Discovery</i></td>
+      <td><code>82125028</code></td>
+      <td>Chun Chen; Wen Liu; Bin Zheng<br><span class="muted">Fujian Medical University Union Hospital</span></td>
+      <td><span class="badge badge-l2">EC9706</span> (<code>EC9706</code>)</td>
+      <td><code>ICLAC-00633</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C10b 刘文通讯（82125028）2024 Cell Death Discov：核心食管癌实验未披露使用 ICLAC Table 1 误鉴定细胞系 EC9706（ICLAC-00633，实为 HeLa，全文出现 26 次）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC10394149</b><br><span class="muted">10.1111/cas.15852</span></td>
+      <td>2023<br><i>Cancer Science</i></td>
+      <td><code>—</code></td>
+      <td>Min Yan; Quentin Liu<br><span class="muted">Sun Yat‐sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">HONE-1</span> (<code>HONE1</code>)</td>
+      <td><code>ICLAC-00496</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2023 Cancer Sci：同篇鼻咽癌论文同时未披露使用 4 种 ICLAC Table 1 HeLa 污染株之一 HONE1（ICLAC-00496，20 次）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC10394149</b><br><span class="muted">10.1111/cas.15852</span></td>
+      <td>2023<br><i>Cancer Science</i></td>
+      <td><code>—</code></td>
+      <td>Min Yan; Quentin Liu<br><span class="muted">Sun Yat‐sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">CNE-2</span> (<code>CNE2</code>)</td>
+      <td><code>ICLAC-00474</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2023 Cancer Sci：同篇鼻咽癌论文同时未披露使用 4 种 ICLAC Table 1 HeLa 污染株之一 CNE2（ICLAC-00474，15 次）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC10394149</b><br><span class="muted">10.1111/cas.15852</span></td>
+      <td>2023<br><i>Cancer Science</i></td>
+      <td><code>—</code></td>
+      <td>Min Yan; Quentin Liu<br><span class="muted">Sun Yat‐sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">SUNE1</span> (<code>SUNE1</code>)</td>
+      <td><code>ICLAC-00595</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2023 Cancer Sci：同篇鼻咽癌论文同时未披露使用 4 种 ICLAC Table 1 HeLa 污染株之一 SUNE1（ICLAC-00595）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC10394149</b><br><span class="muted">10.1111/cas.15852</span></td>
+      <td>2023<br><i>Cancer Science</i></td>
+      <td><code>—</code></td>
+      <td>Min Yan; Quentin Liu<br><span class="muted">Sun Yat‐sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">CNE-1</span> (<code>CNE1</code>)</td>
+      <td><code>ICLAC-00473</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2023 Cancer Sci：同篇鼻咽癌论文同时未披露使用 4 种 ICLAC Table 1 HeLa 污染株之一 CNE1（ICLAC-00473）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC8655181</b><br><span class="muted">10.1002/advs.202100759</span></td>
+      <td>2021<br><i>Advanced Science</i></td>
+      <td><code>—</code></td>
+      <td>Ping Lan; Jing Tan; Xiaojian Wu<br><span class="muted">Department of Colorectal Surgery The Sixth Affiliated Hospital Sun Yat</span></td>
+      <td><span class="badge badge-l2">WiDr</span> (<code>WiDr</code>)</td>
+      <td><code>ICLAC-00103</code></td>
+      <td><b>HT-29 (Human)</b></td>
+      <td>C11 范新娟合作 2021 Adv Sci：结直肠癌实验未披露使用 ICLAC Table 1 误鉴定细胞系 WiDr（ICLAC-00103，实为 HT-29，9 次）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC8418605</b><br><span class="muted">10.1038/s41392-021-00702-4</span></td>
+      <td>2021<br><i>Signal Transduction and Targeted Therapy</i></td>
+      <td><code>—</code></td>
+      <td>Jinsong Yan; Yixin Zeng; Mingyuan Chen; Quentin Liu<br><span class="muted">Sun Yat-sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">CNE-1</span> (<code>CNE1</code>)</td>
+      <td><code>ICLAC-00473</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2021 STTT：鼻咽癌核心实验未披露使用 ICLAC Table 1 HeLa 污染株 CNE1（ICLAC-00473，全文出现 146 次）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC8418605</b><br><span class="muted">10.1038/s41392-021-00702-4</span></td>
+      <td>2021<br><i>Signal Transduction and Targeted Therapy</i></td>
+      <td><code>—</code></td>
+      <td>Jinsong Yan; Yixin Zeng; Mingyuan Chen; Quentin Liu<br><span class="muted">Sun Yat-sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">CNE-2</span> (<code>CNE2</code>)</td>
+      <td><code>ICLAC-00474</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2021 STTT：同篇论文未披露使用 ICLAC Table 1 HeLa 污染株 CNE2（ICLAC-00474，17 次）。</td>
+    </tr><tr>
+      <td><code>C11_XiangBoWan_XinJuanFan_SYSU6th_82225040</code></td>
+      <td><b>PMC8418605</b><br><span class="muted">10.1038/s41392-021-00702-4</span></td>
+      <td>2021<br><i>Signal Transduction and Targeted Therapy</i></td>
+      <td><code>—</code></td>
+      <td>Jinsong Yan; Yixin Zeng; Mingyuan Chen; Quentin Liu<br><span class="muted">Sun Yat-sen University Cancer Center</span></td>
+      <td><span class="badge badge-l2">HONE-1</span> (<code>HONE1</code>)</td>
+      <td><code>ICLAC-00496</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C11 万相波合作 2021 STTT：同篇论文未披露使用 ICLAC Table 1 HeLa 污染株 HONE1（ICLAC-00496）。</td>
+    </tr><tr>
+      <td><code>C16_ChanghuaZhang_DongYin_SYSU7th</code></td>
+      <td><b>PMC11254748</b><br><span class="muted">10.1038/s41586-024-07620-9</span></td>
+      <td>2024<br><i>Nature</i></td>
+      <td><code>—</code></td>
+      <td>Yulong He; Axel Behrens; Dong Yin; Changhua Zhang<br><span class="muted">The Seventh Affiliated Hospital of Sun Yat-sen University</span></td>
+      <td><span class="badge badge-l2">MGC-803</span> (<code>MGC803</code>)</td>
+      <td><code>ICLAC-00588</code></td>
+      <td><b>Hybrid, HeLa / unknown (Human)</b></td>
+      <td>C16 张常华/尹东 2024 Nature (s41586-024-07620-9)：在核心顺铂耐药实验（MGC803-P/MGC803-R，全文出现 28 次）中未披露使用 ICLAC Table 1 误鉴定胃癌细胞系 MGC-803（ICLAC-00588，实为 HeLa 杂交株，无已知真品株）。</td>
+    </tr><tr>
+      <td><code>C16_ChanghuaZhang_DongYin_SYSU7th</code></td>
+      <td><b>PMC12436397</b><br><span class="muted">10.3389/fonc.2025.1527253</span></td>
+      <td>2025<br><i>Frontiers in Oncology</i></td>
+      <td><code>—</code></td>
+      <td>Guangyao Liu; Songcheng Yin; Changhua Zhang<br><span class="muted">The Seventh Affiliated Hospital of Sun Yat-sen University</span></td>
+      <td><span class="badge badge-l2">MKN28</span> (<code>MKN-28</code>)</td>
+      <td><code>ICLAC-00328</code></td>
+      <td><b>MKN74 (Human)</b></td>
+      <td>C16 张常华 2025 Front Oncol：未披露使用 ICLAC Table 1 误鉴定胃癌细胞系 MKN-28（ICLAC-00328，实为 MKN74，全文出现 14 次）。</td>
+    </tr><tr>
+      <td><code>C16_ChanghuaZhang_DongYin_SYSU7th</code></td>
+      <td><b>PMC12215898</b><br><span class="muted">10.1038/s41598-025-01472-7</span></td>
+      <td>2025<br><i>Scientific Reports</i></td>
+      <td><code>—</code></td>
+      <td>Changhua Zhang; Jingyao Chen; Liang Gu<br><span class="muted">The Seventh Affiliated Hospital of Sun Yat-Sen University</span></td>
+      <td><span class="badge badge-l2">MGC-803</span> (<code>MGC-803</code>)</td>
+      <td><code>ICLAC-00588</code></td>
+      <td><b>Hybrid, HeLa / unknown (Human)</b></td>
+      <td>C16 张常华 2025 Sci Rep：同篇论文同时未披露使用 3 种 ICLAC Table 1 误鉴定胃癌细胞系之一 MGC-803（ICLAC-00588，实为 HeLa 杂交株）。</td>
+    </tr><tr>
+      <td><code>C16_ChanghuaZhang_DongYin_SYSU7th</code></td>
+      <td><b>PMC12215898</b><br><span class="muted">10.1038/s41598-025-01472-7</span></td>
+      <td>2025<br><i>Scientific Reports</i></td>
+      <td><code>—</code></td>
+      <td>Changhua Zhang; Jingyao Chen; Liang Gu<br><span class="muted">The Seventh Affiliated Hospital of Sun Yat-Sen University</span></td>
+      <td><span class="badge badge-l2">MKN28</span> (<code>MKN-28</code>)</td>
+      <td><code>ICLAC-00328</code></td>
+      <td><b>MKN74 (Human)</b></td>
+      <td>C16 张常华 2025 Sci Rep：同篇论文同时未披露使用 3 种 ICLAC Table 1 误鉴定胃癌细胞系之一 MKN-28（ICLAC-00328，实为 MKN74）。</td>
+    </tr><tr>
+      <td><code>C16_ChanghuaZhang_DongYin_SYSU7th</code></td>
+      <td><b>PMC12215898</b><br><span class="muted">10.1038/s41598-025-01472-7</span></td>
+      <td>2025<br><i>Scientific Reports</i></td>
+      <td><code>—</code></td>
+      <td>Changhua Zhang; Jingyao Chen; Liang Gu<br><span class="muted">The Seventh Affiliated Hospital of Sun Yat-Sen University</span></td>
+      <td><span class="badge badge-l2">SGC-7901</span> (<code>SGC-7901</code>)</td>
+      <td><code>ICLAC-00577</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>C16 张常华 2025 Sci Rep：同篇论文同时未披露使用 3 种 ICLAC Table 1 误鉴定胃癌细胞系之一 SGC-7901（ICLAC-00577，实为 HeLa）。</td>
+    </tr><tr>
+      <td><code>C20_BoZhong_DandanLin_WHU_82425027</code></td>
+      <td><b>PMC12047801</b><br><span class="muted">10.1371/journal.ppat.1013052</span></td>
+      <td>2025<br><i>PLOS Pathogens</i></td>
+      <td><code>—</code></td>
+      <td>Junjie Zhang<br><span class="muted">State Key Laboratory of Oral &amp; Maxillofacial Reconstruction </span></td>
+      <td><span class="badge badge-l2">SLK</span> (<code>SLK</code>)</td>
+      <td><code>ICLAC-00477</code></td>
+      <td><b>Caki-1 (Human)</b></td>
+      <td>C20 钟波合作 2025 PLOS Pathog：KSHV 裂解复制实验使用 SLK / SLK.iBAC（29 次），未披露该株在 ICLAC Table 1（ICLAC-00477）已被证实为肾癌细胞 Caki-1 而非卡波西肉瘤内皮细胞。</td>
+    </tr><tr>
+      <td><code>C20_BoZhong_DandanLin_WHU_82425027</code></td>
+      <td><b>PMC10810452</b><br><span class="muted">10.1371/journal.ppat.1011943</span></td>
+      <td>2024<br><i>PLOS Pathogens</i></td>
+      <td><code>—</code></td>
+      <td>Junjie Zhang<br><span class="muted">State Key Laboratory of Oral &amp; Maxillofacial Reconstruction </span></td>
+      <td><span class="badge badge-l2">SLK</span> (<code>SLK</code>)</td>
+      <td><code>ICLAC-00477</code></td>
+      <td><b>Caki-1 (Human)</b></td>
+      <td>C20 钟波/林丹丹合作 2024 PLOS Pathog：KSHV 实验使用 SLK / SLK.iBAC（54 次），未披露其 ICLAC Table 1（ICLAC-00477）实际为 Caki-1 肾癌细胞系。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC10658496</b><br><span class="muted">10.1002/btm2.10482</span></td>
+      <td>2023<br><i>Bioengineering &amp; Translational Medicine</i></td>
+      <td><code>81925019</code></td>
+      <td>Chao Liu; Gang Liu<br><span class="muted">Xiamen University</span></td>
+      <td><span class="badge badge-l2">L-02</span> (<code>L02</code>)</td>
+      <td><code>ICLAC-00575</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>厦门大学刘刚（81925019）2023 Bioeng Transl Med：未披露将 ICLAC Table 1 HeLa 污染株 L02（ICLAC-00575）用作健康正常肝细胞对照（同团队 4 篇之一）。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC9164554</b><br><span class="muted">10.1186/s12951-022-01467-w</span></td>
+      <td>2022<br><i>Journal of Nanobiotechnology</i></td>
+      <td><code>81925019</code></td>
+      <td>Yang Zhang; Jingdong Li; Jie Tian; Gang Liu<br><span class="muted">Center for Molecular Imaging and Translational Medicine</span></td>
+      <td><span class="badge badge-l2">L-02</span> (<code>LO2</code>)</td>
+      <td><code>ICLAC-00575</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>厦门大学刘刚（81925019）2022 J Nanobiotechnol：未披露使用 ICLAC Table 1 HeLa 污染株 LO2（ICLAC-00575，同团队 4 篇之一）。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC9081524</b><br><span class="muted">10.3389/fbioe.2022.890668</span></td>
+      <td>2022<br><i>Frontiers in Bioengineering and Biotechnology</i></td>
+      <td><code>81925019</code></td>
+      <td>Xin Pang; Jingliang Cheng; Gang Liu<br><span class="muted">The First Affiliated Hospital of Zhengzhou University</span></td>
+      <td><span class="badge badge-l2">L-02</span> (<code>LO2</code>)</td>
+      <td><code>ICLAC-00575</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>厦门大学刘刚（81925019）2022 Front Bioeng Biotechnol：未披露将购自中科院细胞库的 LO2（ICLAC-00575，HeLa）作为正常肝细胞培养（同团队 4 篇之一）。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC8710033</b><br><span class="muted">10.1186/s12951-021-01189-5</span></td>
+      <td>2021<br><i>Journal of Nanobiotechnology</i></td>
+      <td><code>81925019</code></td>
+      <td>Chao Liu; Zhongning Lin; Gang Liu<br><span class="muted">Diagnostics &amp; Center for Molecular Imaging and Translational Medicine</span></td>
+      <td><span class="badge badge-l2">L-02</span> (<code>LO2</code>)</td>
+      <td><code>ICLAC-00575</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>厦门大学刘刚（81925019）2021 J Nanobiotechnol：未披露将 LO2（ICLAC-00575，HeLa）作为正常人肝细胞对照（同团队 4 篇之一）。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC10667830</b><br><span class="muted">10.1002/advs.202303615</span></td>
+      <td>2023<br><i>Advanced Science</i></td>
+      <td><code>81925025</code></td>
+      <td>Yan‐Peng Xu; Cheng‐Feng Qin<br><span class="muted">Academy of Military Medical Sciences</span></td>
+      <td><span class="badge badge-l2">HEp-2</span> (<code>Hep2</code>)</td>
+      <td><code>ICLAC-00007</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>军事医学研究院秦成峰（81925025）2023 Adv Sci：体外培养使用 ICLAC Table 1 HeLa 污染株 Hep2（ICLAC-00007），未披露 HeLa 污染事实。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC12455995</b><br><span class="muted">10.1128/jvi.00903-25</span></td>
+      <td>2025<br><i>Journal of Virology</i></td>
+      <td><code>82025001</code></td>
+      <td>Enmei Liu; Jincun Zhao; Yuanyuan Li; Jing Jin<br><span class="muted">Patronus Biotech Co. Ltd., Guangzhou, China</span></td>
+      <td><span class="badge badge-l2">HEp-2</span> (<code>HEp-2</code>)</td>
+      <td><code>ICLAC-00007</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>2025 J Virol（82025001，赵金存等）：使用 ATCC CCL-23 HEp-2 开展病毒实验，未披露其为 ICLAC Table 1 HeLa 污染株（ICLAC-00007）。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC9636268</b><br><span class="muted">10.1038/s41467-022-34357-8</span></td>
+      <td>2022<br><i>Nature Communications</i></td>
+      <td><code>82025032</code></td>
+      <td>Gang Wei; Yong Gan<br><span class="muted">Shanghai Institute of Materia Medica</span></td>
+      <td><span class="badge badge-l2">L-02</span> (<code>LO2</code>)</td>
+      <td><code>ICLAC-00575</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>中科院上海药物所甘勇（82025032）2022 Nature Communications：核心肝靶向递送实验（20 次提及）未披露使用 ICLAC Table 1 HeLa 污染株 LO2（ICLAC-00575，同团队 2 篇之一）。</td>
+    </tr><tr>
+      <td><code>TargetB_Jieqing400</code></td>
+      <td><b>PMC8888792</b><br><span class="muted">10.1002/jev2.12198</span></td>
+      <td>2022<br><i>Journal of Extracellular Vesicles</i></td>
+      <td><code>82025032</code></td>
+      <td>Xinxin Zhang; Yong Gan<br><span class="muted">Shanghai Institute of Materia Medica</span></td>
+      <td><span class="badge badge-l2">L-02</span> (<code>LO2</code>)</td>
+      <td><code>ICLAC-00575</code></td>
+      <td><b>HeLa (Human)</b></td>
+      <td>中科院上海药物所甘勇（82025032）2022 JEV：核心实验（22 次提及）未披露将 ICLAC Table 1 HeLa 污染株 LO2（ICLAC-00575）作为正常肝细胞系培养（同团队 2 篇之一）。</td>
+    </tr></tbody></table>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "audit_id": "RT-10",
+  "scope": "All 162 Nature Flagship Sub-Journal L1 papers in nature_flagships.json (plus reconciliation of v3 '163' vs master CSV '194')",
+  "total_audited": 162,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 123,
+    "QUALIFIED_L1_ALT_POSSIBLE": 28,
+    "NON_MAINLAND_LEAK": 8,
+    "ALREADY_CORRECTED_OR_EOC": 3
+  },
+  "rates": {
+    "strict_confirmed_priority_pct": 75.9,
+    "strict_confirmed_priority_wilson95": [
+      68.8,
+      81.9
+    ],
+    "qualified_or_downgraded_pct": 17.3,
+    "qualified_or_downgraded_wilson95": [
+      12.2,
+      23.8
+    ],
+    "already_corrected_pct": 1.9,
+    "non_mainland_leak_pct": 4.9,
+    "non_mainland_leak_wilson95": [
+      2.5,
+      9.4
+    ],
+    "strict_unaddressed_mainland_l1_pct": 93.2,
+    "excluded_from_clean_mainland_unaddressed_l1_count": 11,
+    "excluded_from_clean_mainland_unaddressed_l1_pct": 6.8
+  },
+  "v3_count_reconciliation": {
+    "v3_claim": 163,
+    "manifest_count": 162,
+    "difference_163_minus_162": "1 paper: 'Nature protocols' (10.1038/s41596-026-01433-y, lowercase 'p')",
+    "bug_in_v3_script": "build_grand_trends_report_v3.py line 109 used `r['journal'].startswith('Nature ') and r['journal'] != 'Nature Communications'`, which silently EXCLUDED 31 abbreviated 'Nat ...' flagship rows in live_unique_l1_papers_master.csv!",
+    "true_flagship_subjournal_count_in_master_csv": 194,
+    "breakdown": {
+      "nature_flagships_manifest": 162,
+      "nature_protocols_lowercase": 1,
+      "abbreviated_nat_star_rows_missed_by_v3": 31
+    }
+  },
+  "pubmed_live_audit": {
+    "pmids_queried": 156,
+    "pmids_retrieved": 156,
+    "retraction_count": 0,
+    "eoc_count": 0,
+    "erratum_notices_total": 31,
+    "unique_papers_with_erratum": 29,
+    "papers_with_erratum_still_marked_CLEAN_in_manifest": 19,
+    "non_mainland_zero_china_authors": [
+      "10.1038/s41590-020-0730-5",
+      "10.1038/s42255-020-00289-0"
+    ],
+    "non_mainland_no_china_corr_author": [
+      "10.1038/s41556-020-0485-0",
+      "10.1038/s41556-020-0562-4",
+      "10.1038/s41593-025-02117-8",
+      "10.1038/s42255-021-00357-z",
+      "10.1038/s43018-025-01093-z",
+      "10.1038/s43018-026-01174-7"
+    ],
+    "foreign_last_author_with_china_co_corr_retained": [
+      "10.1038/s41556-022-00872-5",
+      "10.1038/s41556-023-01170-4",
+      "10.1038/s41556-024-01496-7",
+      "10.1038/s41590-024-02042-1",
+      "10.1038/s42255-021-00421-8"
+    ]
+  },
+  "adv17_methodology_audit": {
+    "total_rows_in_adv17": 110,
+    "boilerplate_trap_check_rows": 90,
+    "zero_auto_anoms_rows": 24,
+    "zero_auto_anoms_still_stamped_PRIORITY": 21,
+    "zero_auto_anoms_in_manifest162": 16,
+    "rt10_recovered_auto_repro_of_16": 3,
+    "rt10_cell_verified_of_16": 1,
+    "still_zero_repro_both_scanners": 11,
+    "adv17_purged_notice_rows_confirmed_absent_from_manifest162": [
+      "10.1038/s43587-025-00994-z",
+      "10.1038/s41590-023-01734-4"
+    ]
+  },
+  "rt10_raw_ooxml_sweep": {
+    "targets_attempted": 39,
+    "targets_downloaded_and_parsed": 38,
+    "api_locked_unflagged_total": 11,
+    "api_locked_unflagged_auto_reproduced": 6,
+    "qualified_total": 12,
+    "qualified_downloaded": 11,
+    "qualified_auto_reproduced": 8
+  }
+}

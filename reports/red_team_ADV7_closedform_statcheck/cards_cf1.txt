@@ -1,0 +1,1022 @@
+====================================================================================================
+ID: CLOSED_FORM_TOP40#01 | DOI: 10.1016/j.eclinm.2023.102176 | PMID: 37662514 | PMCID: PMC10474371 | eClinicalMedicine (2023) | Tier=A Score=55.65
+XML: NCBI_EFETCH | Tables: 3 | Notices: []
+FLAGS: ['has_cv']
+CLAIM:
+  [method_M18_elite_aimed_firewall/verified_new_hits.csv] tier=L1 | modality=aimed_binary_ml_xml | detector=accuracy_outside_sens_spec | summary_zh_or_en=[Table 2/Radiomics model] Binary Acc=0.786 strictly outside [Sens,Spec]=[0.693, 0.717] by 0.0690 (even in CV table).
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Baseline characteristics of patients in the training, internal validation and external test sets.
+    FOOT: Data are n (%), unless otherwise indicated.HER2, human epidermal growth factor receptor-2; MRI, magnetic resonance imaging; ALN, axillary lymph node.
+    | Variables | Training set N = 519 | Internal validation set N = 129 | External test set 1 N = 296 | External test set 2 N = 44 |
+    | Median age (IQR)a | 51 (46–57) | 49 (44.5–56) | 52 (45–59) | 57 (48–62.75) |
+    | Tumour size |  |  |  |  |
+    | ≤2 cm | 326 (62.8) | 84 (65.1) | 183 (61.8) | 15 (34.1) |
+    | >2 cm | 193 (37.2) | 45 (34.9) | 113 (38.2) | 29 (65.9) |
+    | Menopausal status (%) |  |  |  |  |
+    | Premenopause | 242 (46.6) | 69 (53.5) | 159 (53.7) | 12 (27.3) |
+    | Postmenopause | 277 (53.4) | 60 (46.5) | 137 (46.3) | 32 (72.7) |
+    | Histological type (%) |  |  |  |  |
+    | Invasive ductal carcinoma | 486 (93.6) | 121 (93.8) | 265 (89.5) | 35 (79.5) |
+    | Invasive lobular carcinoma | 15 (2.9) | 5 (3.9) | 10 (3.4) | 2 (4.6) |
+    | Others | 18 (3.5) | 3 (2.3) | 21 (7.1) | 7 (15.9) |
+    | Histological grade (%) |  |  |  |  |
+    | I | 42 (8.1) | 15 (11.6) | 12 (4.1) | 7 (15.9) |
+    | II | 262 (50.5) | 62 (48.1) | 157 (53.0) | 31 (70.5) |
+    | III | 215 (41.4) | 52 (40.3) | 127 (42.9) | 6 (13.6) |
+    | Molecular subtype (%) |  |  |  |  |
+    | Luminal A | 93 (17.9) | 24 (18.6) | 59 (19.9) | 9 (20.5) |
+    | Luminal B | 307 (59.2) | 74 (57.4) | 180 (60.8) | 24 (54.5) |
+    | HER2 positive | 41 (7.9) | 10 (7.7) | 22 (7.4) | 10 (22.7) |
+    | Triple negative | 78 (15.0) | 21 (16.3) | 35 (11.8) | 1 (2.3) |
+    | BI-RADS category (%) |  |  |  |  |
+    | 4A | 10 (1.9) | 1 (0.8) | 24 (8.1) | 1 (2.3) |
+    | 4B | 68 (13.1) | 14 (10.8) | 26 (8.8) | 6 (13.6) |
+    | 4C | 205 (39.5) | 61 (47.3) | 124 (41.9) | 9 (20.5) |
+    | 5 | 236 (45.5) | 53 (41.1) | 122 (41.2) | 28 (63.6) |
+    | MRI-reported ALN status (%) |  |  |  |  |
+    | Negative | 433 (83.4) | 105 (81.4) | 151 (51) | 23 (52.3) |
+  TABLE: Table 2 | cap=Predictive performance of various approaches in the training, internal validation and external test sets for SLN and NSLN status.
+    FOOT: Note: Data in parentheses are the 95% confidence interval. All the results in the primary cohort were evaluated by five-fold cross-validation.SLN, sentinel lymph node; NSLN, non-SLN; AUC: area under the receiver operating characteristic curve.
+    |  | AUC | Accuracy (%) | Sensitivity (%) | Specificity (%) | P valuea |
+    | SLN |  |  |  |  |  |
+    | Training set (n = 519) |  |  |  |  |  |
+    | Clinical model | 0.669 (0.619–0.718) | 55.7 (55.6–55.8) | 76.4 (69.4–83.5) | 48.0 (43.0–53.1) | <0.0001 |
+    | Radiomics model | 0.753 (0.715–0.790) | 74.0 (72.7–75.3) | 75.0 (65.1–84.9) | 66.3 (60.1–72.5) | <0.0001 |
+    | CNN model | 0.986 (0.962–1.000) | 96.8 (92.6–100) | 96.7 (91.9–100) | 96.4 (91.1–100) | – |
+    | Internal validation set (n = 129) |  |  |  |  |  |
+    | Clinical model | 0.709 (0.612–0.807) | 60.5 (60.1–60.8) | 84.4 (71.8–97.0) | 52.6 (42.6–62.5) | 0.0031 |
+    | Radiomics model | 0.735 (0.727–0.742) | 78.6 (77.4–79.8) | 69.3 (57.0–81.6) | 71.7 (58.6–84.8) | 0.024 |
+    | CNN model | 0.899 (0.887–0.911) | 84.2 (80.9–87.4) | 85.6 (81.9–89.3) | 85.8 (84.2–92.9) | – |
+    | External test set 1 (n = 296) |  |  |  |  |  |
+    | Clinical model | 0.486 (0.395–0.577) | 43.9 (38.2–49.5) | 48.8 (33.2–64.6) | 43.1 (37.0–49.4) | <0.0001 |
+    | Radiomics model | 0.561 (0.559–0.563) | 82.6 (80.2–84.9) | 60.0 (46.2–73.8) | 54.4 (41.6–67.3) | <0.0001 |
+    | CNN model | 0.885 (0.867–0.903) | 89.2 (85.5–90.0) | 75.5 (69.4–81.6) | 88.3 (83.7–92.9) | – |
+    | External test set 2 (n = 44) |  |  |  |  |  |
+    | Clinical model | 0.615 (0.454–0.775) | 63.6 (62.6–64.7) | 71.4 (52.1–90.8) | 56.5 (36.3–76.8) | 0.043 |
+    | Radiomics model | 0.535 (0.520–0.551) | 54.5 (52.1–57.0) | 45.7 (38.1–53.3) | 75.6 (65.7–85.6) | 0.021 |
+    | CNN model | 0.768 (0.738–0.798) | 70.9 (67.7–74.2) | 74.3 (60.9–87.7) | 73.1 (63.2–82.9) | – |
+    | NSLN |  |  |  |  |  |
+    | CNN model |  |  |  |  |  |
+    | Training set (n = 139) | 0.998 (0.994–1.000) | 100 (100–100) | 100 (100–100) | 100 (100–100) | – |
+    | Internal validation set (n = 32) | 0.800 (0.783–0.817) | 79.0 (77.6–80.5) | 72.7 (64.7–80.7) | 86.1 (76.9–95.3) | – |
+    | External test set 1 (n = 36) | 0.763 (0.732–0.794) | 77.8 (75.3–80.3) | 90.5 (76.0–100) | 66.7 (59.0–74.3) | – |
+    | External test set 2 (n = 21) | 0.728 (0.719–0.738) | 73.0 (68.2–77.8) | 66.7 (57.0–76.4) | 88.9 (84.6–93.2) | – |
+  TABLE: Table 3 | cap=Comparison of the performance for SLN prediction between the clinical, radiomics and CNN models according to the tumour size.
+    FOOT: Note: Data in parentheses are the 95% confidence interval. All the results in the primary cohort were evaluated by five-fold cross-validation. SLN, sentinel lymph node. AUC: area under the receiver operating characteristic curve.
+    |  | AUC | ACC(%) | Sensitivity (%) | Specificity (%) |
+    | Lesions ≤ 2.0 cm |  |  |  |  |
+    | Training set |  |  |  |  |
+    | Clinical model | 0.617 (0.550–0.684) | 64.7 (64.6–64.9) | 47.6 (35.5–60.0) | 68.8 (63.2–74.4) |
+    | Radiomics model | 0.830 (0.694–0.965) | 79.0 (69.1–88.8) | 79.0 (70.8–87.3) | 77.2 (60.5–94.0) |
+    | CNN model | 0.997 (0.995–1.000) | 98.1 (97.0–99.2) | 98.3 (97.2–99.3) | 98.4 (96.9–99.9) |
+    | Internal validation set |  |  |  |  |
+    | Clinical model | 0.693 (0.549–0.838) | 71.4 (71.0–71.9) | 64.3 (39.2–89.4) | 72.9 (62.4–83.3) |
+    | Radiomics model | 0.687 (0.678–0.695) | 67.1 (64.2–70.0) | 75.0 (67.3–82.7) | 64.2 (55.8–72.6) |
+    | CNN model | 0.801 (0.770–0.831) | 81.0 (79.0–82.9) | 84.7 (74.7–94.7) | 67.4 (55.3–79.4) |
+    | External test set 1 |  |  |  |  |
+    | Clinical model | 0.505 (0.406–0.605) | 32.8 (32.6–33.0) | 88.5 (76.2–100.0) | 23.6 (16.9–30.2) |
+    | Radiomics model | 0.571 (0.565–0.577) | 84.1 (83.8–84.3) | 53.8 (49.7–58.0) | 64.5 (61.4–67.6) |
+    | CNN model | 0.823 (0.781–0.865) | 88.8 (87.7–89.9) | 90.0 (82.0–98.0) | 68.2 (60.8–75.7) |
+    | External test set 2 |  |  |  |  |
+    | Clinical model | 0.440 (0.118–0.762) | 22.7 (4.3–49.0) | 80.0 (29.9–98.9) | 0 (0–34.5) |
+    | Radiomics model | 0.490 (0.438–0.542) | 60.0 (55.8–64.2) | 52.0 (36.3–67.7) | 66.0 (52.7–79.3) |
+    | CNN model | 0.812 (0.731–0.893) | 72.0 (67.1–76.9) | 76.0 (53.1–98.9) | 90.0 (79.3–100) |
+    | Lesions ＞ 2.0 cm |  |  |  |  |
+    | Training set |  |  |  |  |
+    | Clinical model | 0.561 (0.492–0.629) | 52.8 (52.6–53.1) | 71.4 (61.3–81.5) | 40.5 (31.6–49.5) |
+    | Radiomics model | 0.709 (0.608–0.810) | 75.6 (71.8–79.5) | 75.5 (63.2–87.7) | 59.4 (48.2–70.5) |
+    | CNN model | 0.999 (0.999–1.000) | 99.3 (98.6–99.9) | 99.4 (98.7–100) | 99.6 (98.7–100) |
+    | Internal validation set |  |  |  |  |
+    | Clinical model | 0.578 (0.424–0.732) | 57.8 (56.7–58.8) | 66.7 (44.9–88.4) | 51.9 (33.0–70.7) |
+    | Radiomics model | 0.759 (0.736–0.783) | 79.7 (78.2–81.3) | 68.6 (61.4–75.7) | 78.0 (68.8–87.2) |
+    | CNN model | 0.847 (0.791–0.903) | 77.9 (72.6–83.2) | 91.3 (79.9–100) | 73.8 (69.2–78.3) |
+    | External test set 1 |  |  |  |  |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#02 | DOI: 10.1038/s41598-024-77784-x | PMID: 39478034 | PMCID: PMC11525547 | Scientific Reports (2024) | Tier=A Score=48.84
+XML: NCBI_EFETCH | Tables: 3 | Notices: []
+FLAGS: ['has_missing_data']
+CLAIM:
+  [method_M13_regression_closure/verified_new_hits.csv] tier=L1 | modality=M13_regression_4way_closure | n_broken_rows=1 | max_ratio=41.67 | checks=C3_p_gt_1 | reason=impossible_P>1 | summary_zh_or_en=[Table 3] Inflection point: Impossible P=41.675 (> 1.000)
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Baseline characteristics of patients with and without psoriasis.
+    | Characteristics | Without psoriasis | With psoriasis | P-value |
+    | N | 5784 | 182 |  |
+    | Gender (n, %) |  |  | 0.069 |
+    | Male | 3072 (53.1) | 94 (51.6) |  |
+    | Female | 2712 (46.9) | 88 (48. 4) |  |
+    | AGE | 48.4 ± 16.3 | 50.5 ± 15.2 | 0.082 |
+    | 20–39 | 1871 (32.3) | 49 (26.9) |  |
+    | 40–59 | 2377 (41.1) | 83 (45.6) |  |
+    | 60–80 | 1536 (26.6) | 50 (27.5%) |  |
+    | RACE (n, %) |  |  | <0.05 |
+    | Mexican American | 743 (12.8) | 14 (7.7) |  |
+    | Other Hispanic | 455 (7.9) | 13 (7.1) |  |
+    | Non-Hispanic White | 2839 (50.8) | 116 (63.7) |  |
+    | Non-Hispanic Black | 1141 (19.7) | 23 (12.6) |  |
+    | Other race/multiracial | 506 (8.7) | 16 (8.8) |  |
+    | Family PIR | 2.7 ± 1.7 | 2.8 ± 1.8 | 0.760 |
+    | <1.5 | 1644 (28.4) | 59 (32.4) |  |
+    | 1.5–3.5 | 2022 (35.0) | 49 (26.9) |  |
+    | ≥ 3.5 | 2118(36.6) | 74 (40.7) |  |
+    | BMI (kg/m2) | 29.2 ± 7.0 | 30.6 ± 7.4 | <0.05 |
+    | <30 | 3599 (62.2) | 101 (55.5) |  |
+    | ≥ 30 | 2185 (37.8) | 81 (44.5) |  |
+    | Education Level (n, %) |  |  | 0.708 |
+    | Less than high school | 1130 (19.5) | 32 (17.6) |  |
+    | High school or equivalent | 1234 (21. 3) | 37 (20.3) |  |
+    | College or above | 3420 (59.1) | 113 (62.1) |  |
+    | Marital Status (n, %) |  |  | 0.877 |
+    | Cohabitation | 4622 (62.6) | 115 (63.2) |  |
+  TABLE: Table 2 | cap=Analysis between METS-IR index and psoriasis.
+    FOOT: Q: quartiles; OR: odds ratio; CI: confidence interval; Ref: reference. Crude Model: Non-adjusted. Model 1: Adjusted for gender, age, race. Model 2: Adjusted for age, gender, race, education level, family PIR, education level, marital status, alcohol intake, smoke, coronary heart disease, hypertensio
+    | Exposure | Crude modelOR (95%CI) | P-value | Model 1OR (95%CI) | P-value | Model 2OR (95%CI) | P-value |
+    | METS-IR | 1.015(1.004,1.025) | <0.01 | 1.016(1.006,1.026) | <0.01 | 1.017(1.006,1.028) | <0.01 |
+    | Categories | Categories | Categories | Categories | Categories | Categories | Categories |
+    | Q1 | 1 |  | 1 |  | 1 |  |
+    | Q2 | 1.333(0.831,2.137) | >0.05 | 1.415(0.877,2.281) | >0.05 | 1.431(0.883,2.318) | >0.05 |
+    | Q3 | 1.908(1.226,2.968) | <0.01 | 2.141(1.359,3.372) | <0.01 | 2.168(1.364,3.447) | <0.01 |
+    | Q4 | 1.702(1.084,2.671) | <0.05 | 1.874(1.184,2.965) | <0.01 | 1.919(1.180,3.118) | <0.01 |
+  TABLE: Table 3 | cap=Threshold effect analysis of METS-IR index and psoriasis.
+    FOOT: Adjusted for age, gender, race, education level, family PIR, marital status, alcohol intake, smoke, coronary heart disease, hypertension, diabetes, stroke, cancer, hypercholesterolemia.
+    | METS-IR | OR (95%CI) | P-value |
+    | Inflection point |  | 41.675 |
+    | OR1 < 41.675 | 1.050(1.011,1.091) | 0.0117 |
+    | OR2 > 41.675 | 1.004(0.987,1.025) | 0.6676 |
+    | Log likelihood ratio |  | 0.049 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#03 | DOI: 10.3389/fonc.2024.1327318 | PMID: 38515579 | PMCID: PMC10956097 | Frontiers in Oncology (2024) | Tier=A Score=48.69
+XML: NCBI_EFETCH | Tables: 2 | Notices: []
+FLAGS: []
+CLAIM:
+  [method_M13_regression_closure/verified_new_hits.csv] tier=L1 | modality=M13_regression_4way_closure | n_broken_rows=2 | max_ratio=999.0 | checks=C3_effect_outside_ci|C4_wald_p_flip | reason=2_broken_rows | summary_zh_or_en=[Table 1] Peasantry: Wald=7.363 => p=0.006658 vs printed P=0.051 ; [Table 2] III vs. I: OR/HR=0.078 strictly outside 95% CI [0.273, 4.259]
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Univariate analysis of significant factors of peripheral neuropathy in patients with and without CIPN (n=350).
+    FOOT: The chi-square test is used, and P<0.05 is considered statistically significant.CIPN, chemotherapy-induced peripheral neuropathy; OR, odds ratio; CI, confidence interval; BMI, body mass index; BSA, body surface area; Ref, reference.
+    | Characteristic | CIPN, n (%) | No CIPN, n (%) | X2 | P | OR | 95% CI |
+    | Age | Age | Age | Age | Age | Age | Age |
+    | 18–45 years | 64 (23.1) | 42 (57.5) | 37.008 | <0.001 | Ref |  |
+    | 46–59 years | 127 (45.8) | 26 (35.6) | 15.821 | <0.001 | 3.206 | 1.806–5.691 |
+    | ≥60 years | 86 (31.0) | 5 (6.8) | 23.398 | <0.001 | 11.287 | 4.228–30.137 |
+    | Menopause | Menopause | Menopause | Menopause | Menopause | Menopause | Menopause |
+    | No | 116 (41.9) | 49 (67.1) |  |  | Ref |  |
+    | Yes | 161 (58.1) | 24 (32.9) | 14.778 | <0.001 | 2.834 | 1.645–4.880 |
+    | Education | Education | Education | Education | Education | Education | Education |
+    | High school diploma or less | 250 (90.3) | 60 (82.2) | 1.967 | 0.161 | 0.548 | 0.236–1.270 |
+    | College degree or more | 27 (9.8) | 13 (17.8) | 6.468 | 0.011 | 0.297 | 0.116–0.757 |
+    | Marital status | Marital status | Marital status | Marital status | Marital status | Marital status | Marital status |
+    | Married | 251 (90.6) | 65 (89) | 0.692 | 0.707 | Ref |  |
+    | Divorced | 16 (5.8) | 6 (8.2) | 0.552 | 0.458 | 0.691 | 0.260–1.835 |
+    | Widowed | 10 (3.6) | 2 (2.7) | 0.108 | 0.743 | 1.295 | 0.277–6.055 |
+    | Employment | Employment | Employment | Employment | Employment | Employment | Employment |
+    | Peasantry | 84 (30.3) | 28 (38.4) | 7.363 | 0.051 | Ref |  |
+    | Housewife | 91 (32.9) | 24 (32.9) | 5.620 | 0.018 | 2.792 | 1.195–6.524 |
+    | Retired | 102 (36.8) | 21 (28.8) | 0.988 | 0.320 | 1.412 | 0.715–2.786 |
+    | History of smoking | History of smoking | History of smoking | History of smoking | History of smoking | History of smoking | History of smoking |
+    | No | 274 (98.9) | 71 (97.2) |  |  | Ref |  |
+    | Yes | 3 (0.01) | 2 (2.7) | 0.797 | 0.372 | 1.011 | 0.999–1.023 |
+    | Alcohol consumption | Alcohol consumption | Alcohol consumption | Alcohol consumption | Alcohol consumption | Alcohol consumption | Alcohol consumption |
+    | No | 273 (98.6) | 71 (97.2) |  |  | Ref |  |
+    | Yes | 4 (1.4) | 2 (2.7) | 0.576 | 0.448 | 0.520 | 0.093–2.897 |
+    | BMI | BMI | BMI | BMI | BMI | BMI | BMI |
+    | <24 kg/m2 | 111 (40.0) | 49 (67.1) |  |  | Ref |  |
+    | ≥24 kg/m2 | 166 (60.0) | 24 (32.9) | 17.036 | <0.001 | 3.053 | 1.772–5.262 |
+  TABLE: Table 2 | cap=Multivariate analysis of independent predictive factors of the development of CIPN (n=350).
+    FOOT: CIPN, chemotherapy-induced peripheral neuropathy; OR, odds ratio; CI, confidence interval; BMI, body mass index; BSA, body surface areaUsing binary logistic regression test, P<0.05 is considered statistically significant.
+    | Characteristics | Wald | P | OR | 95% CI |
+    | Age | Age | Age | Age | Age |
+    | 45–59 years vs. 18–44 years | 6.064 | 0.014 | 5.119 | 1.395–18.780 |
+    | ≥60 years vs. 18–44 years | 4.658 | 0.031 | 9.366 | 1.228–71.421 |
+    | Disease stage | Disease stage | Disease stage | Disease stage | Disease stage |
+    | II vs. I | 0.863 | 0.353 | 0.559 | 0.164–1.906 |
+    | III vs. I | 0.011 | 0.915 | 0.078 | 0.273–4.259 |
+    | Menopause | Menopause | Menopause | Menopause | Menopause |
+    | Yes vs. no | 3.497 | 0.061 | 0.297 | 0.083–1.060 |
+    | Regular caregivers | Regular caregivers | Regular caregivers | Regular caregivers | Regular caregivers |
+    | Yes vs. no | 9.703 | 0.002 | 0.223 | 0.087–0.573 |
+    | High blood pressure | High blood pressure | High blood pressure | High blood pressure | High blood pressure |
+    | Yes vs. no | 4.319 | 0.038 | 3.475 | 1.073–11.250 |
+    | Diabetes | Diabetes | Diabetes | Diabetes | Diabetes |
+    | Yes vs. no | 1.231 | 0.267 | 0.508 | 0.153–1.682 |
+    | Cumulative dose of chemotherapy drugs | Cumulative dose of chemotherapy drugs | Cumulative dose of chemotherapy drugs | Cumulative dose of chemotherapy drugs | Cumulative dose of chemotherapy drugs |
+    | >900 mg vs. <900 mg | 8.748 | 0.003 | 4.842 | 1.702–13.770 |
+    | Vitamin D deficiency | Vitamin D deficiency | Vitamin D deficiency | Vitamin D deficiency | Vitamin D deficiency |
+    | Yes vs. no | 13.071 | <0.001 | 6.214 | 2.308–16.729 |
+    | Glutamic-pyruvic transaminase | Glutamic-pyruvic transaminase | Glutamic-pyruvic transaminase | Glutamic-pyruvic transaminase | Glutamic-pyruvic transaminase |
+    | Abnormal vs. normal | 3.912 | 0.048 | 3.154 | 1.010–9.844 |
+    | Blood glucose | Blood glucose | Blood glucose | Blood glucose | Blood glucose |
+    | Abnormal vs. normal | 0.286 | 0.593 | 0.782 | 0.318–1.926 |
+    | Glutamic oxalacetic transaminase | Glutamic oxalacetic transaminase | Glutamic oxalacetic transaminase | Glutamic oxalacetic transaminase | Glutamic oxalacetic transaminase |
+    | Abnormal vs. normal | 0.142 | 0.706 | 1.240 | 0.405–3.796 |
+    | Anemia before chemotherapy | Anemia before chemotherapy | Anemia before chemotherapy | Anemia before chemotherapy | Anemia before chemotherapy |
+    | Yes vs. no | 4.613 | 0.032 | 2.770 | 1.093–7.019 |
+    | Physical activity status | Physical activity status | Physical activity status | Physical activity status | Physical activity status |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#04 | DOI: 10.1016/j.eclinm.2022.101336 | PMID: 35497066 | PMCID: PMC9046105 | eClinicalMedicine (2022) | Tier=A Score=47.94
+XML: EPMC_XML | Tables: 5 | Notices: []
+FLAGS: ['has_bonferroni_fdr', 'has_missing_data']
+CLAIM:
+  [method_M17_elite_clinical_firewall/verified_new_hits.csv] tier=L1 | modality=M17_4way_regression_closure | n_broken_rows=2 | checks=C3_effect_outside_ci,C3_p_gt_1 | summary_zh_or_en=[Table 3] Neutrophils: OR/HR=0.09 strictly outside 95% CI [0.21, 4.66] ; [Table 4] BMI ≥24 kg/m2/ 18.5 kg/m2 to 24 kg/: Impossible P=1.302 (> 1.000)
+RAW XML TABLES:
+  TABLE: Table 3 | cap=Multivariate analysis of PNI with cognitive decline or MMSE in centenarians.
+    FOOT: Abbreviations: PNI: prognostic nutritional index; MMSE: mini-mental state examination; CI: confidence interval; BMI: body mass index; CAD: cardiovascular diseases; RDW: red blood cell distribution width;MCV: mean corpuscular volume; MCHC: mean corpuscular haemoglobin concentration; ALT: alanine amin
+    | Characteristics | Cognitive declinea | Cognitive declinea | Cognitive declinea | MMSEb | MMSEb | MMSEb |
+    |  | Odds ratio | 95% CI | P | B | 95% CI | P |
+    | PNI | 0·93 | 0·84–1·03 | 0·186 | 0·32 | 0·15–0·50 | <0·001 |
+    | Age | 1·03 | 0·92–1·16 | 0·584 | -0·12 | -0·31–0·07 | 0·222 |
+    | Females | 5·26 | 2·34–11·86 | <0·001 | -4·22 | -5·91–2·53 | <0·001 |
+    | BMI <18.5 kg/m2/ 18.5 kg/m2 to 24 kg/m2 | 0·67 | 0·16–2·84 | 0·583 | -0·03 | -1·25–1·20 | 0·967 |
+    | BMI ≥24 kg/m2/ 18.5 kg/m2 to 24 kg/m2 | 0·56 | 0·13–2·35 | 0·426 | -1·54 | -4·10–1·02 | 0·237 |
+    | Living alone | 0·59 | 0·27–1·31 | 0·197 | 1·41 | -0·22–3·04 | 0·089 |
+    | Mental labour | 2·97 | 0·36–24·33 | 0·311 | -5·75 | -10·99–0·51 | 0·032 |
+    | Smoking | 3·22 | 0·93–11·18 | 0·065 | -3·03 | -5·29–0·76 | 0·009 |
+    | Drinking | 1·38 | 0·52–3·69 | 0·519 | -1·15 | -2·92–0·62 | 0·201 |
+    | Hypertension | 1·56 | 0·73–3·33 | 0·256 | -0·78 | -2·15–0·59 | 0·264 |
+    | Diabetes | 0·30 | 0·07–1·36 | 0·304 | 2·12 | -0·62–4·86 | 0·129 |
+    | CAD | 0·65 | 0·16–2·68 | 0·554 | 0·52 | -2·53–3·57 | 0·737 |
+    | Anaemia | 2·24 | 1·03–4·88 | 0·043 | -0·34 | -1·63–0·94 | 0·600 |
+    | White blood cells | 1·02 | 0·84–1·24 | 0·832 | 0·05 | -0·29–0·39 | 0·774 |
+    | Neutrophils | 0·09 | 0·21–4·66 | 0·987 | -0·50 | -2·52–1·53 | 0·631 |
+    | C–reactive protein | 0·80 | 0·54–1·19 | 0·275 | 0·41 | -0·38–1·20 | 0·307 |
+    | RDW | 1·17 | 0·84–1·50 | 0·420 | 0·02 | -0·44–0·48 | 0·938 |
+    | MCV | 1·02 | 0·97–1·07 | 0·420 | -0·03 | -0·10–0·05 | 0·518 |
+    | MCHC | 1·00 | 0·98–1·03 | 0·889 | 0·04 | -0·01–0·08 | 0·099 |
+    | Blood glucose | 1·32 | 0·95–1·85 | 0·103 | -0·27 | -0·85–0·31 | 0·354 |
+    | ALT | 0·99 | 0·94–1·03 | 0·530 | -0·01 | -0·12–0·10 | 0·798 |
+    | AST | 0·99 | 0·95–1·03 | 0·661 | 0·04 | -0·05–0·13 | 0·408 |
+  TABLE: Table 4 | cap=Multivariate analysis of PNI with cognitive decline or MMSE in oldest-old adults.
+    FOOT: Abbreviations: PNI: prognostic nutritional index; MMSE: mini-mental state examination; CI: confidence interval; BMI: body mass index; CAD: cardiovascular diseases; RDW: red blood cell distribution width;MCV: mean corpuscular volume; MCHC: mean corpuscular haemoglobin concentration; ALT: alanine amin
+    | Characteristics | Cognitive declinea | Cognitive declinea | Cognitive declinea | MMSEb | MMSEb | MMSEb |
+    |  | Odds ratio | 95% CI | P | B | 95% CI | P |
+    | PNI | 0·93 | 0·87–0·99 | 0·028 | 0·37 | 0·19–0·55 | <0·001 |
+    | Age | 1·11 | 1·05–1·17 | <0·001 | -0·26 | -0·38–0·14 | <0·001 |
+    | Females | 1·59 | 0·98–2·56 | 0·059 | -2·95 | -4·26–1·64 | <0·001 |
+    | BMI <18.5 kg/m2/ 18.5 kg/m2 to 24 kg/m2 | 1·20 | 0·62–2·33 | 0·588 | 0·21 | -1·57–1·15 | 0·759 |
+    | BMI ≥24 kg/m2/ 18.5 kg/m2 to 24 kg/m2 | 1·30 | 0·77–2·21 | 1·302 | 0·39 | -1·09–1·86 | 0·607 |
+    | Living alone | 0·89 | 0·54–1·49 | 0·668 | 0·71 | -0·69–2·11 | 0·318 |
+    | Mental labour | 1·09 | 0·42–2·80 | 0·865 | -0·55 | -3·25–2·14 | 0·686 |
+    | Smoking | 0·53 | 0·29–0·98 | 0·044 | 0·91 | -0·83–2·65 | 0·304 |
+    | Drinking | 0·78 | 0·44–1·37 | 0·384 | 0·07 | -1·63–1·50 | 0·934 |
+    | Hypertension | 1·00 | 0·62–1·61 | 0·992 | -0·84 | -2·11–0·43 | 0·195 |
+    | Diabetes | 0·68 | 0·29–1·59 | 0·370 | 0·74 | -1·44–2·93 | 0·504 |
+    | CAD | 0·93 | 0·44–1·99 | 0·858 | 0·46 | -1·60–2·51 | 0·664 |
+    | Anaemia | 0·63 | 0·32–1·22 | 0·172 | 0·81 | -0·90–2·52 | 0·354 |
+    | White blood cells | 0·88 | 0·77–1·00 | 0·056 | 0·12 | -0·23–0·48 | 0·498 |
+    | Neutrophils | 0·84 | 0·09–7·37 | 0·878 | 3·68 | -2·12–9·48 | 0·213 |
+    | C–reactive protein | 1·12 | 0·88–1·43 | 0·355 | -0·26 | -0·77–0·25 | 0·318 |
+    | RDW | 1·18 | 0·98–1·43 | 0·085 | -0·39 | -0·79–0·01 | 0·054 |
+    | MCV | 1·01 | 0·98–1·04 | 0·552 | -0·02 | -0·10–0·05 | 0·539 |
+    | MCHC | 0·98 | 0·96–1·00 | 0·080 | 0·04 | -0·01–0·10 | 0·119 |
+    | Blood glucose | 1·24 | 1·06–1·46 | 0·008 | -0·37 | -0·66–0·08 | 0·013 |
+    | ALT | 0·98 | 0·94–1·03 | 0·464 | 0·05 | -0·07–0·17 | 0·376 |
+    | AST | 1·02 | 0·97–1·06 | 0·482 | -0·02 | -0·13–0·10 | 0·794 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#05 | DOI: 10.1001/jamanetworkopen.2022.31956 | PMID: 36121654 | PMCID: PMC9486453 | JAMA Network Open (2022) | Tier=A Score=46.25
+XML: NCBI_EFETCH | Tables: 3 | Notices: []
+FLAGS: []
+CLAIM:
+  [method_M17_elite_clinical_firewall/verified_new_hits.csv] tier=L1 | modality=M17_4way_regression_closure | n_broken_rows=9 | checks=C4_ci_p_flip | summary_zh_or_en=[Table 2.] N1: 95% CI [0.74, 1.31] widely spans 1.0 yet P=<.001 ; [Table 2.] Right: 95% CI [0.43, 0.92] excludes 1.0 cleanly yet P=.84 ; [Table 3.] N2: 95% CI [1.09, 1.67] excludes 1.0 cleanly yet P=.18
+RAW XML TABLES:
+  TABLE: Table 1. | cap=Baseline Characteristics of Patients for Overall Survival Analysis
+    FOOT: Abbreviations: BMI, body mass index (calculated as weight in kilograms divided by height in meters squared); DR, delayed resection; NA, not available; PSM, propensity score matching; SR, simultaneous resection. a Continuous variables are presented as mean (SD) and categorical variables as No. (%). b
+    | Characteristica | Patients, No (%) | Patients, No (%) | Patients, No (%) | Patients, No (%) | Patients, No (%) | Patients, No (%) |
+    | Characteristica | Before PSM (n = 1569) | Before PSM (n = 1569) | Before PSM (n = 1569) | After PSM (n = 990) | After PSM (n = 990) | After PSM (n = 990) |
+    | Characteristica | DR (n = 1057) | SR (n = 512) | P valueb | DR (n = 495) | SR (n = 495) | P valueb |
+    | Demographic |  |  |  |  |  |  |
+    | Age, mean (SD), y | 57.4 (11.2) | 57.1 (10.5) | .66 | 57.3 (11.2) | 57.2 (11.4) | .74 |
+    | Sex |  |  |  |  |  |  |
+    | Male | 719 (68.0) | 310 (60.5) | .004 | 293 (59.2) | 296 (59.8) | .90 |
+    | Female | 338 (32.0) | 202 (39.5) | .004 | 202 (40.8) | 199 (40.2) | .90 |
+    | BMI, mean (SD) | 23.1 (3.3) | 23.3 (2.8) | .60 | 23.1 (3.1) | 23.2 (2.9) | .67 |
+    | Tumor sidedness |  |  |  |  |  |  |
+    | Colon | 571 (54.0) | 392 (76.6) | <.001 | 373 (75.4) | 377 (76.2) | .82 |
+    | Left | 356 (33.7) | 171 (33.4) | <.001 | 161 (32.6) | 160 (32.4) | .82 |
+    | Right | 215 (20.3) | 221 (43.2) | <.001 | 212 (42.8) | 217 (43.8) | .82 |
+    | Rectal | 486 (46.0) | 120 (23.4) | <.001 | 122 (24.6) | 118 (23.8) | .82 |
+    | Clinical and pathological T stage |  |  |  |  |  |  |
+    | T1-T2 | 105 (9.9) | 49 (9.5) | .82 | 48 (9.7) | 47 (9.6) | >.99 |
+    | T3-T4 | 952 (90.1) | 463 (90.5) | .82 | 447 (91.3) | 448 (90.4) | >.99 |
+    | Clinical and pathological N stage |  |  |  |  |  |  |
+    | N0 | 314 (29.7) | 169 (32.9) | .02 | 145 (29.3) | 163 (32.9) | .20 |
+    | N1 | 396 (37.4) | 210 (41.0) | .02 | 197 (39.8) | 203 (41.0) | .20 |
+    | N2 | 347 (32.8) | 133 (26.1) | .02 | 153 (30.9) | 129 (26.1) | .20 |
+    | Tumor differentiation |  |  |  |  |  |  |
+    | Poor | 296 (28.0) | 125 (24.5) | .13 | 122 (24.6) | 125 (25.3) | .83 |
+    | Moderate or well | 761 (72.0) | 387 (75.5) | .13 | 373 (75.4) | 370 (74.7) | .83 |
+    | Metastatic sites |  |  |  |  |  |  |
+    | Maximum size, cm |  |  |  |  |  |  |
+    | ≤5 | 892 (84.3) | 433 (84.6) | .94 | 443 (89.4) | 433 (87.4) | .32 |
+    | >5 | 165 (15.7) | 79 (15.4) | .94 | 52 (10.6) | 62 (12.6) | .32 |
+  TABLE: Table 2. | cap=Univariate and Multivariate Analyses of Factors Associated With Overall Survival and Cancer-Specific Survival Before and After PSM
+    FOOT: Abbreviations: DR, delayed resection; HR, hazard ratio; NA, not available; PSM, propensity score matching; SR, simultaneous resection.
+    | Characteristic | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Cancer-specific survival | Cancer-specific survival | Cancer-specific survival |
+    | Characteristic | Before PSM | Before PSM | Before PSM | Before PSM | After PSM | After PSM | After PSM | After PSM | Before PSM | Before PSM | Before PSM |
+    | Characteristic | Univariate | Univariate | Multivariate | Multivariate | Univariate | Univariate | Multivariate | Multivariate | Univariate | Univariate | Multivariate |
+    | Characteristic | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) |
+    | Treatment |  |  |  |  |  |  |  |  |  |  |  |
+    | SR | 1 [Reference] | <.001 | 1 [Reference] | <.001 | 1 [Reference] | <.001 | 1 [Reference] | .003 | 1 [Reference] | <.001 | 1 [Reference] |
+    | DR | 1.75 (1.42-2.15) | <.001 | 1.50 (1.21-1.88), | <.001 | 1.70 (1.35-2.14) | <.001 | 1.42 (1.10-1.85) | .003 | 1.73 (1.37-2.17) | <.001 | 1.45 (1.14-1.86) |
+    | Sex |  |  |  |  |  |  |  |  |  |  |  |
+    | Male | 1 [Reference] | <.001 | 1 [Reference] | .002 | 1 [Reference] | <.001 | 1 [Reference] | .005 | 1 [Reference] | .003 | 1 [Reference] |
+    | Female | 1.47 (1.19-1.82) | <.001 | 1.31 (1.10-1.56) | .002 | 1.52 (1.17-1.98) | <.001 | 1.37 (1.10-1.71) | .005 | 1.43 (1.13-1.85) | .003 | 1.31 (1.08-1.60) |
+    | Perioperative chemotherapy |  |  |  |  |  |  |  |  |  |  |  |
+    | Yes | 1 [Reference] | .41 | NA | NA | 1 [Reference] | .99 | NA | NA | 1 [Reference] | .34 | NA |
+    | No | 1.01 (0.85-1.24) | .41 | NA | NA | 0.99 (0.69-1.24) | .99 | NA | NA | 0.90 (0.74-1.11) | .34 | NA |
+    | Tumor sidedness |  |  |  |  |  |  |  |  |  |  |  |
+    | Left | 1 [Reference] | .77 | NA | NA | 1 [Reference] | .92 | NA | NA | 1 [Reference] | .84 | NA |
+    | Right | 0.93 (0.77-1.11) | .77 | NA | NA | 1.00 (0.71-1.27) | .92 | NA | NA | 0.67 (0.43-0.92) | .84 | NA |
+    | Clinical and pathological T stage |  |  |  |  |  |  |  |  |  |  |  |
+    | T1-2 | 1 [Reference] | .10 | NA | NA | 1 [Reference] | .12 | NA | NA | 1 [Reference] | .04 | 1 [Reference] |
+    | T3-4 | 1.09 (0.91-1.36) | .10 | NA | NA | 1.29 (0.95-1.66) | .12 | NA | NA | 1.17 (0.86-1.43) | .04 | 0.98 (0.79-1.18) |
+    | Clinical and pathological N stage |  |  |  |  |  |  |  |  |  |  |  |
+    | N0 | 1 [Reference] | <.001 | 1 [Reference] | .001 | 1 [Reference] | <.001 | 1 [Reference] | <.001 | 1 [Reference] | <.001 | 1 [Reference] |
+    | N1 | 1.19 (0.96-1.48) | <.001 | 1.15 (0.93-1.42) | .001 | 1.13 (0.85-1.49) | <.001 | 1.02 (0.74-1.31) | <.001 | 1.24 (0.97-1.64) | <.001 | 1.23 (0.92-1.59) |
+    | N2 | 1.88 (1.52-2.34) | <.001 | 1.64 (1.36-2.07) | .001 | 1.89 (1.42-2.37) | <.001 | 1.77 (1.38-2.26) | <.001 | 1.89 (1.48-2.32) | <.001 | 1.74 (1.30-2.20) |
+    | Tumor differentiation |  |  |  |  |  |  |  |  |  |  |  |
+    | Moderate or well | 1 [Reference] | <.001 | 1 [Reference] | <.001 | 1 [Reference] | .04 | 1 [Reference] | .12 | 1 [Reference] | .001 | 1 [Reference] |
+    | Poor | 1.43 (1.15-1.79) | <.001 | 1.41 (1.13-1.73) | <.001 | 1.31 (1.02-1.68) | .04 | 1.27 (0.94-1.67) | .12 | 1.46 (1.16-1.88) | .001 | 1.44 (1.13-1.84) |
+    | Metastatic sites |  |  |  |  |  |  |  |  |  |  |  |
+    | Maximum size, cm |  |  |  |  |  |  |  |  |  |  |  |
+  TABLE: Table 3. | cap=Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM
+    FOOT: Abbreviations: DR, delayed resection; HR, hazard ratio; NA, not available; PSM, propensity score matching; SR, simultaneous resection.
+    | Characteristic | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Overall survival | Cancer-specific survival | Cancer-specific survival | Cancer-specific survival |
+    | Characteristic | KRAS wild-type (n = 300) | KRAS wild-type (n = 300) | KRAS wild-type (n = 300) | KRAS wild-type (n = 300) | KRAS sequence variation (n = 278) | KRAS sequence variation (n = 278) | KRAS sequence variation (n = 278) | KRAS sequence variation (n = 278) | KRAS wild-type (n = 278) | KRAS wild-type (n = 278) | KRAS wild-type (n = 278) |
+    | Characteristic | Univariate | Univariate | Multivariate | Multivariate | Univariate | Univariate | Multivariate | Multivariate | Univariate | Univariate | Multivariate |
+    | Characteristic | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) | P value | HR (95% CI) |
+    | Treatment |  |  |  |  |  |  |  |  |  |  |  |
+    | SR | 1 [Reference] | <.001 | 1 [Reference] | <.001 | 1 [Reference] | .22 | NA | NA | 1 [Reference] | .002 | 1 [Reference] |
+    | DR | 1.72 (1.57-2.30) | <.001 | 1.61 (1.45-2.18) | <.001 | 1.23 (0.94-1.51) | .22 | NA | NA | 1.65 (1.43-1.91) | .002 | 1.62 (1.40-1.87) |
+    | Sex |  |  |  |  |  |  |  |  |  |  |  |
+    | Male | 1 [Reference] | <.001 | 1 [Reference] | .005 | 1 [Reference] | .35 | NA | NA | 1 [Reference] | .001 | 1 [Reference] |
+    | Female | 1.68 (1.54-2.24) | <.001 | 1.46 (1.30-2.03) | .005 | 1.16 (0.85-1.40) | .35 | NA | NA | 1.67 (1.45-1.94) | .001 | 1.61 (1.39-1.87) |
+    | Perioperative chemotherapy |  |  |  |  |  |  |  |  |  |  |  |
+    | Yes | 1 [Reference] | .57 | NA | NA | 1 [Reference] | .59 | NA | NA | 1 [Reference] | .50 | NA |
+    | No | 0.76 (0.53-1.14) | .57 | NA | NA | 1.03 (0.72-1.28) | .59 | NA | NA | 1.02 (0.79-1.30) | .50 | NA |
+    | Tumor sidedness |  |  |  |  |  |  |  |  |  |  |  |
+    | Left | 1 [Reference] | .17 | NA | NA | 1 [Reference] | .92 | NA | NA | 1 [Reference] | .56 | NA |
+    | Right | 1.20 (1.00-1.57) | .17 | NA | NA | 0.58 (0.32-0.84) | .92 | NA | NA | 0.98 (0.76-1.26) | .56 | NA |
+    | Clinical and pathological T stage |  |  |  |  |  |  |  |  |  |  |  |
+    | T1-2 | 1 [Reference] | .86 | NA | NA | 1 [Reference] | .21 | NA | NA | 1 [Reference] | .90 | NA |
+    | T3-4 | 0.53 (0.39-1.01) | .86 | NA | NA | 1.24 (0.95-1.53) | .21 | NA | NA | 0.55 (0.33-0.83) | .90 | NA |
+    | Clinical and pathological N stage |  |  |  |  |  |  |  |  |  |  |  |
+    | N0 | 1 [Reference] | .04 | 1 [Reference] | .18 | 1 [Reference] | .04 | 1 [Reference] | .12 | 1 [Reference] | .44 | NA |
+    | N1 | 0.85 (0.64-1.23 | .04 | 0.77 (0.54-1.15) | .18 | 0.90 (0.60-1.11) | .04 | 1.36 (1.06-1.67) | .12 | 0.89 (0.64-1.18) | .44 | NA |
+    | N2 | 1.35 (1.17-1.74) | .04 | 1.27 (1.09-1.67) | .18 | 1.45 (1.16-1.75) | .04 |  | .12 | 1.17 (0.94-1.42) | .44 | NA |
+    | Tumor differentiation |  |  |  |  |  |  |  |  |  |  |  |
+    | Moderate or well | 1 [Reference] | <.001 | 1 [Reference] | .001 | 1 [Reference] | .002 | 1 [Reference] | .008 | 1 [Reference] | .10 | 1 [Reference] |
+    | Poor | 1.69 (1.55-2.26) | <.001 | 1.49 (1.34-2.07) | .001 | 1.64 (1.33-1.92) | .002 | 1.55 (1.24-1.80) | .008 | 1.39 (1.16-1.74) | .10 | 1.32 (1.11-1.69) |
+    | Metastatic sites |  |  |  |  |  |  |  |  |  |  |  |
+    | Maximum size, cm |  |  |  |  |  |  |  |  |  |  |  |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#06 | DOI: 10.2196/56580 | PMID: 39240210 | PMCID: PMC11395168 | JMIR mHealth and uHealth (2024) | Tier=S Score=46.02
+XML: EPMC_XML | Tables: 3 | Notices: []
+FLAGS: ['has_missing_data', 'has_itt_pp']
+CLAIM:
+  [method_M1_closedform_clinical_cn_vs_useu/verified_new_hits.csv] tier=L1 | modality=Closed-Form Clinical Table/Stat | primary_rule=effect_outside_ci | all_rules=effect_outside_ci | summary_en=Table 2 labels 'Difference of change between 2 groups' as OR (95% CI) and contains 5 separate estimates strictly outside their own 95% CIs (e.g., ODI 4wk: 1.33 [-9.86 to -2.25]; NPRS 4wk: 2.00 [-1.94 to 1.52]; Mental health 4wk: 8.25 [-19.94 to 3.01], p=0.01 despite CI crossing 0; Mental health 12wk: 4.20 [-17.53 to 1.06]).
+RAW XML TABLES:
+  TABLE: Table 1. | cap=Demographics and baseline characteristics of all participants.
+    FOOT: aOBEG: outpatient-based exercise group.bTBEG: telerehabilitation-based exercise group.cODI: Oswestry Disability Index.dNPRS: Numeric Pain Rating Scale.eFABQ: Fear-Avoidance Beliefs Questionnaire.fSF-36: 36-item Short-Form Health Survey.
+    | Characteristics | Characteristics | OBEGa (n=27) | TBEGb (n=27) | P value |
+    | Age (years), mean (SD) | Age (years), mean (SD) | 38.23 (11.55) | 39.11 (10.45) | .77 |
+    | Height (m), mean (SD) | Height (m), mean (SD) | 1.69 (1.07) | 1.65 (0.08) | .08 |
+    | Weight (kg), mean (SD) | Weight (kg), mean (SD) | 63.96 (9.89) | 61.85 (10.50) | .46 |
+    | BMI (kg/m2), mean (SD) | BMI (kg/m2), mean (SD) | 22.39 (3.19) | 22.57 (2.98) | .83 |
+    | Sex, n (%) | Sex, n (%) | Sex, n (%) | Sex, n (%) | .41 |
+    |  | Male | 12 (57) | 9 (43) |  |
+    |  | Female | 14 (44) | 18 (56) |  |
+    | Sedentary time per day, mean (SD) | Sedentary time per day, mean (SD) | 6.69 (2.35) | 7.08 (2.73) | .59 |
+    | Pain duration (months), mean (SD) | Pain duration (months), mean (SD) | 10.23 (3.57) | 10.11 (3.56) | .90 |
+    | ODIc, mean (SD) | ODIc, mean (SD) | 18.80 (6.57) | 20.86 (11.40) | .21 |
+    | NPRSd, mean (SD) | NPRSd, mean (SD) | 5.02 (1.74) | 5.42 (3.82) | .27 |
+    | FABQe, mean (SD) | FABQe, mean (SD) | 46.47 (14.36) | 41.32 (10.60) | .23 |
+    | SF-36 f , mean (SD) | SF-36 f , mean (SD) | SF-36 f , mean (SD) | SF-36 f , mean (SD) | SF-36 f , mean (SD) |
+    |  | Physical functioning | 61.85 (12.57) | 60.96 (2.54) | .87 |
+    |  | Role-physical | 45.37 (6.71) | 46.15 (7.88) | .94 |
+    |  | Bodily pain | 58.52 (17.26) | 55.00 (20.45) | .50 |
+    |  | General health | 49.63 (16.35) | 46.92 (13.12) | .51 |
+    |  | Vitality | 73.70 (12.76) | 72.50 (15.44) | .76 |
+    |  | Social functioning | 80.96 (16.20) | 78.08 (18.45) | .55 |
+    |  | Role-emotional | 69.33 (2.25) | 56.81 (2.83) | .28 |
+    |  | Mental health | 66.30 (15.54) | 72.73 (15.87) | .14 |
+  TABLE: Table 2. | cap=Primary and secondary outcomes for the OBEGa and the TBEGb.
+    FOOT: aOBEG: outpatient-based exercise group.bTBEG: telerehabilitation-based exercise group.cOR: odds ratio.dODI: Oswestry Disability Index.eNPRS: Numeric Pain Rating Scale.fFABQ: Fear-Avoidance Beliefs Questionnaire.gSF-36: 36-item Short-Form Health Survey.
+    |  |  | Two weeks | Two weeks | Two weeks | Two weeks | Two weeks | Four weeks | Four weeks | Four weeks | Four weeks | Four weeks |
+    |  |  | OBEG (n=27), mean (SD) | TBEG (n=27), mean (SD) | Difference of change between 2 groups | Difference of change between 2 groups | P value | OBEG (n=27), mean (SD) | TBEG (n=27), mean (SD) | Difference of change between 2 groups | Difference of change between 2 groups | P value |
+    |  |  |  |  | Mean | ORc (95% CI) |  |  |  | Mean | OR (95% CI) |  |
+    | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome |
+    |  | ODId | −4.70(9.20) | −5.61(7.30) | −0.91 | 0.78(−5.96 to 4.14) | .72 | −9.93(10.13) | −13.73(8.83) | −3.80 | 1.33(−9.86 to −2.25) | .21 |
+    | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes |
+    |  | NPRSe | −2.41(1.95) | −2.00(1.60) | 0.41 | 0.69 (−0.58 to 1.39) | .41 | −3.44(2.38) | −3.65(3.77) | −0.21 | 2.00 (−1.94 to 1.52) | .81 |
+    |  | FABQf | −4.42(17.51) | −6.00(16.21) | −1.58 | 1.00(−11.03 to 7.88) | .74 | −15.91(17.87) | −11.60(16.98) | 4.31 | 0.19(−7.60 to 16.22) | .47 |
+    | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g |
+    |  | Physical functioning | 10.50(16.75) | 13.64(23.31) | 3.14 | 1.75 (−9.51 to 15.78) | .62 | 13.26(15.99) | 12.20(24.72) | −1.06 | 1.38 (−13.05 to 10.92) | .59 |
+    |  | Role-physical | 5.00(32.87) | 13.86(41.89) | 8.86 | 1.26(−14.52 to 32.25) | .45 | 19.06(34.12) | 13.64(40.21) | −6.62 | 1.20(−28.57 to 15.34) | .55 |
+    |  | Bodily pain | 14.71(21.47) | 12.27(20.45) | −1.73 | 1.02 (−14.61 to 11.15) | .79 | 16.30(21.54) | 19.00(26.03) | 2.70 | 0.88 (−12.01 to 17.40) | .71 |
+    |  | General health | 9.50(11.95) | 9.32(14.33) | −0.18 | 1.71(−8.24 to 7.88) | .96 | 13.26(16.04) | 12.80(14.77) | −0.46 | 1.10(−9.22 to 8.30) | .92 |
+    |  | Vitality | 7.40(15.50) | 4.32(15.83) | −3.08 | 1.06(−12.81 to 6.64) | .53 | 11.30(14.71) | 6.00(15.88) | −5.30 | 1.52(−15.70 to 5.10) | .31 |
+    |  | Social functioning | 3.94(22.00) | 9.59(19.30) | 5.66 | 1.23 (−7.11 to 18.42) | .38 | 9.39(22.21) | 10.80(16.06) | 1.41 | 0.27 (−10.04 to 12.85) | .81 |
+    |  | Role-emotional | 10.35(14.28) | 17.67(24.08) | 7.32 | 0.75 (−17.38 to 32.02) | .55 | 32.92(38.33) | 26.47(18.23) | 6.44 | 0.71 (−20.68 to 33.56) | .64 |
+    |  | Mental health | 7.15(16.09) | 0.95(15.03) | −6.20 | 4.80 (−16.41 to 4.02) | .23 | 23.35(14.41) | 6.44(23.88) | −6.91 | 8.25 (−19.94 to 3.01) | .01 |
+  TABLE: Table 3. | cap=Subgroup analysis of primary and secondary outcomes for the OBEGa and the TBEGb.
+    FOOT: aOBEG: outpatient-based exercise group.bTBEG: telerehabilitation-based exercise group.cOR: odds ratio.dODI: Oswestry Disability Index.eNPRS: Numeric Pain Rating Scale.fFABQ: Fear-Avoidance Beliefs Questionnaire.gSF-36: 36-item Short-Form Health Survey.
+    |  |  | Two weeks | Two weeks | Two weeks | Two weeks | Two weeks | Four weeks | Four weeks | Four weeks | Four weeks | Four weeks |
+    |  |  | OBEG (n=26), mean (SD) | TBEG (n=27), mean (SD) | Difference of change between 2 groups | Difference of change between 2 groups | P value | OBEG (n=25), mean (SD) | TBEG (n=26), mean (SD) | Difference of change between 2 groups | Difference of change between 2 groups | P value |
+    |  |  |  |  | Mean | ORc (95% CI) |  |  |  | Mean | OR (95% CI) |  |
+    | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome | Primary outcome |
+    |  | ODId | −5.11(9.26) | −5.61(7.30) | −0.50 | 0.64 (−5.63 to 4.63) | .84 | −9.76(8.54) | −14.16(12.14) | −4.40 | 0.83 (−10.37 to −2.25) | .15 |
+    | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes | Secondary outcomes |
+    |  | NPRSe | −2.42(1.98) | −2.00(1.60) | 0.42 | 0.59 (−0.58 to 1.43) | .40 | −3.40(2.31) | −3.72(3.84) | −0.32 | 0.29 (−2.12 to 1.52) | .72 |
+    |  | FABQf | −4.72(17.81) | −6.00(16.21) | −1.28 | 0.85 (−10.91 to 8.35) | .79 | −15.38(19.94) | −12.54(20.64) | 2.84 | 0.88 (−9.40 to 15.08) | .64 |
+    | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g | SF-36 g |
+    |  | Physical functioning | 11.05(16.63) | 13.64(23.31) | 2.58 | 0.47 (−10.36 to 15.53) | .69 | 11.90(14.87) | 11.88(24.93) | −0.03 | 0.94 (−12.60 to 12.54) | .99 |
+    |  | Role-physical | 5.79(32.50) | 13.86(41.89) | 8.07 | 1.25 (−15.90 to 32.05) | .50 | 23.57(35.25) | 18.13(41.49) | −5.45 | 1.40 (−28.78 to 17.88) | .64 |
+    |  | Bodily pain | 13.68(21.33) | 12.27(20.45) | −1.41 | 1.40 (−14.63 to 11.81) | .83 | 15.48(21.54) | 20.21(27.84) | 4.73 | 0.90 (−10.40 to 19.87) | .53 |
+    |  | General health | 10.00(11.18) | 9.32(14.33) | −0.68 | 1.50 (−8.90 to 7.53) | .87 | 12.62(14.97) | 13.75(5.13) | 1.13 | 0.58(−7.94 to 10.20) | .80 |
+    |  | Vitality | 8.31(15.50) | 4.32(15.83) | −4.00 | 0.83(−13.82 to 5.83) | .42 | 11.19(15.48) | 5.00(19.78) | −6.19 | 1.57(−16.98 to 4.60) | .25 |
+    |  | Social functioning | 4.15(22.) | 9.59(19.30) | 5.45 | 1.01(−7.66 to 18.56) | .41 | 6.57(17.97) | 11.25(19.51) | 4.67 | 0.67 (−6.60 to 15.94) | .41 |
+    |  | Role-emotional | 10.89(14.69) | 17.67(24.08) | 6.77 | 0.78(−18.58 to 32.13) | .59 | 24.24(43.56) | 31.50(50.69) | 7.26 | 0.12(−21.36 to 35.89) | .61 |
+    |  | Mental health | 7.32(18.19) | 0.95(15.03) | −6.36 | 1.68(−16.85 to 4.13) | .23 | 23.67(17.28) | 15.79(17.38) | −7.88 | 2.33(−18.32 to 2.57) | .14 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#07 | DOI: 10.1038/s41467-024-53048-0 | PMID: 39389964 | PMCID: PMC11467325 | Nature Communications (2024) | Tier=A Score=45.56
+XML: EPMC_XML | Tables: 2 | Notices: []
+FLAGS: ['has_cv', 'has_gbd']
+CLAIM:
+  [method_M18_elite_aimed_firewall/verified_new_hits.csv] tier=L1 | modality=aimed_binary_ml_xml | detector=f1_exceeds_harmonic_bound | summary_zh_or_en=[Table 1/Classifier C] Violates AM-HM theorem: F1=0.788 > AM(P,R)=0.7075 and > max(P,R)=0.739 (HM=0.7061, diff=+0.0819).
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Performance of RF classifiers under different classification criteria
+    FOOT: aPerformance matrices of training set (similarly hereafter); b Performance matrices of test set (similarly hereafter). RF: Random Forest, AUC: the area under receiver operating characteristic curve.
+    | RF-classifiers | criterion (\documentclass[12pt]{minimal} \usepackage{amsmath | ee (%) | number of selected features | accuracy | recall | precision | F-score | AUC |
+    | Classifier A | 1.86 | 80 | 56 | 0.978a | 0.993 | 0.976 | 0.984 | 0.997 |
+    | Classifier A | 1.86 | 80 | 56 | 0.784b | 0.903 | 0.801 | 0.831 | 0.768 |
+    | Classifier B | 2.40 | 90 | 62 | 0.980a | 0.990 | 0.977 | 0.983 | 0.998 |
+    | Classifier B | 2.40 | 90 | 62 | 0.790b | 0.859 | 0.809 | 0.831 | 0.832 |
+    | Classifier C | 3.00 | 95 | 47 | 0.937a | 0.936 | 0.910 | 0.922 | 0.987 |
+    | Classifier C | 3.00 | 95 | 47 | 0.751b | 0.739 | 0.676 | 0.788 | 0.701 |
+  TABLE: Table 2 | cap=Measured results of biocatalytic hydrolysis of substratesa
+    FOOT: asubstrate 1 (0.5 mmol) was incubated with amidase-containing Escherichia coli whole cell (0.5 g wet weight) in neutral phosphate buffer (0.1 M, 50 mL), and then was incubated at 30 °C. The detailed data was shown in Table S7. bIsolated yield. cDetermined by chiral HPLC analysis, and the detailed da
+    | Entry | Substrate | Product 1 (%)b(ee %)c | Product 2 (%)b(ee %)c | \documentclass[12pt]{minimal} \usepackage{amsmath} \usepacka |
+    | 1 | 1a | (R)-1a (44) (61) | (S)-2a (54) (52) | 1.05 |
+    | 2 | 1b | (R)-1b (57) (36) | (S)-2b (25) (74) | 1.35 |
+    | 3 | 1c | (R)-1c (52) (64) | (S)-2c (30) (80) | 1.72 |
+    | 4 | 1d | (R)-1d (45) (25) | (S)-2d (50) (24) | 0.43 |
+    | 5 | 1e | (R)-1e (48) (15) | (S)-2e (49) (13) | 0.24d |
+    | 6 | 1 f | (R)-1f (42) (81) | (S)-2f (51) (40) | 1.01 |
+    | 7 | 1 g | (R)-1g (41) (91) | (S)-2g (52) (62) | 1.54 |
+    | 8e | 1 h | (R)-1h (50) (59) | (S)-2h (35) (88) | 2.02 |
+    | 9 | 1i | (R)-1i (47) (90) | (S)-2i (37) (91) | 2.52 |
+    | 10 | 1j | (R)-1j (50) (51) | (S)-2j (31) (91) | 2.14 |
+    | 11 | 1k | (R)-1k (47) (70) | (S)-2k (32) (91) | 2.28 |
+    | 12 | 1 l | (R)-1l (50) (59) | (S)-2l (32) (84) | 1.83d |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#08 | DOI: 10.3389/fphar.2022.831208 | PMID: 35370712 | PMCID: PMC8971676 | Frontiers in Pharmacology (2022) | Tier=S Score=45.1
+XML: EPMC_XML | Tables: 5 | Notices: []
+FLAGS: ['has_bonferroni_fdr', 'has_exact_test', 'has_itt_pp']
+CLAIM:
+  [method_M11_tcm_clinical_netpharm/verified_new_hits.csv] tier=L1 | modality=Closed-Form Clinical Table/Stat | primary_rule=fraction_pct_mismatch | summary_en=Table 1 medical history rows contradict header sample sizes BYHW (n=40) and Control (n=40) across all 6 cells: BYHW divides by 29 (13 [44.80%], 8 [27.60%], 5 [17.20%]) while Control divides by 41 (> header n=40! 20 [48.80%], 9 [22.00%], 7 [17.10%]).
+RAW XML TABLES:
+  TABLE: TABLE 1 | cap=Baseline characteristics of participants between the BYHW and control groups.
+    FOOT: BYHW, Buyang Huanwu decoction; BMI, body mass index; SBP, systolic blood pressure; DBP, diastolic blood pressure; ACEI, angiotensin converting enzyme inhibitors; ARB, angiotensin receptor blocker; TCM, traditional Chinese medicine; NYHA, New York Heart Association.
+    | Characteristic | BYHW (n = 40) | Control (n = 40) | p value |
+    | Basic information | Basic information | Basic information | Basic information |
+    | Age (years) | 64.68 ± 7.89 | 64.93 ± 8.13 | 0.889 |
+    | Male n (%) | 27 (67.50%) | 26 (65.00%) | 0.813 |
+    | Female n (%) | 13 (32.50%) | 14 (35.00%) |  |
+    | BMI (kg/cm2) | 24.72 ± 3.70 | 24.27 ± 3.60 | 0.584 |
+    | SBP (mmHg) | 129.40 ± 17.35 | 127.80 ± 17.70 | 0.684 |
+    | DBP (mmHg) | 80.22 ± 9.94 | 77.50 ± 11.15 | 0.252 |
+    | Heart rate (bpm) | 69.65 ± 7.75 | 66.72 ± 7.74 | 0.097 |
+    | Respiratory rate (times/min) | 18.50 ± 1.15 | 18.63 ± 1.24 | 0.628 |
+    | Medical history n (%) | Medical history n (%) | Medical history n (%) | Medical history n (%) |
+    | History of hypertension | 13 (44.80%) | 20 (48.80%) | 0.112 |
+    | History of diabetes | 8 (27.60%) | 9 (22.00%) | 0.785 |
+    | Hyperlipidemia | 5 (17.20%) | 7 (17.10%) | 0.531 |
+    | Treatment n (%) | Treatment n (%) | Treatment n (%) | Treatment n (%) |
+    | Antiplatelet | 37 (92.50) | 35 (87.50%) | 0.456 |
+    | Beta-blockers | 19 (47.50%) | 28 (70.00%) | 0.041 |
+    | ACEI/ARB | 17 (42.5%) | 12 (30.00%) | 0.271 |
+    | Calcium antagonists | 3 (7.50%) | 7 (17.50%) | 0.176 |
+    | Statins | 32 (80.00%) | 33 (82.50%) | 0.775 |
+    | Diuretics | 13 (32.50%) | 10 (25.00%) | 0.459 |
+    | Aldosterone receptor antagonist | 11 (27.50%) | 12 (30.00%) | 0.812 |
+    | Nitric acid lipid | 9 (22.50%) | 11 (27.50%) | 0.606 |
+    | Digoxin | 8 (20.00%) | 4 (10.00%) | 0.21 |
+    | Clinical index | Clinical index | Clinical index | Clinical index |
+    | TCM syndrome score | 14.65 ± 3.16 | 15.75 ± 4.28 | 0.1948 |
+    | NYHA classification | NYHA classification | NYHA classification | NYHA classification |
+    | II n (%) | 25 (62.5%) | 25 (62.5%) | 1 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#09 | DOI: 10.3389/fendo.2023.1105062 | PMID: 36967760 | PMCID: PMC10034315 | Frontiers in Endocrinology (2023) | Tier=A Score=44.14
+XML: EPMC_XML | Tables: 4 | Notices: []
+FLAGS: ['has_cv', 'has_missing_data']
+CLAIM:
+  [method_M9_provincial_hosp_closedform/verified_new_hits.csv] tier=L1 | modality=Closed-Form Clinical Table/Stat | primary_rule=youden_mismatch | all_rules=youden_mismatch | summary_en=Table 4 reports severely inconsistent Youden Index on both XGBoost ML rows (Training N=735: Sens=0.408, Spec=0.992, reported Youden=0.783 vs exact 0.400, d=0.383; Testing N=190: Sens=0.250, Spec=0.974, reported 0.697 vs exact 0.224, d=0.473).
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Demographic characteristics, clinical features, and laboratory parameters of participants with GDM and non-GDM control participants in the training set.
+    FOOT: *p < 0.05.ALT, alanine aminotransferase; AST, aspartate aminotransferase; BMI, body mass index; GDM, gestational diabetes mellitus; HbA1c, glycated hemoglobin; MAP, mean arterial pressure.
+    | Variable | GDM (N = 147) | Non-GDM (N = 588) | p-value |
+    | Demographic characteristics | Demographic characteristics | Demographic characteristics | Demographic characteristics |
+    | Age (years) | 32.068 ± 4.208 | 30.005 ± 4.027 | 0.000* |
+    | Occupation, n (%) |  |  | 0.254 |
+    | None/homemaker | 43 (29.25%) | 145 (24.66%) |  |
+    | Working | 104 (70.75%) | 443 (75.34%) |  |
+    | Time spent in education (years), n (%) |  |  | 0.705 |
+    | < 12 | 18 (12.24%) | 83 (14.12%) |  |
+    | 12–16 | 117 (79.59%) | 466 (79.25%) |  |
+    | > 16 | 12 (8.16%) | 39 (6.63%) |  |
+    | Smoking, n (%) | 4 (2.72%) | 11 (1.87%) | 0.514 |
+    | Alcohol consumption, n (%) | 33 (22.45%) | 179 (30.44%) | 0.056 |
+    | Clinical features, n (%) | Clinical features, n (%) | Clinical features, n (%) | Clinical features, n (%) |
+    | Gravidity |  |  | 0.109 |
+    | 1 | 54 (36.73%) | 259 (44.05%) |  |
+    | ≥ 2 | 93 (63.27%) | 329 (55.95%) |  |
+    | Parity, n (%) |  |  | 0.193 |
+    | 0 | 76 (51.70%) | 339 (57.65%) |  |
+    | ≥ 1 | 71 (48.30%) | 249 (42.35%) |  |
+    | Menarche age (years) | 13.381 ± 1.411 | 13.536 ± 1.471 | 0.000* |
+    | Time since last pregnancy (years) | 2.8027 ± 3.309 | 1.9354 ± 2.637 | 0.001* |
+    | Pre-pregnancy BMI (kg/m2) | 21.681 ± 3.024 | 20.630 ± 2.582 | 0.000* |
+    | MAP (mmHg) | 80.896 ± 8.822 | 78.641 ± 7.735 | 0.002* |
+    | Previous GDM, n (%) | 36 (24.49%) | 18 (3.06%) | 0.000* |
+    | Previous macrosomia, n (%) | 2 (1.36%) | 8 (1.36%) | 1.000 |
+    | Polycystic ovary syndrome, n (%) | 9 (6.12%) | 21 (3.57%) | 0.162 |
+    | Family history of diabetes mellitus, n (%) | 21 (14.29%) | 51 (8.67%) | 0.041* |
+    | Laboratory parameters | Laboratory parameters | Laboratory parameters | Laboratory parameters |
+  TABLE: Table 2 | cap=Demographic characteristics, clinical features, and laboratory parameters of the training and testing sets.
+    FOOT: *p < 0.05.ALT, alanine aminotransferase; AST, aspartate aminotransferase; GDM, gestational diabetes mellitus; HbA1c, glycated hemoglobin; MAP, mean arterial pressure.
+    | Variables | Training set (N = 735) | Testing set (N = 190) | p-value |
+    | Demographic characteristics | Demographic characteristics | Demographic characteristics | Demographic characteristics |
+    | Age (years) | 30.418 ± 4.144 | 29.474 ± 3.590 | 0.004* |
+    | Occupation, n (%) |  |  | 0.255 |
+    | None/homemaker | 188 (25.578%) | 41 (5.578%) |  |
+    | Working | 547 (74.422%) | 149 (20.272%) |  |
+    | Time spent in education (years), n (%) |  |  | 0.125 |
+    | < 12 | 101 (13.741%) | 19 (2.585%) |  |
+    | 12–16 | 583 (79.320%) | 151 (20.544%) |  |
+    | > 16 | 51 (6.939%) | 20 (2.721%) |  |
+    | Smoking), n (%) | 15 (2.041%) | 4 (0.544%) | 0.955 |
+    | Alcohol consumption | 212 (28.844%) | 63 (8.571%) | 0.246 |
+    | Clinical features), n (%) | Clinical features), n (%) | Clinical features), n (%) | Clinical features), n (%) |
+    | Gravidity |  |  | 0.117 |
+    | 1 | 313 (42.585%) | 92 (12.517%) |  |
+    | ≥ 2 | 422 (57.415%) | 96 (13.061%) |  |
+    | Parity |  |  | 0.032* |
+    | 0 | 415 (56.463%) | 123 (16.735%) |  |
+    | ≥ 1 | 320 (43.537%) | 66 (8.980%) |  |
+    | Menarche age (years) | 13.505 ± 1.460 | 13.405 ± 1.724 | 0.421 |
+    | Time since last pregnancy (years) | 2.109 ± 2.803 | 1.739 ± 2.640 | 0.102 |
+    | Pre-pregnancy BMI (kg/m2) | 20.841 ± 2.707 | 20.966 ± 2.971 | 0.579 |
+    | MAP (mmHg) | 79.092 ± 8.009 | 81.422 ± 8.656 | 0.001* |
+    | Previous GDM, n (%) | 54 (7.347%) | 11 (1.497%) | 0.454 |
+    | Previous macrosomia, n (%) | 10 (1.361%) | 0 (0.000%) | 0.106 |
+    | Polycystic ovary syndrome, n (%) | 30 (4.082%) | 12 (1.633%) | 0.187 |
+    | Family history of diabetes mellitus, n (%) | 72 (9.796%) | 16 (2.177%) | 0.565 |
+    | Laboratory parameters | Laboratory parameters | Laboratory parameters | Laboratory parameters |
+  TABLE: Table 3 | cap=Four predictors included in the model using stepwise LR in the training set.
+    FOOT: LR, logistic regression; OR, odds ratio.
+    | Variable | β | SE | p-value | OR | 95% CI |
+    | Age (years) | 0.096 | 0.024 | 0.000 | 1.101 | 1.052 to 1.154 |
+    | Previous GDM | 2.057 | 0.321 | 0.000 | 7.822 | 4.172 to 14.666 |
+    | MAP (mmHg) | 0.029 | 0.012 | 0.020 | 1.029 | 1.005 to 1.054 |
+    | HbA1c (%) | 1.301 | 0.335 | 0.000 | 3.672 | 1.903 to 7.083 |
+    | Constant | –13.542 | 2.045 | 0.000 | 0.000 | 0.000 to 0.000 |
+  TABLE: Table 4 | cap=Accuracy of the four prediction models.
+    FOOT: AUC, area under the receiver operating characteristic curve; XG Boost ML, extreme gradient boosting (XG) machine learning (ML).
+    |  |  | Accuracy (95% Cl) | AUC (95% Cl) | Cut-off point | Youden’s index | Sensitivity | Specificity | Positive predictive value | Negative predictive value |
+    | Training set (N = 735) | Model using stepwise logistic regression | 0.786 | 0.752 (0.706 to 0.797) | 0.240 | 0.391 | 0.544 | 0.847 | 0.471 | 0.881 |
+    | Training set (N = 735) | Model using XG Boost ML | 0.875 (0.849 to 0.898) | 0.946 | 0.500 | 0.783 | 0.408 | 0.992 | 0.923 | 0.870 |
+    | Testing set (N = 190) | Model using stepwise logistic regression | 0.842 | 0.745 (0.648 to 0.842) | 0.310 | 0.433 | 0.500 | 0.922 | 0.600 | 0.888 |
+    | Testing set (N = 190) | Model using XG Boost ML | 0.837 (0.777 to 0.886) | 0.750 | 0.518 | 0.697 | 0.250 | 0.974 | 0.692 | 0.848 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#10 | DOI: 10.1186/s13244-024-01623-w | PMID: 38536542 | PMCID: PMC10973314 | Insights into Imaging (2024) | Tier=A Score=44.03
+XML: EPMC_XML | Tables: 4 | Notices: []
+FLAGS: ['has_cv']
+CLAIM:
+  [method_M18_elite_aimed_firewall/verified_new_hits.csv] tier=L1 | modality=aimed_binary_ml_xml | detector=accuracy_outside_sens_spec | summary_zh_or_en=[Table 4/Intratumoral] Binary mathematical impossibility: Accuracy=0.85 strictly outside [Sens,Spec]=[0.9, 1.0] by 0.0500.
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Baseline characteristics of included patients diagnosed with HCC
+    FOOT: HCC hepatocellular carcinoma, HBV hepatitis B virus, HCV hepatitis C virus, AFP alpha-fetoprotein, ALT alanine aminotransferase, AST aspartate aminotransferase, TB total bilirubin, PT prothrombin time, PS performance status, BCLC Barcelona Clinical Liver Cancer. HCC differentiation rate was calculat
+    |  | Total (n = 265) | Training cohort (n = 184) | Validation cohort (n = 81) | p value |
+    | Age (years) | 62.80 ± 10.38 | 63.12 ± 10.18 | 62.09 ± 10.87 | 0.675 |
+    | Sex (n, %) | Sex (n, %) | Sex (n, %) | Sex (n, %) | Sex (n, %) |
+    | Male | 210 (79.25) | 145 (78.80) | 66 (81.48) | 0.618 |
+    | Female | 55 (20.75) | 39 (21.20) | 15 (81.48) |  |
+    | Etiology (n, %) | Etiology (n, %) | Etiology (n, %) | Etiology (n, %) | Etiology (n, %) |
+    | HBV/HCV | 199 (75.09) | 138 (75.00) | 61 (75.31) | 0.957 |
+    | None | 66 (24.91) | 46 (25.00) | 20 (24.69) |  |
+    | AFP (n, %) | AFP (n, %) | AFP (n, %) | AFP (n, %) | AFP (n, %) |
+    | ≥ 20 ng/mL | 107 (40.38) | 78 (42.39) | 29 (35.80) | 0.314 |
+    | < 20 ng/mL | 158 (59.62) | 106 (57.61) | 52 (64.20) |  |
+    | ALT (U/L) | 26.80 (18.50–39.60) | 26.85 (18.40–39.65) | 26.20 (18.60–35.30) | 0.715 |
+    | AST (U/L) | 31.75 (25.99–43.15) | 31.80 (25.60–42.90) | 31.70 (26.40–45.40) | 0.814 |
+    | TB (μmol/L) | 13.60 (10.90–19.20) | 13.25 (10.88–19.20) | 15.00 (11.10–19.90) | 0.253 |
+    | PT (s) | 12.20 (11.60–13.00) | 12.30 (11.60–13.00) | 12.10 (11.60–12.80) | 0.438 |
+    | Albumin (g/L) | 40.31 (37.40–43.50) | 40.20 (36.80–43.15) | 40.80 (37.90–44.90) | 0.134 |
+    | Child–Pugh grade (n, %) | Child–Pugh grade (n, %) | Child–Pugh grade (n, %) | Child–Pugh grade (n, %) | Child–Pugh grade (n, %) |
+    | A | 237 (89.43) | 166 (90.22) | 71 (87.65) | 0.532 |
+    | B | 28 (10.57) | 18 (9.78) | 10 (12.35) |  |
+    | PS (n, %) | PS (n, %) | PS (n, %) | PS (n, %) | PS (n, %) |
+    | 0 | 262 (98.87) | 182 (98.91) | 80 (98.77) | 0.917 |
+    | 1 | 3 (1.13) | 2 (1.09) | 1 (1.23) |  |
+    | HCC number (n, %) | HCC number (n, %) | HCC number (n, %) | HCC number (n, %) | HCC number (n, %) |
+    | Solitary | 253 (95.47) | 176 (95.65) | 77 (95.06) | 0.831 |
+    | Two | 12 (4.53) | 8 (4.35) | 4 (4.94) |  |
+    | BCLC stage (n, %) | BCLC stage (n, %) | BCLC stage (n, %) | BCLC stage (n, %) | BCLC stage (n, %) |
+    | 0 ~ A | 235 (88.68) | 166 (90.22) | 69 (85.19) | 0.234 |
+    | B ~ C | 30 (11.32) | 18 (9.78) | 12 (14.81) |  |
+  TABLE: Table 2 | cap=Clinical features of each HCC nodule
+    FOOT: pHCC poorly differentiated HCC, npHCC non-poorly differentiated HCC, NAPHE non-rim arterial phase hyperenhancement
+    | Clinical features | Training cohort (n = 193) | Training cohort (n = 193) | Training cohort (n = 193) | Validation cohort (n = 84) | Validation cohort (n = 84) | Validation cohort (n = 84) |
+    | Clinical features | pHCC (n = 48) | npHCC (n = 145) | p value | pHCC (n = 26) | npHCC (n = 58) | p value |
+    | Tumor size (cm) | 6.00 ± 3.95 | 4.15 ± 2.45 | 0.002 | 5.78 ± 3.44 | 4.63 ± 2.82 | 0.158 |
+    | Non-smooth margin (n, %) | 29 (60.42) | 45 (31.03) | < 0.001 | 15 (57.69) | 19 (32.76) | 0.056 |
+    | Irregular shape (n, %) | 30 (62.50) | 51 (35.17) | 0.002 | 16 (61.54) | 21 (36.21) | 0.054 |
+    | NAPHE (n, %) | 47 (97.92) | 140 (96.55) | 1.0 | 26 (100.00) | 57 (98.28) | 1.0 |
+    | Non-peripheral washout (n, %) | 47 (97.92) | 135 (93.10) | 0.375 | 25 (96.15) | 56 (96.55) | 1.0 |
+    | Enhancing capsule (n, %) | 44 (91.67) | 137 (94.48) | 0.722 | 23 (88.46) | 52 (89.66) | 1.0 |
+    | Nodule-in-nodule (n, %) | 6 (12.50) | 10 (6.90) | 0.358 | 1 (3.85) | 3 (5.17) | 1.0 |
+    | Mosaic architecture (n, %) | 27 (56.25) | 43 (29.66) | 0.002 | 13 (50.00) | 24 (41.38) | 0.618 |
+    | Intratumoral blood products (n, %) | 21 (43.75) | 35 (24.14) | 0.016 | 10 (38.46) | 15 (25.86) | 0.363 |
+    | Intratumoral fat content (n, %) | 23 (47.92) | 38 (26.21) | 0.009 | 12 (46.15) | 19 (32.76) | 0.352 |
+    | Mild-moderate T2 hyperintensity (n, %) | 48 (100.00) | 145 (100.00) | 1.0 | 26 (100.00) | 58 (100.00) | 1.0 |
+    | Corona enhancement (n, %) | 26 (54.17) | 41 (28.28) | 0.002 | 13 (50.00) | 22 (37.93) | 0.425 |
+    | Iron sparing (n, %) | 41 (85.42) | 134 (92.41) | 0.247 | 23 (88.46) | 53 (91.38) | 0.985 |
+  TABLE: Table 3 | cap=Univariate and multivariate analysis for pHCC
+    |  | Univariate analysis | Univariate analysis | Univariate analysis | Multivariate analysis | Multivariate analysis | Multivariate analysis |
+    | Variables | OR | 95% CI | p value | OR | 95% CI | p value |
+    | Tumor size | 1.04 | 1.02–1.05 | < 0.001 | 1.12 | 1.10–1.14 | 0.002 |
+    | Non-smooth margin | 1.26 | 1.15–1.37 | < 0.001 | 1.23 | 1.06–1.58 | 0.034 |
+    | Irregular shape | 1.24 | 1.14–1.35 | < 0.001 | 1.03 | 0.86–1.23 | 0.791 |
+    | NAPHE | 1.14 | 0.86–1.50 | 0.453 |  |  |  |
+    | Non-peripheral washout | 1.14 | 0.93–1.39 | 0.282 |  |  |  |
+    | Enhancing capsule | 0.93 | 0.79–1.10 | 0.478 |  |  |  |
+    | Nodule-in-nodule | 1.09 | 0.92–1.30 | 0.386 |  |  |  |
+    | Mosaic architecture | 1.19 | 1.09–1.30 | 0.001 | 1.20 | 1.14–1.26 | 0.008 |
+    | Intratumoral blood products | 1.18 | 1.07–1.30 | 0.005 | 0.98 | 0.87–1.10 | 0.757 |
+    | Intratumoral fat content | 1.19 | 1.08–1.30 | 0.003 | 1.04 | 0.92–1.18 | 0.593 |
+    | Mild-moderate T2 hyperintensity | 0.0 | 0–∞ | 1.0 |  |  |  |
+    | Corona enhancement | 1.20 | 1.10–1.31 | 0.001 | 0.93 | 0.79–1.10 | 0.49 |
+    | Iron sparing | 0.88 | 0.76–1.02 | 0.156 |  |  |  |
+  TABLE: Table 4 | cap=Diagnostic performance of the different model for predicting pHCC in the training and validation cohorts
+    | Model name | Dilation distance (mm) | Number of features | Cohort | Accuracy | AUC (95% CI) | Sensitivity | Specificity |
+    | Clinical | NA | 3 | Training | 0.63 | 0.77 (0.69–0.86) | 0.83 | 0.57 |
+    | Clinical | NA | 3 | Validation | 0.77 | 0.73 (0.45–1.00) | 1.0 | 0.80 |
+    | Intratumoral | NA | 12 | Training | 0.85 | 0.92 (0.87–0.96) | 0.83 | 0.85 |
+    | Intratumoral | NA | 12 | Validation | 0.85 | 0.82 (0.58–1.00) | 1.00 | 0.90 |
+    | Peritumoral_5mm | 5 | 15 | Training | 0.85 | 0.84 (0.74–0.93) | 0.77 | 0.87 |
+    | Peritumoral_5mm | 5 | 15 | Validation | 0.77 | 0.77 (0.52–1.00) | 1.00 | 0.80 |
+    | Peritumoral_10mm | 10 | 7 | Training | 0.89 | 0.87 (0.80–0.95) | 0.71 | 0.94 |
+    | Peritumoral_10mm | 10 | 7 | Validation | 0.62 | 0.80 (0.37–1.00) | 1.0 | 0.55 |
+    | Peritumoral_20mm | 20 | 7 | Training | 0.76 | 0.73 (0.62–0.84) | 0.66 | 0.79 |
+    | Peritumoral_20mm | 20 | 7 | Validation | 0.62 | 0.68 (0.32–1.00) | 1.00 | 0.60 |
+    | IntraPeri | NA | 12 | Training | 0.81 | 0.95 (0.91–0.98) | 0.97 | 0.77 |
+    | IntraPeri | NA | 12 | Validation | 0.77 | 0.86 (0.56–1.00) | 1.00 | 0.73 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#11 | DOI: 10.1038/s41746-025-01885-8 | PMID: 40784991 | PMCID: PMC12336336 | npj Digital Medicine (2025) | Tier=A Score=43.82
+XML: EPMC_XML | Tables: 2 | Notices: []
+FLAGS: ['has_cv', 'has_bootstrap']
+CLAIM:
+  [method_M18_elite_aimed_firewall/verified_new_hits.csv] tier=L1 | modality=aimed_binary_ml_xml | detector=youden_mismatch | summary_zh_or_en=[Table 2/Multi-Task 2: Time-to-event cancer risk ] Youden index mismatch: reported=0.6234 vs Sens+Spec-1=0.6857 (diff=0.0623).
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Baseline characteristics of the study population
+    | Characteristics | Totaln = 598 | Patients with MTN (%) = 73 (12.2) | Patients without MTN (%) = 525 (87.8) | P value |
+    | Mean follow-up duration: 7.51 years | Mean follow-up duration: 7.51 years | Mean follow-up duration: 7.51 years | Mean follow-up duration: 7.51 years | Mean follow-up duration: 7.51 years |
+    | Gender |  |  |  | 0.018 |
+    | Female | 296 (49.5) | 45 (7.5) | 251 (42.0) |  |
+    | Male | 302 (50.5) | 28 (4.7) | 274 (45.8) |  |
+    | Age |  |  |  | 0.008 |
+    | <50 | 208 (34.8) | 16 (2.7) | 192 (32.1) |  |
+    | ≥50 | 390 (65.2) | 57 (9.5) | 333(55.7) |  |
+    | Alcohol |  |  |  | 0.318 |
+    | Current or former | 131 (21.9) | 18 (3.0) | 113 (18.9) |  |
+    | Never | 467 (78.1) | 55 (9.2) | 412 (68.9) |  |
+    | Tobacco |  |  |  | <0.001 |
+    | Current or former | 104 (17.4) | 31 (5.2) | 73 (12.2) |  |
+    | Never | 494 (82.6) | 42 (7.0) | 452 (75.6) |  |
+    | Clinical sub-type |  |  |  | <0.001 |
+    | Homogeneous | 299 (50.0) | 6 (1.0) | 293 (49.0) |  |
+    | Non-homogeneous | 299 (50.0) | 67 (11.2) | 232 (38.8) |  |
+    | Lesion site |  |  |  | <0.001 |
+    | Buccal mucosa | 272 (45.5) | 16 (2.7) | 256 (42.8) |  |
+    | Tongue | 173 (28.9) | 35 (5.9) | 138 (23.1) |  |
+    | Gingiva | 98 (16.4) | 10 (1.7) | 88 (14.7) |  |
+    | Floor of the mouth | 23 (3.8) | 9 (1.5) | 14 (2.3) |  |
+    | Palate | 22 (3.7) | 1 (0.2) | 21 (3.5) |  |
+    | Lip | 10 (1.7) | 2 (0.3) | 8 (1.3) |  |
+    | Diameter |  |  |  | 0.043 |
+    | <2 cm = 1 | 570 (95.3) | 66 (11.0) | 504 (84.3) |  |
+    | ≥2 cm = 2 | 28 (4.7) | 7 (1.2) | 21 (3.5) |  |
+    | Lesion size |  |  |  | <0.001 |
+  TABLE: Table 2 | cap=Performance Metrics of OMMT-PredNet for Multi-Task Analysis in Oral Leukoplakia
+    FOOT: OMMT-PredNet C-Index = 0.7947 (95% CI = 0.7789, 0.8105).
+    | Parameters | Parameters | AUC | Brier score | Youden’s index | F1 score | Precision | Balanced accuracy | Sensitivity | Specificity | PPV | NPV |
+    | Multi-Task 1: Oral epithelial dysplasia identification | Training & Internal Validation (Hong Kong Cohort = 598) | 0.9219 (95% CI = 0.9088, 0.9349) | 0.1080 (95% CI = 0.1018, 0.1142) | 0.7113 (95% CI = 0.6794, 0.7432) | 0.8550 (95% CI = 0.8456, 0.8644) | 0.9303 (95% CI = 0.8786, 0.9820) | 0.8471 (95% CI = 0.8362, 0.8580) | 0.7931 (95% CI = 0.7503, 0.8359) | 0.9182 (95% CI = 0.8502, 0.9862) | 0.9303 (95% CI = 0.8786, 0.9820) | 0.7722 (95% CI = 0.7474, 0.7970) |
+    | Multi-Task 1: Oral epithelial dysplasia identification | External Validation (ZheJiang Cohort = 51) | 0.8786 (95% CI = 0.8471, 0.9101) | 0.1379 (95% CI = 0.1189, 0.1569) | 0.6571 (95% CI = 0.5829, 0.7313) | 0.8089 (95% CI = 0.7646, 0.8532) | 0.9218 (95% CI = 0.8185, 1.0251) | 0.8286 (95% CI = 0.7915, 0.8657) | 0.7286 (95% CI = 0.6314, 0.8258) | 0.9286 (95% CI = 0.8200, 1.0372) | 0.9218 (95% CI = 0.8185, 1.0251) | 0.7777 (95% CI = 0.7224, 0.8330) |
+    | Multi-Task 2: Time-to-event cancer risk prediction | Training & internal validation (Hong Kong cohort = 598) | 0.9592 (95% CI = 0.9491, 0.9693) | 0.0911 (95% CI = 0.0757, 0.1065) | 0.8039 (95% CI = 0.7584, 0.8494) | 0.8972 (95% CI = 0.8741, 0.9203) | 0.9442 (95% CI = 0.9094, 0.9790) | 0.9020 (95% CI = 0.8792, 0.9248) | 0.8549 (95% CI = 0.8331, 0.8767) | 0.9490 (95% CI = 0.9163, 0.9817) | 0.9442 (95% CI = 0.9094, 0.9790) | 0.8674 (95% CI = 0.8481, 0.8867) |
+    | Multi-Task 2: Time-to-event cancer risk prediction | External validation (ZheJiang cohort = 51) | 0.9469 (95% CI = 0.9145, 0.9793) | 0.1230 (95% CI = 0.0565, 0.1895) | 0.6234 (95% CI = 0.2934, 0.9534) | 0.7455 (95% CI = 0.7329, 0.7581) | 0.7333 (95% CI = 0.5482, 0.9184) | 0.8643 (95% CI = 0.8445, 0.8841) | 0.8000 (95% CI = 0.6413, 0.9587) | 0.8857 (95% CI = 0.8064, 0.9650) | 0.7333 (95% CI = 0.5482, 0.9184) | 0.9329 (95% CI = 0.8927, 0.9731) |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#12 | DOI: 10.1016/j.lanwpc.2022.100406 | PMID: 35243459 | PMCID: PMC8873940 | Lancet Regional Health (2022) | Tier=A Score=39.6
+XML: NCBI_EFETCH | Tables: 5 | Notices: []
+FLAGS: ['has_bonferroni_fdr', 'has_missing_data']
+CLAIM:
+  [method_M17_elite_clinical_firewall/verified_new_hits.csv] tier=L1 | modality=M17_4way_regression_closure | n_broken_rows=3 | checks=C3_effect_outside_ci,C4_ci_p_flip | summary_zh_or_en=[Table 5] Other vs. urokinase: OR/HR=0.1 strictly outside 95% CI [0.9, 1.1] ; [Table 5] Stent implantation alone: 95% CI [0.49, 0.86] excludes 1.0 cleanly yet P=0.111 ; [Table 5] Other combinations: 95% CI [0.7, 0.89] excludes 1.0 cleanly yet P=0.550
+RAW XML TABLES:
+  TABLE: Table 5 | cap=Multivariable regression models to compare characteristics of patients from different grades of hospitals.
+    FOOT: Values are presented as OR (95% CI) for categorical dependent variables and β ± SE for continuous dependent variables.All models were adjusted for age, sex, ethnicity, patient source, ambulance to hospitals, and hospital regions. aAdditionally adjusted for NIHSS scores before EVT, OPT, and types of 
+    | Items | Tertiary vs. secondary hospitals | Tertiary vs. secondary hospitals |
+    |  | OR (95%CI) or β ± SE | P value |
+    | Paitents Receiving IVT |  |  |
+    | NIHSS before IVT |  |  |
+    | 4∼25 vs. ≤3 | 0·80 (0·78–0·82) | <0·001 |
+    | ≥26 vs. ≤3 | 0·91 (0·84–0·97) | 0·009 |
+    | DNT (min) | −0·31 ± 0·17 | 0·074 |
+    | ≤30 vs. >60 | 1·15 (1·12–1·19) | <0·001 |
+    | 31∼45 vs. >60 | 0·93 (0·90–0·95) | <0·001 |
+    | 46∼60 vs. >60 | 0·88 (0·86–0·91) | <0·001 |
+    | ONT (min) | 8·67 ± 0·39 | <0·001 |
+    | ≤180 vs. >270 | 0·80 (0·77–0·83) | <0·001 |
+    | 181∼270 vs. >270 | 1·02 (0·99–1·06) | 0·232 |
+    | Thrombolytic agents, n (%) |  |  |
+    | rt-PA vs. urokinase | 2·16 (2·11–2·21) | <0·001 |
+    | Other vs. urokinase | 0·10 (0·90–1·10) | <0·001 |
+    | Complications of IVT, n (%) |  |  |
+    | All complications | 0·67 (0·65–0·70) | <0·001a |
+    | Intracranial hemorrhage | 1·00 (0·94–1·06) | 0·750a |
+    | Gastrointestinal bleeding | 1·17 (1·01–1·34) | 0·018a |
+    | Gingival bleeding | 0·56 (0/54–0·58) | <0·001a |
+    | Bleeding in other parts | 0·70 (0·63–0·77) | <0·001a |
+    | Other | 0·80 (0·72–0·89) | <0·001a |
+    | Patients Receiving IVT |  |  |
+    | NIHSS before EVT |  |  |
+    | 10∼19 vs. ≤9 | 1·17 (1·05–1·30) | 0·004 |
+    | ≥20 vs. ≤9 | 1·01 (0·90–1·13) | 0·917 |
+    | DPT (min) | −22·96 ± 1·91 | <0·001 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#13 | DOI: 10.1155/2021/5518717 | PMID: 34188680 | PMCID: PMC8195660 | Journal of Oncology (2021) | Tier=A Score=38.55
+XML: NCBI_EFETCH | Tables: 2 | Notices: []
+FLAGS: ['has_cv', 'has_exact_test']
+CLAIM:
+  [method_M2_aimed_f1_youden_audit/verified_new_hits.csv] tier=L1 | modality=M2_AI_Med_ClosedForm | detectors=accuracy_outside_sens_spec | table_label=Table 2 | row_label=T1WI-HCR | top_detector=accuracy_outside_sens_spec | observed=0.71 | expected="[0.75, 0.78]" | diff=0.04 | summary_en=Binary mathematical impossibility: Accuracy=0.71 strictly outside [Sens,Spec]=[0.75, 0.78] by 0.0400.
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Cohort characteristics of 268 patients with BM and GBM.
+    | Characteristics | Groups | Full (n = 268) | Training (n = 208) | Testing (n = 60) | P value |
+    | Age (years) | Mean± | 55.48 | 55.63 | 54.96 | 0.74 |
+    | Age (years) | SD | 9.18 | 9.36 | 8.68 | 0.74 |
+    | Gender | Male | 170 | 138 | 33 | 0.22 |
+    | Gender | Female | 98 | 70 | 27 | 0.22 |
+    | Tumor types | BM | 128 | 98 | 30 |  |
+    | Tumor types | GBM | 140 | 110 | 30 |  |
+  TABLE: Table 2 | cap=The performance comparison of multimodality and single-modality models.
+    FOOT: The bold values represent the highest accuracy and specificity.
+    | Models | Training AUC | Cross-validation mean AUC | Test AUC | Accuracy | Sensitivity | Specificity |
+    | T1CE-HCR | 0.99 | 0.94 | 0.93 | 0.82 | 0.70 | 0.93 |
+    | T1CE-HCR+DLR | 0.99 | 0.95 | 0.97 | 0.85 | 0.84 | 0.93 |
+    | T1WI-HCR | 1.00 | 0.90 | 0.86 | 0.71 | 0.75 | 0.78 |
+    | T1WI-HCR+DLR | 0.99 | 0.91 | 0.87 | 0.76 | 0.75 | 0.83 |
+    | T2WI-HCR | 1.00 | 0.95 | 0.76 | 0.73 | 0.85 | 0.66 |
+    | T2WI-HCR+DLR | 1.00 | 0.96 | 0.80 | 0.78 | 0.80 | 0.83 |
+    | Multimodality-HCR | 1.00 | 0.92 | 0.81 | 0.71 | 0.70 | 0.82 |
+    | Multimodality-HCR + DLR | 1.00 | 0.96 | 0.84 | 0.75 | 0.71 | 0.91 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#14 | DOI: 10.1186/s12893-021-01154-x | PMID: 34011324 | PMCID: PMC8132410 | BMC Surgery (2021) | Tier=A Score=38.52
+XML: NCBI_EFETCH | Tables: 5 | Notices: []
+FLAGS: ['has_exact_test']
+CLAIM:
+  [method_M12_5specialties_rct/verified_new_hits.csv] tier=L1 | modality=closed_form_math | rule=regression_exp_beta:exp_beta_vs_or_hr | summary_zh_or_en=Table 5 logistic regression violates OR=exp(beta) AND Wald CI exp(beta±1.96*SE) in ALL 5/5 rows (e.g., Age>=30y: beta=0.85, SE=0.23, OR=4.18 [1.23-7.09], p=0.018 vs true exp(0.85)=2.340 [1.49-3.67], p=0.00022; BMI>=24: beta=0.99, SE=0.13, OR=2.39 vs true 2.691).
+RAW XML TABLES:
+  TABLE: Table 5 | cap=The results of logistic regression analysis
+    | Factors | β | S‾x | OR | 95%CI | p |
+    | Age ≥ 30y | 0.85 | 0.23 | 4.18 | 1.23–7.09 | 0.018 |
+    | BMI ≥ 24 | 0.99 | 0.13 | 2.39 | 1.02–4.55 | 0.027 |
+    | Duration of cesarean section ≥ 1.5 h | 0.83 | 0.23 | 3.90 | 1.28–5.42 | 0.009 |
+    | Estimated blood loss ≥ 400 ml | 0.66 | 0.17 | 2.35 | 1.10–4.37 | 0.042 |
+    | The duration of urinary catheter ≥ 24 h | 0.79 | 0.20 | 3.18 | 1.21–5.71 | 0.012 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#15 | DOI: 10.1186/s13244-023-01445-2 | PMID: 37466728 | PMCID: PMC10356736 | Insights into Imaging (2023) | Tier=A Score=38.43
+XML: NCBI_EFETCH | Tables: 2 | Notices: []
+FLAGS: ['has_exact_test', 'has_missing_data']
+CLAIM:
+  [method_M18_elite_aimed_firewall/verified_new_hits.csv] tier=L1 | modality=aimed_binary_ml_xml | detector=accuracy_outside_sens_spec | summary_zh_or_en=[Table 2/LGB] Binary mathematical impossibility: Accuracy=0.806 strictly outside [Sens,Spec]=[0.893, 0.917] by 0.0870.
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Comparison of clinical and radiological characteristics of the training and test sets
+    FOOT: ap values were obtained by using Wilcoxon rank sum test; bp values were obtained by using independent sample t test; cp values were obtained by using the Chi-squared test
+    | Characteristics | Training set (n = 240) | Training set (n = 240) | p value | Test set (n = 60) | Test set (n = 60) | p value |
+    | Characteristics | NPVR ≥ 80% (n = 136) | NPVR < 80% (n = 104) | p value | NPVR ≥ 80% (n = 36) | NPVR < 80% (n = 24) | p value |
+    | Age (years) | 40 (35, 44) | 40 (35, 44) | 0.804a | 41.0 ± 6.5 | 38.4 ± 7.3 | 0.226b |
+    | Abdominal fat (mm) | 14.6 (12.0, 18.6) | 16.1 (12.5, 19.9) | 0.052a | 16.7 ± 6.4 | 16.4 ± 6.5 | 0.844b |
+    | Size (mm) | 47.7 (40.5, 56.9) | 51.6 (46.7, 61.3) | 0.001a | 52.5 ± 10.7 | 51.1 ± 9.5 | 0.606b |
+    | Volume (cm3) | 55.93 (33.60, 95.71) | 71.65 (52.84, 118.59) | 0.001a | 68.99 (46.19, 114.30) | 71.71 (43.54, 102.96) | 0.928a |
+    | Type |  |  | < 0.001c 0.001c |  |  | 0.027c |
+    | Submucosal | 3 | 3 |  | 0 | 0 |  |
+    | Intramural | 116 | 59 |  | 32 | 16 |  |
+    | Subserosal | 17 | 42 |  | 4 | 9 |  |
+    | T2 signal intensity |  |  | < 0.001c |  |  | 0.067c |
+    | Low intensity | 74 | 55 |  | 15 | 10 |  |
+    | Intermediate intensity | 27 | 17 |  | 4 | 8 |  |
+    | High intensity | 35 | 32 |  | 17 | 6 |  |
+    | T2 signal homogeneity |  |  | < 0.001c |  |  | 0.457c |
+    | Homogeneous | 99 | 57 |  | 19 | 15 |  |
+    | Inhomogeneous | 37 | 47 |  | 17 | 9 |  |
+    | CE signal homogeneity |  |  | 0.001c |  |  | 0.357c |
+    | Less than myometrium | 67 | 55 |  | 21 | 15 |  |
+    | Equivalent to myometrium | 51 | 20 |  | 11 | 4 |  |
+    | Greater than myometrium | 18 | 29 |  | 4 | 5 |  |
+    | CE signal homogeneity |  |  | 0.870c |  |  | 0.285c |
+    | Homogeneous | 47 | 37 |  | 13 | 12 |  |
+    | Inhomogeneous | 89 | 67 |  | 23 | 12 |  |
+  TABLE: Table 2 | cap=Performance comparison of LightGBM models and XGBoost models
+    FOOT: p values were obtained by performing DeLong test between LightGBM and XGBoost models constructed using the same features
+    | Comparison | Predictive models | Predictive models | AUC [95% CI] | Accuracy | Precision | Sensitivity | Specificity | p value |
+    | LGB | T2WI | Training set | 0.974 [0.973–0.974] | 0.897 | 0.903 | 0.890 | 0.891 |  |
+    | LGB | T2WI | Test set | 0.872 [0.871–0.875] | 0.806 | 0.75 | 0.917 | 0.893 | 0.023 |
+    | LGB | CE-T1WI | Training set | 0.899 [0.894–0.899] | 0.831 | 0.821 | 0.846 | 0.841 |  |
+    | LGB | CE-T1WI | Test set | 0.848 [0.846–0.857] | 0.750 | 0.821 | 0.639 | 0.705 | 0.030 |
+    | XGB | T2WI | Training set | 0.951 [0.947–0.955] | 0.886 | 0.852 | 0.934 | 0.927 |  |
+    | XGB | T2WI | Test set | 0.838 [0.829–0.842] | 0.750 | 0.701 | 0.861 | 0.82 | 0.023 |
+    | XGB | CE-T1WI | Training set | 0.872 [0.864–0.873] | 0.783 | 0.789 | 0.772 | 0.777 |  |
+    | XGB | CE-T1WI | Test set | 0.843 [0.841–0.849] | 0.750 | 0.846 | 0.610 | 0.700 | 0.030 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#16 | DOI: 10.1186/s13244-024-01713-9 | PMID: 38816553 | PMCID: PMC11139827 | Insights into Imaging (2024) | Tier=A Score=38.23
+XML: EPMC_XML | Tables: 5 | Notices: []
+FLAGS: ['has_cv', 'has_exact_test']
+CLAIM:
+  [method_M18_elite_aimed_firewall/verified_new_hits.csv] tier=L1 | modality=aimed_binary_ml_xml | detector=accuracy_outside_sens_spec | summary_zh_or_en=[Table 4/E_Intra] Binary mathematical impossibility: Accuracy=0.796 strictly outside [Sens,Spec]=[0.5, 0.648] by 0.1480.
+RAW XML TABLES:
+  TABLE: Table 4 | cap=Performance of differentiating Luminal form the others and Luminal A form Luminal B within the Luminal using phase and region one-to-one model
+    FOOT: No statistically significant difference was observed (Delong test)E_Intra intratumoral region from the early phase, E_Peri peritumoral region from the early phase, P_Intra intratumoral region from the peak phase, P_Peri peritumoral region from the peak phase, D_Intra intratumoral region from the del
+    | Model | Training | Training | Training | Training | Validation | Validation | Validation | Validation | Test | Test | Test |
+    |  | AUC (95% CI) | SEN | SPE | ACC | AUC (95% CI) | SEN | SPE | ACC | AUC (95% CI) | SEN | SPE |
+    | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other | Luminal vs. Other |
+    | E_Intra | 0.682 (0.632, 0.73) | 0.732 | 0.578 | 0.634 | 0.681 (0.580, 0.773) | 0.755 | 0.500 | 0.655 | 0.672 (0.559, 0.785) | 0.648 | 0.500 |
+    | E_Peri | 0.688 (0.639, 0.737) | 0.488 | 0.822 | 0.702 | 0.684 (0.577, 0.784) | 0.585 | 0.676 | 0.621 | 0.681 (0.566, 0.797) | 0.773 | 0.614 |
+    | P_Intra | 0.643 (0.588, 0.693) | 0.748 | 0.471 | 0.571 | 0.549 (0.440, 0.655) | 0.660 | 0.412 | 0.563 | 0.703 (0.594, 0.812) | 0.636 | 0.727 |
+    | P_Peri | 0.694 (0.645, 0.742) | 0.717 | 0.609 | 0.648 | 0.669 (0.562, 0.768) | 0.868 | 0.412 | 0.690 | 0.676 (0.560, 0.792) | 0.705 | 0.682 |
+    | D_Intra | 0.726 (0.678, 0.772) | 0.748 | 0.609 | 0.659 | 0.714 (0.621, 0.806) | 0.736 | 0.588 | 0.678 | 0.712 (0.603, 0.821) | 0.614 | 0.773 |
+    | D_Peri | 0.689 (0.640, 0.736) | 0.567 | 0.707 | 0.656 | 0.674 (0.576, 0.765) | 0.660 | 0.500 | 0.598 | 0.697 (0.583, 0.810) | 0.773 | 0.636 |
+    | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B | Luminal A vs. Luminal B |
+    | E_Intra | 0.621 (0.508, 0.734) | 0.641 | 0.591 | 0.599 | 0.583 (0.423, 0.744) | 0.718 | 0.688 | 0.562 | 0.615 (0.410, 0.819) | 0.865 | 0.264 |
+    | E_Peri | 0.632 (0.517, 0.746) | 0.640 | 0.631 | 0.625 | 0.601 (0.450, 0.752) | 0.882 | 0.405 | 0.537 | 0.629 (0.411, 0.848) | 0.520 | 0.824 |
+    | P_Intra | 0.570 (0.451, 0.690) | 0.490 | 0.694 | 0.617 | 0.565 (0.403, 0.728) | 0.636 | 0.563 | 0.574 | 0.522 (0.376, 0.768) | 0.489 | 0.794 |
+    | P_Peri | 0.686 (0.577, 0.796) | 0.563 | 0.784 | 0.692 | 0.569 (0.406, 0.732) | 0.688 | 0.553 | 0.500 | 0.582 (0.407, 0.758) | 0.896 | 0.441 |
+    | D_Intra | 0.711 (0.606, 0.815) | 0.592 | 0.775 | 0.699 | 0.637 (0.450, 0.881) | 0.778 | 0.638 | 0.668 | 0.682 (0.458, 0.863) | 0.469 | 0.871 |
+    | D_Peri | 0.658 (0.550, 0.767) | 0.685 | 0.627 | 0.639 | 0.620 (0.452, 0.788) | 0.625 | 0.684 | 0.611 | 0.635 (0.427, 0.843) | 0.386 | 0.892 |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#17 | DOI: 10.1111/1759-7714.14924 | PMID: 37183577 | PMCID: PMC10317593 | Thoracic Cancer (2023) | Tier=A Score=38.22
+XML: EPMC_XML | Tables: 3 | Notices: []
+FLAGS: []
+CLAIM:
+  [method_M2_aimed_f1_youden_audit/verified_new_hits.csv] tier=L1 | modality=M2_AI_Med_ClosedForm | detectors=accuracy_outside_sens_spec | table_label=TABLE 3 | row_label=Traditional radiomics | top_detector=accuracy_outside_sens_spec | observed=0.78 | expected="[0.64, 0.67]" | diff=0.11 | summary_en=Binary mathematical impossibility: Accuracy=0.78 strictly outside [Sens,Spec]=[0.64, 0.67] by 0.1100.
+RAW XML TABLES:
+  TABLE: TABLE 1 | cap=Clinical information of all patients, training data sets, and test data sets.
+    FOOT: Note: The training and test sets were tested by χ2 to verify whether they were significantly different. The age and maximum diameter were verified by t‐test.
+    | Patient data | Total data (174) | Train data (121) | Test data (53) | p‐value |
+    | Sex |  |  |  | 0.530 |
+    | Male | 98 (56.3) | 67 (55.8) | 30 (56.6) | 0.530 |
+    | Female | 76 (43.7) | 53 (44.2) | 23 (43.4) | 0.530 |
+    | Age | 56.8 (10.9) | 57.3 (11.1) | 55.6 (10.5) | 0.343 |
+    | Tumor location |  |  |  | 0.668 |
+    | Right upper lobe | 60 (34.7) | 41 (34.2) | 19 (35.8) | 0.668 |
+    | Right middle lobe | 12 (6.9) | 10 (8.3) | 2 (3.8) | 0.668 |
+    | Right lower lobe | 31 (17.9) | 19 (15.8) | 12 (22.6) | 0.668 |
+    | Left upper lobe | 40 (23.1) | 29 (24.2) | 11 (20.8) | 0.668 |
+    | Left lower lobe | 30 (17.3) | 21 (17.5) | 9 (17.0) | 0.668 |
+    | Max diameter (mm) | 2.13 (0.79) | 2.09 (0.76) | 2.26 (0.92) | 0.312 |
+    | Metabolism > MBP |  |  |  | 0.142 |
+    | Yes | 155 (89.6) | 110 (91.7) | 45 (84.9) | 0.142 |
+    | No | 18 (10.4) | 10 (8.3) | 8 (29.0) | 0.142 |
+    | Radioactive loss |  |  |  | 0.073 |
+    | Yes | 36 (20.8) | 29 (24.2) | 7 (13.2) | 0.073 |
+    | No | 137 (79.2) | 91 (75.8) | 46 (86.8) | 0.073 |
+    | Cavitation |  |  |  | 0.010 |
+    | Yes | 12 (6.9) | 12 (10.0) | 0 (0) | 0.010 |
+    | No | 161 (93.1) | 108 (90.0) | 53 (100) | 0.010 |
+    | Vacuole |  |  |  | 0.403 |
+    | Yes | 43 (24.9) | 31 (25.8) | 12 (22.6) | 0.403 |
+    | No | 130 (75.1) | 89 (74.2) | 41 (77.4) | 0.403 |
+    | Spiculation |  |  |  | 0.514 |
+    | Yes | 122 (70.5) | 85 (70.8) | 37 (69.8) | 0.514 |
+    | No | 51 (29.5) | 35 (29.2) | 16 (30.2) | 0.514 |
+    | Vessel convergence |  |  |  | 0.161 |
+  TABLE: TABLE 2 | cap=The evaluation of traditional radiomics, DCNN, radiomics‐DCNN, integrated model, intuitive diagnosis in TB nodules and LC classification.
+    FOOT: Abbreviations: DCNN, deep convolutional neural networks; LC, lung cancer; TB, tuberculosis.
+    | Classifier | Sensitivity (SEN) | Specificity (SPE) | F1‐score | AUC | ACC |
+    | Traditional radiomics | 0.77 (0.77–0.78) | 0.76 (0.76–0.77) | 0.75 (0.74–0.77) | 0.76 (0.75–0.78) | 0.77 (0.77–0.78) |
+    | DCNN | 0.71 (0.66–0.71) | 0.71 (0.67–0.77) | 0.70 (0.66–0.77) | 0.72 (0.67–0.81) | 0.69 (0.65–0.77) |
+    | Radiomics‐DCNN | 0.84 (0.83–0.88) | 83.3 (0.81–0.86) | 0.82 (0.80–0.83) | 0.82 (0.81–0.84) | 0.84 (0.81–0.89) |
+    | Integrated model | 0.85 (0.80–0.88) | 0.84 (0.83–0.87) | 0.84 (0.83–0.87) | 0.84 (0.82–0.88) | 0.83 (0.82–0.84) |
+    | Intuitive diagnosis | 0.83 | 0.81 | 0.82 | 0.81 | 0.82 |
+  TABLE: TABLE 3 | cap=The evaluation of traditional radiomics, DCNN, and integrated‐models for classifying benign and malignant pulmonary nodules in the LIDC‐IDRI dataset.
+    FOOT: Abbreviations: AUC, area under the curve; DCNN, deep convolutional neural networks.
+    | Classifier | Sensitivity (SEN) | Specificity (SPE) | F1‐score | AUC | ACC |
+    | Traditional radiomics | 0.64 (0.54–0.77) | 0.67 (0.57–0.78) | 0.75 (0.74–0.77) | 0.74 (0.64–0.84) | 0.78 (0.72–0.83) |
+    | DCNN | 0.73 (0.67–0.84) | 0.73 (0.66–0.85) | 0.70 (0.66–0.77) | 0.80 (0.73–0.86) | 0.76 (0.71–0.82) |
+    | Integrated‐model | 0.94 (0.91–0.97) | 0.93 (0.88–0.95) | 0.84 (0.83–0.87) | 0.95 (0.93–0.97) | 0.95 (0.93–0.96) |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#18 | DOI: 10.1017/s2045796024000295 | PMID: 38764153 | PMCID: PMC11362682 | Epidemiology and Psychiatric Sciences (2024) | Tier=A Score=37.86
+XML: EPMC_XML | Tables: 2 | Notices: []
+FLAGS: ['has_exact_test', 'has_gbd']
+CLAIM:
+  [method_M29_gbd_nhanes_faers/all_unbiased_hits_m29.csv] primary_rule=C2_INVERTED_CI | all_rules=C2_INVERTED_CI | evidence=Table 1: 93 systematically inverted 95% UI bounds (upper printed before lower), e.g., Global 1990: 172.72 (197.44, 150.25).
+  [method_M29_gbd_nhanes_faers/verified_new_hits.csv] primary_rule=C2_INVERTED_CI | all_rules=C2_INVERTED_CI | evidence=Table 1: 93 systematically inverted 95% UI bounds (upper printed before lower), e.g., Global 1990: 172.72 (197.44, 150.25).
+RAW XML TABLES:
+  TABLE: Table 1. | cap=The number and ASIR of MDD in 1990 and 2019 by gender, SDI regions and GBD regions, and their percentage change
+    FOOT: ASIR, age-standardized incidence rate; MDD, major depressive disorder; SDI, socio-demographic index; GBD, Global Burden of Disease Study; UI, uncertainty interval.
+    |  | Number × 106 (95% UI) | Number × 106 (95% UI) | Percentage change of number (%, 95% UI) | ASIR per 1000 population (95% UI) | ASIR per 1000 population (95% UI) | Percentage change of ASIR (%, 95% UI) |
+    | Characteristics | In 1990 | In 2019 | During 1990−2019 | In 1990 | In 2019 | During 1990−2019 |
+    | Global | 172.72 (197.44, 150.25) | 274.80 (312.77, 241.28) | 59.10 (63.65, 54.38) | 3.49 (3.08, 3.95) | 3.40 (2.98, 3.87) | −2.78 (−4.01, −1.65) |
+    | Gender |  |  |  |  |  |  |
+    | Men | 63.18 (72.3, 54.92) | 103.72 (118.04, 90.68) | 64.16 (68.65, 59.50) | 2.59 (2.93, 2.27) | 2.59 (2.94, 2.27) | 0.48 (1.45, −0.63) |
+    | Women | 109.54 (125.05, 95.72) | 171.09 (195.23, 150.21) | 56.19 (61.14, 51.38) | 4.40 (4.98, 3.87) | 4.19 (4.78, 3.67) | −4.62 (−3.22, −6.12) |
+    | SDI regions |  |  |  |  |  |  |
+    | High SDI | 31.06 (34.72, 27.68) | 42.84 (48.28, 37.99) | 37.92 (41.41, 33.99) | 3.47 (3.09, 3.88) | 3.84 (3.37, 4.38) | 10.72 (7.81, 13.60) |
+    | High-middle SDI | 38.45 (43.47, 33.87) | 50.60 (57.32, 44.56) | 31.40 (36.37, 26.27) | 3.30 (2.91, 3.71) | 3.00 (2.65, 3.40) | −9.23 (−11.05, −7.41) |
+    | Middle SDI | 46.04 (53.12, 39.66) | 75.72 (86.27, 66.30) | 61.18 (69.53, 52.33) | 2.97 (2.59, 3.37) | 2.95 (2.58, 3.35) | −2.63 (−4.39, −0.96) |
+    | Low-middle SDI | 38.99 (45.29, 33.41) | 66.75 (76.41, 57.86) | 69.70 (75.31, 63.93) | 4.33 (3.76, 4.96) | 3.99 (3.48, 4.54) | −8.69 (−10.87, −6.79) |
+    | Low SDI | 18.08 (21.16, 15.42) | 38.72 (45.21, 32.96) | 107.13 (110.00, 104.23) | 4.83 (4.18, 5.56) | 4.56 (3.95, 5.25) | −8.81 (−10.00, −7.52) |
+    | GBD regions |  |  |  |  |  |  |
+    | Central Asia | 1.94 (2.24, 1.67) | 2.81 (3.29, 2.42) | 44.74 (51.25, 38.25) | 3.32 (2.87, 3.80) | 3.15 (2.71, 3.64) | −5.03 (−8.59, −1.17) |
+    | Central Europe | 3.46 (3.94, 3.03) | 3.33 (3.79, 2.90) | −3.98 (0.69, −8.51) | 2.58 (2.26, 2.94) | 2.26 (1.96, 2.60) | −12.64 (−15.78, −9.55) |
+    | Eastern Europe | 9.47 (10.85, 8.11) | 8.72 (10.00, 7.50) | −7.93 (−5.53, −10.15) | 3.76 (3.22, 4.32) | 3.36 (2.89, 3.89) | −10.41 (−12.03, −8.64) |
+    | Australasia | 1.04 (1.19, 0.92) | 1.49 (1.72, 1.28) | 42.40 (53.86, 31.55) | 4.86 (4.26, 5.53) | 4.91 (4.20, 5.76) | 1.05 (−6.37, 9.11) |
+    | High-income Asia Pacific | 4.01 (4.52, 3.55) | 4.96 (5.51, 4.42) | 23.68 (30.05, 17.56) | 2.10 (1.86, 2.36) | 2.21 (1.96, 2.49) | 5.27 (2.94, 7.84) |
+    | High-income North America | 10.72 (12.14, 9.41) | 17.72 (19.93, 15.70) | 65.35 (69.76, 61.48) | 3.59 (3.16, 4.09) | 4.69 (4.11, 5.34) | 30.80 (27.76, 33.90) |
+    | Southern Latin America | 1.71 (1.94, 1.50) | 2.28 (2.58, 2.01) | 33.36 (39.83, 27.31) | 3.52 (3.11, 3.99) | 3.20 (2.81, 3.62) | −9.28 (−13.57, −5.03) |
+    | Western Europe | 19.00 (21.05, 17.09) | 21.51 (24.19, 19.08) | 13.18 (17.61, 8.46) | 4.36 (3.92, 4.84) | 4.18 (3.68, 4.74) | −4.31 (−7.79, −0.49) |
+    | Andean Latin America | 0.92 (1.09, 0.78) | 1.71 (1.99, 1.47) | 86.54 (98.02, 74.82) | 2.91 (2.51, 3.40) | 2.73 (2.35, 3.16) | −6.10 (−10.29, −2.11) |
+    | Caribbean | 1.55 (1.80, 1.32) | 2.08 (2.41, 1.78) | 34.41 (42.68, 25.90) | 4.73 (4.07, 5.47) | 4.18 (3.59, 4.84) | −11.51 (−15.84, −7.44) |
+    | Central Latin America | 4.24 (4.91, 3.63) | 9.03 (10.33, 7.85) | 112.82 (122.38, 103.57) | 3.20 (2.80, 3.67) | 3.53 (3.08, 4.04) | 10.13 (8.01, 12.18) |
+    | Tropical Latin America | 6.46 (7.42, 5.59) | 10.56 (11.76, 9.39) | 63.37 (71.72, 54.62) | 4.72 (4.12, 5.35) | 4.41 (3.93, 4.91) | −6.62 (−10.43, −2.19) |
+    | North Africa and Middle East | 14.06 (16.56, 11.94) | 29.92 (35.26, 25.28) | 112.76 (123.60, 102.47) | 4.89 (4.21, 5.66) | 4.92 (4.20, 5.77) | 0.61 (−1.59, 2.83) |
+    | South Asia | 38.63 (44.77, 33.22) | 68.51 (78.16, 59.56) | 77.35 (83.63, 70.53) | 4.47 (3.88, 5.12) | 3.99 (3.47, 4.54) | −10.72 (−13.16, −8.51) |
+    | East Asia | 29.72 (34.17, 25.52) | 38.63 (43.62, 34.01) | 29.97 (43.20, 17.62) | 2.43 (2.12, 2.76) | 2.09 (1.85, 2.36) | −13.81 (−17.65, −9.63) |
+  TABLE: Table 2. | cap=The global annual per cent changes and average annual per cent changes of ASIR, ASPR and ASDR of MDD during 1990–2019
+    FOOT: ASIR, age-standardized incidence rate; ASPR, age-standardized prevalence rate; ASDR, age-standardized DALYs rate; DALYs, disability-adjusted life-years; MDD, major depressive disorder; APC, annual percentage change; AAPC, average annual percentage change; CI, confidence interval;*P < 0.05.
+    |  | ASIR | ASIR | ASIR | ASPR | ASPR | ASPR | ASDR | ASDR | ASDR |
+    | Characteristics | Period | APC (95% CI) | AAPC (95% CI) | Period | APC (95% CI) | AAPC (95% CI) | Period | APC (95% CI) | AAPC (95% CI) |
+    | Segment |  |  |  |  |  |  |  |  |  |
+    | Trend 1 | 1990−1994 | 1.13 (1.04, 1.21)* | – | 1990−1994 | 1.12 (1.04, 1.21)* | – | 1990−1994 | 1.15 (1.06, 1.24)* | – |
+    | Trend 2 | 1994−2001 | −0.14 (−0.18, −0.09)* | – | 1994−2001 | −0.15 (−0.20, −0.11)* | – | 1994−2001 | −0.15 (−0.19, −0.10)* | – |
+    | Trend 3 | 2001−2005 | 0.13 (−0.00, 0.26) | – | 2001−2005 | 0.12 (−0.01, 0.25) | – | 2001−2005 | 0.13 (−0.00, 0.27) | – |
+    | Trend 4 | 2005−2010 | −1.70 (−1.78, −1.62)* | – | 2005−2010 | −1.71 (−1.79, −1.63)* | – | 2005−2010 | −1.70 (−1.79, −1.62)* | – |
+    | Trend 5 | 2010−2019 | 0.16 (0.14, 0.19)* | – | 2010−2019 | 0.16 (0.13, 0.18)* | – | 2010−2019 | 0.16 (0.13, 0.18)* | – |
+    | AAPC | 1990−2019 | – | −0.11 (−0.13, −0.08)* | 1990−2019 | – | −0.12 (−0.14, −0.09)* | 1990 −2019 | – | −0.11 (−0.14, −0.08)* |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#19 | DOI: 10.1186/s13023-022-02304-x | PMID: 35392952 | PMCID: PMC8991509 | Orphanet Journal of Rare Diseases (2022) | Tier=A Score=37.43
+XML: EPMC_XML | Tables: 2 | Notices: []
+FLAGS: ['has_cv', 'has_multiclass', 'has_exact_test']
+CLAIM:
+  [method_M2_aimed_f1_youden_audit/verified_new_hits.csv] tier=L1 | modality=M2_AI_Med_ClosedForm | detectors=accuracy_outside_sens_spec | table_label=Table 2 | row_label=LDH | top_detector=accuracy_outside_sens_spec | observed=0.6292 | expected="[0.1842, 0.4409]" | diff=0.1883 | summary_en=Binary mathematical impossibility: Accuracy=0.6292 strictly outside [Sens,Spec]=[0.1842, 0.4409] by 0.1883.
+RAW XML TABLES:
+  TABLE: Table 1 | cap=Demographic characteristics of patients in the training and testing cohorts
+    FOOT: WDLPS, Well-differentiated liposarcoma; IQR, Interquartile range; HGB, Hemoglobin; WBC, White blood cell; ALB, Serum albumin; ALP, Alkaline phosphatase; LDH, Lactate dehydrogenaseaFor male, HGB < 130 is defined abnormal; for female, HGB < 115 is defined abnormal
+    | Characteristic | All subjects N = 127) | Training cohort (N = 89) | Validation cohort (N = 38) | P value |
+    | Diagnosis, no. (%) |  |  |  | 0.303 |
+    | Lipoma | 69 (54.3) | 51 (57.3) | 18 (47.4) |  |
+    | WDLPS | 58 (45.7) | 38 (42.7) | 20 (52.6) |  |
+    | Gender, no. (%) |  |  |  | 0.116 |
+    | Female | 60 (47.2) | 38 (42.7) | 22 (57.9) |  |
+    | Male | 62 (52.8) | 51 (57.3) | 16 (42.1) |  |
+    | Age, median (IQR), years | 48 (23) | 48 (23) | 49 (19) | 0.904 |
+    | ≤ 60, no. (%) | 98 (77.2) | 69 (77.5) | 29 (76.3) | 0.882 |
+    | > 60, no. (%) | 29 (22.8) | 20 (22.5) | 9 (23.7) |  |
+    | Tumor size, median (IQR), cm | 7.0 (6.4) | 7.0 (6.6) | 7.3 (7.9) | 0.602 |
+    | ≤ 10, no. (%) | 85 (66.9) | 59 (66.3) | 26 (68.4) | 0.815 |
+    | > 10, no. (%) | 42 (33.1) | 30 (33.7) | 12 (31.6) |  |
+    | Tumor location, no. (%) |  |  |  | 0.140 |
+    | Extremity | 61 (48.0) | 43 (48.3) | 18 (47.4) |  |
+    | Trunk | 41 (32.3) | 25 (28.1) | 16 (42.1) |  |
+    | Abdomen/retroperitoneal | 25 (19.7) | 21 (23.6) | 4 (10.5) |  |
+    | Tumor depth, no. (%) |  |  |  | 0.228 |
+    | Superficial | 15 (11.8) | 13 (14.6) | 2 (5.3) |  |
+    | Deep | 112 (88.2) | 76 (85.4) | 36 (94.7) |  |
+    | HGBa, median (IQR), g/L | 136 (22) | 138 (27) | 134 (17) | 0.383 |
+    | Normal, no. (%) | 104 (81.9) | 71 (79.8) | 5 (13.2) | 0.344 |
+    | Abnormal, no. (%) | 23 (18.1) | 18 (20.2) | 33 (86.8) |  |
+    | Platelet, median (IQR), 109/L | 188 (84) | 196 (79) | 185 (100) | 0.992 |
+    | Normal (≤ 300), no. (%) | 111 (87.4) | 79 (88.8) | 32 (84.2) | 0.561 |
+    | Abnormal (> 300), no. (%) | 16 (12.6) | 10 (11.2) | 6 (15.8) |  |
+    | WBC, median (IQR), 109/L | 6.26 (2.53) | 6.05 (2.42) | 6.52 (2.26) | 0.218 |
+    | Normal (> 4), no. (%) | 108 (85.0) | 79 (88.8) | 29 (76.3) | 0.101 |
+  TABLE: Table 2 | cap=Predictive performance of significant clinical variables, the deep learning signature, and clinical and clinical-deep learning models in classification of WDLPS and lipoma on patie
+    FOOT: WDLPS, Well-differentiated liposarcoma; LDH, Lactate dehydrogenase; DL, Deep learning; AUC, Area under the receiver operating characteristic curve; PPV, Positive predictive value; NPV, Negative predictive valueaThe deep learning signature was generated from the best deep learning model considering A
+    | Parameters | Training cohort | Training cohort | Training cohort | Training cohort | Training cohort | Training cohort | Validation cohort | Validation cohort | Validation cohort | Validation cohort | Validation cohort |
+    | Parameters | AUC | Accuracy | Sensitivity | Specificity | PPV | NPV | AUC | Accuracy | Sensitivity | Specificity | PPV |
+    | Variables |  |  |  |  |  |  |  |  |  |  |  |
+    | Age | 0.625 (0.505–0.746) | 66.29 (59/89) | 36.84 (22.29–54.00) | 88.24 (75.44–95.13) | 70.00 (45.67–87.16) | 65.22 (52.71–76.02) | 0.514 (0.328–0.700) | 50.00 (19/38) | 25.00 (9.59–49.41) | 77.78 (51.92–92.63) | 55.56 (22.65–84.66) |
+    | LDH | 0.572 (0.450–0.695) | 62.92 (56/89) | 18.42 (8.32–34.89) | 44.09 (85.41–99.32) | 77.78 (40.19–96.05) | 61.25 (49.67–71.74) | 0.436 (0.251–0.622) | 42.11 (16/38) | 15.00 (3.96–38.86) | 72.22 (46.41–89.29) | 37.50 (10.24–74.11) |
+    | DL signaturea | 0.995 (0.987–1.000) | 95.51 (85/89) | 92.11 (77.52–97.94) | 98.04 (88.21–99.90) | 97.22 (83.80–99.85) | 94.34 (83.37–98.53) | 0.950 (0.886–1.000) | 92.11 (35/38) | 95.00 (73.06–99.74) | 88.89 (63.93–98.05) | 90.48 (68.17–98.33) |
+    | Models |  |  |  |  |  |  |  |  |  |  |  |
+    | Clinical modelb | 0.652 (0.534–0.770) | 65.17 (58/89) | 39.47 (24.49–56.55) | 84.31 (70.86–92.52) | 65.22 (42.82–82.81) | 65.15 (52.34–76.19) | 0.504 (0.318–0.690) | 50.00 (19/38) | 40.00 (19.98–63.59) | 61.11 (36.14–81.74) | 53.33 (27.42–77.72) |
+    | Clinical-DL modelc | 0.996 (0.989–1.000) | 95.51 (85/89) | 97.37 (84.57–99.86) | 94.12 (82.77–98.47) | 92.50 (78.52–98.04) | 97.96 (87.76–99.89) | 0.942 (0.867–1.000) | 86.84 (33/38) | 95.00 (73.06–99.74) | 77.78 (51.92–92.63) | 82.61 (60.45–94.28) |
+====================================================================================================
+ID: CLOSED_FORM_TOP40#20 | DOI: 10.1186/s12871-024-02586-7 | PMID: 38831270 | PMCID: PMC11145806 | BMC Anesthesiology (2024) | Tier=B Score=37.39
+XML: EPMC_XML | Tables: 5 | Notices: []
+FLAGS: ['has_exact_test']
+CLAIM:
+  [method_M12_5specialties_rct/verified_new_hits.csv] tier=L1 | modality=closed_form_math | rule=effect_outside_ci:ratio_outside_ci | summary_zh_or_en=Table 4 contains two impossible CIs in one 4-row table: (1) 'rescue analgesia requirement' 2(5.7%) vs 9(22.9%) reports RR=0.22 (95% CI 1.03-1.57, p=0.045) — point estimate outside inverted CI; (2) 'Remifentanil (mg)' reports MD=-0.17 (-0.30, -0.35) — upper bound below both lower bound and point estimate.
+RAW XML TABLES:
+  TABLE: Table 4 | cap=Remifentanil consumption, BCS, QoR-15 scale score, and rescue analgesia requirements
+    FOOT: The data are represented as the mean ± SD, mean difference (95%CI) or RR (95%CI)ESPB, erector spinae plane block; CI, confidence interval; RR, relative risk; BCS, Bruggrmann comfort scale; QoR-15, quality of recovery-15 scale; n, number; SD, standard deviationCompared with the control group, #P < 0.
+    |  | ESPB group (n = 35) | control group (n = 35) | Mean Difference (95%CI) or RR (95%CI) | Mean Difference (95%CI) or RR (95%CI) | P |
+    | Remifentanil (mg) | 0.59 ± 0.21# | 0.76 ± 0.33 | -0.17 (-0.30, -0.35) | 0.014 | 0.014 |
+    | BCS score | 1.71 ± 0.93# | 1.26 ± 0.92 | 0.46 (0.02, 0.90) | 0.046 | 0.046 |
+    | QoR-15 scale score | 137.37 ± 6.49# | 131.94 ± 9.66 | 5.43 (1.49, 9.36) | 0.007 | 0.007 |
+    | rescue analgesia requirement | 2(5.7)# | 9(22.9) | 0.22 (1.03–1.57) | 0.045 | 0.045 |

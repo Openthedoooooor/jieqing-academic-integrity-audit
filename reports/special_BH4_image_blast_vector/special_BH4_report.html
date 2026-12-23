@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BH-4 Multi-Modal Forensics Report — Bo Huang Lineage</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #f5f7fa; color: #1b2430; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; background: #fff; padding: 28px 36px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+  h1 { margin-top: 0; color: #0f2537; border-bottom: 3px solid #1e5f8a; padding-bottom: 10px; }
+  h2 { color: #1e5f8a; margin-top: 28px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .kpi { background: #eef4f9; border-left: 4px solid #1e5f8a; padding: 12px 16px; border-radius: 6px; }
+  .kpi b { font-size: 1.6em; display: block; color: #0f2537; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+  th, td { border: 1px solid #d5dde5; padding: 8px 10px; text-align: left; }
+  th { background: #1e5f8a; color: #fff; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .card { border: 1px solid #d5dde5; border-left: 5px solid #c0392b; padding: 14px 18px; border-radius: 6px; margin: 14px 0; background: #fffdfd; }
+  .qcard { border: 1px solid #e6c69c; border-left: 5px solid #c87a1a; padding: 14px 18px; border-radius: 6px; margin: 14px 0; background: #fffaf2; }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; margin-top: 8px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.78em; font-weight: 600; color: #fff; background: #c0392b; margin-right: 6px; }
+  .tag-blue { background: #1e5f8a; }
+  .tag-amber { background: #c87a1a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BH-4 Multi-Modal Forensics Report: Bo Huang (黄波) &amp; Lineage (2005–2026)</h1>
+  <p><b>Date:</b> 2026-12-20 &nbsp;|&nbsp; <b>Compute:</b> R1 (8 threads) &nbsp;|&nbsp; <b>Prior Image/BLAST Overlap:</b> <code>0</code> &nbsp;|&nbsp; <b>Verified FP Rate:</b> <code>0.0%</code></p>
+  <div class="kpis">
+    <div class="kpi"><b>121</b>Clean Lineage OA Papers</div>
+    <div class="kpi"><b>86 / 592</b>Image Papers / Figs (382,877 pairs)</div>
+    <div class="kpi"><b>416</b>Unique Oligos BLASTed (223 ESM)</div>
+    <div class="kpi"><b>4</b>Verified NEW Lineage L1s (+1 quar. homonym)</div>
+  </div>
+  <h2>Clean Denominators by Arm &amp; Modality</h2>
+  <table>
+    <tr><th>Arm</th><th>with_bo_huang</th><th>Image Forensics</th><th>PDF-Vector</th><th>BLAST+ESM</th><th>Verified NEW L1s</th></tr>
+    <tr><td>Arm A: Bo Huang (CAMS/Tongji)</td><td>True</td><td>50/50 (100.0%)</td><td>54/54 (100.0%)</td><td>4/5 (80.0%)</td><td><b>1</b> (BLAST)</td></tr>
+    <tr><td>Arm B: Mentors (Feng / Zhang GM)</td><td>False</td><td>5/7 (71.4%)</td><td>6/6 (100.0%)</td><td>1/1 (100.0%)</td><td><b>2</b> (Image)</td></tr>
+    <tr><td>Arm C: Disciples / Co-authors</td><td>False</td><td>29/29 (100.0%)</td><td>29/29 (100.0%)</td><td>2/3 (66.7%)</td><td><b>1</b> (BLAST)</td></tr>
+    <tr><td><b>TOTAL (Homonym-Free Lineage)</b></td><td>—</td><td><b>84/86 (97.7%)</b></td><td><b>89/89 (100.0%)</b></td><td><b>7/9 (77.8%)</b></td><td><b>4</b></td></tr>
+  </table>
+  <h2>Verified NEW L1 Findings</h2>
+  <div class="card">
+    <span class="tag">L1</span><span class="tag tag-blue">BLAST ESM .xlsx</span><span class="tag tag-amber">Half-Patched Erratum</span>
+    <h3>1. PMC10681900 — <i>Nature Immunology</i> (2023) | Bo Huang (last/corresponding)</h3>
+    <p><b>DOI:</b> <code>10.1038/s41590-023-01662-3</code> | <b>PMID:</b> <code>37919525</code> | <b>Co-authors:</b> Huafeng Zhang, Ke Tang, Jingwei Ma</p>
+    <p><code>41590_2023_1662_MOESM2_ESM.xlsx</code> (<code>supp table9</code>): Claimed mouse <b>Fli1</b> qPCR pair is chimeric cross-gene — <code>F</code> matches <b>Fli1</b> (22/22 0 mm, <code>NM_008026</code>), <code>R</code> matches <b>Runx1</b> (21/21 0 mm, <code>NM_001111021/NM_009821</code>) with zero match to Fli1. Publisher Correction <code>10.1038/s41590-023-01699-4</code> only fixed Fig. 1c/2d LK&rarr;LSK labels.</p>
+  </div>
+  <div class="card">
+    <span class="tag">L1</span><span class="tag tag-blue">BLAST ESM .docx</span>
+    <h3>2. PMC12874669 — <i>Molecular Medicine</i> (2026) | Jingwei Ma (last/corresponding, with_bo_huang=False)</h3>
+    <p><b>DOI:</b> <code>10.1186/s10020-026-01430-7</code> | <b>PMID:</b> <code>41634556</code></p>
+    <p><code>10020_2026_1430_MOESM2_ESM.docx</code> (Table 2, row 8): Claimed <b>Mouse G6pdx</b> qPCR pair matches <b>G6pc1</b> (<code>NM_008061</code>) <b>2/2</b> (22/22 0 mm both FW &amp; RV, exact 141-bp amplicon), zero match to G6pdx. Same DOCX Table 1 lists siRNA#1 targeting G6pdx. Unretracted, zero errata.</p>
+  </div>
+  <div class="card">
+    <span class="tag">L1</span><span class="tag tag-blue">Image rot270</span>
+    <h3>3. PMC5190026 — <i>Oncotarget</i> (2016) | Zuo-Hua Feng &amp; Gui-Mei Zhang (with_bo_huang=False)</h3>
+    <p><b>DOI:</b> <code>10.18632/oncotarget.9709</code> | <b>Finding:</b> Fig. 1A (<code>T/H/H-B16F0 / control</code>, tumor-inoculated) rotated 270&deg; is pixel-identical (<code>HP-NCC=0.870</code>, 349 inliers) to Fig. 7D (<code>uninoculated control</code>). Unretracted, zero errata.</p>
+    <img src="evidence/L1_PMC5190026_Fig1A_vs_Fig7D_rot270.jpg" alt="PMC5190026 verified evidence">
+  </div>
+  <div class="card">
+    <span class="tag">L1</span><span class="tag tag-blue">Image rot180</span>
+    <h3>4. PMC4452156 — <i>Cancer Science</i> (2015) | Zuo-Hua Feng (with_bo_huang=False)</h3>
+    <p><b>DOI:</b> <code>10.1111/cas.12632</code> | <b>PMID:</b> <code>25683165</code> | <b>Finding:</b> Fig. 1(a) <code>Control</code> (top-left) rotated 180&deg; is pixel-identical (<code>HP-NCC=0.797</code>, 316 inliers) to <code>T/H/H</code> (top-right); adjacent bar chart reports ~3% vs ~6% (*P &lt; 0.05). Unretracted, zero errata.</p>
+    <img src="evidence/L1_PMC4452156_Fig1a_Control_vs_THH_rot180.jpg" alt="PMC4452156 verified evidence">
+  </div>
+  <h2>Quarantined Incidental Homonym Finding (Excluded from Lineage Counters)</h2>
+  <div class="qcard">
+    <span class="tag tag-amber">HOMONYM QUARANTINED</span>
+    <h3>PMC11092395 — <i>Molecular &amp; Cellular Proteomics</i> (2024) | Union Hospital Dept. Pathology (NOT CAMS Bo Huang)</h3>
+    <p><b>DOI:</b> <code>10.1016/j.mcpro.2024.100766</code> | <b>PMID:</b> <code>38608841</code> | 12 H&amp;E/IHC panels reused between Fig. 4A Discovery Cohort (P17/P18) and Fig. 5A Validation Cohort (disjoint IDs P23–P33; <code>HP-NCC=0.915</code>, 250 inliers). Quarantined in <code>quarantined_homonym_incidental_hits.csv</code>.</p>
+    <img src="evidence/INCIDENTAL_HOMONYM_PMC11092395_Fig4_vs_Fig5.jpg" alt="PMC11092395 quarantined homonym">
+  </div>
+</div>
+</body>
+</html>

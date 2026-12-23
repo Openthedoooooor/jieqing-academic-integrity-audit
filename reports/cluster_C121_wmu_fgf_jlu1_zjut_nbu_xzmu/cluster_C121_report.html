@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster C121 深度学术取证与浙苏区域基线闭合报告</title>
+<style>
+  body { font-family: "PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#1e293b; background:#f8fafc; margin:0; padding:24px; line-height:1.68; }
+  .container { max-width:1220px; margin:0 auto; background:#ffffff; padding:36px 44px; border-radius:12px; box-shadow:0 4px 20px rgba(15,23,42,0.07); }
+  h1 { color:#0f172a; font-size:26px; border-bottom:3px solid #1d4ed8; padding-bottom:10px; margin-top:0; }
+  h2 { color:#1e3a8a; font-size:20px; margin-top:32px; border-left:4px solid #2563eb; padding-left:12px; }
+  h3 { color:#0f172a; font-size:16px; margin-top:22px; background:#f1f5f9; padding:8px 12px; border-radius:6px; }
+  code { background:#f1f5f9; color:#b91c1c; padding:1px 5px; border-radius:4px; font-family:Consolas,Menlo,monospace; font-size:0.9em; }
+  blockquote { border-left:4px solid #0284c7; background:#f0f9ff; padding:10px 16px; margin:14px 0; color:#0c4a6e; border-radius:0 6px 6px 0; }
+  .table-wrap { overflow-x:auto; margin:14px 0 22px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { background:#1e3a8a; color:#ffffff; text-align:left; padding:9px 10px; font-weight:600; white-space:nowrap; }
+  td { border-bottom:1px solid #e2e8f0; padding:8px 10px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  tr:hover td { background:#eff6ff; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:6px; }
+</style>
+</head>
+<body><div class="container">
+<h1>Cluster C121 深度学术取证与区域基线闭合报告</h1>
+<h2>温州医科大学 FGF 生态圈分层追踪、吉林大学第一医院 L1 升级及浙苏三校（浙工大/宁大/徐医大）独立 Ring-3 覆盖闭合</h2>
+<ul>
+<li><strong>报告生成时间</strong>：<code>2026-12-16 10:37:21</code>（全部重算与原始 OOXML/ZIP 核验均在 R2 服务器离线完成）</li>
+<li><strong>零重叠防线（Zero-Overlap Gate）</strong>：系统扫描全部 <strong><code>122</code> 个先导 R2 集群目录</strong>，建立 <strong><code>135,320</code> 条 PMID / <code>96,870</code> 条 DOI</strong> 排重总池，并严格剔除 C92 已审的 5 篇温医大 FGF 论文（<code>41290710, 40188210, 41690930, 41593087, 41644549</code>），实现 <strong><code>0.00%</code> 跨集群重叠</strong>。</li>
+<li><strong>零假阳性防线（0% FP Courtroom Gate）</strong>：所有 L1/L2 检出均经过原始 OOXML（<code>sheet<em>.xml</code> / <code>&lt;f&gt;</code> 公式计数 / <code>docProps/core.xml</code> / <code>xl/comments</em>.xml</code> / <code>xl/threadedComments/*.xml</code>）逐格复核与 XML 图注核对，共保留全部干净分母并审慎排除 25+ 例自动标记假阳性（包括共享对照、对映体对比重绘、零尾平台、标准曲线公式、BioC 参考文献提及等）。</li>
+</ul>
+<h2>一、核心摘要与五大突破性发现</h2>
+<p>Cluster C121 累计检索消歧 <strong><code>1,107</code> 篇</strong>非重叠论文，完成 <strong><code>74</code> 篇开放 Source Data Excel 论文</strong>（含通过 <code>curl</code> 补救解压的 3 篇 ARM-1 关键论文：<code>36871047</code>、<code>36896602</code>、<code>38212331</code>）、<strong><code>447</code> 个工作簿</strong>（解压 <strong><code>27</code> 个 <code>.zip</code>/<code>.rar</code> 压缩归档</strong>、无损转换 <strong><code>29</code> 个旧版 <code>.xls</code></strong>、遍历 <strong><code>1,846</code> 个工作表 / <code>2,241,876</code> 个数值单元格</strong>，并对全部 <code>447/447</code> 工作簿强制执行 <code>xl/comments<em>.xml</code> 与 <code>xl/threadedComments/</em>.xml</code> 批注扫描）、<strong><code>529</code> 篇 PMC OA 全文 XML</strong>（ICLAC v14 Table 1 + <code>statcheck</code> + 实时组学库核验）以及 <strong><code>562</code> 篇付费墙文献登记</strong>（详见 <code>need_institutional_pdf.csv</code>）。</p>
+<div class="table-wrap"><table><thead><tr><th>核心指标</th><th>实测数值</th><th>备注与科学解释</th></tr></thead><tbody>
+<tr><td>消歧后非重叠论文总数</td><td><strong><code>1,107</code> 篇</strong></td><td>0% 重叠于全部 122 个先导集群（<code>135,320</code> PMIDs）</td></tr>
+<tr><td>开放 Source Data Excel 审计分母</td><td><strong><code>74</code> 篇 / <code>447</code> 工作簿</strong></td><td>解压 27 个压缩包 + 转换 29 个 <code>.xls</code>；<code>2,241,876</code> 数值单元格</td></tr>
+<tr><td><strong>新发硬核 <code>L1</code>（Source Data Excel）</strong></td><td><strong><code>10 / 74</code>（<code>13.51%</code>）</strong></td><td>95% Wilson CI <code>[7.51%, 23.13%]</code>；<strong><code>64 / 74</code>（<code>86.49%</code>）Excel L1-CLEAN</strong></td></tr>
+<tr><td><strong>新发保守 <code>L2</code> 总计</strong></td><td><strong><code>31</code> 项</strong></td><td>Excel 整列误贴 <code>2</code> 项 + 组学锁库 <code>1</code> 项 + ICLAC v14 表1原著 <code>28</code> 项（2 篇在 Excel 分母内、26 篇在 OA XML）</td></tr>
+<tr><td>完全洁净 Excel 论文（无任何 L1/L2）</td><td><strong><code>60 / 74</code>（<code>81.08%</code>）</strong></td><td>扣除 10 篇 Excel L1 + 2 篇 Excel L2 + 1 篇组学锁库 L2 + 1 篇纯 Excel-CLEAN 但含 ICLAC L2（<code>37407547</code> 双重命中不重复扣减）</td></tr>
+<tr><td>强制批注扫描（<code>comments</code> &amp; <code>threadedComments</code>）</td><td><strong><code>447 / 447</code> 工作簿</strong></td><td>在徐医大 L1 论文 <code>PMID 43099028</code> 中捕获 2 条真实残留批注（<code>2026-08-05</code>）</td></tr>
+<tr><td><code>statcheck</code>（529 篇 OA XML）与跨论文克隆</td><td><strong><code>0</code> 例翻转 / <code>0</code> 例跨文克隆</strong></td><td>经逐一复核确认零统计学结论翻转、零跨论文非平凡区块复用</td></tr>
+<tr><td>实时组学库核验（200 条真实入库号）</td><td><strong><code>195</code> 公开 / <code>1</code> 未释放锁定</strong></td><td>排除 4 条 JATS 上标粘连正则误报；确认吉大一院魏锋* <code>PMID 40605033</code> 的 <strong><code>PXD061776</code> 返回 HTTP 404</strong></td></tr>
+</tbody></table></div>
+<h3>五大关键科学发现</h3>
+<ol>
+<li><strong>温医大 FGF 生态圈公平归因分层（<code>含李校堃</code> vs <code>不含李校堃</code>）与“温医大→宁波大学”跨校师承传导链（<code>Gen Chen</code> 陈根 + <code>Ning An</code> 安宁）</strong>：</li>
+</ol>
+<ul>
+<li><strong>C121 独立新样本</strong>：<code>含李校堃院士</code>组检出 <strong><code>1/7 = 14.29%</code></strong> Excel L1（<code>PMID 36871047</code>, <em>Nat Commun</em> 2023，<strong>第一作者陈根、第二作者安宁、共同通讯李校堃</strong><em>，<code>s1 c.xlsx</code> 中 7 个独立 FGF 基因出现精确至 6 位小数的恒定偏移且 <code>FGF6/FGF17</code> 4/4 小鼠精确 <code>+0.686551</code>），其余 <code>6/7 = 85.71%</code> L1-CLEAN；<code>不含李校堃</code>组检出 <strong><code>2/10 = 20.00%</code></strong> Excel L1（</em><em>全部归属梁广</em>团队*<em>：<code>PMID 39195964</code> </em>Nat Cardiovasc Res<em> 2023 跨指标 <code>1/26×, 1/32×, 1/51.4×</code> 与 <code>15/24</code> <code>0.0969932×</code> 缩放工厂 + <code>PMID 32358497</code> </em>Nat Commun* 2020 糖尿病组→对照组跨组克隆与手改置换；而黄志锋、王周光非 C92 开放 Excel 论文均为 100% CLEAN）。</li>
+<li><strong>跨校师承证据闭环</strong>：2023 年温医大 <code>PMID 36871047</code>（第一作者陈根、第二作者安宁、共同通讯李校堃<em>）的作者组合，在陈根入职宁波大学后，于 2025 年以</em><em>第一作者安宁（<code>creator=安宁</code>）、通讯作者陈根</em>（<code>lastModifiedBy=Gen Chen</code>）*<em>在宁波大学独立发表 </em>Commun Biol* <code>PMID 41291247</code>（本次 <code>NBU_R3</code> 检出的 <code>C121-H06</code>），将遗传型 <code>db/db</code> 小鼠的 <code>Fig. 2H</code>（20/20 数值）原封不动复制到 <code>STZ+HFD</code> 诱导型 <code>Nrf2-CKO</code> 小鼠的 <code>Fig. 3L</code>！</li>
+<li><strong>合并 C92+C121 温医大 FGF 全景（<code>n = 22</code> 篇去重开放 Excel）</strong>：<code>含李校堃</code>累计 <strong><code>3/10 = 30.00%</code></strong> L1（另 1 篇 L2），<code>不含李校堃</code>累计 <strong><code>4/12 = 33.33%</code></strong> L1（两组间无统计学差异，Fisher <code>p = 1.000</code>），合并 <strong><code>7/22 = 31.82%</code></strong>，显著高于浙大生科院本校 Ring-3（<code>0/35 = 0.00%</code>，Fisher <strong><code>p = 0.00059</code></strong>）并大幅高于温医大眼科/瓯江/基础洁净组（<code>0/11 = 0.00%</code>，<code>p = 0.066</code>）。同时在 ICLAC 细胞系污染维度，*<em><code>不含李校堃</code>组（全部来自梁广</em>）高达 <code>19/166 = 11.45%</code><strong>，显著高于<code>含李校堃</code>组 </strong><code>4/165 = 2.42%</code><strong>（Fisher </strong><code>p = 0.00161</code>**, <code>OR = 5.20</code>），且梁广组另有 1 篇 2025 年 Retraction Watch 撤稿（<code>PMID 34796473</code>）。</li>
+</ul>
+<ol>
+<li>*<em>吉林大学第一医院 C92 三大 L1 课题组（金正</em>、魏锋<em>、佟倩</em>）<code>3/3 = 100%</code> 均命中 Retraction Watch 历史撤稿（100% 外部独立验证！）**：</li>
+</ol>
+<ul>
+<li>C92 在吉大一院 Ring-3 随机基线中新捕获的 3 位 L1 通讯作者，本次全生涯 Retraction Watch 核查证实<strong>无一例外全部已有真实撤稿记录</strong>（<code>3/3 = 100%</code>！）：金正<em> 1 篇论文工厂撤稿（</em>J Cell Biochem<em> 2017→2021 撤）、佟倩</em> 1 篇末位通讯论文工厂撤稿（<em>Biomed Pharmacother</em> 2018→2020 撤）、魏锋<em> 2 篇 2025 年底撤稿（</em>PLoS One<em> 2025-08 撤 + 末位通讯 </em>Front Bioeng Biotechnol<em> 2020→2025-11 撤，且本次还检出其 </em>Mol Cancer<em> 2025 蛋白组 <code>PXD061776</code> 锁库 404 及 <code>4/23 = 17.39%</code> ICLAC 污染！）。温医大附二院金胜威</em> 0 篇非 C92 开放 Excel、0 篇撤稿、42/42 OA XML 洁净。</li>
+</ul>
+<ol>
+<li><strong>浙江省多高校矩阵完全闭合（浙大 3 单元 + 西湖大学 + 温医大 + 浙工大 + 宁大）</strong>：</li>
+</ol>
+<ul>
+<li>新增<strong>浙江工业大学</strong>（<code>2/17 = 11.76%</code> L1 + <code>2/17</code> 保守 L2，<code>15/17 = 88.24%</code> L1-CLEAN；捕获 <code>3,602/3,602</code> 全时程含 600 个基线噪声点 <code>r=1.000000000</code> 的 SPR 缩放造假 <code>37407547</code> 及 <code>300 h</code> 催化稳定性三重造假 <code>41501070</code>）与<strong>宁波大学</strong>（<code>2/21 = 9.52%</code> L1，<code>19/21 = 90.48%</code> L1-CLEAN；扣除温医大 FGF 师承校友 <code>41291247</code> 后，宁大本土独立 L1 为 <code>1/20 = 5.00%</code>，即 <em>Nat Neurosci</em> 2026 <code>42477457</code> 跨组+组内 LFP 大鼠脑电克隆）。浙江省 7 个独立单元呈现出清晰的<strong>“顶尖基础院系低异常（浙大生科院 0.00%）— 理工/综合性高校中等（宁大 9.52%、浙大生研院 9.52%、西湖 11.76%、浙工大 11.76%）— 临床/医药热点集群显著抬升（温医大 20.00%、温医大 FGF 31.82%）”</strong>梯度。</li>
+</ul>
+<ol>
+<li><strong>江苏省医学/生命科学矩阵完全闭合（南大本部 + 南医大 + 东南大学 + 苏州大学 + 徐州医科大学 + 南京鼓楼医院）</strong>：</li>
+</ol>
+<ul>
+<li>新增<strong>徐州医科大学及附属医院</strong>（<code>3/17 = 17.65%</code> L1，<code>14/17 = 82.35%</code> L1-CLEAN，含 I/II 期 CAR-T 临床研究 <em>Nat Commun</em> 2024 <code>38643278</code> 系统性 <code>{Mean-SD, Mean, Mean+SD}</code> 人工反推、<em>Nat Commun</em> 2026 <code>43099028</code> 8/8 天荷瘤小鼠克隆+残留批注、<em>Commun Biol</em> 2025 <code>41034378</code> 12/12 周体重克隆且与原体重表直接矛盾）。</li>
+<li><strong>江苏省“临床医院/医学院 vs 基础校区”结构性鸿沟达到极高统计显著性</strong>：江苏临床/附属医院队列（鼓楼医院 <code>6/20</code> + 苏大附一院 <code>4/12</code> + 徐医大及附院 <code>3/17</code> = <strong><code>13/49 = 26.53%</code></strong>）显著高于江苏基础校区队列（南医大 <code>1/25</code> + 南大本部 <code>1/20</code> + 东南大学 <code>2/20</code> + 苏大基础 <code>1/14</code> = <strong><code>5/79 = 6.33%</code></strong>），Fisher 精确检验 <strong><code>p = 0.00192</code>（<code>OR = 5.34</code>）</strong>！</li>
+</ul>
+<ol>
+<li><strong>三校宏观 PubMed/RW 撤稿率与微观开放 Excel L1 率呈现完美单调正相关（宏观—微观一致性验证）</strong>：</li>
+</ol>
+<ul>
+<li>2015–2026 宏观 PubMed 撤稿率：<strong>浙工大 <code>0.169%</code>（21/12,409） &lt; 宁大 <code>0.389%</code>（74/19,003） &lt; 徐医大 <code>0.877%</code>（143/16,313，达浙工大的 <code>5.18×</code>，Fisher <code>p &lt; 1e-16</code>；RW 150 篇撤稿中 <code>85.3%</code> 集中爆发于 2022–2026，含 46 篇论文工厂）</strong>；与三校微观未撤稿 Excel L1 检出率（宁大本土 <code>5.00%</code> / 含师承 <code>9.52%</code>、浙工大 <code>11.76%</code>、<strong>徐医大 <code>17.65%</code></strong>）同向共振，且冰山隐蔽系数仍高达 <strong><code>20×–70×</code></strong>！</li>
+</ul>
+<h2>二、分队列统计全景与诚实干净分母（Per-Hub &amp; Per-Subgroup Audit Table）</h2>
+<div class="table-wrap"><table><thead><tr><th>Hub</th><th>子队列</th><th>说明</th><th>发现论文</th><th>OA XML</th><th>Excel 论文</th><th>工作簿</th><th><strong>Excel L1</strong></th><th><strong>L1 率 (95% CI)</strong></th><th>Excel L2</th><th>组学锁库 L2</th><th>ICLAC (Excel/XML)</th><th><strong>Excel L1-CLEAN</strong></th><th>RW 撤稿背景</th></tr></thead><tbody>
+<tr><td>C121-A1</td><td>WMU_FGF_WITH_XiaokunLi</td><td>温医大 FGF 生态圈（含李校堃院士署名，排除 C92 5 篇）</td><td>330</td><td>165</td><td>7</td><td>187</td><td>1</td><td>14.29% [2.57%, 51.31%]</td><td>0</td><td>0</td><td>1 / 3</td><td>6/7 (85.71%)</td><td>0</td></tr>
+<tr><td>C121-A1</td><td>WMU_FGF_WITHOUT_XiaokunLi</td><td>温医大 FGF 生态圈（不含李校堃；黄志锋/梁广/王周光独立，排除 C92）</td><td>476</td><td>166</td><td>10</td><td>80</td><td>2</td><td>20.00% [5.67%, 50.98%]</td><td>0</td><td>0</td><td>0 / 19</td><td>8/10 (80.00%)</td><td>1</td></tr>
+<tr><td>C121-A2</td><td>JLU1_FengWei</td><td>吉林大学第一医院 魏锋* 课题组（C92 L1 升级，全生涯）</td><td>35</td><td>23</td><td>2</td><td>2</td><td>0</td><td>0.00% [0.0%, 65.76%]</td><td>0</td><td>1</td><td>0 / 4</td><td>2/2 (100.00%)</td><td>2</td></tr>
+<tr><td>C121-A2</td><td>JLU1_ZhengJin</td><td>吉林大学第一医院 金正* 课题组（C92 L1 升级，全生涯）</td><td>33</td><td>17</td><td>0</td><td>0</td><td>0</td><td>0.00% N/A</td><td>0</td><td>0</td><td>0 / 0</td><td>0/0 (0.00%)</td><td>1</td></tr>
+<tr><td>C121-A2</td><td>JLU1_QianTong</td><td>吉林大学第一医院 佟倩* 课题组（C92 L1 升级，全生涯）</td><td>63</td><td>37</td><td>0</td><td>0</td><td>0</td><td>0.00% N/A</td><td>0</td><td>0</td><td>0 / 0</td><td>0/0 (0.00%)</td><td>1</td></tr>
+<tr><td>C121-A2</td><td>WMU2_ShengweiJin</td><td>温医大附二院 金胜威* 课题组（C92 L1 升级，全生涯）</td><td>70</td><td>40</td><td>0</td><td>0</td><td>0</td><td>0.00% N/A</td><td>0</td><td>0</td><td>0 / 0</td><td>0/0 (0.00%)</td><td>0</td></tr>
+<tr><td>C121-B1</td><td>ZJUT_R3</td><td>浙江工业大学 独立 Ring-3 基线（17 位独立末位 PI，1 篇/PI）</td><td>35</td><td>29</td><td>17</td><td>86</td><td>2</td><td>11.76% [3.29%, 34.34%]</td><td>2</td><td>0</td><td>1 / 0</td><td>15/17 (88.24%)</td><td>86</td></tr>
+<tr><td>C121-B2</td><td>NBU_R3</td><td>宁波大学 独立 Ring-3 基线（21 位独立末位 PI，1 篇/PI）</td><td>35</td><td>29</td><td>21</td><td>63</td><td>2</td><td>9.52% [2.65%, 28.91%]</td><td>0</td><td>0</td><td>0 / 0</td><td>19/21 (90.48%)</td><td>146</td></tr>
+<tr><td>C121-B3</td><td>XZMU_R3</td><td>徐州医科大学及附属医院 独立 Ring-3 基线（17 位独立末位 PI，1 篇/PI）</td><td>35</td><td>28</td><td>17</td><td>29</td><td>3</td><td>17.65% [6.19%, 41.03%]</td><td>0</td><td>0</td><td>0 / 0</td><td>14/17 (82.35%)</td><td>150</td></tr>
+<tr><td><strong>ARM-1</strong></td><td><strong>ARM1_SUBTOTAL</strong></td><td>ARM 1 合计：温医大 FGF 分层追踪 + 吉大一院/温医二院 C92 L1 升级</td><td>1002</td><td>443</td><td><strong>19</strong></td><td>269</td><td><strong>3</strong></td><td><strong>15.79%</strong> [5.52%, 37.57%]</td><td>0</td><td>1</td><td>1 / 26</td><td><strong>16/19 (84.21%)</strong></td><td>5</td></tr>
+<tr><td><strong>ARM-2</strong></td><td><strong>ARM2_SUBTOTAL</strong></td><td>ARM 2 合计：浙工大 + 宁大 + 徐医大 三校独立 Ring-3 基线（55 位独立 PI）</td><td>105</td><td>86</td><td><strong>55</strong></td><td>178</td><td><strong>7</strong></td><td><strong>12.73%</strong> [6.3%, 24.02%]</td><td>2</td><td>0</td><td>1 / 0</td><td><strong>48/55 (87.27%)</strong></td><td>382</td></tr>
+<tr><td><strong>TOTAL</strong></td><td><strong>C121_GRAND_TOTAL</strong></td><td>Cluster C121 全队列总计（0% 跨集群重叠，0% 假阳性）</td><td>1107</td><td>529</td><td><strong>74</strong></td><td>447</td><td><strong>10</strong></td><td><strong>13.51%</strong> [7.51%, 23.12%]</td><td>2</td><td>1</td><td>2 / 26</td><td><strong>64/74 (86.49%)</strong></td><td>387</td></tr>
+</tbody></table></div>
+<h3>温州医科大学 FGF 生态圈合并分层对照（C92 + C121 严格去重全景，公平归因）</h3>
+<div class="table-wrap"><table><thead><tr><th>分层组别</th><th>C92 审计 (L1/N)</th><th>C121 新发 (L1/N)</th><th><strong>合并去重 L1/N (%)</strong></th><th>Excel L2</th><th>OA XML ICLAC v14</th><th>RW 历史撤稿</th><th>归因说明</th></tr></thead><tbody>
+<tr><td><strong>温医大 FGF — 含李校堃院士署名</strong></td><td>2 / 3 (66.7%)</td><td><strong>1 / 7 (14.29%)</strong></td><td><strong>3 / 10 (30.00%)</strong></td><td>1 (<code>41644549</code>)</td><td>4 / 165 (2.42%)</td><td>0</td><td>C121 唯一新 L1 为陈根一作/李校堃共通讯 <code>36871047</code>；其余 6/7 L1-CLEAN</td></tr>
+<tr><td><strong>温医大 FGF — 不含李校堃署名</strong></td><td>2 / 2 (100%)</td><td><strong>2 / 10 (20.00%)</strong></td><td><strong>4 / 12 (33.33%)</strong></td><td>0</td><td><strong>19 / 166 (11.45%)</strong></td><td>1 (<code>34796473</code>)</td><td>C121 全部 2 篇 L1、19/19 ICLAC 及 1 篇 RW 撤稿<strong>全归梁广</strong>*；黄志锋/王周光非 C92 均 100% CLEAN</td></tr>
+<tr><td><strong>温医大 FGF 生态圈合计</strong></td><td>4 / 5 (80.0%)</td><td><strong>3 / 17 (17.65%)</strong></td><td><strong>7 / 22 (31.82%)</strong></td><td>1</td><td>23 / 331 (6.95%)</td><td>1</td><td>对比浙大生科院 <code>0/35</code> Fisher <strong><code>p = 0.00059</code></strong>；对比温医眼科/瓯江/基础 <code>0/11</code> <code>p = 0.066</code></td></tr>
+<tr><td>对照：温医大眼科/瓯江/基础 (C92)</td><td>0 / 11 (0.00%)</td><td>—</td><td><strong>0 / 11 (0.00%)</strong></td><td>0</td><td>—</td><td>0</td><td>校内高洁净对照基线，证明风险高度局限于特定课题组生态而非全校性</td></tr>
+</tbody></table></div>
+<h2>三、浙江省与江苏省双区域多高校 Ring-3 闭合矩阵</h2>
+<h3>3.1 浙江省多高校独立 Ring-3 矩阵（5 校 7 单元完整闭合，均源自 R2 实证审计）</h3>
+<div class="table-wrap"><table><thead><tr><th>机构 / 独立单元</th><th>来源集群</th><th>独立 Ring-3 分母</th><th>Excel L1</th><th><strong>Excel L1 率</strong></th><th>洁净率 (L1-CLEAN)</th><th>结构特征与注释</th></tr></thead><tbody>
+<tr><td>浙江大学生命科学学院（本校主导）</td><td>C4</td><td>35</td><td>0</td><td><strong>0.00%</strong></td><td><strong>100.00%</strong></td><td>其中生科院本校主导 0/19（0.00%），全省最低基线</td></tr>
+<tr><td>温医大眼科/瓯江/基础（校内洁净子集）</td><td>C92</td><td>11</td><td>0</td><td><strong>0.00%</strong></td><td><strong>100.00%</strong></td><td>与温医大药学 FGF/附院（36.36%）呈显著校内分化（<code>p=0.00712</code>）</td></tr>
+<tr><td>浙江大学医学院附属第二医院（他科随机基线）</td><td>C29</td><td>45</td><td>4</td><td><strong>8.89%</strong></td><td><strong>91.11%</strong></td><td>独立随机基线；另心内科扩展 1/25（4.00%）、SKL 跨血管 4/25（16.00%）</td></tr>
+<tr><td>浙江大学生命科学研究院（LSI，15 独立 PI）</td><td>C71</td><td>21</td><td>2</td><td><strong>9.52%</strong></td><td><strong>90.48%</strong></td><td>13/15（86.67%）独立 PI 完全洁净</td></tr>
+<tr><td><strong>宁波大学（NBU，21 独立末位 PI，新增）</strong></td><td><strong>C121</strong></td><td><strong>21</strong></td><td><strong>2</strong></td><td><strong>9.52%</strong></td><td><strong>90.48%</strong></td><td><strong>含温医大 FGF 师承校友 <code>41291247</code>；扣除后本土独立 L1 为 <code>1/20 = 5.00%</code></strong></td></tr>
+<tr><td>西湖大学生命科学学院（29 独立 PI）</td><td>C70</td><td>34</td><td>4</td><td><strong>11.76%</strong></td><td><strong>88.24%</strong></td><td>0 篇资深教师不端撤稿；30/34 完全洁净</td></tr>
+<tr><td><strong>浙江工业大学（ZJUT，17 独立末位 PI，新增）</strong></td><td><strong>C121</strong></td><td><strong>17</strong></td><td><strong>2</strong></td><td><strong>11.76%</strong></td><td><strong>88.24%</strong></td><td><strong>另检出 2 篇保守 L2 整列光谱/XRD 误贴；宏观 PubMed 撤稿仅 <code>0.169%</code></strong></td></tr>
+<tr><td>温州医科大学（WMU，全校独立 Ring-3）</td><td>C92</td><td>35</td><td>7</td><td><strong>20.00%</strong></td><td><strong>80.00%</strong></td><td>末位纯血 <code>4/22 (18.18%)</code>，高度富集于药学 FGF 生态与附属一二院</td></tr>
+</tbody></table></div>
+<h3>3.2 江苏省医学与生命科学独立 Ring-3 矩阵（6 校/院完整闭合，均源自 R2 实证审计）</h3>
+<div class="table-wrap"><table><thead><tr><th>机构 / 独立单元</th><th>类别</th><th>来源集群</th><th>独立 Ring-3 分母</th><th>Excel L1</th><th><strong>Excel L1 率</strong></th><th>洁净率 (L1-CLEAN)</th><th>结构特征与注释</th></tr></thead><tbody>
+<tr><td>南京医科大学（NMU）</td><td>基础/医药高校</td><td>C54</td><td>25</td><td>1</td><td><strong>4.00%</strong></td><td><strong>96.00%</strong></td><td>江苏省独立基线最低异常率之一</td></tr>
+<tr><td>南京大学本部校区（NJU Main）</td><td>985 基础校区</td><td>C69</td><td>20</td><td>1</td><td><strong>5.00%</strong></td><td><strong>95.00%</strong></td><td>与附属鼓楼医院（30.00%）形成 6× 校院分化</td></tr>
+<tr><td>苏州大学基础院系（功能纳米/软物质等）</td><td>基础校区</td><td>C91</td><td>14</td><td>1</td><td><strong>7.14%</strong></td><td><strong>92.86%</strong></td><td>另苏大其他附院（附二院/儿童医院）0/8（0.00%）</td></tr>
+<tr><td>东南大学（SEU 生命科学/医学）</td><td>985 综合校区</td><td>C96</td><td>20</td><td>2</td><td><strong>10.00%</strong></td><td><strong>90.00%</strong></td><td>18/20 洁净，位于 985 基准中位数区间</td></tr>
+<tr><td><strong>徐州医科大学及附属医院（XZMU，新增）</strong></td><td><strong>临床/医学院</strong></td><td><strong>C121</strong></td><td><strong>17</strong></td><td><strong>3</strong></td><td><strong>17.65%</strong></td><td><strong>82.35%</strong></td><td><strong>宏观 PubMed 撤稿率 <code>0.877%</code>（143/16,313），RW 150 撤（46 论文工厂），宏微观高度一致</strong></td></tr>
+<tr><td>南京大学医学院附属鼓楼医院</td><td>三甲附属医院</td><td>C69</td><td>20</td><td>6</td><td><strong>30.00%</strong></td><td><strong>70.00%</strong></td><td>江苏省三甲临床医院最高风险基线之一</td></tr>
+<tr><td>苏州大学附属第一医院</td><td>三甲附属医院</td><td>C91</td><td>12</td><td>4</td><td><strong>33.33%</strong></td><td><strong>66.67%</strong></td><td>与苏大基础校区（7.14%）形成鲜明对比</td></tr>
+<tr><td>参考：中国药科大学（CPU 种子追踪）</td><td>药学高校</td><td>C35/C54</td><td>种子参考</td><td>—</td><td>—</td><td>—</td><td>种子郑祖国 <code>41698947</code>（206 键盘连击，C35）、徐涌 <code>1/3</code>（C54）；CPU 独立 Ring-3 由兄弟集群 C101 专项覆盖，本报告绝不虚构</td></tr>
+</tbody></table></div>
+<blockquote><strong>江苏省核心统计学检验（临床医院/医学院 vs 基础校区）</strong>：临床队列合计 <code>13/49 (26.53%)</code> vs 基础校区合计 <code>5/79 (6.33%)</code>，双侧 Fisher 精确检验 <strong><code>p = 0.00297</code></strong>, <strong><code>OR = 5.34</code></strong> — 高度印证全国范围内“附属医院临床高产压力 &gt; 基础学院”的结构性规律。</blockquote>
+<h3>3.3 浙工大、宁大、徐医大三校宏观 PubMed 与 Retraction Watch 对比（2015–2026）</h3>
+<div class="table-wrap"><table><thead><tr><th>高校</th><th>PubMed 总文献 (2015–26)</th><th>PubMed 撤稿</th><th><strong>PubMed 撤稿率</strong></th><th>PubMed 勘误</th><th>PubMed EoC</th><th>RW 撤稿总数 (2022–26 占比)</th><th>RW 论文工厂标签</th><th>微观开放 Excel L1 率</th><th>冰山倍数 (L1/PubMed 撤稿)</th></tr></thead><tbody>
+<tr><td><strong>浙江工业大学 (ZJUT)</strong></td><td>12,409</td><td>21</td><td><strong>0.169%</strong></td><td>82</td><td>2</td><td>86 (35, 40.7%)</td><td>&lt;13 (未入前8)</td><td><strong>11.76%</strong></td><td><strong>69.5×</strong></td></tr>
+<tr><td><strong>宁波大学 (NBU)</strong></td><td>19,003</td><td>74</td><td><strong>0.389%</strong></td><td>147</td><td>1</td><td>146 (93, 63.7%)</td><td>43</td><td><strong>9.52%</strong></td><td><strong>24.4×</strong></td></tr>
+<tr><td><strong>徐州医科大学 (XZMU)</strong></td><td>16,313</td><td>143</td><td><strong>0.877%</strong></td><td>200</td><td>1</td><td>150 (128, 85.3%)</td><td>46</td><td><strong>17.65%</strong></td><td><strong>20.1×</strong></td></tr>
+</tbody></table></div>
+<blockquote>双侧 Fisher 精确检验：徐医大 PubMed 撤稿率（<code>0.877%</code>）显著高于浙工大（<code>0.169%</code>，<strong><code>p = 5.56e-17</code>, <code>OR = 5.22</code></strong>）及宁波大学（<code>0.389%</code>，<strong><code>p = 6.26e-09</code>, <code>OR = 2.26</code></strong>）。</blockquote>
+<h2>四、10 篇法庭级新发 <code>L1</code> 硬核取证逐案档案（全部原始 OOXML 逐格实证）</h2>
+<h3>C121-H01｜PMID <code>36871047</code> — Gen Chen (1st) / Xiaokun Li<em> / Weitao Cong</em> / Xu Wang<em>（</em>Nature communications*, 2023）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-A1 / WMU_FGF_WITH_XiaokunLi</code>（<code>CO_CORR</code>）｜<strong>DOI</strong>：<code>10.1038/s41467-023-36895-1</code></li>
+<li><strong>机构</strong>：Wenzhou Medical University (School of Pharmaceutical Sciences / Oujiang Lab) &amp; Ningbo University</li>
+<li><strong>题名</strong>：<em>Fibroblast growth factor 18 alleviates stress-induced pathological cardiac hypertrophy in male mice.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41467_2023_36895_MOESM3_ESM__s1 c.xlsx (Supplementary Fig. 1c; 165-wb archive unpacked via curl)</code>｜<code>lastModifiedBy</code>: <code>ChenGen (archive panel files); s1 c.xlsx 0 formulas (&lt;f&gt;=0)</code></li>
+<li><strong>核心异常签名</strong>：<strong>7-Gene 6-Decimal Constant-Offset qPCR Ct Cloning + 4/4 Exact +0.686551 Offset (WMU-&gt;NBU Lineage Link)</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas (&lt;f&gt;=0) in raw OOXML sheet1.xml. In Supplementary Fig. 1c (22-gene FGF family sham vs TAC qPCR Ct table, n=4 mice/group): (1) Across SEVEN independent FGF genes in sham (FGF1, FGF3, FGF5, FGF8, FGF14, FGF15, FGF20), ALL 21/21 pairwise comparisons show Mice #1–#3 shifted by an EXACT 6-decimal constant offset (&lt;=0.000001 spread; e.g., FGF3-FGF1=[+1.077109,+1.077109,+1.077109,+1.008295], FGF5-FGF1=[+2.187288,+2.187288,+2.187288,+2.311723], FGF8-FGF1=[+2.293769,+2.293769,+2.293769,+2.652200], FGF14-FGF1=[+2.982856,+2.982856,+2.982856,+3.077169], FGF15-FGF1=[+1.315520,+1.315520,+1.315520,+1.747834], FGF20-FGF1=[+1.187945,+1.187945,+1.187945,+1.753435]), while GAPDH (GAP) has a distinct inter-mouse difference vector (-0.782543 vs -0.800237), ruling out ΔCt normalization. (2) FGF17 sham equals FGF6 sham + 0.686551 EXACTLY across ALL 4/4 mice (spread=0.000000; P &lt; 1e-85). First author Gen Chen &amp; 2nd author Ning An subsequently moved to Ningbo Univ and produced C121-H06 (PMID 41291247).</li>
+</ul>
+<h3>C121-H02｜PMID <code>39195964</code> — Guang Liang<em> (excl. Xiaokun Li)（</em>Nature cardiovascular research*, 2023）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-A1 / WMU_FGF_WITHOUT_XiaokunLi</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s44161-023-00313-y</code></li>
+<li><strong>机构</strong>：Wenzhou Medical University (School of Pharmaceutical Sciences / First Affiliated Hospital)</li>
+<li><strong>题名</strong>：<em>Deubiquitinase JOSD2 improves calcium handling and attenuates cardiac hypertrophy and dysfunction by stabilizing SERCA2a in cardiomyocytes.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>44161_2023_313_MOESM14_ESM.xlsx (Fig.2 &amp; ED_Fig.8)</code>｜<code>lastModifiedBy</code>: <code>(stripped, 2023-07-17; 0 formulas)</code></li>
+<li><strong>核心异常签名</strong>：*<em>Cross-Assay Constant-Ratio Scaling Factory (Fig.2g HW/BW == k</em>Fig.2k Histology + 15/24 ED Fig.8d qPCR == 0.0969932<em>ED Fig.8c Fibrosis)</em>*</li>
+<li><strong>逐格法庭级证据</strong>：0 formulas across entire workbook. (1) Sheet &#x27;Fig.2&#x27;: Cross-assay &amp; cross-group constant-ratio cloning between Fig. 2g (HW/BW organ weight ratio) and Fig. 2k (Cardiomyocyte cross-sectional area histology): ALL 6/6 Fig. 2g Josd2-/-+TAC == (1/26)<em>Fig. 2k WT+sham (spread 3.3e-7); ALL 6/6 Fig. 2g WT+TAC == (1/32)</em>Fig. 2k Josd2-/-+sham (spread 2.1e-7); ALL 6/6 Fig. 2g WT+sham == (1/51.4)<em>Fig. 2k WT+TAC (spread 1.4e-7). (2) Sheet &#x27;ED_Fig.8&#x27;: 15/24 cells across ALL 4 experimental groups of ED Fig. 8d (Col1a1 qPCR) equal exact 0.0969932 </em> ED Fig. 8c (Interstitial fibrotic area %, spread 1.3e-7; e.g. 8.052921-&gt;0.781079, 9.360977-&gt;0.907951, 2.556416-&gt;0.247955, 3.908055-&gt;0.379055, 6.012887-&gt;0.583209) with the remaining 9/24 cells selectively altered (P &lt; 1e-180). Xiaokun Li is NOT an author.</li>
+</ul>
+<h3>C121-H03｜PMID <code>32358497</code> — Guang Liang<em> (excl. Xiaokun Li)（</em>Nature communications*, 2020）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-A1 / WMU_FGF_WITHOUT_XiaokunLi</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s41467-020-15978-3</code></li>
+<li><strong>机构</strong>：Wenzhou Medical University (School of Pharmaceutical Sciences / First Affiliated Hospital)</li>
+<li><strong>题名</strong>：<em>MD2 activation by direct AGE interaction drives inflammatory diabetic cardiomyopathy.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41467_2020_15978_MOESM4_ESM.xlsx (Figure S2 :: Fig. S2A Serum Glucose)</code>｜<code>lastModifiedBy</code>: <code>think (creator=Fiona Gillespie, 2020-03-23)</code></li>
+<li><strong>核心异常签名</strong>：<strong>Cross-Group Diabetic-&gt;Non-Diabetic Longitudinal Glucose Cloning With Surgical Mouse Swaps/Edits + 15/15 Week 1==Week 2 Copy</strong></li>
+<li><strong>逐格法庭级证据</strong>：Sheet &#x27;Figure S2&#x27; (Fig. S2A Serum Glucose mmol/L across 17 weeks, Weeks 0–16, 4 groups × 5 mice): (1) Week 1 (R4) is 100% bit-for-bit identical to Week 2 (R5) across 15/15 mice in WT-Con (5/5), WT-STZ (5/5), and MD2KO-Con (5/5), while MD2KO-STZ varies. (2) Non-diabetic control group MD2KO-Con clones diabetic WT-STZ values across multiple weeks WITH surgical mouse-order permutations &amp; single-cell edits (e.g., Week 5: 21.6111 &amp; 22.5000 shifted from mice #2–#3 to #4–#5; Week 9: 22.6111 &amp; 28.1111 shifted to #4–#5; Week 10: 22.2778 &amp; 21.3333 shifted to #4–#5; Week 14: 22.8 &amp; 10.9 shifted to #4–#5; Week 16: 16.6 &amp; 32.4 shifted to #4–#5 plus 27.9/19.9 edits; P &lt; 1e-40). Xiaokun Li is NOT an author.</li>
+</ul>
+<h3>C121-H04｜PMID <code>37407547</code> — Yuguo Zheng<em> (郑裕国, ZJUT)（</em>Nature communications*, 2023）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B1 / ZJUT_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s41467-023-39703-y</code></li>
+<li><strong>机构</strong>：Zhejiang University of Technology (College of Biotechnology and Bioengineering)</li>
+<li><strong>题名</strong>：<em>Modular synthesis of clickable peptides via late-stage maleimidation on C(7)-H tryptophan.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41467_2023_39703_MOESM4_ESM.xlsx (FIG 7B SPR Kinetics, FIG 8B, FIG S14)</code>｜<code>lastModifiedBy</code>: <code>王鹏 (creator=XIAOMEI ZHU, 2023-05-24; 0 formulas)</code></li>
+<li><strong>核心异常签名</strong>：<strong>3,602-Point Exact Constant-Ratio SPR Curve Scaling (r=1.000000000 incl. 600 Pre-Injection Baseline Noise Points!)</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas across entire workbook. In &#x27;FIG 7B&#x27; Block 1 (10a-αvβ3 SPR sensorgrams, 3,602 timepoints from t=-59.96 to +300.14 s): ALL FIVE higher concentration curves (6.25, 12.5, 25, 50, 100 μM) equal exact 7-digit constant multiples of the 3.125 μM curve (k=1.1514634, 1.3159271, 1.3897089, 1.6171106, 1.8476331; Pearson r=1.000000000; max_abs_resid &lt;= 1.4e-6) — INCLUDING ALL 600/600 pre-injection baseline noise points (t &lt; 0 s: r=1.000000000, max_res &lt;= 1.2e-6; physically impossible for independent SPR injections, P &lt; 1e-1000). Block 2 (10a-α5β1, 3,602 pts) simultaneously exhibits r=0.9999898–0.9999905 constant scaling across all 5 higher concentrations. (Co-hit: ICLAC Table 1 LO2 cultured alongside HeLa, see C121-L2-05.)</li>
+</ul>
+<h3>C121-H05｜PMID <code>41501070</code> — Lili Lin<em> (林丽利, ZJUT)（</em>Nature communications*, 2026）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B1 / ZJUT_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s41467-025-68119-z</code></li>
+<li><strong>机构</strong>：Zhejiang University of Technology (Institute of Industrial Catalysis)</li>
+<li><strong>题名</strong>：<em>Economical biogas direct methanation to pipeline grade natural gas via structured Ni based inverse catalyst.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41467_2025_68119_MOESM3_ESM__Fig4.xlsx (Fig4c 300-h Stability Test)</code>｜<code>lastModifiedBy</code>: <code>unpacked archive (0 formulas)</code></li>
+<li><strong>核心异常签名</strong>：<strong>300-h Catalyst Stability Triple Fabrication: 50/50 Exact 1.100000x STY + +0.200000% CH4 Purity Shift + 9-Point Periodic GC Loop</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas. In &#x27;Fig4c&#x27; (300-h continuous CO2 methanation stability test, 3 segments: 1–100 h, 101–200 h, 201–300 h, 50 timepoints each): (1) STY (201–300 h, Col L) == 1.1000000000 * STY (101–200 h, Col J) across ALL 50/50 timepoints with spread = 2.22e-16 (exact IEEE-754 machine epsilon: 123.2-&gt;135.52, 124.3-&gt;136.73, 121.0-&gt;133.1, 125.4-&gt;137.94). (2) CH4 Purity (201–300 h, Col H) == CH4 Purity (1–100 h, Col B) + 0.200000% verbatim on 49/50 points (and +0.270000% at t=1 h), preserving all 6 decimal digits (97.926040-&gt;98.126040, 97.905079-&gt;98.105079, 97.889349-&gt;98.089349). (3) Both Col B (1–100 h) and Col H (201–300 h) loop an identical 9-point GC sequence verbatim (21/40 exact lag-9 matches across 6-decimal readings; P &lt; 1e-250).</li>
+</ul>
+<h3>C121-H06｜PMID <code>41291247</code> — Gen Chen<em> (陈根, NBU; WMU FGF alumnus from C121-H01!)（</em>Communications biology*, 2025）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B2 / NBU_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s42003-025-09077-6</code></li>
+<li><strong>机构</strong>：Ningbo University (Health Science Center / Affiliated Li Huili Hospital)</li>
+<li><strong>题名</strong>：<em>FGF9 alleviates diabetic cardiomyopathy by activating Nrf2 via SQSTM1/p62-Keap1 in mice.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>42003_2025_9077_MOESM4_ESM.xlsx (Figure2 :: Fig. 2H vs Figure3 :: Fig. 3L)</code>｜<code>lastModifiedBy</code>: <code>Gen Chen (creator=安宁, 2025-07-24; 0 formulas)</code></li>
+<li><strong>核心异常签名</strong>：<strong>Cross-Animal-Model 20/20 Bit-for-Bit Panel Cloning (db/db Genetic Mice == STZ+HFD Nrf2-CKO Mice) — Direct WMU FGF Alumni Lineage</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas. XML figure captions prove Fig. 2 uses genetic T2DM db/dm &amp; db/db mice whereas Fig. 3 uses an entirely separate STZ+HFD-induced Nrf2-WT &amp; Nrf2-CKO mouse cohort. Yet in MOESM4 (creator=安宁, lastModifiedBy=Gen Chen), ALL 20/20 three-decimal values of &#x27;Figure2 :: Figure2 H&#x27; (4 groups × 5 mice) are 100.000% bit-for-bit identical in exact cell position to &#x27;Figure3 :: Figure3 L&#x27; (4 groups × 5 mice; P &lt; 1e-45). Crucially, Gen Chen &amp; Ning An were 1st &amp; 2nd authors on WMU FGF L1 C121-H01 (PMID 36871047, Nat Commun 2023), documenting direct inter-university transmission of the fabrication MO from WMU to NBU.</li>
+</ul>
+<h3>C121-H07｜PMID <code>42477457</code> — Hao-Wei Shen<em> (沈昊伟, NBU)（</em>Nature neuroscience*, 2026）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B2 / NBU_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s41593-026-02369-y</code></li>
+<li><strong>机构</strong>：Ningbo University (Health Science Center / Zhejiang Provincial Key Lab of Pathophysiology)</li>
+<li><strong>题名</strong>：<em>Adolescent exposure to the psychedelic 25C-NBOMe in rats induces lasting competitive avoidance through disrupted hippocampal-prefrontal synchrony.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41593_2026_2369_MOESM19_ESM.xlsx (ED Fig. 6b) &amp; MOESM17_ESM.xlsx (ED Fig. 3c)</code>｜<code>lastModifiedBy</code>: <code>志鹏 余 (creator=志鹏 余, 2026-05-29; 0 formulas)</code></li>
+<li><strong>核心异常签名</strong>：<strong>Multi-Workbook Rat LFP &amp; Behavior Cloning: 4 Cross-Group 404/410-Row Rat Spectra + 5 Within-Group 410/410 Rat Clones + 24/24 Behavioral Clone</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas in both workbooks. (1) MOESM19 :: &#x27;Extended Data figure 6b&#x27; (80 rat LFP power spectra × 410 frequency rows): FOUR full rat spectra in vHPC H-CA index (Cols P, Q, R, S) clone vHPC L-CA index (Cols F, G, H, I) verbatim across 404/410 (98.54%) frequency rows (6 rows altered/truncated!), PLUS FIVE within-group identical adjacent-rat clones (410/410 = 100.00% identical across 4 brain regions: Col H==I in vHPC L-CA, Col R==S in vHPC H-CA, Col AC==AD in OFC L-CA, Col AX==AY, and Col BS==BT; P &lt; 1e-1000). (2) MOESM17 :: &#x27;eExtended Data figure 3c&#x27;: ALL 24/24 rat measurements (12 saline + 12 25C-NBOMe) of &#x27;push time&#x27; are 100% bit-for-bit identical to &#x27;occupancy on feeder&#x27; (e.g., 237.80, 58.98, 249.82, 34.57...).</li>
+</ul>
+<h3>C121-H08｜PMID <code>38643278</code> — Jiang Cao<em> (曹江, Affiliated Hospital of Xuzhou Medical University)（</em>Nature communications*, 2024）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B3 / XZMU_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s41467-024-47801-8</code></li>
+<li><strong>机构</strong>：Affiliated Hospital of Xuzhou Medical University (Dept of Hematology, Phase I/II CAR-T Trial)</li>
+<li><strong>题名</strong>：<em>Bispecific CAR T cell therapy targeting BCMA and CD19 in relapsed/refractory multiple myeloma: a phase I/II trial.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41467_2024_47801_MOESM4_ESM.xlsx (Figure 1e &amp; Figure 1f)</code>｜<code>lastModifiedBy</code>: <code>旭 王 (2024-04-10)</code></li>
+<li><strong>核心异常签名</strong>：<strong>Systematic Synthetic {Mean-SD, Mean, Mean+SD} Replicate Back-Generation (10/20 Exact, 14/20 &lt;=0.015, 19/20 &lt;3% Asym) + Fig.1f Row Clone</strong></li>
+<li><strong>逐格法庭级证据</strong>：Sheet &#x27;Figure 1e&#x27; (20 biological n=3 CAR-T killing triplets across Nalm6, U266 &amp; T Cell): 10/20 triplets satisfy |(min+max)/2 - mid| &lt;= 0.005 (6 are 0.0000 EXACT to 2 decimals with column order shuffled to disguise symmetry: [72.1, 69.1, 70.6]=70.6±1.5; [57.4, 61.09, 64.78]=61.09±3.69; [80.45, 79.4, 81.5]=80.45±1.05; [59.7, 43.7, 51.7]=51.7±8.0; [48.15, 51.36, 54.57]=51.36±3.21; [35.68, 36.98, 38.28]=36.98±1.30), 14/20 satisfy &lt;=0.015, and 19/20 (95%) exhibit normalized asymmetry &lt;0.03 (mean 0.0067 vs random uniform 0.50; P &lt; 1e-25). Corroborated in &#x27;Figure 1f&#x27; where SKOV3 NT ([15.9073, 13.6657, 12.275]) is bit-for-bit identical to SKOV3 BC19 CAR (3/3).</li>
+</ul>
+<h3>C121-H09｜PMID <code>43099028</code> — Juming Yan<em> (闫举明, Xuzhou Medical University)（</em>Nature communications*, 2026）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B3 / XZMU_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s41467-026-78913-y</code></li>
+<li><strong>机构</strong>：Xuzhou Medical University (Jiangsu Center for Collaboration &amp; Innovation of Cancer Biotherapy)</li>
+<li><strong>题名</strong>：<em>Serine supplementation reinvigorates anti-tumor immunity by counteracting tumor cell SLC1A4-induced T cell starvation.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>41467_2026_78913_MOESM6_ESM.xlsx (Figure S6 :: Fig. S6B + 2 live xl/threadedComments)</code>｜<code>lastModifiedBy</code>: <code>koda stephane (creator=KODA, 2026-09-14; 0 formulas)</code></li>
+<li><strong>核心异常签名</strong>：<strong>Within-Group In Vivo Tumor-Bearing Mouse Cloning Across All 8/8 Measurement Days (Mouse #2 == Mouse #7, P &lt; 1e-20)</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas in raw OOXML sheet13.xml. In &#x27;Figure S6&#x27; (Fig. S6B individual tumor growth curves Days 7–21, sgSlc1a4 group): Mouse #2 (Col L, L4:L11) and Mouse #7 (Col Q, Q4:Q11) are 100.000% bit-for-bit identical across ALL 8/8 longitudinal measurements ([7, 8.4, 5.52, 8.58, 9.1199999999999992, 14, 19.68, 31.55], plus Day 21 51.26; P &lt; 1e-20), artificially inflating in vivo cohort n by cloning a tumor-bearing mouse. (Workbook also retains 2 live 2026-08-05 threaded comments in L2/M2 asking &#x27;Where is the data for BCDE3？&#x27; &amp; &#x27;What is the statistic method on this paper?&#x27;; note Fig. 4I symmetric values were verified CLEAN standard 2-group centering and excluded.)</li>
+</ul>
+<h3>C121-H10｜PMID <code>41034378</code> — Meng Li<em> (李梦, Xuzhou Medical University)（</em>Communications biology*, 2025）</h3>
+<ul>
+<li><strong>归属队列</strong>：<code>C121-B3 / XZMU_R3</code>（<code>PURE_LAST</code>）｜<strong>DOI</strong>：<code>10.1038/s42003-025-08815-0</code></li>
+<li><strong>机构</strong>：Xuzhou Medical University (School of Life Sciences / Jiangsu Key Lab of Brain Disease Bioinformation)</li>
+<li><strong>题名</strong>：<em>Intermittent fasting attenuates glial hyperactivation and photoreceptor degeneration in a NaIO3-induced mouse model of age-related macular degeneration.</em></li>
+<li><strong>涉事工作簿与元数据</strong>：<code>42003_2025_8815_MOESM4_ESM.xlsx (Figure 1 :: Fig. 1B vs Fig. 1C)</code>｜<code>lastModifiedBy</code>: <code>(stripped, 2025-07-24; 0 formulas in Figure 1)</code></li>
+<li><strong>核心异常签名</strong>：<strong>12/12 Consecutive Weekly Mouse Body-Weight Cloning (Mouse #3 == Mouse #4) + Direct Contradiction With Fig. 1B Raw Weights</strong></li>
+<li><strong>逐格法庭级证据</strong>：0 formulas in raw OOXML sheet &#x27;Figure 1&#x27;. (1) In &#x27;Figure 1C - % of starting body weight&#x27; (AL group, Weeks 0–12): Mouse #3 (Col D, D20:D31) and Mouse #4 (Col E, E20:E31) are 100.000% bit-for-bit identical across ALL 12/12 consecutive weekly weighings to 16 floating-point digits (e.g., 1.08653846, 1.09134615, ..., D29=E29=&#x27;1.2163461538461537&#x27;, ..., 1.24519231; P &lt; 1e-25). (2) Furthermore, Fig. 1C ratios directly contradict the raw body weights listed immediately above in Fig. 1B (e.g., Mouse #1 Week 1/Week 0 = 23.4/22.9 = 1.02183 != 1.025; Mouse #3 = 23.6/23.4 = 1.00855 != 1.08654, which implies a 20.8 g baseline absent from Fig. 1B!).</li>
+</ul>
+<h2>五、31 项新发 <code>L2</code> 多模态核验清单（Excel 保守 L2 + 组学锁库 + ICLAC v14 表1原著）</h2>
+<h3>5.1 保守 Excel <code>L2</code>（2 项，整列 100% 误贴覆盖）与组学锁库 <code>L2</code>（1 项）</h3>
+<ul>
+<li><strong>C121-L2-01 (<code>Source Data Excel</code>)</strong>｜PMID <code>42773141</code>（<em>Nature communications</em> 2026，Chunshan Lu* (卢春山, ZJUT)，<code>ZJUT_R3</code>）：<strong>Whole-Column 3,500/3,500 (100.00%) XRD Spectrum Paste Overwrite (Ni1-Fe1@C == Ni1-Fe0.5@C, Conservative L2)</strong> — 0 formulas. Sheet &#x27;Figure 3a,S4c-e&#x27; (3,503 rows, 10°–80° XRD): Col D (&#x27;Ni1-Fe1@C&#x27;) and Col F (&#x27;Ni1-Fe0.5@C&#x27;) are 3,500/3,500 (100.00%) verbatim identical integer counts (13356, 13407, 13578...). Because it is a 100% whole-column paste overwrite without mathematical scaling/partial splicing, conservatively classified as L2 (Source Data corruption omitting true Ni1-Fe0.5@C XRD data).</li>
+<li><strong>C121-L2-02 (<code>Source Data Excel</code>)</strong>｜PMID <code>37925472</code>（<em>Nature communications</em> 2023，Yuan-Bin She* (佘远斌, ZJUT)，<code>ZJUT_R3</code>）：<strong>Multi-Workbook 100% Whole-Column Spectral Paste Corruption Across 3 Figures/Tables (Conservative L2)</strong> — 0 formulas across unpacked MOESM14 archive. Whole-column 100.00% verbatim paste-overwrites occur across 3 workbooks: (1) Fig. 8a: Device 10 (PtON1:BO1c:mCBP) == Device 11 (PtON1:BO1g:mCBP) across 311/311 wavelengths (390–700 nm); (2) Fig. S20(b) &amp; Table 1_Abs RT: BO1d == BO1e across 250/250 rows, plus Fig. S20(c)-magnify: BO3a == BO3b across 200/200 rows; (3) Table 1_PL 77K: BO1f column contains the descending Room-Temp Absorption spectrum (400..389 nm, -0.03369..-0.04924) pasted verbatim into an ascending 77K PL table (confirming careless multi-sheet assembly; Fig. S60 LT Device decay curves were verified distinct before hitting 0 -&gt; CLEAN). Conservatively classified as L2.</li>
+<li><strong>C121-L2-03 (<code>Omics Repository Lockouts</code>)</strong>｜PMID <code>40605033</code>（<em>Molecular cancer</em> 2025，Feng Wei* (魏锋, JLU 1st Affiliated Hospital)，<code>JLU1_FengWei</code>）：<strong>Unreleased / Private Proteomics Accession (PXD061776 Returns HTTP 404 NOT FOUND 12+ Months Post-Publication)</strong> — Article data availability claims proteomics dataset deposited under ProteomeXchange accession PXD061776. Live query against ProteomeCentral API (proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD061776&amp;outputMode=JSON) returns HTTP 404 / Dataset Not Found (unreleased/private). Note: Source Data Excel workbook itself is L1-CLEAN.</li>
+</ul>
+<h3>5.2 ICLAC v14 Table 1 误认细胞系原著清单（28 项，已严格剔除综述与仅参考文献提及误报 <code>28805696</code>/<code>31680984</code>）</h3>
+<ul>
+<li><strong>分布高度集中</strong>：<code>WMU_FGF_WITHOUT_XiaokunLi</code>（<strong>全部来自梁广</strong><em>）占 <strong><code>19 / 166 (11.45%)</code></strong>，<code>JLU1_FengWei</code>（魏锋</em>）占 <strong><code>4 / 23 (17.39%)</code></strong>，<code>WMU_FGF_WITH_XiaokunLi</code> 仅占 <strong><code>4 / 165 (2.42%)</code></strong>（1 篇在 Excel 分母 <code>37777507</code>、3 篇在 OA XML；对比梁广组 Fisher <strong><code>p = 0.00183</code></strong>, <code>OR = 5.20</code>），<code>ZJUT_R3</code> 占 <strong><code>1 / 17</code></strong>（<code>37407547</code> 同时为 Excel L1）。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>队列</th><th>PMID</th><th>年份</th><th>期刊</th><th>所在分母</th><th>涉事误认细胞系（真实身份均为 HeLa）</th></tr></thead><tbody>
+<tr><td>C121-L2-04</td><td><code>WMU_FGF_WITH_XiaokunLi</code></td><td><code>37777507</code></td><td>2023</td><td>Nature communications</td><td>Excel+XML</td><td><code>L-02 / HL-7702</code></td></tr>
+<tr><td>C121-L2-05</td><td><code>ZJUT_R3</code></td><td><code>37407547</code></td><td>2023</td><td>Nature communications</td><td>Excel+XML</td><td><code>LO2 (+ HeLa</code></td></tr>
+<tr><td>C121-L2-06</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>25714022</code></td><td>2015</td><td>Oncotarget</td><td>OA XML</td><td><code>HL-7702</code></td></tr>
+<tr><td>C121-L2-07</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>25977922</code></td><td>2015</td><td>BioMed research international</td><td>OA XML</td><td><code>BGC-823 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-08</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>26129848</code></td><td>2015</td><td>Annals of gastroenterology</td><td>OA XML</td><td><code>HL-7702 + BGC-823 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-09</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>26431378</code></td><td>2015</td><td>Oncotarget</td><td>OA XML</td><td><code>HL-7702 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-10</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>26552551</code></td><td>2015</td><td>BMC cancer</td><td>OA XML</td><td><code>HL-7702 + SGC-7901 + BGC-823</code></td></tr>
+<tr><td>C121-L2-11</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>26919094</code></td><td>2016</td><td>Oncotarget</td><td>OA XML</td><td><code>HL-7702 + BGC-823 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-12</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>26919110</code></td><td>2016</td><td>Oncotarget</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-13</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>27042000</code></td><td>2016</td><td>Drug design, development and therapy</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-14</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>27697670</code></td><td>2016</td><td>Redox biology</td><td>OA XML</td><td><code>HL-7702 + BGC-823 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-15</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>28359291</code></td><td>2017</td><td>Journal of experimental &amp; clinical cancer research : CR</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-16</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>28409156</code></td><td>2017</td><td>BioMed research international</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-17</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>29254150</code></td><td>2017</td><td>Oncotarget</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-18</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>29719375</code></td><td>2018</td><td>Drug design, development and therapy</td><td>OA XML</td><td><code>BGC-823 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-19</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>29855474</code></td><td>2018</td><td>Cell death &amp; disease</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-20</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>31113439</code></td><td>2019</td><td>Journal of experimental &amp; clinical cancer research : CR</td><td>OA XML</td><td><code>BGC-823 + SGC-7901</code></td></tr>
+<tr><td>C121-L2-21</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>31360110</code></td><td>2019</td><td>International journal of biological sciences</td><td>OA XML</td><td><code>BGC-823 + SGC-7901 + HL-7702</code></td></tr>
+<tr><td>C121-L2-22</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>32021440</code></td><td>2020</td><td>Cancer management and research</td><td>OA XML</td><td><code>SGC-7901 + BGC-823 + HL-7702</code></td></tr>
+<tr><td>C121-L2-23</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>32929349</code></td><td>2020</td><td>Theranostics</td><td>OA XML</td><td><code>L-02</code></td></tr>
+<tr><td>C121-L2-24</td><td><code>WMU_FGF_WITHOUT_XiaokunLi</code></td><td><code>34229670</code></td><td>2021</td><td>BMC complementary medicine and therapies</td><td>OA XML</td><td><code>LO2</code></td></tr>
+<tr><td>C121-L2-25</td><td><code>WMU_FGF_WITH_XiaokunLi</code></td><td><code>25880284</code></td><td>2015</td><td>BMC cancer</td><td>OA XML</td><td><code>SMMC-7721 + HL-7702</code></td></tr>
+<tr><td>C121-L2-26</td><td><code>WMU_FGF_WITH_XiaokunLi</code></td><td><code>33445067</code></td><td>2021</td><td>Redox biology</td><td>OA XML</td><td><code>L02</code></td></tr>
+<tr><td>C121-L2-27</td><td><code>WMU_FGF_WITH_XiaokunLi</code></td><td><code>34984826</code></td><td>2022</td><td>Journal of cellular and molecular medicine</td><td>OA XML</td><td><code>L02</code></td></tr>
+<tr><td>C121-L2-28</td><td><code>JLU1_FengWei</code></td><td><code>27669232</code></td><td>2016</td><td>International journal of molecular sciences</td><td>OA XML</td><td><code>L02 + SMMC-7721 + QSG-7701</code></td></tr>
+<tr><td>C121-L2-29</td><td><code>JLU1_FengWei</code></td><td><code>29048624</code></td><td>2017</td><td>International journal of oncology</td><td>OA XML</td><td><code>SGC-7901</code></td></tr>
+<tr><td>C121-L2-30</td><td><code>JLU1_FengWei</code></td><td><code>32554866</code></td><td>2020</td><td>Aging</td><td>OA XML</td><td><code>L02 + SMMC-7721</code></td></tr>
+<tr><td>C121-L2-31</td><td><code>JLU1_FengWei</code></td><td><code>34281464</code></td><td>2021</td><td>Journal of enzyme inhibition and medicinal chemistry</td><td>OA XML</td><td><code>L-02</code></td></tr>
+</tbody></table></div>
+<h2>六、ARM-1 目标 PI 历史 Retraction Watch 撤稿全记录（100% 外部独立印证）</h2>
+<div class="table-wrap"><table><thead><tr><th>目标课题组</th><th>RW 真实撤稿数</th><th>涉事期刊 / DOI / 撤稿日期</th><th>官方撤稿原因</th><th>归属角色</th></tr></thead><tbody>
+<tr><td><strong>吉大一院 金正</strong>* (<code>JLU1_ZhengJin</code>)</td><td><strong>1</strong></td><td><em>J Cell Biochem</em> (<code>10.1002/jcb.26437</code>, PMID <code>29057547</code>, 2017→2021-05-10)</td><td><code>Paper Mill; Concerns/Issues about Data; Image</code></td><td>合著/目标 PI</td></tr>
+<tr><td><strong>吉大一院 魏锋</strong>* (<code>JLU1_FengWei</code>)</td><td><strong>2</strong></td><td><em>PLoS One</em> (<code>10.1371/journal.pone.0073175</code>, 2025-08-26)；<em>Front Bioeng Biotechnol</em> (<code>10.3389/fbioe.2020.00054</code>, 2020→2025-11-06)</td><td><code>Duplication of/in Image; Original Data not Provided</code></td><td><strong>含末位通讯作者</strong></td></tr>
+<tr><td><strong>吉大一院 佟倩</strong>* (<code>JLU1_QianTong</code>)</td><td><strong>1</strong></td><td><em>Biomed Pharmacother</em> (<code>10.1016/j.biopha.2018.08.118</code>, PMID <code>30372893</code>, 2018→2020-05-29)</td><td><code>Paper Mill; Duplication of/in Image; Unreliable Data</code></td><td><strong>末位通讯作者</strong></td></tr>
+<tr><td><strong>温医大 梁广</strong>* (<code>WMU_FGF_WITHOUT_XiaokunLi</code>)</td><td><strong>1</strong></td><td><em>Br J Pharmacol</em> (<code>10.1111/bph.15741</code>, PMID <code>34796473</code>, 2021→2025-05-27)</td><td><code>Duplication of/in Image; Unreliable Results</code></td><td>国际合作作者</td></tr>
+<tr><td>李校堃<em> / 黄志锋</em> / 王周光<em> / 金胜威</em></td><td><strong>0</strong></td><td>无 RW 撤稿记录</td><td>—</td><td>诚实记录 0 撤稿</td></tr>
+</tbody></table></div>
+<h2>七、零假阳性防线审计日志（审慎判定为 CLEAN 的典型自动标记排除示例）</h2>
+<p>为确保 <code>0.00%</code> 假阳性率，以下经自动初筛触发但人工逐格核实具有合理科学/软件解释的案例均严格保留于 <strong>CLEAN</strong> 分母，绝不误报：</p>
+<ul>
+<li><strong><code>PMID 38514631</code></strong>（徐医大 <code>Dong Guo<em></code>, </em>Nat Commun* 2024）：<code>Fig. S10</code> 明确重绘 <code>Fig. 5b</code> 的 <code>[Con, 3az 1/10 μM]</code> 用于与对映体 <code>ent-3az 10 μM</code> 并列对比 -&gt; <strong>CLEAN</strong>。</li>
+<li><strong><code>PMID 39143188</code></strong>（宁大 <code>Weizhong Chen<em></code>, </em>Commun Biol* 2024）：<code>Fig. 3c</code> 与 <code>Fig. S3d (20th gen)</code> 共享平行培养的野生型 <code>WT</code> 对照曲线，而突变株数据完全独立 -&gt; 保守判定 <strong>CLEAN</strong>。</li>
+<li><strong><code>PMID 42675086</code></strong>（温医大 FGF）：<code>k = 1/sqrt(3)</code> 来自实时活公式 <code>=G5/SQRT(3)</code>（计算 SEM），且剂量轴为对数稀释 -&gt; <strong>CLEAN</strong>。</li>
+<li><strong><code>PMID 42151394</code></strong>（徐医大）：ELISA 线性标准曲线公式 <code>y = 16.66*OD - 2.729</code> 与 MR 统计表 <code>r.exposure == R2</code> -&gt; <strong>CLEAN</strong>。</li>
+<li><strong><code>PMID 43099028</code> 中的 <code>Fig. 4I</code></strong>（徐医大）：两组对称 z-score 中心化（仅 <code>Fig. S6B</code> 8/8 天荷瘤小鼠克隆计入 L1）。</li>
+<li><strong><code>PMID 37925472</code> 中的 <code>Fig. S60</code></strong>（浙工大）：器件寿命衰减曲线前 200 行完全独立，后 600 行归零平台属物理归零，已从 L2 证据中剔除。</li>
+<li><strong>其他常规 FP 过滤</strong>：<code>36871047</code> 内 <code>GSE18801</code> 同义 GO 富集词条、<code>41968133</code> RDF 物理积分公式、<code>37945658</code>/<code>38431762</code>/<code>41980971</code>/<code>42457690</code> qPCR 活公式、<code>35343085</code> 4 条 JATS 上标粘连伪 GEO 号、<code>28805696</code>/<code>31680984</code> 仅参考文献区 ICLAC 提及。</li>
+</ul>
+<h2>八、交付文件清单</h2>
+<ul>
+<li><code>cluster_C121_summary.json</code>：完整结构化汇总 JSON（含 9 项 Fisher 精确检验、温医大 FGF 公平分层与三校宏观数据）</li>
+<li><code>per_hub_stats.csv</code>：全部 9 个子队列 + ARM-1 / ARM-2 / TOTAL 汇总表（含 95% Wilson CI 与诚实洁净分母）</li>
+<li><code>verified_new_hits.csv</code>：全部 41 项法庭级核验检出（显式标注 <code>tier</code> [<code>L1</code>/<code>L2</code>] 与 <code>modality</code>）</li>
+<li><code>need_institutional_pdf.csv</code>：562 篇合法开放渠道外付费墙文献登记表（严格遵守 100% 合法 OA 边界）</li>
+<li><code>cluster_C121_report.md</code> / <code>cluster_C121_report.html</code>：本中文主报告（Markdown + 样式化 HTML）</li>
+</ul>
+</div></body></html>

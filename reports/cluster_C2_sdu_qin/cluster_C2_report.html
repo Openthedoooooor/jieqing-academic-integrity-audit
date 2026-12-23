@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Team C2 三环集群扩线取证审计报告 — 山东大学生殖医学研究中心与齐鲁医学院</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; line-height: 1.65; }
+  .wrap { max-width: 1260px; margin: 0 auto; background: #fff; padding: 32px 40px; border-radius: 14px; box-shadow: 0 4px 24px rgba(15,23,42,.08); }
+  h1 { font-size: 1.75rem; margin-top: 0; border-bottom: 3px solid #1e293b; padding-bottom: 12px; }
+  h2 { font-size: 1.32rem; margin-top: 32px; color: #1e293b; border-left: 4px solid #0284c7; padding-left: 10px; }
+  h3 { font-size: 1.08rem; margin: 8px 0; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 20px 0; }
+  .kpi { background: #f1f5f9; border-radius: 10px; padding: 14px 16px; border-top: 4px solid #334155; }
+  .kpi.l1 { background: #fef2f2; border-top-color: #dc2626; }
+  .kpi.l2 { background: #fffbeb; border-top-color: #d97706; }
+  .kpi.clean { background: #f0fdf4; border-top-color: #16a34a; }
+  .kpi .val { font-size: 1.65rem; font-weight: 800; }
+  .kpi .lbl { font-size: 0.84rem; color: #475569; margin-top: 4px; }
+  .seed-box { background: #fff1f2; border: 1px solid #fecdd3; border-left: 5px solid #e11d48; padding: 14px 18px; border-radius: 8px; margin: 16px 0; }
+  .note-box { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; padding: 14px 18px; border-radius: 8px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.86rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .num-l1 { color: #b91c1c; font-weight: 700; }
+  .num-l2 { color: #b45309; font-weight: 700; }
+  .num-clean { color: #15803d; font-weight: 700; }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 16px 0; background: #fff; }
+  .card-l1 { border-left: 6px solid #dc2626; background: #fffafa; }
+  .card-l2 { border-left: 6px solid #d97706; background: #fffdf5; }
+  .card-head { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge-l1 { background: #dc2626; color: #fff; }
+  .badge-l2 { background: #d97706; color: #fff; }
+  .badge-ring { background: #1e40af; color: #fff; }
+  .badge-status { background: #e2e8f0; color: #334155; }
+  .badge-clean { background: #16a34a; color: #fff; }
+  .title-line { font-weight: 600; color: #334155; margin: 4px 0 8px 0; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 0.86rem; background: #f8fafc; padding: 10px 12px; border-radius: 6px; }
+  .metrics-box { margin-top: 10px; font-size: 0.86rem; background: #f1f5f9; padding: 8px 12px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .summary-zh { margin-top: 10px; font-size: 0.94rem; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+  a { color: #0369a1; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>集群扩线取证审计报告（Team C2）：山东大学生殖医学研究中心（秦莹莹 / 陈子江课题组及三环基线）</h1>
+  <p style="color:#475569;font-size:0.9rem;">生成时间 (UTC)：2026-12-15T17:18:45Z ｜ 计算节点：R2 (104C) 独立目录 <code>cluster_C2_sdu_qin</code> ｜ 严格零假阳性人工逐格核验门控（Zero-FP Gate）</p>
+
+  <div class="seed-box">
+    <strong>已验证 L1 种子触发案 (SD-L1-01，未撤稿)：</strong> <em>Nature Aging</em> (2025-07-31), DOI <code>10.1038/s43587-025-00927-w</code>（国家杰青 82125014，董婷、李念宇[<code>lny</code>]、秦莹莹、陈子江、娄红祥、焦雪）。<code>Extend Data Fig.8h</code> 全部 180/180 细胞 = <code>0.780439 × EDF 8c</code>（<code>r = 0.99999965–0.99999988</code>），小数精度由 3 位突变为 5–7 位并伴 33 个键盘尾数。本次核实 <code>core.xml</code> 修订者 <code>lny</code> 即共同第一作者李念宇，且在 403 份工作簿中仅出现于本案 3 份 ESM 文件。
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="val">1,916</div><div class="lbl">三环 PubMed 消歧总篇数<br>(环1:473｜环2:299｜环3:1,144)</div></div>
+    <div class="kpi"><div class="val">125 篇 / 403 份</div><div class="lbl">深度审计 Source Data 工作簿<br>(1,516 表｜12.14M 数值格)</div></div>
+    <div class="kpi l1"><div class="val">4 篇新增 L1</div><div class="lbl">全部未撤稿、0 RW/Errata<br>(环1:1｜环2:1｜环3A:1｜环3B:1)</div></div>
+    <div class="kpi l2"><div class="val">6 篇新增 L2</div><div class="lbl">5 篇 Source Data 重复 + 1 篇<br>SRA 编号未公开 (PRJNA1175369/654)</div></div>
+    <div class="kpi clean"><div class="val">115 / 125 (92.0%)</div><div class="lbl">清白 Source Data 分母<br>(环1不含种子96.7%｜环3A本土95.0%)</div></div>
+    <div class="kpi"><div class="val">458 XML / 0 错</div><div class="lbl">statcheck 严重错 = 0<br>GEO 公开合规 124/126 (98.4%)</div></div>
+  </div>
+
+  <h2>一、三环全景统计对比表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>队列层级</th><th>PubMed 总数</th><th>RW (2016–26)</th><th>PubMed Errata</th>
+        <th>审计 SD 篇数</th><th>工作簿数</th><th>数值单元格</th><th>XML (statcheck)</th>
+        <th>核实 L1 (新)</th><th>核实 L2 (SD/GEO)</th><th>干净 SD (率)</th><th>L1 率</th><th>L1+L2(SD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Ring1_SeedLab_ExclSeed (2016-2026)</td><td>472</td><td>0 (0.0%)</td><td>16 (3.39%)</td><td>60</td><td>216</td><td>6,026,396</td><td>253 (0)</td><td class='num-l1'>1 (1)</td><td class='num-l2'>1 / 1</td><td class='num-clean'>58 (96.67%)</td><td><strong>1.67%</strong></td><td>3.33%</td></tr><tr style="background:#fef3c7;font-weight:600;"><td>Ring1_SeedLab_InclSeed (2016-2026)</td><td>473</td><td>0 (0.0%)</td><td>16 (3.38%)</td><td>61</td><td>219</td><td>6,039,074</td><td>253 (0)</td><td class='num-l1'>2 (1)</td><td class='num-l2'>1 / 1</td><td class='num-clean'>58 (95.08%)</td><td><strong>3.28%</strong></td><td>4.92%</td></tr><tr><td>Ring2_CoreCollaborators_Disjoint (2016-2026)</td><td>299</td><td>0 (0.0%)</td><td>4 (1.34%)</td><td>28</td><td>96</td><td>2,277,418</td><td>134 (0)</td><td class='num-l1'>1 (1)</td><td class='num-l2'>1 / 0</td><td class='num-clean'>26 (92.86%)</td><td><strong>3.57%</strong></td><td>7.14%</td></tr><tr><td>Ring1+Ring2_Combined_ExclSeed (2016-2026)</td><td>771</td><td>0 (0.0%)</td><td>20 (2.59%)</td><td>88</td><td>312</td><td>8,303,814</td><td>387 (0)</td><td class='num-l1'>2 (2)</td><td class='num-l2'>2 / 1</td><td class='num-clean'>84 (95.45%)</td><td><strong>2.27%</strong></td><td>4.55%</td></tr><tr><td>Ring3A_SDU_Primary_OtherLabs (2019-2026)</td><td>879</td><td>1 (0.11%)</td><td>25 (2.84%)</td><td>20</td><td>52</td><td>2,433,420</td><td>43 (0)</td><td class='num-l1'>1 (1)</td><td class='num-l2'>0 / 0</td><td class='num-clean'>19 (95.0%)</td><td><strong>5.0%</strong></td><td>5.0%</td></tr><tr><td>Ring3B_ExternalLead_SDUCoAuth (2019-2026)</td><td>265</td><td>1 (0.38%)</td><td>8 (3.02%)</td><td>16</td><td>36</td><td>1,389,923</td><td>28 (0)</td><td class='num-l1'>1 (1)</td><td class='num-l2'>3 / 0</td><td class='num-clean'>12 (75.0%)</td><td><strong>6.25%</strong></td><td>25.0%</td></tr><tr><td>Ring3_All_OtherLabs_Baseline (2019-2026)</td><td>1144</td><td>2 (0.17%)</td><td>33 (2.88%)</td><td>36</td><td>88</td><td>3,823,343</td><td>71 (0)</td><td class='num-l1'>2 (2)</td><td class='num-l2'>3 / 0</td><td class='num-clean'>31 (86.11%)</td><td><strong>5.56%</strong></td><td>13.89%</td></tr><tr style="background:#fef3c7;font-weight:600;"><td>ALL_RINGS_TOTAL_InclSeed</td><td>1916</td><td>2 (0.1%)</td><td>53 (2.77%)</td><td>125</td><td>403</td><td>12,139,835</td><td>458 (0)</td><td class='num-l1'>5 (4)</td><td class='num-l2'>5 / 1</td><td class='num-clean'>115 (92.0%)</td><td><strong>4.0%</strong></td><td>8.0%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>三环聚集比与无株连科学结论：</strong>
+    环 1（含种子）L1 率 <strong>3.28% (2/61)</strong> 对比环 3A 山大本土独立实验室基线 <strong>5.0% (1/20)</strong>（<code>RR=0.66</code>, Fisher <code>p=1.0</code>）；不含种子时环 1+2 联合 L1 率 <strong>2.27% (2/88)</strong>。统计上，<strong>95% 左右的受检论文完全清白</strong>（无系统性全院沦陷，亦无株连依据）；但从作案手法看，“零公式硬编码 + 任意常数等比缩放（<code>B = k·A</code>）”在生殖医学研究中心内部再次重现（<code>C2-R1-L1-01</code> <em>Nat Commun</em> 2026）并在齐鲁医学院基础医学院生理学系独立实验室重现（<code>C2-R3-L1-01</code> <em>Nat Commun</em> 2026），且全部 10 篇新发现 L1/L2 论文在 Retraction Watch 与 PubMed Errata 均呈 0 预警状态。
+  </div>
+
+  <h2>二、全部 10 篇新发现、逐格人工核实 L1 / L2 异常详情（不含种子案 SD-L1-01）</h2>
+  
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">L1 · C2-R1-L1-01</span>
+            <span class="badge badge-ring">Ring1</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Communications</em> (2026) — DOI: <a href="https://doi.org/10.1038/s41467-026-70932-z" target="_blank">10.1038/s41467-026-70932-z</a> (PMID: 41888129)</h3>
+          <p class="title-line">Nucleolar migration regulates meiotic sex chromosome inactivation via phase separation during mammalian spermatogenesis</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>Shandong Univ Center for Reproductive Medicine (Seed Lab)</div>
+            <div><strong>作者：</strong>一作 Mengjing Li；通讯/核心 Zi-Jiang Chen; Hongbin Liu (Shandong Univ Center for Reproductive Medicine); Wei Xie (Tsinghua Univ)</div>
+            <div><strong>核验文件：</strong><code>41467_2026_70932_MOESM8_ESM.xlsx</code> (creator=zhenhai; lastModifiedBy=孟静 李; modified=2026-02-02T13:25:28Z; total_formulas=0)</div>
+            <div><strong>精确坐标：</strong><code>Fig.7H (A3:D26); Fig.4F (N4:N12, P5:P11) vs Fig.4G (O4:O12, M5:M11); Extended Data Fig.3B (B3:I289)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>Fig.7H: exact geometric ratio k=0.921678 (std=1.4e-7..1.3e-6, r=1.00000000), k^2=0.849492, k^3=0.782958 across ALL 4 genetic groups + cross-group W286A/None k=0.872222 (r=0.9999999999); Fig.4F-&gt;4G: 4G_CX5461/4F_DMSO=1.086543850 (6 cells, std=2.5e-10) &amp; 4G_DMSO/4F_CX5461=0.893648596 (8 cells, std=6.1e-10); EDF3B: 97 Early &amp; 32 Mid rows rRNA==SYCP3 + 11 consecutive 3-channel pixels Early==Mid (R279:R289)</div>
+          <p class="summary-zh">同属山东大学生殖医学研究中心（陈子江、刘洪彬共同通讯，第一作者李孟静）的未撤稿 Nature Communications (2026) 论文，在同一份零公式硬编码 Source Data 工作簿中出现三重 L1 级确凿异常：(1) Fig.7H 全部 4 个独立遗传分组（WT、None、W286A/W288A、GFP-NPM1WT）均用 6 细胞种子块按固定常数 0.921678 及其精确平方 0.849492、立方 0.782958 逐块放大样本量（r=1.00000000，std~1e-7），且跨组 W286A C21:C26 = 0.872222 × None B3:B8；(2) Fig.4G（Pol II XY-body 强度）与完全不同实验 Fig.4F（rRNA-MDC1 共定位）间存在双向交叉处理 9 位有效数字等比缩放：4G_CX5461 = 1.086543850 × 4F_DMSO（6 细胞，std=2.54e-10）且 4G_DMSO = 0.893648596 × 4F_CX5461（8 细胞，std=6.06e-10）；(3) Extended Data Fig.3B 中 97 行 Early 与 32 行 Mid 的 rRNA 与 SYCP3 荧光强度逐像素完全相同，且 R279:R289 连续 11 个像素 Early 与 Mid 的三通道（rRNA/NPM1/SYCP3）全部完全一致。与种子案 SD-L1-01（×0.780439）手法高度同源。</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">L2 · C2-R1-L2-01</span>
+            <span class="badge badge-ring">Ring1</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Metabolism</em> (2026) — DOI: <a href="https://doi.org/10.1038/s42255-026-01654-1" target="_blank">10.1038/s42255-026-01654-1</a> (PMID: 43045854)</h3>
+          <p class="title-line">Hyperandrogenism drives pathogenic adipocyte differentiation to promote insulin resistance in PCOS</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>Shandong Univ Center for Reproductive Medicine (Seed Lab)</div>
+            <div><strong>作者：</strong>一作 Gengchen Feng；通讯/核心 Shaozhuang Liu; Shumin Li; Han Zhao; Shigang Zhao; Zi-Jiang Chen (co-author: Yingying Qin)</div>
+            <div><strong>核验文件：</strong><code>42255_2026_1654_MOESM6_ESM.xlsx</code> (creator=Feng gengchen; lastModifiedBy=Feng gengchen)</div>
+            <div><strong>精确坐标：</strong><code>Fig. 1e (D5:D14 vs G5:G14; D18:D27 vs G18:G27)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>10/10 cell-type Pearson r values (df=3, n=5 verified to 12 digits) &amp; 10/10 adjusted P-values of TC and NonHDL identical (max_diff = 0.00e+00), mathematically impossible since NonHDL = TC - HDL and HDL correlations vary widely (-0.745 to +0.692)</div>
+          <p class="summary-zh">山东大学生殖医学研究中心（秦莹莹、陈子江、赵涵、赵世刚等）Nature Metabolism (2026) 的 Fig. 1e Source Data 中，10 类脂肪组织细胞比例与总胆固醇（TC，D 列）和非高密度脂蛋白胆固醇（NonHDL，G 列）的 Pearson 相关系数（df=3, n=5 精确验证至 12 位小数）及校正 P 值全部 10/10 逐位完全相同（最大差值 0.00）。由于 NonHDL = TC − HDL 且同表 HDL 相关性在 −0.745 至 +0.692 间大幅变化，数学上不可能相等，确证为脚本列引用错误或制表整列复制错误（严格定级 L2，需核查原图与勘误）。</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">L2 · C2-R1-GEO-01</span>
+            <span class="badge badge-ring">Ring1</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Cell Death &amp; Disease</em> (2026) — DOI: <a href="https://doi.org/10.1038/s41419-026-09111-3" target="_blank">10.1038/s41419-026-09111-3</a> (PMID: 42436114)</h3>
+          <p class="title-line">Role of the trophoblastic BMP7-TGM2 axis in the pathogenesis and prevention of preeclampsia</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>Shandong Univ Center for Reproductive Medicine (Seed Lab)</div>
+            <div><strong>作者：</strong>一作 Qiaoqiao Ding；通讯/核心 Zi-Jiang Chen; Daimin Wei; Yan Li (Shandong Univ Center for Reproductive Medicine)</div>
+            <div><strong>核验文件：</strong><code>PMC13642358.xml (Data Availability Statement)</code> (N/A (XML Data Availability Audit))</div>
+            <div><strong>精确坐标：</strong><code>NCBI SRA/BioProject: PRJNA1175369 &amp; PRJNA1175654</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>Both claimed RNA-seq BioProject accessions return count=0 in NCBI BioProject and count=0 in NCBI SRA (sole 2/126 non-public accessions across all 3 rings)</div>
+          <p class="summary-zh">论文 Data Availability 声明细胞系与小鼠胎盘 RNA-seq 原始数据已上传至 NCBI SRA（PRJNA1175654、PRJNA1175369），但实时核验两个编号在 NCBI BioProject 与 SRA 均返回 0 条公开记录（未释放/不可访问），系三环 126 个受检 NCBI 编号中唯一 2 个不合规编号（定级 L2 数据可及性合规异常）。</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">L1 · C2-R2-L1-01</span>
+            <span class="badge badge-ring">Ring2</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Chemical Biology</em> (2022) — DOI: <a href="https://doi.org/10.1038/s41589-022-01084-6" target="_blank">10.1038/s41589-022-01084-6</a> (PMID: 35982227)</h3>
+          <p class="title-line">Structures of the ADGRG2-Gs complex in apo and ligand-bound forms</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>Ring 2 Core Collaborator (Han Zhao; Cheeloo Medicine Jin-Peng Sun &amp; Xiao Yu)</div>
+            <div><strong>作者：</strong>一作 Hui Lin；通讯/核心 Zhongmin Liu; Jin-Peng Sun; Xiao Yu (Cheeloo College of Medicine, Shandong Univ; Ring 2 co-author: Han Zhao, Center for Reproductive Medicine)</div>
+            <div><strong>核验文件：</strong><code>41589_2022_1084_MOESM8_ESM.xlsx</code> (creator=DELL; lastModifiedBy=DELL; modified=2022-05-31T15:28:56Z; total_formulas=0)</div>
+            <div><strong>精确坐标：</strong><code>Extended Fig. 6a (E5:J43 — R6 vs R8; R12 vs R32; R20 vs R22; R34 &amp; R35; Col G &amp; Col J Repeat 3)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>3 steroid pairs copied/digit-edited: R20(DHT) vs R22(DHEA) 5/6 identical; R6(Aldosterone) vs R8(5a-Androstan-17b-ol-3one) 10x decimal shift + prepended &#x27;1&#x27; (0.0043124-&gt;0.00143124); R12(Corticosterone) vs R32(2-Hydroxyestrone) 3 exact + 10x shift (0.00103556-&gt;0.0103556); R34 &amp; R35 mADGRG2==hADGRG2; Col G Repeat 3 is 0.001/0.002 in 24/29 rows; Col J Repeat 3 cyclic 0.0012/0.0013/0.0014/0.0015</div>
+          <p class="summary-zh">环 2 核心合作者赵涵（山东大学生殖医学研究中心）与齐鲁医学院孙金鹏、于晓团队合作的未撤稿 Nature Chemical Biology (2022) 论文，在 Extended Fig. 6a（39 种甾体化合物×mADGRG2/hADGRG2 受体×3 重复，零公式）中存在四重确凿 L1 级造假证据：(1) Dihydrotestosterone（R20）与 DHEA（R22）5/6 个数值完全一致，仅第 6 格由 0.0013 改为 0.0015；(2) Aldosterone（R6）与 5α-Androstan-17b-ol-3one（R8）3 格完全相同、首格移小数点（-0.00076→-0.0076）、第 5 格人工前插数字 1（0.0043124→0.00143124）；(3) Corticosterone（R12）与 2-Hydroxyestrone（R32）3 格完全相同、第 4 格移小数点 10 倍（0.00103556→0.0103556）；(4) 6β-Hydroxy-17β-Estradiol（R34）与 Pregnenolone（R35）鼠源与人源受体三重复完全相同，且 mADGRG2 Repeat 3 列 24/29 行为 0.001/0.002，hADGRG2 Repeat 3 列 R15:R33 呈明显手输/拖拽周期序列（0.0012→0.0013→0.0014→0.0015 反复循环）。</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">L2 · C2-R2-L2-01</span>
+            <span class="badge badge-ring">Ring2</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Communications</em> (2024) — DOI: <a href="https://doi.org/10.1038/s41467-024-49549-7" target="_blank">10.1038/s41467-024-49549-7</a> (PMID: 38886341)</h3>
+          <p class="title-line">NCF4 attenuates colorectal cancer progression by modulating inflammasome activation and immune surveillance</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>Ring 2 Core Collaborator (Hongbin Liu; Shandong Univ Xiaopeng Qi)</div>
+            <div><strong>作者：</strong>一作 Longjun Li；通讯/核心 Xiangbo Meng; Tao Xu; Xiaopeng Qi (Shandong Univ Advanced Medical Research Institute; Ring 2 co-author: Hongbin Liu)</div>
+            <div><strong>核验文件：</strong><code>41467_2024_49549_MOESM9_ESM.xlsx</code> (creator=lilongjun; lastModifiedBy=xqi)</div>
+            <div><strong>精确坐标：</strong><code>Figure 3 (Ncf4-/- -CRC: AL3:AL27 vs AM3:AM26)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>24/27 values of mouse AM duplicate mouse AL (AL3:AL17 == AM3:AM17 exact for 15 consecutive days, then AM18:AM26 == AL19:AL27 exact shifted by 1 row for 9 consecutive days; all exact multiples of 100/21.4g)</div>
+          <p class="summary-zh">环 2 核心合作者刘洪彬（生殖医学研究中心）参与的山东大学高等医学研究院齐晓朋团队 Nature Communications (2024) 论文，Figure 3 的 Ncf4−/−-CRC 组小鼠体重百分比曲线中，AM 列小鼠与相邻 AL 列小鼠在第 1–15 天（R3:R17）15 个时间点逐位完全相同，随后第 16–24 天（AM18:AM26）与 AL19:AL27 错位 1 行后再度连续 9 天完全相同（24/27 个值均为初始体重 21.4g 同一小鼠数据，疑似删格错位导致的重复小鼠列复制，虚增样本量 +1，严格定级 L2）。</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">L1 · C2-R3-L1-01</span>
+            <span class="badge badge-ring">Ring3A</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Communications</em> (2026) — DOI: <a href="https://doi.org/10.1038/s41467-026-76079-1" target="_blank">10.1038/s41467-026-76079-1</a> (PMID: 42503520)</h3>
+          <p class="title-line">Obesity-driven microbial GABA depletion promotes metabolic rewiring and colorectal cancer progression</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>Cheeloo College of Medicine / Basic Medical Sciences (Shandong Univ Primary Lab — Jingxin Li)</div>
+            <div><strong>作者：</strong>一作 Wei Guo；通讯/核心 Xiang Gao; Dawei Chen; Jingxin Li (Dept of Physiology, School of Basic Medical Sciences, Cheeloo College of Medicine, Shandong Univ)</div>
+            <div><strong>核验文件：</strong><code>41467_2026_76079_MOESM7_ESM.xlsx</code> (creator=Administrator; lastModifiedBy=Laura Sánchez; modified=2026-07-20T06:48:13Z; total_formulas=0)</div>
+            <div><strong>精确坐标：</strong><code>Figure 3 (Figure3 A, RKO cells: D9:D13 vs E9:E13)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>ALL 5/5 replicates of &#x27;B.O supernatant&#x27; (E9:E13) == 0.840969634 x &#x27;B.O supernatant HT&#x27; (D9:D13) to 9 significant digits (r=1.0000000000, CV=7e-10, 0 formulas) + Replicate 2 (R10) == Replicate 5 (R13) identically in BOTH columns</div>
+          <p class="summary-zh">山东大学齐鲁医学院基础医学院生理学系李景新团队（环 3A 独立本土实验室，20/20 作者均属山大齐鲁医学院/齐鲁医院）未撤稿 Nature Communications (2026) 论文，Figure 3A（RKO 细胞，零公式硬编码）中，独立实验组 B.O supernatant（E9:E13）全部 5/5 个复孔精确等于热灭活组 B.O supernatant HT（D9:D13）乘以固定常数 0.840969634（精确至 9 位有效数字，r=1.0000000000，CV=7e-10），且两列内部均存在第 2 孔（R10）与第 5 孔（R13）完全重复（0.771777802、0.649041696）。与种子案及 C2-R1-L1-01 同属零公式跨组等比缩放造假（确凿 L1）。</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">L1 · C2-R3-L1-02</span>
+            <span class="badge badge-ring">Ring3B</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Communications</em> (2026) — DOI: <a href="https://doi.org/10.1038/s41467-026-77826-0" target="_blank">10.1038/s41467-026-77826-0</a> (PMID: 42893979)</h3>
+          <p class="title-line">Transient activation of ciliary CCR2 signaling promotes the initiation of adipogenesis</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>External-Lead w/ Cheeloo Medicine Co-Author (Shandong Normal Univ Yunfan Yang &amp; Jun Zhou + SDU Yun Kong)</div>
+            <div><strong>作者：</strong>一作 Yue Wu；通讯/核心 Jun Zhou; Yunfan Yang (Shandong Normal Univ; co-author Yun Kong at Dept of Cell Biology, School of Basic Medical Sciences, Cheeloo College of Medicine, Shandong Univ)</div>
+            <div><strong>核验文件：</strong><code>41467_2026_77826_MOESM6_ESM.xlsx</code> (creator=Administrator; lastModifiedBy=Administrator; total_formulas=0)</div>
+            <div><strong>精确坐标：</strong><code>Fig. 3l (E3:E7 vs F63:F67; Col C repeated 4-digit decimal tails)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>3T3-L1 HFD-CM+Vehicle (F63:F67) == 3T3-L1 Medium (E3:E7) - 0.231142 EXACTLY across all 5/5 cells (residual = 0.00000000) + SVF HFD-CM+Vehicle (Col C) contains 16 cells across 3 exact 4-digit decimal tail families (&#x27;3680&#x27; n=6, &#x27;8244&#x27; n=5, &#x27;7751&#x27; n=5) shifted by exact round numbers (+0.20/+0.40/+0.80/+1.00)</div>
+          <p class="summary-zh">山东师范大学杨云帆/周军团队与山东大学齐鲁医学院基础医学院细胞生物学系（第二作者孔韵）合作的未撤稿 Nature Communications (2026) 论文，Fig. 3l 纤毛长度数据（零公式）中，3T3-L1 HFD-CM+Vehicle 组 F63:F67 连续 5 个细胞精确等于 3T3-L1 Medium 对照组 E3:E7 减去常数 0.231142（残差 0.00000000）；同时 SVF HFD-CM+Vehicle 组（C 列）出现 3 组高度异常的 6 位小数等尾克隆（尾数 3680 出现 6 次、8244 出现 5 次、7751 出现 5 次，彼此相差 0.20/0.40/0.80/1.00 等整数十分位），确证为常数平移克隆造假（L1，注：归属环 3B 外部主导合作论文）。</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">L2 · C2-R3-L2-01</span>
+            <span class="badge badge-ring">Ring3B</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Communications Biology</em> (2026) — DOI: <a href="https://doi.org/10.1038/s42003-026-10332-7" target="_blank">10.1038/s42003-026-10332-7</a> (PMID: 42243457)</h3>
+          <p class="title-line">Cardiac-derived extracellular vesicles carrying miR-4433b-3p accelerate cognitive decline and brain aging by suppressing TP53INP2-mediated neuronal autophagy in mice</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>External-Lead Affiliated Teaching Hospital (Shandong Provincial Hospital — Zhiming Lu)</div>
+            <div><strong>作者：</strong>一作 Qian Cheng；通讯/核心 Yunshan Wang; Ming Li; Zhiming Lu (Shandong Provincial Hospital Affiliated to Shandong First Medical Univ; Cheeloo Medicine co-affil)</div>
+            <div><strong>核验文件：</strong><code>42003_2026_10332_MOESM2_ESM.xlsx</code> (creator=Qiancheng.0699@outlook.com; lastModifiedBy=Qiancheng.0699@outlook.com)</div>
+            <div><strong>精确坐标：</strong><code>Sheet1 (Fig7F K139:N146 == Fig7G P139:S146; Fig5C-5E R99:R108 == R250:R259)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>ALL 32/32 6-decimal values (4 groups x 8 mice) of Fig7F are bit-for-bit identical to Fig7G despite Fig.7F vs Fig.7G measuring distinct cognitive vs Open Field Test behavioral assays; plus Fig5C-5E block duplicated</div>
+          <p class="summary-zh">山东省立医院（环 3B 外部医院主导、含齐鲁医学院关联署名）Communications Biology (2026) 论文，Source Data 中 Fig7F 与 Fig7G 两张不同行为学实验图（4 组×8 只小鼠共 32 个 6 位小数）全部 32/32 逐位完全相同，且 Fig 5C–5E 数据块在同表重复粘贴两次（严格定级 L2，需核查成图是否误用同组数据）。</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">L2 · C2-R3-L2-02</span>
+            <span class="badge badge-ring">Ring3B</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature</em> (2026) — DOI: <a href="https://doi.org/10.1038/s41586-025-10036-8" target="_blank">10.1038/s41586-025-10036-8</a> (PMID: 41639449)</h3>
+          <p class="title-line">Activated ATF6α is a hepatic tumour driver restricting immunosurveillance</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>External-Lead International Collaboration (DKFZ Germany — Mathias Heikenwälder; 2 SDU middle authors)</div>
+            <div><strong>作者：</strong>一作 Xin Li；通讯/核心 Dirk Haller; Randal J Kaufman; Mathias Heikenwälder (DKFZ Germany; SDU Cheeloo Medicine middle authors [32/97, 84/97])</div>
+            <div><strong>核验文件：</strong><code>41586_2025_10036_MOESM5_ESM.xlsx</code> (creator=Cynthia Lebeaupin; lastModifiedBy=Hazel Mayhew)</div>
+            <div><strong>精确坐标：</strong><code>EDF10 (Q511:Q1058 vs Y511:Y1058)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>Replicate 4 of Colo800TG+AZD3965 (Y511:Y1058) is 100% bit-for-bit identical across all 548/548 consecutive timepoints to Replicate 4 of Colo800WT (Q511:Q1058)</div>
+          <p class="summary-zh">德国 DKFZ 主导（山东大学齐鲁医学院两位作者为中间作者）的 Nature (2026) 论文，Extended Data Fig. 10 Source Data 中，Colo800TG+AZD3965 组的第 4 个复孔（Y511:Y1058）连续 548 个时间点与 Colo800WT 组第 4 个复孔（Q511:Q1058）完全相同（跨组复孔复制粘贴错误，定级 L2；明确标注属环 3B 外部国际主导合作，不归因于山东大学本土实验室）。</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">L2 · C2-R3-L2-03</span>
+            <span class="badge badge-ring">Ring3B</span>
+            <span class="badge badge-status">UNRETRACTED (0 RW, 0 Errata)</span>
+          </div>
+          <h3><em>Nature Communications</em> (2026) — DOI: <a href="https://doi.org/10.1038/s41467-026-70898-y" target="_blank">10.1038/s41467-026-70898-y</a> (PMID: 41851116)</h3>
+          <p class="title-line">DC-CD4 bispecific tolerogenic nanovesicles induce antigen-specific regulatory T cells and ameliorate collagen-induced arthritis in mice</p>
+          <div class="meta-grid">
+            <div><strong>所属单元：</strong>External-Lead Collaboration (Soochow Univ — Xinyun Zhang; 1 SDU 3rd Hospital co-author)</div>
+            <div><strong>作者：</strong>一作 Lei Zhao；通讯/核心 Jie Pan; Yiran Zheng; Xinyun Zhang (Soochow Univ; 1 co-author at Shandong Provincial Third Hospital, Cheeloo Medicine)</div>
+            <div><strong>核验文件：</strong><code>41467_2026_70898_MOESM5_ESM.xlsx</code> (creator=yz; lastModifiedBy=Lei Zhao)</div>
+            <div><strong>精确坐标：</strong><code>Fig.7 (Synovium Q59:V59 IFN-γ == Q60:V60 IL-10)</code></div>
+          </div>
+          <div class="metrics-box"><strong>定量指标：</strong>ALL 6/6 6-decimal cytokine values in treatment group 3 (Q..V) are bit-for-bit identical between IFN-γ (R59) and IL-10 (R60) while groups 1-2 differ completely</div>
+          <p class="summary-zh">苏州大学主导（山东大学齐鲁医学院附属山东省第三医院 1 名共同作者）的 Nature Communications (2026) 论文，Fig. 7 滑膜细胞因子 ELISA 数据中，第 3 处理组全部 6/6 只小鼠的 IFN-γ（Q59:V59）与 IL-10（Q60:V60）6 位小数数值完全一致（跨细胞因子复制错误，定级 L2；明确标注属环 3B 外部主导合作）。</p>
+        </div>
+        
+
+  <h2>三、环 3A 明确清白的山东大学本土独立实验室名录（19 / 20 = 95.0% CLEAN）</h2>
+  <table>
+    <thead><tr><th>末位 PI</th><th>所属单元</th><th>期刊 (年份)</th><th>DOI</th><th>审计工作簿数</th><th>核验结论</th></tr></thead>
+    <tbody><tr><td>Wei Xie</td><td>Center for Reproductive Medicine (Other Lab)</td><td><em>Nature cell biology</em> (2025)</td><td><code>10.1038/s41556-025-01805-8</code></td><td>2</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Haiquan Lu</td><td>Center for Reproductive Medicine (Other Lab)</td><td><em>NPJ microgravity</em> (2026)</td><td><code>10.1038/s41526-026-00651-8</code></td><td>2</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Hongxia Ma</td><td>Center for Reproductive Medicine (Other Lab)</td><td><em>Human genomics</em> (2026)</td><td><code>10.1186/s40246-026-01028-4</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Jian Li</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Cell discovery</em> (2026)</td><td><code>10.1038/s41421-026-00941-1</code></td><td>3</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Jingyi Han</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-78070-2</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Tania Dottorini</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-78346-7</code></td><td>6</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Xiaopeng Qi</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Cell discovery</em> (2026)</td><td><code>10.1038/s41421-026-00898-1</code></td><td>2</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Yu-Wen Xue</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Cell death &amp; disease</em> (2026)</td><td><code>10.1038/s41419-026-09084-3</code></td><td>3</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Xiulian Sun</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Cell death &amp; disease</em> (2026)</td><td><code>10.1038/s41419-026-08809-8</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Baobing Zhao</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Cell death &amp; disease</em> (2026)</td><td><code>10.1038/s41419-026-08799-7</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Zhongshang Yuan</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-72164-7</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Shenming Huang</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-71834-w</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Chao Dong</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Cell death &amp; disease</em> (2026)</td><td><code>10.1038/s41419-026-08616-1</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Lei Sun</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-72351-6</code></td><td>6</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Donghai Wang</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Communications biology</em> (2026)</td><td><code>10.1038/s42003-026-10095-1</code></td><td>4</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Ke Liu</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Communications biology</em> (2026)</td><td><code>10.1038/s42003-026-09914-2</code></td><td>6</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Kun Zhao</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-69858-3</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Feifei Teng</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-70715-6</code></td><td>6</td><td><span class='badge badge-clean'>CLEAN</span></td></tr>
+<tr><td>Wei Wang</td><td>Cheeloo College of Medicine / Basic Medical Sciences (Other Lab)</td><td><em>Nature communications</em> (2026)</td><td><code>10.1038/s41467-026-69941-9</code></td><td>1</td><td><span class='badge badge-clean'>CLEAN</span></td></tr></tbody>
+  </table>
+
+  <h2>四、零假阳性门控：已人工核验排除的典型良性信号示例</h2>
+  <table>
+    <thead><tr><th>环别</th><th>PMID / 期刊</th><th>算法初筛信号</th><th>人工逐格核验排除依据</th></tr></thead>
+    <tbody><tr><td>Ring1</td><td><code>36732629</code> <em>Nature Medicine (2023)</em></td><td>Exact ratio k=0.437436 (First -&gt; First.after)</td><td>Benign normalization dividing by WT mean (2.28605) so Mean(WT)=1.000000.</td></tr>
+<tr><td>Ring1</td><td><code>41888515</code> <em>Nature Communications (2026, Ting Dong)</em></td><td>Ratio k=0.648158 (Fig 1G) &amp; =B3/193 (Fig 6C)</td><td>Benign normalization to Control group average (1.542833 and 193).</td></tr>
+<tr><td>Ring1</td><td><code>36847712</code> <em>EMBO Molecular Medicine (2023, Yingying Qin)</em></td><td>Exact/ratio rows in lipidomics &amp; seqKNN proteomics</td><td>Benign LC-MS co-eluting isomer annotation (Cer d39:1/t39:0) and seqKNN imputation of high-missingness features.</td></tr>
+<tr><td>Ring2</td><td><code>41057307</code> <em>Cell Death Discovery (2025, Junhao Yan)</em></td><td>Formulas =O54/0.019353 &amp; ratio 0.30103</td><td>Benign qPCR 2^-dCt division by Control AVERAGE(O54:O61)=0.019353, and log10(2)=0.30103 conversion.</td></tr>
+<tr><td>Ring3A</td><td><code>42009654</code> <em>Nature Communications (2026, Xiao Yu / Shenming Huang)</em></td><td>Small -0.0004/-0.0005 offsets in Supp Fig 1g</td><td>Consistent with monotonic optical/baseline drift across 3 technical reads (0.09-0.13 AU) across SI1d-k; cleared under Zero-FP gate.</td></tr>
+<tr><td>Ring3B</td><td><code>43045811</code> <em>Communications Biology (2026, Minghui Zhao)</em></td><td>Identical GAPDH densitometry in Fig 2G &amp; Fig 3D</td><td>Both panels assay identical PD0/PD3 mouse ovary groups; compatible with shared stripped-membrane GAPDH loading control.</td></tr>
+<tr><td>Ring3A</td><td><code>43113670</code> <em>NPJ Microgravity (2026, Haiquan Lu)</em></td><td>Ratio k~2.035 across 9 consecutive rows</td><td>Metabolomics table is sorted descending by Fold Change around FC=2.03.</td></tr>
+<tr><td>Ring3B</td><td><code>40750602</code> <em>Nature Communications (2025, Lin Liu)</em></td><td>Exact Usp17l row in Fig 1E &amp; Fig S2B</td><td>Same Usp17l knockdown efficiency control replotted alongside target genes in Fig S2B.</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

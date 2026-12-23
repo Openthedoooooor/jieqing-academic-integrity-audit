@@ -1,0 +1,56 @@
+{
+  "cluster_id": "C205",
+  "date": "2026-12-21",
+  "server": "R2 (max 6 threads)",
+  "reference_benchmark": {
+    "cohort": "CAMS IBMS/IMM Ring-3 (C145 + C163)",
+    "l1": 5,
+    "n": 40,
+    "rate_pct": 12.5,
+    "wilson95_ci_pct": [5.46, 26.11]
+  },
+  "zero_overlap_verification": {
+    "global_exclusion_file": "~/audit_C205_cams_r1_bj_med/global_exclusion_c205.json",
+    "global_dois": 149590,
+    "global_pmids": 251746,
+    "strict_audited_dois_arm1": 2872,
+    "rejected_namesake_collision": [
+      {
+        "doi": "10.1038/s41467-026-71191-8",
+        "title": "Tryptophanol enhances nitrogen assimilation in marine diatoms",
+        "actual_author": "Zhi-Wei Hu (9/17, NOT Zhuo-Wei Hu of CAMS IMM)",
+        "action": "EXCLUDED_BEFORE_DENOMINATOR"
+      }
+    ]
+  },
+  "totals": {
+    "clean_new_papers_scanned": 70,
+    "valid_excel_papers_new": 45,
+    "arm1_new_papers": 30,
+    "arm1_new_excel_papers": 5,
+    "arm2_new_excel_papers": 40,
+    "verified_l1_hits": 1,
+    "verified_l2_hits": 0
+  },
+  "arm1_summary": {
+    "arm1_zhuowei_hu_with_bh": {"new_papers": 1, "new_wb_papers": 1, "l1": 0, "note": "10.1038/s41467-020-17385-0 (Nat Commun 2020, last_author 17/17): .5625=9/16 quantization & log-space serial dilution benign."},
+    "arm1_zhuowei_hu_no_bh": {"new_papers": 6, "new_wb_papers": 0, "l1": 0, "note": "Nat Metab 2022 (10.1038/s42255-022-00634-5) & STTT 2020 (10.1038/s41392-020-00255-y) had no OA Source Data Excel."},
+    "arm1_bing_cui_no_bh": {"new_papers": 16, "new_wb_papers": 4, "l1": 0, "combined_with_c163_non_seed": "2/8 (25.00%, Wilson 95% CI [7.15%, 59.07%], Fisher p=0.32974 vs CAMS 5/40)"},
+    "arm1_ye_zhang": {"new_papers": 6, "new_wb_papers": 0, "l1": 0},
+    "arm1_xiaowei_zhang": {"new_papers": 1, "new_wb_papers": 0, "l1": 0}
+  },
+  "arm2_summary": {
+    "arm2_pumch": {"l1": 0, "n": 20, "rate_pct": 0.0, "wilson95_ci_pct": [0.0, 16.11], "fisher_p_vs_cams_5_40": 0.1588},
+    "arm2_ccmu_bms": {"l1": 1, "n": 20, "rate_pct": 5.0, "wilson95_ci_pct": [0.89, 23.61], "fisher_p_vs_cams_5_40": 0.65316, "hit_doi": "10.1038/s42003-025-09337-5"},
+    "arm2_combined": {"l1": 1, "n": 40, "rate_pct": 2.5, "wilson95_ci_pct": [0.44, 12.88], "fisher_p_vs_cams_5_40": 0.20072}
+  },
+  "false_positives_ruled_out": [
+    "10.1038/s41467-026-71191-8 (namesake Zhi-Wei Hu in marine diatoms paper, NOT Zhuo-Wei Hu CAMS IMM)",
+    "10.1038/s41467-020-17385-0 (Zhuo-Wei Hu + Bo Huang, MOESM4: .5625=9/16 quantization & log[CBP] vs log[PEM] constant serial dilution offset)",
+    "10.1038/s41467-024-46829-0 (Bing Cui, MOESM8: step 1.8016 = mmol/L to mg/dL glucose unit conversion)",
+    "10.1038/s41467-023-42657-w (Bing Cui, MOESM4: single random 1.054567888 float in RNA-seq table)",
+    "10.1038/s41419-026-08939-z (CCMU BMS: l3=21.6% driven by 98x '...333' repeating decimals)",
+    "10.1038/s41467-025-58737-y (CCMU BMS: l3=10.5% driven by 221x '...333' repeating decimals)",
+    "10.1038/s42003-025-09337-5 Figure 2E vs 2H overlap (benign cohort re-stratification Aged=HFpEF+non-HFpEF; excluded from L1 claim)"
+  ]
+}

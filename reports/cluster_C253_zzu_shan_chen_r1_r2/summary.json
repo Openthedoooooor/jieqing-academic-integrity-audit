@@ -1,0 +1,77 @@
+{
+  "cluster_id": "C253",
+  "title": "Ring-1 Same-PI & Ring-2 School Escalation on C250 ZZU Hits (Chongxin Shan & Weihua Chen, Zhengzhou University)",
+  "date": "2026-12-21",
+  "compute_host": "R2 (104 CPUs, 503 GiB RAM)",
+  "seed_exclusions": [
+    {
+      "pmcid": "PMC11850603",
+      "doi": "10.1038/s41467-025-57026-y",
+      "pmid": "39994188",
+      "pi": "Chongxin Shan",
+      "status": "excluded_from_C253_counts"
+    },
+    {
+      "pmcid": "PMC12254247",
+      "doi": "10.1038/s41467-025-61603-6",
+      "pmid": "40645968",
+      "pi": "Weihua Chen",
+      "status": "excluded_from_C253_counts"
+    }
+  ],
+  "totals": {
+    "papers_scanned": 30,
+    "unique_pis": 24,
+    "workbooks_audited": 57,
+    "new_l1": 2,
+    "new_l2": 2,
+    "clean": 26,
+    "new_l1_rate_pct": 6.67,
+    "mechanism_split": {
+      "EXACT_1X_CLONE": 3,
+      "SYNTHETIC_SCALAR_AFFINE_SHIFT_OR_FORMULA": 1
+    }
+  },
+  "per_arm": {
+    "Arm1_R1": {
+      "papers_scanned": 8,
+      "unique_pis": 2,
+      "workbooks_audited": 22,
+      "new_l1": 0,
+      "new_l2": 1,
+      "clean": 7,
+      "new_l1_rate_pct": 0.0
+    },
+    "Arm2_R2": {
+      "papers_scanned": 22,
+      "unique_pis": 22,
+      "workbooks_audited": 35,
+      "new_l1": 2,
+      "new_l2": 1,
+      "clean": 19,
+      "new_l1_rate_pct": 9.09
+    }
+  },
+  "per_hub": {
+    "ChongxinShan_R1": {"papers": 6, "unique_pis": 1, "workbooks": 10, "new_l1": 0, "new_l2": 1, "clean": 5},
+    "WeihuaChen_R1": {"papers": 2, "unique_pis": 1, "workbooks": 12, "new_l1": 0, "new_l2": 0, "clean": 2},
+    "ZZU_Physics_R2": {"papers": 3, "unique_pis": 3, "workbooks": 6, "new_l1": 0, "new_l2": 0, "clean": 3},
+    "ZZU_ChemMat_R2": {"papers": 19, "unique_pis": 19, "workbooks": 29, "new_l1": 2, "new_l2": 1, "clean": 16}
+  },
+  "guardrails_verified": {
+    "api_only_doi_pmid_lock": true,
+    "workbook_vs_target_formula_separation": true,
+    "verbatim_headers_quoted": true,
+    "zip_esm_archives_unpacked": true,
+    "legacy_xls_biff8_scanned": true,
+    "visual_inspection_completed": true,
+    "seed_double_counting": 0,
+    "zero_pre_subtraction_r2": true
+  },
+  "evidence_plates": [
+    "evidence/PMC9256667_Fig2d_NiSm2O3_vs_Ni_ExactY_Clone.jpg",
+    "evidence/PMC10119309_XPS_20MPa_vs_16MPa_ExactClone.jpg",
+    "evidence/PMC13216274_Fig2f_vs_FigS1_DC1_DC3_Swap_L2.jpg",
+    "evidence/PMC13575217_FigS49_AD_AE_4thirds_Ratio.jpg"
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C181 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 32px; color: #1f2937; background: #f8fafc; line-height: 1.5; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  h1 { margin-top: 0; color: #0f172a; font-size: 1.5rem; }
+  h2 { color: #1e293b; font-size: 1.15rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 12px 14px; }
+  .kpi .label { font-size: 0.78rem; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; color: #334155; font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge-l1 { display: inline-block; background: #dc2626; color: #fff; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
+  .badge-ok { display: inline-block; background: #16a34a; color: #fff; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Cluster C181 — CAS National-Academy Ring-1 &amp; Wave-3 Flagship Ring-3 Forensic Audit</h1>
+  <p><span class="badge-ok">ZERO-OVERLAP PASSED</span> <code>doi=0, pmid=0, pmcid=0</code> vs 77,482 DOIs / 82,156 PMIDs / 41,528 PMCIDs | Compute: <code>R2 (max_workers=6)</code> | Date: <code>2026-12-20</code></p>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Arm 2 Distinct PIs</div><div class="val">60 / 60</div></div>
+    <div class="kpi"><div class="label">Arm 2 Verified L1</div><div class="val">1 / 60 (1.67%)</div></div>
+    <div class="kpi"><div class="label">Grand CAS 9-Inst L1</div><div class="val">2 / 178 (1.12%)</div></div>
+    <div class="kpi"><div class="label">vs CAMS IBMS/IMM (4/13)</div><div class="val">p = 1.85e-04</div></div>
+  </div>
+</div>
+<div class="card">
+  <h2>Per-Hub Summary</h2>
+  <table>
+    <thead><tr><th>Hub ID</th><th>Arm</th><th class="num">Valid Papers</th><th class="num">Valid WBs</th><th class="num">Flagged</th><th class="num">L1</th><th class="num">L2</th><th>L1 Rate (95% Wilson CI)</th><th class="num">XML-Only Aux</th></tr></thead>
+    <tbody><tr><td><code>C181_R1_CAS_IBP_MingzhaoZhu</code></td><td>Arm 1 — Ring-1 Escalation</td><td class='num'>2</td><td class='num'>7</td><td class='num'>2</td><td class='num'><b>0</b></td><td class='num'>0</td><td>0.00% [0.00%, 65.76%]</td><td class='num'>10 (0)</td></tr><tr><td><code>C181_R1_CAAS_HuijunLu</code></td><td>Arm 1 — Ring-1 Escalation</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0</td><td class='num'><b>0</b></td><td class='num'>0</td><td>0.00% [0.00%, 79.35%]</td><td class='num'>35 (0)</td></tr><tr><td><code>C181_CAS_IMCAS</code></td><td>Arm 2 — Ring-3 CAS Flagship</td><td class='num'>20</td><td class='num'>23</td><td class='num'>12</td><td class='num'><b>0</b></td><td class='num'>0</td><td>0.00% [0.00%, 16.11%]</td><td class='num'>9 (0)</td></tr><tr><td><code>C181_CAS_CEMPS_SIPPE</code></td><td>Arm 2 — Ring-3 CAS Flagship</td><td class='num'>20</td><td class='num'>25</td><td class='num'>10</td><td class='num'><b>1</b></td><td class='num'>0</td><td>5.00% [0.89%, 23.61%]</td><td class='num'>20 (0)</td></tr><tr><td><code>C181_CAS_SIMM</code></td><td>Arm 2 — Ring-3 CAS Flagship</td><td class='num'>20</td><td class='num'>38</td><td class='num'>11</td><td class='num'><b>0</b></td><td class='num'>0</td><td>0.00% [0.00%, 16.11%]</td><td class='num'>32 (0)</td></tr></tbody>
+  </table>
+</div>
+<div class="card">
+  <h2>Fisher Exact Comparisons</h2>
+  <table>
+    <thead><tr><th>Comparison</th><th>Cohort</th><th>Reference</th><th class="num">Odds Ratio</th><th class="num">Two-Sided p</th></tr></thead>
+    <tbody><tr><td><code>C181_CAS_IMCAS_vs_CAMS</code></td><td>0/20 (0.00%)</td><td>4/13</td><td class='num'>0.0</td><td class='num'><code>0.0174731</code></td></tr><tr><td><code>C181_CAS_CEMPS_SIPPE_vs_CAMS</code></td><td>1/20 (5.00%)</td><td>4/13</td><td class='num'>0.1184</td><td class='num'><code>0.0656748</code></td></tr><tr><td><code>C181_CAS_SIMM_vs_CAMS</code></td><td>0/20 (0.00%)</td><td>4/13</td><td class='num'>0.0</td><td class='num'><code>0.0174731</code></td></tr><tr><td><code>C181_Arm2_CAS3_vs_CAMS</code></td><td>1/60 (1.67%)</td><td>4/13</td><td class='num'>0.0381</td><td class='num'><code>0.00294181</code></td></tr><tr><td><code>Grand_CAS_9inst_vs_CAMS</code></td><td>2/178 (1.12%)</td><td>4/13</td><td class='num'>0.0256</td><td class='num'><code>0.000184523</code></td></tr><tr><td><code>C181_Arm2_vs_C176_CAS_bio3</code></td><td>1/60 (1.67%)</td><td>1/59</td><td class='num'>0.9831</td><td class='num'><code>1</code></td></tr></tbody>
+  </table>
+</div>
+<div class="card">
+  <h2>Verified New Hit</h2>
+  <p><span class="badge-l1">L1 VERIFIED</span> <b><code>PMC10423218</code></b> / PMID <code>37573431</code> / <code>10.1038/s41467-023-40624-z</code> — <i>Nature Communications</i> (2023-08-12)</p>
+  <p><b>Peng Zhang</b> (CAS Center for Excellence in Molecular Plant Sciences (CEMPS/SIPPE)) — <i>Molecular mechanism underlying regulation of Arabidopsis CLCa transporter by nucleotides and phospholipids</i></p>
+  <p><b>Sheet</b>: <code>41467_2023_40624_MOESM4_ESM.xlsx</code> → <code>Fig.4f</code> (<code>&lt;f&gt;=0</code>) | <b>Live Crossref</b>: Unretracted, no errata.</p>
+  <p>Both NO_ATP (R4) and +5 mM ATP (R17) blocks claim n=26 independent recordings (cols B-AA, &lt;f&gt;=0). NO_ATP contains 5 exact 9/9-voltage duplicate columns (N==S, O==T, P==U, Q==V, R==W; 45 cells) AND 4 exact 9/9-voltage cross-condition copies from +5 mM ATP (NO_ATP X:AA == +5mM_ATP B:E; 36 cells). +5 mM ATP contains 6 exact 9/9-voltage duplicate columns (M==S..R==X; 54 cells). Total: 15 full-trace duplications (135 bit-identical numeric cells), inflating n=17 -&gt; 26 (NO_ATP) and n=20 -&gt; 26 (+ATP).</p>
+</div>
+</body>
+</html>

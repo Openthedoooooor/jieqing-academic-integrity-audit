@@ -1,0 +1,23 @@
+{
+  "agent_id": "RT-30",
+  "audit_date_utc": "2026-12-21T05:16:00Z",
+  "total_checks": 6,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 0,
+    "QUALIFIED_L1_ALT_POSSIBLE": 4,
+    "DEMOTE_TO_L2": 2,
+    "RETRACT_CLAIM_FP": 0,
+    "ALREADY_RETRACTED": 0,
+    "ALREADY_CORRECTED_OR_EOC": 0,
+    "NON_MAINLAND_LEAK": 0,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 0
+  },
+  "critical_findings": [
+    "SEVERE STALENESS & DRIFT: audit_statistics_master.csv (2026-12-16, 170 rows) and master_dashboard/dashboard_snapshot.json (L1=1,327/L2=521) predate live_interim_synthesis_metrics.json (2026-12-21, unique L1=1,539, L2-only=1,083, 179 clusters, 72 purged) and ADV-1..18 red-team purges (927 DOIs).",
+    "FULL-COUNT MULTI-AFFILIATION INFLATION: institution_tier_comparison.csv 9 full-count tiers sum to 23,813 biomed papers vs 16,529 unique (+44.1% double-counting) and 856 elite papers vs 502 unique (+70.5% double-counting).",
+    "MISSING PUBLICATION-VOLUME DENOMINATORS: china_yearly_trends.csv has 0 PubMed/OpenAlex total-paper denominator columns; percentages show share of global retractions, NOT retraction rate per 10,000 papers.",
+    "NO SURVIVAL/KAPLAN-MEIER ADJUSTMENT: retraction_lag_stats.csv flags 2021-2026 right-censoring in labels (Elite Orig-Pub drops 6.80y -> 1.27y mechanically), and MD/JSON cite 3.37y (2015-2026, n=502) while CSV 2021-2026 Retraction-Era cites 3.48y (n=374).",
+    "37.4% OA CONTAMINATION IN PAYWALLED QUEUE: need_institutional_pdf_master.csv is PII-clean (0 emails/phones/IDs), 0 corrupt/dup rows, BUT 10,854/29,008 rows already have PMCIDs and top journals include Gold OA Nature Communications (419), Advanced Science (327), Cell Reports (287), Scientific Reports (169)."
+  ],
+  "precision_note": "Zero arithmetic corruption or fabricated PII found in Pillar 2 SQLite-derived CSVs; issues are methodological (missing denominators, no KM censoring adjustment, full-count overlap inflation), operational (stale 2026-12-16 ledger/dashboard), and hygiene-routing (37.4% OA/PMCID entries in institutional PDF queue)."
+}

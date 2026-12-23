@@ -1,0 +1,32 @@
+{
+  "agent_id": "RT01_excel_shard1",
+  "manifest": "d:\\coding\\论文审查\\reports\\independent_redteam_audit\\manifests\\unflagged_excel_shard_1.json",
+  "total_papers": 90,
+  "raw_xlsx_parsed_papers": 85,
+  "verifiable_papers": 88,
+  "verdict_counts": {
+    "QUALIFIED_L1_ALT_POSSIBLE": 4,
+    "CONFIRMED_PRIORITY_L1": 81,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 2,
+    "ALREADY_CORRECTED_OR_EOC": 1,
+    "RETRACT_CLAIM_FP": 1,
+    "DEMOTE_TO_L2": 1
+  },
+  "confirmed_priority_l1_rate_of_total": 0.9,
+  "confirmed_priority_l1_rate_of_verifiable": 0.9205,
+  "false_positive_rate_of_verifiable": 0.0114,
+  "live_fabrication_formula_papers": [
+    "10.1038/s42003-023-05581-9",
+    "10.1038/s42003-024-06820-3",
+    "10.1186/s12915-021-01070-9"
+  ],
+  "critical_findings": [
+    "FP-12 confirmed: 10.1038/s41419-023-05814-z is a pure private GEO accession (GSE154395) misclassified as Source Data Excel exact_block_copy.",
+    "Modality mislabeling: 10.1186/s12871-024-02540-7 is a real verbatim duplicate row in BMC HTML Table 2 (Sufentanil ug == Etomidate mg), NOT an Excel Source Data file.",
+    "Severity leakage: 10.1038/s42003-026-10332-7 explicitly says '严格定级 L2' in its own brief yet sat in the L1 shard.",
+    "FP-9 precision check: 10.1038/s42003-025-09067-8 has a published Correction (10.1038/s42003-026-09544-8), but reading it verbatim proved it ONLY fixes an 'FMN (formononetin)' typo in the Introduction — NOT Fig. 5B/5C/7F.",
+    "Conservative quarantine: 10.1002/advs.202512494 has a live Correction (10.1002/advs.76534, PMID 42559670); full text at PMC13445308 hit a reCAPTCHA gate (no bypass), so it was quarantined as ALREADY_CORRECTED_OR_EOC.",
+    "Live fabrication formulas independently reproduced in 3 papers: s42003-023-05581-9 (=AA15*0.571617), s42003-024-06820-3 (=C9+0.08 / =C9-0.09 negative fluorescence), s12915-021-01070-9 (=B53*3-B47-C47).",
+    "0/90 retracted, 0/90 EOC, 0/90 non-Mainland China leaks (after fixing API 429/503 on s41420-023-01322-3 and 'Shenzhen-Hong Kong Institute' false string match on s12915-025-02353-1)."
+  ]
+}

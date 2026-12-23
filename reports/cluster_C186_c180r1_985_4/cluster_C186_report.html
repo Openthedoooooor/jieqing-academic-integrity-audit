@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C186 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1080px; margin: 28px auto; padding: 0 20px; color: #1f2937; line-height: 1.55; }
+  h1, h2, h3 { color: #0f172a; }
+  h1 { border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0 22px; font-size: 13.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; }
+  .badge-l1 { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+  .badge-l2 { background: #d97706; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 18px; margin: 18px 0; background: #f8fafc; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .kpi div { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; text-align: center; }
+  .kpi strong { display: block; font-size: 20px; color: #0f172a; }
+  img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 4px; margin: 8px 0; }
+  code { background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Cluster C186 Forensic Audit Report</h1>
+<p><strong>Scope:</strong> C180 Ring-1 Escalation (<code>ECNU Zhonghai Zhang*</code> &amp; <code>SWU Chong Li*</code>) + 4 Unaudited 985 Flagships Ring-3 (<code>HIT</code>, <code>XJTU Campus</code>, <code>SCUT</code>, <code>DUT</code>) | <strong>Server:</strong> R2 | <strong>Date:</strong> 2026-12-20</p>
+
+<div class="kpi">
+  <div><strong>101</strong>Unique Clean Papers</div>
+  <div><strong>322</strong>Workbooks (321 rescanned)</div>
+  <div><strong>0 / 0 / 0</strong>DOI / PMID / PMCID Overlap</div>
+  <div><strong>1 L1 / 1 L2</strong>Arm 2: 1/80 L1 (1.25%)</div>
+</div>
+
+<h2>1. Per-Hub Summary</h2>
+<table>
+  <thead>
+    <tr><th>Hub ID</th><th>Arm</th><th>XML</th><th>Excel</th><th>Last PIs</th><th>Workbooks</th><th>Raw Alerts</th><th>CF</th><th>ICLAC</th><th>L1</th><th>L2</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>R1_ECNU_ZhonghaiZhang</td><td>Arm1_Ring1</td><td>9</td><td>3</td><td>3</td><td>4</td><td>1,335</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+    <tr><td>R1_SWU_ChongLi</td><td>Arm1_Ring1</td><td>12</td><td>2</td><td>2</td><td>5</td><td>7</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+    <tr><td>R3_HIT</td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>85</td><td>20,125</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+    <tr><td>R3_XJTU_Campus</td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>51</td><td>16,895</td><td>0</td><td>0/0</td><td><strong>1</strong></td><td>0</td></tr>
+    <tr><td>R3_SCUT</td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>112</td><td>19,640</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+    <tr><td>R3_DUT</td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>65</td><td>13,668</td><td>0</td><td>1/0</td><td>0</td><td><strong>1</strong></td></tr>
+    <tr><th>Total</th><th>—</th><th>101</th><th>85</th><th>85</th><th>322</th><th>71,670</th><th>0</th><th>1/0</th><th>1</th><th>1</th></tr>
+  </tbody>
+</table>
+
+<h2>2. Verified Findings</h2>
+
+<div class="card">
+  <h3><span class="badge-l1">L1</span> R3_XJTU_Campus — PMC13150026 (<code>Xuegang Lu*</code>, <em>Nature Communications</em> 2026)</h3>
+  <p>DOI: <code>10.1038/s41467-026-70830-4</code> | PMID: <code>41844627</code> | Live status: <strong>Unretracted</strong> (Crossref updated-by=0)<br>
+  Workbook: <code>41467_2026_70830_MOESM12_ESM.xlsx</code> | Sheet: <code>Fig 3e</code> | Formulas: <code>0</code> | <code>core.creator = 'Guoli Du'</code>, <code>modified = '2025-10-29T02:07:47Z'</code><br>
+  <strong>Mechanism:</strong> 4-way + 2-way <strong>100.00% bit-identical IEEE-754 FTIR spectra</strong> across 3,476 rows (649.904–4000 cm⁻¹): cols <code>D/E/F/G</code> (<strong>29/31/33/35 °C</strong>, 1,995 unique values, spanning LCST ~34 °C) AND cols <code>N/O</code> (<strong>49/50 °C</strong>, 2,032 unique values).</p>
+  <img src="evidence/XJTU_PMC13150026_Fig3e_clone_plot.jpg" alt="PMC13150026 Fig 3e bit-identical clone plot">
+  <img src="evidence/XJTU_PMC13150026_Fig3_p7-07.jpg" alt="PMC13150026 published Fig 3 page 7">
+</div>
+
+<div class="card">
+  <h3><span class="badge-l2">L2</span> R3_DUT — PMC13538356 (<code>Yanbiao Liu*</code>, <em>Nature Communications</em> 2026)</h3>
+  <p>DOI: <code>10.1038/s41467-026-76319-4</code> | PMID: <code>42686783</code> | Live status: <strong>Unretracted</strong> (Crossref updated-by=0)<br>
+  Workbook: <code>41467_2026_76319_MOESM5_ESM.xlsx</code> | Sheet: <code>Supplementary Fig. 59</code> | Formulas: <code>0</code> | <code>core.creator = '王嘉琛'</code>, <code>modified = '2026-08-04T07:09:05Z'</code><br>
+  <strong>Mechanism:</strong> Exact constant scalar ratio <code>Ethanol (%) / Methanol (%) = 0.322037</code> (range 0.32193–0.32205) across all <strong>18/18 independent ReCiPe LCA impact categories</strong>. Conservatively classified as L2 pending Supplementary Table 3/4 LCI check for undisclosed methanol-proxy reuse.</p>
+  <img src="evidence/DUT_PMC13538356_SFig59_ratio_plot.jpg" alt="PMC13538356 SFig 59 ratio plot">
+</div>
+
+<h2>3. Excluded False Positives</h2>
+<ul>
+  <li><code>R3_DUT PMC11560955</code> ICLAC <code>222</code> → lattice spacing <code>0.222 nm</code> of Pd₃ZnCₓ NPs.</li>
+  <li><code>R1_ECNU_ZhonghaiZhang PMC11836052</code> SFig. 4 vs SFig. 13 → same TiO₂ Tube UV-Vis absorption curve replotted.</li>
+  <li><code>R1_ECNU_ZhonghaiZhang PMC12217171</code> SFig. 27 vs SFig. 7 → same Cu₂O Before Cu 2p XPS spectra replotted.</li>
+  <li><code>R3_DUT PMC12374972</code> Fig. 3a vs S21 → same 0.2 C curves (GSCC/CC/CTS/PVDF) replotted.</li>
+  <li><code>R3_XJTU_Campus PMC12749129</code> SFig. 11 C vs E → shared Displacement (µm) x-axis grid.</li>
+  <li><code>R3_XJTU_Campus PMC13287700</code> Fig. S18 → applied E (kV/mm) triangular drive waveforms scaled by nominal peak field.</li>
+  <li><code>R3_HIT PMC13601573</code> SFig. 2 vs Fig. 3c → same Initial sample FTIR spectrum replotted.</li>
+  <li><code>R3_HIT PMC12855290</code> SFig. 16 vs SFig. 50 → same original PIM membrane FTIR spectrum replotted.</li>
+</ul>
+</body>
+</html>

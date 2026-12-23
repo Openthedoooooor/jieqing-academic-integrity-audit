@@ -1,0 +1,244 @@
+{
+  "cluster": "C171_nature_2020_2023_vault",
+  "era": "2020-2023",
+  "compute_server": "R1 (Lu-1, max 6 threads)",
+  "total_papers_audited": 173,
+  "total_workbooks_harvested": 1576,
+  "total_workbooks_parsed": 1564,
+  "comments_scanned": 3,
+  "comments_flagged_triage": 2,
+  "comments_confirmed_fraud": 0,
+  "hospital_papers": 48,
+  "campus_papers": 125,
+  "l1_verified_hits": 2,
+  "l2_verified_hits": 0,
+  "clean_papers": 171,
+  "clean_pct": 98.84,
+  "l1_yield_pct": 1.16,
+  "exclusions_loaded": {
+    "dois": 42974,
+    "pmids": 36712,
+    "pmcids": 22516
+  },
+  "overlap_check": {
+    "doi": 0,
+    "pmid": 0,
+    "pmcid": 0
+  },
+  "detector_triage_counts": {
+    "exact_block_clone_hp5": 754,
+    "any_position_midpoint": 254,
+    "keyboard_walk_adj_digits": 172,
+    "keyboard_walk_seq_endings": 96,
+    "live_fab_formula": 87,
+    "constant_ratio": 80,
+    "fractional_tail_null_scored": 68,
+    "seeded_stream_affine": 58,
+    "double_upload_workbook_diff": 31,
+    "constant_offset_hp": 13,
+    "comment_flagged": 2,
+    "excel_drag_fill_plus1": 1
+  },
+  "zero_fp_rejections_documented": [
+    {
+      "pmid": "33692559",
+      "journal": "Nature",
+      "reason": "Solar-cell I-V sweep voltage axis offset (+1.103V); I columns distinct."
+    },
+    {
+      "pmid": "38057665",
+      "journal": "Nature",
+      "reason": "Duplicate glucose measurement 'Ave' column labeled explicitly (Glucose-1, Glucose-2, Ave)."
+    },
+    {
+      "pmid": "37100915",
+      "journal": "Nature",
+      "reason": "0.1-step quantized data with IEEE-754 binary64 XML representation noise."
+    },
+    {
+      "pmid": "36894639",
+      "journal": "Nature Cancer",
+      "reason": "1/7 rational quantization (.143/.286/.429/.571/.714/.857) in Fig. 3d."
+    },
+    {
+      "pmid": "35122027",
+      "journal": "Nature Cancer",
+      "reason": "1/30 rational quantization + benign typo comments ('Q114R->Q144R', 'S217F->S127F')."
+    },
+    {
+      "pmid": "37322367",
+      "journal": "Nature Cancer",
+      "reason": "Swimmer plot 'Ongoing' arrow plotting offset (+0.3 months)."
+    },
+    {
+      "pmid": "35122073",
+      "journal": "Nature Cancer",
+      "reason": "Normalized 'WT vs mean' subtraction offset."
+    },
+    {
+      "pmid": "36635418",
+      "journal": "Nature Biomedical Engineering",
+      "reason": "log10(0.02)->log10(0.2) 10x dilution series (+1.0 on log10 scale)."
+    },
+    {
+      "pmid": "35058589",
+      "journal": "Nature Biomedical Engineering",
+      "reason": "1/3 rational quantization (.333/.667) and 0.2-step clinical scores."
+    },
+    {
+      "pmid": "34341578",
+      "journal": "Nature Medicine",
+      "reason": "Days divided by 7 ('OS (weeks)' vs 'End of Response (weeks)')."
+    },
+    {
+      "pmid": "34903851",
+      "journal": "Nature Chemical Biology",
+      "reason": "Comparison against all-zero Q-value column."
+    },
+    {
+      "pmid": "31819270",
+      "journal": "Nature Chemical Biology",
+      "reason": "Repeated identical gene-locus values across 4 rows."
+    },
+    {
+      "pmid": "35087227",
+      "journal": "Nature Microbiology",
+      "reason": "Comparison against all-zero control column ('CTR_corr')."
+    },
+    {
+      "pmid": "34017107",
+      "journal": "Nature Microbiology",
+      "reason": "RNA-seq FC/Log2FC summary table."
+    }
+  ],
+  "per_journal_summary": {
+    "Nature": {
+      "papers_audited": 38,
+      "workbooks_scanned": 341,
+      "hospital_papers": 5,
+      "campus_papers": 33,
+      "l1_hits": 1,
+      "l2_hits": 0,
+      "clean_papers": 37,
+      "clean_pct": 97.4
+    },
+    "Nature Biomedical Engineering": {
+      "papers_audited": 15,
+      "workbooks_scanned": 70,
+      "hospital_papers": 5,
+      "campus_papers": 10,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Cancer": {
+      "papers_audited": 15,
+      "workbooks_scanned": 207,
+      "hospital_papers": 10,
+      "campus_papers": 5,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Cell Biology": {
+      "papers_audited": 15,
+      "workbooks_scanned": 177,
+      "hospital_papers": 1,
+      "campus_papers": 14,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Chemical Biology": {
+      "papers_audited": 15,
+      "workbooks_scanned": 102,
+      "hospital_papers": 3,
+      "campus_papers": 12,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Immunology": {
+      "papers_audited": 15,
+      "workbooks_scanned": 165,
+      "hospital_papers": 4,
+      "campus_papers": 11,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Medicine": {
+      "papers_audited": 15,
+      "workbooks_scanned": 73,
+      "hospital_papers": 6,
+      "campus_papers": 9,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Metabolism": {
+      "papers_audited": 15,
+      "workbooks_scanned": 173,
+      "hospital_papers": 5,
+      "campus_papers": 10,
+      "l1_hits": 1,
+      "l2_hits": 0,
+      "clean_papers": 14,
+      "clean_pct": 93.3
+    },
+    "Nature Microbiology": {
+      "papers_audited": 15,
+      "workbooks_scanned": 142,
+      "hospital_papers": 4,
+      "campus_papers": 11,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    },
+    "Nature Neuroscience": {
+      "papers_audited": 15,
+      "workbooks_scanned": 126,
+      "hospital_papers": 5,
+      "campus_papers": 10,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "clean_papers": 15,
+      "clean_pct": 100.0
+    }
+  },
+  "verified_hits": [
+    {
+      "tier": "L1",
+      "modality": "excel_source_data",
+      "pmid": "35585240",
+      "pmcid": "",
+      "doi": "10.1038/s41586-022-04756-4",
+      "year": "2022",
+      "journal": "Nature",
+      "pi_name": "Hefeng Huang",
+      "institution": "Women's Hospital, Zhejiang University School of Medicine, Hangzhou, China",
+      "author_role": "last/corresponding",
+      "summary_zh_or_en": "UNRETRACTED, NO ERRATUM (Nature Main Journal). Live fabrication formulas inside raw mouse body-weight data in 41586_2022_4756_MOESM13_ESM.xlsx (sheet 'Ext. data Fig. 2g', lastModifiedBy='Bin'): Y6 (HG-male 4w) = '=F6+2' (8.34 g, adding +2 to 1-week-old mouse F6=6.34 g while 11 sibling 4w mice are 17.4-22.0 g); AJ24 (15w) = '=AI24+5' (30.8 g vs 14w AI24=25.8 g); AJ26 (15w) = '=AI26+5' (28.9 g vs 14w AI26=23.9 g). All sibling rows in columns Y and AJ are hardcoded values (<f>=None)."
+    },
+    {
+      "tier": "L1",
+      "modality": "excel_source_data",
+      "pmid": "32839595",
+      "pmcid": "",
+      "doi": "10.1038/s42255-020-0267-9",
+      "year": "2020",
+      "journal": "Nature Metabolism",
+      "pi_name": "Xingguo Liu",
+      "institution": "Bioland Laboratory / CAS Key Laboratory of Regenerative Biology, Guangzhou, China",
+      "author_role": "last/corresponding",
+      "summary_zh_or_en": "UNRETRACTED, HALF-PATCHED ERRATUM (Author Correction 10.1038/s42255-020-00308-0 only fixed Fig. 3a key swap & ED Fig. 1c beta-gal image, completely missing ED Fig. 4a/4d!). Dual L1 mechanisms inside 42255_2020_267_MOESM12_ESM.xlsx ('Sheet1', <f>=None): (1) ED Fig. 4a Flag control Exp.2 vs Exp.3: ALL 12/12 timepoints differ by exact manual integer shifts (+9,+10,+4,+10,+11,+10,+10,+10,+40,+10,+10,+8) preserving all 6 trailing decimals (p=4.90e-36); (2) ED Fig. 4d Flag control Exp.3 = exact arithmetic midpoint (Exp.1+Exp.2)/2 on ALL 12/12 rows to 15 dp, exposing 4 7th-decimal '...5' half-unit parity leaks (174.8272065, 73.5710295, 72.7322945, 70.3556435). Sibling treatment groups have 0/12 midpoints and 0/12 integer shifts."
+    }
+  ]
+}

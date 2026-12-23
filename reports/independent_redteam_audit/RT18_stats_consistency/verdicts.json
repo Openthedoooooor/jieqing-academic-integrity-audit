@@ -1,0 +1,114 @@
+{
+  "audit_id": "RT-18",
+  "audit_type": "Independent Statistical Re-computation & Claim Consistency Audit",
+  "date": "2026-12-21",
+  "targets": [
+    "reports/grand_synthesis/scientific_integrity_grand_trends_report_v3.html",
+    "ledger/macro_analysis/live_interim_synthesis_report.md",
+    "ledger/macro_analysis/live_interim_synthesis_metrics.json",
+    "ledger/macro_analysis/live_unique_l1_papers_master.csv",
+    "ledger/macro_analysis/retracted_fp_exclusions.json",
+    "ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv",
+    ".agents/skills/audit-project-memory/SKILL.md"
+  ],
+  "checks": [
+    {
+      "id": "RT18-C01",
+      "claim": "HMU Pharmacology School 27.3% vs Non-Pharm 0%, p=0.0367* (v3.html line 144, SKILL.md line 45)",
+      "verdict": "RETRACT_STATISTICAL_CLAIM_SEED_BIAS",
+      "severity": "CRITICAL",
+      "reported": "3/11 (27.3%) vs 0/20 (0.0%), Fisher two-sided p=0.0367*",
+      "recomputed_with_seeds": "3/11 (27.27%) vs 0/20 (0.00%), Fisher p=0.036707",
+      "recomputed_without_seeds": "1/7 (14.29%) vs 0/20 (0.00%), Fisher p=0.259259 (NOT SIGNIFICANT); L1+L2 without seeds: 2/7 vs 1/20, p=0.155556",
+      "evidence_source": "reports/cluster_C227_hmu_pharmacology_school_escalation/summary.json",
+      "additional_defect": "7/9 Crossref live checks in C227 returned err:ReadTimeout yet summary records retracted:false, erratum:false."
+    },
+    {
+      "id": "RT18-C02",
+      "claim": "M34 10-Yr Clinical Regression CN 2.14% vs US/EU 0.00% (p=0.00385**) & Med-AI CN 1.33% vs US/EU 2.67% (p=0.450)",
+      "verdict": "CONFIRMED_REG_STALE_AI_FP_NOT_SYNCED",
+      "severity": "HIGH",
+      "reported": "Reg: 15/700 (2.14%) vs 0/350 (0.00%), p=0.003853; AI: 4/300 (1.33%) vs 4/150 (2.67%), p=0.4498",
+      "recomputed_reg": "15/700 (2.14%) vs 0/350 (0.00%), Fisher p=0.003853 — 0/15 CN reg hits appear in retracted_fp_exclusions.json.",
+      "recomputed_ai_after_adv_purge": "3/300 (1.00%) vs 4/150 (2.67%), Fisher p=0.228734 — CN AI hit 10.4274/dir.2023.232386 is CONFIRMED_L1 in M34 adjudication_log_all_66.csv BUT RETRACTED_FP in retracted_fp_exclusions.json (ADV-13/ADV-8: 'Supp Table S1 P value vs. radiologist').",
+      "evidence_source": "reports/method_M34_m33_manual_tier2_adjudication/adjudication_log_all_66.csv & ledger/macro_analysis/retracted_fp_exclusions.json"
+    },
+    {
+      "id": "RT18-C03",
+      "claim": "C1-C11 Ring-3 Main Campus 0/58 vs Affiliated Hospitals 9/98 (p=0.026857) & 12/104 (p=0.004524)",
+      "verdict": "QUALIFIED_POST_HOC_POOLING_FRAGILE",
+      "severity": "HIGH",
+      "reported": "0/58 vs 9/98 p=0.026857; 0/58 vs 12/104 p=0.004524",
+      "recomputed": "Exact Fisher math reproduces: 0/58 vs 9/98 p=0.026857; 0/58 vs 12/104 p=0.004524; C1 p=0.006358; C2 p=0.462489; C3 p=1.0; C4 p=0.152434; C5 p=0.392643; C6 p=0.004557; C7 p=0.043848; C10 p=1.0; C11 p=1.0.",
+      "sensitivity_test": "Removing 3 of 9 hospital Ring-3 hits drops 0/58 vs 6/98 to p=0.084912 (non-significant). Removing 4 drops to p=0.158069.",
+      "exclusion_overlap": "0 Ring-3 hits in retracted_fp_exclusions.json fp/notice/non-CN lists; 1 C5 hit (10.1002/advs.202512494) is in already_corrected_or_eoc.",
+      "methodological_risk": "Post-hoc pooling of only 2 campus baselines (C1+C4) vs 3 hospital baselines (C3+C5+C11) with no pre-registered rule; omits C2 (SDU reproductive hospital Ring-3 = 1/20 = 5.0%), C7 (3 hospital groups Ring-3 = 2/60 = 3.33%), and later clean flagship hospital baselines (Top-18 = 2/436 = 0.46%)."
+    },
+    {
+      "id": "RT18-C04",
+      "claim": "17-Yr BLAST (9.18%, p=0.79; Med 13.42% vs LifeSci 2.88%, p=2.79e-5) & ICLAC (8.14% -> 1.62% -> 0.63%, p=1.42e-6)",
+      "verdict": "CONFIRMED_V2_EXACT_STALE_V1_IN_MD",
+      "severity": "MEDIUM",
+      "recomputed_v2": "Annual sums match GRAND_TOTAL (1184 scanned, 512 seq, 36 ICLAC T1, 47 L1 hard). BLAST = 47/512 = 9.18%; Cochran-Armitage z=-0.2629, p=0.7926; Med-only 40/298 (13.42%) vs LifeSci-only 6/208 (2.88%), RR=4.65x, OR=5.22, Fisher p=2.7866e-5; ICLAC 2010-19 21/258 (8.14%) vs 2020-26 15/926 (1.62%), 5.02x drop, Fisher p=1.4174e-6; 2026=0.63%.",
+      "contradiction": "live_interim_synthesis_report.md line 230 (Dimension 4) still cites STALE v1 curve (N=616, 8.33%->1.40%, 6.0x, 9.03%) while lines 13 & 19 cite v2 (N=1,184, 8.14%->1.62%, 5.0x, 9.18%)."
+    },
+    {
+      "id": "RT18-C05",
+      "claim": "Global L1 1,539 vs modality sums 1037+254+202+42+14+2 = 1,551 & Omics 208 in live_interim_synthesis_report.md",
+      "verdict": "RECONCILED_WITH_STALE_OMICS_CONTRADICTION",
+      "severity": "HIGH",
+      "recomputed_master_csv": "1,539 unique DOIs (0 missing, 0 duplicates). Exact l1_modalities tag counts: Excel 1037, Closed-Form 254, BLAST 202, Image 42, Statcheck 14, Omics 10, PDF-Vector 2 (sum = 1,561; 22 multi-modal papers: 11 BLAST+Excel, 9 Omics+Excel, 1 Statcheck+Excel, 1 Omics+BLAST). Subtracting 12 hard-core overlaps from 1,551 gives 1,539 exactly.",
+      "contradiction": "live_interim_synthesis_report.md Dimension 1 table (line 20) & live_interim_synthesis_metrics.json (line 70) STILL show Omics Repository Lockouts L1 = 208 (not 10!), even though 198 pure-omics rows were moved to pure_omics_open_science_compliance.csv (0 overlap with L1 master)."
+    },
+    {
+      "id": "RT18-C06",
+      "claim": "72 permanent exclusions ('62 FP + 3 Notice + 8 Non-CN + 1 demoted L2')",
+      "verdict": "ARITHMETIC_MISSTATEMENT_OVERLAP_UNDISCLOSED",
+      "severity": "MEDIUM",
+      "recomputed": "retracted_fp_dois=62, notice_dois=3, non_mainland_leaks=8 (sum=73, 1 overlap: 10.3389/fimmu.2024.1476479 -> unique union=72). Plus demote_l1_to_l2_dois=1 (10.1038/s41586-025-08656-1) -> TOTAL unique removed/demoted = 73, NOT 72. Also 10.1186/s12943-019-1079-y appears in BOTH retracted_fp_dois AND already_corrected_or_eoc.",
+      "evidence_source": "ledger/macro_analysis/retracted_fp_exclusions.json"
+    },
+    {
+      "id": "RT18-C07",
+      "claim": "60 papers with journal notices still counted inside headline '1,539 unretracted L1'",
+      "verdict": "DISCLOSURE_AND_SEVERITY_INFLATION",
+      "severity": "HIGH",
+      "recomputed": "In live_unique_l1_papers_master.csv: journal_notice_status = CLEAN 1,479, CORRECTION 36, ALREADY_CORRECTED_OR_EOC 21, EOC 2, CORRECTION_FIXES_ANOMALY 1 (sum=1,539; 60 have notices, 1 has CORRECTION_FIXES_ANOMALY which should be excluded from 'unaddressed L1')."
+    },
+    {
+      "id": "RT18-C08",
+      "claim": "381 empty evidence_briefs backfilled (SKILL.md line 31) & v3.html column '回填后核心量化证据摘要'",
+      "verdict": "FALSE_COMPLETION_CLAIM",
+      "severity": "HIGH",
+      "recomputed": "464 / 1,539 (30.15%) rows in live_unique_l1_papers_master.csv STILL have EMPTY evidence_brief: Closed-Form Clinical/ML 254/254 (100.0%!), Source Data Excel 129, BLAST 60, Statcheck 12, Image 9, PDF-Vector 2/2 (100.0%!). Even in the v3.html flagship Nature table (rows 1-120), dozens of cells are blank."
+    },
+    {
+      "id": "RT18-C09",
+      "claim": "Top-100 Leaderboard = 98/99 (99.0% true anomaly precision)",
+      "verdict": "VERIFIED_DENOMINATOR_METRIC_BUNDLING",
+      "severity": "MEDIUM",
+      "recomputed": "Denominator 99 = 100 - 1 PENDING_EXTERNAL_ASSET (ADV-3). Of 98 non-FP: 74 PRIORITY_INVESTIGATION (74.7%) + 22 QUALIFIED_ALTERNATIVE_POSSIBLE (22.2%) + 2 ALREADY_CORRECTED_BY_JOURNAL (2.0%). Only 1 pure FP (rank 16, 1-nt GAPDH typo) after ADV-8 restored 6 Wave-3 papers."
+    },
+    {
+      "id": "RT18-C10",
+      "claim": "C9 Phys/Eng 6.88% vs 211 Tech 6.41%, p=1.00; ZZU Chem/Mat 4/39=10.26%; Nature Chemistry 4/40=10.0%",
+      "verdict": "DISCREPANCY_IN_C240_HEADLINE_RATE",
+      "severity": "MEDIUM",
+      "recomputed": "C240/summary.json reports 5/80 = 6.25% (NOT 6.88%!) vs 211 Tech 10/156 = 6.41% (Fisher p=1.00). 6.88% equals 11/160 (also p=1.00 vs 10/156). ZZU 4/39 = 10.26% & NatChem 4/40 = 10.0% arithmetic verified. Note C247 Nature flagship chem sweep (new) is 3/80 = 3.75% (total incl. prior 4/80 = 5.0%), much lower than 10.0%."
+    },
+    {
+      "id": "RT18-C11",
+      "claim": "Auto-discovered cluster table in live_interim_synthesis_report.md (lines 57-226)",
+      "verdict": "BROKEN_PIPELINE_RENDERING",
+      "severity": "MEDIUM",
+      "recomputed": "Over 100 auto-discovered clusters render as '180/0 (0.0%)', '13/0 (0.0%)', '11/0 (0.0%)' with 0 audited denominators and 'N/A' Ring-3 baselines because denominators were not joined by build_live_meta_analysis.py."
+    },
+    {
+      "id": "RT18-C12",
+      "claim": "Nature main 27 & flagship sub-journals 163 (v3.html & SKILL.md)",
+      "verdict": "CONFIRMED_CASE_SENSITIVITY_NOTE",
+      "severity": "LOW",
+      "recomputed": "Exact counts in live_unique_l1_papers_master.csv: Nature main = 27; Nature sub-journals excl. Nature Communications & Scientific Reports = 163 (total 190). Duplicate journal casing detected ('Nature Biomedical Engineering': 4 vs 'Nature biomedical engineering': 2; 'Nature protocols': 1)."
+    }
+  ]
+}

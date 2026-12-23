@@ -1,0 +1,77 @@
+{
+  "agent_id": "RT39_benchmarks_gpu_17yr",
+  "audit_date": "2026-12-21",
+  "scope": [
+    "benchmarks/ & configs/ & test_*.py calibration claims",
+    "gpu_runs/ & reports/gpu_image_wave1..6 reconciliation vs live_unique_l1_papers_master.csv",
+    "ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv & reports/sweep_seq_jieqing* waves 1-6"
+  ],
+  "component_verdicts": [
+    {
+      "id": "BM-1",
+      "component": "benchmarks/benchmark_manifest.json",
+      "verdict": "QUALIFIED_WEAK_IN_SAMPLE",
+      "evidence": "Total N=16 papers across 6 groups (1 Excel positive, 5 image retracted, 4 clean OA controls, 2 omics, 2 seq_reagent, 2 vector spectra). Far too small for statistical generalization."
+    },
+    {
+      "id": "BM-2",
+      "component": "Case 1 Excel Source Data (real_benchmark_manifest.json)",
+      "verdict": "IN_SAMPLE_OVERFIT_TO_N1",
+      "evidence": "N=1 fraud paper (10.1038/s41586-025-08835-0, 21 workbooks) vs N=1 clean control (10.1038/s41586-024-07196-4, 4 workbooks). v1.1 patches in excel_forensics.py were explicitly tuned directly to those two papers (small_integer_counts capped at n<12 for the -38.0 row; periodic_tiled_axis added for the clean control's [0,1.2,2.4,3.6] row) and re-scored in-sample as '0.0% FPR'. No held-out blind test set exists."
+    },
+    {
+      "id": "BM-3",
+      "component": "Case 4 PDF Vector Spectra (real_benchmark_manifest.json)",
+      "verdict": "IN_SAMPLE_OVERFIT_PRE_TUNE_100PCT_FPR",
+      "evidence": "Only N=1 real vector fraud paper (PMC10507034; the other 4 PLOS ONE retracted papers contained raster figures, 0 vector spectra) vs N=2 clean controls (PMC12868849, PMC12855986). Pre-tuning FPR was 2/2 = 100.0% (64 and 147 FPs). v1.1 tuned thresholds directly on these 3 papers and re-scored in-sample as '0.0% FPR'."
+    },
+    {
+      "id": "BM-4",
+      "component": "Case 3 seq_reagent BLAST + ICLAC v1.1 (real_benchmark_manifest.json)",
+      "verdict": "IN_SAMPLE_TUNED_LIVE_RAW_FP_94_TO_98PCT",
+      "evidence": "N=4 retracted vs N=3 clean controls. Pre-tuning ALL 3 clean controls triggered FPs (2, 3, and 15 findings). v1.1 added hardcoded rules for the exact clean-control strings (HEK-293, MA1-\\d+, CITRATE SYNTHASE->CS, ACONITASE2->ACO2, FUMARATE HYDRATASE->FH, U6->RNU6-1, Vimentin->VIM, Occl->OCLN, EWS::FLI1) and claimed '0.0% FPR' in-sample. In LIVE screening using the same v1.1 engine, raw L1 sequence precision collapsed to 6.05% (W2: 26/430, 93.95% FP), 2.96% (W3: 50/1690, 97.04% FP), and 1.71% (W4: 41/2404, 98.29% FP); W1 had 244 raw L1 sequences triaged manually."
+    },
+    {
+      "id": "BM-5",
+      "component": "src/*/test_*.py unit test suites",
+      "verdict": "SYNTHETIC_UNIT_TESTS_NOT_BLIND_BENCHMARKS",
+      "evidence": "image_gpu/test_image_gpu.py (738 lines, 0 def test_, 5 asserts), omics_forensics/test_omics_forensics.py (442 lines, 4 tests), seq_reagent/test_seq_reagent.py (439 lines, 0 def test_, 32 asserts), and vector_excel/test_vector_excel.py (643 lines, 0 def test_, 55 asserts) all rely on synthetic/mock inputs (real_paper_refs=False)."
+    },
+    {
+      "id": "GPU-1",
+      "component": "Phase 3 Image Detector Calibration (gpu_image_wave1)",
+      "verdict": "RECALL_80PCT_NOT_100PCT",
+      "evidence": "On 10 retracted papers tested in Phase 3, GPU pipeline caught 8/10 = 80.0% (explicitly missed PMC3823921 low-res blot reuse and one other retracted paper). Clean controls: 5 papers / 389 panels, 0 cross-figure photo L1 FPs post-hardening."
+    },
+    {
+      "id": "GPU-2",
+      "component": "GPU Waves 2-6 Master CSV Reconciliation",
+      "verdict": "CONFIRMED_14_OF_14_RECONCILED_ZERO_OVERLAP",
+      "evidence": "All 14 verified new L1 hit rows from W2 (1), W3 (2), W4 (3), W5 (5), W6 (3) are present in live_unique_l1_papers_master.csv (14/14 matched, 0 dropped, 0 in retracted_fp_exclusions.json). Cross-wave PMCID overlap across W4-W6 (391 audited PMCIDs) is 0. ADV-6 subsequently audited 39 visual L1 papers and found 0 RETRACT_CLAIM_FP (31 priority, 6 qualified, 2 already EOC/retracted)."
+    },
+    {
+      "id": "GPU-3",
+      "component": "GPU Waves 2-6 Raw Candidate Precision & Triage Load",
+      "verdict": "VERY_LOW_RAW_PRECISION_REQUIRES_MANUAL_TRIAGE",
+      "evidence": "W2: 212 raw L1 -> 1 verified (0.47%); W3: 606 raw L1 (181 photo + 425 chart) -> 2 verified (0.33%); W4: 513 raw L1 (389 photo + 124 chart) -> 3 verified (0.58%); W5: 206 raw L1 (90 photo + 116 chart) -> 5 verified (2.43%); W6: 691 raw L1 (501 photo + 190 chart) -> 3 verified (0.43%). Combined W2-W6: 2,228 raw L1 candidates -> 14 verified L1 (0.63% precision, 99.37% raw FP rate!). This proves '0% FP' applies ONLY to post-triage verified hits, NOT the automated GPU detector."
+    },
+    {
+      "id": "JQ-1",
+      "component": "jieqing_17yr_primer_iclac_timeseries_v2.csv Arithmetic & Deduplication",
+      "verdict": "CONFIRMED_EXACT_ARITHMETIC_ZERO_OVERLAP",
+      "evidence": "All 8 count columns sum identically across ANNUAL rows to GRAND_TOTAL: papers_scanned=1184, papers_with_sequences=512, iclac_t1_papers=36, iclac_t1_instances=58, l1_hard_papers=47 (9.18% of 512), l1_all_papers=51, l1_hard_reagent_units=74, l1_all_reagent_units=79. Pre-2020 (2010-2019): 21/258 ICLAC (8.14%), 15/169 L1 hard (8.88%). Post-2020 (2020-2026): 15/926 ICLAC (1.62%), 32/343 L1 hard (9.33%). Across sweep_seq_jieqing waves 1-6 verified CSVs: 123 unique L1 paper IDs (0 cross-wave duplicates) and 131 unique ICLAC paper IDs (0 cross-wave duplicates)."
+    },
+    {
+      "id": "JQ-2",
+      "component": "17-Year Jieqing Mainland-Only Integrity",
+      "verdict": "CONFIRMED_NO_NON_MAINLAND_LEAKS",
+      "evidence": "Keyword audit across verified_primer_l1*.csv and iclac_hits*.csv for waves 1-6 flagged only PMC7494909 (10.1038/s41467-020-18379-8), which upon inspection is TargetA_C26_C50 / C26b_YuGuoChen_Qilu (Shandong University Qilu Hospital, Mainland China). Wave 6 quarantined its 100 US/EU controls separately in intl_blast_control_hits.csv."
+    },
+    {
+      "id": "JQ-3",
+      "component": "17-Year Jieqing Cohort Selection & Sampling Balance",
+      "verdict": "QUALIFIED_HETEROGENEOUS_YEAR_SAMPLE_SIZES",
+      "evidence": "Annual sample sizes vary 157x across the 17-year window (2010: N=2, 2011: N=13, 2022: N=43, 2023: N=47 vs 2026: N=315), sourced from 5 stitched disjoint cohorts (C1_2010_2018, C2_2019_2020, C3_Wave1_2021_2026, C4_Wave2_TargetB, C5_2021_2024_GapFill). Pre-2020 relies heavily on earlier OA years (only 258/1184 = 21.8% of total scanned), creating wide annual CIs (e.g. 2010: 0.0-65.8%; 2011: 2.6-51.3%), so era-level pooled comparisons (2010-2019 vs 2020-2026) are more defensible than year-by-year slopes."
+    }
+  ]
+}

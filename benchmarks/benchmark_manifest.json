@@ -1,0 +1,1442 @@
+{
+  "schema_version": "benchmark_manifest.v1",
+  "generated_at": "2026-12-15T16:17:06Z",
+  "r2_benchmarks_root": "/home/auditor/10T3/paper_audit/benchmarks/papers",
+  "total_papers": 16,
+  "group_counts": {
+    "clean_oa_negative_control": 4,
+    "excel_source_data_positive": 1,
+    "image_retracted_positive": 5,
+    "omics_geo_sra_benchmark": 2,
+    "seq_reagent_benchmark": 2,
+    "vector_spectra_retracted_positive": 2
+  },
+  "modality_coverage": {
+    "image_forensics": 11,
+    "vector_spectra": 6,
+    "excel_stats": 4,
+    "seq_reagent": 2,
+    "omics_forensics": 2,
+    "text_citation": 13
+  },
+  "papers": [
+    {
+      "benchmark_group": "excel_source_data_positive",
+      "ground_truth_label": "positive_excel_source_data_anomalies",
+      "target_modalities": [
+        "excel_stats"
+      ],
+      "rationale": "2025 Nature 'Histone H1 deamidation facilitates chromatin relaxation for DNA repair' publicly discussed on PubPeer (Nicholas Brown & Elisabeth Bik) for repeated numerical sequences and constant-offset (+0.2/+0.3) shifted blocks in public Source Data Excel files.",
+      "paper_id": "PMC12074999",
+      "doi": "10.1038/s41586-025-08835-0",
+      "pmcid": "PMC12074999",
+      "pmid": "40240600",
+      "title": "Histone H1 deamidation facilitates chromatin relaxation for DNA repair",
+      "journal": "Nature",
+      "year": 2025,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC12074999",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 33,
+        "pdf_embedded_images": 214,
+        "pdf_vector_drawings": 5900,
+        "has_xml": true,
+        "xlsx_files": [
+          {
+            "filename": "41586_2025_8835_MOESM10_ESM.xlsx",
+            "size_bytes": 11633,
+            "sha256": "2fda082592918bce8895c8f4c583e4a3050586349d77b7888160b378cf04071c",
+            "sheets": [
+              "f",
+              "i",
+              "j"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM11_ESM.xlsx",
+            "size_bytes": 10586,
+            "sha256": "1296d6edea32317ec41906a0420c24210ff4866291df22532fe03afcdb801c56",
+            "sheets": [
+              "i"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM12_ESM.xlsx",
+            "size_bytes": 36054,
+            "sha256": "bba051fe926dc1c4013cbf2327c8f4eb25ccb897ffa01e9a8d957f35efba4f7a",
+            "sheets": [
+              "a",
+              "m",
+              "p"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM13_ESM.xlsx",
+            "size_bytes": 84087,
+            "sha256": "b4ce5e9f7bd5ab87d79212d019c355901ed42ec2f56290956298bd451ba8e74f",
+            "sheets": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM14_ESM.xlsx",
+            "size_bytes": 13324,
+            "sha256": "5de2f978fb1ad93e44faafc27f36d8a6fecc04ed1f74d92c5103e42ae2083716",
+            "sheets": [
+              "j"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM15_ESM.xlsx",
+            "size_bytes": 43733,
+            "sha256": "8e6d66be3bb8434bc5cec73a92c2be408cbc8454a256f275cdc3403b970ca89d",
+            "sheets": [
+              "g",
+              "h",
+              "i",
+              "j"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM16_ESM.xlsx",
+            "size_bytes": 19319,
+            "sha256": "dc5278d28b49720268668db096b6888eead8aaf37b1e0390e2566813e118cf0a",
+            "sheets": [
+              "a",
+              "j"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM17_ESM.xlsx",
+            "size_bytes": 20772,
+            "sha256": "9de9127b4750f73ed249b7de3be9c6a1ef671cf944dd5a8b4a920aa38fa266f5",
+            "sheets": [
+              "a",
+              "g"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM18_ESM.xlsx",
+            "size_bytes": 27887,
+            "sha256": "00c081a16461a41292599ad5392fd404b4fa6a498636e01dccae2cf3e110ae22",
+            "sheets": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM5_ESM.xlsx",
+            "size_bytes": 79156,
+            "sha256": "9e639f1dc1b005fe119b04c9e4265b4011d31e95dc51caaf7a84ed8f13933e27",
+            "sheets": [
+              "a",
+              "b",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM6_ESM.xlsx",
+            "size_bytes": 51463,
+            "sha256": "229011b9e3807a2c1b373bebd83d80bfad4b02a793d082402dc24a8bab132513",
+            "sheets": [
+              "d",
+              "f",
+              "g"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM7_ESM.xlsx",
+            "size_bytes": 116438,
+            "sha256": "dc4b30aaa008ed0834bf95cda2d4f44bc514851818e9124d16442575826ce39c",
+            "sheets": [
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM8_ESM.xlsx",
+            "size_bytes": 12772,
+            "sha256": "d422fcdbf112d3675ef5500848ec1d81934fda85fda40b0df95bd6f59a5710af",
+            "sheets": [
+              "f"
+            ]
+          },
+          {
+            "filename": "41586_2025_8835_MOESM9_ESM.xlsx",
+            "size_bytes": 79062,
+            "sha256": "f746110c853cbcd71c00fc5913ccb5ba2698e1fff0090ba4629c99068686d280",
+            "sheets": [
+              "a",
+              "d",
+              "f",
+              "g",
+              "h",
+              "i"
+            ]
+          }
+        ],
+        "supp_files_count": 14,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [
+          "GSE288071"
+        ],
+        "mentioned_iclac_lines": [
+          "KB"
+        ]
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 8562,
+          "sha256": "f52c3191f1dc1fb75cde50152d4ec31b78d090c0560b8092eed15853689690f4"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 38134768,
+          "sha256": "838ae6c6c535bc1e5f199147904056c3ffc7f2617bc4ed36d406e93d8fc7c37a"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 217339,
+          "sha256": "df3f650283deb8899feac2339f17a61ec8f9ddf92844866073e1bab347b65497"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM10_ESM.xlsx",
+          "size_bytes": 11633,
+          "sha256": "2fda082592918bce8895c8f4c583e4a3050586349d77b7888160b378cf04071c"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM11_ESM.xlsx",
+          "size_bytes": 10586,
+          "sha256": "1296d6edea32317ec41906a0420c24210ff4866291df22532fe03afcdb801c56"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM12_ESM.xlsx",
+          "size_bytes": 36054,
+          "sha256": "bba051fe926dc1c4013cbf2327c8f4eb25ccb897ffa01e9a8d957f35efba4f7a"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM13_ESM.xlsx",
+          "size_bytes": 84087,
+          "sha256": "b4ce5e9f7bd5ab87d79212d019c355901ed42ec2f56290956298bd451ba8e74f"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM14_ESM.xlsx",
+          "size_bytes": 13324,
+          "sha256": "5de2f978fb1ad93e44faafc27f36d8a6fecc04ed1f74d92c5103e42ae2083716"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM15_ESM.xlsx",
+          "size_bytes": 43733,
+          "sha256": "8e6d66be3bb8434bc5cec73a92c2be408cbc8454a256f275cdc3403b970ca89d"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM16_ESM.xlsx",
+          "size_bytes": 19319,
+          "sha256": "dc5278d28b49720268668db096b6888eead8aaf37b1e0390e2566813e118cf0a"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM17_ESM.xlsx",
+          "size_bytes": 20772,
+          "sha256": "9de9127b4750f73ed249b7de3be9c6a1ef671cf944dd5a8b4a920aa38fa266f5"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM18_ESM.xlsx",
+          "size_bytes": 27887,
+          "sha256": "00c081a16461a41292599ad5392fd404b4fa6a498636e01dccae2cf3e110ae22"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM5_ESM.xlsx",
+          "size_bytes": 79156,
+          "sha256": "9e639f1dc1b005fe119b04c9e4265b4011d31e95dc51caaf7a84ed8f13933e27"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM6_ESM.xlsx",
+          "size_bytes": 51463,
+          "sha256": "229011b9e3807a2c1b373bebd83d80bfad4b02a793d082402dc24a8bab132513"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM7_ESM.xlsx",
+          "size_bytes": 116438,
+          "sha256": "dc4b30aaa008ed0834bf95cda2d4f44bc514851818e9124d16442575826ce39c"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM8_ESM.xlsx",
+          "size_bytes": 12772,
+          "sha256": "d422fcdbf112d3675ef5500848ec1d81934fda85fda40b0df95bd6f59a5710af"
+        },
+        {
+          "rel_path": "supp/41586_2025_8835_MOESM9_ESM.xlsx",
+          "size_bytes": 79062,
+          "sha256": "f746110c853cbcd71c00fc5913ccb5ba2698e1fff0090ba4629c99068686d280"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "image_retracted_positive",
+      "ground_truth_label": "positive_retracted_image_or_wb",
+      "target_modalities": [
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access biomedical article (verified via OpenAlex is_retracted=true and Crossref retraction update) containing multi-panel experimental figures/blots.",
+      "paper_id": "PMC3082551",
+      "doi": "10.1371/journal.pone.0019194",
+      "pmcid": "PMC3082551",
+      "pmid": "21541336",
+      "title": "Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats",
+      "journal": "PLoS ONE",
+      "year": 2011,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0313921",
+          "10.1371/journal.pone.0313921"
+        ],
+        "retraction_notice_excerpt": ".enableSingleRequest(); googletag.enableServices(); }); dataLayer = [{ 'mobileSite': 'false', 'desktopSite': 'true' }]; Retraction: Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats | PLOS One (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j",
+        "retraction_notice_title": "Retraction: Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 18,
+        "pdf_embedded_images": 46,
+        "pdf_vector_drawings": 188,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 5099,
+          "sha256": "abfb2480cc341e82c7467bc01416457e705b03a3c44407954e52b9f6d83d8690"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 1614597,
+          "sha256": "bdaeb5da087f02d02a89124d51f7c24283e7efbfcdc57641ea6ceee64b6b45d7"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 142518,
+          "sha256": "756c003185d7718d7b2ed40349de47a860203bbae00812a5364ac315344c7875"
+        },
+        {
+          "rel_path": "supp/PMC3082551.1.json",
+          "size_bytes": 624,
+          "sha256": "b70c17cab68dcd3ca7606b103615ec9965dc48c1e10657de85529176aea44922"
+        },
+        {
+          "rel_path": "supp/PMC3082551.1.txt",
+          "size_bytes": 68698,
+          "sha256": "60f80d1a693e61cec76b819cef91d27bebb69c3bbe37f9e5f2870579ca5eaa6a"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "image_retracted_positive",
+      "ground_truth_label": "positive_retracted_image_or_wb",
+      "target_modalities": [
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access biomedical article (verified via OpenAlex is_retracted=true and Crossref retraction update) containing multi-panel experimental figures/blots.",
+      "paper_id": "PMC2824828",
+      "doi": "10.1371/journal.pone.0009313",
+      "pmcid": "PMC2824828",
+      "pmid": "20174468",
+      "title": "Selective Molecular Alterations in the Autophagy Pathway in Patients with Lewy Body Disease and in Models of α-Synucleinopathy",
+      "journal": "PLoS ONE",
+      "year": 2010,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC2824828",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0313935",
+          "10.1371/journal.pone.0313935"
+        ],
+        "retraction_notice_excerpt": ".enableSingleRequest(); googletag.enableServices(); }); dataLayer = [{ 'mobileSite': 'false', 'desktopSite': 'true' }]; Retraction: Selective Molecular Alterations in the Autophagy Pathway in Patients with Lewy Body Disease and in Models of α-Synucleinopathy | PLOS One (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});",
+        "retraction_notice_title": "Retraction: Selective Molecular Alterations in the Autophagy Pathway in Patients with Lewy Body Disease and in Models of α-Synucleinopathy"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 16,
+        "pdf_embedded_images": 42,
+        "pdf_vector_drawings": 203,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 6545,
+          "sha256": "2d5bbdfbb2999c1ca16fd7d521b6fd996e56b5d9d33e25e666cac30ddf544a26"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 6440484,
+          "sha256": "701fa9b7f69c3d1c3822cf7586d187d8718bff0eccf995b06f5ed9c21768cc33"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 168129,
+          "sha256": "0038fb28102e0f384d21a87d570c64b54125a9d473a880cb9e601fac9c869f0f"
+        },
+        {
+          "rel_path": "supp/PMC2824828.1.json",
+          "size_bytes": 665,
+          "sha256": "b0b65676bf136160bdd2744d9ef2448d4b79635d0bc9b094057da1e3e36ab33c"
+        },
+        {
+          "rel_path": "supp/PMC2824828.1.txt",
+          "size_bytes": 80519,
+          "sha256": "7183534a515a08733693ebc917d7071915f97ad4e59fec65b4f6a2ff885a9155"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "image_retracted_positive",
+      "ground_truth_label": "positive_retracted_image_or_wb",
+      "target_modalities": [
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access biomedical article (verified via OpenAlex is_retracted=true and Crossref retraction update) containing multi-panel experimental figures/blots.",
+      "paper_id": "PMC3823921",
+      "doi": "10.1371/journal.pone.0078700",
+      "pmcid": "PMC3823921",
+      "pmid": "24244343",
+      "title": "Resveratrol Inhibits Invasion and Metastasis of Colorectal Cancer Cells via MALAT1 Mediated Wnt/β-Catenin Signal Pathway",
+      "journal": "PLoS ONE",
+      "year": 2013,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3823921",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0328012",
+          "10.1371/journal.pone.0328012"
+        ],
+        "retraction_notice_excerpt": null
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 12,
+        "pdf_embedded_images": 21,
+        "pdf_vector_drawings": 424,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 6,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": [
+          "KB"
+        ]
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 7663,
+          "sha256": "3cf8a958642c04ceaf952ee258e5c70d2ebb561c0b291951205654078be35aed"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 2579668,
+          "sha256": "42c571808bb8fb4cd17282cc593fd57b0e1272efcd032bccb2062cf0abdc85a4"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 91696,
+          "sha256": "62f2eb714c24be4710c680b395a59d936c5169d5a92e36339712cca5dbcba4e1"
+        },
+        {
+          "rel_path": "supp/PMC3823921.1.json",
+          "size_bytes": 659,
+          "sha256": "20bf980c589fff68155a29301aa9a0f988fcdde602448261d481e027143ab609"
+        },
+        {
+          "rel_path": "supp/PMC3823921.1.txt",
+          "size_bytes": 42648,
+          "sha256": "d8c0bc66ddf69801af05f72ccc9873e86379520e07b7072d8772fbe4b4c7ddc8"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "image_retracted_positive",
+      "ground_truth_label": "positive_retracted_image_or_wb",
+      "target_modalities": [
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access biomedical article (verified via OpenAlex is_retracted=true and Crossref retraction update) containing multi-panel experimental figures/blots.",
+      "paper_id": "PMC4938625",
+      "doi": "10.1371/journal.pone.0158347",
+      "pmcid": "PMC4938625",
+      "pmid": "27391479",
+      "title": "The Circular RNA Cdr1as Act as an Oncogene in Hepatocellular Carcinoma through Targeting miR-7 Expression",
+      "journal": "PLoS ONE",
+      "year": 2016,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC4938625",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0283112",
+          "10.1371/journal.pone.0283112"
+        ],
+        "retraction_notice_excerpt": ".enableSingleRequest(); googletag.enableServices(); }); dataLayer = [{ 'mobileSite': 'false', 'desktopSite': 'true' }]; Retraction: The Circular RNA Cdr1as Act as an Oncogene in Hepatocellular Carcinoma through Targeting miR-7 Expression | PLOS One (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsBy",
+        "retraction_notice_title": "Retraction: The Circular RNA Cdr1as Act as an Oncogene in Hepatocellular Carcinoma through Targeting miR-7 Expression"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 10,
+        "pdf_embedded_images": 16,
+        "pdf_vector_drawings": 462,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 8,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": [
+          "SMMC-7721",
+          "HL-7702"
+        ]
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 4716,
+          "sha256": "1fc393982cc60c0073d9bc69184830b0937aec81900a9d23a385995418edce54"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 2124048,
+          "sha256": "cd0d4a3894b3120b00f1b0c720a5f6eec07d1b7e45778d0520b45ba53839e0db"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 73773,
+          "sha256": "5328f866b9a968175ea4ad6d01ce224a9f565ec804be66a9990deaa3d4216386"
+        },
+        {
+          "rel_path": "supp/PMC4938625.1.json",
+          "size_bytes": 642,
+          "sha256": "bdb71c42593cdc7883408333678ce7a4c1f535243315dd089afcfc6977393913"
+        },
+        {
+          "rel_path": "supp/PMC4938625.1.txt",
+          "size_bytes": 30946,
+          "sha256": "204c6b917ef7841d2167bf4d2f44ea22c73025b36d577b51b8c983645f792912"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "image_retracted_positive",
+      "ground_truth_label": "positive_retracted_image_or_wb",
+      "target_modalities": [
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access biomedical article (verified via OpenAlex is_retracted=true and Crossref retraction update) containing multi-panel experimental figures/blots.",
+      "paper_id": "PMC3677905",
+      "doi": "10.1371/journal.pone.0065539",
+      "pmcid": "PMC3677905",
+      "pmid": "23762387",
+      "title": "Overexpression of YAP and TAZ Is an Independent Predictor of Prognosis in Colorectal Cancer and Related to the Proliferation and Metastasis of Colon Cancer Cells",
+      "journal": "PLoS ONE",
+      "year": 2013,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3677905",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0281614",
+          "10.1371/journal.pone.0281614"
+        ],
+        "retraction_notice_excerpt": ".enableSingleRequest(); googletag.enableServices(); }); dataLayer = [{ 'mobileSite': 'false', 'desktopSite': 'true' }]; Retraction: Overexpression of YAP and TAZ Is an Independent Predictor of Prognosis in Colorectal Cancer and Related to the Proliferation and Metastasis of Colon Cancer Cells | PLOS One (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new",
+        "retraction_notice_title": "Retraction: Overexpression of YAP and TAZ Is an Independent Predictor of Prognosis in Colorectal Cancer and Related to the Proliferation and Metastasis of Colon Cancer Cells"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 12,
+        "pdf_embedded_images": 18,
+        "pdf_vector_drawings": 1157,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 10,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 6640,
+          "sha256": "e7aa1c73eba0bde3ad18c248ec22fb860a7daf9ea5236291cc7a2d4fa2f5414b"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 3167645,
+          "sha256": "85131831c53b22ec07ef91f537229ae050167095f011c7682b9d8adad4702add"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 120362,
+          "sha256": "d870dcd7f114e43a4b005e781ad858b2099d9f37f4da9cdfd7a8946764ebf179"
+        },
+        {
+          "rel_path": "supp/PMC3677905.1.json",
+          "size_bytes": 696,
+          "sha256": "7d72fd306ecd9bd09a363a5b106f9743206b37e98dd2129c2a63794b86aa7fe2"
+        },
+        {
+          "rel_path": "supp/PMC3677905.1.txt",
+          "size_bytes": 50215,
+          "sha256": "4de55c86a9aa778d5ef983251bd8142a161854eaa62d28337e7828501da08224"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "clean_oa_negative_control",
+      "ground_truth_label": "negative_clean_oa_control",
+      "target_modalities": [
+        "image_forensics",
+        "vector_spectra",
+        "text_citation",
+        "excel_stats"
+      ],
+      "rationale": "Clean, non-retracted recent Open-Access peer-reviewed article (Nature Communications / PLOS ONE) used to measure false-positive rate (FPR) across image, vector, Excel, and citation modules.",
+      "paper_id": "PMC10589265",
+      "doi": "10.1038/s41467-023-42025-8",
+      "pmcid": "PMC10589265",
+      "pmid": "37863889",
+      "title": "Lactylation of METTL16 promotes cuproptosis via m6A-modification on FDX1 mRNA in gastric cancer",
+      "journal": "Nature Communications",
+      "year": 2023,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC10589265",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 16,
+        "pdf_embedded_images": 27,
+        "pdf_vector_drawings": 4816,
+        "has_xml": true,
+        "xlsx_files": [
+          {
+            "filename": "41467_2023_42025_MOESM4_ESM.xlsx",
+            "size_bytes": 3196981,
+            "sha256": "2482b72bac15e3f8e1d49b7c6747e297a2951c97454a6dcb3342f618375c71f7",
+            "sheets": [
+              "Sheet1"
+            ]
+          },
+          {
+            "filename": "41467_2023_42025_MOESM5_ESM.xlsx",
+            "size_bytes": 32919,
+            "sha256": "9bb91f6f289c620a47897c990ccae2530fc11f885d558fffb33c26135856516f",
+            "sheets": [
+              "Sheet1"
+            ]
+          },
+          {
+            "filename": "41467_2023_42025_MOESM7_ESM.xlsx",
+            "size_bytes": 3603854,
+            "sha256": "1fa92e44de1b00485686eb24ed2a844571df4ac0b0de5782c14b95ab1e9ab0a3",
+            "sheets": [
+              "Figure 1",
+              "Figure 2",
+              "Figure 3",
+              "Figure 4",
+              "Figure 5",
+              "Figure 6",
+              "Figure 7",
+              "supplementary Figure 1",
+              "supplementary Figure 2",
+              "supplementary Figure 3",
+              "supplementary Figure 5",
+              "supplementary Figure 6",
+              "supplementary Figure 7"
+            ]
+          }
+        ],
+        "supp_files_count": 9,
+        "extracted_primer_candidates": 11,
+        "extracted_geo_sra_accessions": [
+          "GSE224890"
+        ],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 8608,
+          "sha256": "7c7510d9260ac44a3057938cdf7b11a99887099bf0aec3a3903d316f668d9525"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 2931649,
+          "sha256": "ab5582a5c10b0646cf92f8195f1c0fb4968cd49c9d3b0e80a451f62339cf0c33"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 148450,
+          "sha256": "9dfcbf2205adb7b29d45bc15e297daed3f384b9965c2bd8099c25475cedc824c"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM4_ESM.xlsx",
+          "size_bytes": 3196981,
+          "sha256": "2482b72bac15e3f8e1d49b7c6747e297a2951c97454a6dcb3342f618375c71f7"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM5_ESM.xlsx",
+          "size_bytes": 32919,
+          "sha256": "9bb91f6f289c620a47897c990ccae2530fc11f885d558fffb33c26135856516f"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM7_ESM.xlsx",
+          "size_bytes": 3603854,
+          "sha256": "1fa92e44de1b00485686eb24ed2a844571df4ac0b0de5782c14b95ab1e9ab0a3"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM1_ESM.pdf",
+          "size_bytes": 1939964,
+          "sha256": "fd2e5fbb7df603186e5369ecbaef5f36edabf56bac17f640558a3a47905c75a6"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM2_ESM.pdf",
+          "size_bytes": 2069221,
+          "sha256": "352685c04de8709ba6b011fb37d2bedbf3278b745fb3c433c8239750cd238c51"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM3_ESM.pdf",
+          "size_bytes": 101328,
+          "sha256": "669d8f5961703a4012bfe503a49719ffb152d04220537483ec4b86354915b7d1"
+        },
+        {
+          "rel_path": "supp/41467_2023_42025_MOESM6_ESM.pdf",
+          "size_bytes": 2344367,
+          "sha256": "05889ddbda2eb574251c05925aedc5292b4a144bffef72e180192b595947de35"
+        },
+        {
+          "rel_path": "supp/PMC10589265.1.json",
+          "size_bytes": 2244,
+          "sha256": "8f5e4958063f64f9b3656c7f6067fb035e91ab3b654b3e16ed7317d6179bdc3c"
+        },
+        {
+          "rel_path": "supp/PMC10589265.1.txt",
+          "size_bytes": 87336,
+          "sha256": "7ec955b90502605a727b7fb6c9eff0c119ff6063895d7e72dcf629c21226fcd8"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "clean_oa_negative_control",
+      "ground_truth_label": "negative_clean_oa_control",
+      "target_modalities": [
+        "image_forensics",
+        "vector_spectra",
+        "text_citation"
+      ],
+      "rationale": "Clean, non-retracted recent Open-Access peer-reviewed article (Nature Communications / PLOS ONE) used to measure false-positive rate (FPR) across image, vector, Excel, and citation modules.",
+      "paper_id": "PMC10821893",
+      "doi": "10.1038/s41467-024-45044-1",
+      "pmcid": "PMC10821893",
+      "pmid": "38280852",
+      "title": "Mitophagy curtails cytosolic mtDNA-dependent activation of cGAS/STING inflammation during aging",
+      "journal": "Nature Communications",
+      "year": 2024,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC10821893",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 15,
+        "pdf_embedded_images": 9,
+        "pdf_vector_drawings": 17055,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 6,
+        "extracted_primer_candidates": 4,
+        "extracted_geo_sra_accessions": [
+          "GSE113957",
+          "GSE141252",
+          "GSE231882"
+        ],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 8075,
+          "sha256": "56fde2c06323e94316ef13ae8e04f699dd83f8f6fea06495002cbc0c4ac51966"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 8306555,
+          "sha256": "5d928c931e1fd845388003375047f17b53c4cbc12fde9b615c1b0d1cd5b8f3cc"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 137708,
+          "sha256": "c92ff41d02b1bc56954a14ef43f6a23b698f61a31312e69eeacbd77fb7f36d74"
+        },
+        {
+          "rel_path": "supp/41467_2024_45044_MOESM1_ESM.pdf",
+          "size_bytes": 10492153,
+          "sha256": "f51cfb852dcb19b75c6c26345886c13f31461142c1f28f1b8e7c3df2f531fc6d"
+        },
+        {
+          "rel_path": "supp/41467_2024_45044_MOESM2_ESM.pdf",
+          "size_bytes": 1794391,
+          "sha256": "a024873e9a428dc8a74af87a98debef333e623c26442ef7b9c5d9f4e56dca780"
+        },
+        {
+          "rel_path": "supp/41467_2024_45044_MOESM3_ESM.pdf",
+          "size_bytes": 3463531,
+          "sha256": "799ecff842ed592db2d535856153b250cbef89bf79681a011732b90de19975e1"
+        },
+        {
+          "rel_path": "supp/PMC10821893.1.pdf",
+          "size_bytes": 8306555,
+          "sha256": "5d928c931e1fd845388003375047f17b53c4cbc12fde9b615c1b0d1cd5b8f3cc"
+        },
+        {
+          "rel_path": "supp/PMC10821893.1.json",
+          "size_bytes": 2026,
+          "sha256": "091d596aab4a422f7da917167092f9dc20681679a64a49f6fbfa1f049099ad56"
+        },
+        {
+          "rel_path": "supp/PMC10821893.1.txt",
+          "size_bytes": 78293,
+          "sha256": "031b945ed9702deb9ae3a2ece59b08dac9a0b019c80782c58055a04de49a7080"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "clean_oa_negative_control",
+      "ground_truth_label": "negative_clean_oa_control",
+      "target_modalities": [
+        "image_forensics",
+        "vector_spectra",
+        "text_citation",
+        "excel_stats"
+      ],
+      "rationale": "Clean, non-retracted recent Open-Access peer-reviewed article (Nature Communications / PLOS ONE) used to measure false-positive rate (FPR) across image, vector, Excel, and citation modules.",
+      "paper_id": "PMC10039041",
+      "doi": "10.1038/s41467-023-37403-1",
+      "pmcid": "PMC10039041",
+      "pmid": "36964142",
+      "title": "Single test-based diagnosis of multiple cancer types using Exosome-SERS-AI for early stage cancers",
+      "journal": "Nature Communications",
+      "year": 2023,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC10039041",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 10,
+        "pdf_embedded_images": 7,
+        "pdf_vector_drawings": 2745,
+        "has_xml": true,
+        "xlsx_files": [
+          {
+            "filename": "41467_2023_37403_MOESM4_ESM.xlsx",
+            "size_bytes": 2169725,
+            "sha256": "6e2ad95c664edd67bca72ff7c8c82590e2695c275772bda9ef2ba61fa02335b4",
+            "sheets": [
+              "Fig2_Western blots",
+              "Fig2_TEM images",
+              "Fig2_SERS signal",
+              "Fig3_Score value_train",
+              "Fig3_Score value_test",
+              "Fig3_ROC curve",
+              "Fig3_ROC curve by type",
+              "Fig3_PRC curve",
+              "Fig4_Box plot",
+              "Fig4_ROC curve by type",
+              "Fig4_ROC curve_early stage",
+              "Fig5_Confusion matrix",
+              "T1_Diagnostic performance",
+              "T2_TOO performance",
+              "FigS1_Western blots",
+              "FigS3_R6g SERS effect",
+              "FigS3_SEM image",
+              "FIgS4_SERS data difference",
+              "FigS7_Algorithm comparison",
+              "FigS5_AUC by training number",
+              "FigS9_TOO Loss and accuracy",
+              "FigS12_Confusion matrix"
+            ]
+          }
+        ],
+        "supp_files_count": 6,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 4660,
+          "sha256": "244184004fa196ff3b9517d453f4410b7260a56ec213c32f142d917f4a1b4f7a"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 2248613,
+          "sha256": "94429ca3e23ce2065d5465a88309edf424af0045b505d8936fe96d6441f4bd83"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 99943,
+          "sha256": "8f64431ab9d9bc41accbf2c7989c77e348d70b1da7b0a218d711feb76383ab56"
+        },
+        {
+          "rel_path": "supp/41467_2023_37403_MOESM4_ESM.xlsx",
+          "size_bytes": 2169725,
+          "sha256": "6e2ad95c664edd67bca72ff7c8c82590e2695c275772bda9ef2ba61fa02335b4"
+        },
+        {
+          "rel_path": "supp/41467_2023_37403_MOESM1_ESM.pdf",
+          "size_bytes": 2067061,
+          "sha256": "dc5ed5a6ef0950a45518afc683609cba92ec0f3377ce84533100497fb931fbc7"
+        },
+        {
+          "rel_path": "supp/41467_2023_37403_MOESM2_ESM.pdf",
+          "size_bytes": 1668406,
+          "sha256": "55f67371f3cf3366a816b9f6afd698cbf4ae126039b143e9bbbd2a917889de58"
+        },
+        {
+          "rel_path": "supp/41467_2023_37403_MOESM3_ESM.pdf",
+          "size_bytes": 2741377,
+          "sha256": "40832e2e9ebc63d601a8db8438603db82a76a4c1ec234da377158b672e84a847"
+        },
+        {
+          "rel_path": "supp/PMC10039041.1.json",
+          "size_bytes": 1712,
+          "sha256": "88ccbbdb46f49c99600672e05110f0a1b6edf6da548a9897fd83db29e889dde0"
+        },
+        {
+          "rel_path": "supp/PMC10039041.1.txt",
+          "size_bytes": 51124,
+          "sha256": "01ca6ce012b547a3f83edae455e34260fba0b7c8839f67e81de340d2dd66f811"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "clean_oa_negative_control",
+      "ground_truth_label": "negative_clean_oa_control",
+      "target_modalities": [
+        "image_forensics",
+        "vector_spectra",
+        "text_citation",
+        "excel_stats"
+      ],
+      "rationale": "Clean, non-retracted recent Open-Access peer-reviewed article (Nature Communications / PLOS ONE) used to measure false-positive rate (FPR) across image, vector, Excel, and citation modules.",
+      "paper_id": "PMC10281978",
+      "doi": "10.1038/s41467-023-39401-9",
+      "pmcid": "PMC10281978",
+      "pmid": "37339981",
+      "title": "SLC7A11 expression level dictates differential responses to oxidative stress in cancer cells",
+      "journal": "Nature Communications",
+      "year": 2023,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC10281978",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 15,
+        "pdf_embedded_images": 7,
+        "pdf_vector_drawings": 5410,
+        "has_xml": true,
+        "xlsx_files": [
+          {
+            "filename": "41467_2023_39401_MOESM4_ESM.xlsx",
+            "size_bytes": 748906,
+            "sha256": "b1523d625f8ec08ac27732f2dfa085a91ecbb5589ccefbc350ffc10775910fff",
+            "sheets": [
+              "Figure 1",
+              "Figure 2",
+              "Figure 3",
+              "Figure 4",
+              "Figure 5",
+              "Supplementary Fig.1",
+              "Supplementary Fig.2",
+              "Supplementary Fig.3",
+              "Supplementary Fig.4",
+              "Supplementary Fig.5",
+              "Supplementary Fig.6"
+            ]
+          }
+        ],
+        "supp_files_count": 6,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [
+          "GSE111842",
+          "GSE75367",
+          "GSE86978"
+        ],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 8423,
+          "sha256": "2203316a62de8fbcdaad444e7ded4aef16439c49540fa0af5919d4abb3826991"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 1938681,
+          "sha256": "6c9a128e70580bc4a16b2bfc523ca6f34594733369d323ef8c443a3b170939a3"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 139810,
+          "sha256": "d78efc1c636322cd4c544c52f89df47d38d2050b0881c0f6a0fcc5a8601fc89a"
+        },
+        {
+          "rel_path": "supp/41467_2023_39401_MOESM4_ESM.xlsx",
+          "size_bytes": 748906,
+          "sha256": "b1523d625f8ec08ac27732f2dfa085a91ecbb5589ccefbc350ffc10775910fff"
+        },
+        {
+          "rel_path": "supp/41467_2023_39401_MOESM1_ESM.pdf",
+          "size_bytes": 2718240,
+          "sha256": "239945d19cc06937db92e609da9fe310e72c7d95274e9bcc5bdb9d7d8d74d995"
+        },
+        {
+          "rel_path": "supp/41467_2023_39401_MOESM2_ESM.pdf",
+          "size_bytes": 4566915,
+          "sha256": "00376adf0392f59574fc4856943d937116d64b5807cda6bd54f20be066fceb1f"
+        },
+        {
+          "rel_path": "supp/41467_2023_39401_MOESM3_ESM.pdf",
+          "size_bytes": 1170270,
+          "sha256": "f00a2a537358865ab75470f8392d11803c70425d495a02a31e6472111d12a5a1"
+        },
+        {
+          "rel_path": "supp/PMC10281978.1.json",
+          "size_bytes": 1812,
+          "sha256": "58f197e04e2fd2a7cf2cc2cf9e47d36bb83911c734ff8d062b44ce2e1b2ee673"
+        },
+        {
+          "rel_path": "supp/PMC10281978.1.txt",
+          "size_bytes": 80650,
+          "sha256": "ecf8c99c81320e0a75f2d2b7dfc5b1e938c87bb1811b23cd0bc4fc5f9424e618"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "seq_reagent_benchmark",
+      "ground_truth_label": "positive_retracted_primer_or_iclac",
+      "target_modalities": [
+        "seq_reagent",
+        "text_citation"
+      ],
+      "rationale": "Open-Access article verified to contain 0 nucleotide primer candidates and ICLAC cell lines ['SMMC-7721'] for real-paper Seek & Blastn and ICLAC integration testing.",
+      "paper_id": "PMC3012077",
+      "doi": "10.1371/journal.pone.0014460",
+      "pmcid": "PMC3012077",
+      "pmid": "21206745",
+      "title": "Identification of Histone Deacetylase 3 as a Biomarker for Tumor Recurrence Following Liver Transplantation in HBV-Associated Hepatocellular Carcinoma",
+      "journal": "PLoS ONE",
+      "year": 2010,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3012077",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0220822",
+          "10.1371/journal.pone.0220822"
+        ],
+        "retraction_notice_excerpt": ".enableSingleRequest(); googletag.enableServices(); }); dataLayer = [{ 'mobileSite': 'false', 'desktopSite': 'true' }]; Retraction: Identification of Histone Deacetylase 3 as a Biomarker for Tumor Recurrence Following Liver Transplantation in HBV-Associated Hepatocellular Carcinoma | PLOS One (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().get",
+        "retraction_notice_title": "Retraction: Identification of Histone Deacetylase 3 as a Biomarker for Tumor Recurrence Following Liver Transplantation in HBV-Associated Hepatocellular Carcinoma"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 9,
+        "pdf_embedded_images": 23,
+        "pdf_vector_drawings": 419,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": [
+          "SMMC-7721"
+        ]
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 6930,
+          "sha256": "6c0291ac690daba6ab8f5177b7c9a63546830240eccf85c53ee377adc86e095f"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 1096485,
+          "sha256": "4cdf9ae12a511614e7950741b182bf598771b02a1f234f94d59b7a9d58dd6543"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 81991,
+          "sha256": "82a344b101877761d9a9037d31dfe827e2437090f75f71f1a480a25e23622b68"
+        },
+        {
+          "rel_path": "supp/PMC3012077.1.json",
+          "size_bytes": 686,
+          "sha256": "28b87eee9c4aa3c27bdfcbda1e9b190961d943f13f04a787d6566b5cff4074fa"
+        },
+        {
+          "rel_path": "supp/PMC3012077.1.txt",
+          "size_bytes": 37511,
+          "sha256": "f8a65322b72afa48fa1d9853bb56816da54484f155936473ba0514d0a2151101"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "seq_reagent_benchmark",
+      "ground_truth_label": "positive_retracted_primer_or_iclac",
+      "target_modalities": [
+        "seq_reagent",
+        "text_citation"
+      ],
+      "rationale": "Open-Access article verified to contain 2 nucleotide primer candidates and ICLAC cell lines [] for real-paper Seek & Blastn and ICLAC integration testing.",
+      "paper_id": "PMC4280173",
+      "doi": "10.1371/journal.pone.0115577",
+      "pmcid": "PMC4280173",
+      "pmid": "25549355",
+      "title": "RETRACTED: miR-150-5p Inhibits Hepatoma Cell Migration and Invasion by Targeting MMP14",
+      "journal": "PLoS ONE",
+      "year": 2014,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC4280173",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0338550",
+          "10.1371/journal.pone.0338550"
+        ],
+        "retraction_notice_excerpt": "retraction\">"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 12,
+        "pdf_embedded_images": 30,
+        "pdf_vector_drawings": 103,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 2,
+        "extracted_geo_sra_accessions": [
+          "GSE54751"
+        ],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 8950,
+          "sha256": "a711d706adef00009dbd04cc1ec0eaaab2f59ff792e21b7dea0ac16d0ee18011"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 3140960,
+          "sha256": "d993648f57621a15ad70f64d645cad4b59edbe9b6a4160c7282790158c01ed18"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 63771,
+          "sha256": "fe1bd9bf7ce892ac1a532b9b9965bbf9bf57abdce01c963274bc4c4e5d143cd8"
+        },
+        {
+          "rel_path": "supp/PMC4280173.1.json",
+          "size_bytes": 623,
+          "sha256": "30368a75a48c2ea4150e1b2f18c89b79d641ba1de730b7d75eadb02e5c89c353"
+        },
+        {
+          "rel_path": "supp/PMC4280173.1.txt",
+          "size_bytes": 28531,
+          "sha256": "86a82e885020e0dabf00f452ea82fee1ccf4ef237bff8732de4a9fa93b4996b7"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "omics_geo_sra_benchmark",
+      "ground_truth_label": "integration_omics_geo_sra_accessions",
+      "target_modalities": [
+        "omics_forensics"
+      ],
+      "rationale": "Open-Access RNA-seq/omics article verified to reference real GEO/SRA accessions ['GSE181294'] for end-to-end accession verification and FASTQ sourmash/header forensics testing.",
+      "paper_id": "PMC13862242",
+      "doi": "10.1371/journal.pone.0364511",
+      "pmcid": "PMC13862242",
+      "pmid": "43171409",
+      "title": "ARHGEF12 promotes prostate cancer progression in association with PI3K-AKT signaling pathway",
+      "journal": "PLoS ONE",
+      "year": 2026,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC13862242",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 18,
+        "pdf_embedded_images": 7,
+        "pdf_vector_drawings": 323,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [
+          "GSE181294"
+        ],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 3449,
+          "sha256": "e502a846aaac9adbaead255b18376f74f977fbba954b813365b6809fbf2c7fd1"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 3383806,
+          "sha256": "278d68764ecfc18519799c2428e0568b1e8994e30a454f816586df6f25f54445"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 105125,
+          "sha256": "46264ed50ee0e3fd97c94a351c067dbdcbb294517ac81aa44c5ebc02932629ec"
+        },
+        {
+          "rel_path": "supp/PMC13862242.1.json",
+          "size_bytes": 1928,
+          "sha256": "cb72857b4600486c28fdb6a807abe42ab79780c6f0bcb7f0719f636c01d8a2a1"
+        },
+        {
+          "rel_path": "supp/PMC13862242.1.txt",
+          "size_bytes": 60258,
+          "sha256": "b58a9b11efe3422403f4d75e9712b24471b3d7309877aeac3aaf481bf5f4e689"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "omics_geo_sra_benchmark",
+      "ground_truth_label": "integration_omics_geo_sra_accessions",
+      "target_modalities": [
+        "omics_forensics"
+      ],
+      "rationale": "Open-Access RNA-seq/omics article verified to reference real GEO/SRA accessions ['GSE109186', 'GSE93372'] for end-to-end accession verification and FASTQ sourmash/header forensics testing.",
+      "paper_id": "PMC13862268",
+      "doi": "10.1371/journal.pone.0364447",
+      "pmcid": "PMC13862268",
+      "pmid": "43171404",
+      "title": "JUND depletion promotes fetal hemoglobin expression and modulates the KLF1–BCL11A axis in β0-thalassemia/HbE erythroid cells",
+      "journal": "PLoS ONE",
+      "year": 2026,
+      "is_retracted": false,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC13862268",
+      "retraction_evidence": null,
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 16,
+        "pdf_embedded_images": 6,
+        "pdf_vector_drawings": 343,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 0,
+        "extracted_primer_candidates": 1,
+        "extracted_geo_sra_accessions": [
+          "GSE109186",
+          "GSE93372"
+        ],
+        "mentioned_iclac_lines": [
+          "KB"
+        ]
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 6220,
+          "sha256": "75837f04f27a47ad222d1630a90824cded1c66d996e3a0e4cd79c04d5ed8c3fc"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 1673463,
+          "sha256": "7fbb6d11d72c71fe77f5f47116ddd77390fc58231172398aef6c4de9d2d525ad"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 130270,
+          "sha256": "6e175b9f9f441d5d51cf50238848a258e33d2d42066d8d86e472e1f474c0bc24"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "vector_spectra_retracted_positive",
+      "ground_truth_label": "positive_retracted_spectra_or_materials",
+      "target_modalities": [
+        "vector_spectra",
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access materials/spectra article with 502 extractable PDF vector drawing paths (XRD/FTIR/Raman curves) for Phase 3 vector forensics.",
+      "paper_id": "PMC7428194",
+      "doi": "10.1371/journal.pone.0237567",
+      "pmcid": "PMC7428194",
+      "pmid": "32797097",
+      "title": "RETRACTED: Biogenic green synthesis of MgO nanoparticles using Saussurea costus biomasses for a comprehensive detection of their antimicrobial, cytotoxicity against MCF-7 breast cancer cells and photocatalysis potentials",
+      "journal": "PLoS ONE",
+      "year": 2020,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC7428194",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1371/journal.pone.0351977",
+          "10.1371/journal.pone.0351977"
+        ],
+        "retraction_notice_excerpt": "retraction\">"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 23,
+        "pdf_embedded_images": 36,
+        "pdf_vector_drawings": 502,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 5598,
+          "sha256": "b7219be02904a2a684336ff0e470494f8ab056353f13894b73828228a3dede1f"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 5106709,
+          "sha256": "57ae2771c91741de82f437547b66b1b2340e186312beae657609377864ba59a2"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 143508,
+          "sha256": "127f64d5ae41387371ea235a201de418c37135a318523f99c9a0c019e8ff9d0a"
+        },
+        {
+          "rel_path": "supp/PMC7428194.1.json",
+          "size_bytes": 758,
+          "sha256": "3ec4489f74d682c5ce781325061a981c11a35ccfe73b81f7b0d73457f2227f6d"
+        },
+        {
+          "rel_path": "supp/PMC7428194.1.txt",
+          "size_bytes": 64803,
+          "sha256": "2df98b46656ed8b86a276e323011e82e9a3acb6b232d4c4698158bd68d8eb87c"
+        }
+      ]
+    },
+    {
+      "benchmark_group": "vector_spectra_retracted_positive",
+      "ground_truth_label": "positive_retracted_spectra_or_materials",
+      "target_modalities": [
+        "vector_spectra",
+        "image_forensics",
+        "text_citation"
+      ],
+      "rationale": "Publicly retracted Open-Access materials/spectra article with 3876 extractable PDF vector drawing paths (XRD/FTIR/Raman curves) for Phase 3 vector forensics.",
+      "paper_id": "PMC6775101",
+      "doi": "10.1038/s41598-019-50780-2",
+      "pmcid": "PMC6775101",
+      "pmid": "31578464",
+      "title": "RETRACTED ARTICLE: Facile Synthesis of Mesoporous α-Fe2O3@g-C3N4-NCs for Efficient Bifunctional Electro-catalytic Activity (OER/ORR)",
+      "journal": "Scientific Reports",
+      "year": 2019,
+      "is_retracted": true,
+      "r2_paper_dir": "/home/auditor/10T3/paper_audit/benchmarks/papers/PMC6775101",
+      "retraction_evidence": {
+        "openalex_is_retracted": true,
+        "retraction_notice_dois": [
+          "10.1038/s41598-025-18789-y"
+        ],
+        "retraction_notice_excerpt": "Retraction Note: Facile Synthesis of Mesoporous α-Fe2O3@g-C3N4-NCs for Efficient Bifunctional Electro-catalytic Activity (OER/ORR) | Scientific Reports window.dataLayer = [{\"content\":{\"category\":{\"legacy\":{\"webtrendsPrimaryArticleType\":\"amendments",
+        "retraction_notice_title": "Retraction Note: Facile Synthesis of Mesoporous α-Fe2O3@g-C3N4-NCs for Efficient Bifunctional Electro-catalytic Activity (OER/ORR)"
+      },
+      "content_verification": {
+        "has_pdf": true,
+        "pdf_pages": 10,
+        "pdf_embedded_images": 3,
+        "pdf_vector_drawings": 3876,
+        "has_xml": true,
+        "xlsx_files": [],
+        "supp_files_count": 2,
+        "extracted_primer_candidates": 0,
+        "extracted_geo_sra_accessions": [],
+        "mentioned_iclac_lines": []
+      },
+      "files": [
+        {
+          "rel_path": "metadata.json",
+          "size_bytes": 4344,
+          "sha256": "5cf6a6db7208a5d9fa3d04b9946552f433707c898055756b9616de1c8edf15bb"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "size_bytes": 2704825,
+          "sha256": "52b9f2b402afdc6b172251846ba8f9148b6d5ca5fceeba41c0bbf06b5beef930"
+        },
+        {
+          "rel_path": "paper.xml",
+          "size_bytes": 121867,
+          "sha256": "c538edeac18b2821261d5bd985e3c56ddc284e03262e04fc922090633b84e651"
+        },
+        {
+          "rel_path": "supp/PMC6775101.1.json",
+          "size_bytes": 662,
+          "sha256": "fedfca36bcb993c7a1997524410cf1f86348d21b457f6051e665908f0d0b387f"
+        },
+        {
+          "rel_path": "supp/PMC6775101.1.txt",
+          "size_bytes": 53231,
+          "sha256": "760ad359092e1b5f1426a1fc6a58a2cdc1b370f10a0972ee55c537188666d5a8"
+        }
+      ]
+    }
+  ]
+}

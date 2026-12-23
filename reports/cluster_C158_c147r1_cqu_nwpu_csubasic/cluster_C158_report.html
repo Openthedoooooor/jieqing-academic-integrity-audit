@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cluster C158 Audit Report</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1280px;margin:24px auto;padding:0 18px;color:#1f2937;background:#f8fafc;}
+h1,h2{color:#0f172a;} .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;} .kpi{background:#f1f5f9;border-radius:8px;padding:10px 14px;min-width:150px;}
+.kpi b{display:block;font-size:20px;color:#0f172a;} table{border-collapse:collapse;width:100%;font-size:13px;}
+th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left;vertical-align:top;} th{background:#e2e8f0;}
+.l2{background:#fef3c7;color:#92400e;font-weight:700;text-align:center;} code{font-size:12px;background:#f1f5f9;padding:1px 4px;border-radius:4px;}
+</style></head><body>
+<h1>Cluster C158 Audit Report</h1>
+<p>Ring-1 Escalation (SDFMU <b>Zhiming Lu*</b> + SHU <b>Qingxun Hu*</b>) &amp; 3 Unaudited 985 University Ring-3 Baselines (<b>CQU</b>, <b>NWPU</b>, <b>CSU Basic</b> excl. Xiangya). Zero-overlap verified: <code>doi_overlap = 0</code>, <code>pmid_overlap = 0</code>.</p>
+<div class="card kpis">
+  <div class="kpi"><span>Total Papers</span><b>94</b></div>
+  <div class="kpi"><span>Full-Text XMLs</span><b>90</b></div>
+  <div class="kpi"><span>Excel Papers / Workbooks</span><b>20 / 32</b></div>
+  <div class="kpi"><span>Verified L1 / L2</span><b>0 / 1</b></div>
+  <div class="kpi"><span>Clean Rate (All)</span><b>98.94%</b></div>
+</div>
+<div class="card"><h2>Per-Hub Exact Denominators</h2>
+<table><thead><tr><th>Hub ID</th><th>Stratum</th><th>Papers</th><th>XML</th><th>Excel Papers</th><th>Workbooks</th><th>Triaged</th><th>L1</th><th>L2</th><th>Clean % (All)</th><th>Clean % (Excel)</th></tr></thead>
+<tbody><tr><td><code>C158_A1_SDFMU_ZhimingLu</code></td><td>Ring1_C147_H01_SDFMU</td><td>30</td><td>29</td><td>0</td><td>0</td><td>1</td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td><td>N/A</td></tr>
+<tr><td><code>C158_A2_SHU_QingxunHu</code></td><td>Ring1_C132_H03_SHU</td><td>10</td><td>10</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td><td><b>1</b></td><td>90.0%</td><td>0.0%</td></tr>
+<tr><td><code>C158_B1_CQU_Ring3</code></td><td>Ring3_Baseline_CQU</td><td>20</td><td>17</td><td>6</td><td>13</td><td>3</td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td><td>100.0%</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>Ring3_Baseline_NWPU</td><td>20</td><td>20</td><td>9</td><td>13</td><td>6</td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td><td>100.0%</td></tr>
+<tr><td><code>C158_B3_CSUBasic_Ring3</code></td><td>Ring3_Baseline_CSU_Basic</td><td>14</td><td>14</td><td>4</td><td>5</td><td>1</td><td><b>0</b></td><td><b>0</b></td><td>100.0%</td><td>100.0%</td></tr></tbody></table></div>
+<div class="card"><h2>Verified New Hits</h2>
+<table><thead><tr><th>Hit ID</th><th>Tier</th><th>PMID / PMCID</th><th>DOI</th><th>Journal (Year)</th><th>PI</th><th>Verified Evidence</th></tr></thead>
+<tbody><tr><td><code>C158-H01</code></td><td class='l2'>L2</td><td>41184229 / PMC12583496</td><td><code>10.1038/s41467-025-64652-z</code></td><td>Nature Communications (2025)</td><td>Qingxun Hu*</td><td>Zero-formula within-column single-cell duplication in negative-control biosensor panel Figure s2l of unretracted Nature Communications 2025 (Ring-1 escalation of Qingxun Hu*, C132 Nat Metab 2026 +0.04329 L1): 7/8 consecutive 6-decimal floats in Col C (Cyto-cpYFP+Control, n=98) repeat verbatim later in the same column — C44:C48 == C70:C74 (0.791328, 0.695395, 0.646680, 0.547085, 0.546703) and C50:C51 == C75:C76 (0.472044, 0.454060; C49 skipped; P&lt;1e-35), while Cols A (n=104), B (n=108), and D (n=101) have 0 duplicates. Conservatively graded L2 (not L1) because it occurs inside a single negative-control panel (cpYFP) and does NOT flip significance (Welch t ALL p=0.5988 -&gt; DEDUP p=0.3516; mean 0.4938 -&gt; 0.4862 vs Col D 0.5033).</td></tr></tbody></table></div>
+<div class="card"><h2>Honest Exonerations (Zero-FP Raw-Evidence Gate)</h2>
+<table><thead><tr><th>Hub</th><th>PMCID</th><th>Journal</th><th>Auto Flag</th><th>Verdict</th></tr></thead>
+<tbody><tr><td><code>C158_A1_SDFMU_ZhimingLu</code></td><td>PMC12188080</td><td>J Alzheimers Dis Rep (2025)</td><td><code>fraction_pct_mismatch (XML)</code></td><td>CLEAN — Table regex fused row label &#x27;2&#x27; onto &#x27;60 / 989 (6.1%)&#x27;; true arithmetic is 60/989 = 6.07% = 6.1% (11+49=60).</td></tr>
+<tr><td><code>C158_B1_CQU_Ring3</code></td><td>PMC13083892</td><td>Scientific Reports (2026)</td><td><code>SEEDED_STREAM_AFFINE</code></td><td>CLEAN — Constant step d=8 [0,8,16,24,32,40] is a benign X-axis grid.</td></tr>
+<tr><td><code>C158_B1_CQU_Ring3</code></td><td>PMC13253848</td><td>Nature Communications (2026)</td><td><code>ANY_POSITION_MIDPOINT</code></td><td>CLEAN — Low-precision 1–2 dp discrete values (AS14=0.3, AS15=0.45, AS16=0.6) in fig S10 summary block.</td></tr>
+<tr><td><code>C158_B1_CQU_Ring3</code></td><td>PMC13470405</td><td>Nature Communications (2026)</td><td><code>SEEDED_STREAM_AFFINE</code></td><td>CLEAN — ImageJ line-profile Distance (µm) X-axes across sheets 4o/4p/8b/s11a.</td></tr>
+<tr><td><code>C158_B1_CQU_Ring3</code></td><td>PMC13260807</td><td>Nature Communications (2026)</td><td><code>TIMEOUT-SHIFT / TIMEOUT-CLONE</code></td><td>CLEAN — Stacked offset plotting curves (+6.2/+12.9 for different foot lifting heights in Fig. 5k) and 8-bit quantized ramp X-axis (9.96094=255/256*10).</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC13544226</td><td>Science Advances (2026)</td><td><code>ICLAC_TABLE1_UNDISCLOSED (WISH)</code></td><td>CLEAN — Acronym collision: &#x27;WISH&#x27; = &#x27;Whole-mount in situ hybridization&#x27;, NOT HeLa-contaminated WISH cell line (ICLAC-00172).</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC13243650</td><td>Nature Communications (2026)</td><td><code>AFFINE_1D_SYNTHESIS</code></td><td>CLEAN — Column A (EV concentration: 1e10–5e12) serial-dilution axis; Subtype 1/2/3 recovery rates in B:J are completely distinct.</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC12913717</td><td>Nature Communications (2026)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN — Identical Time (ns) X-axis in Fig. 2b (560 nm vs 602 nm).</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC13500718</td><td>Nature Communications (2026)</td><td><code>AFFINE_1D_SYNTHESIS / ANY_POSITION_MIDPOINT</code></td><td>CLEAN — Pressure and Cycle X-axes in Fig. 4a / Supp Fig. 8.</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC13493991</td><td>Nature Communications (2026)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN — Identical Wavelength (nm) X-axis between Fig. 2f and Fig. 4d.</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC11928484</td><td>Nature Communications (2025)</td><td><code>CONST_OFFSET_SHIFT / AFFINE_1D_SYNTHESIS</code></td><td>CLEAN — XRD 2θ(deg) X-axis (Fig. 1d) and Theoretical H2 vs O2 2:1 water-splitting stoichiometry (y=0.5x, Fig. 4h).</td></tr>
+<tr><td><code>C158_B2_NWPU_Ring3</code></td><td>PMC11950193</td><td>Nature Communications (2025)</td><td><code>TIMEOUT-CLONE (15.7 MB)</code></td><td>CLEAN — Sensor baseline quantization near 0 (~1e-6 floor noise) and fitted vs raw curve overlay (Fig. 5c).</td></tr>
+<tr><td><code>C158_B3_CSUBasic_Ring3</code></td><td>PMC11439031</td><td>Communications Biology (2024)</td><td><code>EXACT_CLONE_BLOCK</code></td><td>CLEAN — Shared TCGA-STAD cohort MAPK_SIGNALING_PATHWAY X-axis across Fig. 4f (vs IFNG) and Fig. 4g (vs FOXP3).</td></tr>
+<tr><td><code>C158_B3_CSUBasic_Ring3</code></td><td>PMC11747120</td><td>Communications Biology (2025)</td><td><code>TIMEOUT-CLONE (Fig9)</code></td><td>CLEAN — Relative-abundance compositional data (zeros / small-integer k/N microbial/ecological counts).</td></tr></tbody></table></div>
+</body></html>

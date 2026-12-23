@@ -1,0 +1,137 @@
+{
+  "agent_id": "RT-30",
+  "audit_target": "Pillar 2 Macro / Retraction Watch Ledger, audit_statistics_master.csv, need_institutional_pdf_master.csv, and stale dashboard artifacts",
+  "audit_date_utc": "2026-12-21T05:16:00Z",
+  "checks": [
+    {
+      "check_id": "RT30-01",
+      "file": "ledger/macro_analysis/china_institution_profiles.csv",
+      "dimension": "Institution Name Fragmentation & Double-Counting",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "severity": "MEDIUM",
+      "finding": "87 canonical Chinese institutions show 0 exact normalized spelling collisions and exact internal arithmetic (hospital + main_campus == total for 87/87 rows; share% exact within 0.02%). However, institution_tier_comparison.csv uses Full-Count multi-affiliation summing: across the 9 non-sensitivity tiers, biomed_records_2015_2026 sums to 23,813 vs actual unique China Biomed 2015-2026 = 16,529 (+44.1% double-counting inflation), and bio1526_elite_journal_count sums to 856 vs 502 unique (+70.5% inflation). Overlapping university/hospital/CAS collaborations are counted in multiple rows without a prominent warning in macro_integrity_trends_report.md Section 2.",
+      "evidence": {
+        "canonical_inst_rows": 87,
+        "normalized_name_collisions": 0,
+        "internal_hospital_plus_main_mismatches": 0,
+        "full_count_9tier_biomed_sum": 23813,
+        "actual_unique_china_biomed_2015_2026": 16529,
+        "full_count_inflation_pct": 44.07,
+        "full_count_9tier_elite_sum": 856,
+        "actual_unique_elite_2015_2026": 502,
+        "elite_full_count_inflation_pct": 70.52,
+        "hindawi_cross_tagged_in_other_univ_main_top5": [
+          "Journal of Healthcare Engineering (249)",
+          "Computational and Mathematical Methods in Medicine (149)",
+          "Computational Intelligence and Neuroscience (140)"
+        ]
+      }
+    },
+    {
+      "check_id": "RT30-02",
+      "file": "ledger/macro_analysis/retraction_lag_stats.csv",
+      "dimension": "Right-Censoring Bias & Survival Adjustment",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "severity": "HIGH",
+      "finding": "No Kaplan-Meier or right-censoring survival adjustment is performed anywhere in Pillar 2. Grouping by Original Publication Era mechanically truncates 2021-2026 lags (e.g., China Biomed Elite Flagship drops from 6.799 yr / 64.63% >=5yr in 2010-2015 to 1.273 yr / 1.27% >=5yr in 2021-2026). The CSV properly appends '(Note: 2021-2026 right-censored)' and the MD report acknowledges right-censoring in Section 5, so it does NOT blatantly claim retractions 'got faster' overall—instead, for mainstream non-Hindawi/IEEE journals by Retraction Era, median lag actually rose (0.868 yr -> 1.385 yr -> 2.947 yr). However, a subtle window mismatch exists: MD/JSON report Elite Flagship median lag = 3.37 yr (n=502, 2015-2026; p75=5.87, p90=9.70), while retraction_lag_stats.csv 2021-2026 By Retraction Era reports 3.476 yr (n=374; p75=5.604, p90=8.434).",
+      "evidence": {
+        "has_kaplan_meier_survival_model": false,
+        "elite_orig_pub_2010_2015_median_yr": 6.799,
+        "elite_orig_pub_2010_2015_pct_ge5yr": 64.63,
+        "elite_orig_pub_2021_2026_median_yr": 1.273,
+        "elite_orig_pub_2021_2026_pct_ge5yr": 1.27,
+        "mainstream_excl_hindawi_by_ret_2010_2015_median_yr": 0.868,
+        "mainstream_excl_hindawi_by_ret_2016_2020_median_yr": 1.385,
+        "mainstream_excl_hindawi_by_ret_2021_2026_median_yr": 2.947,
+        "md_json_elite_2015_2026_median_yr": 3.37,
+        "csv_elite_ret_2021_2026_median_yr": 3.476,
+        "window_mismatch_note": "2015-2026 (n=502) vs 2021-2026 (n=374)"
+      }
+    },
+    {
+      "check_id": "RT30-03",
+      "file": "ledger/macro_analysis/china_yearly_trends.csv",
+      "dimension": "Denominator Validity (Raw Counts vs Rates)",
+      "verdict": "DEMOTE_TO_L2",
+      "severity": "HIGH",
+      "finding": "china_yearly_trends.csv contains ZERO publication-volume denominator columns (no PubMed, OpenAlex, or global total papers per year; no retraction rate per 10,000 published papers). All percentage columns measure China's share of GLOBAL RETRACTIONS, not China's retraction rate per published paper. Prose claims such as the 10-year climb from 177 (2012) to 4,409 (2022) confound genuine misconduct growth with China's booming biomedical publication volume and the Hindawi mass-purge wave. Also 2005-2026 sums exclude 987 global / 31 China / 16 China-biomed pre-2005 or undated records vs macro_summary global_totals.",
+      "evidence": {
+        "denominator_columns_present": [],
+        "pre_2005_or_nodate_global_excluded": 987,
+        "pre_2005_or_nodate_china_excluded": 31,
+        "pre_2005_or_nodate_china_biomed_excluded": 16,
+        "shock_2010_2011_china_all": 8331,
+        "shock_2010_2011_ieee_hindawi_share_pct": 96.71,
+        "shock_2023_china_all": 10780,
+        "shock_2023_hindawi_ieee_share_pct": 80.05
+      }
+    },
+    {
+      "check_id": "RT30-04",
+      "file": "ledger/macro_analysis/method_evolution_yearly.csv",
+      "dimension": "Multi-Label Non-Exclusivity Check",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "severity": "LOW",
+      "finding": "In China Biomed (All) 2021-2026 (total=13,955 records), the 5 forensic modality counts sum to 31,038 (2.22 labels per paper). The CSV properly provides both prevalence (*_prev_pct) and normalized share (*_norm_share_pct), which is methodologically transparent, though prose summaries mix prevalence figures that sum >100%.",
+      "evidence": {
+        "china_biomed_2021_2026_total": 13955,
+        "sum_5_modality_counts": 31038,
+        "avg_labels_per_paper": 2.22
+      }
+    },
+    {
+      "check_id": "RT30-05",
+      "file": "ledger/audit_statistics_master.csv & ledger/master_dashboard/dashboard_snapshot.json",
+      "dimension": "Staleness & Cross-Ledger Drift",
+      "verdict": "DEMOTE_TO_L2",
+      "severity": "CRITICAL",
+      "finding": "Severe 5-day staleness and numeric drift inside ledger/. audit_statistics_master.csv (170 rows, dated 2026-12-15 to 2026-12-16) and master_dashboard/dashboard_snapshot.json (dated 2026-12-16T02:42:07Z) completely predate the 2026-12-21 live_interim_synthesis_metrics.json (179 clusters) and ADV-1..18 red-team purges. Dashboard claims live_findings_total=1,925 (L1=1,327, L2=521, L3=77); naive CSV sum across 170 rows gives L1=1,462 / L2=650 / FP=1,330,604; whereas live_interim_synthesis_metrics.json (2026-12-21T04:46:22Z) reports raw=3,220, dedup unique unretracted L1=1,539, L2-only=1,083, pure omics compliance separated=198, and redteam purged=72. Meanwhile redteam_master_verdicts_summary.json reports 927 individually red-teamed DOIs (657 PRIORITY, 187 QUALIFIED, 23 CORRECTED/EOC, 60 RETRACT_CLAIM_FP). Leaving stale 2026-12-16 dashboards/CSVs unlabeled next to 2026-12-21 outputs creates major version confusion.",
+      "evidence": {
+        "audit_statistics_master_date_range": "2026-12-15 to 2026-12-16",
+        "audit_statistics_master_rows": 170,
+        "audit_statistics_master_naive_l1_sum": 1462,
+        "audit_statistics_master_naive_l2_sum": 650,
+        "dashboard_snapshot_utc": "2026-12-16T02:42:07Z",
+        "dashboard_l1": 1327,
+        "dashboard_l2": 521,
+        "dashboard_l3": 77,
+        "live_synthesis_utc": "2026-12-21T04:46:22.388671+00:00",
+        "live_synthesis_unique_unretracted_l1": 1539,
+        "live_synthesis_unique_l2_only": 1083,
+        "live_synthesis_pure_omics_separated": 198,
+        "live_synthesis_redteam_purged": 72,
+        "live_synthesis_completed_clusters": 179,
+        "redteam_master_verdicts_total_dois": 927,
+        "v3_html_mentions_927": 3
+      }
+    },
+    {
+      "check_id": "RT30-06",
+      "file": "ledger/macro_analysis/need_institutional_pdf_master.csv",
+      "dimension": "PII, Hygiene, Deduplication & OA Contamination",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "severity": "HIGH",
+      "finding": "Hygiene and PII are CLEAN: 29,008 rows (7,879,069 bytes), 0 corrupt rows, 0 duplicate DOIs, 0 duplicate PMIDs, 0 email addresses, 0 Chinese mobile numbers, 0 Chinese ID-card numbers (only 2 rows have both DOI and PMID empty). However, MAJOR OA POLLUTION: 10,854 of 29,008 rows (37.4%) have a non-empty PMCID, and the top journals in this 'need institutional PDF' queue include Gold OA journals Nature Communications (419), Advanced Science (327), Cell Reports (287), and Scientific Reports (169). This wastes institutional library/ILL capacity on freely accessible OA papers.",
+      "evidence": {
+        "rows": 29008,
+        "size_bytes": 7879069,
+        "corrupt_rows": 0,
+        "duplicate_dois": 0,
+        "duplicate_pmids": 0,
+        "empty_both_doi_and_pmid": 2,
+        "pii_email_hits": 0,
+        "pii_cn_mobile_hits": 0,
+        "pii_cn_idcard_hits": 0,
+        "non_empty_pmcid_count": 10854,
+        "non_empty_pmcid_pct": 37.42,
+        "priority_counts": {"P0": 1759, "P1": 6345, "P2": 20904},
+        "gold_oa_journals_in_top12": {
+          "Nature Communications": 419,
+          "Advanced Science": 327,
+          "Cell Reports": 287,
+          "Scientific reports": 169
+        }
+      }
+    }
+  ]
+}

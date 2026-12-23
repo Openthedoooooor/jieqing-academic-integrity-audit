@@ -1,0 +1,39 @@
+{
+  "agent_id": "RT-19",
+  "audit_date": "2026-12-21",
+  "total_bugs_found": 10,
+  "by_severity": {
+    "CRITICAL": 2,
+    "HIGH": 4,
+    "MEDIUM": 4
+  },
+  "key_metrics_verified": {
+    "master_csv_total_rows": 1539,
+    "master_csv_empty_evidence_brief": 464,
+    "empty_brief_present_in_adv18": 0,
+    "empty_brief_with_verdict_by_doi_reason": 443,
+    "evidence_brief_backfills_total": 381,
+    "adv18_hygiene_table_rows": 766,
+    "clusters_total_in_matrix": 179,
+    "clusters_with_seed_core_audited_n_zero": 151,
+    "clusters_with_l1_gt_0_and_denom_zero": 122,
+    "clusters_with_ring3_audited_n_zero": 170,
+    "omics_mod_stats_l1_unpurged_in_pm_pairs": 208,
+    "pure_omics_csv_rows": 198,
+    "purge_doi_set_union": 72,
+    "purge_three_dict_sum": 73,
+    "overlap_fp_and_non_mainland": ["10.3389/fimmu.2024.1476479"],
+    "union_find_dup_pmcids_in_master": 0,
+    "union_find_dup_pmids_in_master": 0,
+    "union_find_weird_dois_in_master": 0,
+    "retracted_fp_count_vs_verdict_count": [62, 60],
+    "already_corrected_count_vs_verdict_count": [61, 23]
+  },
+  "top_critical_findings": [
+    "151/179 clusters in live_interim_synthesis_report.md print broken X/0 (0.0%) denominators (122 with L1 > 0).",
+    "Omics Repository Lockouts still shows 208 L1 in live_interim_synthesis_report.md because 198 pure-omics rows were never removed from pm_pairs.",
+    "464/1,539 rows have empty evidence_brief because build_live_meta_analysis.py omits summary_zh_or_en/summary_en/evidence_zh and ADV-18 only covered 766 DOIs (contradicting v3's '100% API locked' claim).",
+    "build_grand_trends_report_v3.py hardcodes all 3 SVG chart datasets and double-counts 10.3389/fimmu.2024.1476479 in '62 + 3 + 8 = 73' vs KPI '-72'.",
+    "quick_ooxml_triage.py treats shared-formula child cells as zero-formula hardcoded values (FP-1 generator)."
+  ]
+}

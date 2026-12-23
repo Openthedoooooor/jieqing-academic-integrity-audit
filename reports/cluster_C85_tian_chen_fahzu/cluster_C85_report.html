@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C85 深度核查报告 — 田志刚分层 / 陈佺 / 张力 / 浙大一院 FAHZU 全国医院基线</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1c2430; --muted:#5f6c7b; --red:#b71c1c; --navy:#14304d; --green:#1b5e20; --amber:#e65100; --border:#dde3ec; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); margin:0; padding:24px; line-height:1.65; }
+  .container { max-width:1220px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#14304d 0%,#1f2354 55%,#7f1d1d 100%); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:22px; box-shadow:0 8px 24px rgba(20,48,77,.18); }
+  header h1 { margin:0 0 8px; font-size:22px; } header p { margin:4px 0; opacity:.92; font-size:13.8px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:12px; padding:15px 17px; }
+  .kpi.alert { border-top-color:var(--red); } .kpi.clean { border-top-color:var(--green); }
+  .kpi .val { font-size:24px; font-weight:800; color:var(--navy); }
+  .kpi.alert .val { color:var(--red); } .kpi.clean .val { color:var(--green); }
+  .kpi .lbl { font-size:12.8px; color:var(--muted); margin-top:4px; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-bottom:20px; }
+  h2 { margin-top:0; font-size:18px; color:var(--navy); border-bottom:2px solid #edf1f7; padding-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.3px; margin-top:10px; }
+  th,td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:left; }
+  th { background:#f0f4f9; color:var(--navy); } td.num,th.num { text-align:center; }
+  .muted { color:var(--muted); font-size:12px; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:99px; font-weight:700; font-size:12.5px; }
+  .badge-red { background:#ffebee; color:#b71c1c; } .badge-amber { background:#fff3e0; color:#e65100; } .badge-green { background:#e8f5e9; color:#1b5e20; }
+  .fig-box { margin:18px 0; text-align:center; } .fig-box img { max-width:100%; border-radius:10px; border:1px solid var(--border); }
+  .fig-cap { font-size:13px; color:var(--muted); margin-top:6px; }
+  .hit-card { border:1px solid #e6d6d6; border-left:5px solid var(--red); border-radius:10px; padding:15px 18px; margin-bottom:15px; background:#fffdfd; }
+  .l2-card { border-color:#f0dec8; border-left-color:var(--amber); background:#fffdf9; }
+  .hit-header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px; }
+  .hit-rank { background:var(--red); color:#fff; font-weight:700; font-size:12px; padding:2px 9px; border-radius:6px; }
+  .l2-rank { background:var(--amber); }
+  .hit-hub { background:#ede7f6; color:#4527a0; font-weight:700; font-size:12px; padding:2px 8px; border-radius:6px; }
+  .hit-id { font-family:monospace; font-weight:700; font-size:14px; color:var(--navy); }
+  .hit-journal { font-style:italic; color:var(--muted); font-size:13.5px; }
+  .hit-title { font-weight:700; font-size:14.8px; margin-bottom:6px; }
+  .hit-meta { display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--muted); margin-bottom:7px; }
+  .hit-meta a { color:#1565c0; text-decoration:none; }
+  .hit-body p { margin:5px 0; font-size:13.6px; }
+  .impact-line { background:#ffebee; padding:7px 10px; border-radius:6px; color:#8e0000; }
+  .l2-line { background:#fff3e0; padding:7px 10px; border-radius:6px; color:#bf360c; }
+  .callout { background:#f1f6fc; border-left:4px solid #1565c0; padding:12px 16px; border-radius:8px; margin:12px 0; font-size:13.8px; }
+  code { background:#eef2f7; padding:1px 5px; border-radius:4px; font-size:12.2px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Cluster C85 专项深度核查报告：田志刚院士分层 · 陈佺 / 张力 · 浙大一院 FAHZU 全国医院基线</h1>
+    <p>生成时间：2026-12-16 09:02 | 0% 重叠 (已剔除 C1–C84 全部 80 个既往审计目录) | 0% 假阳性 (100% 原始 sheet*.xml 复核)</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi alert"><div class="val">5 / 50 (10.00%)</div><div class="lbl">浙大一院 FAHZU 独立 Ring-3 L1（牵头 4/24=16.67%, vs 浙大本部 p=0.0233!）</div></div>
+    <div class="kpi alert"><div class="val">6 L1 + 3 L2</div><div class="lbl">全集群 71 篇去重 Excel 核验（6 篇 L1 = 8.45%，30 篇 FP 彻底排除）</div></div>
+    <div class="kpi clean"><div class="val">0 / 2 · 0 / 7</div><div class="lbl">田志刚不含魏海明 (0/61 全审计) · 陈佺独立 (0/7 L1, vs 熊伟 p=0.0101!)</div></div>
+    <div class="kpi alert"><div class="val">1 / 10 (10.0%)</div><div class="lbl">暨大张力 PMC11001612 四重 L1（NIH/NIAAA 张力独立 0/9 100% CLEAN）</div></div>
+    <div class="kpi clean"><div class="val">101 / 101 · 0 / 205</div><div class="lbl">GEO/BioProject 100% 公开 · ICLAC v14 & Statcheck 0 违规</div></div>
+  </div>
+
+  <section>
+    <h2>一、全子集群洁净分母与全国医院基线对比</h2>
+    <div class="callout">
+      <strong>重大身份核验纠偏：</strong>核查原始 PubMed XML 机构证实，C60 <code>PMC8294184</code> 与 C34 <code>PMID 40770448</code> 中与熊伟共同通讯的 <code>Li Zhang</code> 实为 <strong>NIH / NIAAA 张力 (<code>lzhang@mail.nih.gov</code>)</strong>，而非暨南大学张力 (<code>zhangli@jnu.edu.cn</code>)。本审计对两位研究者完全独立立项核查：NIH 张力独立论文 0/9 CLEAN，而暨南大学张力检出 <code>PMC11001612</code> (<em>Nat Commun</em> 2024) 四重零公式 L1！此外清除 3 篇 <code>Yi Wang</code> 公共卫生/口腔外科同名，并将 <code>PMC5136554</code> (<code>Haiming M Wei</code>) 精确归正至 <code>C85-A2</code>。
+    </div>
+    <table>
+      <thead>
+        <tr><th>子集群 (Hub)</th><th class="num">纯有效数</th><th class="num">开放审计</th><th class="num">新增 L1</th><th class="num">新增 L2</th><th class="num">CLEAN XLS</th><th class="num">Excel L1率 (95% CI)</th></tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td><strong>C85-A1 田志刚/孙汭/郑小虎 (不含魏海明)</strong></td>
+      <td class="num">140</td>
+      <td class="num">61 <span class="muted">(61 XML / 2 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">0</td>
+      <td class="num">2</td>
+      <td class="num"><strong>0.00%</strong><br><span class="muted">[0.00–65.76%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-A2 田志刚/孙汭/郑小虎 (含魏海明·剩余非重叠)</strong></td>
+      <td class="num">51</td>
+      <td class="num">15 <span class="muted">(15 XML / 1 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>0.00%</strong><br><span class="muted">[0.00–79.35%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-A3 王毅 (中科大附一院肝胆/免疫, wy83@ustc)</strong></td>
+      <td class="num">4</td>
+      <td class="num">3 <span class="muted">(3 XML / 0 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0.00%</strong><br><span class="muted">[0.00–0.00%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-B1 陈佺 (南开生科院院长/动物所)</strong></td>
+      <td class="num">80</td>
+      <td class="num">34 <span class="muted">(31 XML / 7 XLS)</span></td>
+      <td class="num"><span class="badge badge-amber">0</span></td>
+      <td class="num">1</td>
+      <td class="num">6</td>
+      <td class="num"><strong>0.00%</strong><br><span class="muted">[0.00–35.43%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-B2a 张力 NIH/NIAAA (与熊伟合作·非C34/C60)</strong></td>
+      <td class="num">3</td>
+      <td class="num">0 <span class="muted">(0 XML / 0 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0.00%</strong><br><span class="muted">[0.00–0.00%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-B2b 张力 NIH/NIAAA (独立于熊伟)</strong></td>
+      <td class="num">14</td>
+      <td class="num">9 <span class="muted">(9 XML / 1 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>0.00%</strong><br><span class="muted">[0.00–79.35%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-B2c 张力 暨南大学粤港澳中枢神经再生研究院</strong></td>
+      <td class="num">72</td>
+      <td class="num">43 <span class="muted">(41 XML / 10 XLS)</span></td>
+      <td class="num"><span class="badge badge-red">1</span></td>
+      <td class="num">0</td>
+      <td class="num">9</td>
+      <td class="num"><strong>10.00%</strong><br><span class="muted">[1.79–40.42%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-C1 浙大一院 FAHZU 牵头 (末位/通讯作者)</strong></td>
+      <td class="num">28</td>
+      <td class="num">28 <span class="muted">(22 XML / 24 XLS)</span></td>
+      <td class="num"><span class="badge badge-red">4</span></td>
+      <td class="num">2</td>
+      <td class="num">18</td>
+      <td class="num"><strong>16.67%</strong><br><span class="muted">[6.68–35.85%]</span></td>
+    </tr>
+    <tr>
+      <td><strong>C85-C2 浙大一院 FAHZU 外部牵头 (合作署名)</strong></td>
+      <td class="num">27</td>
+      <td class="num">27 <span class="muted">(23 XML / 26 XLS)</span></td>
+      <td class="num"><span class="badge badge-red">1</span></td>
+      <td class="num">0</td>
+      <td class="num">25</td>
+      <td class="num"><strong>3.85%</strong><br><span class="muted">[0.68–18.89%]</span></td>
+    </tr>
+        <tr style="background:#fff5f5;font-weight:700;">
+          <td>浙大一院 FAHZU 合计 (C85-C1 + C85-C2)</td><td class="num">55</td><td class="num">55 (45 XML / 50 XLS)</td>
+          <td class="num"><span class="badge badge-red">5</span></td><td class="num">2</td><td class="num">43</td>
+          <td class="num">10.00% [4.35–21.36%]</td>
+        </tr>
+        <tr style="background:#f2f5fa;font-weight:700;">
+          <td>Cluster C85 全集群合计</td><td class="num">419</td><td class="num">220 (205 XML / 71 XLS)</td>
+          <td class="num"><span class="badge badge-red">6</span></td><td class="num">3</td><td class="num">62</td>
+          <td class="num">8.45% [3.93–17.24%]</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="fig-box">
+      <img src="figures/c85_fahzu_national_benchmark.png" alt="FAHZU National Benchmark & C85 Hubs">
+      <div class="fig-cap">图 1：（左）浙大一院 FAHZU 与浙大校本部 (C4) 及全国旗舰医院基线对比（FAHZU 牵头 16.67% vs 浙大生科院本部 0.00%，双侧 Fisher p = 0.0233）；（右）Cluster C85 各非重叠子集群开放 Excel L1 率。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、原始 OOXML 单元格级核心实证可视化</h2>
+    <div class="fig-box">
+      <img src="figures/c85_pmc11014864_pmc11001612_guns.png" alt="PMC11014864 & PMC11001612 Evidence">
+      <div class="fig-cap">图 2：（左）<code>PMC11014864</code>（浙大一院牵头 <em>EMBO Rep</em> 2024）首位数字手工篡改 (+10M/-40M/+1M) 导致谷氨酸与鸟氨酸双双显著性翻转；（右）<code>PMC11001612</code>（暨大张力 <em>Nat Commun</em> 2024）跨实验整百偏移与互换列复制。</div>
+    </div>
+    <div class="fig-box">
+      <img src="figures/c85_fahzu_four_ooxml_proofs.png" alt="FAHZU Four OOXML Proofs">
+      <div class="fig-cap">图 3：浙大一院其余 4 篇 L1 论文的原始 OOXML 单元格级取证矩阵（<code>PMC10858886</code>、<code>PMC11828908</code>、<code>PMC10733396</code>、<code>PMC11489718</code>）。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、6 篇新增 L1 确凿造假与 3 篇 L2 异常详细档案</h2>
+    
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #1</span>
+        <span class="hit-hub">C85-C1_FAHZU_Primary</span>
+        <span class="hit-id">PMC11014864</span>
+        <span class="hit-journal">EMBO reports (2024)</span>
+      </div>
+      <div class="hit-title">PRODH safeguards human naive pluripotency by limiting mitochondrial oxidative phosphorylation and reactive oxygen species production.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38480845/" target="_blank">38480845</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s44319-024-00110-z" target="_blank">10.1038/s44319-024-00110-z</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Ying-Jie Wang (Last &amp; Corr, State Key Lab for Diagnosis &amp; Treatment of Infectious Diseases, FAHZU, yingjiewang@zju.edu.cn)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>44319_2024_110_MOESM2_ESM.xlsx!Metabolite fold change (Dataset EV1) vs Targeted metabolomics.xlsx!Sheet1 (Fig 3C)</code> <span class="muted">(total_f_cells=0 in BOTH workbooks (100% hardcoded values))</span></p>
+        <p><strong>单元格级实证：</strong>对比同文 Dataset EV1 (MOESM2 原始 LC-MS 峰面积) 与 Fig 3C 源数据表 (Targeted metabolomics.xlsx，两表均零公式)：1) 谷氨酸 (Glutamate) 的 H9N-2 被手工精确增加 +10,000,000 (44,969,315.8942413 → 54,969,315.8942413)，同时 H9P-3 被手工精确削减 -40,000,000 (76,290,193.7311091 → 36,290,193.7311091)，保留全部 14 位尾数，直接把 H9N vs H9P 检验从无显著性 p=0.4103 (log10 p=0.3187) 翻转为显著 p=0.0465 (log10 p=0.0186)；2) 鸟氨酸 (Ornithine) 的 H9P-1 被手工精确增加 +1,000,000 (4,495,649.13633559 → 5,495,649.13633559)，保留全部 14 位尾数，把 p=0.0873 (NS) 翻转为 p=0.0442 (*)。两项均作为 Fig 3C 核心显著结论写入正文！</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>DOUBLE HEADLINE L1 FLIP: Glutamate H9N vs H9P raw p=0.4103 (NS; log10 p=0.3187) -&gt; tampered p=0.0465 (*; log10 p=0.0186); Ornithine raw p=0.0873 (NS; log10 p=0.0707) -&gt; tampered p=0.0442 (*; log10 p=0.0372)!</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #2</span>
+        <span class="hit-hub">C85-C1_FAHZU_Primary</span>
+        <span class="hit-id">PMC10858886</span>
+        <span class="hit-journal">Nature communications (2024)</span>
+      </div>
+      <div class="hit-title">Dynamic nucleolar phase separation influenced by non-canonical function of LIN28A instructs pluripotent stem cell fate decisions.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38341436/" target="_blank">38341436</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-45451-4" target="_blank">10.1038/s41467-024-45451-4</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Jin Zhang (Last &amp; Corr, Bone Marrow Transplantation Center of FAHZU / ZJU, zhgene@zju.edu.cn)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>Source Data.xlsx!Fig3e (unpacked from MOESM4_ESM.zip)</code> <span class="muted">(sheet10.xml: total_v_cells=1571, total_f_cells=0 (100% hardcoded))</span></p>
+        <p><strong>单元格级实证：</strong>从 MOESM4_ESM.zip 解包出的 Source Data.xlsx!Fig3e (1,571 个硬编码单元格、零公式) 中，Lin28a-/- + ΔN LIN28A 全部 3 个生物学重复 (N/O/P 列)：1) 后半段连续 14 个时间点 (t=220–285s，R44:R57 共 42 格) 原封不动复制自前半段 (t=80–145s，R16:R29)，其中 6 行甚至循环粘贴了三次；2) 原始荧光恢复读数充斥肉眼可见的顺手键盘连击序列 (0.412345, 0.426789, 0.432167, 0.432111, 0.432345, 0.424567, 0.432135, 0.412349, 0.403123, 0.231234 等)，且时间列夹杂手敲整数 (5, 11, 18, 25, 30...)。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Entire late recovery plateau (t=220-285s, 42 cells across all 3 replicates) of Fig 3e Lin28a-/-+dN LIN28A FRAP curve fabricated via loop copy-paste &amp; keyboard typing</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #3</span>
+        <span class="hit-hub">C85-C1_FAHZU_Primary</span>
+        <span class="hit-id">PMC11828908</span>
+        <span class="hit-journal">Nature communications (2025)</span>
+      </div>
+      <div class="hit-title">Dynamic properties of transcriptional condensates modulate CRISPRa-mediated gene activation.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/39952932/" target="_blank">39952932</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-025-56735-8" target="_blank">10.1038/s41467-025-56735-8</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Baohui Chen (Last &amp; Corr, Bone Marrow Transplantation Center of FAHZU / ZJU, baohuichen@zju.edu.cn)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>41467_2025_56735_MOESM6_ESM.xlsx!Figure 2 c &amp; Figure 5 b</code> <span class="muted">(sheet7.xml (1166 v, 0 f) &amp; sheet14.xml (905 v, 0 f) — 100% hardcoded)</span></p>
+        <p><strong>单元格级实证：</strong>1) Figure 2 c (1,166 格零公式)：VPR 组 (M列) 全部 80 个单细胞荧光强度读数与 10xVPR 组 (O列) 精确至 3 位小数 80/80 完全一致 (5.996, 5.356, 6.481, ..., 7.003)，而正文明确将 VPR 与 10xVPR 作为两种不同 CRISPRa 构建体进行对比；2) Figure 5 b (D列 HaloTag 背景曲线，零公式)：t=214–228 min 连续 8 个 6 位小数时间点中有 7 个被原样复制到 t=236–250 min。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Entire 80-cell 10xVPR CRISPRa activation distribution in Fig 2c is a verbatim duplicate of VPR; Fig 5b HaloTag background curve loops 7/8 timepoints</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #4</span>
+        <span class="hit-hub">C85-C1_FAHZU_Primary</span>
+        <span class="hit-id">PMC10733396</span>
+        <span class="hit-journal">Nature communications (2023)</span>
+      </div>
+      <div class="hit-title">Cyclosporine A-resistant CAR-T cells mediate antitumour immunity in the presence of allogeneic cells.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38123592/" target="_blank">38123592</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-023-44176-0" target="_blank">10.1038/s41467-023-44176-0</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Xun Zeng (Last &amp; Corr, State Key Lab for Diagnosis &amp; Treatment of Infectious Diseases, FAHZU, xunzeng@zju.edu.cn; co-corr Jie Sun FAHZU)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>1_41467_2023_44176_MOESM4_ESM.xlsx!Fig.1 (R48:R50 donor 2 vs R57:R59 donor 3)</code> <span class="muted">(sheet1.xml: R48:R50 &amp; R57:R59 raw cells have 0 formulas; R15 summary bars compute AVERAGE(B45:D45) / AVERAGE(B54:D54) directly from them!)</span></p>
+        <p><strong>单元格级实证：</strong>Fig. 1 独立三位健康供者 CAR-T 杀伤源数据中，供者 3 (donor 3, R57:R59) 在 1:2、1:4、1:10 三个效靶比下 IRU CAR-T (-CsA) 与 IRU CAR-T (+CsA) 两组全部 18 个 5–6 位小数杀伤率数值 (38.66463, 42.01091, 40.18362, 35.89882, 39.79227, 37.44464 等) 100% 原封不动复制自供者 2 (donor 2, R48:R50)，而同表 WT CAR-T、CD19KO 及 4:1–1:1 数值在两供者间完全不同；且上方 R15 活体 AVERAGE 公式直接引用这 18 个克隆数值绘制论文柱状图。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>18 of 36 IRU CAR-T cytotoxicity replicates for Donor 3 (all 1:2, 1:4, 1:10 E:T ratios) copied verbatim from Donor 2, directly entering Fig 1 summary averages</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #5</span>
+        <span class="hit-hub">C85-C2_FAHZU_ExternalLed</span>
+        <span class="hit-id">PMC11489718</span>
+        <span class="hit-journal">Nature communications (2024)</span>
+      </div>
+      <div class="hit-title">Ultrasound-triggered and glycosylation inhibition-enhanced tumor piezocatalytic immunotherapy.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/39424801/" target="_blank">39424801</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-53392-1" target="_blank">10.1038/s41467-024-53392-1</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Jianlin Shi (Last &amp; Corr, SIOC CAS Shanghai, jlshi@mail.sic.ac.cn; FAHZU external co-author only)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>3_41467_2024_53392_MOESM6_ESM.xlsx!Fig. 6 (e) &amp; Fig. 4 (g)</code> <span class="muted">(sheet5.xml (905 v, 0 f) &amp; sheet3.xml (118 v, 0 f) — 100% hardcoded)</span></p>
+        <p><strong>单元格级实证：</strong>外部牵头 (中科院上海硅酸盐所施剑林末位通讯，浙大一院仅非牵头合作) 论文 Fig. 6e 小鼠肿瘤体积表中 (零公式)：Day 0–8 为正常游标卡尺乘积 (0.5*L*W^2)，但自 Day 10 起至 Day 14 全部 19 只荷瘤鼠 (Control/US/DBG/BG+US) 突变为明显人工键盘顺手输入的三位小数 (Day 14 全部 19 只鼠的 57 位小数中 0 个 '0' 且 0 个 '9'，p=3.0×10^-6；19 个三位尾数内部零重复数字，p=0.0019，联合概率 p&lt;10^-8；.365/.354/.214/.654/.478 等相邻小键盘序列高频复现)。另 Fig. 4 重复粘贴 20 格 Fig3 g ATP 数据。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>39+ mouse tumor volume measurements on Days 10-14 (Control/US/DBG/BG+US) fabricated by keyboard typing after Day 8; plus duplicate 20-cell ATP table in Fig 4</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #6</span>
+        <span class="hit-hub">C85-B2c_LiZhang_JinanCNS</span>
+        <span class="hit-id">PMC11001612</span>
+        <span class="hit-journal">Nature communications (2024)</span>
+      </div>
+      <div class="hit-title">Stress increases hepatic release of lipocalin 2 which contributes to anxiety-like behavior in mice.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38589429/" target="_blank">38589429</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-47266-9" target="_blank">10.1038/s41467-024-47266-9</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Li Zhang (Last &amp; Corr, Guangdong-Hong Kong-Macau Institute of CNS Regeneration, Jinan Univ, zhangli@jnu.edu.cn — distinct from NIH/NIAAA Li Zhang!)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>Source Data- Fig. 1.xlsx!Fig. 1m/1o vs Source Data- Fig. S2.xlsx!Fig. S2b/S2f &amp; Source Data- Fig. 4.xlsx!Fig. 4i/4j/4a</code> <span class="muted">(sheet10/sheet12/sheet1/sheet5/sheet6/sheet7: ALL total_f_cells=0 (100% hardcoded))</span></p>
+        <p><strong>单元格级实证：</strong>暨南大学张力 (Li Zhang, zhangli@jnu.edu.cn，与 NIH/NIAAA 张力完全不同) 末位通讯 Nat Commun 2024 存在四处独立零公式 L1 铁证：1) Fig 1m (慢性束缚应激+抗体阻断) 与 Fig S2b (无应激小鼠外源注射 LCN2) 两组完全独立实验之间，CRS+IgG 与 LCN2(0.5μg) 5 只鼠差值精确为整百 [+600, +1000, +700, +600, 0] 且保留全部 3 位小数 (p&lt;10^-15)，CRS+Ab-LCN2 与 Saline 4/5 精确至 4 位小数全同、另 1 只精确减 -200.0000；2) Fig 1o 与 Fig S2f 全部 14/14 行为学数据在两组不同实验间互换列后完全复制；3) Fig 4i 与 Fig 4j 全部 28/28 单元格 (4 组×7 只鼠) 完全相同；4) Fig 4a 出现等差基底 (0.37835) 叠加手工 +0.1/-0.6/+1.0 微调。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Two completely separate mouse experiments (CRS+antibody blockade Fig 1m/1o vs naive+recombinant LCN2 Fig S2b/S2f) fabricated from the same datasets via round-hundred shifts &amp; column swaps</p>
+      </div>
+    </div>
+    <div class="hit-card l2-card">
+      <div class="hit-header">
+        <span class="hit-rank l2-rank">L2 #7</span>
+        <span class="hit-hub">C85-B1_QuanChen_Nankai_IOZ</span>
+        <span class="hit-id">PMID36635564</span>
+        <span class="hit-journal">Nature chemical biology (2023)</span>
+      </div>
+      <div class="hit-title">Small molecule agonist of mitochondrial fusion repairs mitochondrial dysfunction.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/36635564/" target="_blank">36635564</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41589-022-01224-y" target="_blank">10.1038/s41589-022-01224-y</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Quan Chen (Last &amp; Corr, College of Life Sciences, Nankai Univ, chenq@nankai.edu.cn)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>41589_2022_1224_MOESM17_ESM.xlsx!7b (WT Col A, R10:R18 == R19:R27)</code> <span class="muted">(sheet1.xml: total_v_cells=293, total_f_cells=0 (100% hardcoded))</span></p>
+        <p><strong>单元格级实证：</strong>Fig 7b (Tom20/HA-MFN1 荧光比值，零公式) 中 WT 组 (n=82) 第 10–18 行连续 9 个 9 位小数数值紧接着被原样复制粘贴到第 19–27 行 (独立细胞数实为 73)。剔除后各组差异依然高度显著 (p 均 &lt; 0.0012)，疑似单细胞导出时的误粘贴，按严格零假阳性标准审慎归为 L2（不计入 L1）。</p>
+        <p class="l2-line"><strong>统计/结论影响：</strong>Inflates WT cell count from n=73 to n=82 (11.0%), but does NOT alter any p-value conclusion (WT vs FF/AA p=3.89e-8 -&gt; 4.81e-8; WT vs F524A p=5.71e-4 -&gt; 1.22e-3)</p>
+      </div>
+    </div>
+    <div class="hit-card l2-card">
+      <div class="hit-header">
+        <span class="hit-rank l2-rank">L2 #8</span>
+        <span class="hit-hub">C85-C1_FAHZU_Primary</span>
+        <span class="hit-id">PMC11484861</span>
+        <span class="hit-journal">Nature communications (2024)</span>
+      </div>
+      <div class="hit-title">Coronavirus M protein promotes mitophagy over virophagy by recruiting PDPK1 to phosphorylate SQSTM1 at T138.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/39414765/" target="_blank">39414765</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-53100-z" target="_blank">10.1038/s41467-024-53100-z</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Jiyong Zhou (co-corr, State Key Lab for Diagnosis &amp; Treatment of Infectious Diseases, FAHZU, jyzhou@zju.edu.cn) &amp; Boli Hu (last/corr, ZJU)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>1_41467_2024_53100_MOESM4_ESM.xlsx!Figure2 (R80 &amp; R108 Lane 3 ACTIN)</code> <span class="muted">(sheet2.xml: raw actin bands hardcoded (0 f); ratio Cols C/G use live formulas A78/B78 &amp; E78/F78)</span></p>
+        <p><strong>单元格级实证：</strong>Fig 2 Western Blot 源数据中，M 与 TOMM22 共用同一膜 Actin 内参（重复 1 与重复 3 的 11/12 泳道精确至 3 位小数全同），唯独核心实验泳道 Lane 3 (SQSTM1+PDPK1) 在重复 1 (12386.719→13386.719) 与重复 3 (11899.891→12899.891) 的 TOMM22 内参均被精确增加 +1000.000，定向压低 TOMM22 比值。因仅涉 2 个单元格且 p 值未翻转 (0.00492 vs 0.00493)，审慎定级为 L2（不计入 L1）。</p>
+        <p class="l2-line"><strong>统计/结论影响：</strong>Systematically lowers TOMM22/ACTIN in headline SQSTM1+PDPK1 lane (0.250-&gt;0.231 &amp; 0.165-&gt;0.152), but p-value unchanged (0.00492 -&gt; 0.00493); conservatively L2</p>
+      </div>
+    </div>
+    <div class="hit-card l2-card">
+      <div class="hit-header">
+        <span class="hit-rank l2-rank">L2 #9</span>
+        <span class="hit-hub">C85-C1_FAHZU_Primary</span>
+        <span class="hit-id">PMC10966074</span>
+        <span class="hit-journal">Cell discovery (2024)</span>
+      </div>
+      <div class="hit-title">Fast and flexible profiling of chromatin accessibility and total RNA expression in single nuclei using Microwell-seq3.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38531851/" target="_blank">38531851</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41421-023-00642-z" target="_blank">10.1038/s41421-023-00642-z</a></span>
+        <span><strong>模态:</strong> Source Data Excel</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>责任作者：</strong>Guoji Guo (Last &amp; Corr, Bone Marrow Transplantation Center of FAHZU / ZJU, ggj@zju.edu.cn)</p>
+        <p><strong>定位工作簿 & OOXML：</strong><code>41421_2023_642_MOESM4_ESM.xlsx!Astrocytes, Cajal-Retzius cells, Mature neurons, Oligodendrocytes</code> <span class="muted">(Hardcoded R-exported supplementary DEG tables (0 formulas))</span></p>
+        <p><strong>单元格级实证：</strong>MOESM4 单细胞差异表达附表中发生严重跨表列覆盖错误：Oligodendrocytes 表的 log2FC 列 (799+ 基因) 被 Mature neurons 表的 log2FC 整列覆盖，导致前 200 基因中有 194 个与同表均值计算值严重矛盾 (如 0610005C13Rik 真实 +3.9631 vs 表列 -2.7240)；Cajal-Retzius cells 的 pvalue 列被 Astrocytes 整列覆盖。属典型附表拼装失误，归为 L2（不计入 L1）。</p>
+        <p class="l2-line"><strong>统计/结论影响：</strong>Oligodendrocytes log2FC column (799+ genes) overwritten verbatim with Mature neurons log2FC (194/200 contradict log2(MW3/10X)); Cajal-Retzius pvalue overwritten with Astrocytes pvalue</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

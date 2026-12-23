@@ -1,0 +1,98 @@
+{
+  "wave": "M14_pdf_vector_turbo_w2",
+  "date": "2026-12-20",
+  "compute_server": "R1 (<REMOTE_HOST>, ~/audit_M14_pdf_vector_w2/, max 8 threads)",
+  "engine": "PyMuPDF (fitz) Check A (Form XObject MD5) + Check B1 (exact/recolored polyline, len>=20, max_err<2e-4) + Check B2 (arc-length resampled K=32 direct/mirror_x/mirror_y, r>=0.9999, max_err<0.008)",
+  "exclusion_set": {
+    "dois": 11863,
+    "pmids": 1271,
+    "pmcids": 4059,
+    "sources": [
+      "live_unique_l1_papers_master.csv",
+      "audit.science findings_all_dedup.csv",
+      "reports/* verified & summary files",
+      "M3 742 PDFs",
+      "M5 255 PDFs"
+    ],
+    "doi_overlap": 0,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "arm1_ring1_huang_hedrich": {
+    "seed_excluded": {
+      "pmcid": "PMC13731645",
+      "doi": "10.1038/s41467-026-78361-8"
+    },
+    "non_seed_oa_papers_found": 41,
+    "cn_dual_affiliated": 24,
+    "de_intl_quarantined": 17,
+    "pdfs_downloaded_and_scanned": 27,
+    "pdf_scan_errors": 0,
+    "vector_rich_pdfs": 20,
+    "total_pages": 436,
+    "complex_curves": 89,
+    "xobj_forms": 314,
+    "pdf_candidates_check_a": 0,
+    "pdf_candidates_check_b1": 2,
+    "pdf_candidates_check_b2": 0,
+    "pdf_candidates_visually_inspected": 2,
+    "pdf_fp_rejected": 2,
+    "pdf_rejected_details": [
+      "PMC12375004 (CN_DUAL, Nat Commun 2025, Rainer Hedrich middle author 3/5): benign protein cartoon & 3D ribbon panel clipping boxes",
+      "PMC9434158 (DE_ONLY quarantined, Plant Physiol 2022, Rainer Hedrich middle author 9/10): benign Venus flytrap cartoon icon reused in figure & legend"
+    ],
+    "excel_workbooks_scanned_incl_zips": 25,
+    "excel_automated_anomalies": 1,
+    "excel_fp_rejected": 1,
+    "excel_rejected_details": [
+      "PMC11424491 (CN_DUAL, Nature 2024, Extended Data Fig. 7): repeated Time (h) axis columns (0..24h)"
+    ],
+    "verified_l1": 0,
+    "verified_l2": 0,
+    "clean_rate_pct": 100.0
+  },
+  "arm2_turbo_cn": {
+    "manifest_targeted": 1670,
+    "downloaded_ok": 1669,
+    "download_failed": 1,
+    "scanned_ok": 1669,
+    "scan_errors": 0,
+    "scan_elapsed_sec": 146.6,
+    "vector_rich_pdfs": 1019,
+    "vector_rich_pct": 61.05,
+    "total_pages": 28777,
+    "total_complex_curves": 15390,
+    "total_xobj_forms": 20470,
+    "papers_check_a": 0,
+    "papers_check_b1": 62,
+    "papers_check_b2": 35,
+    "papers_any_cand": 84,
+    "visual_inspected_candidates": 84,
+    "visual_fp_rejected": 84,
+    "fp_elimination_rate_pct": 100.0,
+    "verified_l1": 0,
+    "verified_l2": 0,
+    "clean_papers": 1669,
+    "clean_rate_pct": 100.0,
+    "notable_true_positive_benign_replots_caught": [
+      "PMC8080826 (Sci Reports 2021, 10.1038/s41598-021-88503-1): Fig. 9a vs Fig. 10b \u2014 exact vector copies (n=69, err=2.18e-5) BOTH explicitly labeled SA-CMC@PDMA-2 in caption (disclosed shared reference, REJECTED as FP)",
+      "PMC13590596 (Nat Commun 2026): CheckB2 direct caught 250-vertex climate time series S_TP recolored black->blue across p.5 vs p.6 (err=4.7e-5, disclosed same variable)",
+      "PMC13350956 (Commun Biol 2026): CheckB2 mirror_y caught complementary co-culture curves (delta_lysA + delta_argH = 1.0, mathematically exact mirror)",
+      "PMC13518953 (Nat Commun 2026, 10.1038/s41467-026-76011-7): CheckB1 caught identical GAM co-fluctuation splines in Fig. 2c vs 2d recolored by partial R^2 vs 2nd derivative (disclosed in caption)",
+      "PMC13582942 (Nat Commun 2026): CheckB1 caught identical purified compound 15 LC-QTOF-MS/MS reference peak plotted in adjacent enzyme panels",
+      "PMC8502293 (JHO 2021): CheckB2 caught shared gray T-cell isotype control histogram across 12E7 vs 3B2/TA8 flow cytometry panels (n=258, err=3.48e-4)",
+      "PMC13642305 (Nat Commun 2026): CheckB1 caught shared black DNA GT benchmark step curve across method comparisons",
+      "PMC13527135 (Nat Commun 2026): CheckB2 caught HPLC elution peaks of distinct ADT enzymes at shared retention times"
+    ]
+  },
+  "combined_m3_plus_m14_pdf_vector_cn": {
+    "total_cn_dual_pdfs_scanned": 2271,
+    "total_vector_rich_pdfs": 1404,
+    "verified_l1": 1,
+    "verified_l1_paper": "PMC13731645 (10.1038/s41467-026-78361-8, Nat Commun 2026)",
+    "l1_rate_all_pdfs_pct": 0.044,
+    "l1_rate_vector_rich_pct": 0.0712
+  },
+  "verified_new_hits_cn": [],
+  "international_control_hits_quarantined": []
+}

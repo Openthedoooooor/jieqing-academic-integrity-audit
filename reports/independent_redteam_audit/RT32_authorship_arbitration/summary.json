@@ -1,0 +1,101 @@
+{
+  "agent_id": "RT-32",
+  "audit_date": "2026-12-21",
+  "nature_27_strict_corr_counts": {
+    "MAINLAND_ONLY_CORR": 17,
+    "CO_CORR_MAINLAND_AND_OVERSEAS": 7,
+    "OVERSEAS_ONLY_CORR": 3
+  },
+  "nature_27_mainland_corr_confirmed": 24,
+  "nature_27_overseas_only_leaks": [
+    {
+      "idx": 18,
+      "doi": "10.1038/s41586-023-06519-1",
+      "pmid": "37704733",
+      "sole_corr": "Correspondence to Matthew B. Greenblatt .",
+      "emails": [
+        "mag3003@med.cornell.edu"
+      ]
+    },
+    {
+      "idx": 20,
+      "doi": "10.1038/s41586-022-04888-7",
+      "pmid": "35768509",
+      "sole_corr": "Correspondence to Axel Behrens .",
+      "emails": [
+        "Axel.Behrens@icr.ac.uk"
+      ]
+    },
+    {
+      "idx": 21,
+      "doi": "10.1038/s41586-022-05030-3",
+      "pmid": "35922508",
+      "sole_corr": "Correspondence to Yihai Cao .",
+      "emails": [
+        "yihai.cao@ki.se"
+      ]
+    }
+  ],
+  "conflict_arbitration_s41586_022_05030_3": {
+    "winner": "RT-29 (NON_MAINLAND_LEAK under strict corresponding-author criterion)",
+    "reason": "nature.com Correspondence lists SOLELY Yihai Cao (yihai.cao@ki.se, Karolinska Institutet, Solna, Sweden). Yuguo Chen (Qilu Hospital, SDU) is pos 15/16 non-corresponding co-author."
+  },
+  "c1_c11_headline_fisher_flip": "C7 (ZJU2 Xinyang Hu) flips from p=0.043848 (<0.05) to p=0.143266 (NS) after removing middle-author paper 10.1038/s41467-023-37291-5 (pos 18/22).",
+  "c1_c11_fisher_recomputation": {
+    "C1_WHU_Miao_Tian": {
+      "orig_headline": "6/20 (30.0%) vs 0/23 (0.0%)",
+      "orig_p": 0.006358,
+      "corr_only": "5/19 (26.3%) vs 0/23 (0.0%)",
+      "corr_only_p": 0.013669,
+      "excluded_middle_or_leak": [
+        "10.1038/s41418-026-01838-y (Xiaoping Miao middle non-corr)"
+      ],
+      "flips_above_005": false
+    },
+    "C3_FAH_XJTU_Li": {
+      "orig_headline": "2/23 (8.7%) vs 2/34 (5.9%)",
+      "orig_p": 1.0,
+      "corr_only": "1/22 (4.5%) vs 2/34 (5.9%)",
+      "corr_only_p": 1.0,
+      "excluded_middle_or_leak": [
+        "10.1038/s41467-023-38443-3 (NON_MAINLAND_LEAK: Gordon J. Freeman & Wenyi Wei, Harvard/DFCI/BIDMC)"
+      ],
+      "flips_above_005": false
+    },
+    "C4_ZJU_Lin_Zhou": {
+      "orig_headline": "5/57 (8.8%) vs 0/35 (0.0%)",
+      "orig_p": 0.152434,
+      "ring1_orig": "3/36 (8.3%) vs 0/35 (0.0%)",
+      "ring1_orig_p": 0.239437,
+      "ring1_corr_only": "1/34 (2.9%) vs 0/35 (0.0%)",
+      "ring1_corr_only_p": 0.492754,
+      "excluded_middle_or_leak": [
+        "10.1371/journal.ppat.1011222 (Aifu Lin pos 5/7 middle non-corr)",
+        "10.1038/s41467-026-78399-8 (Tianhua Zhou pos 7/9 middle non-corr)",
+        "10.1038/s43018-025-01093-z (Ring-3 External-Led, 0 CN corr)"
+      ],
+      "flips_above_005": false
+    },
+    "C6_Tsinghua_Peng_Jiang": {
+      "orig_headline": "7/14 (50.0%) vs 3/32 (9.4%)",
+      "orig_p": 0.004557,
+      "corr_only": "6/13 (46.2%) vs 3/32 (9.4%)",
+      "corr_only_p": 0.010612,
+      "excluded_middle_or_leak": [
+        "10.1038/s41467-020-15819-3 (Peng Jiang pos 16/18 middle non-corr)"
+      ],
+      "flips_above_005": false
+    },
+    "C7_ZJU2_Xinyang_Hu": {
+      "orig_headline": "3/14 (21.4%) vs 2/60 (3.3%)",
+      "orig_p": 0.043848,
+      "corr_only": "2/13 (15.4%) vs 2/60 (3.3%)",
+      "corr_only_p": 0.143266,
+      "excluded_middle_or_leak": [
+        "10.1038/s41467-023-37291-5 (Xinyang Hu pos 18/22 middle non-corr; corr=Jian'an Wang, Da-Zhi Wang, Jinghai Chen)"
+      ],
+      "flips_above_005": true
+    }
+  },
+  "adv4_all28_vs_nature27_note": "all28_nature_adversarial_verdicts.csv row 11 (10.1038/s41586-025-08656-1, Aibin He) was rightly dropped from nature_main_27.json because ADV-4 caught it was a mislabeled L2 Excel drag-formula bug, not Primer/shRNA BLAST L1."
+}

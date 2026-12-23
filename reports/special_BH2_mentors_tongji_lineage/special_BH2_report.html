@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task Force BH-2 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px auto; max-width: 1280px; color: #1f2937; line-height: 1.5; background: #f8fafc; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  h1 { margin: 0 0 8px 0; font-size: 22px; color: #0f172a; }
+  h2 { margin: 0 0 12px 0; font-size: 16px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 12px 14px; }
+  .kpi .val { font-size: 22px; font-weight: 700; color: #0f172a; }
+  .kpi .val.red { color: #b91c1c; }
+  .kpi .val.grn { color: #15803d; }
+  .kpi .lbl { font-size: 12px; color: #475569; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  td.hit { background: #fee2e2; color: #991b1b; font-weight: 700; text-align: center; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .tag.q { background: #dbeafe; color: #1e40af; }
+  .tag.w { background: #fee2e2; color: #991b1b; }
+  .callout { background: #ecfdf5; border-left: 4px solid #10b981; padding: 12px 16px; border-radius: 4px; font-size: 13.5px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Task Force BH-2 — Bo Huang Mentors, HUST Tongji Lineage &amp; Frequent Senior Co-Authors Forensic Audit</h1>
+  <div style="font-size:12.5px;color:#475569;">
+    Generated: <code>2026-12-20T14:25:38Z</code> | Server: R2 (<code>max_workers=6</code>, 10 archives unpacked, 253 valid WBs, 37 XMLs) |
+    Shield: <code>33,361</code> PMIDs / <code>33,514</code> DOIs | <code>pmid_overlap=0</code> | <code>doi_overlap=0</code> | <code>quarantine_leak=0</code>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val red">2 / 9 (22.2%)</div><div class="lbl">L1 Yield — WITH Bo Huang</div></div>
+    <div class="kpi"><div class="val grn">0 / 17 (0.0%)</div><div class="lbl">L1 Yield — WITHOUT Bo Huang</div></div>
+    <div class="kpi"><div class="val grn">0 / 4 (100.0% Clean)</div><div class="lbl">Quarantined US Mentor (Shu-Hsia Chen)</div></div>
+    <div class="kpi"><div class="val">0 / 37</div><div class="lbl">ICLAC v14 / CF-Math L2 Hits</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="callout">
+    <strong>Zero Guilt-by-Association Key Finding:</strong> 100% of verified <code>L1</code> Source Data Excel hits (2/2) occurred on papers <strong>WITH Bo Huang as <code>last_author</code></strong> (27/27 and 16/16). Independent OA Excel papers by Bo Huang's PhD mentor (<code>Zuo-Hua Feng</code>), Tongji colleagues (<code>Lei Jin</code>, <code>Xiu Nie</code>, <code>Hua-Feng Zhang</code>), senior co-author (<code>Xuetao Cao</code>), and quarantined US postdoc mentor (<code>Shu-Hsia Chen</code>) are <strong>100.0% CLEAN</strong>.
+  </div>
+</div>
+
+<div class="card">
+  <h2>1. Per-Hub Audit Statistics &amp; Exact Clean Denominators</h2>
+  <table>
+    <thead><tr><th>Hub</th><th>Arm</th><th>Screened (W/No BH)</th><th>Excel Papers (W/No BH)</th><th>WBs</th><th>XMLs</th><th>L1 (W BH)</th><th>L1 (No BH)</th><th>Clean Excel (No BH)</th><th>Errata</th></tr></thead>
+    <tbody><tr><td><strong>Zuo-Hua Feng (冯作化)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>45 (14/31)</td><td>1 (0/1)</td><td>9</td><td>3</td><td class="">0</td><td class="">0</td><td>1/1 (100.0%)</td><td>6</td></tr>
+<tr><td><strong>Gui-Mei Zhang (张桂梅)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>1 (0/1)</td><td>0 (0/0)</td><td>0</td><td>0</td><td class="">0</td><td class="">0</td><td>0/0 (N/A)</td><td>3</td></tr>
+<tr><td><strong>Lei Jin (HUST Tongji, 47x shared)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>35 (19/16)</td><td>4 (0/4)</td><td>20</td><td>4</td><td class="">0</td><td class="">0</td><td>4/4 (100.0%)</td><td>3</td></tr>
+<tr><td><strong>Xiu Nie (HUST Tongji, 24x shared)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>35 (16/19)</td><td>1 (0/1)</td><td>1</td><td>8</td><td class="">0</td><td class="">0</td><td>1/1 (100.0%)</td><td>7</td></tr>
+<tr><td><strong>Jun Fan (HUST Tongji, 22x shared)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>35 (0/35)</td><td>0 (0/0)</td><td>0</td><td>5</td><td class="">0</td><td class="">0</td><td>0/0 (N/A)</td><td>3</td></tr>
+<tr><td><strong>Ke Tang (HUST Tongji, 70x shared, non-C148)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>35 (31/4)</td><td>9 (9/0)</td><td>83</td><td>0</td><td class="hit">2</td><td class="">0</td><td>0/0 (N/A)</td><td>15</td></tr>
+<tr><td><strong>Hua-Feng Zhang (HUST Tongji, 71x shared, non-C148)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>14 (7/7)</td><td>1 (0/1)</td><td>14</td><td>4</td><td class="">0</td><td class="">0</td><td>1/1 (100.0%)</td><td>12</td></tr>
+<tr><td><strong>Jingwei Ma (HUST Tongji, 62x shared, non-C148)</strong></td><td>Arm1_HUST_Tongji_Mentors</td><td>10 (2/8)</td><td>0 (0/0)</td><td>0</td><td>0</td><td class="">0</td><td class="">0</td><td>0/0 (N/A)</td><td>10</td></tr>
+<tr><td><strong>Shu-Hsia Chen (Mount Sinai / Houston Methodist)</strong> <span class="tag q">QUARANTINED</span></td><td>Arm2_US_Postdoc_Mentor_QUARANTINED</td><td>54 (2/52)</td><td>4 (0/4)</td><td>13</td><td>0</td><td class="">0</td><td class="">0</td><td>4/4 (100.0%)</td><td>1</td></tr>
+<tr><td><strong>Xuetao Cao (CAMS/PUMC/Nankai/SMMU, 18x shared)</strong></td><td>Arm3_Senior_Coauthors_CN</td><td>45 (2/43)</td><td>10 (0/10)</td><td>41</td><td>7</td><td class="">0</td><td class="">0</td><td>10/10 (100.0%)</td><td>0</td></tr>
+<tr><td><strong>Zhuo-Wei Hu (CAMS IMM, 19x shared, non-C131/C148)</strong></td><td>Arm3_Senior_Coauthors_CN</td><td>35 (3/32)</td><td>0 (0/0)</td><td>0</td><td>1</td><td class="">0</td><td class="">0</td><td>0/0 (N/A)</td><td>12</td></tr>
+<tr><td><strong>Yu-Ying Liu (CAMS IBMS, 40x shared, non-C148)</strong></td><td>Arm3_Senior_Coauthors_CN</td><td>31 (20/11)</td><td>0 (0/0)</td><td>0</td><td>0</td><td class="">0</td><td class="">0</td><td>0/0 (N/A)</td><td>0</td></tr>
+<tr><td><strong>Ning Wang (HUST Tongji, 12x shared)</strong></td><td>Arm3_Senior_Coauthors_CN</td><td>35 (0/35)</td><td>0 (0/0)</td><td>0</td><td>0</td><td class="">0</td><td class="">0</td><td>0/0 (N/A)</td><td>0</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Verified L1 Source Data Excel Findings (0.0% FP, Live Unretracted, Zero Errata)</h2>
+  <table>
+    <thead><tr><th>#</th><th>PMID</th><th>DOI</th><th>Year</th><th>Journal</th><th>Authors / Role</th><th>with_bo_huang</th><th>Meta</th><th>Evidence Summary (&lt;f&gt;=0)</th></tr></thead>
+    <tbody><tr><td>1</td><td><code>33432230</code></td><td><code>10.1038/s41590-020-00850-9</code></td><td>2021</td><td><em>Nature Immunology</em></td><td>Bo Huang (last 27/27); first=Yuying Liu; Ke Tang (middle 17/27)</td><td><span class="tag w">True</span></td><td><code>LXY / admin (2020-11-15/16)</code></td><td>Zero-formula (&lt;f&gt;=0) manual keyboard-walk fabrication and tail-locked shift across MOESM18 (figure 5h/5i) and MOESM10 (Figure 6g): mouse tumor-size entries show P11=1136.54321 (654321), P14=2039.65432 and P18=2639.65432 (exact +600.00000 shift preserving .65432), J9=1035.65421 / P9=823.65421 / U15=1365.65421 (3 distinct mice ending .65421), O13=1203.654 copied verbatim to Figure 6g W9=1203.654, plus 1687.654, 2790.654, 354.321, 823.654, 721.654, 1623.6541, 689.321, 1234.574.</td></tr>
+<tr><td>2</td><td><code>39261719</code></td><td><code>10.1038/s41556-024-01503-x</code></td><td>2024</td><td><em>Nature Cell Biology</em></td><td>Bo Huang (last 16/16); first=Huafeng Zhang; Ke Tang (middle 15/16)</td><td><span class="tag w">True</span></td><td><code>zhang huafeng / zhang huafeng (2024-08-14)</code></td><td>Zero-formula (&lt;f&gt;=0) systemic symmetric-midpoint triplicate synthesis ([M-d, M, M+d]): 122/1607 (7.59%) exact row-wise symmetric midpoints across ALL 8 Source Data workbooks (MOESM2 Fig 1b, MOESM3 Fig 2b, MOESM4 Fig 3a, MOESM5 Fig 4a, MOESM7 Fig 6b, MOESM10/11/12 Extended Data Figs); exact binomial p = 8.15e-35 vs generous 2.0% 2-dp rounding null. Matches the exact [M-d, M, M+d] signature seen in C131 Bo Huang L1 papers PMID 32286295 (39 hits) and PMID 31844113 (119 hits).</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. Explicitly Rejected False Positives (0.0% FP Gate)</h2>
+  <ul style="font-size:12.5px;margin:0;padding-left:20px;"><li><strong>PMID 29712898</strong> (<code>zuo_hua_feng</code>): ChIP-seq genomic coordinates (chr20:60934567, chr8:123459329) &amp; RNA-seq FPKM values; benign.</li>
+<li><strong>PMID 40442320</strong> (<code>xiu_nie</code>): TMT_ROC.xls / PRM_ROC.xls / Gene_Protein_ROC.xls discrete k/261 ROC curve quantization; benign.</li>
+<li><strong>PMID 39623050</strong> (<code>lei_jin</code>): matrix_all_submitted_predicted computational benchmark matrix (middle 38/99); benign.</li>
+<li><strong>PMID 32367047</strong> (<code>hua_feng_zhang_r</code>): No midpoint/shift_tail_lock/multi-SEQ_KB on deep OOXML check; clean.</li>
+<li><strong>PMID 38360940</strong> (<code>ke_tang_r</code>): No midpoint/shift_tail_lock/SEQ_KB on deep OOXML check; clean.</li>
+<li><strong>PMID 41927796</strong> (<code>ke_tang_r</code>): No midpoint/shift_tail_lock/SEQ_KB on deep OOXML check; clean.</li>
+<li><strong>PMID 42919905</strong> (<code>ke_tang_r</code>): Uniform MS/HPLC mass/time axis grid (delta=0.0036, delta=0.004456); benign.</li>
+<li><strong>PMID 29230018</strong> (<code>ke_tang_r</code>): Only 4 scattered 2-dp coincidental midpoints across large sheet; conservatively rejected.</li>
+<li><strong>PMID 37919525</strong> (<code>ke_tang_r</code>): 62/2431 (2.55%) row-triplets, p=0.0347 vs 2.0% null (not p&lt;1e-10); conservatively rejected.</li>
+<li><strong>PMID 31871320</strong> (<code>ke_tang_r</code>): 18/1896 (0.95%) row-triplets, p=1.00; shift hits on round-100 flow-cytometry counts; rejected.</li>
+<li><strong>PMID 31110292</strong> (<code>ke_tang_r</code>): 0 row-triplets; 2 existing PubMed Errata (2021, 2026); rejected.</li>
+<li><strong>PMID 38346956</strong> (<code>xuetao_cao</code>): Mixed integer remission counts ([1,0,2], [3,2,4]) + 11/381 (2.89%) 3-dp triplets; conservatively rejected.</li>
+<li><strong>PMID 38114488/38287017</strong> (<code>xuetao_cao</code>): PMID 38287017 is Published Erratum for 38114488; random 5-digit substrings in 15-dp floats.</li>
+<li><strong>PMID 39948411/40065170</strong> (<code>shu_hsia_chen</code>): Pure-US RNA-seq/DEGs/TableS19 massive float tables (60,800+ rows); benign substring noise.</li>
+<li><strong>PMID 37474638/38693116/40604274/41261161/41540067</strong> (<code>purged_homonyms</code>): Purged non-Zuo-Hua Feng homonyms (Zunyong/Zhao/Zihao Feng) caught by strict fore_matches() gate.</li></ul>
+</div>
+</body>
+</html>

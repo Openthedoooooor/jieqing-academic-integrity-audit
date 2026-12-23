@@ -1,0 +1,50 @@
+{
+  "cluster": "C197",
+  "title": "C187 Ring-1 Escalation (Jianqing Wu, JS1H) + 3 Unaudited Flagship Hospitals Ring-3 (BJ_Tiantan, BJ_Friendship, XJTU1)",
+  "server": "R2 (~/audit_C197_jianqingwu_hosp3/, max_workers=6)",
+  "exclusion_shield": {
+    "sources_merged": 208,
+    "excluded_dois": 148153,
+    "excluded_pmids": 250475,
+    "excluded_pmcids": 91138,
+    "explicit_seed_exclusions": ["PMC11729894", "10.1038/s41467-025-56002-w", "39805872"],
+    "verified_overlap": {
+      "doi_overlap": 0,
+      "pmid_overlap": 0,
+      "pmcid_overlap": 0,
+      "inter_hub_overlap": 0
+    }
+  },
+  "totals": {
+    "unique_papers_scanned": 580,
+    "open_excel_papers": 66,
+    "distinct_excel_pis": 66,
+    "workbooks_scanned": 408,
+    "core_xml_sig_zuiyuanxin_cuijiahua": 0,
+    "verified_l1_excel": 0,
+    "verified_l1_iclac_false_str": 1,
+    "verified_l2_iclac": 6,
+    "total_verified_iclac_v14": 7
+  },
+  "hubs": {
+    "R1_JS1H_JianqingWu": {"total": 40, "excel_papers": 1, "workbooks": 12, "verified_l1_excel": 0, "verified_l1_iclac_false_str": 1, "verified_l2_iclac": 2},
+    "BJ_Tiantan": {"total": 204, "excel_papers": 22, "workbooks": 133, "verified_l1_excel": 0, "verified_l1_iclac_false_str": 0, "verified_l2_iclac": 1},
+    "BJ_Friendship": {"total": 246, "excel_papers": 20, "workbooks": 104, "verified_l1_excel": 0, "verified_l1_iclac_false_str": 0, "verified_l2_iclac": 3},
+    "XJTU1": {"total": 90, "excel_papers": 23, "workbooks": 159, "verified_l1_excel": 0, "verified_l1_iclac_false_str": 0, "verified_l2_iclac": 0}
+  },
+  "verified_hits": [
+    {"pmcid": "PMC10177531", "hub": "R1_JS1H_JianqingWu", "tier": "L1_ICLAC_FALSE_STR", "cell_line": "SPCA1 (RRID:CVCL_6955)", "doi": "10.3390/cancers15092427", "pmid": "37173894", "year": 2023, "journal": "Cancers (Basel)"},
+    {"pmcid": "PMC6536955", "hub": "R1_JS1H_JianqingWu", "tier": "L2_ICLAC", "cell_line": "SPCA1", "doi": "10.1002/cam4.2073", "pmid": "30843663", "year": 2019, "journal": "Cancer Med"},
+    {"pmcid": "PMC6891874", "hub": "R1_JS1H_JianqingWu", "tier": "L2_ICLAC", "cell_line": "SGC7901", "doi": "", "pmid": "", "year": 2019, "journal": "J Biomed Res"},
+    {"pmcid": "PMC13456463", "hub": "BJ_Tiantan", "tier": "L2_ICLAC", "cell_line": "LO2/L-02 (RRID:CVCL_6926)", "doi": "10.4103/mgr.medgasres-d-25-00353", "pmid": "41888039", "year": 2026, "journal": "Med Gas Res"},
+    {"pmcid": "PMC11904193", "hub": "BJ_Friendship", "tier": "L2_ICLAC", "cell_line": "LO2/L-02", "doi": "10.1038/s41598-025-85491-4", "pmid": "40074769", "year": 2025, "journal": "Sci Rep"},
+    {"pmcid": "PMC10464468", "hub": "BJ_Friendship", "tier": "L2_ICLAC", "cell_line": "L-02/LO2", "doi": "10.1186/s12989-023-00544-8", "pmid": "37608338", "year": 2023, "journal": "Part Fibre Toxicol"},
+    {"pmcid": "PMC9972781", "hub": "BJ_Friendship", "tier": "L2_ICLAC", "cell_line": "MGC803/MGC-803", "doi": "10.1186/s12967-023-03983-1", "pmid": "36855062", "year": 2023, "journal": "J Transl Med"}
+  ],
+  "notable_rejections": [
+    {"pmcid": "PMC12886888", "hub": "BJ_Tiantan", "reason": "Benign rounded proteomics P.Value column (0.001-0.038) driving fractional_tail_null_scored chi2=658.1"},
+    {"pmcid": "PMC12143077", "hub": "BJ_Friendship", "reason": "ACC2 refers to Acetyl-CoA Carboxylase 2 protein, not the ACC-2 cell line"},
+    {"pmcid": "PMC9366284", "hub": "R1_JS1H_JianqingWu", "reason": "Parser subtotal denominator mismatch (actual n=868 matches all reported % to 0.01%)"},
+    {"pmcid": "PMC6536955", "hub": "R1_JS1H_JianqingWu", "reason": "Closed-form alerts are parser denominator mismatches (actual n=1001 matches all reported % to 0.01%)"}
+  ]
+}

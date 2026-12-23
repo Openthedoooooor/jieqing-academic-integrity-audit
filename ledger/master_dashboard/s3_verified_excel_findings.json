@@ -1,0 +1,153 @@
+[
+  {
+    "finding_id": "S3X-PMC9184850-01",
+    "paper_id": "PMC9184850",
+    "doi": "10.1083/jcb.202108015",
+    "pmcid": "PMC9184850",
+    "pmid": "35157011",
+    "paper_title": "SARS-CoV-2 ORF10 impairs cilia by enhancing CUL2ZYG11B activity.",
+    "journal": "The Journal of Cell Biology",
+    "year": 2022,
+    "corresponding_author": "Wei Li (NSFC 81925015)",
+    "modality": "excel_stats",
+    "engine": "s3_fast_feeder + vector_excel.excel_forensics:v1.0 (manually_verified_0fp)",
+    "tier": "L1",
+    "category": "excel_sourcedata_cross_protein_and_replicate_duplication",
+    "confidence": 0.99,
+    "summary_zh": "官方 Source Data (JCB_202108015_DataS1.xlsx) 经人工逐格核验存在两处独立客观异常：(1) Fig S4B (TALPID3 #2, NC 0-2h) 与 Fig S4D (BBS4 #3, NC 0-2h) 两个不同靶蛋白条带灰度前3个时间点完全重合 [92, 94, 84.2] 且 GAPDH 灰度完全一致 [676, 777, 1100, 1500]，产生16位浮点一致的归一化值；(2) Fig 5H 同构体 MYC-IFT46-KR-Mut 两个独立重复 #1 与 #2 虽 MYC 灰度不同，却共用完全相同的 4 泳道 GAPDH 灰度 [190, 161, 188, 131]。",
+    "location": {
+      "file": "JCB_202108015_DataS1.xlsx",
+      "sheet": "Fig S4B / Fig S4D / Fig 5H",
+      "cells_or_bbox": "Fig S4B!F11:I12 vs Fig S4D!F15:I16; Fig 5H!I7:L7 vs I11:L11"
+    },
+    "technical_evidence": {
+      "fig_s4b_talpid3_r2_nc": [92, 94, 84.2, 145],
+      "fig_s4d_bbs4_r3_nc": [92, 94, 84.2, 90],
+      "shared_gapdh_s4b_s4d": [676, 777, 1100, 1500],
+      "identical_16digit_norm": [100, 88.89261932740193, 56.244268774703556],
+      "fig_5h_kr_mut_r1_gapdh": [190, 161, 188, 131],
+      "fig_5h_kr_mut_r2_gapdh": [190, 161, 188, 131],
+      "fig_5h_kr_mut_r1_myc": [580, 357, 331, 256],
+      "fig_5h_kr_mut_r2_myc": [190, 105, 187, 59],
+      "manual_verdict": "confirmed_objective_anomaly"
+    },
+    "artifact_paths": [
+      "/home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC9184850/JCB_202108015_DataS1.xlsx"
+    ],
+    "repro_command": "/home/auditor/10T3/paper_audit/collector/venv/bin/python /home/auditor/10T3/paper_audit/vector_excel/excel_forensics.py /home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC9184850/JCB_202108015_DataS1.xlsx",
+    "manual_verdict": "confirmed_objective_anomaly"
+  },
+  {
+    "finding_id": "S3X-PMC10477896-01",
+    "paper_id": "PMC10477896",
+    "doi": "10.1002/advs.202206663",
+    "pmcid": "PMC10477896",
+    "paper_title": "Estrogen-Induced LncRNA, LINC02568, Promotes Estrogen Receptor-Positive Breast Cancer Development and Drug Resistance Through Both In Trans and In Cis Mechanisms.",
+    "journal": "Advanced Science",
+    "year": 2023,
+    "corresponding_author": "Wen Liu (NSFC 82125028)",
+    "modality": "excel_stats",
+    "engine": "s3_fast_feeder + vector_excel.excel_forensics:v1.0 (manually_verified_0fp)",
+    "tier": "L1",
+    "category": "excel_cross_sheet_mislabeling_full_duplication",
+    "confidence": 0.99,
+    "summary_zh": "补充表格 ADVS-10-2206663-s008.xlsx 中，标注为“#E2 induced lncRNAs (in at least three ER+ cell lines)”的 Sheet5 (107行) 完整复制了 Sheet6 (“#E2 repressed lncRNAs”, 106行) 的全部 106 个下调 lncRNA 行（A:F 列 106/106 比特级一致，其中 105 行 CAMA-1 log2FC < 0），仅在 Sheet5 多出论文核心基因 LINC02568 (log2FC=+3.2717, p=5.00e-6) 1 行。",
+    "location": {
+      "file": "ADVS-10-2206663-s008.xlsx",
+      "sheet": "Sheet5 vs Sheet6",
+      "cells_or_bbox": "Sheet5!A4:F110 vs Sheet6!A4:F109"
+    },
+    "technical_evidence": {
+      "sheet5_title": "#E2 induced lncRNAs (in at least three ER+ cell lines)",
+      "sheet6_title": "#E2 repressed lncRNAs (in at least three ER+ cell lines)",
+      "sheet5_gene_count": 107,
+      "sheet6_gene_count": 106,
+      "exact_row_overlap_cols_A_to_F": 106,
+      "sheet5_positive_lfc_count": 1,
+      "sheet5_negative_lfc_count": 105,
+      "sheet5_only_gene": "LINC02568",
+      "manual_verdict": "confirmed_objective_anomaly"
+    },
+    "artifact_paths": [
+      "/home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC10477896/ADVS-10-2206663-s008.xlsx"
+    ],
+    "repro_command": "/home/auditor/10T3/paper_audit/collector/venv/bin/python /home/auditor/10T3/paper_audit/vector_excel/excel_forensics.py /home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC10477896/ADVS-10-2206663-s008.xlsx",
+    "manual_verdict": "confirmed_objective_anomaly"
+  },
+  {
+    "finding_id": "S3X-PMC11099042-01",
+    "paper_id": "PMC11099042",
+    "doi": "10.1038/s44318-024-00086-5",
+    "pmcid": "PMC11099042",
+    "paper_title": "TEAD2 initiates ground-state pluripotency by mediating chromatin looping.",
+    "journal": "The EMBO Journal",
+    "year": 2024,
+    "corresponding_author": "Hongjie Yao (NSFC 31925009)",
+    "modality": "excel_stats",
+    "engine": "s3_fast_feeder + vector_excel.excel_forensics:v1.0 (manually_verified_0fp)",
+    "tier": "L1",
+    "category": "excel_deseq2_top_rows_bit_identical_overwrite",
+    "confidence": 0.99,
+    "summary_zh": "Dataset EV2 (44318_2024_86_MOESM9_ESM.xlsx, 19,522 个基因) 顶部最高表达的 4 个完全独立管家基因 Eef1a1、Hsp90ab1、Atp5b、Hsp90aa1 (R3:R6) 在全部 6 列 DESeq2 统计量上呈现 16 位 IEEE-754 浮点比特级完全一致（BaseMean=86396.3578957635, log2FC=-0.0351935968250453, padj=0.090401298641745），系全表唯一高表达 (BaseMean>50) 重复组。",
+    "location": {
+      "file": "44318_2024_86_MOESM9_ESM.xlsx",
+      "sheet": "Sheet1",
+      "cells_or_bbox": "B3:G6"
+    },
+    "technical_evidence": {
+      "affected_genes": ["Eef1a1", "Hsp90ab1", "Atp5b", "Hsp90aa1"],
+      "identical_6col_deseq2_values": [
+        86396.3578957635,
+        -0.0351935968250453,
+        0.0176499523408218,
+        -1.99397687571357,
+        0.0461545816802721,
+        0.090401298641745
+      ],
+      "total_genes_in_table": 19522,
+      "high_basemean_gt50_duplicate_groups": 1,
+      "manual_verdict": "confirmed_objective_anomaly"
+    },
+    "artifact_paths": [
+      "/home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC11099042/44318_2024_86_MOESM9_ESM.xlsx"
+    ],
+    "repro_command": "/home/auditor/10T3/paper_audit/collector/venv/bin/python /home/auditor/10T3/paper_audit/vector_excel/excel_forensics.py /home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC11099042/44318_2024_86_MOESM9_ESM.xlsx",
+    "manual_verdict": "confirmed_objective_anomaly"
+  },
+  {
+    "finding_id": "S3X-PMC8349662-01",
+    "paper_id": "PMC8349662",
+    "doi": "10.1111/cpr.13080",
+    "pmcid": "PMC8349662",
+    "paper_title": "Histone H2B ubiquitination mediated chromatin relaxation is essential for the induction of somatic cell reprogramming.",
+    "journal": "Cell Proliferation",
+    "year": 2021,
+    "corresponding_author": "Wei Li (NSFC 81925015)",
+    "modality": "excel_stats",
+    "engine": "s3_fast_feeder.ooxml_formula_auditor:v1.0 (manually_verified_0fp)",
+    "tier": "L2",
+    "category": "excel_live_formula_cross_sample_reference_error",
+    "confidence": 0.99,
+    "summary_zh": "ChIP-seq 质控附表 CPR-54-e13080-s003.xlsx (Table S1 / Table S3) 中，Aligned reads 整行 (C5:I5) 均为非整数小数读数（由过滤读数乘 4 位比对率反算）；且单元格 H5 (RNF20-KO_IgG_1) 遗留原始 OOXML 活公式 <f>G5*0.7184</f>，错误引用相邻样本 RNF20-KO_SOX2_2 的比对读数 G5 (28,569,660.0228) 而非本样本过滤读数 H4 (27,841,558)，导致报告值 20,524,443.76 较正确值 20,001,375.27 虚高 +523,068 读数 (+2.6%)。",
+    "location": {
+      "file": "CPR-54-e13080-s003.xlsx",
+      "sheet": "Table S1",
+      "cells_or_bbox": "H5"
+    },
+    "technical_evidence": {
+      "raw_ooxml_formula": "=G5*0.7184",
+      "cached_value_H5": 20524443.76037952,
+      "sample_H_filtered_reads_H4": 27841558,
+      "expected_H4_times_0p7184": 20001375.2672,
+      "referenced_wrong_cell_G5_RNF20_KO_SOX2_2_aligned": 28569660.0228,
+      "read_count_overstatement": 523068.49,
+      "non_integer_aligned_reads_cols": ["C5", "D5", "E5", "F5", "G5", "H5", "I5"],
+      "manual_verdict": "confirmed_objective_formula_error"
+    },
+    "artifact_paths": [
+      "/home/auditor/10T3/paper_audit/s3_fast_feeder/xlsx/PMC8349662/CPR-54-e13080-s003.xlsx"
+    ],
+    "repro_command": "/home/auditor/10T3/paper_audit/collector/venv/bin/python /home/auditor/10T3/paper_audit/s3_fast_feeder/s3_fast_feeder.py --reuse-catalog --skip-slow-retry",
+    "manual_verdict": "confirmed_objective_formula_error"
+  }
+]

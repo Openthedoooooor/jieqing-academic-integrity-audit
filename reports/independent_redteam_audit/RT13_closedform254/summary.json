@@ -1,0 +1,123 @@
+{
+  "agent_id": "RT-13",
+  "scope": "ALL 254 Closed-Form Clinical/ML Table Math L1 papers (closed_form_254.json)",
+  "total_audited": 254,
+  "raw_xml_verified_count": 248,
+  "raw_xml_failed_count": 6,
+  "live_crossref_checked": 253,
+  "live_pubmed_checked": 254,
+  "prior_verdict_counts": {
+    "PRIORITY_INVESTIGATION": 189,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE": 64,
+    "ALREADY_CORRECTED_OR_EOC": 1
+  },
+  "rt13_verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 183,
+    "DEMOTE_TO_L2": 19,
+    "RETRACT_CLAIM_FP": 7,
+    "QUALIFIED_L1_ALT_POSSIBLE": 36,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 7,
+    "ALREADY_CORRECTED_OR_EOC": 2
+  },
+  "transition_matrix": {
+    "ALREADY_CORRECTED_OR_EOC -> ALREADY_CORRECTED_OR_EOC": 1,
+    "PRIORITY_INVESTIGATION -> CONFIRMED_PRIORITY_L1": 183,
+    "PRIORITY_INVESTIGATION -> QUALIFIED_L1_ALT_POSSIBLE": 1,
+    "PRIORITY_INVESTIGATION -> UNVERIFIABLE_NO_RAW_ARTIFACT": 5,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> ALREADY_CORRECTED_OR_EOC": 1,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> DEMOTE_TO_L2": 19,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> QUALIFIED_L1_ALT_POSSIBLE": 35,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> RETRACT_CLAIM_FP": 7,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> UNVERIFIABLE_NO_RAW_ARTIFACT": 2
+  },
+  "rates_pct": {
+    "confirmed_priority_l1_of_254": 72.05,
+    "strict_l1_plus_qualified_of_254": 86.22,
+    "retract_claim_fp_of_254": 2.76,
+    "demote_to_l2_of_254": 7.48,
+    "removed_from_hardcore_l1_total": 35,
+    "removed_from_hardcore_l1_pct": 13.78,
+    "qualified64_fate": {
+      "RETRACT_CLAIM_FP": 7,
+      "DEMOTE_TO_L2": 19,
+      "QUALIFIED_L1_ALT_POSSIBLE": 35,
+      "ALREADY_CORRECTED_OR_EOC": 1,
+      "UNVERIFIABLE_NO_RAW_ARTIFACT": 2
+    }
+  },
+  "xml_status_counts": {
+    "CACHED_PRIOR": 191,
+    "CACHED_ALT": 10,
+    "FETCHED_NCBI": 41,
+    "FETCH_FAILED": 6,
+    "FETCHED_EPMC": 6
+  },
+  "crossref_notice_counts": {
+    "CLEAN": 251,
+    "ERROR": 1,
+    "CORRECTED_OR_EOC": 2
+  },
+  "pubmed_notice_counts": {
+    "CLEAN": 252,
+    "CORRECTED": 2
+  },
+  "fp10_mainland_corresp_counts": {
+    "True": 202,
+    "None": 52
+  },
+  "newly_caught_corrections": [
+    {
+      "doi": "10.3389/fonc.2025.1603672",
+      "pmcid": "PMC12116352",
+      "pmid": "40438697",
+      "corrigendum_doi": "10.3389/fonc.2025.1632503",
+      "corrigendum_pmid": "40567608",
+      "corrigendum_pmcid": "PMC12188608",
+      "manifest_prior_status": "CLEAN"
+    }
+  ],
+  "key_verified_retract_fps": [
+    {
+      "doi": "10.1186/s12877-026-07277-1",
+      "pmcid": "PMC13069736",
+      "fp_trap": "FP-6_HEADER_LABEL_Z_AS_BETA",
+      "rationale": "All 6/6 rows satisfy B^2 == Wald exactly and OR sits at geometric center of 95% CI; Z-value column mislabeled as beta."
+    },
+    {
+      "doi": "10.21037/tp-2026-0587",
+      "pmcid": "PMC13833304",
+      "fp_trap": "FP-6_CV_FOLD_AVERAGING",
+      "rationale": "Methods explicitly declares 5-fold cross-validation for train & test; fold-averaged F1 can legitimately exceed HM(mean P, mean R)."
+    },
+    {
+      "doi": "10.3389/fmed.2025.1603472",
+      "pmcid": "PMC12267015",
+      "fp_trap": "FP-6_CV_FOLD_AVERAGING",
+      "rationale": "Methods explicitly declares 5-fold CV fold-averaged metrics across full cohort (n=670)."
+    },
+    {
+      "doi": "10.3389/fonc.2025.1485393",
+      "pmcid": "PMC11968691",
+      "fp_trap": "FP-6_CV_AND_MULTICLASS",
+      "rationale": "Methods explicitly declares 5-fold CV fold-averaging AND 3-class multiclass classification task."
+    },
+    {
+      "doi": "10.1186/s12885-024-11995-3",
+      "pmcid": "PMC10885392",
+      "fp_trap": "FP-6_BENIGN_FEATURE_TIE",
+      "rationale": "K-TIRADS>=4 and EU-TIRADS>=4 share highly overlapping binary cutoff decisions; benign identical metrics."
+    },
+    {
+      "doi": "10.1007/s12672-023-00837-6",
+      "pmcid": "PMC10700264",
+      "fp_trap": "FP-6_DISCRETE_SATURATION_TIE",
+      "rationale": "Validation set (n~91, AUC=1.000) RF & LR differ from perfection by 1 FP error -> benign identical 5-metric vector."
+    },
+    {
+      "doi": "10.21037/jgo-23-587",
+      "pmcid": "PMC10643591",
+      "fp_trap": "FP-6_SEGMENTATION_METRIC_DEF",
+      "rationale": "Pixel-level mucosal segmentation task; all 6/6 rows Acc < [TPR, Spec] due to segmentation/macro metric definition."
+    }
+  ]
+}

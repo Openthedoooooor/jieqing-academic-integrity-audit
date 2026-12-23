@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C60 专项深度核查报告 — 中科大附一院热点课题组扩展审计</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --text: #1c2430; --muted: #5f6c7b;
+    --accent: #b71c1c; --navy: #16324f; --border: #dde3ec; --green: #1b5e20;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: var(--bg); color: var(--text); margin: 0; padding: 24px; line-height: 1.65; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #16324f 0%, #2c1638 60%, #7f1d1d 100%);
+            color: #fff; padding: 28px 32px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(22,50,79,0.18); }
+  header h1 { margin: 0 0 8px 0; font-size: 23px; }
+  header p { margin: 4px 0; opacity: 0.92; font-size: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-top: 4px solid var(--navy); }
+  .kpi.alert { border-top-color: var(--accent); }
+  .kpi.clean { border-top-color: var(--green); }
+  .kpi .val { font-size: 26px; font-weight: 800; color: var(--navy); }
+  .kpi.alert .val { color: var(--accent); }
+  .kpi.clean .val { color: var(--green); }
+  .kpi .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  h2 { margin-top: 0; font-size: 18px; color: var(--navy); border-bottom: 2px solid #edf1f7; padding-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: middle; }
+  th { background: #f0f4f9; color: var(--navy); font-weight: 700; }
+  td.num, th.num { text-align: center; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+  .badge-red { background: #ffebee; color: #b71c1c; }
+  .badge-green { background: #e8f5e9; color: #1b5e20; }
+  .fig-box { margin: 18px 0; text-align: center; }
+  .fig-box img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+  .fig-cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .hit-card { border: 1px solid #e6d6d6; border-left: 5px solid var(--accent); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; background: #fffdfd; }
+  .hit-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .hit-rank { background: var(--accent); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 9px; border-radius: 6px; }
+  .hit-hub { background: #ede7f6; color: #4527a0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .hit-id { font-family: monospace; font-weight: 700; font-size: 14px; color: var(--navy); }
+  .hit-journal { font-style: italic; color: var(--muted); font-size: 13.5px; }
+  .hit-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: #111; }
+  .hit-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .hit-meta a { color: #1565c0; text-decoration: none; }
+  .hit-body p { margin: 6px 0; font-size: 13.8px; }
+  .mo-tag { background: #fff3e0; color: #bf360c; padding: 2px 7px; border-radius: 5px; font-weight: 600; font-size: 12.5px; }
+  .impact-line { background: #ffebee; padding: 7px 10px; border-radius: 6px; color: #8e0000; }
+  .callout { background: #f1f6fc; border-left: 4px solid #1565c0; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
+  .callout-clean { background: #eef7f0; border-left: 4px solid #2e7d32; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Cluster C60 专项深度核查报告：中科大附一院热点课题组扩展审计</h1>
+    <p>覆盖熊伟 (C60-A) · 崔国良 (C60-B) · 附一院麻醉科 (C60-C) · 魏海明/傅斌清 (C60-D1) · 田长麟 (C60-D2 校本部对照)</p>
+    <p>生成时间：2026-12-16 04:33 | 0% 重叠 (剔除 C17/C21/C34/C53) | 0% 假阳性 (100% 原始单元格逐行验证)</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">339</div><div class="lbl">纯非重叠论文数（开放审计 201 篇：192 XML + 43 Excel）</div></div>
+    <div class="kpi alert"><div class="val">9 / 43 (20.9%)</div><div class="lbl">C60 新增 L1 确凿造假（95% CI: 11.4–35.2%）</div></div>
+    <div class="kpi alert"><div class="val">9 / 32 (28.1%)</div><div class="lbl">附一院关联三热点新增 L1 vs 非医院对照 0/11 (Fisher p=0.0836)</div></div>
+    <div class="kpi clean"><div class="val">0 / 9 (0.0%)</div><div class="lbl">田长麟校本部对照（0/36 全审计 100% CLEAN）</div></div>
+    <div class="kpi alert"><div class="val">6 / 23 · 4 / 5</div><div class="lbl">魏海明 6 篇 L1 新集群 · 熊伟 80% Excel L1 + 2026 新撤稿</div></div>
+  </div>
+
+  <section>
+    <h2>一、五大子集群洁净分母与精确统计对比</h2>
+    <div class="callout">
+      <strong>分母洁净化说明：</strong>原始抓取 354 篇中严格剔除 13 篇非中科大同名 <code>Wei Xiong</code> 论文及 2 篇撤稿声明（<code>PMID 42629136</code> 揭示熊伟 2026 年 <em>Br J Anaesth</em> 撤稿 <code>PMID 31383364</code>；<code>PMC9204974</code> 系王胜 <em>BMC Anesthesiol</em> 撤稿声明），确保全部 43 篇 Excel 与 192 篇 XML 分母 100% 真实无污染。
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>子集群 (Hub)</th><th class="num">纯有效数</th><th class="num">开放审计</th><th class="num">新增 L1</th>
+          <th class="num">L2轻微</th><th class="num">CLEAN XLS</th><th class="num">C60新增 Excel L1率</th>
+          <th class="num">C34+C60 累计 L1率</th><th class="num">期刊撤稿</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td><strong>C60-A 熊伟 (Wei Xiong, 中科大附一院神经内科/生医部)</strong></td>
+      <td class="num">32 <span class="muted">(剔除14)</span></td>
+      <td class="num">17 <span class="muted">(14 XML / 3 XLS)</span></td>
+      <td class="num"><span class="badge badge-red">2</span></td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num"><strong>66.7%</strong><br><span class="muted">[20.8–93.9%]</span></td>
+      <td class="num"><strong>4/5 (80.0%)</strong></td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <td><strong>C60-B 崔国良 (Guoliang Cui, 中科大/DKFZ)</strong></td>
+      <td class="num">16 <span class="muted">(剔除0)</span></td>
+      <td class="num">6 <span class="muted">(6 XML / 2 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>0.0%</strong><br><span class="muted">[0.0–65.8%]</span></td>
+      <td class="num"><strong>2/4 (50.0%)</strong></td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td><strong>C60-C 中科大附一院麻醉科 (王胜/李娟/康芳/刘琳)</strong></td>
+      <td class="num">109 <span class="muted">(剔除1)</span></td>
+      <td class="num">79 <span class="muted">(79 XML / 6 XLS)</span></td>
+      <td class="num"><span class="badge badge-red">2</span></td>
+      <td class="num">0</td>
+      <td class="num">4</td>
+      <td class="num"><strong>33.3%</strong><br><span class="muted">[9.7–70.0%]</span></td>
+      <td class="num"><strong>3/7 (42.9%)</strong></td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <td><strong>C60-D1 魏海明/傅斌清 (Haiming Wei / Binqing Fu, 免疫所/附一院)</strong></td>
+      <td class="num">100 <span class="muted">(剔除0)</span></td>
+      <td class="num">63 <span class="muted">(58 XML / 23 XLS)</span></td>
+      <td class="num"><span class="badge badge-red">5</span></td>
+      <td class="num">0</td>
+      <td class="num">18</td>
+      <td class="num"><strong>21.7%</strong><br><span class="muted">[9.7–41.9%]</span></td>
+      <td class="num"><strong>6/24 (25.0%)</strong></td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td><strong>C60-D2 田长麟 (Changlin Tian, 中科大本部结构生物学)</strong></td>
+      <td class="num">82 <span class="muted">(剔除0)</span></td>
+      <td class="num">36 <span class="muted">(35 XML / 9 XLS)</span></td>
+      <td class="num"><span class="badge badge-green">0</span></td>
+      <td class="num">0</td>
+      <td class="num">9</td>
+      <td class="num"><strong>0.0%</strong><br><span class="muted">[0.0–29.9%]</span></td>
+      <td class="num"><strong>1/10 (10.0%)</strong></td>
+      <td class="num">0</td>
+    </tr>
+        <tr style="background:#f7f9fc;font-weight:700;">
+          <td>Cluster C60 合计</td><td class="num">339</td><td class="num">201 (192 XML / 43 XLS)</td>
+          <td class="num"><span class="badge badge-red">9</span></td><td class="num">2</td><td class="num">32</td>
+          <td class="num">20.9% [11.4–35.2%]</td>
+          <td class="num">16/50 (32.0%)</td><td class="num">4</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="fig-box">
+      <img src="figures/c60_hub_landscape.png" alt="Cluster C60 Hub L1 Rates">
+      <div class="fig-cap">图 1：五大子集群 C60 新增（零重叠）与 C34+C60 累计 Excel L1 率及 95% Wilson 置信区间对比（附一院三热点 9/32 vs 非医院对照 0/11，Fisher 双侧 p = 0.0836）。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、核心统计显著性坍塌与原始单元格级铁证</h2>
+    <div class="fig-box">
+      <img src="figures/c60_statistical_collapse_twin.png" alt="Statistical Collapse Evidence">
+      <div class="fig-cap">图 2：（左）<code>PMC8260612</code>（魏海明/田志刚 <em>Nat Commun</em> 2021）13 例临床移植患者中 5 例为 +1 天错位克隆，剔除后 Day 15–16 单核细胞显著性彻底归零（p=0.0305/0.0282 → 0.1423/0.1241 NS）；（右）<code>PMC6608402</code>（彭丽/王胜 <em>Front Neurosci</em> 2019）全部 8 组手工加减造假，把真实 <code>I/R vs ISO</code> 零效应（p=0.9702）伪造为高度显著（p=0.000404）。</div>
+    </div>
+    <div class="fig-box">
+      <img src="figures/c60_forensic_cell_matrix.png" alt="Cell-Level Forensic Matrix">
+      <div class="fig-cap">图 3：四大跨集群原始 Excel 单元格级造假铁证汇总（<code>PMC8294184</code>、<code>PMID 40494934</code>、<code>PMC13371202</code>、<code>PMC11994419</code>）。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、9 篇新增 L1 确凿命中论文逐篇档案</h2>
+    
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #1</span>
+        <span class="hit-hub">C60-A_WeiXiong</span>
+        <span class="hit-id">PMC8294184</span>
+        <span class="hit-journal">Nature metabolism (2021)</span>
+      </div>
+      <div class="hit-title">Brain ethanol metabolism by astrocytic ALDH2 drives the behavioural effects of ethanol intoxication.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/33758417/" target="_blank">33758417</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s42255-021-00357-z" target="_blank">10.1038/s42255-021-00357-z</a></span>
+        <span><strong>一作:</strong> Shiyun Jin</span>
+        <span><strong>GEO/SRA:</strong> None cited</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Wei Xiong (#12/16, USTC co-senior collaborator with last/corr Li Zhang #16/16 — exact same senior pair as C34 PMID 40770448)</p>
+        <p><strong>定位工作簿：</strong><code>42255_2021_357_MOESM3_ESM.xlsx!1g &amp; MOESM10_ESM.xlsx!1a</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Cross-Assay Verbatim Copy + Exact /10 Decimal Shift + Exact Proportional Scaling (x0.8223686)</span></p>
+        <p><strong>单元格级实证：</strong>Fig 1g 中 ALDH2 酶活 (CE-activity, n=14/组) 28个数据点中有17个 (60.7%) 源自跨实验拼贴造假：野生型组5个点与 RT-PCR (CE-mRNA) 精确至6位小数完全一致，另6个点 (H6:M6) 为 Extended Data Fig 1a Postier 乘以精确常数 0.8223686；敲除组4个点与 CE-mRNA 精确至9位数字完全相同，另2个点被精确除以10 (0.967875→0.0967875；0.41824026→0.041824026) 人为压低10倍酶活。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>60.7% of Fig 1g enzymatic activity dataset fabricated; /10 shifts artificially depress KO enzyme activity 10-fold</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #2</span>
+        <span class="hit-hub">C60-A_WeiXiong</span>
+        <span class="hit-id">PMID38287154</span>
+        <span class="hit-journal">Nature chemical biology (2024)</span>
+      </div>
+      <div class="hit-title">PAFAH2 suppresses synchronized ferroptosis to ameliorate acute kidney injury.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38287154/" target="_blank">38287154</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41589-023-01528-7" target="_blank">10.1038/s41589-023-01528-7</a></span>
+        <span><strong>一作:</strong> Qianping Zhang</span>
+        <span><strong>GEO/SRA:</strong> None cited</span>
+        <span><strong>勘误:</strong> ErratumIn:38316917, ErratumIn:41588196</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Wei Xiong (#31/34, co-corresponding author with email; Quan Chen #34/34 senior/corr; paper already has 2 Author Corrections PMID 38316917 &amp; 41588196)</p>
+        <p><strong>定位工作簿：</strong><code>41589_2023_1528_MOESM23_ESM.xlsx!Extended Fig.2I/2J/2C &amp; MOESM26!Extended Fig.4A-B</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Cross-Dye Integer Subtraction (-1/-2/-3/-4 Preserving 3-4 Decimals) + 72-Cell Verbatim Time-Course Paste + Symmetric Triplets</span></p>
+        <p><strong>单元格级实证：</strong>1) ED Fig 2I (Liperfluo) 与 ED Fig 2J (MitoPeDPP) 两种不同脂质过氧化荧光探针之间，9个重复值中有7个仅差精确整数 (-1/-2/-3/-4) 且3-4位小数全同 (零公式, p&lt;10^-20)；2) ED Fig 4A-B 全部24列荧光动力学曲线的 6.0-7.0 min (72个7-9位小数单元格) 被原封不动粘贴为 7.5-8.5 min；3) ED Fig 2C Fer-1 组并排出现两组5位小数严格等差对称三元组 (公差 0.76354 与 1.46804)。该文此前已发布2次勘误。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Two independent fluorescent lipid-peroxidation assays &amp; all 24 kinetic curves compromised despite 2 prior Author Corrections</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #3</span>
+        <span class="hit-hub">C60-C_Anesthesiology</span>
+        <span class="hit-id">PMC6608402</span>
+        <span class="hit-journal">Frontiers in neuroscience (2019)</span>
+      </div>
+      <div class="hit-title">TGF-β2 Induces Gli1 in a Smad3-Dependent Manner Against Cerebral Ischemia/Reperfusion Injury After Isoflurane Post-conditioning in Rats.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/31297044/" target="_blank">31297044</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.3389/fnins.2019.00636" target="_blank">10.3389/fnins.2019.00636</a></span>
+        <span><strong>一作:</strong> Li Peng</span>
+        <span><strong>GEO/SRA:</strong> None cited</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Sheng Wang (#5/13, Anesthesiology 1st Affil Hosp USTC; First Author: Li Peng — SAME first author as PMC13371202! Senior: Ketao Ma)</p>
+        <p><strong>定位工作簿：</strong><code>Table_2_converted.xlsx!Sheet1/Sheet2/Sheet3/Sheet4 (Table S2 TTC Infarct Volumes)</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Rat Brain-Slice Reuse (0.00/-0.01 Shift) + Manual Additive Inflation (+20%/+10%) Manufacturing Headline Significance (p=0.971 -&gt; p=0.0004)</span></p>
+        <p><strong>单元格级实证：</strong>1) 8个实验组全部将同一批大鼠脑片总面积以 0.00 或 -0.01 偏移复用于 Sheet1-3 充当3只独立大鼠；2) 在实测梗死百分比 (E/C) 与论文最终发表的 Sheet4 (Fig 1B) 之间对全部8组实施手工加减伪造并保留后两位小数：I/R 实测 [7.12%, 16.25%, 19.19%] (14.19±6.29%) 被手工 +20%/+10%/+10% 抬高为 [27.12%, 26.25%, 29.18%] (27.52±1.50%)；ISO 实测 [8.95%, 19.63%, 13.41%] (14.00±5.36%) 被微调 +7%/-3%/+1% 为 [15.95%, 16.63%, 14.41%] (15.66±1.14%)。精确 t 检验重算：真实数据 I/R vs ISO t=0.040, p=0.9702 (完全无效应!)，而伪造数据变为 t=10.88, p=0.000404 (***)！</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>HEADLINE L1 SIGNIFICANCE FABRICATION: TRUE I/R vs ISO p=0.9702 (NS, 0.19% diff) -&gt; PUBLISHED p=0.000404 (***)</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #4</span>
+        <span class="hit-hub">C60-C_Anesthesiology</span>
+        <span class="hit-id">PMC13371202</span>
+        <span class="hit-journal">Molecular brain (2026)</span>
+      </div>
+      <div class="hit-title">Sevoflurane ameliorates cerebral ischemia-reperfusion injury by modulating mitochondrial dynamics and attenuating apoptosis via Shh-YAP1 signaling pathway.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/42169018/" target="_blank">42169018</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1186/s13041-026-01312-3" target="_blank">10.1186/s13041-026-01312-3</a></span>
+        <span><strong>一作:</strong> Li Peng</span>
+        <span><strong>GEO/SRA:</strong> None cited</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Sheng Wang (#8/8, LAST &amp; CORRESPONDING AUTHOR; First Author: Li Peng — SAME first author as 2019 PMC6608402!)</p>
+        <p><strong>定位工作簿：</strong><code>13041_2026_1312_MOESM1_ESM.xlsx!Sheet1 (Figure 4 YAP1 Western Blot)</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">21 Live Reverse-Engineered Excel Formulas (=TargetRatio*GAPDH) Back-Calculating Fake 'Raw' Western Blot Intensities</span></p>
+        <p><strong>单元格级实证：</strong>Fig 4 YAP1 Western Blot 原始数据表中，正常重复列 (X/Y/Z) 正向计算 =YAP1/GAPDH，但6个生物学重复中的3个 (V、W、AA列，共21个单元格) 在下方硬编码预设6位小数比值 (如 V41=0.22238, W41=0.187819, AA41=0.196661)，并在上方用活体 Excel 乘法公式 (=V41*AB34, =W41*AB34, =AA41*AB34) 反向倒推出带13位小数的虚假 ImageJ '原始灰度值' (如 24316.43642064)。且 MST1/2、LATS1/2、YAP1 三张蛋白表共用完全相同的 GAPDH 列。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>50% (3/6 replicates, 21 raw intensity values) of Fig 4 YAP1 Western blot mathematically reverse-engineered from target ratios</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #5</span>
+        <span class="hit-hub">C60-D1_WeiFu</span>
+        <span class="hit-id">PMC11994419</span>
+        <span class="hit-journal">Frontiers in immunology (2025)</span>
+      </div>
+      <div class="hit-title">CD121b-positive neutrophils predict immunosuppression in septic shock.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/40230851/" target="_blank">40230851</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.3389/fimmu.2025.1565797" target="_blank">10.3389/fimmu.2025.1565797</a></span>
+        <span><strong>一作:</strong> Jian Chen</span>
+        <span><strong>GEO/SRA:</strong> GSA HRA007050/54/60 cited (no GEO)</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Haiming Wei (#11/11, LAST/SENIOR AUTHOR) &amp; Binqing Fu (#10/11, co-senior); First/2nd: Jian Chen, Jinghe Zhang</p>
+        <p><strong>定位工作簿：</strong><code>Table2.xlsx!Figure 6, sample information, Figure 6G-H</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Clinical Cohort Fabrication: 9 Healthy Donors Cloned (+ Exact /10 Shift) + 10-Donor Verbatim Demographics Copy + 10 Contradictory Septic Shock Patients</span></p>
+        <p><strong>单元格级实证：</strong>三重临床队列源数据造假：1) Fig 6 血浆 sCD121b 中9名连续健康供者 (HD 57-65) 被原样复制为不同年龄/性别的 HD 95-103 (其中8人精确至6位小数全同，HD 61 的 10.8103 被精确除以10变为 HD 99 的 1.08103)；2) 样本信息表中10名连续供者的性别与年龄完全复制 (HD 1-10 == HD 34-43, p&lt;10^-18)；3) Fig 6G-H 脓毒性休克患者 Patient 140-149 重复录入两次且 IL-6 数值完全矛盾 (如 P141 为 850.53 vs 265.43 pg/mL)。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Clinical healthy-control cohort inflated with 9 cloned donors &amp; 10 duplicated demographics; 10 ICU patient IDs carry conflicting IL-6 assays</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #6</span>
+        <span class="hit-hub">C60-D1_WeiFu</span>
+        <span class="hit-id">PMID40494934</span>
+        <span class="hit-journal">Nature immunology (2025)</span>
+      </div>
+      <div class="hit-title">Targeting lactylation reinforces NK cell cytotoxicity within the tumor microenvironment.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/40494934/" target="_blank">40494934</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41590-025-02178-8" target="_blank">10.1038/s41590-025-02178-8</a></span>
+        <span><strong>一作:</strong> Jing Jin</span>
+        <span><strong>GEO/SRA:</strong> None cited</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Haiming Wei (#9/10, CO-CORRESPONDING SENIOR AUTHOR with email; Yi Wang #10/10 corr; Binqing Fu NOT an author)</p>
+        <p><strong>定位工作簿：</strong><code>41590_2025_2178_MOESM5_ESM_converted.xlsx!ED Fig.2d, ED Fig.5d/8d, Fig.1e/2c</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Cross-Receptor MFI Block Swap (NKG2D&lt;-&gt;CD38) + Tenths-Preserving Integer Shifts + 74/76 Remission-Patient Mitochondria Split into Relapse Ctrl vs NR</span></p>
+        <p><strong>单元格级实证：</strong>三处独立 L1 铁证：1) ED Fig 2d 两种不同表面受体 (NKG2D Ctrl vs CD38 Ctrl) 的10个流式 MFI 值中有8个成块对调 ([464,381,686,664] 与 [701,731,119,140])；2) ED Fig 5d 与 ED Fig 8d 的 NaLa 组8个流式凋亡百分比中有6个仅做保留十分位的整数偏移 [0,-2,0,0,+1,-1]；3) Fig 1e 非复发缓解患者 (No-relapse) 76条线粒体长度中的74条 (97.4%) 被按 1.20 μm 阈值一分为二，52条较短值塞入 Fig 2c Ctrl (复发对照)，22条较长值塞入 Fig 2c NR (NR治疗组)！</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Cross-receptor swapping + artificial bimodal threshold-splitting of remission mitochondria into Relapse Ctrl vs NR-treated groups</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #7</span>
+        <span class="hit-hub">C60-D1_WeiFu</span>
+        <span class="hit-id">PMID36959292</span>
+        <span class="hit-journal">Nature immunology (2023)</span>
+      </div>
+      <div class="hit-title">Tumors evade immune cytotoxicity by altering the surface topology of NK cells.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/36959292/" target="_blank">36959292</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41590-023-01462-9" target="_blank">10.1038/s41590-023-01462-9</a></span>
+        <span><strong>一作:</strong> Xiaohu Zheng</span>
+        <span><strong>GEO/SRA:</strong> None cited</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Haiming Wei (#14/14, LAST &amp; CO-CORR); Zhigang Tian (#12/14, co-corr); Xiaohu Zheng (#1/14, first &amp; co-corr); Binqing Fu (#10/14)</p>
+        <p><strong>定位工作簿：</strong><code>41590_2023_1462_MOESM24_ESM.xlsx!Sheet1 (ED Fig.8i) &amp; MOESM15!Sheet1 (Fig.5h)</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Exact +0.01/+0.02 Stepped Cytolysis Values Sharing 5 Trailing Decimals (01133) + Repetitive 4/6/7/9 Digit-Pattern FPKM Row</span></p>
+        <p><strong>单元格级实证：</strong>1) ED Fig 8i (10:1 效靶比肿瘤浸润 NK 杀伤曲线) 连续4个7位小数时间点 [0.1101133, 0.1201133, 0.1301133, 0.1501133] 呈现精确 +0.01/+0.01/+0.02 步进且后5位小数 '01133' 完全锁死 (p&lt;10^-16)，前序为手工2位小数步进 [0.01..0.07]；2) Fig 5h Row 97 全部15个 FPKM 重复值呈现高频 4/6/7/9 键盘指法伪造尾数 (如 9.746497, 12.476497, 9.976427, 12.976437, 6.946437)。</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Key intratumoral-NK cytolysis kinetic curve and RNA-seq FPKM replicate table manually fabricated</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #8</span>
+        <span class="hit-hub">C60-D1_WeiFu</span>
+        <span class="hit-id">PMC10983113</span>
+        <span class="hit-journal">Cell reports. Medicine (2024)</span>
+      </div>
+      <div class="hit-title">Pyroptotic T cell-derived active IL-16 has a driving function in ovarian endometriosis development.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/38508138/" target="_blank">38508138</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1016/j.xcrm.2024.101476" target="_blank">10.1016/j.xcrm.2024.101476</a></span>
+        <span><strong>一作:</strong> Jinghe Zhang</span>
+        <span><strong>GEO/SRA:</strong> LIVE GSE229735</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Haiming Wei (#12/12, LAST &amp; CO-CORR) &amp; Binqing Fu (#11/12, CO-CORR); Zhigang Tian (#10/12); First: Jinghe Zhang</p>
+        <p><strong>定位工作簿：</strong><code>mmc2.xlsx!Figure6 E/F &amp; Figure5 L/M/Q vs Figure7 F</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">Cross-Cell-Type Verbatim Dataset Reuse (Primary Endometrial T Cells == Jurkat Cell Line) + Opposite-Intervention ELISA Value Reuse</span></p>
+        <p><strong>单元格级实证：</strong>1) Fig 6E (人原代子宫内膜 T 细胞对照) 全部4个8位小数测量值 [0.05219299, 0.055169, 0.096723, 0.071794] 被原封不动复制为 Fig 6F (Jurkat 白血病细胞系 0 μM 铁处理组)，且跨剂量反复复写相同8位小数；2) 活性 IL-16 ELISA 中精确5位小数 88.19712 同时出现在三个不同实验/抑制剂组 (Fig 5L NE对照、Fig 5Q Z-DEVD、Fig 7F Z30702029)，而 74.31424 同时充当加铁处理 (Iron) 与去铁螯合剂 (DFO) 两个完全相反干预组！</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>Human primary clinical T cells conflated with immortalized Jurkat cell line; identical ELISA points reused across opposite pharmacological interventions</p>
+      </div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="hit-rank">L1 #9</span>
+        <span class="hit-hub">C60-D1_WeiFu</span>
+        <span class="hit-id">PMC8260612</span>
+        <span class="hit-journal">Nature communications (2021)</span>
+      </div>
+      <div class="hit-title">Inflammatory monocytes promote pre-engraftment syndrome and tocilizumab can therapeutically limit pathology in patients.</div>
+      <div class="hit-meta">
+        <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/34230468/" target="_blank">34230468</a></span>
+        <span><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-021-24412-1" target="_blank">10.1038/s41467-021-24412-1</a></span>
+        <span><strong>一作:</strong> Linlin Jin</span>
+        <span><strong>GEO/SRA:</strong> LIVE GSE128562</span>
+        <span><strong>勘误:</strong> 无</span>
+      </div>
+      <div class="hit-body">
+        <p><strong>目标 PI 角色：</strong>Haiming Wei (#14/14, LAST &amp; CO-CORR); Zhigang Tian (#13/14, CO-CORR); Binqing Fu (#6/14); Rui Sun (#12/14)</p>
+        <p><strong>定位工作簿：</strong><code>41467_2021_24412_MOESM4_ESM.xlsx!Figure 2 (Fig. 2e/2f/2g Clinical CBC Trajectories)</code> &nbsp;|&nbsp; <strong>手法分类：</strong><span class="mo-tag">5/13 Cord-Blood Transplant Patients Are +1-Day Shifted Clones (Incl. Cross-Group PES==Non-PES!) Driving Day 15-16 Significance Flip (p=0.031/0.028 -&gt; NS!)</span></p>
+        <p><strong>单元格级实证：</strong>Fig 2e/2f/2g 连续16天监测的13例脐带血移植临床患者中，竟有5例为精确 +1 天错位克隆患者 (跨越单核/淋巴/中性粒三项血常规合计 209/210 单元格完全一致！)，甚至包含跨组克隆：PES 组患者 B (第1-15天) == Non-PES 组患者 N (第2-16天) 45/45 全同！其余4对为 PES C==G (44/45)、PES F==H (45/45)、Non-PES L==O (45/45)、Non-PES M==P (30/30)。剔除5例克隆患者后 Fig 2e 核心单核细胞显著性彻底坍塌：Day 15 p=0.0305 (*) → p=0.1423 (NS)；Day 16 p=0.0282 (*) → p=0.1241 (NS)！与同院张智团队 Nat Metab 2023 呈现高度一致的 '+1天错位克隆' 作案手法！</p>
+        <p class="impact-line"><strong>统计/结论影响：</strong>HEADLINE L1 SIGNIFICANCE COLLAPSE: Fig 2e Monocytes Day 15 p=0.0305-&gt;0.1423 (NS) &amp; Day 16 p=0.0282-&gt;0.1241 (NS) upon removing 5 cloned patients</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、公平归因说明与零假阳性剔除日志</h2>
+    <div class="callout-clean">
+      <strong>拒绝株连、诚实呈现阴性结果：</strong>
+      <ul>
+        <li><strong>田长麟（<code>C60-D2</code>）</strong>：C60 扩展审计 <strong>0/9 Excel、0/36 全文 100% CLEAN</strong>（8 篇预警全部核实为良性结构生物学/EPR/公式假阳性），确认 C34 <code>PMC13279772</code> 系孤立外协案例。</li>
+        <li><strong>崔国良（<code>C60-B</code>）</strong>：2021–2023 早期两篇开放 Excel 论文 <strong>0/2 L1</strong>（仅 <code>PMC10602850</code> 存在 1 处 4 格轻微 L2 笔误，不计 L1），异常仅见于其 2024–2026 两篇 C34 论文。</li>
+        <li><strong>傅斌清（<code>C60-D1</code>）</strong>：虽系魏海明 4 篇 L1 共同作者/通讯，但未参与 <code>PMID 40494934</code>，且脱离魏海明的 1 篇独立 Excel 论文 <strong>0/1 CLEAN</strong>。</li>
+        <li><strong>李娟 / 康芳 / 刘琳（<code>C60-C</code>）</strong>：C60 扩展 <strong>0 新增 L1</strong>；麻醉科两篇新增 L1 精准锁定同一第一作者 <strong>彭丽 (Li Peng) + 王胜 (Sheng Wang)</strong> 7 年纵向复发链（2019 → 2026）。</li>
+      </ul>
+    </div>
+    <p><strong>Zero-FP 质量门槛：</strong>全部 32 篇自动预警论文中，9 篇确证 L1，2 篇划入 L2 轻微笔误（<code>PMC7803741</code>、<code>PMC10602850</code>，不计 L1），21 篇经原始工作簿/代码核查彻底排除为良性 FP（含 EnrichGO、WGCNA 中心化、CellPhoneDB、HOMER、EPR ADC、AF2 基准、WT 重绘等）。</p>
+  </section>
+</div>
+</body>
+</html>

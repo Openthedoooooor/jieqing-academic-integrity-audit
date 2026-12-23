@@ -1,0 +1,710 @@
+{
+  "schema_version": "finding_schema.v1",
+  "generated_at": "2026-12-15T16:10:20.691507+00:00",
+  "paper_meta": {
+    "paper_id": "PMC4664398",
+    "doi": "10.1371/journal.pone.0143659",
+    "pmcid": "PMC4664398",
+    "pmid": null,
+    "paper_title": "",
+    "journal": "",
+    "year": null,
+    "corresponding_author": null,
+    "files_scanned": [
+      "/tmp/phase3_seq_bench/PMC4664398.txt"
+    ]
+  },
+  "summary": {
+    "corpus_species": "human",
+    "total_sequences": 4,
+    "valid_sequences": 4,
+    "total_primer_pairs": 2,
+    "valid_primer_pairs": 2,
+    "iclac_cell_line_hits": 2,
+    "total_findings": 2,
+    "l1_findings": 0,
+    "l2_findings": 2,
+    "l3_findings": 0
+  },
+  "timing": {
+    "human_blast_sec": 0.599,
+    "mouse_blast_sec": 0.544,
+    "total_blast_sec": 1.143,
+    "unique_sequences": 4,
+    "total_sequences": 4,
+    "threads": 8
+  },
+  "db_info": {
+    "db_dir": "/home/auditor/data4/paper_audit/blast_db",
+    "human_db": "/home/auditor/data4/paper_audit/blast_db/human_transcripts",
+    "mouse_db": "/home/auditor/data4/paper_audit/blast_db/mouse_transcripts",
+    "gene_alias_db": "/home/auditor/data4/paper_audit/blast_db/gene_aliases.sqlite",
+    "iclac_source": "Cross-Contaminations_v14_distribution.xlsx",
+    "fingerprint_db": "/home/auditor/data4/paper_audit/blast_db/primer_fingerprints.sqlite"
+  },
+  "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC4664398 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC4664398.txt",
+  "findings": [
+    {
+      "finding_id": "SEQ-688D224F26BC",
+      "paper_id": "PMC4664398",
+      "doi": "10.1371/journal.pone.0143659",
+      "pmcid": "PMC4664398",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `HO-8910`（文中写作 `HO-8910`，共出现 3 次；登记号 ICLAC-00606，Table 1（无已知真实原始株））：常被误用作「Ovarian carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC4664398.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "HO-8910",
+        "matched_text": "HO-8910",
+        "registration_id": "ICLAC-00606",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_6868",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Ovarian carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "26116706, 28851942",
+        "occurrence_count": 3,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "dical University (HMUIRB20150023) and all efforts were made to minimize suffering. Cell lines and cell culture Human ovarian cancer cell line UACC-1598, SKOV3, HO-8910, and HO-8910PM were purchased from the Type Culture Collection of the Chinese Academy of Sci",
+          "ockdown of endogenous RPL22L1 , it was chosen for subsequent analyses ( S3 Fig ). Except SKOV3-RPL22L1 and the control cells, we used another two OC cell lines HO-8910 and HO-8910PM with lower RPL22L1 expression to transient transfected with RPL22L1 for furthe",
+          "ys. Knockdown of RPL22L1 in UACC-1598 cells (1598-siRPL22L1) caused clear ression of cells migration and invasion. Over-expression of RPL22L1 in SKOV3-RPL22L1, HO-8910 (8910-RPL22L1), and HO-8910PM (8910PM-RPL22L1) cells could significantly enhance cells migra"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC4664398_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC4664398_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC4664398 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC4664398.txt",
+      "created_at": "2026-12-15T16:10:20.691409+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    },
+    {
+      "finding_id": "SEQ-4C8849BD9297",
+      "paper_id": "PMC4664398",
+      "doi": "10.1371/journal.pone.0143659",
+      "pmcid": "PMC4664398",
+      "pmid": null,
+      "paper_title": "",
+      "journal": "",
+      "year": null,
+      "corresponding_author": null,
+      "modality": "seq_reagent",
+      "engine": "seq_reagent.iclac_cell_line:v1.0",
+      "tier": "L2",
+      "category": "iclac_misidentified_cell_line",
+      "confidence": 0.96,
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `HO-8910PM`（文中写作 `HO-8910PM`，共出现 3 次；登记号 ICLAC-00607，Table 1（无已知真实原始株））：常被误用作「Ovarian carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。",
+      "location": {
+        "file": "PMC4664398.txt"
+      },
+      "technical_evidence": {
+        "canonical_name": "HO-8910PM",
+        "matched_text": "HO-8910PM",
+        "registration_id": "ICLAC-00607",
+        "iclac_table": "no_authentic_stock",
+        "cellosaurus_ac": "CVCL_0310",
+        "claimed_species": "Human",
+        "claimed_cell_type": "Ovarian carcinoma",
+        "contaminating_cell_line": "HeLa",
+        "actual_species": "Human",
+        "actual_cell_type": "Cervical adenocarcinoma",
+        "contaminant_cellosaurus_ac": "CVCL_0030",
+        "pubmed_id": "28851942",
+        "occurrence_count": 3,
+        "has_cell_context": true,
+        "disclosed_by_author": false,
+        "context_snippets": [
+          "ity (HMUIRB20150023) and all efforts were made to minimize suffering. Cell lines and cell culture Human ovarian cancer cell line UACC-1598, SKOV3, HO-8910, and HO-8910PM were purchased from the Type Culture Collection of the Chinese Academy of Sciences (Shangh",
+          "ndogenous RPL22L1 , it was chosen for subsequent analyses ( S3 Fig ). Except SKOV3-RPL22L1 and the control cells, we used another two OC cell lines HO-8910 and HO-8910PM with lower RPL22L1 expression to transient transfected with RPL22L1 for further functional",
+          "UACC-1598 cells (1598-siRPL22L1) caused clear ression of cells migration and invasion. Over-expression of RPL22L1 in SKOV3-RPL22L1, HO-8910 (8910-RPL22L1), and HO-8910PM (8910PM-RPL22L1) cells could significantly enhance cells migration and invasion ( P &lt; 0"
+        ]
+      },
+      "artifact_paths": [
+        "/tmp/phase3_seq_bench/results/PMC4664398_seq_reagent.json",
+        "/tmp/phase3_seq_bench/results/PMC4664398_seq_reagent.html"
+      ],
+      "repro_command": "/home/auditor/data4/paper_audit/seq_reagent/venv/bin/python3 /home/auditor/data4/paper_audit/seq_reagent/audit_seq_reagent.py --paper-id PMC4664398 --db-dir /home/auditor/data4/paper_audit/blast_db --threads 8 --input /tmp/phase3_seq_bench/PMC4664398.txt",
+      "created_at": "2026-12-15T16:10:20.691409+00:00",
+      "review": {
+        "reviewer_1": null,
+        "reviewer_1_verdict": "pending",
+        "reviewer_2": null,
+        "reviewer_2_verdict": "pending",
+        "notes": ""
+      }
+    }
+  ],
+  "sequence_verifications": [
+    {
+      "seq_id": "SEQ_0001",
+      "sequence_dna": "AGAAGGTTAAAGTCAATGG",
+      "length": 19,
+      "claimed_gene": "RPL22L1",
+      "claimed_gene_raw": "RPL22L1",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC4664398.txt::prose::RPL22L1::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "RPL22L1",
+        "CCNT2"
+      ],
+      "top_mouse_genes": [
+        "Il6ra",
+        "Rpl22l1",
+        "Gm15421",
+        "Parm1"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000463836.1",
+        "gene_symbol": "RPL22L1",
+        "ensg_id": "ENSG00000163584.18",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 19,
+        "qlen": 19,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 144,
+        "send": 162,
+        "evalue": 0.006,
+        "bitscore": 38.2,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000197679",
+        "gene_symbol": "Il6ra",
+        "ensg_id": "ENSMUSG00000027947",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 19,
+        "qlen": 19,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 8188,
+        "send": 8206,
+        "evalue": 0.003,
+        "bitscore": 38.2,
+        "hit_quality": "perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `AGAAGGTTAAAGTCAATGG` 正确匹配人源目标基因 `RPL22L1`（声明 `RPL22L1`，ENST00000463836.1，一致性 100.0%，19/19 nt）。",
+      "location": {
+        "file": "PMC4664398.txt",
+        "char_offset": 12410
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC4664398.txt",
+      "context_snippet": "(Roche). The specific primers for human RPL22L1 and GAPDH were as follows: RPL22L1 forward primer, 5′-AGAAGGTTAAAGTCAATGG-3′ and reverse primer, 5′-ATCACGAAGATTGTTCTTC-3′ ; GAPDH forward primer, 5′-ATCACT"
+    },
+    {
+      "seq_id": "SEQ_0002",
+      "sequence_dna": "ATCACGAAGATTGTTCTTC",
+      "length": 19,
+      "claimed_gene": "RPL22L1",
+      "claimed_gene_raw": "RPL22L1",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC4664398.txt::prose::RPL22L1::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "RPL22L1"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000463836.1",
+        "gene_symbol": "RPL22L1",
+        "ensg_id": "ENSG00000163584.18",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 19,
+        "qlen": 19,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 301,
+        "send": 283,
+        "evalue": 0.006,
+        "bitscore": 38.2,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000164539",
+        "gene_symbol": "Spag17",
+        "ensg_id": "ENSMUSG00000027867",
+        "biotype": "protein_coding",
+        "pident": 94.118,
+        "align_len": 17,
+        "qlen": 19,
+        "qcov": 0.8947,
+        "mismatch": 1,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 1583,
+        "send": 1567,
+        "evalue": 12.0,
+        "bitscore": 26.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `ATCACGAAGATTGTTCTTC` 正确匹配人源目标基因 `RPL22L1`（声明 `RPL22L1`，ENST00000463836.1，一致性 100.0%，19/19 nt）。",
+      "location": {
+        "file": "PMC4664398.txt",
+        "char_offset": 12456
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC4664398.txt",
+      "context_snippet": "L1 and GAPDH were as follows: RPL22L1 forward primer, 5′-AGAAGGTTAAAGTCAATGG-3′ and reverse primer, 5′-ATCACGAAGATTGTTCTTC-3′ ; GAPDH forward primer, 5′-ATCACTGCCACCCAGAAGAC-3′ and reverse primer, 5′- TTTC"
+    },
+    {
+      "seq_id": "SEQ_0003",
+      "sequence_dna": "ATCACTGCCACCCAGAAGAC",
+      "length": 20,
+      "claimed_gene": "GAPDH",
+      "claimed_gene_raw": "GAPDH",
+      "claimed_species": "human",
+      "role": "forward",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC4664398.txt::prose::GAPDH::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "GAPDH",
+        "ENSG00000293174",
+        "ENSG00000293080"
+      ],
+      "top_mouse_genes": [
+        "Gm3839",
+        "Gm10358",
+        "Gapdh",
+        "Gm47854",
+        "Vmn2r60",
+        "Gm4691",
+        "Gm5069",
+        "Gm11960"
+      ],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000619601.1",
+        "gene_symbol": "GAPDH",
+        "ensg_id": "ENSG00000111640.15",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 415,
+        "send": 434,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000181173",
+        "gene_symbol": "Gm3839",
+        "ensg_id": "ENSMUSG00000097148",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "plus",
+        "sstart": 1048,
+        "send": 1067,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `ATCACTGCCACCCAGAAGAC` 正确匹配人源目标基因 `GAPDH`（声明 `GAPDH`，ENST00000619601.1，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC4664398.txt",
+        "char_offset": 12506
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC4664398.txt",
+      "context_snippet": "er, 5′-AGAAGGTTAAAGTCAATGG-3′ and reverse primer, 5′-ATCACGAAGATTGTTCTTC-3′ ; GAPDH forward primer, 5′-ATCACTGCCACCCAGAAGAC-3′ and reverse primer, 5′- TTTCTAGACGGCAGGTCAGG-3′ . Expression of RPL22L1 in samp"
+    },
+    {
+      "seq_id": "SEQ_0004",
+      "sequence_dna": "TTTCTAGACGGCAGGTCAGG",
+      "length": 20,
+      "claimed_gene": "GAPDH",
+      "claimed_gene_raw": "GAPDH",
+      "claimed_species": "human",
+      "role": "reverse",
+      "is_negative_control": false,
+      "is_genomic_context": false,
+      "pair_group": "PMC4664398.txt::prose::GAPDH::human",
+      "verdict": "VALID",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "matched_claimed_gene": true,
+      "match_reason": "human:exact_symbol",
+      "top_human_genes": [
+        "GAPDH"
+      ],
+      "top_mouse_genes": [],
+      "best_human_hit": {
+        "species": "human",
+        "transcript_id": "ENST00000619601.1",
+        "gene_symbol": "GAPDH",
+        "ensg_id": "ENSG00000111640.15",
+        "biotype": "protein_coding",
+        "pident": 100.0,
+        "align_len": 20,
+        "qlen": 20,
+        "qcov": 1.0,
+        "mismatch": 0,
+        "gapopen": 0,
+        "effective_mismatches": 0,
+        "sstrand": "minus",
+        "sstart": 625,
+        "send": 606,
+        "evalue": 0.001,
+        "bitscore": 40.1,
+        "hit_quality": "perfect"
+      },
+      "best_mouse_hit": {
+        "species": "mouse",
+        "transcript_id": "ENSMUST00000206399",
+        "gene_symbol": "Garre1",
+        "ensg_id": "ENSMUSG00000066571",
+        "biotype": "protein_coding",
+        "pident": 89.474,
+        "align_len": 19,
+        "qlen": 20,
+        "qcov": 0.95,
+        "mismatch": 2,
+        "gapopen": 0,
+        "effective_mismatches": 3,
+        "sstrand": "minus",
+        "sstart": 1188,
+        "send": 1170,
+        "evalue": 233.0,
+        "bitscore": 22.3,
+        "hit_quality": "partial"
+      },
+      "cross_paper_matches": [],
+      "summary_zh": "序列 `TTTCTAGACGGCAGGTCAGG` 正确匹配人源目标基因 `GAPDH`（声明 `GAPDH`，ENST00000619601.1，一致性 100.0%，20/20 nt）。",
+      "location": {
+        "file": "PMC4664398.txt",
+        "char_offset": 12553
+      },
+      "source_file": "/tmp/phase3_seq_bench/PMC4664398.txt",
+      "context_snippet": "r, 5′-ATCACGAAGATTGTTCTTC-3′ ; GAPDH forward primer, 5′-ATCACTGCCACCCAGAAGAC-3′ and reverse primer, 5′- TTTCTAGACGGCAGGTCAGG-3′ . Expression of RPL22L1 in samples was normalized to that of GAPDH and the fold"
+    }
+  ],
+  "primer_pair_checks": [
+    {
+      "pair_group": "PMC4664398.txt::prose::RPL22L1::human",
+      "claimed_gene": "RPL22L1",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0001",
+      "reverse_seq_id": "SEQ_0002",
+      "forward_seq": "AGAAGGTTAAAGTCAATGG",
+      "reverse_seq": "ATCACGAAGATTGTTCTTC",
+      "verdict": "VALID_AMPLICON",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        158
+      ],
+      "min_amplicon_bp": 158,
+      "max_amplicon_bp": 158,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000295830.13",
+          "gene_symbol": "RPL22L1",
+          "biotype": "protein_coding",
+          "f_pos": [
+            147,
+            165
+          ],
+          "r_pos": [
+            304,
+            286
+          ],
+          "amplicon_bp": 158,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000463836.1",
+          "gene_symbol": "RPL22L1",
+          "biotype": "protein_coding",
+          "f_pos": [
+            144,
+            162
+          ],
+          "r_pos": [
+            301,
+            283
+          ],
+          "amplicon_bp": 158,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000466674.5",
+          "gene_symbol": "RPL22L1",
+          "biotype": "protein_coding",
+          "f_pos": [
+            179,
+            197
+          ],
+          "r_pos": [
+            336,
+            318
+          ],
+          "amplicon_bp": 158,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000494771.5",
+          "gene_symbol": "RPL22L1",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            224,
+            242
+          ],
+          "r_pos": [
+            381,
+            363
+          ],
+          "amplicon_bp": 158,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000475836.5",
+          "gene_symbol": "RPL22L1",
+          "biotype": "nonsense_mediated_decay",
+          "f_pos": [
+            214,
+            232
+          ],
+          "r_pos": [
+            371,
+            353
+          ],
+          "amplicon_bp": 158,
+          "orientation": "convergent"
+        }
+      ],
+      "summary_zh": "电子 PCR 验证通过：正/反向引物在 human 基因 `RPL22L1`（ENST00000295830.13）上呈异链相对扩增，预期扩增子长度 158–158 bp（合法范围 50–1500 bp）。"
+    },
+    {
+      "pair_group": "PMC4664398.txt::prose::GAPDH::human",
+      "claimed_gene": "GAPDH",
+      "claimed_species": "human",
+      "forward_seq_id": "SEQ_0003",
+      "reverse_seq_id": "SEQ_0004",
+      "forward_seq": "ATCACTGCCACCCAGAAGAC",
+      "reverse_seq": "TTTCTAGACGGCAGGTCAGG",
+      "verdict": "VALID_AMPLICON",
+      "tier": null,
+      "category": null,
+      "confidence": 0.99,
+      "species_checked": "human",
+      "amplicon_lengths": [
+        208,
+        211
+      ],
+      "min_amplicon_bp": 208,
+      "max_amplicon_bp": 211,
+      "matched_transcripts": [
+        {
+          "transcript_id": "ENST00000396859.5",
+          "gene_symbol": "GAPDH",
+          "biotype": "protein_coding",
+          "f_pos": [
+            620,
+            639
+          ],
+          "r_pos": [
+            830,
+            811
+          ],
+          "amplicon_bp": 211,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000396861.5",
+          "gene_symbol": "GAPDH",
+          "biotype": "protein_coding",
+          "f_pos": [
+            692,
+            711
+          ],
+          "r_pos": [
+            902,
+            883
+          ],
+          "amplicon_bp": 211,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000619601.1",
+          "gene_symbol": "GAPDH",
+          "biotype": "protein_coding",
+          "f_pos": [
+            415,
+            434
+          ],
+          "r_pos": [
+            625,
+            606
+          ],
+          "amplicon_bp": 211,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000229239.10",
+          "gene_symbol": "GAPDH",
+          "biotype": "protein_coding",
+          "f_pos": [
+            617,
+            636
+          ],
+          "r_pos": [
+            827,
+            808
+          ],
+          "amplicon_bp": 211,
+          "orientation": "convergent"
+        },
+        {
+          "transcript_id": "ENST00000396858.5",
+          "gene_symbol": "GAPDH",
+          "biotype": "protein_coding",
+          "f_pos": [
+            680,
+            699
+          ],
+          "r_pos": [
+            890,
+            871
+          ],
+          "amplicon_bp": 211,
+          "orientation": "convergent"
+        }
+      ],
+      "summary_zh": "电子 PCR 验证通过：正/反向引物在 human 基因 `GAPDH`（ENST00000396859.5）上呈异链相对扩增，预期扩增子长度 208–211 bp（合法范围 50–1500 bp）。"
+    }
+  ],
+  "cell_line_hits": [
+    {
+      "canonical_name": "HO-8910",
+      "matched_text": "HO-8910",
+      "registration_id": "ICLAC-00606",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_6868",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Ovarian carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "26116706, 28851942",
+      "reported_by": "Ye et al, 2015; Bian et al, 2017",
+      "occurrence_count": 3,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC4664398.txt",
+      "context_snippets": [
+        "dical University (HMUIRB20150023) and all efforts were made to minimize suffering. Cell lines and cell culture Human ovarian cancer cell line UACC-1598, SKOV3, HO-8910, and HO-8910PM were purchased from the Type Culture Collection of the Chinese Academy of Sci",
+        "ockdown of endogenous RPL22L1 , it was chosen for subsequent analyses ( S3 Fig ). Except SKOV3-RPL22L1 and the control cells, we used another two OC cell lines HO-8910 and HO-8910PM with lower RPL22L1 expression to transient transfected with RPL22L1 for furthe",
+        "ys. Knockdown of RPL22L1 in UACC-1598 cells (1598-siRPL22L1) caused clear ression of cells migration and invasion. Over-expression of RPL22L1 in SKOV3-RPL22L1, HO-8910 (8910-RPL22L1), and HO-8910PM (8910PM-RPL22L1) cells could significantly enhance cells migra"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `HO-8910`（文中写作 `HO-8910`，共出现 3 次；登记号 ICLAC-00606，Table 1（无已知真实原始株））：常被误用作「Ovarian carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    },
+    {
+      "canonical_name": "HO-8910PM",
+      "matched_text": "HO-8910PM",
+      "registration_id": "ICLAC-00607",
+      "iclac_table": "no_authentic_stock",
+      "cellosaurus_ac": "CVCL_0310",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Ovarian carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_species": "Human",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "contaminant_cellosaurus_ac": "CVCL_0030",
+      "pubmed_id": "28851942",
+      "reported_by": "Bian et al, 2017",
+      "occurrence_count": 3,
+      "has_cell_context": true,
+      "disclosed_by_author": false,
+      "tier": "L2",
+      "confidence": 0.96,
+      "source_file": "/tmp/phase3_seq_bench/PMC4664398.txt",
+      "context_snippets": [
+        "ity (HMUIRB20150023) and all efforts were made to minimize suffering. Cell lines and cell culture Human ovarian cancer cell line UACC-1598, SKOV3, HO-8910, and HO-8910PM were purchased from the Type Culture Collection of the Chinese Academy of Sciences (Shangh",
+        "ndogenous RPL22L1 , it was chosen for subsequent analyses ( S3 Fig ). Except SKOV3-RPL22L1 and the control cells, we used another two OC cell lines HO-8910 and HO-8910PM with lower RPL22L1 expression to transient transfected with RPL22L1 for further functional",
+        "UACC-1598 cells (1598-siRPL22L1) caused clear ression of cells migration and invasion. Over-expression of RPL22L1 in SKOV3-RPL22L1, HO-8910 (8910-RPL22L1), and HO-8910PM (8910PM-RPL22L1) cells could significantly enhance cells migration and invasion ( P &lt; 0"
+      ],
+      "summary_zh": "检测到 ICLAC 登记误认/交叉污染细胞系 `HO-8910PM`（文中写作 `HO-8910PM`，共出现 3 次；登记号 ICLAC-00607，Table 1（无已知真实原始株））：常被误用作「Ovarian carcinoma」，实际已被证实为 `HeLa`（Cervical adenocarcinoma）污染/替代（文中未见对该细胞系交叉污染的明确说明）。"
+    }
+  ]
+}

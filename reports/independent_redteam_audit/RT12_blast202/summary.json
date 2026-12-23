@@ -1,0 +1,51 @@
+{
+  "audit_id": "RT-12-BLAST-202",
+  "total_papers_in_manifest": 202,
+  "manifest_vs_adv_note": "blast_202.json has 202 papers (48 ADV-5 + 154 ADV-15). Two ADV-5 papers (10.1038/s41586-025-08656-1 and 10.1186/s12943-019-1079-y) are absent from blast_202.json.",
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 164,
+    "QUALIFIED_L1_ALT_POSSIBLE": 22,
+    "DEMOTE_TO_L2": 3,
+    "ALREADY_CORRECTED_OR_EOC": 12,
+    "NON_MAINLAND_LEAK": 1
+  },
+  "empty_pmids_in_manifest": 60,
+  "empty_pmids_resolved_live_api": 60,
+  "empty_pmids_still_unresolved": 0,
+  "live_retractions": 0,
+  "live_corrections_total": 12,
+  "missed_corrections_caught_by_rt12": [
+    "10.1007/s13238-020-00728-4",
+    "10.1016/j.immuni.2019.09.006 (real paper 10.1016/j.immuni.2019.06.014 has 2025 Erratum 10.1016/j.immuni.2025.06.015)"
+  ],
+  "non_mainland_leaks_caught": [
+    "10.1038/s41467-020-18379-8 (Boston Children's Hospital / Harvard Medical School, Da-Zhi Wang & William T. Pu)",
+    "10.1016/j.immuni.2019.09.006 (hallucinated DOI pointing to Hayday & Willcox, KCL / Univ of Birmingham, UK)"
+  ],
+  "adv15_empty_declared_target_count": 13,
+  "adv15_false_downgrades_upgraded_to_confirmed_l1": [
+    "10.1038/s41419-026-08809-8 (chrMT MT-ND1 76 bp, 0/0 mm)",
+    "10.1038/s41413-026-00524-6 (chrMT mt-Atp6 208 bp, 0/0 mm)",
+    "10.1038/s41467-025-56414-8 (rat chrMT CYTB 211 bp, 0/0 mm)",
+    "10.1038/s41467-026-72779-w (chrMT D-loop 90 bp, 0/0 mm)",
+    "10.1038/s41419-025-07562-8 (universal GenePharma si-nc published as si-ILF3)",
+    "10.1038/s41419-021-03671-2 (control siRNA matches Mouse Elavl1/HuR 19/19 core)"
+  ],
+  "demoted_to_l2_1nt_typos": [
+    "10.1038/s41467-026-78588-5",
+    "10.3389/fcell.2025.1621705",
+    "10.15252/emmm.201911002"
+  ],
+  "confirmed_plus_qualified_active_mainland_l1": 186,
+  "pure_blast_fp_rate_pct": 0.0,
+  "clean_uncorrected_confirmed_rate_pct": 81.19,
+  "transition_matrix": {
+    "ALREADY_CORRECTED_OR_EOC -> ALREADY_CORRECTED_OR_EOC": 10,
+    "PRIORITY_INVESTIGATION -> ALREADY_CORRECTED_OR_EOC": 2,
+    "PRIORITY_INVESTIGATION -> CONFIRMED_PRIORITY_L1": 158,
+    "PRIORITY_INVESTIGATION -> NON_MAINLAND_LEAK": 1,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> CONFIRMED_PRIORITY_L1": 6,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> DEMOTE_TO_L2": 3,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE -> QUALIFIED_L1_ALT_POSSIBLE": 22
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C199 — Provincial 211 Campuses Ring-3 Benchmark</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; background: #0f172a; color: #e2e8f0; line-height: 1.5; }
+h1, h2 { color: #f8fafc; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 12px; margin: 18px 0; }
+.kpi { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
+.kpi .val { font-size: 26px; font-weight: 700; color: #38bdf8; }
+.kpi .lbl { font-size: 12px; color: #94a3b8; text-transform: uppercase; }
+.kpi.alert .val { color: #f87171; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; background: #1e293b; font-size: 13px; }
+th, td { border: 1px solid #334155; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #0f172a; color: #93c5fd; }
+td.l1 { color: #f87171; }
+code { background: #0f172a; padding: 1px 5px; border-radius: 4px; color: #fde68a; }
+a { color: #38bdf8; text-decoration: none; }
+.note { background: #1e293b; border-left: 4px solid #38bdf8; padding: 12px 14px; border-radius: 6px; margin: 14px 0; }
+</style>
+</head>
+<body>
+<h1>Cluster C199 — Provincial 211 University Campuses Ring-3 Benchmark</h1>
+<p>Fuzhou Univ (<code>R3_FZU</code>), Nanchang Univ Campus (<code>R3_NCU_Campus</code>), Zhengzhou Univ Campus (<code>R3_ZZU_Campus</code>, excl. ZZU1 &amp; Yi Zhang), Soochow Univ Campus (<code>R3_SUDA_Campus</code>, excl. SUDA1). Generated UTC: <code>2026-12-20T16:54:42.254097Z</code>.</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">65</div><div class="lbl">Unique Open-Excel Papers</div></div>
+  <div class="kpi"><div class="val">171</div><div class="lbl">Workbooks Audited</div></div>
+  <div class="kpi alert"><div class="val">5 (7.69%)</div><div class="lbl">Verified Unretracted L1</div></div>
+  <div class="kpi"><div class="val">0 / 0 / 0</div><div class="lbl">DOI / PMID / PMCID Overlap</div></div>
+</div>
+<h2>Per-Hub Benchmark Stats</h2>
+<table>
+<tr><th>Hub</th><th>Papers</th><th>Distinct PIs</th><th>Workbooks</th><th>Raw Alerts</th><th>Clean Rescan</th><th>CF</th><th>ICLAC</th><th>L1 Hits</th><th>L1 Rate</th></tr>
+<tr><td><code>R3_FZU</code></td><td>20</td><td>20</td><td>28</td><td>13,368</td><td>309</td><td>0</td><td>0</td><td class='l1'><b>3</b></td><td><b>15.0%</b></td></tr><tr><td><code>R3_NCU_Campus</code></td><td>5</td><td>5</td><td>54</td><td>734</td><td>154</td><td>0</td><td>0</td><td class='l1'><b>1</b></td><td><b>20.0%</b></td></tr><tr><td><code>R3_ZZU_Campus</code></td><td>20</td><td>20</td><td>59</td><td>11,369</td><td>87</td><td>0</td><td>0</td><td class='l1'><b>0</b></td><td><b>0.0%</b></td></tr><tr><td><code>R3_SUDA_Campus</code></td><td>20</td><td>20</td><td>30</td><td>17,541</td><td>159</td><td>0</td><td>0</td><td class='l1'><b>1</b></td><td><b>5.0%</b></td></tr>
+</table>
+<h2>Verified New L1 Hits (All 5 <i>Nature Communications</i>, &lt;f&gt;=0, Unretracted)</h2>
+<table>
+<tr><th>Hub</th><th>PMCID</th><th>DOI</th><th>Year</th><th>Last Author</th><th>Title</th><th>Sheets</th><th>Exact Ratio</th><th>Max Rel Err</th><th>Internal Control</th></tr>
+<tr><td><code>R3_FZU</code></td><td><code>PMC10550947</code></td><td><a href='https://doi.org/10.1038/s41467-023-41943-x'>10.1038/s41467-023-41943-x</a></td><td>2023</td><td>Zizhong Zhang</td><td>Metal to non-metal sites of metallic sulfides switching products from CO to CH4</td><td><code>Figure 4d; Figure 5a</code></td><td>1.2000 (Z&#x27;, Z&#x27;&#x27;); 1.3158=1/0.76 (Z&#x27;&#x27;); 1.2100 (FT-IR)</td><td><code>5.5e-8 (Z&#x27;); 1.5e-6 (Z&#x27;&#x27;); 5.1e-6 (FT-IR)</code></td><td>PASS (Fig4d SnS2 vs Cu2S Z&#x27;: 0/38 exact, err=0.209; Fig5a +100mL CO2 vs In2S3: 9/2075, err=0.102)</td></tr><tr><td><code>R3_FZU</code></td><td><code>PMC12549993</code></td><td><a href='https://doi.org/10.1038/s41467-025-64389-9'>10.1038/s41467-025-64389-9</a></td><td>2025</td><td>Jinlin Long</td><td>Photocatalytic non-oxidative dehydrogenation of ethane to ethene with near unit selectivity</td><td><code>Fig.3b</code></td><td>2.240000 (exact)</td><td><code>4.3e-6</code></td><td>PASS (Pd0.24 Light vs Ni0.6 Light on same sheet: 0/1024 exact, err=22,211)</td></tr><tr><td><code>R3_FZU</code></td><td><code>PMC7560743</code></td><td><a href='https://doi.org/10.1038/s41467-020-18944-1'>10.1038/s41467-020-18944-1</a></td><td>2020</td><td>Yi-Jun Xu</td><td>Rationally designed transition metal hydroxide nanosheet arrays on graphene for photocatalytic CO2 reduction</td><td><code>Figure 4e</code></td><td>1.347368 (Z&#x27;); 1.277778=23/18 (-Z&#x27;&#x27;)</td><td><code>7.0e-8 (Z&#x27;); 8.4e-7 (-Z&#x27;&#x27;)</code></td><td>PASS (GR vs Ni(OH)2-10%GR Z&#x27; on same sheet: 1/61 exact, err=0.912)</td></tr><tr><td><code>R3_NCU_Campus</code></td><td><code>PMC7295992</code></td><td><a href='https://doi.org/10.1038/s41467-020-16831-3'>10.1038/s41467-020-16831-3</a></td><td>2020</td><td>Yiwang Chen</td><td>Bio-inspired vertebral design for scalable and flexible perovskite solar cells</td><td><code>Figure.2e; Figure.4g</code></td><td>1.1000, 1.5385=1/0.65 (PL); 0.9834, 0.9600, 0.9000 (J-V)</td><td><code>5.8e-6 (PL); 2.3e-6 to 2.5e-5 (J-V)</code></td><td>PASS (154 total scalar-scaled pairs across unpacked workbooks, &lt;f&gt;=0)</td></tr><tr><td><code>R3_SUDA_Campus</code></td><td><code>PMC12012025</code></td><td><a href='https://doi.org/10.1038/s41467-025-59025-5'>10.1038/s41467-025-59025-5</a></td><td>2025</td><td>Yang Peng</td><td>Metal-organic double layer to stabilize selective multi-carbon electrosynthesis</td><td><code>fig. 5d</code></td><td>1.50000000 (exact 3/2)</td><td><code>2.6e-9</code></td><td>PASS (same-sheet left panel -0.4V/-0.6V: 6/422, err=0.028; right -0.8V/-1.0V: 7/422, err=0.026)</td></tr>
+</table>
+<h2>Benign Exclusions (0.0% FP Gate)</h2>
+<ul><li>PMC13598104 (ZZU_Campus, Xinliang Li, 2026): Fig. S33 Capacity vs CE% ratio=44.2314 (fixed charge capacity 2.2608 mAh/cm2; BENIGN_FIXED_CAPACITY_CE).</li><li>PMC13350880 (ZZU_Campus, Weihua Chen, 2026): Figure 6.xlsx 6e live formula =B2/24.7 (electrode area conversion; BENIGN).</li><li>PMC12215850 (SUDA_Campus, Zhenhui Kang, 2025): live formula =B11/0.188 (area conversion; BENIGN).</li><li>PMC12647608 (SUDA_Campus, Jian-Xin Tang, 2025): HOMO vs LUMO ratio=-1.0 (mirror orbital plot; BENIGN).</li></ul>
+<div class="note"><b>Coverage Note:</b> R3_FZU, R3_ZZU_Campus, and R3_SUDA_Campus each reached 20/20 distinct primary-last PIs with open Excel Source Data. R3_NCU_Campus yielded 5/20 strictly non-hospital last-PI open-Excel papers across 719 pooled unique non-excluded PMCIDs under strict NCU1/NCU2/hospital exclusion (54 workbooks, including unpacked MOESM11 zip yielding verified L1 PMC7295992).</div>
+</body>
+</html>

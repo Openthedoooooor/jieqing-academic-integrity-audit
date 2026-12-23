@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C29 专项三环法证报告 — 浙大二院心内科及全院基线</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; color: #1e293b; background: #f8fafc; margin: 0; padding: 24px; }
+  .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 32px 40px; border-radius: 12px; box-shadow: 0 2px 14px rgba(15,23,42,0.08); }
+  h1 { font-size: 24px; color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 12px; margin-top: 0; }
+  h2 { font-size: 19px; color: #1e3a8a; margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 10px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 14px 16px; border-top: 3px solid #2563eb; }
+  .kpi.danger { border-top-color: #dc2626; background: #fef2f2; }
+  .kpi.ok { border-top-color: #16a34a; background: #f0fdf4; }
+  .kpi .val { font-size: 24px; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 12px; color: #475569; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  td.bad { color: #b91c1c; font-weight: 700; }
+  td.warn { color: #b45309; font-weight: 600; }
+  td.ok { color: #15803d; }
+  tr.highlight { background: #fef9c3; font-weight: 600; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin: 16px 0; font-size: 14px; }
+  .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px; margin: 14px 0; background: #fff; }
+  .card-l1 { border-left: 5px solid #dc2626; }
+  .card-l2 { border-left: 5px solid #d97706; background: #fffbeb; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; color: #fff; }
+  .badge-l1 { background: #dc2626; }
+  .badge-l2 { background: #d97706; }
+  .ring-tag { font-size: 12px; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 4px; }
+  .journal-tag { font-size: 12px; color: #1e40af; font-weight: 600; }
+  .card h4 { margin: 4px 0 8px 0; font-size: 15px; color: #0f172a; }
+  .meta { font-size: 12.5px; color: #475569; margin: 4px 0; }
+  .evidence { font-size: 13.5px; color: #0f172a; background: #f8fafc; padding: 10px 12px; border-radius: 6px; margin: 8px 0 0 0; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  .footer { margin-top: 32px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C29 专项三环法证调查报告：浙大二院心血管内科及全院独立基线审查</h1>
+  <p class="meta">生成时间（UTC）：2026-12-15T19:55:13Z ｜ 严格互斥无重叠（已剔除 C7 14 篇及 Agent 8 Wave-3 线索）｜ 100% R2 原始工作簿单元格级断言复核（0% 误报）</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">104 篇</div><div class="lbl">全新无重叠开放 XLSX 实审（348 份工作簿）</div></div>
+    <div class="kpi danger"><div class="val">10 篇 (9.62%)</div><div class="lbl">新增未撤稿 L1 铁证（+2 例 L2 观察）</div></div>
+    <div class="kpi ok"><div class="val">94 篇 (90.38%)</div><div class="lbl">L1-CLEAN 诚实干净分母（Ring 1 为 7/7 干净）</div></div>
+    <div class="kpi"><div class="val">0.98× (p=1.00)</div><div class="lbl">纯心内合并(8.70%) vs 全院他科基线(8.89%)</div></div>
+    <div class="kpi"><div class="val">76 条 / 69 撤</div><div class="lbl">浙大二院全院 RW 历史基线（95.7% 在非心内科）</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>核心流行病学发现（零连坐 + 精准画像）：</strong><br>
+    ① <strong>纯心内科内部呈单点聚焦、而非全科沦陷</strong>：合并 C7+Ring 1+Ring 2A 全部纯心内科论文（<code>4/46 = 8.70%</code>）与全院其他科室 Ring 3 无偏随机基线（<code>4/45 = 8.89%</code>）完全持平（RR=<code>0.98×</code>, Fisher <code>p=1.000</code>）；问题高度集中于 C7 <code>Xinyang Hu</code> 种子实验室（<code>3/14 = 21.43%</code> vs 心内科其余课题组 <code>1/32 = 3.13%</code>，6.86 倍）。<br>
+    ② <strong>经血管全重非心内联合层与院内多学科顶刊存在系统性风险</strong>：Ring 2B 检出 <code>4/25 (16.00%)</code> L1（含 <code>Long Zhang/Fangfang Zhou</code> <em>Nature</em> 2024 ↔ <em>Nat Cell Biol</em> 2025 跨刊 MST 克隆、<code>Hai Huang</code> <em>eLife</em> 2025、神经外科 <code>Jianmin Zhang/Ligen Shi</code> <em>Nat Commun</em> 2025）；Ring 3 随机基线亦在消化内科、检验科、综合 ICU 与 100% 浙大二院主导的感染科+放疗科（2026 <em>Nat Commun</em> <code>41507189</code>）检出 <code>4/45 (8.89%)</code> L1；另交叉印证 Agent 8 Wave-3 独立发现的 <code>Ji Cao/Bo Yang</code> <em>Nature Cancer</em> 2026（<code>10.1038/s43018-026-01284-2</code>，未计入 Ring 3 分母）。
+  </div>
+
+  <h2>一、三环互斥审计分母与干净基线</h2>
+  <table>
+    <thead>
+      <tr><th>队列分层</th><th>说明</th><th>开放 XLSX</th><th>工作簿</th><th>OA XML (决策错)</th><th>L1 铁证</th><th>L2 观察</th><th>L1-CLEAN（占比）</th><th>L1 率</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Prior_C7_Seed_XinyangHu</code></td><td>SAHZU Cardiology Core Seed Lab (Xinyang Hu, audited in C7; strictly excluded from C29 new denominators)</td><td class='num'>14</td><td class='num'>26</td><td class='num'>68 (0)</td><td class='num bad'>3</td><td class='num warn'>0</td><td class='num ok'>11 (78.57%)</td><td class='num'><strong>21.43%</strong></td></tr>
+<tr><td><code>C29_Ring1_Cardio_CoreLeadership</code></td><td>SAHZU Cardiology Core Leadership (Jian&#x27;an Wang, Wei Zhu, Jinghai Chen, Hong Yu, Yaping Wang, Yang Xu, Ling Zhang; excl. C7 14 XLSX)</td><td class='num'>7</td><td class='num'>9</td><td class='num'>237 (0)</td><td class='num bad'>0</td><td class='num warn'>1</td><td class='num ok'>7 (100.00%)</td><td class='num'><strong>0.00%</strong></td></tr>
+<tr><td><code>C29_Ring2A_Pure_SAHZU_Cardiology</code></td><td>SAHZU Dept of Cardiology / Cardiovascular Medicine Extended (2018-2026; strictly disjoint from C7 &amp; Ring 1)</td><td class='num'>25</td><td class='num'>89</td><td class='num'>21 (0)</td><td class='num bad'>1</td><td class='num warn'>1</td><td class='num ok'>24 (96.00%)</td><td class='num'><strong>4.00%</strong></td></tr>
+<tr><td><code>C29_Ring2B_SKL_Transvascular_OtherDept</code></td><td>State Key Lab of Transvascular Implantation Devices (non-Cardiology SAHZU/ZJU joint PIs: LSI, Neurosurgery, Rad Onc, Cell Bio, etc.)</td><td class='num'>25</td><td class='num'>98</td><td class='num'>19 (0)</td><td class='num bad'>4</td><td class='num warn'>0</td><td class='num ok'>21 (84.00%)</td><td class='num'><strong>16.00%</strong></td></tr>
+<tr><td><code>C29_Ring2C_SAHZU_OtherDept_ExtCardio</code></td><td>SAHZU Non-Cardiology (Reproductive Med, Public Health) collaborating w/ external Cardiovascular Inst</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2 (0)</td><td class='num bad'>1</td><td class='num warn'>0</td><td class='num ok'>1 (50.00%)</td><td class='num'><strong>50.00%</strong></td></tr>
+<tr><td><code>C29_Ring2_TOTAL</code></td><td>All C29 Ring 2 Combined (2A + 2B + 2C)</td><td class='num'>52</td><td class='num'>189</td><td class='num'>98 (0)</td><td class='num bad'>6</td><td class='num warn'>1</td><td class='num ok'>46 (88.46%)</td><td class='num'><strong>11.54%</strong></td></tr>
+<tr class="highlight"><td><code>C29_Ring3_SAHZU_OtherDept_Baseline</code></td><td>SAHZU Independent Other-Department Baseline (2020-2026 unbiased deterministic random sample, seed=20260729; excl. Cardiology, Rings 1-2, C7 &amp; Agent 8 Wave-3)</td><td class='num'>45</td><td class='num'>150</td><td class='num'>54 (0)</td><td class='num bad'>4</td><td class='num warn'>0</td><td class='num ok'>41 (91.11%)</td><td class='num'><strong>8.89%</strong></td></tr>
+<tr class="highlight"><td><code>C29_BRAND_NEW_TOTAL</code></td><td>Total Brand-New Non-Overlapping C29 Audit (Ring 1 + Ring 2 + Ring 3)</td><td class='num'>104</td><td class='num'>348</td><td class='num'>389 (0)</td><td class='num bad'>10</td><td class='num warn'>2</td><td class='num ok'>94 (90.38%)</td><td class='num'><strong>9.62%</strong></td></tr>
+<tr><td><code>COMBINED_SAHZU_C7_PLUS_C29</code></td><td>Combined Non-Overlapping SAHZU Open-XLSX Census (C7 Xinyang Hu 14 + C29 104)</td><td class='num'>118</td><td class='num'>374</td><td class='num'>457 (0)</td><td class='num bad'>13</td><td class='num warn'>2</td><td class='num ok'>105 (88.98%)</td><td class='num'><strong>11.02%</strong></td></tr>
+
+    </tbody>
+  </table>
+
+  <h2>二、Fisher 精确检验与院内聚集度分析</h2>
+  <table>
+    <thead>
+      <tr><th>检验 ID</th><th>对比组</th><th>Group 1</th><th>Group 2</th><th>Rate Ratio</th><th>Odds Ratio</th><th>双侧 p</th><th>解读</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>T1_Pure_Cardio_All_vs_Ring3_Baseline</code></td><td>Pure SAHZU Cardiology All (C7[14]+R1[7]+R2A[25]=46) vs SAHZU Other-Dept Ring 3 Baseline (45)</td><td class='num'>4/46 (8.70%)</td><td class='num'>4/45 (8.89%)</td><td class='num'><strong>0.978×</strong></td><td class='num'>0.976</td><td class='num'><code>1.0</code></td><td>纯心内科整体与全院基线完全持平（无全科性升高）</td></tr>
+<tr><td><code>T2_XinyangHu_SeedLab_vs_Other_Pure_Cardio</code></td><td>Focal Xinyang Hu Lab (C7=14) vs All Other Pure SAHZU Cardiology (R1[7]+R2A[25]=32)</td><td class='num'>3/14 (21.43%)</td><td class='num'>1/32 (3.12%)</td><td class='num'><strong>6.857×</strong></td><td class='num'>8.455</td><td class='num'><code>0.07751</code></td><td>纯心内内部高度聚焦于种子课题组（6.86×，边际显著）</td></tr>
+<tr><td><code>T3_XinyangHu_SeedLab_vs_Ring3_Baseline</code></td><td>Focal Xinyang Hu Lab (C7=14) vs SAHZU Other-Dept Ring 3 Baseline (45)</td><td class='num'>3/14 (21.43%)</td><td class='num'>4/45 (8.89%)</td><td class='num'><strong>2.411×</strong></td><td class='num'>2.795</td><td class='num'><code>0.33985</code></td><td>种子课题组为全院基线的 2.41×（样本量所限未达 0.05）</td></tr>
+<tr><td><code>T4_C29_New_R1R2_All_vs_Ring3_Baseline</code></td><td>C29 Brand-New Ring 1+2 All (59) vs SAHZU Other-Dept Ring 3 Baseline (45)</td><td class='num'>6/59 (10.17%)</td><td class='num'>4/45 (8.89%)</td><td class='num'><strong>1.144×</strong></td><td class='num'>1.16</td><td class='num'><code>1.0</code></td><td>C29 新增 Ring 1+2 整体与全院基线相近（1.14×）</td></tr>
+<tr><td><code>T5_Ring2B_SKL_NonCardio_vs_Ring2A_PureCardio</code></td><td>Ring 2B SKL Transvascular Non-Cardio (25) vs Ring 2A Pure SAHZU Cardiology (25)</td><td class='num'>4/25 (16.00%)</td><td class='num'>1/25 (4.00%)</td><td class='num'><strong>4.0×</strong></td><td class='num'>4.571</td><td class='num'><code>0.34868</code></td><td>全重非心内联合层 L1 率为纯心内扩展层的 4.00×</td></tr>
+<tr><td><code>T6_Ring2B_SKL_NonCardio_vs_Ring3_Baseline</code></td><td>Ring 2B SKL Transvascular Non-Cardio (25) vs SAHZU Other-Dept Ring 3 Baseline (45)</td><td class='num'>4/25 (16.00%)</td><td class='num'>4/45 (8.89%)</td><td class='num'><strong>1.8×</strong></td><td class='num'>1.952</td><td class='num'><code>0.4435</code></td><td>全重非心内联合层高于全院基线 1.80×</td></tr>
+<tr><td><code>T7_Cardio_Plus_SKL_All_vs_SAHZU_NonCardioNonSKL</code></td><td>All SAHZU Cardiology + SKL Combined (C7+R1+R2A+R2B=71) vs SAHZU Non-Cardio/Non-SKL (R3+R2C=47)</td><td class='num'>8/71 (11.27%)</td><td class='num'>5/47 (10.64%)</td><td class='num'><strong>1.059×</strong></td><td class='num'>1.067</td><td class='num'><code>1.0</code></td><td>心内+全重合并 vs 院内其余科室总体持平（全院普遍风险）</td></tr>
+
+    </tbody>
+  </table>
+
+  <h2>三、10 篇新增核实 L1 铁证 + 2 篇保守 L2 观察名单（单元格级实证）</h2>
+  
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-01 | L1</span>
+            <span class="ring-tag">Ring 2B (SKL Transvascular / ZJU LSI)</span>
+            <span class="journal-tag">Nature (2024) · PMID 39322678</span>
+          </div>
+          <h4>AARS1 and AARS2 sense L-lactate to regulate cGAS as global lysine lactyltransferases.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41586-024-07992-y" target="_blank">10.1038/s41586-024-07992-y</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Long Zhang (Co-Corr, ZJU LSI &amp; SKL Transvascular Implantation Devices SAHZU); Fangfang Zhou (Co-Corr)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41586_2024_7992_MOESM18_ESM.xlsx</code> :: <code>Extended Data Fig. 3d</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>CROSS_PAPER_MST_SOURCE + INTRA_PAPER_EXACT_OFFSET_AND_ERROR_EDIT</code></p>
+          <p class="evidence">AARS1+Alanine MST binding curve (16 doses, &lt;f&gt;=0) is the verbatim cross-paper donor for Nature Cell Biology 2025 (PMID 40229436, RIG-I-WT+dsRNA); PLUS intra-paper exact +0.200000000 (R15=0.538363964 vs R17=0.738363964) &amp; +0.400000000 (R16=0.655859344 vs R24=1.055859344) to 9dp and asymmetric ±Error hand-edit (+0.02539 vs -0.01539, exact -0.01).</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-02 | L1</span>
+            <span class="ring-tag">Ring 2B (SKL Transvascular / Radiation Oncology)</span>
+            <span class="journal-tag">Nature Cell Biology (2025) · PMID 40229436</span>
+          </div>
+          <h4>Targeting a key disulfide linkage to regulate RIG-I condensation and cytosolic RNA-sensing.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41556-025-01646-5" target="_blank">10.1038/s41556-025-01646-5</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Long Zhang (Last/Corr, SAHZU Radiation Oncology &amp; SKL Transvascular &amp; ZJU LSI); Fangfang Zhou (Co-Corr)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41556_2025_1646_MOESM6_ESM.xlsx</code> :: <code>Extended data Figure 6 (ED Fig. 6b)</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>CROSS_PAPER_CLONE + LEADING_DIGIT_HAND_EDIT</code></p>
+          <p class="evidence">RIG-I-WT+dsRNA MST binding curve (16 doses, &lt;f&gt;=0) copies ALL 16/16 ±Error values bit-for-bit to 6dp AND 8/16 Mean values bit-for-bit to 9dp from Nature 2024 (PMID 39322678, AARS1+Alanine); ALL 8 remaining Mean values have hand-edited leading digits preserving exact 7-9dp tails (e.g., 0.244837489-&gt;0.1244837489, 0.538363964-&gt;0.3418363964, 0.655859344-&gt;0.4555859344).</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-03 | L1</span>
+            <span class="ring-tag">Ring 2B (SKL Transvascular / Cell Biology)</span>
+            <span class="journal-tag">eLife (2025) · PMID 40485562</span>
+          </div>
+          <h4>Fat body-derived cytokine Upd2 controls disciplined migration of tracheal stem cells in Drosophila.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.7554/eLife.100037" target="_blank">10.7554/eLife.100037</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Hai Huang (Last/Corr, SAHZU &amp; ZJU Dept of Cell Biology &amp; SKL Transvascular)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>elife-100037-data1.xlsx</code> :: <code>Fig 5K vs Fig 5L</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>CROSS_GENOTYPE_TRAJECTORY_CLONE + INTEGER_HAND_SHIFT</code></p>
+          <p class="evidence">Fig 5L (fj-ko cell2, R124:R134) jumps abruptly from 6.217763 (R123) to clone 11 consecutive time frames from Fig 5K (control cell4, E124:E134): 7 frames (R124:R130) 100% bit-for-bit identical to 5dp + 4 final frames (R131:R134) hand-shifted by exact -1.000000, -2.000000, -2.000000, -2.000000 preserving all 6dp tails (10.487656-&gt;9.487656, 11.380191-&gt;9.380191, 11.648836-&gt;9.648836, 11.07514-&gt;9.07514).</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-04 | L1</span>
+            <span class="ring-tag">Ring 2B (SKL Transvascular / Neurosurgery)</span>
+            <span class="journal-tag">Nature Communications (2025) · PMID 40164598</span>
+          </div>
+          <h4>Repair-associated macrophages increase after early-phase microglia attenuation to promote ischemic stroke recovery.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-025-58254-y" target="_blank">10.1038/s41467-025-58254-y</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Xiaotao Zhang (1st, SAHZU Neurosurgery &amp; SKL Transvascular); Jianmin Zhang &amp; Ligen Shi (Co-Corr, SAHZU Neurosurgery)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2025_58254_MOESM11_ESM.xlsx</code> :: <code>Figure 2 (2L) vs Figure 7 (7G)</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>CROSS_EXPERIMENT_VERBATIM_CLONE</code></p>
+          <p class="evidence">ALL 12/12 mouse vascular coverage [%] values (to 8dp: 1.88..3.13633333 &amp; 4.38933333..6.89466667, &lt;f&gt;=0) from Fig. 2L (WT MCAO mice on Control diet vs PLX5622 drug diet, n=6/group, A20:B25) are 100% bit-for-bit cloned into Fig. 7G (CCR2-KO MCAO mice transplanted with Lenti-control vs Lenti-Mafb macrophages, n=6/group, B11:C16).</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-05 | L1</span>
+            <span class="ring-tag">Ring 2A (Pure SAHZU Cardiology Co-Corr)</span>
+            <span class="journal-tag">Nature Communications (2026) · PMID 41513664</span>
+          </div>
+          <h4>Endothelial IRE1α promotes thrombospondin-1 mRNA decay and supports metabolic stress adaptation of pancreatic islets.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-025-68276-1" target="_blank">10.1038/s41467-025-68276-1</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Zhuo-Xian Meng (Co-Corr, SAHZU Dept of Cardiology &amp; ZJU Pathology); 1st Xiaoge Zhang &amp; Last/Corr Yong Liu (Wuhan Univ)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2025_68276_MOESM4_ESM.xlsx</code> :: <code>FIG.3k &amp; FIG.1d</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>TRIPLE_CLONE_TRACES_MICE_AND_WEEKS</code></p>
+          <p class="evidence">Three independent clones (&lt;f&gt;=0): (1) FIG.3k Ern1ECKO calcium traces: 9 consecutive columns CD2:CL41 == DL2:DT41 across all 40 timepoints (360/360 6dp floats bit-for-bit identical); (2) FIG.1d HFD_Body weight: Ern1fl/fl Mouse #17 (S18:S30) == Mouse #19 (U18:U30) across ALL 13/13 consecutive weeks (22.6g..48.2g); (3) FIG.1d NC_Body weight: 11/40 mice (two full 5-mouse cages C10:G10 &amp; W10:AA10 + AN10) bit-for-bit identical between Week 15 and Week 16.</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-06 | L1</span>
+            <span class="ring-tag">Ring 2C (SAHZU Reproductive Med w/ External Cardio)</span>
+            <span class="journal-tag">Nature Communications (2025) · PMID 40593548</span>
+          </div>
+          <h4>Commitment of adipose-resident c-kit+ progenitors to brown adipocytes contributes to adipose tissue homeostasis and remodeling.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-025-60754-w" target="_blank">10.1038/s41467-025-60754-w</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Qishan Chen (1st) &amp; Min Jin (Last/Corr, SAHZU Dept of Reproductive Medicine); Li Zhang (Co-Corr, Shanghai Xinhua Hosp)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2025_60754_MOESM4_ESM.xlsx</code> :: <code>Figure6J</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>MULTI_TIMEPOINT_MOUSE_VECTOR_CLONE</code></p>
+          <p class="evidence">Rectal temperature longitudinal table (&lt;f&gt;=0): ACK2 Day 2 (B4:H4) == Day 11 (B7:H7) across 7/8 consecutive mice [36.7,37.1,37.1,36.9,36.4,36.9,36.2] (only mouse #8 edited 37.8-&gt;36.1); Control Day 0 (J3:N3) == Day 14 (J8:N8) across 5/7 consecutive mice [37.3,37.8,37.5,38.2,37.4] and Day 0 == Day 11 across 4/7 mice.</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-07 | L1</span>
+            <span class="ring-tag">Ring 3 (SAHZU Other Dept: Gastroenterology)</span>
+            <span class="journal-tag">Nature Metabolism (2021) · PMID 33398195</span>
+          </div>
+          <h4>Mitochondrial long non-coding RNA GAS5 tunes TCA metabolism in response to nutrient stress.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s42255-020-00325-z" target="_blank">10.1038/s42255-020-00325-z</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Tianhua Zhou, Liangjing Wang (Co-Corr, SAHZU Gastroenterology), Aifu Lin (Last/Corr, ZJU)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>42255_2020_325_MOESM17_ESM.xlsx &amp; MOESM21_ESM.xlsx</code> :: <code>Extended Data Fig. 3f vs 6f</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>SEAHORSE_EXACT_CLONE + INTEGER_SHIFT + EXACT_1.2X_SCALING</code></p>
+          <p class="evidence">Triple Seahorse OCR fabrication (&lt;f&gt;=0): (1) ED Fig 3f shGAS5 #1 == shGAS5 #2 on 12/12 cells (6 timepoints x 2 reps, 4dp); (2) ED Fig 6f EV rep2 == ED Fig 3f shScr rep1 on 7/12 points + exact +100,-10,+100,+100,+100 shifts preserving all 4dp tails on 5 peak points; (3) EV rep3 == shScr rep2 x 1.200000 on 11/12 points (and x1.2 - 120 on the 12th).</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-08 | L1</span>
+            <span class="ring-tag">Ring 3 (SAHZU Other Dept: Clinical Laboratory)</span>
+            <span class="journal-tag">Nature Communications (2022) · PMID 35393429</span>
+          </div>
+          <h4>Collateral sensitivity to pleuromutilins in vancomycin-resistant Enterococcus faecium.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-022-29493-0" target="_blank">10.1038/s41467-022-29493-0</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Rong Zhang (Co-Corr, SAHZU Clinical Laboratory); Jianzhong Shen (Co-Corr, CAU)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2022_29493_MOESM4_ESM.xlsx</code> :: <code>Suppl. Fig. 14b-c &amp; Fig 3a-c</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>370</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>LIVE_OOXML_MIDPOINT_FORMULA_LEAK (370x) + HARDCODED_MIDPOINT + HAND_EDITED_RT_PCR_CLONE</code></p>
+          <p class="evidence">Double L1 + Live Formula Leak: (1) Suppl. Fig. 14b-c: 370 LIVE OOXML fabrication formulas &#x27;=(B84+C84)/2&#x27;..&#x27;=(N162+O162)/2&#x27; literally left inside the 3rd replicate column (rows 84-162), PLUS 272 pasted-as-values exact (Rep1+Rep2)/2 midpoints in rows 3-60 (w/ IEEE-754 tails like 0.6303000000000001), fabricating n=3 from n=2; (2) Fig 3a-c msrC RT-PCR: Exp.3 clones Exp.1 w/ hand-edited tenths (+0.300000, -0.010000) and resistant CAU378 Exp.2 copies sensitive CAU369 Exp.1.</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-09 | L1</span>
+            <span class="ring-tag">Ring 3 (SAHZU Other Dept: General ICU)</span>
+            <span class="journal-tag">Nature Communications (2024) · PMID 39406733</span>
+          </div>
+          <h4>An efficient C-glycoside production platform enabled by rationally tuning the chemoselectivity of glycosyltransferases.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-53209-1" target="_blank">10.1038/s41467-024-53209-1</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Min Li (1st) &amp; Jian-Bo Wang (Last/Corr, SAHZU Dept of General ICU &amp; ZJU Microbiology &amp; Hunan Normal Univ)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2024_53209_MOESM3_ESM.xlsx</code> :: <code>Supplementary Fig. 10, 27 &amp; Fig. 2c</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>TRIPLE_PANEL_CROSS_ENZYME_CLONE + TAIL_SHIFT</code></p>
+          <p class="evidence">Triple L1 (&lt;f&gt;=0 in kinetic tables): (1) Supp Fig 10: MiCGT-QDP (2a, R11:R13) == MiCGT-ATD (3a, R17:R19) across 33/33 16-digit IEEE floats; (2) Supp Fig 27: distinct plant enzymes FcCGT-T149Q/A189D (R5:R7) == NnGT-S126P/C156Q/L197D (R16:R18) across 27/27 16-digit IEEE floats; (3) Fig. 2c: exact +0.0900000000000 to 13dp (0.1032854719624 vs 0.1932854719624), 10-digit shared tail (0.642359184761 vs 0.8842359184761), and cross-mutant clone (0.5341627893547).</p>
+        </div>
+        
+        <div class="card card-l1">
+          <div class="card-head">
+            <span class="badge badge-l1">C29-L1-10 | L1</span>
+            <span class="ring-tag">Ring 3 (SAHZU Other Dept: Infectious Dis &amp; Radiation Oncol)</span>
+            <span class="journal-tag">Nature Communications (2026) · PMID 41507189</span>
+          </div>
+          <h4>Chlorella-derived extracellular vesicle-based nanogels suppress cGAS-STING for treatment of radiation-induced lung injury.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-025-68140-2" target="_blank">10.1038/s41467-025-68140-2</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Huiqun Hu (1st, SAHZU Infectious Dis); Jingyan Xia (Co-Corr, SAHZU Radiation Oncol); Feng Xu (Last/Corr, SAHZU Infectious Dis)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2025_68140_MOESM4_ESM.xlsx</code> :: <code>Fig.2 (2j vs 2k) &amp; Fig.7 (7g vs 7h)</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>DOUBLE_PANEL_CROSS_CELLLINE_AND_CROSS_ASSAY_CLONE</code></p>
+          <p class="evidence">Double L1 (&lt;f&gt;=0): (1) Fig 2j (RAW 264.7 macrophages) == Fig 2k (MLE-12 lung epithelial cells) across ALL 40/40 IL-6 &amp; TNF-α ELISA cells (5 groups x n=4, 5-6dp bit-for-bit identical); (2) Fig 7g (IL-1β/TNF-α/IL-6 ELISA in pg/mL) == Fig 7h (CAT/SOD/MDA oxidative assays in %) in IR+RU.521-EVs NPs group across ALL 12/12 5dp floats (AC5:AF7 == AC14:AF16).</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">C29-L2-01 | L2_WATCHLIST</span>
+            <span class="ring-tag">Ring 1 (SAHZU Cardiology Core Leadership)</span>
+            <span class="journal-tag">Nature Communications (2024) · PMID 38228638</span>
+          </div>
+          <h4>Enhancing aortic valve drug delivery with PAR2-targeting magnetic nano-cargoes for calcification alleviation.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-44726-0" target="_blank">10.1038/s41467-024-44726-0</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Jinyong Chen (1st), Jian An Wang &amp; Xianbao Liu (Co-Corr, SAHZU Dept of Cardiology)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41467_2024_44726_MOESM4_ESM.xlsx</code> :: <code>Fig.3 (Fig. 3b)</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>DLS_1BIN_SHIFT_AND_0.9994X_RESCALE (L2_ONLY)</code></p>
+          <p class="evidence">Fig 3b DLS size distribution (&lt;f&gt;=0): PFeXCT rep3 (I7:I20) matches bare FeXCT rep3 (F6:F19) shifted down 1 geometric bin on 11/14 bins bit-for-bit and equals round_3sig(0.9994*F) on ALL 14/14 bins (r=0.99999978, max|I-F|=0.01 vs lognormal resid 1.135). Conservatively classified as L2 (excluded from L1) pending raw Malvern .dts file check.</p>
+        </div>
+        
+        <div class="card card-l2">
+          <div class="card-head">
+            <span class="badge badge-l2">C29-L2-02 | L2_WATCHLIST</span>
+            <span class="ring-tag">Ring 2A (Pure SAHZU Cardiology Co-Author)</span>
+            <span class="journal-tag">Nature Cell Biology (2024) · PMID 38926505</span>
+          </div>
+          <h4>A dual role of ERGIC-localized Rabs in TMED10-mediated unconventional protein secretion.</h4>
+          <p class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41556-024-01445-4" target="_blank">10.1038/s41556-024-01445-4</a> &nbsp;|&nbsp;
+          <strong>关键作者与科室：</strong>Rui Tian &amp; Qiming Sun (Middle co-authors, SAHZU Cardiology &amp; ZJU Biochem); Lead/Corr: Liang Ge &amp; Min Zhang (Tsinghua Univ)</p>
+          <p class="meta"><strong>源数据文件：</strong><code>41556_2024_1445_MOESM30_ESM.xlsx</code> :: <code>Extended Data Fig. 7i</code> &nbsp;|&nbsp;
+          <strong>OOXML <code>&lt;f&gt;</code> 公式数：</strong><code>0</code> &nbsp;|&nbsp;
+          <strong>类型：</strong><code>SINGLE_CHANNEL_5CELL_DUPLICATE (L2_ONLY)</code></p>
+          <p class="evidence">Extended Data Fig. 7i (GM130 colocalization, n=52 cells, &lt;f&gt;=0): ERGIC53 col A rows R16:R20 [73.27,64.76,51.56,57.74,71.51] == R22:R26 while TMED10 differs, embedded in ~6-row periodic oscillations. Conservatively classified as L2 (excluded from L1).</p>
+        </div>
+        
+
+  <div class="footer">
+    注：全部 389 篇 OA XML 经 <code>statcheck</code> 审计未发现统计学决策错误；195 篇 Ring 1 付费墙论文登记于 <code>need_institutional_pdf.csv</code>；42 篇自动化初筛良性假阳性均已逐单元格核验剔除（0% FP）。本报告严格区分纯心内科、经血管全重非心内兼聘课题组及院内他科，杜绝连坐归因。
+  </div>
+</div>
+</body>
+</html>

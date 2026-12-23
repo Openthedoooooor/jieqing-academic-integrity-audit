@@ -1,0 +1,437 @@
+{
+  "agent": "Agent 18 - Unflagged Jieqing Vector PDF Spectra, Scatter-Plot & Full-Text Statcheck Hunter",
+  "generated_utc": "2026-12-15T17:17:07Z",
+  "engine_versions": {
+    "pdf_vector_spectra": "v1.1 calibrated (SHA-256 4a7e1f50c5c25bb2cd16868b0068425ddae18d7982cf372858d4dbd438984a43)",
+    "stat_forensics_baseline": "Agent 2 stat_forensics.run_statcheck (READ-ONLY)",
+    "expanded_biomedical_statcheck": "Subscript-aware F_df1,df2 & t_df + Unicode sci-notation + Source Data Excel / Table S1 cross-check"
+  },
+  "corpus": {
+    "total_jieqing_cohort_scanned": 3151,
+    "strictly_unflagged_life_med_pool": 3146,
+    "excluded_retracted_or_eoc": 2,
+    "pdfs_downloaded_and_audited": 100,
+    "vector_audit_ok": 100,
+    "vector_audit_timeouts": 0,
+    "vector_audit_errors": 0,
+    "total_pages_scanned": 1651,
+    "unique_pis_audited": 92,
+    "division_breakdown": {
+      "Medicine": 48,
+      "Life": 52
+    },
+    "journal_breakdown": {
+      "Nature Communications": 31,
+      "Advanced Science": 16,
+      "PNAS": 12,
+      "eLife": 10,
+      "Communications Biology": 8,
+      "Journal of Nanobiotechnology": 6,
+      "Nucleic Acids Research": 6,
+      "Signal Transduction and Targeted Therapy": 3,
+      "Cell Discovery": 2,
+      "EMBO Journal": 2,
+      "Plant Biotechnology Journal": 2,
+      "PLOS Biology": 1,
+      "Redox Biology": 1
+    }
+  },
+  "extraction_and_raw_counts": {
+    "pdfs_with_extracted_curves": 34,
+    "pdfs_with_extracted_scatter_groups": 49,
+    "pdfs_with_any_true_vector_graphics": 49,
+    "total_vector_curves_extracted": 773,
+    "total_scatter_groups_extracted": 1062,
+    "raw_vector_alerts_total": 52,
+    "raw_vector_alerts_l1": 49,
+    "raw_vector_alerts_l2": 3,
+    "raw_vector_alerts_by_category": {
+      "vector_flat_zero_noise_segment": 36,
+      "vector_scatter_point_cloud_overlap": 7,
+      "vector_shared_noise_fingerprint": 9
+    },
+    "raw_vector_alert_papers": 10,
+    "baseline_statcheck_parsed": 56,
+    "baseline_statcheck_raw_alerts": 8,
+    "expanded_statcheck_parsed": 233,
+    "expanded_statcheck_consistent": 213,
+    "expanded_statcheck_raw_alerts": 20,
+    "expanded_statcheck_raw_decision_errors": 7,
+    "expanded_statcheck_by_pattern": {
+      "F_sub": 142,
+      "F_paren": 44,
+      "t_sub": 35,
+      "t_paren": 10,
+      "chi2_paren": 1,
+      "z_stat": 1
+    }
+  },
+  "verified_outcome": {
+    "verified_vector_fabrication_hits": 0,
+    "raw_vector_fps_rejected": 52,
+    "verified_statcheck_hits_total": 9,
+    "verified_statcheck_hits_main_text": 7,
+    "verified_statcheck_hits_supp_table_s1": 2,
+    "verified_l1_gross_decision_errors": 5,
+    "verified_l2_arithmetic_errors": 4,
+    "verified_unique_papers": [
+      "PMC11189531",
+      "PMC11714174",
+      "PMC11926267",
+      "PMC12003881"
+    ],
+    "verified_unique_grants": [
+      "32025017",
+      "32125019",
+      "32225020"
+    ],
+    "raw_statcheck_fps_rejected": 13,
+    "grant_cluster_highlight": "NSFC Jieqing Grant 32025017 (PI Zhi Zhang, USTC) accounts for 7 of 9 verified statistical reporting hits (ALL 5 verified L1 Gross Significance Decision Errors + 2 verified L2 errors) across two 2025 papers (PMC12003881 Nature Communications & PMC11714174 Advanced Science), triple-confirmed against published Source Data Excel and Supplementary Table S1."
+  },
+  "verified_hits": [
+    {
+      "hit_id": "STAT-VER-01",
+      "tier": "L1",
+      "modality": "Full-Text Statcheck + Source Data Excel + Table S1",
+      "pmcid": "PMC12003881",
+      "pmid": "40240334",
+      "doi": "10.1038/s41467-025-58851-x",
+      "journal": "Nature Communications",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Juan Li / Peng Cao (USTC)",
+      "page_or_supp": "Main p.2 (Fig. 1i left) & MOESM1 Table S1 p.27",
+      "figure_panel": "Fig. 1i left (maleDC vs maleSC PWT)",
+      "reported_stat": "F(1, 8) = 3.169, p = 0.0288 (omnibus Two-Way RM-ANOVA)",
+      "recomputed_stat": "Analytic & Source Data exact: F(1, 8) = 3.1688, P = 0.1129 (n.s.)",
+      "source_data_verification": "CONFIRMED via MOESM4_ESM.xlsx (sheet 'Figure 1' R53-R55): exact RM-ANOVA Group effect F(1,8)=3.1688, P=0.112932 (non-significant); Table S1 p.27 explicitly labels P=0.0288 as omnibus RM-ANOVA P (separate post-hoc D0=0.8139, D2=0.0120).",
+      "discrepancy_summary": "L1 显著性结论反转（Gross Significance Decision Error）：主文与附表 S1 均将不显著的组间主效应（P=0.1129）报告为显著（p=0.0288）。",
+      "caption_excerpt": "Fig. 1i: PWT and PWL of the maleDC and maleSC mice (n = 5 per group; PWT, F1,8 = 3.169, p = 0.0288; PWL, F1,8 = 7.233, p = 0.0275).",
+      "evidence_png": "evidence_pngs/HIT1_PMC12003881_Fig1i_2q_SourceData.png"
+    },
+    {
+      "hit_id": "STAT-VER-02",
+      "tier": "L1",
+      "modality": "Full-Text Statcheck + Source Data Excel + Table S1",
+      "pmcid": "PMC12003881",
+      "pmid": "40240334",
+      "doi": "10.1038/s41467-025-58851-x",
+      "journal": "Nature Communications",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Juan Li / Peng Cao (USTC)",
+      "page_or_supp": "Main p.4 (Fig. 2q left) & MOESM1 Table S1 p.28",
+      "figure_panel": "Fig. 2q left (maleSC EYFP vs eNpHR PWT)",
+      "reported_stat": "Main: F(1, 8) = 10.10, p = 0.0099; Table S1: F(1, 10) = 10.10, P = 0.0099 (n=5 vs 5)",
+      "recomputed_stat": "Analytic F(1,8)=10.10 -> p=0.0130; Source Data exact: F(1, 8) = 4.9105, P = 0.0575 (n.s.)",
+      "source_data_verification": "CONFIRMED via MOESM4_ESM.xlsx (sheet 'Figure 2' R29-R33, n=5 EYFP vs n=5 eNpHR across BL/Day2/0/10): exact RM-ANOVA Group effect F(1,8)=4.9105, P=0.057543 (non-significant!), whereas Fig. 2q right (R35-R39) reproduces reported F(1,8)=23.19, P=0.0013 to 4 digits. Table S1 df2=10 is impossible for n=5+5.",
+      "discrepancy_summary": "L1 原始数据重算显著性反转 + 自由度冲突：附表 S1 报告不可能的 F(1,10)=10.10（n=5+5 应为 df2=8），且作者公开 Source Data 重算组间主效应为 F(1,8)=4.9105, P=0.0575（未达显著）。",
+      "caption_excerpt": "Fig. 2q,r: Effects of photostimulation on PWT and PWL in maleSC (n = 5 per group; PWT, F1,8 = 10.10, p = 0.0099; PWL, F1,8 = 23.19, p = 0.0013).",
+      "evidence_png": "evidence_pngs/HIT1_PMC12003881_Fig1i_2q_SourceData.png"
+    },
+    {
+      "hit_id": "STAT-VER-03",
+      "tier": "L1",
+      "modality": "Full-Text Statcheck + Table S1",
+      "pmcid": "PMC11714174",
+      "pmid": "39487959",
+      "doi": "10.1002/advs.202406766",
+      "journal": "Advanced Science",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Yuanyin Wang / Wenjuan Tao (USTC & AHMU)",
+      "page_or_supp": "Main p.3 (Fig. 1H) & s003 Table S1 p.22",
+      "figure_panel": "Fig. 1G-H (RTPP preference ratio, ARS-Saline vs ARS-BEO)",
+      "reported_stat": "t(15) = 0.0215, p = 0.0215 (Unpaired two-sample t-test, n=9 vs 8)",
+      "recomputed_stat": "Exact two-tailed p = 0.9831 (one-tailed p = 0.4916, n.s.)",
+      "source_data_verification": "CONFIRMED in both Main Fig. 1 caption (p.3) and Supporting Information s003 Table S1 (p.22): t15 value is identically overwritten with p = 0.0215.",
+      "discrepancy_summary": "L1 显著性决策错误（统计量与 P 值错贴）：主文及附表 S1 均报告 t15=0.0215, p=0.0215（t=0.0215 对应双尾 p=0.9831，完全无显著性）。",
+      "caption_excerpt": "Fig. 1(G-H): summarized data showing the ratio of time spent in the chamber... (ARS-Saline, n = 9 mice; ARS-BEO, n = 8 mice; t15 = 0.0215, p = 0.0215).",
+      "evidence_png": "evidence_pngs/HIT2_PMC11714174_Main_TableS1_Errors.png"
+    },
+    {
+      "hit_id": "STAT-VER-04",
+      "tier": "L1",
+      "modality": "Supplementary Table S1 Statcheck (Triggered by Main Hit)",
+      "pmcid": "PMC11714174",
+      "pmid": "39487959",
+      "doi": "10.1002/advs.202406766",
+      "journal": "Advanced Science",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Yuanyin Wang / Wenjuan Tao (USTC & AHMU)",
+      "page_or_supp": "Supporting Info s003 Table S1 p.23 (Main Fig. 4K, p.6)",
+      "figure_panel": "Fig. 4K (ACCGlu GCaMP6f, mCherry n=8 vs ChR2-mCherry n=5)",
+      "reported_stat": "Unpaired two-sample t-test: t(11) = 5.059, P = 0.6994 (n.s.)",
+      "recomputed_stat": "Exact two-tailed p = 0.000368 (p < 0.001, highly significant)",
+      "source_data_verification": "CONFIRMED via ADVS-12-2406766-s003.pdf Table S1 p.23 & Main Fig. 4K p.6 (shows 3 time bins: -5-0 n.s., 0-5 **, 5-10 n.s.; Table S1 mispairs 0-5s significant t11=5.059 with a non-significant bin's P=0.6994).",
+      "discrepancy_summary": "L1 显著性决策反转（附表 S1）：报告 t11=5.059 对应 P=0.6994（不显著），而 t(11)=5.059 精确双尾 P=0.000368（高度显著）。",
+      "caption_excerpt": "Table S1 p.23 Fig.4K: Glu mCherry (8) vs ChR2-mCherry (5), Unpaired two sample t-test, P = 0.6994, t11 = 5.059.",
+      "evidence_png": "evidence_pngs/HIT2_PMC11714174_Main_TableS1_Errors.png"
+    },
+    {
+      "hit_id": "STAT-VER-05",
+      "tier": "L1",
+      "modality": "Supplementary Table S1 Statcheck (Triggered by Main Hit)",
+      "pmcid": "PMC11714174",
+      "pmid": "39487959",
+      "doi": "10.1002/advs.202406766",
+      "journal": "Advanced Science",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Yuanyin Wang / Wenjuan Tao (USTC & AHMU)",
+      "page_or_supp": "Supporting Info s003 Table S1 p.23 (Main Fig. 4N, p.6)",
+      "figure_panel": "Fig. 4N (ACCGABA GCaMP6f, mCherry n=6 vs ChR2-mCherry n=7)",
+      "reported_stat": "Unpaired two-sample t-test: t(11) = 3.478, P = 0.1454 (n.s.)",
+      "recomputed_stat": "Exact two-tailed p = 0.00516 (p < 0.01, significant)",
+      "source_data_verification": "CONFIRMED via ADVS-12-2406766-s003.pdf Table S1 p.23 & Main Fig. 4N p.6 (shows 3 time bins: -5-0 n.s., 0-5 **, 5-10 n.s.; Table S1 mispairs 0-5s significant t11=3.478 with P=0.1454).",
+      "discrepancy_summary": "L1 显著性决策反转（附表 S1）：报告 t11=3.478 对应 P=0.1454（不显著），而 t(11)=3.478 精确双尾 P=0.00516（显著）。",
+      "caption_excerpt": "Table S1 p.23 Fig.4N: GABA mCherry (6) vs ChR2-mCherry (7), Unpaired two sample t-test, P = 0.1454, t11 = 3.478.",
+      "evidence_png": "evidence_pngs/HIT2_PMC11714174_Main_TableS1_Errors.png"
+    },
+    {
+      "hit_id": "STAT-VER-06",
+      "tier": "L2",
+      "modality": "Full-Text Statcheck + Source Data Excel",
+      "pmcid": "PMC11926267",
+      "pmid": "40113759",
+      "doi": "10.1038/s41467-025-57992-3",
+      "journal": "Nature Communications",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32225020",
+      "pi_corresponding": "Hongying Zhu / Wei Xiong (USTC)",
+      "page_or_supp": "Main p.14 (Fig. 7c-d) & MOESM6 Source Data Fig_7d.xlsx",
+      "figure_panel": "Fig. 7c-d (SA-beta-Gal staining, n=9,9,3,3,3)",
+      "reported_stat": "F(4, 22) = 17.29, P = 5.50e-9 (One-way ANOVA)",
+      "recomputed_stat": "Analytic F(4,22)=17.29 -> p=1.51e-6 (275x off); Source Data exact: F(4, 22) = 32.8532, P = 5.4972e-9",
+      "source_data_verification": "CONFIRMED via MOESM6_ESM.zip/Source Data/Fig_7d.xlsx: exact One-Way ANOVA yields F(4,22)=32.8532, P=5.4972e-9, proving P=5.50e-9 is accurate and F=17.29 is a ~2x F-value transcription error.",
+      "discrepancy_summary": "L2 原始数据实证 F 值转录错误（275 倍 P 值不自洽）：主文报告 F(4,22)=17.29 对应精确 P=1.51e-6；基于作者原始 Fig_7d.xlsx 重算真实 F(4,22)=32.8532, P=5.50e-9。",
+      "caption_excerpt": "Fig. 7c,d: n = 9, 9, 3, 3, and 3 for Control, Vehicle, Hypt, PCr, and O-PE... F(4, 22) = 17.29, P = 5.50e-9 in One-way ANOVA.",
+      "evidence_png": "evidence_pngs/HIT3_PMC11926267_Fig7d_SourceData.png"
+    },
+    {
+      "hit_id": "STAT-VER-07",
+      "tier": "L2",
+      "modality": "Full-Text Statcheck + Table S1",
+      "pmcid": "PMC11714174",
+      "pmid": "39487959",
+      "doi": "10.1002/advs.202406766",
+      "journal": "Advanced Science",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Yuanyin Wang / Wenjuan Tao (USTC & AHMU)",
+      "page_or_supp": "Main p.3 (Fig. 1C left) & s003 Table S1 p.22",
+      "figure_panel": "Fig. 1C left (EPM open-arm entries, CON n=9, ARS n=7, ARS-BEO n=7)",
+      "reported_stat": "F(2, 20) = 16.67, p = 0.0026 (One-way ANOVA)",
+      "recomputed_stat": "Exact p = 5.49e-5 (47.3x smaller than reported p = 0.0026)",
+      "source_data_verification": "CONFIRMED in Main Fig. 1C caption (p.3) and Table S1 (p.22; post-hoc P=0.0048 & 0.0067 match omnibus F~8.2 rather than 16.67; adjacent panels match Prism to 4 decimal places).",
+      "discrepancy_summary": "L2 显著算术不一致（47.3 倍差异）：F(2,20)=16.67 精确 P=5.49e-5，却报告 p=0.0026（相邻检验均与 GraphPad Prism 精确到小数点后 4 位）。",
+      "caption_excerpt": "Fig. 1C: entries in open arms (C, left) ... (CON, n = 9 mice; ARS, n = 7 mice; ARS-1% BEO, n = 7 mice; left, F (2, 20) = 16.67, p = 0.0026).",
+      "evidence_png": "evidence_pngs/HIT2_PMC11714174_Main_TableS1_Errors.png"
+    },
+    {
+      "hit_id": "STAT-VER-08",
+      "tier": "L2",
+      "modality": "Full-Text Statcheck + Source Data Excel + Table S1",
+      "pmcid": "PMC12003881",
+      "pmid": "40240334",
+      "doi": "10.1038/s41467-025-58851-x",
+      "journal": "Nature Communications",
+      "pub_year": 2025,
+      "division": "Life",
+      "nsfc_grant": "32025017",
+      "pi_corresponding": "Zhi Zhang / Juan Li / Peng Cao (USTC)",
+      "page_or_supp": "Main p.9 (Fig. 6p left) vs MOESM1 Table S1 p.33 & Source Data",
+      "figure_panel": "Fig. 6p left (Optogenetic inhibition PWT, EYFP n=5 vs eNpHR n=5)",
+      "reported_stat": "Main p.9: F(1, 8) = 9.699, p = 0.0035",
+      "recomputed_stat": "Exact (confirmed in Table S1 p.33 & Source Data): F(1, 8) = 9.6991, P = 0.0144 (4.1x off)",
+      "source_data_verification": "CONFIRMED via MOESM4_ESM.xlsx ('Figure 6' R46-R50) & MOESM1 Table S1 p.33 (both give F(1,8)=9.699, P=0.0144); Main p.9 copy-pasted p=0.0035 from Fig. 6n directly above.",
+      "discrepancy_summary": "L2 主文 P 值错贴（4.1 倍夸大显著性）：主文将 P=0.0144 误植为前一行 Fig. 6n 的 p=0.0035（附表 S1 及 Source Data 均证实真值为 0.0144）。",
+      "caption_excerpt": "Fig. 6o,p: optogenetic inhibition (n = 5; PWT: F1,8 = 9.699, p = 0.0035; PWL: F1,8 = 13.45, p = 0.0063).",
+      "evidence_png": "evidence_pngs/HIT1_PMC12003881_Fig1i_2q_SourceData.png"
+    },
+    {
+      "hit_id": "STAT-VER-09",
+      "tier": "L2",
+      "modality": "Full-Text Statcheck (Minor Non-Decision Discrepancy)",
+      "pmcid": "PMC11189531",
+      "pmid": "38890380",
+      "doi": "10.1038/s41467-024-49541-1",
+      "journal": "Nature Communications",
+      "pub_year": 2024,
+      "division": "Life",
+      "nsfc_grant": "32125019",
+      "pi_corresponding": "Fangang Meng / Yina Ma (Capital Med Univ & BNU)",
+      "page_or_supp": "Main p.6 (ACC-amygdala 25-30 Hz RM-ANOVA)",
+      "figure_panel": "Main text p.6 (Supplementary Fig. 7e, f)",
+      "reported_stat": "Interaction: F(1, 71) = 1.83, p = 0.191, eta_p^2 = 0.03",
+      "recomputed_stat": "Exact p = 0.1804 (delta_p = 0.0106; both non-significant > 0.18)",
+      "source_data_verification": "Adjacent F1,71=20.14 (p=2.72e-5) and F1,71=0.33 (p=0.569) match exact F-distribution; minor 0.011 non-decision discrepancy with zero impact on conclusion.",
+      "discrepancy_summary": "L2 轻微非决策算术偏差（Δp=0.011）：双方均为不显著（0.191 vs 0.180），不影响任何科学结论。",
+      "caption_excerpt": "Main text p.6: For the interactions between the ACC and amygdala at 25-30 Hz... Interaction: F1, 71 = 1.83, p = 0.191.",
+      "evidence_png": ""
+    }
+  ],
+  "fp_rejection_log": [
+    {
+      "fp_class": "VEC-FP-01: ECDF Cumulative Probability Asymptote (y = 1.0)",
+      "engine": "pdf_vector_spectra (vector_flat_zero_noise_segment)",
+      "raw_alerts_rejected": 17,
+      "papers_affected": [
+        "PMC12914037 (15 alerts, p.10 Fig. 7n-o)",
+        "PMC11991698 (2 alerts, p.8 Fig. 5C)"
+      ],
+      "root_cause": "Empirical cumulative distribution functions (ECDFs) mathematically reach and stay identically flat at y = 1.0 for all x >= max(sample), causing PDF exporters to compress tail vertices into a straight chord.",
+      "v1_2_patch_recommendation": "Suppress flat-segment alerts when curve is monotonically non-decreasing (cumdist) and flat chord lies at y == y_max or y == y_min."
+    },
+    {
+      "fp_class": "VEC-FP-02: Sigmoidal IC50 Dose-Response Curve Fit Plateaus",
+      "engine": "pdf_vector_spectra (vector_flat_zero_noise_segment)",
+      "raw_alerts_rejected": 13,
+      "papers_affected": [
+        "PMC12463013 (13 alerts across p.3 Fig.1E-F, p.4 Fig.2, p.6 Fig.3C-D, p.9 Fig.5)"
+      ],
+      "root_cause": "GraphPad Prism 4-parameter logistic (Hill/IC50) non-linear fitted curves have mathematically flat upper (100%) and lower (0%) asymptote tails exported as simplified straight chords.",
+      "v1_2_patch_recommendation": "Reject simplified straight chords occurring strictly at start_idx <= 2 or end_idx >= N-3 (curve endpoints) on smooth monotonic/sigmoidal curves."
+    },
+    {
+      "fp_class": "VEC-FP-03: Multi-Panel Single-Cell UMAP Threshold Sweep",
+      "engine": "pdf_vector_spectra (vector_scatter_point_cloud_overlap)",
+      "raw_alerts_rejected": 6,
+      "papers_affected": [
+        "PMC11926267 (6 alerts, p.12 Fig. 6b-f)"
+      ],
+      "root_cause": "Panels b-f intentionally display the exact same single-cell UMAP embedding with varying GSH percentile cutoffs (5%, 15%, 25%, 35%, 50%), creating exact translation-shifted copies of cell coordinates across subplot columns/rows.",
+      "v1_2_patch_recommendation": "Cross-check nearby axis labels for 'UMAP'/'t-SNE'/'PCA' and skip cross-panel coordinate matches when identical embedding axes appear across >=3 sibling panels."
+    },
+    {
+      "fp_class": "VEC-FP-04: scATAC-seq Tn5 Motif Footprinting Sequence-Bias Periodicity",
+      "engine": "pdf_vector_spectra (vector_shared_noise_fingerprint)",
+      "raw_alerts_rejected": 4,
+      "papers_affected": [
+        "PMC12318100 (4 alerts, p.13 Fig. 9G: JunB, Fos, PU.1, MafK)"
+      ],
+      "root_cause": "Genome-wide aggregated Tn5 transposase insertion profiles at 45d vs 47d share identical deterministic DNA sequence cleavage bias and 10.5 bp helical-turn periodicity across -200..+200 bp around the same genomic motifs (r=0.89-0.98) while showing true condition-specific amplitude differences.",
+      "v1_2_patch_recommendation": "Check whether two matched curves are overlaid in the exact same (x, y) axis box (IoU > 0.75) or have a sharp narrowband ~10 bp periodicity on ATAC footprint plots."
+    },
+    {
+      "fp_class": "VEC-FP-05: Patch-Clamp Pre-Pulse / Quiescent Resting-Potential Baseline",
+      "engine": "pdf_vector_spectra (vector_flat_zero_noise_segment)",
+      "raw_alerts_rejected": 3,
+      "papers_affected": [
+        "PMC11091113 (2 alerts, p.11 Fig. 7d -30 pA step)",
+        "PMC6533056 (1 alert, p.7 Fig. 4D green EGIn trace)"
+      ],
+      "root_cause": "Quiescent resting membrane potential baselines prior to or between current-injection pulses have minimal voltage fluctuation and are simplified to straight segments during vector PDF export.",
+      "v1_2_patch_recommendation": "Require flat segments embedded strictly INSIDE high-noise spectral interiors (not resting baselines at y_min/y_max) with high-frequency baseline noise present elsewhere."
+    },
+    {
+      "fp_class": "VEC-FP-06: Superimposed Electrophysiology Average + Grey Individual Sweeps",
+      "engine": "pdf_vector_spectra (vector_shared_noise_fingerprint)",
+      "raw_alerts_rejected": 2,
+      "papers_affected": [
+        "PMC6533056 (2 alerts: p.7 Fig. 4D green vs grey, p.11 Fig. 7C black vs grey)"
+      ],
+      "root_cause": "Highlighted dark/colored average or representative trace plotted directly on top of light-grey (#cbcbcb) sweep layer at identical (x, y) coordinates (bbox IoU > 0.90) inside the exact same trace panel.",
+      "v1_2_patch_recommendation": "Exclude intra-panel superimposed pairs whose PDF (x, y) bounding-box IoU > 0.70 when one trace is light grey (#b0b0b0-#dcdcdc)."
+    },
+    {
+      "fp_class": "VEC-FP-07: Working Model / Graphical Abstract Downscaled Thumbnail (Organic Positive Control!)",
+      "engine": "pdf_vector_spectra (vector_shared_noise_fingerprint)",
+      "raw_alerts_rejected": 2,
+      "papers_affected": [
+        "PMC12914037 (2 alerts: p.10 Fig. 7j -> p.14 Fig. 9 Working Model, r=0.9998-0.9999, scale=0.184x)"
+      ],
+      "root_cause": "Authors legitimately reused downscaled (18.4% width) thumbnails of their own Fig. 7j Control & RERE-OE mEPSC traces inside the Fig. 9 Working Model schematic. Crucially proves v1.1 catches cross-page 5.4x scaled vector curve reuse with r=0.9999!",
+      "v1_2_patch_recommendation": "Flag cross-page schematic/working-model caption matches as 'INFO / Schematic Reuse' during automated triage rather than L1 misconduct."
+    },
+    {
+      "fp_class": "VEC-FP-08: Carotenoid PDA UV-Vis Vibronic Peak Curvature SG Ringing (Baseline Noise Uncorrelated!)",
+      "engine": "pdf_vector_spectra (vector_shared_noise_fingerprint)",
+      "raw_alerts_rejected": 1,
+      "papers_affected": [
+        "PMC13080032 (1 alert, p.5 Fig. 3C: substrate n5 vs acetylated product a5 PDA spectra)"
+      ],
+      "root_cause": "Substrate phaneroxanthinol (n5) and product phaneroxanthin (a5) share an identical conjugated polyene chromophore; sharp 3-peak vibronic curvature (415/440/469 nm) leaked into the SG(11,3) residual (peak window r=0.90), whereas baseline regions outside the peaks have completely independent random noise (left baseline r=-0.025, right baseline r=-0.032)!",
+      "v1_2_patch_recommendation": "Require high residual correlation outside extreme |d2y/dx2| peak-curvature zones (or verify SG7 / second-difference baseline correlation > 0.75)."
+    },
+    {
+      "fp_class": "VEC-FP-09: Other Benign Vector Geometry (FlowJo Tail, SPR Fitted Pre-Injection, Violin KDE, Rotated Axis Glyphs)",
+      "engine": "pdf_vector_spectra (flat segment x3, scatter x1)",
+      "raw_alerts_rejected": 4,
+      "papers_affected": [
+        "PMC13142975 (p.3 Fig. 1K FlowJo zero-count tail)",
+        "PMC13503906 (p.7 Fig. 4d SPR 1:1 Langmuir fitted pre-injection baseline t<0)",
+        "PMC12914037 (p.4 Fig. 2p Violin plot KDE outline)",
+        "PMC12318100 (p.9 Fig. 5E/J rotated x-axis text glyphs 'NS/HDM')"
+      ],
+      "root_cause": "FlowJo histograms naturally have y=0 empty tails; SPR theoretical fitted lines are identically 0 before injection (t<0); violin KDE outlines are smooth contours; rotated text characters rendered as vector paths produce identical sub-glyph clouds.",
+      "v1_2_patch_recommendation": "Filter curve endpoints at y==y_min, filter captions labeled 'Fitted lines', and exclude scatter markers overlapping PDF text/rotated tick-label bounding boxes."
+    },
+    {
+      "fp_class": "STAT-FP-01: Two-Way RM-ANOVA Omnibus F Paired with Timepoint-Specific Post-Hoc P-Values",
+      "engine": "expanded_statcheck",
+      "raw_alerts_rejected": 8,
+      "papers_affected": [
+        "PMC12847740 (8 alerts across p.5, p.7, p.8, p.10)"
+      ],
+      "root_cause": "Authors wrote 'F1,18 = 1.999, P < 0.0001 for 1 h, P = 0.0004 for 2 h', omitting the omnibus group p-value and listing Bonferroni/Sidak post-hoc p-values for specific timepoints immediately after F.",
+      "v1_2_patch_recommendation": "When a matched P-value is immediately followed by 'for <time/group>' (e.g. 'for 1 h', 'at day 2'), treat it as a post-hoc p-value and do not pair it with the omnibus F-statistic."
+    },
+    {
+      "fp_class": "STAT-FP-02: Explicitly Stated One-Tailed F(1, df2) Tests",
+      "engine": "stat_forensics & expanded_statcheck",
+      "raw_alerts_rejected": 3,
+      "papers_affected": [
+        "PMC11542842 (3 alerts: p.6 F(1,176)=0.031 & 3.484; p.25 F(1,128)=2.281)"
+      ],
+      "root_cause": "Text explicitly states '; one-tailed]' for directional decoding accuracy > chance tests; since F(1, df2) = t(df2)^2, p_one_tailed = 0.5 * p_two_tailed matches every reported p-value to 3 decimal places.",
+      "v1_2_patch_recommendation": "Compute one_tailed p = 0.5 * p_two_tailed for F-tests whenever df1 == 1 and check context for 'one-tailed'/'one-sided'."
+    },
+    {
+      "fp_class": "STAT-FP-03: Kolmogorov-Smirnov Z Statistic Misparsed as Normal z-Test",
+      "engine": "expanded_statcheck",
+      "raw_alerts_rejected": 1,
+      "papers_affected": [
+        "PMC11991698 (1 alert, p.9: two-sample Kolmogorov-Smirnov test, Z = 0.1, p = 0.8)"
+      ],
+      "root_cause": "Kolmogorov-Smirnov test statistic Z follows the Kolmogorov distribution (not standard normal N(0,1)).",
+      "v1_2_patch_recommendation": "Reject z-test matches when 'Kolmogorov-Smirnov' or 'KS test' appears within +/-80 chars."
+    },
+    {
+      "fp_class": "STAT-FP-04: Minor '< 0.0001' Floor-Truncation Formatting Slip",
+      "engine": "expanded_statcheck",
+      "raw_alerts_rejected": 1,
+      "papers_affected": [
+        "PMC11845469 (1 alert, p.3: F1,14 = 40.08, p = 0.0001 vs exact 1.86e-5)"
+      ],
+      "root_cause": "Dropped '<' sign when reporting GraphPad Prism's '< 0.0001' threshold; non-decision conservative typo with zero scientific impact.",
+      "v1_2_patch_recommendation": "Classify reported 'p = 0.0001' when 'p_exact < 0.0001' as low-priority formatting notice rather than substantive L2 inconsistency."
+    }
+  ],
+  "evidence_pngs": {
+    "HIT1": {
+      "file": "HIT1_PMC12003881_Fig1i_2q_SourceData.png",
+      "bytes": 59524
+    },
+    "HIT2": {
+      "file": "HIT2_PMC11714174_Main_TableS1_Errors.png",
+      "bytes": 135308
+    },
+    "HIT3": {
+      "file": "HIT3_PMC11926267_Fig7d_SourceData.png",
+      "bytes": 40813
+    },
+    "FP_SHOWCASE": {
+      "file": "FP_GATE_Calibration_Showcase.png",
+      "bytes": 95562
+    }
+  }
+}

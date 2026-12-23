@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Method Wave M3: PDF Vector XObject &amp; Curve Duplication Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1120px; margin: 28px auto; padding: 0 20px; color: #1b2430; line-height: 1.55; }
+  h1 { border-bottom: 3px solid #1e3a5f; padding-bottom: 8px; color: #142842; }
+  h2 { margin-top: 30px; color: #1e3a5f; border-bottom: 1px solid #d7e0ea; padding-bottom: 4px; }
+  .badge { display: inline-block; background: #1e3a5f; color: #fff; padding: 3px 9px; border-radius: 4px; font-size: 12px; margin-right: 6px; }
+  .badge-l1 { background: #a81c1c; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13px; }
+  th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #f0f4f8; font-weight: 600; }
+  .hit-card { border: 2px solid #a81c1c; border-radius: 6px; padding: 16px; background: #fff9f9; margin: 16px 0; }
+  img { max-width: 100%; border: 1px solid #ccc; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Method Wave M3: PDF Vector XObject &amp; Curve Duplication Forensics</h1>
+<p>
+  <span class="badge">0% FP Visually Verified</span>
+  <span class="badge">100% Clean Denominators</span>
+  <span class="badge">Zero Overlap Verified</span>
+  <span class="badge">US/EU Controls Quarantined</span>
+</p>
+
+<h2>1. Cohort Summary</h2>
+<table>
+  <tr><th>Cohort</th><th>PDFs Scanned</th><th>Errors</th><th>Vector-Rich</th><th>Pages</th><th>Curves</th><th>XObjects</th><th>Alerts (A/B)</th><th>Visual FP</th><th>L1</th><th>L2</th><th>CLEAN</th><th>Clean %</th></tr>
+  <tr><td><b>China (Target)</b></td><td>588</td><td>0</td><td>374 (63.6%)</td><td>10,732</td><td>9,267</td><td>7,360</td><td>0 / 32</td><td>31</td><td><b>1</b></td><td>0</td><td><b>587</b></td><td><b>99.83%</b></td></tr>
+  <tr><td><b>US/EU (Quarantined)</b></td><td>154</td><td>0</td><td>100 (64.9%)</td><td>2,475</td><td>1,315</td><td>2,207</td><td>0 / 7</td><td>7</td><td><b>0</b></td><td>0</td><td><b>154</b></td><td><b>100.00%</b></td></tr>
+</table>
+
+<h2>2. Verified L1 Finding</h2>
+<div class="hit-card">
+  <p><span class="badge badge-l1">L1 VERIFIED</span> <b>PMC13731645</b> | <i>Nature Communications</i> (2026-11-03) | <code>10.1038/s41467-026-78361-8</code> | <b>UNRETRACTED</b> (Crossref <code>updated-by: []</code>)</p>
+  <p><b>Title:</b> Ca<sup>2+</sup> signature gates responsiveness to exogenous auxin in <i>Arabidopsis</i> roots</p>
+  <p><b>Attribution (Dual CN–DE):</b> Huifang Song (equal #1, CN/DE), Rainer Hedrich (co-corr, SUAT/SIAT CAS, Shenzhen), Shouguang Huang (last/co-corr, SUAT/SIAT CAS, Shenzhen &amp; Univ. Würzburg).</p>
+  <p><b>Vector Proof (Page 4):</b> Fig. 2d (membrane potential, <code>20 mV / 100 s</code>, blue XXM2.0) vs Fig. 2k (R-GECO1 Ca<sup>2+</sup> fluorescence, <code>200% ΔF/F0 / 100 s</code>, red XXM2.0). Two exact <code>1.0000×1.0000</code> recolored vector copies: Puff 1 (<code>n=59</code>, <code>max_err=3.89e-05</code>), Puff 2 (<code>n=87</code>, <code>max_err=1.12e-04</code>).</p>
+  <img src="evidence/L1_PMC13731645_Fig2d_vs_Fig2k.jpg" alt="PMC13731645 Fig 2d vs Fig 2k">
+</div>
+
+<h2>3. Per-Hub Clean Denominators</h2>
+<table>
+  <tr><th>Cohort</th><th>Hub</th><th>Scanned</th><th>Vector-Rich</th><th>Curves</th><th>XObjects</th><th>Alerts (A/B)</th><th>Visual FP</th><th>L1</th><th>L2</th><th>CLEAN</th><th>Clean %</th></tr>
+  <tr><td>CN</td><td>BMC_Cancer</td><td>55</td><td>55</td><td>77</td><td>822</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>55</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>BMC_Medicine</td><td>45</td><td>45</td><td>1012</td><td>754</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>45</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Cell_Death_Dis</td><td>55</td><td>7</td><td>240</td><td>0</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>55</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Cell_Discovery</td><td>45</td><td>12</td><td>430</td><td>0</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>45</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Commun_Biol</td><td>45</td><td>11</td><td>279</td><td>0</td><td>0/3</td><td>3</td><td><b>0</b></td><td>0</td><td><b>45</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Exp_Mol_Med</td><td>40</td><td>9</td><td>176</td><td>0</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>40</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Genome_Med</td><td>35</td><td>33</td><td>847</td><td>1029</td><td>0/8</td><td>8</td><td><b>0</b></td><td>0</td><td><b>35</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>JHO</td><td>60</td><td>60</td><td>3091</td><td>1896</td><td>0/4</td><td>4</td><td><b>0</b></td><td>0</td><td><b>60</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Molecular_Cancer</td><td>65</td><td>65</td><td>120</td><td>1801</td><td>0/2</td><td>2</td><td><b>0</b></td><td>0</td><td><b>65</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>Nat_Commun</td><td>64</td><td>46</td><td>2325</td><td>5</td><td>0/5</td><td>4</td><td><b>1</b></td><td>0</td><td><b>63</b></td><td>98.4%</td></tr>
+<tr><td>CN</td><td>Nat_Med</td><td>24</td><td>24</td><td>416</td><td>1053</td><td>0/5</td><td>5</td><td><b>0</b></td><td>0</td><td><b>24</b></td><td>100.0%</td></tr>
+<tr><td>CN</td><td>STTT</td><td>55</td><td>7</td><td>254</td><td>0</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>55</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>BMC_Cancer</td><td>15</td><td>15</td><td>1</td><td>196</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>15</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>BMC_Medicine</td><td>14</td><td>14</td><td>150</td><td>393</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>14</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Cell_Death_Dis</td><td>12</td><td>1</td><td>66</td><td>1</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>12</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Cell_Discovery</td><td>7</td><td>2</td><td>45</td><td>0</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>7</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Commun_Biol</td><td>12</td><td>4</td><td>106</td><td>0</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>12</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Exp_Mol_Med</td><td>10</td><td>0</td><td>12</td><td>0</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>10</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Genome_Med</td><td>12</td><td>12</td><td>357</td><td>357</td><td>0/3</td><td>3</td><td><b>0</b></td><td>0</td><td><b>12</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>JHO</td><td>14</td><td>14</td><td>90</td><td>317</td><td>0/1</td><td>1</td><td><b>0</b></td><td>0</td><td><b>14</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Molecular_Cancer</td><td>14</td><td>14</td><td>31</td><td>309</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>14</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Nat_Commun</td><td>21</td><td>12</td><td>256</td><td>35</td><td>0/2</td><td>2</td><td><b>0</b></td><td>0</td><td><b>21</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Nat_Med</td><td>10</td><td>10</td><td>162</td><td>599</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>10</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>STTT</td><td>12</td><td>2</td><td>39</td><td>0</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>12</b></td><td>100.0%</td></tr>
+<tr><td>CTRL_US_EU</td><td>Theranostics</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0/0</td><td>0</td><td><b>0</b></td><td>0</td><td><b>1</b></td><td>100.0%</td></tr>
+</table>
+</body>
+</html>

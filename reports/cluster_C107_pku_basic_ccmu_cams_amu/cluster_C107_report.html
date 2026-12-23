@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>Cluster C107 深度法证审计报告 — 协和基础所 vs 协和医院 & 陆军军医大学 vs 空军军医大学</title>
+<style>
+  :root { --bg:#020617; --card:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --red:#ef4444; --green:#10b981; --amber:#f59e0b; }
+  body { margin:0; padding:28px 24px 60px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:1220px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 8px; color:#f8fafc; }
+  h2 { font-size:18px; margin:32px 0 12px; color:#38bdf8; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .subtitle { color:var(--muted); font-size:13.5px; margin-bottom:22px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:18px 0 24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:26px; font-weight:800; color:#f8fafc; }
+  .kpi .lbl { font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .kpi.alert .val { color:#f87171; }
+  .kpi.ok .val { color:#34d399; }
+  .callout { background:#0b1224; border-left:4px solid #38bdf8; padding:14px 18px; border-radius:8px; margin:14px 0; font-size:14px; }
+  .charts { display:grid; grid-template-columns:1fr; gap:18px; margin:18px 0; }
+  table { width:100%; border-collapse:collapse; font-size:12.8px; margin:12px 0 22px; background:var(--card); border-radius:8px; overflow:hidden; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#1e293b; color:#f1f5f9; font-weight:600; }
+  tr.subtotal { background:#172554; font-weight:700; }
+  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px; }
+  .fbtn { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:6px 14px; border-radius:20px; cursor:pointer; font-size:13px; }
+  .fbtn.active { background:#2563eb; border-color:#3b82f6; color:#fff; font-weight:600; }
+  .card.hit-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .card-head { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; font-size:12.5px; }
+  .badge { color:#fff; padding:2px 9px; border-radius:12px; font-weight:700; font-size:12px; }
+  .journal { color:#38bdf8; font-weight:700; }
+  .pmid { color:var(--muted); }
+  .hit-card h3 { margin:4px 0 6px; font-size:16px; color:#f8fafc; }
+  .hit-card h3 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .meta-line { font-size:13px; color:#cbd5e1; margin:3px 0; }
+  .mech-pill { display:inline-block; background:#1e1b4b; color:#c4b5fd; border:1px solid #4c1d95; padding:3px 10px; border-radius:6px; font-size:12px; margin:6px 0; font-weight:600; }
+  .evidence { font-size:13.5px; color:#e2e8f0; margin:6px 0 0; }
+  code { background:#1e293b; padding:1px 5px; border-radius:4px; font-size:12px; color:#93c5fd; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C107 科研诚信深度法证审计报告</h1>
+  <div class="subtitle">
+    北大医学部/首都医大 9 实验室生涯扩展（Arm 1）＋ 协和基础/药学研究所（Arm 2A, n=20）&amp; 陆军军医大学非西南单位（Arm 2B, n=18）双配对 Ring-3 基线<br/>
+    生成时间：2026-12-16T01:40:33Z ｜ 零重叠断言：<b>DOI=0, PMID=0</b>（排重 C1–C106, C90/C114 李平平, C87/C106 刘亚欧/李玉琳/杜杰）｜ <b>0% 假阳性</b> ｜ 批注泄漏：<b>0 / 193 WBs</b>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi alert"><div class="val">9 篇 (7 L1 + 2 L2)</div><div class="lbl">严格确证零假阳性新命中（全部未撤稿）</div></div>
+    <div class="kpi alert"><div class="val">33.33% (6/18)</div><div class="lbl">AMU 非西南单位 L1 率（p=0.0381 vs 协和基础）</div></div>
+    <div class="kpi ok"><div class="val">5.00% (1/20)</div><div class="lbl">协和基础/药学所 L1 率（95.0% CLEAN, ≈PUMCH 6.67%）</div></div>
+    <div class="kpi ok"><div class="val">0 / 10 (100% CLEAN)</div><div class="lbl">Arm 1 九大 C78 实验室非种子开放 Excel</div></div>
+    <div class="kpi"><div class="val">48 篇 / 193 WBs</div><div class="lbl">466万单元格 / 172 XML / 0批注 / 0超时</div></div>
+    <div class="kpi"><div class="val">19.51% vs 20.37%</div><div class="lbl">AMU 全校(8/41) vs FMMU(11/54), p=1.0000</div></div>
+  </div>
+
+  <div class="callout">
+    <b>核心科学结论：</b>
+    ① <b>中国两所顶尖军医大学呈现高度一致的 ~20% 系统性 L1 阶跃</b>：AMU 非西南单位（新桥 2/6、大坪 1/6、基础医/药学院 3/6，合计 <b>6/18 = 33.33%</b>）与西南医院（C61 2/23 = 8.70%）合并后达 <b>8/41 = 19.51%</b>，与 FMMU（C87 <b>11/54 = 20.37%</b>）无统计学差异（p=1.0000）；两校合并（<b>19/95 = 20.00%</b>）显著高于北京低基线池（协和基础+协和医院+北大三院 <b>5/80 = 6.25%</b>，<b>OR = 3.75, p = 0.0086</b>）。<br/>
+    ② <b>协和基础所与协和医院（PUMCH）共享 5%–7% 低前瞻基线，但宏观呈现“16倍低撤稿、2.15倍高勘误”保护盾悖论</b>：唯一 L1 为医科院基础所黄波通讯 <i>Nature Chemical Biology</i> 2026（PMID 41826762，四重独立硬编码造假）。<br/>
+    ③ <b>全部 193 个工作簿均执行了 legacy comments / modern threadedComments / BIFF8 批注全扫描（检出 0 例）</b>；全部 7 篇 L1 均经原始 OOXML <code>&lt;f&gt;=0</code> 逐格实证与期刊实时状态核查。
+  </div>
+
+  <h2>一、可视化机构对比与宏观-微观悖论图表</h2>
+  <div class="charts">
+    <svg viewBox="0 0 860 376" style="width:100%;max-width:860px;height:auto;background:#0f172a;border-radius:10px;border:1px solid #1e293b;">
+      <text x="18" y="20" fill="#cbd5e1" font-size="13.5" font-weight="700">前瞻开放 Excel 严格确证 L1 率机构对标图（含 95% Wilson 置信区间）</text>
+      <line x1="295.0" y1="22" x2="295.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="295.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">0%</text><line x1="367.0" y1="22" x2="367.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="367.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">10%</text><line x1="439.0" y1="22" x2="439.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="439.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">20%</text><line x1="511.0" y1="22" x2="511.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="511.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">30%</text><line x1="583.0" y1="22" x2="583.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="583.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">40%</text><line x1="655.0" y1="22" x2="655.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="655.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">50%</text><line x1="727.0" y1="22" x2="727.0" y2="344" stroke="#334155" stroke-dasharray="3,3"/><text x="727.0" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">60%</text>
+      <text x="285" y="51" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">协和基础/药学所 CAMS Basic (C107)</text><rect x="295" y="36" width="36.0" height="22" rx="4" fill="#10b981" opacity="0.9"/><line x1="301.4" y1="47" x2="465.0" y2="47" stroke="#f8fafc" stroke-width="1.8"/><line x1="301.4" y1="42" x2="301.4" y2="52" stroke="#f8fafc" stroke-width="1.8"/><line x1="465.0" y1="42" x2="465.0" y2="52" stroke="#f8fafc" stroke-width="1.8"/><text x="473.0" y="51" fill="#f8fafc" font-size="12" font-weight="700">1/20 = 5.00%</text><text x="285" y="89" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">北京协和医院 PUMCH (C72)</text><rect x="295" y="74" width="48.0" height="22" rx="4" fill="#34d399" opacity="0.9"/><line x1="308.3" y1="85" x2="448.5" y2="85" stroke="#f8fafc" stroke-width="1.8"/><line x1="308.3" y1="80" x2="308.3" y2="90" stroke="#f8fafc" stroke-width="1.8"/><line x1="448.5" y1="80" x2="448.5" y2="90" stroke="#f8fafc" stroke-width="1.8"/><text x="456.5" y="89" fill="#f8fafc" font-size="12" font-weight="700">2/30 = 6.67%</text><text x="285" y="127" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">北大附属三院 PKU 3-Hosp (C52)</text><rect x="295" y="112" width="48.0" height="22" rx="4" fill="#34d399" opacity="0.9"/><line x1="308.3" y1="123" x2="448.5" y2="123" stroke="#f8fafc" stroke-width="1.8"/><line x1="308.3" y1="118" x2="308.3" y2="128" stroke="#f8fafc" stroke-width="1.8"/><line x1="448.5" y1="118" x2="448.5" y2="128" stroke="#f8fafc" stroke-width="1.8"/><text x="456.5" y="127" fill="#f8fafc" font-size="12" font-weight="700">2/30 = 6.67%</text><text x="285" y="165" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">陆军军医大学·西南医院 (C61)</text><rect x="295" y="150" width="62.6" height="22" rx="4" fill="#60a5fa" opacity="0.9"/><line x1="312.4" y1="161" x2="488.0" y2="161" stroke="#f8fafc" stroke-width="1.8"/><line x1="312.4" y1="156" x2="312.4" y2="166" stroke="#f8fafc" stroke-width="1.8"/><line x1="488.0" y1="156" x2="488.0" y2="166" stroke="#f8fafc" stroke-width="1.8"/><text x="496.0" y="165" fill="#f8fafc" font-size="12" font-weight="700">2/23 = 8.70%</text><text x="285" y="203" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">首都医大附属四院 CCMU (C78)</text><rect x="295" y="188" width="138.5" height="22" rx="4" fill="#f59e0b" opacity="0.9"/><line x1="356.3" y1="199" x2="567.7" y2="199" stroke="#f8fafc" stroke-width="1.8"/><line x1="356.3" y1="194" x2="356.3" y2="204" stroke="#f8fafc" stroke-width="1.8"/><line x1="567.7" y1="194" x2="567.7" y2="204" stroke="#f8fafc" stroke-width="1.8"/><text x="575.7" y="203" fill="#f8fafc" font-size="12" font-weight="700">5/26 = 19.23%</text><text x="285" y="241" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">陆军军医大学全校 AMU Combined (C61+C107)</text><rect x="295" y="226" width="140.5" height="22" rx="4" fill="#f97316" opacity="0.9"/><line x1="368.7" y1="237" x2="539.9" y2="237" stroke="#f8fafc" stroke-width="1.8"/><line x1="368.7" y1="232" x2="368.7" y2="242" stroke="#f8fafc" stroke-width="1.8"/><line x1="539.9" y1="232" x2="539.9" y2="242" stroke="#f8fafc" stroke-width="1.8"/><text x="547.9" y="241" fill="#f8fafc" font-size="12" font-weight="700">8/41 = 19.51%</text><text x="285" y="279" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">空军军医大学 FMMU Ring-3 (C87)</text><rect x="295" y="264" width="146.7" height="22" rx="4" fill="#f97316" opacity="0.9"/><line x1="379.7" y1="275" x2="531.9" y2="275" stroke="#f8fafc" stroke-width="1.8"/><line x1="379.7" y1="270" x2="379.7" y2="280" stroke="#f8fafc" stroke-width="1.8"/><line x1="531.9" y1="270" x2="531.9" y2="280" stroke="#f8fafc" stroke-width="1.8"/><text x="539.9" y="279" fill="#f8fafc" font-size="12" font-weight="700">11/54 = 20.37%</text><text x="285" y="317" text-anchor="end" fill="#e2e8f0" font-size="12.5" font-weight="500">陆军军医大学·非西南单位 AMU Non-SW (C107)</text><rect x="295" y="302" width="240.0" height="22" rx="4" fill="#ef4444" opacity="0.9"/><line x1="412.2" y1="313" x2="700.0" y2="313" stroke="#f8fafc" stroke-width="1.8"/><line x1="412.2" y1="308" x2="412.2" y2="318" stroke="#f8fafc" stroke-width="1.8"/><line x1="700.0" y1="308" x2="700.0" y2="318" stroke="#f8fafc" stroke-width="1.8"/><text x="708.0" y="317" fill="#f8fafc" font-size="12" font-weight="700">6/18 = 33.33%</text>
+    </svg>
+    <svg viewBox="0 0 800 326" style="width:100%;max-width:800px;height:auto;background:#0f172a;border-radius:10px;border:1px solid #1e293b;">
+      <text x="18" y="22" fill="#cbd5e1" font-size="13.5" font-weight="700">C107 内部细分层拆解（AMU 非西南 3 部门 vs CAMS 基础 4 所 vs Arm 1 非种子队列）</text>
+      <text x="235" y="53" text-anchor="end" fill="#e2e8f0" font-size="12">AMU 基础医/药学院 (C107)</text><rect x="245" y="38" width="325.0" height="20" rx="4" fill="#ef4444" opacity="0.92"/><text x="578.0" y="52" fill="#f8fafc" font-size="12" font-weight="600">3/6 (50.0%) — 3/6 CLEAN</text><text x="235" y="87" text-anchor="end" fill="#e2e8f0" font-size="12">AMU 新桥医院 (C107)</text><rect x="245" y="72" width="216.7" height="20" rx="4" fill="#f97316" opacity="0.92"/><text x="469.7" y="86" fill="#f8fafc" font-size="12" font-weight="600">2/6 (33.3%) — 4/6 CLEAN</text><text x="235" y="121" text-anchor="end" fill="#e2e8f0" font-size="12">AMU 大坪医院 (C107)</text><rect x="245" y="106" width="108.3" height="20" rx="4" fill="#f59e0b" opacity="0.92"/><text x="361.3" y="120" fill="#f8fafc" font-size="12" font-weight="600">1/6 (16.7%) — 5/6 CLEAN</text><text x="235" y="155" text-anchor="end" fill="#e2e8f0" font-size="12">CAMS 基础医学所 IBMS (C107)</text><rect x="245" y="140" width="81.2" height="20" rx="4" fill="#38bdf8" opacity="0.92"/><text x="334.2" y="154" fill="#f8fafc" font-size="12" font-weight="600">1/8 (12.5%) — 7/8 CLEAN</text><text x="235" y="189" text-anchor="end" fill="#e2e8f0" font-size="12">CAMS 药物所 IMM (excl.C90)</text><rect x="245" y="174" width="4.0" height="20" rx="4" fill="#10b981" opacity="0.45"/><text x="257.0" y="188" fill="#f8fafc" font-size="12" font-weight="600">0/6 (0.0%) — 6/6 CLEAN</text><text x="235" y="223" text-anchor="end" fill="#e2e8f0" font-size="12">CAMS 病原所 IPB (C107)</text><rect x="245" y="208" width="4.0" height="20" rx="4" fill="#10b981" opacity="0.45"/><text x="257.0" y="222" fill="#f8fafc" font-size="12" font-weight="600">0/4 (0.0%) — 4/4 CLEAN</text><text x="235" y="257" text-anchor="end" fill="#e2e8f0" font-size="12">CAMS 医学生物所 IMB (C107)</text><rect x="245" y="242" width="4.0" height="20" rx="4" fill="#10b981" opacity="0.45"/><text x="257.0" y="256" fill="#f8fafc" font-size="12" font-weight="600">0/2 (0.0%) — 2/2 CLEAN</text><text x="235" y="291" text-anchor="end" fill="#e2e8f0" font-size="12">Arm 1 九大实验室非C78 Excel</text><rect x="245" y="276" width="4.0" height="20" rx="4" fill="#10b981" opacity="0.45"/><text x="257.0" y="290" fill="#f8fafc" font-size="12" font-weight="600">0/10 (0.0%) — 10/10 CLEAN</text>
+    </svg>
+    <svg viewBox="0 0 800 295" style="width:100%;max-width:800px;height:auto;background:#0f172a;border-radius:10px;border:1px solid #1e293b;">
+      <text x="18" y="24" fill="#cbd5e1" font-size="13.5" font-weight="700">PubMed 2018–2026 宏观撤稿率 (X轴) vs 勘误率 (Y轴)：协和基础所“高勘误-低撤稿保护盾”悖论</text>
+      <text x="410" y="286" text-anchor="middle" fill="#94a3b8" font-size="11.5">PubMed 2018–2026 正式撤稿率 (每千篇 ‰)</text>
+      <text x="20" y="150" text-anchor="middle" fill="#94a3b8" font-size="11.5" transform="rotate(-90 20 150)">勘误率 (每千篇 ‰)</text>
+      <line x1="70.0" y1="45" x2="70.0" y2="250" stroke="#1e293b"/><text x="70.0" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">0.0‰</text><line x1="183.3" y1="45" x2="183.3" y2="250" stroke="#1e293b"/><text x="183.3" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">1.0‰</text><line x1="296.7" y1="45" x2="296.7" y2="250" stroke="#1e293b"/><text x="296.7" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">2.0‰</text><line x1="410.0" y1="45" x2="410.0" y2="250" stroke="#1e293b"/><text x="410.0" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">3.0‰</text><line x1="523.3" y1="45" x2="523.3" y2="250" stroke="#1e293b"/><text x="523.3" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">4.0‰</text><line x1="636.7" y1="45" x2="636.7" y2="250" stroke="#1e293b"/><text x="636.7" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">5.0‰</text><line x1="750.0" y1="45" x2="750.0" y2="250" stroke="#1e293b"/><text x="750.0" y="268" text-anchor="middle" fill="#94a3b8" font-size="11">6.0‰</text><line x1="70" y1="250.0" x2="750" y2="250.0" stroke="#1e293b"/><text x="62" y="254.0" text-anchor="end" fill="#94a3b8" font-size="11">0‰</text><line x1="70" y1="213.0" x2="750" y2="213.0" stroke="#1e293b"/><text x="62" y="217.0" text-anchor="end" fill="#94a3b8" font-size="11">5‰</text><line x1="70" y1="175.9" x2="750" y2="175.9" stroke="#1e293b"/><text x="62" y="179.9" text-anchor="end" fill="#94a3b8" font-size="11">10‰</text><line x1="70" y1="138.9" x2="750" y2="138.9" stroke="#1e293b"/><text x="62" y="142.9" text-anchor="end" fill="#94a3b8" font-size="11">15‰</text><line x1="70" y1="101.9" x2="750" y2="101.9" stroke="#1e293b"/><text x="62" y="105.9" text-anchor="end" fill="#94a3b8" font-size="11">20‰</text><line x1="70" y1="64.8" x2="750" y2="64.8" stroke="#1e293b"/><text x="62" y="68.8" text-anchor="end" fill="#94a3b8" font-size="11">25‰</text><circle cx="83.6" cy="65.0" r="8" fill="#10b981" stroke="#f8fafc" stroke-width="1.6"/><text x="93.6" y="69.0" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="600">CAMS Basic (0.12‰, 25.0‰)</text><circle cx="288.7" cy="164.0" r="8" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.6"/><text x="298.7" y="168.0" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="600">PUMCH (1.93‰, 11.6‰)</text><circle cx="441.7" cy="141.5" r="8" fill="#f59e0b" stroke="#f8fafc" stroke-width="1.6"/><text x="451.7" y="145.5" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="600">AMU Xinqiao (3.28‰, 14.7‰)</text><circle cx="574.3" cy="121.5" r="8" fill="#f97316" stroke="#f8fafc" stroke-width="1.6"/><text x="584.3" y="125.5" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="600">AMU Daping (4.45‰, 17.4‰)</text><circle cx="425.9" cy="145.3" r="8" fill="#ef4444" stroke="#f8fafc" stroke-width="1.6"/><text x="435.9" y="135.3" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="600">AMU Non-SW (3.14‰, 14.1‰)</text><circle cx="669.5" cy="95.8" r="8" fill="#a855f7" stroke="#f8fafc" stroke-width="1.6"/><text x="659.5" y="99.8" text-anchor="end" fill="#f8fafc" font-size="11.5" font-weight="600">AMU Southwest (5.29‰, 20.8‰)</text><circle cx="556.2" cy="147.5" r="8" fill="#ec4899" stroke="#f8fafc" stroke-width="1.6"/><text x="566.2" y="151.5" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="600">FMMU All (4.29‰, 13.8‰)</text>
+    </svg>
+  </div>
+
+  <h2>二、严格确证新命中证据卡片（7 篇 L1 + 2 篇 L2，支持交互筛选）</h2>
+  <div class="filter-bar">
+    <button class="fbtn active" onclick="filterHits('ALL', this)">全部 (9)</button>
+    <button class="fbtn" onclick="filterHits('L1', this)">仅 L1 原始数据造假 (7)</button>
+    <button class="fbtn" onclick="filterHits('L2', this)">仅 L2 ICLAC 污染细胞系 (2)</button>
+    <button class="fbtn" onclick="filterHits('Arm2B_AMU_NonSW_Ring3', this)">AMU 非西南单位 (6)</button>
+    <button class="fbtn" onclick="filterHits('Arm2A_CAMS_Basic_Ring3', this)">协和基础所 (1)</button>
+  </div>
+  <div id="hits-container">
+    
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2A_CAMS_Basic_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-01 · L1</span>
+            <span class="journal">Nature Chemical Biology (2026)</span>
+            <span class="pmid">PMID: 41826762 · DOI: 10.1038/s41589-026-02161-w</span>
+          </div>
+          <h3>Bo Huang (黄波) <small>(Last &amp; Corresponding (17/17))</small></h3>
+          <div class="meta-line"><b>单位：</b>Institute of Basic Medical Sciences, CAMS &amp; PUMC (中国医学科学院基础医学研究所) ｜ <b>状态：</b>Unretracted, 0 Errata (nature.com live verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>41589_2026_2161_MOESM11_ESM.xlsx (Figure 6a, Figure 6b); MOESM27_ESM.xlsx (Extended data Fig.9g)</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">Excel Auto-Fill Arithmetic Progression + Integer-Offset Tail-Lock Clone + Constant Ratio 1.154x</div>
+          <p class="evidence">四重独立造假机制（全部&lt;f&gt;=0，零公式）：(1) MOESM11::Figure 6b（11个时间点×3组×6只小鼠=198单元格）：WT组每一天均为精确Excel拖拽等差数列（步长+25.003/+34.003/+45.003/+55.003，如Day 18为942 | 997.003 | 1052.006 | 1107.009 | 1162.012 | 1217.015），且IDO1 KO1与IDO1 KO2为WT精确叠加整百/整十常数（+100至+840），三位小数尾数100%锁定一致；(2) MOESM11::Figure 6a（1-MT 50mg/kg组Y:AD列）：直接从Figure 6b整块复制并平移（Day 7 Y6:AD6与Fig 6b IDO1 KO2 Day 6逐字一致，Day 9 Y7:AD7与IDO1 KO1 Day 8一致，Days 11–21为WT+100/+300）；(3) Figure 6a Vehicle组Days 13–15（C9:G10）由4位小数突降为2位键盘小数（641.23, 581.23, 645.45, 732.21, 787.23; 732.21, 632.32, 645.23）；(4) MOESM27::Extended data Fig.9g（MCF-7 HR，25个时间点0–48h）：H3:H27 = 1.154 × F3:F27（25/25行比值1.1539998–1.1540002，max|H-1.154F|=0.00081，零公式）。</p>
+        </div>
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2B_AMU_NonSW_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-02 · L1</span>
+            <span class="journal">Nature Communications (2025)</span>
+            <span class="pmid">PMID: 40819131 · DOI: 10.1038/s41467-025-62956-8</span>
+          </div>
+          <h3>Shiming Yang (杨仕明) <small>(Last &amp; Corresponding (18/18))</small></h3>
+          <div class="meta-line"><b>单位：</b>Department of Gastroenterology, Xinqiao Hospital, Army Medical University (陆军军医大学新桥医院消化内科) ｜ <b>状态：</b>Unretracted, 0 Errata (nature.com live verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>41467_2025_62956_MOESM4_ESM__source data file-main.xlsx (Fig.3c, Fig.3f, Fig.3h, Fig. 7d)</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">Systematic Keyboard-Mashing Ascending Decimal Pairs (.12–.89) + Row Duplication</div>
+          <p class="evidence">4幅主图病理评分百分比矩阵（Normal/LGD/HGD/Carcinoma，54只小鼠×3独立列=162个独立2位小数，&lt;f&gt;=0）呈现极端人为键盘敲击特征：Fig.3c 32/36 (88.9%)、Fig.3f 27/30 (90.0%)、Fig.3h 40/42 (95.2%)、Fig.7d 53/54 (98.1%)，合计152/162 (93.83%) 落入8个相邻升序键盘小数对{.12,.23,.34,.45,.56,.67,.78,.89}（随机期望8.0%，二项检验精确 p = 2.10×10^-152；含多次直接输入34.56、61.23、44.12），第4列Carcinoma由100-前3列倒算生成大量.66/.77/.88；另Fig.7d中R10与R11逐字重复（29.67/24.78/24.89/20.66），R12为24.78/24.78/24.78/25.66。</p>
+        </div>
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2B_AMU_NonSW_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-03 · L1</span>
+            <span class="journal">Nature Communications (2026)</span>
+            <span class="pmid">PMID: 42811043 · DOI: 10.1038/s41467-026-77325-2</span>
+          </div>
+          <h3>Yinghui Huang (黄英辉) <small>(Last &amp; Corresponding (9/9))</small></h3>
+          <div class="meta-line"><b>单位：</b>Department of Nephrology, Xinqiao Hospital, Army Medical University (陆军军医大学新桥医院肾内科) ｜ <b>状态：</b>Unretracted, 0 Errata (nature.com live verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>41467_2026_77325_MOESM4_ESM.xlsx (Figure 5M vs 5N; Figure 5J; Figure S8P, S8S)</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">Cross-Assay Copy-Jitter (TFAM IF -&gt; Oil Red O ±0.003) + Seahorse Keyboard Decimals</div>
+          <p class="evidence">跨完全不同生物学检测指标微扰复制 + Seahorse手工键盘填数（&lt;f&gt;=0）：(1) Figure 5M（肾小管细胞TFAM蛋白免疫荧光定量，n=32样本）与Figure 5N（油红O脂滴染色阳性面积定量，n=32样本）为两项完全不同实验，但全部32/32个数据点几乎重合（Pearson r = 0.999870，中位绝对差仅0.0030，最大差0.0120，其中28/32个数值精确偏移±0.002至±0.004，如1.09→1.087、0.82→0.823、0.41→0.413、0.45→0.453），且与糖尿病肾小管脂质沉积升高方向相悖；(2) Seahorse OCR曲线汇总表Figure 5J（32/76，p=5.70×10^-8）及Figure S8P/S8S（64/165，p=1.67×10^-12）呈显著.45/.34/.33/.22键盘尾数偏倚，且S8S中W20=121.42对应SD X20=31.28（相邻SD均为~3.1，10倍手打错位）。</p>
+        </div>
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2B_AMU_NonSW_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-04 · L1</span>
+            <span class="journal">Communications Biology (2022)</span>
+            <span class="pmid">PMID: 35197546 · DOI: 10.1038/s42003-022-03111-7</span>
+          </div>
+          <h3>Yong He (何勇) <small>(Last &amp; Corresponding (15/15))</small></h3>
+          <div class="meta-line"><b>单位：</b>Department of Respiratory Disease, Daping Hospital, Army Medical University (陆军军医大学大坪医院呼吸科) ｜ <b>状态：</b>Unretracted, 0 Errata (nature.com live verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>42003_2022_3111_MOESM7_ESM__Source Data for supplemental Figure.xlsx (Fig S7); Source Data for Figure4.xlsx</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">16-dp Curve Block Duplication (4×7 pts) + Mixed-Precision Hand-Typed Replicate-3 Fabrication</div>
+          <p class="evidence">16位小数剂量曲线整列克隆 + 混合精度手工补造第3重复（&lt;f&gt;=0）：(1) Fig S7中两组独立实验（上表R23:R29 vs 下表R37:R43）出现4条完整7点药敏曲线共28个16位浮点数逐位一致复制（D23:D29==B37:B43, G23:G29==E37:E43, J23:J29==H37:H43, N23:N29==K37:K43，如97.056574259146601等）；(2) Figure4.xlsx与Fig S7全表存在系统性混合精度异常：rep1/rep2为酶标仪导出15位浮点数，而rep3（及Panel B/C/I的rep2）突变为2位手打键盘小数（KB_ASCENDING_DEC2 89/266，p = 2.05×10^-12，含.34/.35/.54/.21/.64），并伴随精确对称中点硬编码（如PC-9OR3 5.14/5.64/4.64；H1975-OR2 7.595/8.35/6.84）。</p>
+        </div>
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2B_AMU_NonSW_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-05 · L1</span>
+            <span class="journal">Nature Biomedical Engineering (2026)</span>
+            <span class="pmid">PMID: 41102557 · DOI: 10.1038/s41551-025-01514-5</span>
+          </div>
+          <h3>Yi Tian (田易) <small>(Last &amp; Corresponding (32/32))</small></h3>
+          <div class="meta-line"><b>单位：</b>Institute of Immunology, PLA / School of Basic Medical Sciences, Army Medical University (陆军军医大学全军免疫学研究所) ｜ <b>状态：</b>Unretracted, 0 Errata (PubMed live verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>41551_2025_1514_MOESM5_ESM.xlsx (Fig S16, Fig S24E, Fig S24F); MOESM6_ESM.xlsx (Fig1)</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">Control==CKO Duplication + Zero-Formula Constant Scalar B=k×T (30/30 mice) + +1 MFI Shift</div>
+          <p class="evidence">四重硬编码异常（&lt;f&gt;=0）：(1) MOESM5::Fig S16血清生化指标：ALB(g/L)（D4:D10==E4:E10）与TP(g/L)（N4:N10==O4:O10）在Control与CKO组7/7只小鼠100%逐字相同，且第5–7只小鼠连续三连重复（3526.108×3、58.086×3，ALB数值达2851–7783 g/L违背生理量纲~100倍）；(2) MOESM5::Fig S24F（6组×5只=30只小鼠）：B细胞绝对计数（AM21:AR25）均为T细胞绝对计数（AG21:AL25）的精确组内常数倍（Control-PBS 0.45806、Group1-PBS 0.45788、Group2-PBS 0.45830、Control-HDM 0.458085、Group1-HDM 0.457875、Group2-HDM 0.457666，max_err &lt; 10^-6，零公式）；(3) Fig S24E全部18只小鼠Absolute/百分比比值锁死于112.8±0.4%；(4) MOESM6::Fig1C CD25 MFI（25000, 25128, 24484）与CD69 MFI（25000, 25129, 24485）连续两鼠精确+1且首鼠全为整千数。</p>
+        </div>
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2B_AMU_NonSW_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-06 · L1</span>
+            <span class="journal">Nature Communications (2025)</span>
+            <span class="pmid">PMID: 40715133 · DOI: 10.1038/s41467-025-62248-1</span>
+          </div>
+          <h3>Jianxiang Zhang (张建祥) <small>(Last &amp; Corresponding (8/8))</small></h3>
+          <div class="meta-line"><b>单位：</b>Department of Pharmaceutics, College of Pharmacy, Army Medical University (陆军军医大学药学院) ｜ <b>状态：</b>Unretracted, 0 Errata (nature.com live verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>41467_2025_62248_MOESM4_ESM.xlsx (Fig. 1,2,4,5,6,7; Supplementary Figs. 5–44)</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">Cross-Gene 5-Decimal-Place Keyboard-Habit Fabrication (128 Recycled 5-dp Values; &#x27;9283&#x27; 83x Enrichment)</div>
+          <p class="evidence">全工作簿20+张独立图表跨基因重复5位小数手工伪造（&lt;f&gt;=0）：共有128个不同的4/5位小数在&gt;=2张完全独立图表与不同靶基因（sFRP2/VEGFA/α-SMA/Fibrinogen/Col1A1等）间逐位重复，呈现极端人类顶排数字键敲击惯性：1.09283出现8次（Fig.4d sFRP2、Supp Fig.5c sFRP2/α-SMA、Supp Fig.8 VEGFA/α-SMA/Fibrinogen、Supp Fig.11、Supp Fig.26），0.49283出现6次，0.69283出现3次，0.19283出现3次——全工作簿1,559个精确5位小数中以四位尾数&#x27;9283&#x27;结尾者高达13个（随机期望0.156个，83倍富集，二项检验精确 p = 4.25×10^-21）；同类高频伪造串还包括1.12938（5次）、2.01923（4次）、3.01923（3次）、1.38262（4次跨Fig.7g sFRP2/α-SMA与Supp Fig.42c Fibrinogen/Col1A1），且Fig.7g与Supp Fig.42c同组内前2重复为5位小数、后4重复突降为2位手打小数。</p>
+        </div>
+        <div class="card hit-card" data-tier="L1" data-arm="Arm2B_AMU_NonSW_Ring3">
+          <div class="card-head">
+            <span class="badge" style="background:#dc2626">C107-L1-07 · L1</span>
+            <span class="journal">Nature Communications (2026)</span>
+            <span class="pmid">PMID: 41882012 · DOI: 10.1038/s41467-026-70966-3</span>
+          </div>
+          <h3>Wenyue Xu (徐文岳) <small>(Last &amp; Corresponding (11/11))</small></h3>
+          <div class="meta-line"><b>单位：</b>Department of Pathogenic Biology, Army Medical University (陆军军医大学病原生物学教研室) ｜ <b>状态：</b>Unretracted; Aug 2026 Author Correction (PMID 42637784) did NOT correct Fig. 4b/4c</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>41467_2026_70966_MOESM5_ESM.xlsx (Fig. 4b vs Fig. 4c)</code> ｜ <b>OOXML公式数：</b><code>0</code></div>
+          <div class="mech-pill">Uncorrected Cross-Species qPCR Cyclic Copy-Jitter (E. anophelis -&gt; S. sonnei, r=0.999996)</div>
+          <p class="evidence">在2026年8月24日已发表作者勘误（PMID 42637784，仅承认并更正Fig 5a/5b与Supp Fig 4f/4g的数据复制粘贴错误）后仍未更正的残余跨菌种造假（&lt;f&gt;=0）：MOESM5::Fig. 4b（伊丽莎白菌E. anophelis相对表达qPCR）与Fig. 4c（宋内志贺菌S. sonnei相对表达qPCR）为两种不同细菌的独立定量，但Fig. 4c的Replicate-2与Replicate-3共12个细胞中有10个数值为Fig. 4b数据顺次下移1行并施加5×10^-6至7×10^-3微扰生成（Pearson r = 0.9999956，中位绝对差仅0.00084，如2.122165→2.12216、0.697153→0.697、2.54885→2.5488、0.94352→0.94377、1.72244→1.72303）。</p>
+        </div>
+        <div class="card hit-card" data-tier="L2" data-arm="Arm1_C78_Escalations">
+          <div class="card-head">
+            <span class="badge" style="background:#d97706">C107-L2-01 · L2</span>
+            <span class="journal">Molecular Cancer (2014)</span>
+            <span class="pmid">PMID: 24418169 · DOI: 10.1186/1476-4598-13-7</span>
+          </div>
+          <h3>Lemin Zheng (郑乐民) <small>(Co-Corresponding (11/12, Zhengl@bjmu.edu.cn; last: Wenbing Sun, Beijing Chaoyang Hosp CCMU))</small></h3>
+          <div class="meta-line"><b>单位：</b>Institute of Cardiovascular Sciences, PKU HSC / Beijing Chaoyang Hospital CCMU ｜ <b>状态：</b>Unretracted (PMC XML verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>PMID_24418169_PMC3895679.xml (Methods &amp; Results)</code> ｜ <b>OOXML公式数：</b><code>XML</code></div>
+          <div class="mech-pill">ICLAC Table-1 Dual HeLa-Contaminated Cell Lines (BEL-7402 + L02)</div>
+          <p class="evidence">正文实验方法与结果中同时使用两株ICLAC v14 Table-1确认被HeLa交叉污染的错误鉴定细胞系：BEL-7402（正文26次出现，用作肝癌HCC模型）及L02/HL-7702（正文7次出现，用作&#x27;人正常肝细胞系&#x27;对照），无任何STR鉴定声明。</p>
+        </div>
+        <div class="card hit-card" data-tier="L2" data-arm="Arm1_C78_Escalations">
+          <div class="card-head">
+            <span class="badge" style="background:#d97706">C107-L2-02 · L2</span>
+            <span class="journal">BMC Cancer (2015)</span>
+            <span class="pmid">PMID: 26620566 · DOI: 10.1186/s12885-015-1949-7</span>
+          </div>
+          <h3>Lemin Zheng (郑乐民) <small>(Co-Corresponding (9/10, Zhengl@bjmu.edu.cn; last: Wenbing Sun, Beijing Chaoyang Hosp CCMU))</small></h3>
+          <div class="meta-line"><b>单位：</b>Institute of Cardiovascular Sciences, PKU HSC / Beijing Chaoyang Hospital CCMU ｜ <b>状态：</b>Unretracted (PMC XML verified)</div>
+          <div class="meta-line"><b>涉事文件与面板：</b><code>PMID_26620566_PMC4663721.xml (Methods &amp; Results)</code> ｜ <b>OOXML公式数：</b><code>XML</code></div>
+          <div class="mech-pill">ICLAC Table-1 HeLa-Contaminated Cell Line (SMMC-7721)</div>
+          <p class="evidence">正文实验方法与结果中使用ICLAC v14 Table-1确认被HeLa交叉污染的错误鉴定细胞系SMMC-7721（正文22次出现，构建热消融后SMMC7721-H侵袭转移模型），无STR鉴定声明。</p>
+        </div>
+  </div>
+
+  <h2>三、全部分层统计与诚实清白分母表</h2>
+  <table>
+    <thead>
+      <tr><th>实验室 / 机构分层</th><th>臂</th><th>总非重叠</th><th>待补PDF</th><th>开放Excel</th><th>WBs</th><th>OA XML</th><th>新L1</th><th>新L2(ICLAC)</th><th>Excel清白</th><th>Excel L1率 (95% CI)</th><th>清白率</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ying Wang (王应, PKU HSC Dept. of Immunology)</td><td>Arm 1A (PKU HSC Basic Med)</td><td>23</td><td>15</td><td>0</td><td>0</td><td>5</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>0</td><td>0.0% <small>(N/A)</small></td><td>N/A%</td></tr><tr><td>Weijuan Yao (姚伟娟, PKU HSC Dept. of Physiology)</td><td>Arm 1A (PKU HSC Basic Med)</td><td>32</td><td>9</td><td>0</td><td>0</td><td>14</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>0</td><td>0.0% <small>(N/A)</small></td><td>N/A%</td></tr><tr><td>Kai Wang (王凯, PKU HSC Dept. of Physiology)</td><td>Arm 1A (PKU HSC Basic Med)</td><td>25</td><td>6</td><td>2</td><td>7</td><td>16</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>2</td><td>0.0% <small>(0.00%-65.76%)</small></td><td>100.0%</td></tr><tr><td>Lemin Zheng (郑乐民, PKU HSC Inst. of Cardiovasc Sci)</td><td>Arm 1A (PKU HSC Basic Med)</td><td>75</td><td>52</td><td>0</td><td>0</td><td>17</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#fbbf24'>2</td><td>0</td><td>0.0% <small>(N/A)</small></td><td>N/A%</td></tr><tr><td>Zhenzhen Chen (陈真真, Beijing Anzhen Hospital CCMU)</td><td>Arm 1B (CCMU 3-Hospital)</td><td>18</td><td>9</td><td>1</td><td>13</td><td>8</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>1</td><td>0.0% <small>(0.00%-79.35%)</small></td><td>100.0%</td></tr><tr><td>Junwei Hao (郝峻巍, Xuanwu Hospital CCMU)</td><td>Arm 1B (CCMU 3-Hospital)</td><td>96</td><td>37</td><td>6</td><td>9</td><td>45</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>6</td><td>0.0% <small>(0.00%-39.03%)</small></td><td>100.0%</td></tr><tr><td>Ming Li (李明, Xuanwu Hospital CCMU)</td><td>Arm 1B (CCMU 3-Hospital)</td><td>54</td><td>19</td><td>1</td><td>1</td><td>27</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>1</td><td>0.0% <small>(0.00%-79.35%)</small></td><td>100.0%</td></tr><tr><td>Yonggen Jia (贾永根, Beijing Friendship Hospital CCMU)</td><td>Arm 1B (CCMU 3-Hospital)</td><td>3</td><td>0</td><td>0</td><td>0</td><td>3</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>0</td><td>0.0% <small>(N/A)</small></td><td>N/A%</td></tr><tr><td>Yongde Xu (许永德, Beijing Friendship Hospital CCMU)</td><td>Arm 1B (CCMU 3-Hospital)</td><td>20</td><td>10</td><td>0</td><td>0</td><td>8</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>0</td><td>0.0% <small>(N/A)</small></td><td>N/A%</td></tr><tr class="subtotal"><td>C78 Nine-Lab Ring-1 Career Escalations (All 9 Labs)</td><td>Arm 1 Subtotal</td><td>346</td><td>157</td><td>10</td><td>30</td><td>143</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#fbbf24'>2</td><td>10</td><td>0.0% <small>(0.00%-27.75%)</small></td><td>100.0%</td></tr><tr class="subtotal"><td>CAMS / PUMC Basic Medical &amp; Pharmaceutical Institutes (20 Distinct PIs)</td><td>Arm 2A (Ring-3 Baseline)</td><td>28</td><td>8</td><td>20</td><td>123</td><td>16</td><td style='color:#f87171;font-weight:700'>1</td><td style='color:#94a3b8'>0</td><td>19</td><td>5.0% <small>(0.89%-23.61%)</small></td><td>95.0%</td></tr><tr><td>  └─ CAMS Institute of Basic Medical Sciences</td><td>Arm 2A Stratum</td><td>8</td><td>0</td><td>8</td><td>72</td><td>5</td><td style='color:#f87171;font-weight:700'>1</td><td style='color:#94a3b8'>0</td><td>7</td><td>12.5% <small>(2.24%-47.09%)</small></td><td>87.5%</td></tr><tr><td>  └─ CAMS Institute of Materia Medica</td><td>Arm 2A Stratum</td><td>6</td><td>0</td><td>6</td><td>11</td><td>6</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>6</td><td>0.0% <small>(0.00%-39.03%)</small></td><td>100.0%</td></tr><tr><td>  └─ CAMS Institute of Pathogen Biology</td><td>Arm 2A Stratum</td><td>4</td><td>0</td><td>4</td><td>27</td><td>4</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>4</td><td>0.0% <small>(0.00%-48.99%)</small></td><td>100.0%</td></tr><tr><td>  └─ CAMS Institute of Medical Biology</td><td>Arm 2A Stratum</td><td>2</td><td>0</td><td>2</td><td>13</td><td>1</td><td style='color:#34d399;font-weight:700'>0</td><td style='color:#94a3b8'>0</td><td>2</td><td>0.0% <small>(0.00%-65.76%)</small></td><td>100.0%</td></tr><tr class="subtotal"><td>Army Medical University (AMU) Non-Southwest Units (18 Distinct PIs, 6/6/6)</td><td>Arm 2B (Ring-3 Baseline)</td><td>27</td><td>9</td><td>18</td><td>40</td><td>13</td><td style='color:#f87171;font-weight:700'>6</td><td style='color:#94a3b8'>0</td><td>12</td><td>33.33% <small>(16.28%-56.25%)</small></td><td>66.67%</td></tr><tr><td>  └─ AMU Xinqiao Hospital</td><td>Arm 2B Stratum</td><td>6</td><td>0</td><td>6</td><td>11</td><td>6</td><td style='color:#f87171;font-weight:700'>2</td><td style='color:#94a3b8'>0</td><td>4</td><td>33.33% <small>(9.68%-70.00%)</small></td><td>66.67%</td></tr><tr><td>  └─ AMU Daping Hospital</td><td>Arm 2B Stratum</td><td>6</td><td>0</td><td>6</td><td>15</td><td>4</td><td style='color:#f87171;font-weight:700'>1</td><td style='color:#94a3b8'>0</td><td>5</td><td>16.67% <small>(3.01%-56.35%)</small></td><td>83.33%</td></tr><tr><td>  └─ AMU Basic Med / Pharmacy</td><td>Arm 2B Stratum</td><td>6</td><td>0</td><td>6</td><td>14</td><td>3</td><td style='color:#f87171;font-weight:700'>3</td><td style='color:#94a3b8'>0</td><td>3</td><td>50.0% <small>(18.76%-81.24%)</small></td><td>50.0%</td></tr><tr class="subtotal"><td>All C107 Disjoint Arms Combined (0% Overlap, 0% FP)</td><td>Cluster C107 Total</td><td>401</td><td>174</td><td>48</td><td>193</td><td>172</td><td style='color:#f87171;font-weight:700'>7</td><td style='color:#fbbf24'>2</td><td>41</td><td>14.58% <small>(7.25%-27.17%)</small></td><td>85.42%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>四、双侧 Fisher 精确检验汇总表（前瞻 Excel + 宏观 PubMed 2018–2026）</h2>
+  <table>
+    <thead>
+      <tr><th>对比检验项目</th><th>组 A</th><th>组 B</th><th>OR</th><th>双侧 Fisher p</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>CAMS/PUMC Basic Institutes (C107) vs PUMCH Clinical Hospital (C72)</td><td>1/20 (5.0%)</td><td>2/30 (6.67%)</td><td>0.737</td><td style='color:#94a3b8;font-weight:700'>1.0000</td></tr><tr><td>CAMS/PUMC Basic Institutes (C107) vs PKU 3-Hospital Ring-3 (C52)</td><td>1/20 (5.0%)</td><td>2/30 (6.67%)</td><td>0.737</td><td style='color:#94a3b8;font-weight:700'>1.0000</td></tr><tr><td>CAMS/PUMC Basic Institutes (C107) vs CCMU 4-Hospital Ring-3 (C78)</td><td>1/20 (5.0%)</td><td>5/26 (19.23%)</td><td>0.221</td><td style='color:#94a3b8;font-weight:700'>0.2122</td></tr><tr><td>AMU Non-Southwest (C107) vs CAMS/PUMC Basic Institutes (C107)</td><td>6/18 (33.33%)</td><td>1/20 (5.0%)</td><td>9.500</td><td style='color:#f87171;font-weight:700'>0.0381</td></tr><tr><td>AMU Non-Southwest (C107) vs PUMCH Clinical Hospital (C72)</td><td>6/18 (33.33%)</td><td>2/30 (6.67%)</td><td>7.000</td><td style='color:#f87171;font-weight:700'>0.0396</td></tr><tr><td>AMU Non-Southwest (C107) vs Beijing Elite Low-Baseline Pool (CAMS Basic + PUMCH + PKU 3-Hosp)</td><td>6/18 (33.33%)</td><td>5/80 (6.25%)</td><td>7.500</td><td style='color:#f87171;font-weight:700'>0.0045</td></tr><tr><td>AMU Non-Southwest (C107) vs AMU Southwest Hospital (C61)</td><td>6/18 (33.33%)</td><td>2/23 (8.7%)</td><td>5.250</td><td style='color:#94a3b8;font-weight:700'>0.1086</td></tr><tr><td>AMU Non-Southwest (C107) vs FMMU Ring-3 All (C87)</td><td>6/18 (33.33%)</td><td>11/54 (20.37%)</td><td>1.955</td><td style='color:#94a3b8;font-weight:700'>0.3379</td></tr><tr><td>AMU Non-Southwest (C107) vs FMMU Ring-3 Primary-Led (C87)</td><td>6/18 (33.33%)</td><td>8/36 (22.22%)</td><td>1.750</td><td style='color:#94a3b8;font-weight:700'>0.5118</td></tr><tr><td>AMU Combined All Units (C61+C107) vs FMMU Ring-3 All (C87)</td><td>8/41 (19.51%)</td><td>11/54 (20.37%)</td><td>0.948</td><td style='color:#94a3b8;font-weight:700'>1.0000</td></tr><tr><td>Two Premier Military Med Univs Combined (AMU+FMMU) vs Beijing Elite Low-Baseline Pool</td><td>19/95 (20.0%)</td><td>5/80 (6.25%)</td><td>3.750</td><td style='color:#f87171;font-weight:700'>0.0086</td></tr><tr><td>Macro PubMed 2018-2026 Retraction Rate: CAMS Basic vs PUMCH Hospital</td><td>1/8327 (0.01%)</td><td>43/22304 (0.19%)</td><td>0.062</td><td style='color:#f87171;font-weight:700'>2.364e-05</td></tr><tr><td>Macro PubMed 2018-2026 Errata Rate: CAMS Basic vs PUMCH Hospital</td><td>208/8327 (2.5%)</td><td>259/22304 (1.16%)</td><td>2.181</td><td style='color:#f87171;font-weight:700'>6.664e-16</td></tr><tr><td>Macro PubMed 2018-2026 Retraction Rate: AMU Non-SW vs AMU Southwest Hosp</td><td>40/12728 (0.31%)</td><td>31/5861 (0.53%)</td><td>0.593</td><td style='color:#f87171;font-weight:700'>0.0300</td></tr><tr><td>Macro PubMed 2018-2026 Retraction Rate: AMU Non-SW vs FMMU All</td><td>40/12728 (0.31%)</td><td>81/18860 (0.43%)</td><td>0.731</td><td style='color:#94a3b8;font-weight:700'>0.1145</td></tr>
+    </tbody>
+  </table>
+
+  <h2>五、零假阳性防线：12 项疑似报警人工排除审计轨迹（0% FP）</h2>
+  <table>
+    <thead>
+      <tr><th>PMID</th><th>臂</th><th>通讯 PI</th><th>初筛报警</th><th>复核结论</th><th>零假阳性排除依据</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>40858577</code></td><td>Arm2A</td><td>Zeper Abliz (CAMS IMM)</td><td>7 sym_triplicates in 13C-Glucose infusion</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>仅单个代谢物(Glucuronic acid, #89/90+)出现I=mean(H,J)，其余代谢物完全正常，符合LC-MS代谢组学常见缺测均值插补(NA-&gt;group mean)，且2026年12月已发勘误(PMID 43155087)，从严不计L1/L2。</td></tr><tr><td><code>42086580</code></td><td>Arm2A</td><td>Xuetao Cao (CAMS IBMS)</td><td>Fig 3c/d == Supp Fig 3a/b</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>正文XML明确标注Fig 3c/d(组均值曲线)与Supp Fig 3a/b(个体小鼠蜘蛛图)为同一队列数据的两种展示。</td></tr><tr><td><code>42303814</code></td><td>Arm2A</td><td>Qianben Wang (CAMS IBMS)</td><td>ED Fig 5c/e shared gCtrl; ED Fig 6c/10a-n shared SPSB1_PDUI</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>同一TT3 LNP-gCtrl对照组复用及同一TCGA/WCDT临床队列SPSB1_PDUI自变量与多个免疫评分的相关分析。</td></tr><tr><td><code>41495057</code></td><td>Arm2A</td><td>Chenxuan Wang (CAMS IBMS)</td><td>Supp Fig 1b == Supp Fig 7a FTIR</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>Supp Fig 7a明确标注复用gal-3 225–250野生型FTIR参考光谱作突变体对照。</td></tr><tr><td><code>41315214</code></td><td>Arm2A</td><td>Qianqian Li (CAMS IMB)</td><td>Figure1a Row 13 EG14|2.2.1.2 == Row 46 EPI_ISL_262572</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>同一株H5N1毒株在抗原图谱表中的简称与GISAID编号条目。</td></tr><tr><td><code>42476973</code></td><td>Arm2A</td><td>Yao Ma (CAMS IMM)</td><td>Fig S1D vs S1C r=-1.0</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>抑瘤率% = 100×(1 - 瘤重/IgG均值)的数学定义线性关系。</td></tr><tr><td><code>37684236</code></td><td>Arm2A</td><td>Zhiqiang Wu (CAMS IPB)</td><td>MOESM7/MOESM10 row dups</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>SPSS Kruskal-Wallis零检出蝙蝠科并列秩次统计量及病毒RefSeq/GenBank同源序列比对。</td></tr><tr><td><code>41184604</code></td><td>Arm2B</td><td>Chuhong Zhu (AMU Basic Med)</td><td>Fig 6d Vessels area vs density ratio 47.721</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>血管密度 = 血管面积 / 47.721 mm²视野总面积的物理定义关系（部分单元格科学计数法E-3格式脱落属排版笔误，非造假）。</td></tr><tr><td><code>41266366</code></td><td>Arm2B</td><td>Minghan Liu (AMU Xinqiao)</td><td>Supp Fig 18/33 keyboard/near-dup</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>力学拉伸/压缩测试仪ADC步进量化(k×0.07 kPa)导致的固有数值离散化。</td></tr><tr><td><code>39753542</code></td><td>Arm2B</td><td>Sheng-Jia Zhang (AMU Xinqiao)</td><td>Fig S19 Row4==Row5; Fig 7 a+b=100%</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>单张附图31个神经元散点中仅1行相邻重复导出及互补百分比之和=100%，不构成L1。</td></tr><tr><td><code>28234961</code></td><td>Arm1A</td><td>Weijuan Yao (PKU HSC)</td><td>XML ICLAC Bel7402 mention</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>正文仅1次作为文献综述背景引用(&#x27;...by HCC Bel7402 [68]&#x27;)，未在实验中使用该细胞系。</td></tr><tr><td><code>40235834 / 38521921 / 38801304</code></td><td>Arm1B</td><td>Junwei Hao (Xuanwu CCMU)</td><td>MR IVW fixed==random / GO adjusted p</td><td style='color:#34d399;font-weight:700'>CLEAN (0% FP Clear)</td><td>孟德尔随机化固定/随机效应IVW点估计数学恒等及GO/KEGG富集同源通路BH校正p值。</td></tr>
+    </tbody>
+  </table>
+</div>
+<script>
+function filterHits(mode, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.hit-card').forEach(c => {
+    if (mode === 'ALL') c.style.display = 'block';
+    else if (mode === 'L1' || mode === 'L2') c.style.display = (c.dataset.tier === mode) ? 'block' : 'none';
+    else c.style.display = (c.dataset.arm === mode) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>

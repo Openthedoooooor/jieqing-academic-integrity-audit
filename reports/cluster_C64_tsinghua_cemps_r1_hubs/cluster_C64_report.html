@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C64 学术诚信原始数据取证报告 — 清华大学 SLS & 中科院 CEMPS 6个Ring-1课题组</title>
+<style>
+  :root { --bg:#f7f9fc; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --green:#16a34a; --purple:#7c3aed; --blue:#1d4ed8; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); margin:0; padding:28px; line-height:1.65; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:24px; box-shadow:0 6px 20px rgba(15,23,42,.15); }
+  header h1 { margin:0 0 8px 0; font-size:24px; }
+  header p { margin:0; opacity:.88; font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  .kpi .val { font-size:26px; font-weight:700; color:var(--blue); }
+  .kpi.danger .val { color:var(--red); }
+  .kpi.ok .val { color:var(--green); }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-bottom:22px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  h2 { margin:0 0 14px 0; font-size:18px; border-left:4px solid var(--blue); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; color:#334155; }
+  td.num { text-align:right; white-space:nowrap; }
+  tr.summary-row td { background:#eff6ff; border-top:2px solid #93c5fd; }
+  .sub { font-size:11px; color:var(--muted); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+  .badge-red { background:#fee2e2; color:#b91c1c; }
+  .badge-amber { background:#fef3c7; color:#b45309; }
+  .badge-green { background:#dcfce7; color:#15803d; }
+  .badge-purple { background:#f3e8ff; color:#6d28d9; }
+  .hit-card { border:1px solid var(--border); border-left:5px solid var(--red); border-radius:10px; padding:16px 18px; margin-bottom:14px; background:#fff; }
+  .hit-card.l2 { border-left-color:var(--amber); }
+  .hit-card.l1_omics { border-left-color:var(--purple); }
+  .hit-head { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:6px; }
+  .hit-title { font-weight:600; font-size:14.5px; margin-bottom:8px; color:#0f172a; }
+  .hit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:6px 16px; font-size:12.5px; color:#334155; margin-bottom:8px; }
+  .coords { background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px; padding:6px 10px; font-size:12px; margin-bottom:8px; word-break:break-all; }
+  .ev { margin:0; font-size:13.5px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .callout { background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:14px 18px; margin:14px 0; font-size:13.5px; }
+  .callout-warn { background:#fef2f2; border-color:#fca5a5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C64 学术诚信原始数据取证报告</h1>
+    <p>清华大学生命科学学院（刘万里、方晓峰、张从刚）&amp; 中科院分子植物科学卓越创新中心（黄朝锋、段成国、王四宝）2018–2026 非重叠全量审计 · 0% 重叠 C6/C31 · 0% 假阳性原始 OOXML 核验</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="val">51 篇 / 296 表</div><div class="lbl">严格非重叠消歧新审开放 Source Data（总有效研究文 243 篇，另 192 篇记入待查表）</div></div>
+    <div class="kpi danger"><div class="val">8 / 51 (15.7%)</div><div class="lbl">全新未撤稿 Excel L1 铁证（vs 独立基线 2/54=3.7%：OR=4.84×, p=0.0480）</div></div>
+    <div class="kpi danger"><div class="val">5 / 25 (20.0%)</div><div class="lbl">仅限通讯/资深作者新审 L1 率（合并 C31+C64 达 11/33 = 33.3%, p=0.00029）</div></div>
+    <div class="kpi ok"><div class="val">段成国 0 / 10 (0%)</div><div class="lbl">非种子 10 篇 100% CLEAN（合并 1/12=8.3% &lt; CEMPS 基线 13.3%，孤立个案澄清）</div></div>
+    <div class="kpi danger"><div class="val">4 篇“残缺勘误”</div><div class="lbl">39461948 / 33597749 / 32690950 / 41285787 刊发勘误却漏掉核心原始 OOXML L1</div></div>
+  </div>
+
+  <section>
+    <h2>一、核心发现与零株连科学澄清</h2>
+    <div class="callout callout-warn">
+      <strong>显著聚集与镜像对称：</strong>在严格剔除 C6/C31 全部 121 篇已审论文及 1 篇同名异人（<code>36624157</code> 杭州瑞普基因）后，6 个 Ring-1 课题组的新审 Excel L1 率为 <strong>8/51 = 15.7%</strong>（Hub A 清华 SLS <strong>5/31 = 16.1%</strong>；Hub B 中科院 CEMPS <strong>3/20 = 15.0%</strong>，两中心几乎完全对称 <code>p = 1.0000</code>），相对两机构其余独立实验室基线 <strong>2/54 = 3.7%</strong> 达到统计学显著聚集（<strong>OR = 4.84×, p = 0.0480</strong>）。合并 C31+C64 全部 59 篇后总 L1 率升至 <strong>14/59 = 23.7%</strong>（<strong>OR = 8.09×, p = 0.00247</strong>），仅限通讯/资深作者高达 <strong>11/33 = 33.3%</strong>（<strong>p = 0.00029</strong>）。
+    </div>
+    <div class="callout">
+      <strong>公平豁免与精准归责（零株连原则）：</strong>(1) <strong>段成国</strong>全部 10 篇非重叠论文 <strong>0/10 = 0.0% CLEAN</strong>（合并 <code>1/12 = 8.3%</code> 低于 CEMPS 基线），证明 C31 种子 <code>41285787</code> 属孤立事件而非课题组系统性问题；(2) <strong>张从刚</strong>清华大学时期 3 篇已审合作论文 <strong>3/3 = 100% CLEAN</strong>，新发 L1 <code>32690950</code> 为其 UT Southwestern 博后期间第 20/31 中间作者论文（末位通讯作者丹麦 Aarhus 大学 <code>Søren R. Paludan</code>）；(3) 主刊 <em>Nature</em> 2021 <code>33597749</code> 唯一末位通讯作者为清华大学<strong>祁海</strong>（刘万里第 8/11 中间作者），<em>Nat Commun</em> 2024 <code>39060273</code> 唯一末位通讯作者为山东大学<strong>杨中宝</strong>（黄朝锋第 6/7 倒数第二作者）。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、分课题组全量统计与 Fisher 精确检验</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Hub</th><th>课题组 PI</th><th>有效研究文</th><th>新审论文(表)</th><th>新审 Excel L1</th><th>仅通讯/资深 L1</th><th>L2 / 组学</th><th>C31+C64 合并 L1</th><th>合并通讯/资深 L1</th><th>合并 vs 1/27 p</th><th>结论定性</th>
+        </tr>
+      </thead>
+      <tbody><tr>
+      <td>Hub A · 清华 SLS</td>
+      <td><strong>刘万里</strong><br><span class="sub">Wanli Liu</span></td>
+      <td class="num">81</td>
+      <td class="num">9 <span class="sub">(57表)</span></td>
+      <td class="num"><span class="badge badge-red">2/9 (22.2%)</span></td>
+      <td class="num">1/6 (16.7%)</td>
+      <td class="num">0 / 0</td>
+      <td class="num"><strong>3/10 (30.0%)</strong></td>
+      <td class="num">2/7 (28.6%)</td>
+      <td class="num">0.0522</td>
+      <td>高频复发 (连同3篇2025-26大勘误)</td>
+    </tr><tr>
+      <td>Hub A · 清华 SLS</td>
+      <td><strong>方晓峰</strong><br><span class="sub">Xiaofeng Fang</span></td>
+      <td class="num">43</td>
+      <td class="num">18 <span class="sub">(102表)</span></td>
+      <td class="num"><span class="badge badge-red">2/18 (11.1%)</span></td>
+      <td class="num">2/7 (28.6%)</td>
+      <td class="num">1 / 1</td>
+      <td class="num"><strong>3/19 (15.8%)</strong></td>
+      <td class="num">3/8 (37.5%)</td>
+      <td class="num">0.2916</td>
+      <td>高频复发 (通讯L1达37.5%+3篇大勘误)</td>
+    </tr><tr>
+      <td>Hub A · 清华 SLS</td>
+      <td><strong>张从刚</strong><br><span class="sub">Conggang Zhang</span></td>
+      <td class="num">25</td>
+      <td class="num">4 <span class="sub">(38表)</span></td>
+      <td class="num"><span class="badge badge-amber">1/4 (25.0%)</span></td>
+      <td class="num">0/0 (0.0%)</td>
+      <td class="num">0 / 0</td>
+      <td class="num"><strong>2/5 (40.0%)</strong></td>
+      <td class="num">1/1 (100.0%)</td>
+      <td class="num">0.0565</td>
+      <td>清华期3篇CLEAN; UTSW中间作者1例L1</td>
+    </tr><tr>
+      <td>Hub B · 中科院 CEMPS</td>
+      <td><strong>黄朝锋</strong><br><span class="sub">Chao-Feng Huang</span></td>
+      <td class="num">31</td>
+      <td class="num">2 <span class="sub">(8表)</span></td>
+      <td class="num"><span class="badge badge-amber">1/2 (50.0%)</span></td>
+      <td class="num">0/0 (0.0%)</td>
+      <td class="num">0 / 0</td>
+      <td class="num"><strong>2/3 (66.7%)</strong></td>
+      <td class="num">1/1 (100.0%)</td>
+      <td class="num">0.0202</td>
+      <td>开放表偏少(2篇); #6/7合作文1例周期3 L1</td>
+    </tr><tr>
+      <td>Hub B · 中科院 CEMPS</td>
+      <td><strong>段成国</strong><br><span class="sub">Cheng-Guo Duan</span></td>
+      <td class="num">30</td>
+      <td class="num">10 <span class="sub">(51表)</span></td>
+      <td class="num"><span class="badge badge-green">0/10 (0.0%)</span></td>
+      <td class="num">0/5 (0.0%)</td>
+      <td class="num">0 / 0</td>
+      <td class="num"><strong>1/12 (8.3%)</strong></td>
+      <td class="num">1/7 (14.3%)</td>
+      <td class="num">0.5263</td>
+      <td>非种子10/10 CLEAN (孤立个案澄清)</td>
+    </tr><tr>
+      <td>Hub B · 中科院 CEMPS</td>
+      <td><strong>王四宝</strong><br><span class="sub">Sibao Wang</span></td>
+      <td class="num">33</td>
+      <td class="num">8 <span class="sub">(40表)</span></td>
+      <td class="num"><span class="badge badge-red">2/8 (25.0%)</span></td>
+      <td class="num">2/7 (28.6%)</td>
+      <td class="num">0 / 0</td>
+      <td class="num"><strong>3/10 (30.0%)</strong></td>
+      <td class="num">3/9 (33.3%)</td>
+      <td class="num">0.0522</td>
+      <td>系统性惯犯 (3/9=33.3%全唯一通讯跨物种复制)</td>
+    </tr><tr class="summary-row">
+      <td>汇总</td>
+      <td><strong>Hub A 清华 SLS 小计</strong></td>
+      <td class="num">149</td>
+      <td class="num">31 (197表)</td>
+      <td class="num"><strong>5/31 (16.1%)</strong></td>
+      <td class="num"><strong>3/13 (23.1%)</strong></td>
+      <td class="num">1 / 1</td>
+      <td class="num"><strong>8/34 (23.5%)</strong></td>
+      <td class="num"><strong>6/16 (37.5%)</strong></td>
+      <td class="num"><strong>0.035916</strong></td>
+      <td>新审 vs 1/27 (3.7%) OR=5.0×, p=0.2007</td>
+    </tr><tr class="summary-row">
+      <td>汇总</td>
+      <td><strong>Hub B 中科院 CEMPS 小计</strong></td>
+      <td class="num">94</td>
+      <td class="num">20 (99表)</td>
+      <td class="num"><strong>3/20 (15.0%)</strong></td>
+      <td class="num"><strong>2/12 (16.7%)</strong></td>
+      <td class="num">0 / 0</td>
+      <td class="num"><strong>6/25 (24.0%)</strong></td>
+      <td class="num"><strong>5/17 (29.4%)</strong></td>
+      <td class="num"><strong>0.045973</strong></td>
+      <td>新审 vs 1/27 (3.7%) OR=4.59×, p=0.2981</td>
+    </tr><tr class="summary-row">
+      <td>汇总</td>
+      <td><strong>Cluster C64 总计（0%重叠）</strong></td>
+      <td class="num">243</td>
+      <td class="num">51 (296表)</td>
+      <td class="num"><strong>8/51 (15.7%)</strong></td>
+      <td class="num"><strong>5/25 (20.0%)</strong></td>
+      <td class="num">1 / 1</td>
+      <td class="num"><strong>14/59 (23.7%)</strong></td>
+      <td class="num"><strong>11/33 (33.3%)</strong></td>
+      <td class="num"><strong>0.002470</strong></td>
+      <td>新审 vs 2/54 (3.7%) OR=4.84×, p=0.0480</td>
+    </tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、全新实锤未撤稿异常逐格取证档案（8 篇 Excel L1 + 1 篇 L2 + 1 篇组学 L1）</h2>
+    <div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H01 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Wanli Liu (刘万里)</strong> · <em>Nature Communications</em> (2024) · PMID <code>39461948</code> · DOI <code>10.1038/s41467-024-53528-3</code></span>
+      </div>
+      <div class="hit-title">TNF inhibitors target a mevalonate metabolite/TRPM2/calcium signaling axis in neutrophils to dampen vasculitis in Behcet&#x27;s disease</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Co-Senior &amp; Co-Corresponding (#25/26, liulab@tsinghua.edu.cn)</div>
+        <div><strong>末位/通讯作者：</strong>Wanli Liu (Tsinghua SLS, #25/26) &amp; Wenjie Zheng (PUMCH, #26/26, zhengwj@pumch.cn)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted (Post-2025 Author Correction 39753557 — MISSED BOTH ANOMALIES!)</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41467_2024_53528_MOESM4_ESM.xlsx :: [fig 3F-3K] &amp; [fig S7]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>fig 3F-3K!L59:P59 == L60:P60 (5/5 BDN patients); fig S7!P23:T23 == P25:T25 &amp; P24:T24 == P26:T26 (10/10 PDTC dose cells)</code></div>
+      <p class="ev">2025年作者勘误(PMID 39753557)仅更正Fig.2H重复柱状图，但完全遗漏原始Source Data中两处零公式(&lt;f&gt;=0)硬编码复制：(1) Fig.3K BDN组IL-6与IL-18两行5名患者(Sample 1–5)6位小数2^-ΔΔCt数值逐位完全一致(1.408218, 1.052537, 1.191636, 1.522214, 0.821408)，而同表HCN及HCN+FPP组不同；(2) Fig.S7B(标注N=5 biological replicates, Paired T-test) IL-18 PDTC剂量曲线中，Sample 3(P25:T25)与Sample 1(P23:T23)5个剂量9位小数逐位一致，Sample 4(P26:T26)与Sample 2(P24:T24)5个剂量9位小数逐位一致。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H02 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Wanli Liu (刘万里)</strong> · <em>Nature</em> (2021) · PMID <code>33597749</code> · DOI <code>10.1038/s41586-021-03239-2</code></span>
+      </div>
+      <div class="hit-title">Affinity-coupled CCL22 promotes positive selection in germinal centres</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Middle Co-Author (#8/11); Sole Last &amp; Corr is Hai Qi (祁海, Tsinghua)</div>
+        <div><strong>末位/通讯作者：</strong>Hai Qi (祁海, Tsinghua University, #11/11, qihai@tsinghua.edu.cn)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted (Post-2021 Author Correction 33723461 — MISSED Fig. 4c TFR!)</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41586_2021_3239_MOESM17_ESM.xlsx :: [4.c] (TFR)</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>4.c!C20:E20 == [D18,C18,E19] (Exp#1); G19:I19 == [G17,H18,G18] &amp; I20==G17 (Exp#2); J18:L18 == J17:L17 (Exp#3)</code></div>
+      <p class="ev">主刊Nature(2021，唯一末位通讯作者清华大学祁海，刘万里为第8/11中间作者；2021勘误PMID 33723461仅更正Fig.3c标签与ED Fig.5图注，未触及Fig.4c)。Fig.4c TFR跨剂量趋化实验零公式硬编码数据中，全部3次独立实验同时出现跨剂量精确复用：(1) Exp#1(连续9位小数，经检验d&lt;500无整数网格解)中Dose 1000(C20:E20)将Dose 10两重复交换粘贴(C20=D18=1.463367671, D20=C18=1.214595167)并复制Dose 100(E20=E19=1.406373351)；(2) Exp#2中Dose 100(G19:I19)全部3孔精确复用自Dose 0(0.97916667)与Dose 10(1.51515152, 1.42424242)；(3) Exp#3中Dose 10(J18:L18)3/3完整复制Dose 0(0.827586, 0.563218, 1.609195)，而同表CD4/TFH/TREG无此现象。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H03 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Xiaofeng Fang (方晓峰)</strong> · <em>Nature Communications</em> (2025) · PMID <code>40615422</code> · DOI <code>10.1038/s41467-025-61528-0</code></span>
+      </div>
+      <div class="hit-title">A plant bunyaviral protein disrupts SERRATE phase separation to modulate microRNA biogenesis</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Co-Corresponding (#16/18, xffang@tsinghua.edu.cn)</div>
+        <div><strong>末位/通讯作者：</strong>Shou-Wei Ding (UCR), Xiaofeng Fang (Tsinghua SLS, #16/18), Shanshan Zhao, Jianguo Wu (FAFU, #18/18)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted, Uncorrected</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41467_2025_61528_MOESM13_ESM.xlsx :: [Supplementary Fig 1] &amp; [Supplementary Fig 5]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>SF1!V4:V34==AD4:AD34; SF1!L4:L34==SF5!U4:U34; SF5!K4:K34==W4:W34; SF5!X4:X34==AD4:AD34; SF5!S4:S34==AE4:AE34; SF5!T4:T34==AF4:AF34</code></div>
+      <p class="ev">原始XML零公式(&lt;f&gt;=0)下，6条各自包含31个时间点、精确至9位小数的完整FRAP荧光漂白恢复曲线(共186个浮点单元格)被跨不同截短蛋白/不同实验体系逐位复制(已剔除良性共享对照SP B:D==Q:S)：(1) SF1 SP IDR2 rep3 == NLCD-SPΔIDR2 rep2(31/31)；(2) SF1 NLCD-SPΔIDR1 rep2 == SF5 SEb-YFP+myc-SPΔIDR1 rep3(31/31)；(3) SF5 SEb-YFP+myc rep2 == SEb-YFP+myc-NLCD-SPΔIDR1 rep2(31/31)；(4) SF5 BiFC实验SEb-nYFP+SPΔIDR1-cYFP全部3个重复(rep1/2/3)完整复制自SEb-YFP+myc-NLCD-SPΔIDR1 rep3及SEb-YFP+myc-SPΔIDR1 rep1/2(93/93)。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H04 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Xiaofeng Fang (方晓峰)</strong> · <em>Nature Chemical Biology</em> (2022) · PMID <code>36376475</code> · DOI <code>10.1038/s41589-022-01196-z</code></span>
+      </div>
+      <div class="hit-title">Condensation of SEUSS promotes hyperosmotic stress tolerance in Arabidopsis</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Last &amp; Co-Corresponding (#7/7, xffang@tsinghua.edu.cn)</div>
+        <div><strong>末位/通讯作者：</strong>Rongcheng Lin (IBCAS) &amp; Xiaofeng Fang (Tsinghua SLS, #7/7, xffang@tsinghua.edu.cn)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted, Uncorrected</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41589_2022_1196_MOESM10_ESM.xlsx :: [Fig_4d] &amp; MOESM8 :: [Fig_1f] vs [Fig_1h]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>MOESM10 Fig_4d!I4:I19==K4:K19 (16/19 droplets); MOESM8 Fig_1f!C5:C35==Fig_1h!D4:D34 (1s shift) &amp; Fig_1f!E4:E11+E13:E35==Fig_1h!G4:G34 (deleted t=9s)</code></div>
+      <p class="ev">方晓峰作为末位通讯作者的Nature Chemical Biology(2022)存在两处零公式铁证：(1) MOESM10 Fig_4d(IDR1∆H)中0 sec与20 sec两列的前16/19个独立FRET液滴(FRET 01–16)9位小数逐位完全相同，而5s/40s/60s及FRET 17–19均不同；(2) MOESM8 Fig_1f与Fig_1h之间出现典型主动规避型曲线复用：Fig_1f FRAP 01自t=2s起(C5:C35)前移1秒完整贴入Fig_1h FRAP 02(D4:D34, t=1s起, 31/31位精确匹配)，且Fig_1f FRAP 03删除中间单帧t=9s(E12=0.53090763)后将前后两段(E4:E11 + E13:E35)拼接贴入Fig_1h FRAP 05(G4:G34, 31/31位精确匹配)，绝对排除良性共享对照。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H05 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Conggang Zhang (张从刚)</strong> · <em>Nature Immunology</em> (2020) · PMID <code>32690950</code> · DOI <code>10.1038/s41590-020-0730-5</code></span>
+      </div>
+      <div class="hit-title">STEEP mediates STING ER exit and activation of signaling</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Middle Author (#20/31, UT Southwestern postdoc era); Last &amp; Corr is Søren R. Paludan (Aarhus Univ)</div>
+        <div><strong>末位/通讯作者：</strong>Søren R. Paludan (Aarhus University, Denmark, #31/31, srp@biomed.au.dk)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted (Post-2020 Author Correction 32929276 — MISSED Fig S5n!)</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41590_2020_730_MOESM23_ESM.xlsx :: [Fig S5n]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>Fig S5n!D10:D13 == C9:C12 - 0.200000 (4/4 exact); E13 == C5 + 2.000000 (1/1 exact)</code></div>
+      <p class="ev">张从刚在UT Southwestern博后期间参与的中间作者论文(#20/31，唯一末位通讯作者丹麦Aarhus大学Søren R. Paludan；2020勘误PMID 32929276仅修改Fig.2d/3d/5d图注，完全遗漏Fig S5n)。MOESM23 Fig S5n零公式硬编码6位小数数据中，KO-UT连续4个样本(D10:D13)严格等于WT-UT(C9:C12)精确减去0.200000(1.269035→1.069035, 0.996601→0.796601, 1.014836→0.814836, 0.947139→0.747139，随机概率p~10^-24)，同时WT-cGAMP(E13=2.813262)严格等于WT-UT(C5=0.813262)精确加2.000000。需公平注明：张从刚清华大学时期3篇已审合作论文均为100% CLEAN。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H06 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Chao-Feng Huang (黄朝锋)</strong> · <em>Nature Communications</em> (2024) · PMID <code>39060273</code> · DOI <code>10.1038/s41467-024-50784-1</code></span>
+      </div>
+      <div class="hit-title">The RAE1-STOP1-GL2-RHD6 module regulates the ALMT1-dependent aluminum resistance in Arabidopsis</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Penultimate Co-Senior Author (#6/7, CAS CEMPS); Last &amp; Corr is Zhong-Bao Yang (山东大学)</div>
+        <div><strong>末位/通讯作者：</strong>Zhong-Bao Yang (杨中宝, Shandong University, #7/7, zbyang@sdu.edu.cn)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted, Uncorrected</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41467_2024_50784_MOESM4_ESM.xlsx :: [Fig.3] (Fig.3h) &amp; [Supplementary Fig.1-21] (SF9b, SF15b)</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>Fig.3!R65:R67 (B=E=H=K=N=100.5123, Q=T=W=Z=AC=102.0167/74.20787, 11/15 p3 copies in R67); SF9b!R201:R203 (11/15 p3 copies in R202 ALMT1); SF15b!R347:R349 (B=E=H=K=N=56.32628600053178/39.509561995762056 &amp; C=F=I=L=O=37.8863260879657)</code></div>
+      <p class="ev">图注明确声明Fig.3h为n=15独立拟南芥幼苗并行双尾t检验，但原始XML零公式15位小数数据显示，该工作簿中仅3个15株面板(Fig.3h、Supp Fig.9b、Supp Fig.15b)出现极端周期为3(每隔3列重复)的逐位复制，呈现典型3株模板复制5遍(3×5=15)后仅局部微调其余格子的样本量膨胀痕迹：Fig.3h 0μM WT(B=E=H=K=N=100.5123, 5/5)、gl2-8(Q=T=W=Z=AC=102.0167, 5/5)、200μM gl2-8(74.20787, 5/5)、250μM WT一行15株中高达11株为周期3复制；Supp Fig.15b 200μM WT(B=E=H=K=N=56.32628600053178, 5/5)及gl2-8/RHD6(AV=AY=BB=BE=BH=78.60946985971, 5/5)、250μM WT中第1槽(39.509561995762056, 5/5)与第2槽(37.8863260879657, 5/5)合计10/15株15位小数完全一致！同期同工作簿其余n=24根长面板(Fig.1e/2f/4k/8p/SF17)周期3重合仅0–1次，构成完美内部阴性对照。黄朝锋为倒数第二作者(#6/7)，末位通讯作者为山东大学杨中宝。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H07 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Sibao Wang (王四宝)</strong> · <em>Nature Microbiology</em> (2021) · PMID <code>33958765</code> · DOI <code>10.1038/s41564-021-00899-8</code></span>
+      </div>
+      <div class="hit-title">A natural symbiotic bacterium drives mosquito refractoriness to Plasmodium infection via secretion of an antimalarial lipase</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Sole Last &amp; Corresponding (#15/15, sbwang@cemps.ac.cn)</div>
+        <div><strong>末位/通讯作者：</strong>Sibao Wang (王四宝, CAS CEMPS, #15/15, sbwang@cemps.ac.cn)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted, Uncorrected</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41564_2021_899_MOESM9_ESM.xls :: [Source Data Fig.5] &amp; MOESM11 :: [Extended data Fig.5]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>MOESM9 Fig.5b!J4:J17 == N4:N17 (14/14 unsorted CFU); MOESM11 ED Fig.5!C4:C10==B16:B22, D4:D10==D16:D22, I4:I10==H16:H22, M4:M10==L16:L22 (4 complete survival curves)</code></div>
+      <p class="ev">王四宝唯一末位通讯作者的Nature Microbiology(2021)存在两处跨发育期与跨物种整块硬编码复制：(1) MOESM9 Fig.5b中幼虫组Larva Su_YN1(J4:J17)与成虫雄蚊组Adult Male(N4:N17)全部14只蚊虫未排序CFU菌落计数序列逐一完全相同(50, 20, 8, 50, 800, 900, 700, 250, 150, 700, 120, 200, 130, 700)；(2) MOESM11 Extended Data Fig.5中4条完整7天存活曲线(Control、Su_YN1、Sf_JS1、Su_JS3)被从中华按蚊(An. sinensis)原封不动复制到斯氏按蚊(An. stephensi)跨物种实验中。</p>
+    </div><div class="hit-card l1">
+      <div class="hit-head">
+        <span class="badge badge-red">C64-H08 · L1 原始OOXML铁证</span>
+        <span class="meta"><strong>Sibao Wang (王四宝)</strong> · <em>Nature Communications</em> (2025) · PMID <code>40025068</code> · DOI <code>10.1038/s41467-025-57343-2</code></span>
+      </div>
+      <div class="hit-title">Harnessing engineered symbionts to combat concurrent malaria and arboviruses transmission</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Sole Last &amp; Corresponding (#10/10, sbwang@cemps.ac.cn, New Cornerstone Science Laboratory)</div>
+        <div><strong>末位/通讯作者：</strong>Sibao Wang (王四宝, CAS CEMPS / New Cornerstone, #10/10, sbwang@cemps.ac.cn)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted, Uncorrected</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41467_2025_57343_MOESM4_ESM.xlsx :: [Supplementary Fig.1] vs [Supplementary Fig.6]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>SF1!B41:J41(Day 5)==SF6!B7:J7(Day 5) &amp; SF1!B42:J42(Day 7)==SF6!B7:J7 (9/9 cages); SF1!B48:J48(Day 24)==SF6!B12:J12(Day 24) (9/9 cages); SF1!R47==SF6!R11 (7/9)</code></div>
+      <p class="ev">王四宝(新基石科学实验室)唯一末位通讯作者的Nature Communications(2025)重现与2021年Nature Microbiology完全一致的跨物种蚊虫存活表复制手法：MOESM4中埃及伊蚊(Ae. aegypti，SF1f，分组Control/AS1/AS1-TK)与白纹伊蚊(Aedes albopictus，SF6c，分组Control/AS1-Vector/AS1-TK)在跨物种且菌株分组不同的9个独立蚊笼中，Day 5存活率9/9逐笼一致(98,98,100,98,100,96,98,98,100)、Day 24存活率9/9逐笼一致(70,68,70,66,70,68,68,70,70)，且Day 18/Day 17达7/9匹配。叠加C31种子论文41290581(413脂质复制)，王四宝唯一通讯组合L1率达3/9=33.3%(含全部论文3/10=30.0%)。</p>
+    </div><div class="hit-card l2">
+      <div class="hit-head">
+        <span class="badge badge-amber">C64-L2-01 · L2 单列相邻重复(保守不计L1)</span>
+        <span class="meta"><strong>Xiaofeng Fang (方晓峰)</strong> · <em>Nature</em> (2019) · PMID <code>31043738</code> · DOI <code>10.1038/s41586-019-1165-8</code></span>
+      </div>
+      <div class="hit-title">Arabidopsis FLL2 promotes liquid-liquid phase separation of polyadenylation complexes</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>First Author (#1/11, John Innes Centre postdoc); Co-Corr Pilong Li (Tsinghua SLS) &amp; Caroline Dean (JIC)</div>
+        <div><strong>末位/通讯作者：</strong>Pilong Li (李丕龙, Tsinghua SLS, pilongli@mail.tsinghua.edu.cn) &amp; Caroline Dean (JIC, #11/11)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted, Uncorrected</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>41586_2019_1165_MOESM13_ESM.xlsx :: [1i]</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>1i!M3:M64 == N3:N64 (62/62 exact 16-decimal FRAP timepoints)</code></div>
+      <p class="ev">方晓峰作为第一作者(JIC博后阶段，共同通讯清华大学李丕龙与JIC Caroline Dean)的主刊Nature(2019)中，Fig.1i FRAP表Droplet 11(M3:M64)与相邻末列Droplet 12(N3:N64)全部62个时间点精确至16位小数完全一致(0公式)。因属单列相邻重复且无数值篡改痕迹，不排除整理Source Data时误粘相邻列，严格从保守原则定级为L2(不计入L1统计率)。</p>
+    </div><div class="hit-card l1_omics">
+      <div class="hit-head">
+        <span class="badge badge-purple">C64-OM01 · L1 组学未公开违规</span>
+        <span class="meta"><strong>Xiaofeng Fang (方晓峰)</strong> · <em>The EMBO Journal</em> (2025) · PMID <code>39994485</code> · DOI <code>10.1038/s44318-025-00394-4</code></span>
+      </div>
+      <div class="hit-title">Modular in vivo assembly of Arabidopsis FCA oligomers into condensates competent for RNA 3&#x27;-end processing</div>
+      <div class="hit-grid">
+        <div><strong>目标PI角色：</strong>Middle Co-Author (#8/10); Sole Last &amp; Corr is Caroline Dean (JIC, UK)</div>
+        <div><strong>末位/通讯作者：</strong>Caroline Dean (John Innes Centre, #10/10, caroline.dean@jic.ac.uk)</div>
+        <div><strong>撤稿/勘误状态：</strong>Unretracted (Excel Source Data CLEAN; SRA BioProject Unreleased 21.7 Months Post-Epub)</div>
+        <div><strong>工作簿 / XML公式数：</strong><code>Full-text Data Availability Statement (Quant-seq SRA)</code> (<code>&lt;f&gt; = 0</code>)</div>
+      </div>
+      <div class="coords"><strong>精确坐标：</strong><code>PRJNA1087342 (NCBI BioProject &amp; SRA count=0; web returns &#x27;not public in BioProject: 1087342&#x27;), while sibling PRJNA1076161 is PUBLIC (15 SRA runs)</code></div>
+      <p class="ev">正文数据可用性声明Quant-seq原始测序数据存放在PRJNA1087342与PRJNA1076161；截至2026年12月(在线发表2025-02-24后21.7个月)，PRJNA1076161已公开15个SRA运行，而PRJNA1087342在NCBI BioProject与SRA仍返回未公开(&#x27;The following ID is not public in BioProject: 1087342&#x27;)。该论文Excel Source Data本身完全CLEAN，且唯一通讯作者为JIC Caroline Dean(方晓峰为第8/10合作作者)，单独归入组学可用性违规(不混入Excel L1分母)。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、Retraction Watch 与 Nature 系列作者勘误穿透审计（含 4 篇“残缺勘误”）</h2>
+    <p>Retraction Watch 全库核查确认 6 位 PI 均 <strong>0 篇真实撤稿</strong>（3 条刘万里撤稿记录均已确证为同名异人）。但在 12 篇勘误中，4 篇已发正式 Author Correction 的顶刊彻底遗漏了我们在原始 OOXML 中捕获的核心 L1 铁证：</p>
+    <table>
+      <thead><tr><th>课题组</th><th>勘误 PMID</th><th>年份</th><th>期刊</th><th>目标论文</th><th>性质</th><th>核心内容与漏网核查</th></tr></thead>
+      <tbody><tr>
+      <td>Wanli Liu (刘万里)</td>
+      <td><code>43155167</code></td>
+      <td class="num">2026</td>
+      <td><em>Nature Biomedical Engineering</em></td>
+      <td><code>40628957</code></td>
+      <td><span class="badge badge-amber">Major Source Data Duplication Correction</span></td>
+      <td>承认4处Source Data严重错误：Fig.4k 6个CCL4 Ct值错误；Fig.5d误用预实验数据；ED Fig.3a将48h组28个数值重复粘贴至36h组；ED Fig.5d将12h PBS组3个数值重复粘贴至36h组。更正后当前在线Excel经核查为CLEAN。</td>
+    </tr><tr>
+      <td>Wanli Liu (刘万里)</td>
+      <td><code>43003968</code></td>
+      <td class="num">2026</td>
+      <td><em>Nature Immunology</em></td>
+      <td><code>39261722</code></td>
+      <td><span class="badge badge-amber">Major Source Data Dataset Replacement</span></td>
+      <td>承认Figs.4d,h,l及ED Fig.1d,i的Source Data及正文图使用了错误数据集，Figs.2j,4f,g,k含标签错误及未发表数据。更正后当前在线Excel经核查为CLEAN。</td>
+    </tr><tr>
+      <td>Wanli Liu (刘万里)</td>
+      <td><code>39753557</code></td>
+      <td class="num">2025</td>
+      <td><em>Nature Communications</em></td>
+      <td><code>39461948</code></td>
+      <td><span class="badge badge-red">PARTIAL CORRECTION — MISSED 2 L1s (C64-H01!)</span></td>
+      <td>仅更正Fig.2H误重复Fig.2G柱状图，且声称Source Data准确——但完全遗漏我们在raw OOXML捕获的两处L1硬编码复制(Fig.3K IL-6==IL-18 5/5患者; Fig.S7B Sample 3==1 &amp; Sample 4==2)！</td>
+    </tr><tr>
+      <td>Wanli Liu (刘万里) / Hai Qi (祁海)</td>
+      <td><code>33723461</code></td>
+      <td class="num">2021</td>
+      <td><em>Nature</em></td>
+      <td><code>33597749</code></td>
+      <td><span class="badge badge-red">PARTIAL CORRECTION — MISSED L1 (C64-H02!)</span></td>
+      <td>仅更正Fig.3c横坐标NP-low/NP-high倒置及ED Fig.5i/j图注——完全遗漏我们在Fig.4c TFR捕获的Exp#1/#2/#3全部3次独立实验跨剂量复用！</td>
+    </tr><tr>
+      <td>Wanli Liu (刘万里)</td>
+      <td><code>38040959</code></td>
+      <td class="num">2024</td>
+      <td><em>Leukemia</em></td>
+      <td><code>30209404</code></td>
+      <td><span class="badge badge-green">Benign Funding Acknowledgment</span></td>
+      <td>良性勘误：补录国家自然科学基金杰出青年项目号81825010(进一步确证刘万里身份)。</td>
+    </tr><tr>
+      <td>Xiaofeng Fang (方晓峰)</td>
+      <td><code>42995245</code></td>
+      <td class="num">2026</td>
+      <td><em>Nature Plants</em></td>
+      <td><code>38714768</code></td>
+      <td><span class="badge badge-amber">Major Source Data Copy-Paste Correction</span></td>
+      <td>承认多处Source Data复制粘贴错误：SF9b ppks123 rep1误贴至ppks124；ED Fig.6f rep12误贴至ED Fig.6h rep1；ED Fig.7b 10min粘贴错误；Supp Table 2 SPSS导出错误等。更正后当前在线Excel为CLEAN。</td>
+    </tr><tr>
+      <td>Xiaofeng Fang (方晓峰)</td>
+      <td><code>42972006</code></td>
+      <td class="num">2026</td>
+      <td><em>Nature Plants</em></td>
+      <td><code>41233565</code></td>
+      <td><span class="badge badge-amber">Major Source Data Copy-Paste Correction</span></td>
+      <td>承认Figs.1g, 2i及ED Figs.2g, 4g, 5f, 7d共6幅面板Source Data存在复制粘贴与错误录入。更正后当前在线Excel为CLEAN。</td>
+    </tr><tr>
+      <td>Xiaofeng Fang (方晓峰)</td>
+      <td><code>40437049</code></td>
+      <td class="num">2025</td>
+      <td><em>Cell Research</em></td>
+      <td><code>40360668</code></td>
+      <td><span class="badge badge-amber">Microscopy Image Duplication Correction</span></td>
+      <td>承认Fig.5e(左)显微图像误复用Fig.5d(左)。</td>
+    </tr><tr>
+      <td>Conggang Zhang (张从刚) / Søren Paludan</td>
+      <td><code>32929276</code></td>
+      <td class="num">2020</td>
+      <td><em>Nature Immunology</em></td>
+      <td><code>32690950</code></td>
+      <td><span class="badge badge-red">PARTIAL CORRECTION — MISSED L1 (C64-H05!)</span></td>
+      <td>仅更正Fig.2d/3d/5d标签与缺失图——完全遗漏MOESM23 Fig S5n中KO-UT == WT-UT - 0.200000(4/4)及WT-cGAMP == WT-UT + 2.000000的精确硬编码算术篡改！</td>
+    </tr><tr>
+      <td>Cheng-Guo Duan (段成国)</td>
+      <td><code>42827129</code></td>
+      <td class="num">2026</td>
+      <td><em>Nature Communications</em></td>
+      <td><code>41285787 (C31-H07 Seed)</code></td>
+      <td><span class="badge badge-red">PARTIAL CORRECTION — MISSED Fig.5f L1 (C31-H07!)</span></td>
+      <td>针对C31种子论文41285787(10.1038/s41467-025-65355-1)的2026勘误仅修正Fig.7h Ct值——完全遗漏C31独立捕获的Fig.5f 6/6组15位小数Ct值首位手工改动(保留后13位尾数)！</td>
+    </tr><tr>
+      <td>Cheng-Guo Duan (段成国)</td>
+      <td><code>40830135</code></td>
+      <td class="num">2025</td>
+      <td><em>Nature Communications</em></td>
+      <td><code>40595600 (C31 CLEAN)</code></td>
+      <td><span class="badge badge-amber">Brightfield Image Duplication Correction</span></td>
+      <td>更正Fig.3标题重复及Fig.6b K381Q(-)误用K381Q(+)明场图像。该文Excel在C31中已验CLEAN。</td>
+    </tr><tr>
+      <td>Chao-Feng Huang (黄朝锋)</td>
+      <td><code>29569647</code></td>
+      <td class="num">2018</td>
+      <td><em>Frontiers in Plant Science</em></td>
+      <td><code>29491872</code></td>
+      <td><span class="badge badge-green">Minor Corrigendum</span></td>
+      <td>2018年Frontiers in Plant Science常规勘误。</td>
+    </tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、零假阳性闸门：已核实排除的良性特征与同名异人</h2>
+    <table>
+      <thead><tr><th>PMID</th><th>课题组</th><th>期刊与年份</th><th>排雷依据（确认 0% FP）</th></tr></thead>
+      <tbody><tr><td><code>36624157</code></td><td>Xiaofeng Fang (排除同名异人)</td><td>Nature Metabolism 2023</td><td>第20/28作者Xiaofeng Fang单位为杭州瑞普基因(Hangzhou Repugene Technology)，非清华大学方晓峰；已从分母严格剔除。</td></tr><tr><td><code>33901180</code></td><td>Wanli Liu</td><td>PLoS Biology 2021</td><td>1E/3B/3E/4H/S2B/S3C共6表R10==R20紧接R21–R24全0停顿段(t&lt;0加药前基线~1.0)，属流式钙流基线帧对齐模板填充，未扭曲给药后效应，判定良性CLEAN。</td></tr><tr><td><code>40628957</code></td><td>Wanli Liu</td><td>Nat Biomed Eng 2025 (勘误后)</td><td>Fig.1 R111==R115系216h终点独立提取；ED Fig.2步长1.183432=11×0.1075847像素线性量化；勘误43155167后在线Excel已CLEAN。</td></tr><tr><td><code>39261722</code></td><td>Wanli Liu</td><td>Nat Immunol 2024 (勘误后)</td><td>Fig4F系2倍梯度ELISA滴度(300/600/1200/2400/4800)离散碰撞且已由43003968勘误，判定CLEAN。</td></tr><tr><td><code>38167945</code></td><td>Wanli Liu</td><td>Cell/Nat相关代谢组</td><td>LC-MS同分异构体共洗脱峰(D/L/β-丙氨酸、山梨醇/半乳糖醇、G6P/M6P、12C2/13C2相同保留时间)，良性CLEAN。</td></tr><tr><td><code>33772013</code></td><td>Wanli Liu (#20/24)</td><td>Nat Commun 2021</td><td>Fig.1a/1e/2a/2b/2c复用同一Day 5 pdmH1N1感染小鼠肺队列，Fig.7b为Fig.7a BLF(n=57)拆分为Moderate(41)+Severe(16)，良性队列复用CLEAN。</td></tr><tr><td><code>42310425</code></td><td>Wanli Liu</td><td>Nat Nanotech 2026</td><td>fig1h尾数8461538=k/65×100离散比值量化；MOESM7微信外链无数据异常，CLEAN。</td></tr><tr><td><code>40118828</code></td><td>Xiaofeng Fang</td><td>Nat Commun 2025</td><td>Fig.2h(不同温度GFP-MORF8浊度)与Fig.2i(42℃不同突变体浊度)共享同一42℃野生型GFP-MORF8对照，良性CLEAN。</td></tr><tr><td><code>41233565</code></td><td>Xiaofeng Fang</td><td>Nat Plants 2025 (勘误后)</td><td>ED Fig.5h +1.000000平移系log10(10倍CFU稀释梯度)；MOESM2 +50系50 bp基因组BED窗口；勘误42972006后CLEAN。</td></tr><tr><td><code>38714768</code></td><td>Xiaofeng Fang</td><td>Nat Plants 2024 (勘误后)</td><td>Fig.3d/3f重复差值系Prism Tukey多重比较Mean Diff.对称表；勘误42995245后CLEAN。</td></tr><tr><td><code>40615422</code></td><td>Xiaofeng Fang</td><td>Nat Commun 2025 (MOESM7部分)</td><td>MOESM7水稻miRNA家族完全相同成熟序列异构体(osa-miR395d/e/g/s等)属良性；保留MOESM13 6×31时间点FRAP铁证(C64-H03)。</td></tr><tr><td><code>31043738</code></td><td>Xiaofeng Fang</td><td>Nature 2019 (MOESM18部分)</td><td>MOESM18 2e 0.174320987654321=1412/8100循环小数属良性；保留MOESM13 1i Droplet 11==12(62/62)定级L2。</td></tr><tr><td><code>33741984</code></td><td>Xiaofeng Fang</td><td>Cell/Nat相关</td><td>ImageJ液滴面积0.00867单像素面积量化步长，良性CLEAN。</td></tr><tr><td><code>42360155</code></td><td>Conggang Zhang (#9/12)</td><td>Adv Sci 2026</td><td>LC-MS二肽/肉碱同分异构体(Ile/Leu、Isobutyryl/Butyryl)，良性CLEAN。</td></tr><tr><td><code>43161394</code></td><td>Conggang Zhang (#10/12)</td><td>Nat Methods 2026</td><td>COMPARTMENTS评分localization_score=compart-5.0固定公式及共享+Arsenite SG蛋白组对照；PXD082810发表不足6个月未违约，CLEAN。</td></tr><tr><td><code>37391428</code></td><td>Conggang Zhang (#8/11)</td><td>Nat Commun 2023</td><td>Fig.5d/5e及Fig.6d/6e系同一肿瘤小鼠队列个体曲线与均值曲线重绘，良性CLEAN。</td></tr><tr><td><code>32690950</code></td><td>Conggang Zhang (#20/31)</td><td>Nat Immunol 2020 (MOESM4部分)</td><td>MOESM4 Fig.1j系Prism Dunnett Mean Diff.表属良性；保留MOESM23 Fig S5n -0.2/+2.0铁证(C64-H05)。</td></tr><tr><td><code>40360986</code></td><td>Chao-Feng Huang (#6/8)</td><td>BMC Plant Biol 2025</td><td>10倍FPKM(1 vs 10 reads)低表达离散比值，良性CLEAN。</td></tr><tr><td><code>全10篇</code></td><td>Cheng-Guo Duan</td><td>2018–2026全10篇非重叠Excel</td><td>迈维*NNN挥发物共洗脱异构体(42386734)、ChIP全局归一化+0.2528(42386734)、双端Read1==Read2(36580600)、BLAST Max==Total及空隐藏表(34570240)、k/4408肽芯片扫描量化(34099688)、嵌套PDUI子集(34289124)均属良性；全10篇100% CLEAN！(42386734 2026年论文GSE173212暂未超期不计L1)。</td></tr><tr><td><code>31541102</code></td><td>Sibao Wang</td><td>Nat Commun 2019</td><td>Fig.3d与Fig.4c均展示bba-milR1 agomir vs control agomir的Spz4同一组qRT-PCR数据，良性重绘CLEAN。</td></tr><tr><td><code>41606168/38834883/37620328</code></td><td>Sibao Wang</td><td>2023–2025 3篇</td><td>埃及伊蚊基因组相同旁系同源基因(41606168)、NCBI Entrez Gene ID(38834883)、360000/111循环小数(37620328)，均良性CLEAN。</td></tr><tr><td><code>PXD028134/063713/076360</code></td><td>多课题组</td><td>iProX / ProteomeCentral</td><td>EBI PRIDE返回404系中国iProX镜像未同步，经ProteomeCentral XML实时核实全部PUBLIC，已排除3例组学误报。</td></tr></tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

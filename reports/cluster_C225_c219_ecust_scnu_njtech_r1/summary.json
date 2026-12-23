@@ -1,0 +1,81 @@
+{
+  "cluster": "C225",
+  "title": "Clustered Escalation on C219's 5 New L1 Hits (Arm 1 Ring-1 Same-PI + Arm 2 Ring-3 ECUST Independent Baseline)",
+  "date": "2026-12-21",
+  "server": "R2",
+  "exclusions_enforced": {
+    "c219_seed_l1_pmcids": ["PMC12397247", "PMC13462575", "PMC12491509", "PMC11101624", "PMC12321983"],
+    "c219_ecust_l2_pmcid": "PMC13458083",
+    "c219_ecust_papers_excluded": 20,
+    "c219_ecust_pis_excluded": 20
+  },
+  "attribution_correction_note": "Exact PMC XML for C219 SCNU seed PMC11101624 (10.1038/s41467-024-48613-6) shows last author Chen Wang's sole affiliation is Nanjing Normal University (Aff1); the South China Normal University affiliation (Aff3) belongs to co-corresponding author Ya-Qian Lan (Aff1, Aff3). Homonyms for Chen Wang and Xiaoyun Wang were strictly excluded.",
+  "arm1_ring1_summary": {
+    "exact_inst_records_total": 36,
+    "seeds_excluded": 5,
+    "non_seed_oa_pmc_checked": 19,
+    "excel_papers_found": 2,
+    "excel_papers_downloaded": 0,
+    "download_blocked_pmcids": ["PMC10581176", "PMC11267274"],
+    "scanned_clean": 0,
+    "L1": 0,
+    "L2": 0
+  },
+  "arm2_ring3_ecust_summary": {
+    "papers_total": 20,
+    "distinct_last_pis": 20,
+    "overlap_with_c219_ecust": 0,
+    "workbooks_scanned": 35,
+    "scanned_clean": 19,
+    "L1": 1,
+    "L2": 0,
+    "L1_rate_pct": 5.0,
+    "L1_plus_L2_rate_pct": 5.0,
+    "prior_errata_or_retraction": 2,
+    "prior_notices": [
+      {"pmcid": "PMC12215895", "doi": "10.1038/s41467-025-60858-3", "notice_type": "correction", "notice_doi": "10.1038/s41467-026-69147-z"},
+      {"pmcid": "PMC11148020", "doi": "10.1038/s41467-024-48364-4", "notice_type": "correction", "notice_doi": "10.1038/s41467-025-67497-8"}
+    ],
+    "note_consortium_paper": "PMC11825942 (2025 Nature Communications) is a 12-author international collaboration with ECUST corresponding author Siyuan Shen (Aff5) and last author Christoph Scherber; 0 anomalies detected."
+  },
+  "combined_ecust_zero_presub_c219_plus_c225": {
+    "papers_total": 40,
+    "distinct_last_pis": 40,
+    "scanned_clean": 36,
+    "L1": 3,
+    "L2": 1,
+    "L1_rate_pct": 7.5,
+    "L1_plus_L2_rate_pct": 10.0
+  },
+  "benign_ruled_out_notable": [
+    "ECUST_R3 PMC11871307 (Fig. 4D): 78/78 exact 16-digit midpoints are live =AVERAGE(B:C) formulas in explicitly labeled 'Motif_score' column averaging ARG_box_E.coli and MEME-ArgR_Regulon; Fig. 5B/5D contain live T.TEST formulas -> BENIGN.",
+    "ECUST_R3 PMC10943107 (Fig. 1h): 3 live =1000/T Arrhenius temperature conversion formulas -> BENIGN.",
+    "ECUST_R3 PMC8748799 (Supp. Fig. 40): 30 live =ROUND(cell,2) display rounding formulas -> BENIGN.",
+    "ECUST_R3 PMC11696549 (Fig. 2c, S8, S10, S11): Exact curve clones for ESi5 in MeOH / MeCN / MeOH across comparison panels -> BENIGN_REPLOT (L1 is strictly on the 2,784 live synthetic extrapolation formulas in Supp. Fig. 36C).",
+    "ECUST_R3 PMC11530681 (S18), PMC10667242 (Fig. 4a), PMC12913659 (Fig. S6), PMC11341957 (Fig. 3): X-axis shifts on XAS energy, electrochemical potential, XRD 2theta, and DOS energy -> BENIGN_X_AXIS_ALIGNMENT.",
+    "ECUST_R3 PMC12215895 (Supp. Fig. 3.): Rheology time/frequency sweep -> BENIGN (note: unrelated publisher Correction 10.1038/s41467-026-69147-z)."
+  ],
+  "verified_hits": [
+    {
+      "hub_id": "ECUST_R3",
+      "arm": "ARM2_RING3_ECUST",
+      "institution": "East China University of Science and Technology",
+      "pmcid": "PMC11696549",
+      "pmid": "39747873",
+      "doi": "10.1038/s41467-024-55445-x",
+      "year": "2025",
+      "journal": "Nature Communications",
+      "last_author": "Youjun Yang",
+      "severity": "L1",
+      "anomaly_class": "LIVE_LINEAR_EXTRAPOLATION_SYNTHETIC_SPECTRA",
+      "workbook": "41467_2024_55445_MOESM6_ESM.xlsx",
+      "location": "Supplementary Fig. 36C!AJ3:AJ1394 (C2-88D) & AK3:AK1394 (C2-90D)",
+      "formulas_on_sheet": 2784,
+      "visual_verified": "YES (SI p.20 ecust_r3_11696549_s36_p20-20_panelC.jpg)",
+      "p_value_bound": "deterministic_formula",
+      "has_retraction_or_corrigendum": false,
+      "evidence_summary": "SI p.20-21 caption presents temperature-dependent absorption spectra of ESi5-C2 agg (293 K to 363 K, i.e., 20 C to 90 C) with zero disclosure of extrapolation. Inside the published Source Data Excel, ALL 1,392/1,392 consecutive wavelength rows of C2-88D (88 C, col AJ) contain live formula =ROUND(AI{r}-(AH{r}-AI{r})*0.9,4) and ALL 1,392/1,392 rows of C2-90D (90 C, col AK) contain live formula =ROUND(AJ{r}-(AH{r}-AI{r})*0.3,4), synthetically generating the two highest-temperature spectra directly from C2-84D/C2-86D (2,784 live formula cells total).",
+      "title": "A stable and biocompatible shortwave infrared nanoribbon for dual-channel in vivo imaging"
+    }
+  ]
+}

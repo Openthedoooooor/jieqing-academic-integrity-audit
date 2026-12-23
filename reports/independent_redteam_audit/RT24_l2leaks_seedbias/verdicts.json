@@ -1,0 +1,188 @@
+{
+  "agent_id": "RT-24",
+  "audit_date": "2026-12-21",
+  "master_ledger_rows_scanned": 1539,
+  "master_uids_traced_to_origin": 1539,
+  "ingested_csv_files_scanned": 337,
+  "pipeline_bugs_confirmed": [
+    {
+      "bug_id": "PIPE-BUG-01",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "125-128",
+      "function": "norm_tier()",
+      "mechanism": "Checks `re.search(r'\\bL1\\b', s)` BEFORE `\\bL2\\b`, so any L2 row whose tier text mentions 'Excluded from L1 Rate' or 'L1/L2' is silently promoted to L1.",
+      "confirmed_leaks": [
+        "10.1038/s41467-024-46025-0",
+        "10.1038/s41419-023-05814-z",
+        "10.1038/s42255-024-01093-w"
+      ]
+    },
+    {
+      "bug_id": "PIPE-BUG-02",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "864-865, 890-891",
+      "function": "deduplicate_findings()",
+      "mechanism": "Monotonic max() tier aggregation (`L1 > L2 > L3`) across independent cluster sweeps with no precedence for more conservative/recent L2 re-grading or Chinese/English downgrade phrases (`严格定级 L2`, `审慎定级L2`, `Strictly downgraded from L1 to L2`).",
+      "confirmed_leaks": [
+        "10.1038/s42003-026-10332-7",
+        "10.1038/s41467-024-48282-5",
+        "10.1038/s41467-024-49549-7",
+        "10.1038/s41467-024-54488-4",
+        "10.7150/thno.122009"
+      ]
+    },
+    {
+      "bug_id": "PIPE-BUG-03",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "432-452",
+      "function": "infer_modality()",
+      "mechanism": "(a) Suppresses 'omics'/'blast' path fallbacks when `is_cluster_dir=True`, defaulting non-Excel papers to 'Source Data Excel'. (b) Omits 'method_m8_', 'method_m11_', 'method_m12_' from the closed-form path list, mislabeling M8 as Statcheck (with empty evidence_brief) and M11/M12 HTML table clones as Source Data Excel.",
+      "confirmed_mislabels_count": 26
+    },
+    {
+      "bug_id": "PIPE-BUG-04",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "151-232",
+      "function": "CANON_JOURNALS / norm_journal()",
+      "mechanism": "Case/punctuation-sensitive dictionary lookup fails to normalize 11 journal name pairs (e.g., `Nature Biomedical Engineering` 4 + `Nature biomedical engineering` 2 = 6).",
+      "unnormalized_journal_pairs": 11
+    }
+  ],
+  "l2_to_l1_leak_verdicts": [
+    {
+      "doi": "10.1038/s41467-024-46025-0",
+      "journal": "Nature Communications",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-01 (norm_tier L1-before-L2 regex)",
+      "origin_file": "reports/cluster_C61_wch_amu_ruan_chen/verified_new_hits.csv",
+      "raw_tier": "L2-Interpolation (Last/Corr — Excluded from L1 Rate)"
+    },
+    {
+      "doi": "10.1038/s41419-023-05814-z",
+      "journal": "Cell Death & Disease",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-01 + PIPE-BUG-03 (norm_tier promotion + pure-omics GSE154395 disguised as Source Data Excel)",
+      "origin_file": "reports/cluster_C61_wch_amu_ruan_chen/verified_new_hits.csv",
+      "raw_tier": "L2-Omics Non-Compliance (Excluded from Excel L1 Rate)"
+    },
+    {
+      "doi": "10.1038/s42255-024-01093-w",
+      "journal": "Nature Metabolism",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "leak_mechanism": "PIPE-BUG-01 (raw_tier='L1/L2' resolved to L1)",
+      "origin_file": "reports/cluster_C13_hust_82325017/verified_new_hits.csv",
+      "raw_tier": "L1/L2"
+    },
+    {
+      "doi": "10.1038/s42003-026-10332-7",
+      "journal": "Communications Biology",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-02 (C2 graded L2 '严格定级 L2' [C2-R3-L2-01], overridden by C147 L1 [C147-H01])",
+      "origin_file": "reports/cluster_C2_sdu_qin/verified_new_hits.csv vs cluster_C147_c132r1_sdfmu_hebmu/verified_new_hits.csv",
+      "raw_tier": "L2 (C2) vs L1 (C147)"
+    },
+    {
+      "doi": "10.1038/s41467-024-48282-5",
+      "journal": "Nature Communications",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-02 (C63 graded L2 [C63-L2-04], overridden by C235 L1)",
+      "origin_file": "reports/cluster_C63_nanomed_gd2h_tju_hubs/verified_new_hits.csv vs cluster_C235_c226_m35_high_title_r1/verified_new_hits.csv",
+      "raw_tier": "L2 (C63) vs L1 (C235)"
+    },
+    {
+      "doi": "10.1038/s41467-024-49549-7",
+      "journal": "Nature Communications",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-02 (C2 graded L2 [C2-R2-L2-01], overridden by hunt_c9_hospital_jieqing L1 [L1-04])",
+      "origin_file": "reports/cluster_C2_sdu_qin/verified_new_hits.csv vs hunt_c9_hospital_jieqing/verified_hits.csv",
+      "raw_tier": "L2 (C2) vs L1 (hunt_c9)"
+    },
+    {
+      "doi": "10.1038/s41467-024-54488-4",
+      "journal": "Nature Communications",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-02 (hunt_c9 graded L2 '审慎定级L2' [L2-01], overridden by C235 L1)",
+      "origin_file": "reports/hunt_c9_hospital_jieqing/verified_hits.csv vs cluster_C235_c226_m35_high_title_r1/verified_new_hits.csv",
+      "raw_tier": "L2 (hunt_c9) vs L1 (C235)"
+    },
+    {
+      "doi": "10.7150/thno.122009",
+      "journal": "Theranostics",
+      "verdict": "DEMOTE_TO_L2",
+      "leak_mechanism": "PIPE-BUG-02 + PIPE-BUG-03 (brief says 'Strictly downgraded from L1 to L2 under 0.0% FP policy' AND pure BLAST primer typo mislabeled Source Data Excel)",
+      "origin_file": "reports/cluster_C215_nonnature_flagship_blast_w9/verified_new_hits.csv",
+      "raw_tier": "L1 (despite downgrade text in brief)"
+    }
+  ],
+  "modality_mislabel_highlights": {
+    "pure_omics_disguised_as_excel": [
+      "10.1038/s41419-023-05814-z"
+    ],
+    "pure_blast_mislabeled_as_excel": [
+      "10.1038/s44321-026-00469-7",
+      "10.7150/thno.122009"
+    ],
+    "m8_closed_form_mislabeled_as_statcheck_with_empty_brief": [
+      "10.3389/fmed.2026.1786209",
+      "10.3389/fmed.2026.1950889",
+      "10.1097/md.0000000000044281",
+      "10.1038/s41598-026-52487-7",
+      "10.1186/s12885-025-13452-1",
+      "10.3389/fendo.2025.1473228",
+      "10.3389/fmed.2025.1600481",
+      "10.3389/fmed.2025.1709669",
+      "10.3389/fonc.2024.1433872",
+      "10.3389/fonc.2024.1490348",
+      "10.1016/j.heliyon.2024.e31907",
+      "10.1186/s12885-022-10475-w"
+    ],
+    "m11_m12_html_table_clones_mislabeled_as_excel": [
+      "10.3389/fonc.2026.1897789",
+      "10.3389/fimmu.2022.953334",
+      "10.1016/j.phymed.2021.153612",
+      "plus_8_other_M12_M11_rows"
+    ]
+  },
+  "seed_inclusion_and_stats_audit": [
+    {
+      "headline_claim_v3": "HMU Pharm (C227): 3/11 (27.3%) vs non-pharm 0/20, p=0.0367*",
+      "status": "CONFIRMED_SEED_BIAS",
+      "finding": "C227 summary.json explicitly states arm1_new_L1=1 and arm1_prior_explicit_seeds_excluded={L1:2, L2:2, total:4}. v3.html re-added the 2 excluded discovery seeds to the numerator. Excluding seeds: 1/9 (11.1%) vs 0/20 (0.0%), two-sided Fisher exact p=0.310345 (NOT significant)."
+    },
+    {
+      "headline_claim_v3": "Nature Chemistry (C238+C247): 4/40 (10.00%, p=0.0195*)",
+      "status": "BASELINE_MISMATCH_WARNING",
+      "finding": "Counts verified (C238: 2/15 + C247: 2/25 = 4/40, 0 overlap, 0 seeds). However, vs the EU/US Nature baseline on the same chart (8/240 = 3.33%), exact two-sided Fisher p=0.075297 (NOT significant). Report must state exact comparator for p=0.0195*."
+    },
+    {
+      "headline_claim_v3": "ZZU1H (C11 Ring-3): 5/32 (15.62%)",
+      "status": "CLEAN_NO_SEED_BIAS",
+      "finding": "All 5 hits are NEW_VERIFIED_HIT in Ring3_ZZU1stHosp_Baseline; SEED_REFERENCE (10.1073/pnas.2322972121) is confined to Ring1A."
+    },
+    {
+      "headline_claim_v3": "ZZU Chem/Mat (C250+C253): 4/39 (10.26%)",
+      "status": "CLEAN_NO_SEED_BIAS",
+      "finding": "C253 explicitly excluded C250's 2 L1 hits (s41467-025-57026-y, s41467-025-61603-6) as seed_exclusions before scanning 30 new papers (2 new L1)."
+    },
+    {
+      "headline_claim_v3": "C9 Phys/Eng/Mat (C240+C242): 11/160 (6.88%)",
+      "status": "CLEAN_NO_SEED_BIAS",
+      "finding": "Stratified distinct last-author PIs; post-hoc overlaps logged transparently."
+    },
+    {
+      "headline_claim_v3": "211 Sci/Eng/Normal Chem/Mat (C219+C226): 10/156 (6.41%)",
+      "status": "CLEAN_NO_SEED_BIAS_WITH_OVERLAP_NOTE",
+      "finding": "No seed inclusion. C226 logs 8 post-hoc prior overlaps; net-new rate is 3/68 (4.41%)."
+    },
+    {
+      "headline_claim_v3": "CAS 16 Institutes (C244+prior): 4/290 (1.38%)",
+      "status": "CLEAN_NO_SEED_BIAS",
+      "finding": "C244 1/64 (1.56%, 0 seed inclusion) + CAS_12_LifeSci 3/226 (1.33%)."
+    },
+    {
+      "headline_claim_v3": "Top-4 Cancer Centers (C252): 1/78 (1.28%) & Top-4 Specialty Hospitals (C257): 1/58 (1.72%)",
+      "status": "CLEAN_NO_SEED_BIAS",
+      "finding": "Both zero pre-subtraction, distinct cohorts, 0 seed inclusion."
+    }
+  ]
+}

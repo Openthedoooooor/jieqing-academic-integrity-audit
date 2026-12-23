@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>集群 C49 法证审计报告 — 齐鲁医院陈玉国/徐峰/张铭湘 &amp; 临床药学赵维</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 28px auto; max-width: 1220px; color: #1e293b; line-height: 1.65; background: #f8fafc; padding: 0 20px; }
+  h1, h2, h3 { color: #0f172a; }
+  .hero { background: linear-gradient(135deg, #0f172a, #1e3a5f); color: #fff; padding: 24px 28px; border-radius: 12px; margin-bottom: 24px; }
+  .hero h1 { color: #fff; margin: 0 0 8px 0; font-size: 24px; }
+  .hero p { margin: 4px 0; opacity: 0.92; font-size: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0 24px; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .kpi .num { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .kpi .num.red { color: #b91c1c; }
+  .kpi .num.amber { color: #b45309; }
+  .kpi .num.green { color: #15803d; }
+  .kpi .lbl { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #fff; }
+  .badge.l1 { background: #dc2626; }
+  .badge.l2 { background: #d97706; }
+  .callout { border-left: 4px solid #dc2626; background: #fef2f2; padding: 12px 16px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+  .callout.info { border-left-color: #2563eb; background: #eff6ff; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>集群 C49 专项法证审计报告</h1>
+  <p><b>Hub C49-A</b>：齐鲁医院院长陈玉国（Yu-Guo Chen）+ 徐峰（Feng Xu）+ 张铭湘（Ming-Xiang Zhang）2016–2026 非重叠组合<br>
+     <b>Hub C49-B</b>：临床药学赵维（Wei Zhao, <code>zhao4wei2@hotmail.com</code>）2016–2026 临床药学/PK-PD 组合（严格剔除免疫学赵伟）</p>
+  <p>严格 0% 重叠（排除 C14 76 篇 + C38 36 Excel / 234 XML + C2 125 篇 + 种子 PMID 41888515）｜ 100% 原始 XML 逐格复核 ｜ 0% 假阳性</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="num">21 / 64</div><div class="lbl">审计 Excel 论文 / 工作簿 (0 超时)</div></div>
+  <div class="kpi"><div class="num red">3 (16.7%)</div><div class="lbl">Hub A 新确诊 L1 (Nature/STTT/NC)</div></div>
+  <div class="kpi"><div class="num amber">1 + 4</div><div class="lbl">新确诊 L2 (1 Excel + 4 XML)</div></div>
+  <div class="kpi"><div class="num green">17 / 21</div><div class="lbl">Excel 核验 CLEAN (Hub B 3/3)</div></div>
+  <div class="kpi"><div class="num red">1 RW</div><div class="lbl">陈玉国/徐峰 RW 论文工厂撤稿</div></div>
+</div>
+
+<div class="card">
+  <h2>一、分中心统计与 Fisher 精确富集检验（对比 C14 齐鲁独立基线 0/29）</h2>
+  <table>
+    <thead>
+      <tr><th>中心</th><th>消歧总数</th><th>非重叠清洁池</th><th>Excel 论文(文件)</th><th>新 L1 (%)</th><th>新 Excel L2</th><th>Excel CLEAN</th><th>PMC XML</th><th>RW 撤稿</th><th>Fisher p (L1 vs 0/29)</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><b>Hub C49-A: Qilu President Yu-Guo Chen + Feng Xu + Ming-Xiang Zhang</b></td>
+          <td>321</td>
+          <td>304</td>
+          <td>18 (54)</td>
+          <td><b>3</b> (16.67%)</td>
+          <td>1</td>
+          <td>14</td>
+          <td>151 (L2=3)</td>
+          <td>1</td>
+          <td>0.05032</td>
+        </tr>
+        <tr>
+          <td><b>Hub C49-B: Clinical Pharmacy Wei Zhao (zhao4wei2@hotmail.com)</b></td>
+          <td>175</td>
+          <td>174</td>
+          <td>3 (10)</td>
+          <td><b>0</b> (0.0%)</td>
+          <td>0</td>
+          <td>3</td>
+          <td>65 (L2=1)</td>
+          <td>0</td>
+          <td>1</td>
+        </tr></tbody>
+  </table>
+  <div class="callout">
+    <b>关键统计学结论</b>：Hub C49-A 在 Nature 旗下 <code>10.1038/</code> 开放源数据子集中 L1 率达 <b>3 / 7 (42.86%)</b>（vs 齐鲁独立基线 0/29，双侧 Fisher <b>p = 0.004902</b>），L1+L2 达 <b>4 / 18 (22.22%)</b>（双侧 <b>p = 0.01716</b>）。结合 C38 已确诊的 3 篇 Nature 子刊 L1，陈玉国已累计关联 <b>5 / 10 (50.0%)</b> Nature 旗下源数据 L1（双侧 Fisher <b>p = 0.0004377</b>）及 1 篇 RW 论文工厂撤稿（<code>PMID 34527170</code>，<code>10.1155/2021/3309944</code>）。相反，临床药学赵维（Hub C49-B）3/3 Excel 全部 CLEAN，仅检出 1 例 <code>NCT05789342</code> 临床试验编号错配（L2）。
+  </div>
+</div>
+
+<div class="card">
+  <h2>二、全部新确诊 L1 / L2 异常逐案明细（共 8 项：3 L1 Excel + 1 L2 Excel + 4 L2 XML）</h2>
+  <table>
+    <thead>
+      <tr><th>级别 / ID</th><th>论文信息</th><th>目标 PI 与角色</th><th>异常类型与定位</th><th>逐格/实时 API 核验证据</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><span class="badge l1">L1</span><br><small>C49-A-L1-01</small></td>
+          <td><b>PMID 35922508</b><br>Nature (2022)<br><small>10.1038/s41586-022-05030-3</small></td>
+          <td>Yu-Guo Chen (Pos 15/16 senior author; Corresp: Yihai Cao)</td>
+          <td><b>Cross-cancer-model verbatim clone (CRC-&gt;Fibrosarcoma 9/10) + Synthetic pairwise-midpoint sample-size doubling (57/60 cells, n=3-&gt;n=6) + Nested midpoints &amp; impossible df=94</b><br><small>MOESM10::ED Fig.1m!B4:B13 vs ED Fig.1o!N4:N13; MOESM16::ED Fig.7a!B2:Y6; MOESM8::Fig.5a!B3:K32</small></td>
+          <td>(1) MOESM10 (0 formulas): ED Fig.1m (Colorectal Cancer CRC, CD45 4°C, B4:B12 = [9314.092, 5610.769, 5043.824, 3389.271, 2866.129, 2810.756, 3104.146, 4252.085, 3438.032]) copied bit-for-bit (9/10 7-sig-fig values) into ED Fig.1o (Fibrosarcoma, CD45 4°C, N4:N5 &amp; N7:N13) with 1 inserted cell N6=3928.117, driving P=0.0006; (2) MOESM16::ED Fig.7a (0 formulas): ALL 4 groups (30°C-WT 15/15, 4°C-WT 15/15, 30°C-Ucp1-/- 15/15, 4°C-Ucp1-/- 12/15 -&gt; 57/60 cells across 12/24 mice!) synthesized via exact 7-sig-fig pairwise midpoints M4=(M1+M2)/2, M5=(M2+M3)/2, M6=(M1+M3)/2 (e.g. Day 10 30°C-WT: 101.6055=avg(101.9306,101.2804), 101.6457=avg(101.2804,102.0109), 101.9708=avg(101.9306,102.0109)), doubling n=3-&gt;6 before Tukey test (P&lt;0.0001, P=0.0044, P=0.0009); (3) MOESM8::Fig.5a (0 formulas): 20/24 rows contain exact &amp; nested midpoints up to 6 decimals (0.039625, 0.065625, 0.160125, 0.282125, 0.676875) + Day 7 30°C-Vehicle cloned into 4°C-Vehicle + impossible df=94 for n=5 vs 5 mice.</td>
+        </tr>
+        <tr>
+          <td><span class="badge l1">L1</span><br><small>C49-A-L1-02</small></td>
+          <td><b>PMID 42860426</b><br>Signal Transduction and Targeted Therapy (2026)<br><small>10.1038/s41392-026-02952-6</small></td>
+          <td>Yu-Guo Chen (CO-CORRESPONDING, Pos 17/18; co-corresp Yihai Cao)</td>
+          <td><b>Cross-species Mouse-to-Human verbatim copy-paste (16/16 cells) + 6-sig-fig multi-gene RT-qPCR ratio-locked sample doubling + 102.176x exact clone</b><br><small>Figure 1!A76:B83 vs Figure 6!B4:C11; Figure 6!B16:F21, B28:B35, B40:F47, B52:F59</small></td>
+          <td>(1) Cross-species copy-paste (0 formulas): Figure 1h (Murine SARS-CoV-2 lung CA9 IHC, A76:B83: NI=[0.072,0.068,0.101,0.089,0.081,0.08,0.04,0.096], SARS-CoV-2=[0.905,0.866,0.782,1.123,0.745,0.77,0.871,0.787]) copied 16/16 bit-exact into Figure 6b (Human COVID-19 patient lung tissues CA9 IHC, B4:C11) despite PMC captions explicitly specifying murine model (Fig 1) vs human patient lungs (Fig 6); (2) Human lung RT-qPCR (Figure 6c-f, 0 formulas): across 5 independent genes (CA9, HIF1a, VEGFA, VEGFR2, VEGFR1, CD31), samples obey 6-sig-fig 2x2 Cartesian ratio-locks: NI S1/S3=S2/S4=1.950544 across CA9/HIF1a/VEGFR2/VEGFR1 (plus HIF1a NI S2=2.000000*S1 &amp; S4=2.000000*S3), Covid S1/S3=S2/S4=1.032447 across CA9/HIF1a/VEGFR2, Covid S5/S7=S6/S8=0.576920 across ALL 5 genes, AND Fig 6e VEGFR2 / Fig 6f VEGFR2_inc = 102.17598 exact across all 8/8 Covid samples.</td>
+        </tr>
+        <tr>
+          <td><span class="badge l1">L1</span><br><small>C49-A-L1-03</small></td>
+          <td><b>PMID 36759621</b><br>Nature Communications (2023)<br><small>10.1038/s41467-023-36409-z</small></td>
+          <td>Feng Xu (Pos 10/13; bridges to Qilu Cardiology Yun Zhang, Cheng Zhang, Wencheng Zhang)</td>
+          <td><b>4 promoter-construct columns cloned verbatim (16 6-sig-fig cells, incl. Ad-Sp1-&gt;Ad-GFP) + Cross-tumor-line B16 melanoma==MC38 colon cancer (2 full 6-mouse rows) + 5/6 retinal branch-point x0.99755 rescaling</b><br><small>Figure 8!AG5:AZ8; supplement Fig 2!C7:N7,I6:N6 vs supplement Fig 3!C7:N7,I6:N6; Figure 2!J4:J9 vs Figure 7!Y4:Y9</small></td>
+          <td>(1) Figure 8::Fig 8D NOTCH1 luciferase (0 formulas): 4 complete 4-replicate columns (16 6-sig-fig values) cloned verbatim across different promoter deletions &amp; viruses: AG5:AG8 (-35 Ad-Sp1)==AZ5:AZ8 (-1923 Ad-GFP) [1.028933,0.912665,0.980296,0.992820]; AJ==AS (-68 vs -1055 Ad-Sp1) [0.063521,0.066464,0.084533,0.083365]; AM==AV (-398 vs -1516 Ad-Sp1) [0.071206,0.073662,0.074951,0.076143]; AP==AY (-441 vs -1923 Ad-Sp1) [0.07714,0.07838,0.070476,0.069844]; (2) supplement Fig 2 (Fig S2B B16 melanoma) == supplement Fig 3 (Fig S3B MC38 colon cancer): TWO full 6-mouse rows copied bit-exact across different tumor cell lines: Day 12 dKO I6:N6 [0.064,0.158,0.098,0.075,0.134,0.195] AND Day 14 CTR C7:H7 [0.451,0.376,0.408,0.433,0.624,0.578]; (3) Figure 2!J4:J8 (CTR+vehicle ACEI) vs Figure 7!Y4:Y8 (CTR+vehicle DAPT): 5/6 retinal branch-point values rescaled by exact 0.99755x ([104.2,117.74,79.17,85.52,130.9] -&gt; [103.95,117.45,78.97,85.31,130.58]) while all other metrics on same retinas differ.</td>
+        </tr>
+        <tr>
+          <td><span class="badge l2">L2</span><br><small>C49-A-L2-01</small></td>
+          <td><b>PMID 36482111</b><br>Nature Metabolism (2022)<br><small>10.1038/s42255-022-00697-4</small></td>
+          <td>Yu-Guo Chen (Pos 18/20 senior author; Corresp: Yihai Cao; First: Xu Jing)</td>
+          <td><b>Systemic 2x2 Cartesian qPCR pseudoreplication / sample-size doubling (v0/v2==v1/v3 to 6 sig figs across 85 columns)</b><br><small>85 RT-qPCR columns across 24 sheets (1e,1g,1i,3b,4b,EF1c,EF1e,EF2a,EF2b,EF3e-g,EF4c-e,EF5c-e,EF5i-k,EF5m,EF6c-d)</small></td>
+          <td>Same first author (Xu Jing) and senior team (Yuguo Chen &amp; Yihai Cao) as STTT 2026 L1 PMID 42860426. 85 RT-qPCR columns across 24 sheets in 9/10 workbooks (0 formulas) obey exact 6-sig-fig ratio-locks v0/v2==v1/v3 (e.g. EF5m UCP1 4D &amp; COX4 4D both share 0.916270; human autopsy Fig 4b M5:M8 &amp; P5:P8 share 0.961458, N5:N8 &amp; Q5:Q8 share 1.690427; EF1c K5:K8 exact 0.500000), consistent with taking all 2x2 Cartesian pairings of 2 target Ct wells x 2 reference Ct wells to double reported n (n=2-&gt;4, n=4-&gt;8) prior to unpaired t-tests. Conservatively tiered L2 (distinct from L1 cross-species/cross-model fabrication).</td>
+        </tr>
+        <tr>
+          <td><span class="badge l2">L2</span><br><small>C49-A-XML-L2-01</small></td>
+          <td><b>PMID 40146000</b><br>Neural Regeneration Research (2026)<br><small>10.4103/nrr.nrr-d-24-01269</small></td>
+          <td>Yu-Guo Chen (CO-CORRESPONDING) &amp; Feng Xu (CO-CORRESPONDING)</td>
+          <td><b>Non-public / Unreleased NCBI BioProject Accession (PRJNA1147425)</b><br><small>Data Availability Statement (PRJNA1147425)</small></td>
+          <td>Article Data Availability states single-cell RNA-seq data were submitted to NCBI SRA under BioProject PRJNA1147425 (https://dataview.ncbi.nlm.nih.gov/object/PRJNA1147425). Live NCBI E-utilities queries on both db=bioproject and db=sra return 0 public records.</td>
+        </tr>
+        <tr>
+          <td><span class="badge l2">L2</span><br><small>C49-A-XML-L2-02</small></td>
+          <td><b>PMID 28944890</b><br>Molecular Medicine Reports (2017)<br><small>10.3892/mmr.2017.7576</small></td>
+          <td>Ming-Xiang Zhang (middle co-author; Corresp: De-Shan Liu)</td>
+          <td><b>ICLAC Misidentified Cell Line (BGC-823 = HeLa contamination)</b><br><small>Methods &amp; Results (BGC823 / BGC-823 cells)</small></td>
+          <td>Uses BGC823 (ICLAC Register confirmed HeLa-contaminated misidentified cell line) as primary gastric cancer model for proliferation, migration, and invasion assays.</td>
+        </tr>
+        <tr>
+          <td><span class="badge l2">L2</span><br><small>C49-A-XML-L2-03</small></td>
+          <td><b>PMID 35507914</b><br>Aging (2022)<br><small>10.18632/aging.204051</small></td>
+          <td>Ming-Xiang Zhang (middle co-author; Corresp: Wenbin Yu)</td>
+          <td><b>ICLAC Misidentified Cell Line (SGC-7901 = HeLa contamination)</b><br><small>Results / Fig 2D (SGC-7901 cells)</small></td>
+          <td>Uses SGC-7901 (ICLAC Register confirmed HeLa-contaminated misidentified cell line) as a gastric cancer cell line model alongside GES-1/HGC-27/NCI-N87/SNU-1. (Note: its 3 open RNA-seq Excel files were verified CLEAN of Excel L1 fabrication.)</td>
+        </tr>
+        <tr>
+          <td><span class="badge l2">L2</span><br><small>C49-B-XML-L2-01</small></td>
+          <td><b>PMID 41398483</b><br>Drugs in R&amp;D (2025)<br><small>10.1007/s40268-025-00528-3</small></td>
+          <td>Wei Zhao (Clinical Pharmacy, CO-CORRESPONDING)</td>
+          <td><b>Misattributed ClinicalTrials.gov Identifier (ET-26 renal trial cites GP681/suraxavir marboxil DDI NCT05789342)</b><br><small>Declarations / Trial Registration (NCT05789342)</small></td>
+          <td>Paper reports PK/PD and safety of anesthetic ET-26 in mild-to-moderate renal impairment (NMPA CTR20233783), but registers &#x27;Clinical Trial registration identifier: NCT05789342&#x27;. Live ClinicalTrials.gov v2 API confirms NCT05789342 is an unrelated Phase I drug-drug interaction study of anti-influenza drug GP681 (suraxavir marboxil, sponsor Jiangxi Qingfeng Pharmaceutical, n=54 healthy volunteers), which Wei Zhao&#x27;s own separate 2025 PBPK paper (PMID 41550640, Pharm Sci Adv) cites correctly. All 14 other Hub C49-B NCT IDs matched ClinicalTrials.gov cleanly.</td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>三、假阳性剔除账本（6,692 条原始告警 -> 0% FP）与 17 篇 Excel CLEAN 清单</h2>
+  <div class="callout info">
+    所有 6,692 条原始自动化告警均已逐项核验：剔除了 IEEE-754 浮点尾数 <code>99999</code> 引起的 D6 假警报、<code>PMID 36482111</code> 同笼 3 鼠均值摄食量（<code>/3</code>）与 <code>0.025 g</code> 代谢笼分辨率量化、<code>PMID 35922508</code> 基线均值归一化（<code>ED Fig.5a/5d</code>）、<code>PMID 32709869</code> 多臂共用对照、<code>PMID 38977723</code> KEGG 固定拓扑 Impact 分值及 <code>PMID 41025841/41665703</code> GWAS/KEGG 代数恒等式。
+  </div>
+  <table>
+    <thead>
+      <tr><th>Hub</th><th>PMID</th><th>年份</th><th>期刊</th><th>DOI</th><th>文件数</th><th>目标 PI</th></tr>
+    </thead>
+    <tbody><tr><td>Hub_C49A</td><td>32709869</td><td>2020</td><td>Nature communications</td><td><code>10.1038/s41467-020-17525-6</code></td><td>1</td><td>Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>35507914</td><td>2022</td><td>Aging</td><td><code>10.18632/aging.204051</code></td><td>3</td><td>Ming-Xiang Zhang</td></tr><tr><td>Hub_C49A</td><td>35782311</td><td>2022</td><td>Resuscitation plus</td><td><code>10.1016/j.resplu.2022.100259</code></td><td>1</td><td>Feng Xu, Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>37610263</td><td>2023</td><td>Environmental health perspectives</td><td><code>10.1289/ehp11841</code></td><td>1</td><td>Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>38977723</td><td>2024</td><td>Nature communications</td><td><code>10.1038/s41467-024-50125-2</code></td><td>2</td><td>Feng Xu, Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>40784924</td><td>2025</td><td>Cellular &amp; molecular biology letters</td><td><code>10.1186/s11658-025-00768-w</code></td><td>1</td><td>Feng Xu, Ming-Xiang Zhang</td></tr><tr><td>Hub_C49A</td><td>40913417</td><td>2025</td><td>FASEB journal : official publication of the Federation of American Societies for Experimental Biology</td><td><code>10.1096/fj.202501823r</code></td><td>1</td><td>Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>41025841</td><td>2025</td><td>CNS neuroscience &amp; therapeutics</td><td><code>10.1111/cns.70617</code></td><td>5</td><td>Ming-Xiang Zhang</td></tr><tr><td>Hub_C49A</td><td>41437945</td><td>2026</td><td>Resuscitation plus</td><td><code>10.1016/j.resplu.2025.101170</code></td><td>1</td><td>Feng Xu, Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>41665703</td><td>2026</td><td>Translational stroke research</td><td><code>10.1007/s12975-026-01419-8</code></td><td>7</td><td>Ming-Xiang Zhang</td></tr><tr><td>Hub_C49A</td><td>41675157</td><td>2025</td><td>iMetaOmics</td><td><code>10.1002/imo2.70022</code></td><td>2</td><td>Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>41734032</td><td>2026</td><td>JCI insight</td><td><code>10.1172/jci.insight.197555</code></td><td>2</td><td>Feng Xu, Yu-Guo Chen</td></tr><tr><td>Hub_C49A</td><td>42626783</td><td>2026</td><td>Circulation research</td><td><code>10.1161/circresaha.126.328454</code></td><td>1</td><td>Yu-Guo Chen</td></tr><tr><td>Hub_C49B</td><td>34041714</td><td>2021</td><td>Clinical pharmacokinetics</td><td><code>10.1007/s40262-021-01033-x</code></td><td>1</td><td>Wei Zhao (Clinical Pharmacy)</td></tr><tr><td>Hub_C49B</td><td>34917613</td><td>2021</td><td>Frontiers in cell and developmental biology</td><td><code>10.3389/fcell.2021.765578</code></td><td>7</td><td>Wei Zhao (Clinical Pharmacy)</td></tr><tr><td>Hub_C49B</td><td>38575196</td><td>2024</td><td>Aging</td><td><code>10.18632/aging.205706</code></td><td>2</td><td>Wei Zhao (Clinical Pharmacy)</td></tr><tr><td>Hub_C49A</td><td>33547300</td><td>2021</td><td>Nature communications</td><td><code>10.1038/s41467-021-21085-8</code></td><td>1</td><td>Feng Xu, Yu-Guo Chen</td></tr></tbody>
+  </table>
+</div>
+
+</body>
+</html>

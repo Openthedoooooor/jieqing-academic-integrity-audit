@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>集群 C43 专项溯源审计报告 — Wave-3 殿堂级种子扩展</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --red:#ef4444; --orange:#f97316; --amber:#f59e0b; --green:#10b981; --blue:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:1280px; margin:0 auto; padding:28px 24px 60px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; }
+  h1 { margin:0 0 8px; font-size:26px; color:#f8fafc; }
+  h2 { margin:28px 0 14px; font-size:19px; color:#f8fafc; border-left:4px solid var(--blue); padding-left:10px; }
+  h3 { margin:10px 0 8px; font-size:16px; color:#f8fafc; }
+  .subtitle { color:var(--muted); font-size:13.5px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; margin:18px 0 26px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:26px; font-weight:700; color:#f8fafc; }
+  .kpi.danger .val { color:#f87171; }
+  .kpi.ok .val { color:#34d399; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:2px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:10px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0b1220; color:#cbd5e1; font-weight:600; font-size:12px; }
+  td.num, th.num { text-align:right; }
+  tr.tot td { background:#0b1220; font-weight:700; border-top:2px solid var(--blue); }
+  .sub { color:var(--muted); font-size:11.5px; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; margin-right:5px; }
+  .badge.red { background:rgba(239,68,68,.2); color:#fca5a5; border:1px solid rgba(239,68,68,.45); }
+  .badge.orange { background:rgba(249,115,22,.2); color:#fdba74; border:1px solid rgba(249,115,22,.45); }
+  .badge.amber { background:rgba(245,158,11,.2); color:#fcd34d; border:1px solid rgba(245,158,11,.45); }
+  .badge.green { background:rgba(16,185,129,.2); color:#6ee7b7; border:1px solid rgba(16,185,129,.45); }
+  .badge.muted { background:rgba(148,163,184,.15); color:#94a3b8; }
+  .badge.dark { background:#0f172a; color:#cbd5e1; border:1px solid var(--border); }
+  .badge.direct { background:rgba(239,68,68,.15); color:#fda4af; border:1px solid rgba(239,68,68,.4); }
+  .badge.samecenter { background:rgba(245,158,11,.15); color:#fde68a; border:1px solid rgba(245,158,11,.4); }
+  .badge.extcollab { background:rgba(56,189,248,.15); color:#7dd3fc; border:1px solid rgba(56,189,248,.4); }
+  .card { background:var(--card); border:1px solid var(--border); border-left:5px solid var(--red); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .card.l2 { border-left-color:var(--orange); }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .jmeta { color:var(--blue); font-size:13px; font-weight:600; }
+  .doi a { color:#93c5fd; text-decoration:none; }
+  .doi a:hover { text-decoration:underline; }
+  .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; font-size:12.5px; background:#0f172a; padding:10px 12px; border-radius:8px; margin:8px 0; }
+  .meta-grid .lbl { color:var(--muted); }
+  .mech { color:#fde047; font-weight:600; font-size:13.5px; margin:8px 0 6px; }
+  .proof { margin:0; font-size:13px; color:#cbd5e1; }
+  .callout { background:#172554; border:1px solid #1d4ed8; border-radius:10px; padding:14px 16px; font-size:13.5px; margin:16px 0; }
+  .callout.clean { background:#064e3b; border-color:#059669; }
+  @media (max-width:780px) { .meta-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>集群 C43 专项溯源与三环扩展审计报告（Wave-3 殿堂级种子）</h1>
+    <div class="subtitle">生成时间 (UTC)：2026-12-15T19:33:36Z ｜ 严格剔除 5 篇种子论文 + 1,140 既往 DOI + 7 篇同名异人学者 ｜ 100% 原始 Excel/XML + Nature.com 实时页面零误报逐格核验</div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">610</div><div class="lbl">净非重叠原创论文 (2016–2026)</div></div>
+    <div class="kpi"><div class="val">81 <span style="font-size:14px;color:#94a3b8">/ 336 簿</span></div><div class="lbl">审结 Source Data Excel</div></div>
+    <div class="kpi danger"><div class="val">8 <span style="font-size:14px">(5 本组 + 3 合作)</span></div><div class="lbl">新确认未撤稿 L1 实锤 (9.88%)</div></div>
+    <div class="kpi danger"><div class="val">3 <span style="font-size:14px">(2 本组 + 1 合作)</span></div><div class="lbl">新确认未撤稿 L2 异常 (全口径 13.58%)</div></div>
+    <div class="kpi ok"><div class="val">138/138</div><div class="lbl">在线 GEO 100% 公开 · NXML Statcheck 0 错</div></div>
+    <div class="kpi"><div class="val">0 撤 / 20 勘</div><div class="lbl">Retraction Watch 撤稿 / PubMed 勘误</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>三大突破性集群发现：</strong><br>
+    1. <strong>【跨论文零误差复制铁证 · 天津大学纪晓元 (32122044)】</strong>：2022 <em>Nat Commun</em> (<code>s41467-022-30166-1</code>) 不仅含 <strong>47,777 格</strong>人工缩放/平移光谱，其中 <code>Supplementary Figure 10</code> 前 18 列 <strong>10,818 / 10,818 格吸光度</strong>（连同 <code>'a) FeOCl NSs'</code> 等原表头）两年后被<strong>零误差 (max_diff = 0.0)</strong> 复制进其 2024 <em>Nat Commun</em> 种子论文 <code>s41467-024-45101-9::Supplementary Figure 5b</code>！另 2025 <em>Nat Commun</em> (<code>s41467-025-57672-2</code>) <code>Fig. 5i</code> 全 8 组 <code>Rep3==Rep2</code>（L2）。<br>
+    2. <strong>【单一中心 6 篇新爆 <em>Nat Commun</em> · 华中大国家纳米药物工程技术研究中心 (杨祥良/甘璐 + 罗亮)】</strong>：非种子仅 17 篇 Excel 即爆出 <strong>6 篇未撤稿 <em>Nat Commun</em> 异常 (35.3%)</strong>——杨祥良/甘璐本组通讯 <strong>3 L1 + 1 L2</strong>（2019/2023/2025/2026 四年连续命中，含 2025 <code>Fig S3D/S8</code> 双面板 50 格 14 位尾数手改+7 处插位错字、2019 <code>Fig S33k</code> 5 臂 480 格坍缩 2 克隆表+<code>Fig 4d</code> 10/10 对称三复孔、2026 新文 <code>Fig 3i</code> 5/5 复孔 <code>+0.041</code> 精确平移致 15 位 SD 相同），叠加同中心合作 PI 罗亮通讯 <strong>1 L1 + 1 L2</strong>（含 2019 <code>Fig 4</code> 循环公式冻结 PBS 均值化石铁证），计入种子共 <strong>7 篇</strong>！<br>
+    3. <strong>【三集群连环惯犯 · 广东省二院欧湘红】</strong>：继 C11 <code>PMC13212896</code> 与 Wave-3 <code>s41467-020-18680-6</code> 后，2024 <em>Nat Commun</em> (<code>s41467-024-50731-0</code>) <code>Fig. 1b</code> 再现一模一样的 12/12 格尾数保留手改 + 删位错字 (<code>0.061925 → 0.11925</code>)！
+  </div>
+
+  <div class="callout clean">
+    <strong>严格零连坐诚实澄清（CLEAN 分母透明披露）：</strong><br>
+    • <strong>张弩（中山一院，Lab 1）</strong>：非种子 <strong>21 篇 / 113 簿</strong> Excel 全电池 + 敏感反推公式扫描 <strong>0 篇 L1/L2 (0.0%)</strong>；客观记录 9 篇 PubMed 勘误 (9.78%)。<br>
+    • <strong>范衡宇（浙大生研院，Lab 3）</strong>：本组通讯 Excel <strong>0 篇 L1/L2 (0.0%)</strong>；其名下关联的 <code>s42255-021-00464-x</code> (<em>Nat Metab</em> 2021) 实为清华胡泽平/浙大张进通讯，已精准剥离归属。<br>
+    • <strong>左大明（南方医大，Lab 5）</strong>：非种子 <strong>4 篇 / 9 簿</strong> Excel <strong>0 篇 L1/L2 (0.0%)</strong>。
+  </div>
+
+  <h2>一、五大种子课题组净分母对比表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>课题组与排除种子</th>
+        <th class="num">净论文</th>
+        <th class="num">Excel 篇/簿</th>
+        <th class="num">NXML</th>
+        <th class="num">勘误</th>
+        <th class="num">本组 L1</th>
+        <th class="num">合作 L1</th>
+        <th class="num">L2 (本+合)</th>
+        <th class="num">本组 L1 率</th>
+        <th class="num">无Excel/付费</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+    <tr>
+      <td><strong>Lab 1 · 张弩 (Nu Zhang)</strong><br><span class="sub">中山大学附属第一医院神经外科 (NSFC 优青 81822033)</span><br><span class="mono sub">排除种子: 10.1038/s41556-021-00639-4</span></td>
+      <td class="num">92<br><span class="sub">(-2同名)</span></td>
+      <td class="num"><strong>21</strong><br><span class="sub">113 簿</span></td>
+      <td class="num">57</td>
+      <td class="num">9</td>
+      <td class="num"><span class="badge green">0</span></td>
+      <td class="num"><span class="badge muted">0</span></td>
+      <td class="num"><span class="badge muted">0</span></td>
+      <td class="num"><strong>0.0%</strong><br><span class="sub">全口径 0.0%</span></td>
+      <td class="num">71</td>
+    </tr>
+    <tr>
+      <td><strong>Lab 2 · 纪晓元 (Xiaoyuan Ji)</strong><br><span class="sub">天津大学医学部医学工程与转化医学研究院 (NSFC 优青 32122044)</span><br><span class="mono sub">排除种子: 10.1038/s41467-024-45101-9</span></td>
+      <td class="num">70<br><span class="sub">(-0同名)</span></td>
+      <td class="num"><strong>4</strong><br><span class="sub">4 簿</span></td>
+      <td class="num">36</td>
+      <td class="num">0</td>
+      <td class="num"><span class="badge red">1</span></td>
+      <td class="num"><span class="badge muted">0</span></td>
+      <td class="num"><span class="badge orange">1+0</span></td>
+      <td class="num"><strong>25.0%</strong><br><span class="sub">全口径 50.0%</span></td>
+      <td class="num">66</td>
+    </tr>
+    <tr>
+      <td><strong>Lab 3 · 范衡宇 (ZJU) &amp; 欧湘红 (GD2H)</strong><br><span class="sub">浙江大学生命科学研究院 (杰青) / 广东省第二人民医院生殖医学中心 (C11+W3 双集群命中)</span><br><span class="mono sub">排除种子: 10.1038/s41467-020-18680-6</span></td>
+      <td class="num">168<br><span class="sub">(-0同名)</span></td>
+      <td class="num"><strong>35</strong><br><span class="sub">157 簿</span></td>
+      <td class="num">104</td>
+      <td class="num">4</td>
+      <td class="num"><span class="badge red">1</span></td>
+      <td class="num"><span class="badge amber">2</span></td>
+      <td class="num"><span class="badge muted">0</span></td>
+      <td class="num"><strong>2.86%</strong><br><span class="sub">全口径 8.57%</span></td>
+      <td class="num">133</td>
+    </tr>
+    <tr>
+      <td><strong>Lab 4 · 杨祥良 &amp; 甘璐 (HUST)</strong><br><span class="sub">华中科技大学生命科学与技术学院 / 国家纳米药物工程技术研究中心</span><br><span class="mono sub">排除种子: 10.1038/s41467-020-20723-x</span></td>
+      <td class="num">213<br><span class="sub">(-5同名)</span></td>
+      <td class="num"><strong>17</strong><br><span class="sub">53 簿</span></td>
+      <td class="num">94</td>
+      <td class="num">5</td>
+      <td class="num"><span class="badge red">3</span></td>
+      <td class="num"><span class="badge amber">1</span></td>
+      <td class="num"><span class="badge orange">1+1</span></td>
+      <td class="num"><strong>17.65%</strong><br><span class="sub">全口径 35.29%</span></td>
+      <td class="num">196</td>
+    </tr>
+    <tr>
+      <td><strong>Lab 5 · 左大明 (Daming Zuo)</strong><br><span class="sub">南方医科大学检验与生物技术学院 / 分子免疫研究所</span><br><span class="mono sub">排除种子: 10.1038/s41467-022-32505-8</span></td>
+      <td class="num">67<br><span class="sub">(-0同名)</span></td>
+      <td class="num"><strong>4</strong><br><span class="sub">9 簿</span></td>
+      <td class="num">37</td>
+      <td class="num">2</td>
+      <td class="num"><span class="badge green">0</span></td>
+      <td class="num"><span class="badge muted">0</span></td>
+      <td class="num"><span class="badge muted">0</span></td>
+      <td class="num"><strong>0.0%</strong><br><span class="sub">全口径 0.0%</span></td>
+      <td class="num">63</td>
+    </tr>
+      <tr class="tot">
+        <td>Cluster C43 合计 (严格排除 5 种子 + 1,140 既往 DOI + 7 同名学者)</td>
+        <td class="num">610</td>
+        <td class="num">81 / 336</td>
+        <td class="num">328</td>
+        <td class="num">20</td>
+        <td class="num">5</td>
+        <td class="num">3</td>
+        <td class="num">2+1</td>
+        <td class="num">6.17%<br><span class="sub">全口径 13.58%</span></td>
+        <td class="num">529</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>二、11 篇新确认未撤稿异常明细（8 L1 + 3 L2，逐格实证）</h2>
+  
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-01 · L1</span>
+          <span class="badge direct">本课题组通讯 (纪晓元)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-022-30166-1" target="_blank">10.1038/s41467-022-30166-1</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2022/05/03</div>
+      </div>
+      <h3>Design of a two-dimensional interplanar heterojunction for catalytic cancer therapy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Xiaoyuan Ji (天津大学医学部) <span class="sub">(种子 PI 角色: last+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2022_30166_MOESM4_ESM.xlsx</span> → <strong>Supplementary Figure 7; Supplementary Figure 10; Figure 10c</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">32071322, 32122044</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: Xiaoyuan Ji | lastModifiedBy: Xiaoyuan Ji | created: 2015-06-05T18:19:34Z | modified: 2022-04-05T14:05:48Z</span></div>
+      </div>
+      <div class="mech">核心机制：47,777 格全套人工缩放/平移光谱 + 跨论文逐格原样复用至 2024 年种子论文 (10,818/10,818 吸光度单元格零误差重合)（受影响单元格 ≈ 47,777）</div>
+      <p class="proof">1) Supplementary Figure 7 全部 36 列 × 601 波长 = 21,636 格吸光度均为单条基线光谱 (C4:C604) 的精确常数倍缩放 (max_rel_dev ≤ 3.8×10^-5)，且共享手敲尾数序列 (chi2=2181.8)；2) Supplementary Figure 10 全部 36 × 601 = 21,636 格同样为单条光谱常数倍缩放 (max_rel_dev ≤ 1.9×10^-5)——并且前 18 列 (C..H, K..P, S..X) 共 10,818/10,818 个吸光度单元格 (+1,803 波长格及含前导空格的原表头 &#x27;a) FeOCl NSs&#x27;, &#x27;b) FeOCl/FeOOH NSs&#x27;, &#x27; c) FeOCl NSs+US&#x27;) 在两年后被零误差 (max_diff = 0.0) 逐格复制进其 2024 年另一材料体系的 Nat Commun 种子论文 10.1038/s41467-024-45101-9::Supplementary Figure 5b；3) Figure 10c 全部 5 × 901 = 4,505 格 UV-Vis 光谱满足 D2=D0-0.06, D4=D0-0.03, D6=D0-0.07, D10=D0-0.10 (max_err=10^-5)。基金含 NSFC 优青 32122044；core.xml creator=&#x27;Xiaoyuan Ji&#x27;, lastModifiedBy=&#x27;Xiaoyuan Ji&#x27;。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-02 · L1</span>
+          <span class="badge direct">本课题组通讯 (欧湘红 — 三集群连环惯犯)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-024-50731-0" target="_blank">10.1038/s41467-024-50731-0</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2024/07/30</div>
+      </div>
+      <h3>P300 regulates histone crotonylation and preimplantation embryo development</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Xiang-Hong Ou (广东省第二人民医院), Rui-Bao Su, Qing-Yuan Sun <span class="sub">(种子 PI 角色: senior+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2024_50731_MOESM6_ESM.xlsx</span> → <strong>Fig. 1 (Fig. 1b qPCR)</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2021YFA1100302</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: 高迪 | lastModifiedBy: 迪 高 | created: 2015-06-05T18:19:34Z | modified: 2024-07-03T15:07:56Z</span></div>
+      </div>
+      <div class="mech">核心机制：12/12 生物学重复单元格保留 6 位小数尾数手动篡改首位 (±0.1/0.2/1/2/2.9) + 教科书级删位打字错误 (0.061925 → 0.11925)（受影响单元格 ≈ 12）</div>
+      <p class="proof">Fig. 1b (6 个胚胎发育时期 P300 qPCR，Group 1..5，R19:R23) 中，生物学重复 Group 4 (R22) 与 Group 5 (R23) 全部 12/12 个单元格均由 Group 1/2/3 复制后手动改写整数/十分位并精确保留 6 位随机小数尾数：1-cell: 1.025741→1.225741 (+0.2), 1.004632→0.804632 (-0.2)；2-cell: 1.42405→1.22405 (-0.2), 1.536875→1.736875 (+0.2)；4-cell: 7.638733→10.538733 (+2.9), 7.533568→9.533568 (+2.0)；8-cell: 6.5317→7.5317 (+1.0), 9.23215→8.23215 (-1.0)；Morula: 1.178267→1.278267 (+0.1), 0.640232→0.540232 (-0.1)；Blastocyst: 0.262356→0.162356 (-0.1) 以及铁证级手改错位 H20=0.061925 → H22=0.11925 (误删百分位 &#x27;6&#x27; 而完整保留尾数 &#x27;1925&#x27;)。手法与欧湘红此前命中的 W3 种子 10.1038/s41467-020-18680-6 及 C11 PMC13212896 如出一辙！(注：同工作簿 Supplementary Fig. 8 经检验为均值归一化有理数因子 1/877 与 1/991，已零误报排除。)</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-03 · L1</span>
+          <span class="badge direct">本课题组通讯 (杨祥良 / 王琴)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-025-61675-4" target="_blank">10.1038/s41467-025-61675-4</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2025/07/15</div>
+      </div>
+      <h3>Living therapeutics of nonpathogenic bacteria as biosynthesis factory and active carriers for enhancing tumor-targeted therapy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Xiangliang Yang &amp; Qin Wang (华中科技大学) <span class="sub">(种子 PI 角色: senior+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">Supporting_Information.xlsx</span> → <strong>Figure S3 (Figure S3D); Figure S8</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2020YFA07107000</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: 董辣辣 | lastModifiedBy: Q Wang | lastPrinted: 2025-04-17T12:56:03Z | created: 2015-06-05T18:19:34Z | modified: 2025-06-24T09:43:22Z</span></div>
+      </div>
+      <div class="mech">核心机制：双图件联合造假：Figure S3D 36/42 格保留 14–15 位 IEEE-754 尾数手改 + 7 处插位键入错位；Figure S8 14+ 格尾数截断/整数平移伪造（受影响单元格 ≈ 50）</div>
+      <p class="proof">1) Figure S3D (Fe2+ 消耗率，25..400 mg/L 共 6 个连续浓度组，Day 4/5 = R27:R28) 中 36/42 个单元格由 Day 3 (R26) 复制并手改高位数字，精确保留 14–15 位 IEEE-754 浮点尾数：如 25 mg/L D26=94.01424459571484 → D27=96.37424459571484 (+2.36) → D28=98.37424459571484 (+4.36)；200 mg/L M..O 精确 +5.0/+7.0/+7.5；300 mg/L P..R 精确 +11/3, +10/3, +25/3, +8.0 (先改分子再除以300)；400 mg/L S..U 精确 +2.75/+3.0/+6.0；并留下 7 处教科书级插位打字错误 (E27: 94.13756247...→96.253756247...; G27/G28: 93.2932414...→95.32932414.../95.92932414...; I28, J28, K28, L28)；2) Figure S8 (Fe 累积释放率) 中 pH 7.4 组 D5→E5 (+2.0), D6→E6 (+2.0), D7→E7 (+3.0), D8→E8 (+3.0) 精确平移，且 F7/F8/G5..G8 截取前序单元格 7 位尾数拼装 (如 D5=3.39421316920287 → G5=6.6920287)，pH 5.5 I5=B5+2.0 且 I7 留有删位错字 (23.050096→24.50096355...)。core.xml creator=&#x27;董辣辣&#x27;, lastModifiedBy=&#x27;Q Wang&#x27;。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-04 · L1</span>
+          <span class="badge direct">本课题组通讯 (杨祥良 / 甘璐)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-019-11718-4" target="_blank">10.1038/s41467-019-11718-4</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2019/08/23</div>
+      </div>
+      <h3>Tumor exosome-based nanoparticles are efficient drug carriers for chemotherapy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Lu Gan, Hélder A. Santos &amp; Xiangliang Yang (华中科技大学国家纳米药物工程技术研究中心) <span class="sub">(种子 PI 角色: last+senior+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2019_11718_MOESM4_ESM.xlsx</span> → <strong>Figure S33 (Fig. S33k); Figure 4 (Fig. 4d)</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2018YFA0208900, 81627901, 81672937, 81773653, 81803018</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">created: 2015-06-05T18:17:20Z | modified: 2019-07-18T01:36:35Z</span></div>
+      </div>
+      <div class="mech">核心机制：双机制铁证：Figure S33k 全部 5 个治疗臂 (480 格) 坍缩为 2 张整表逐格克隆 + Figure 4d 连续 10/10 时间点完全对称 Mean±δ 人工三复孔（受影响单元格 ≈ 510）</div>
+      <p class="proof">1) Figure S33k (H22 荷瘤小鼠 16 天 × 6 只小鼠体重，5 个治疗臂共 480 个单元格) 全部坍缩为仅有的 2 张表整块重复粘贴：PBS (C48:H63) == DOX@E-PSiNPs (C67:H82) == High DOX@E-PSiNPs (C86:H101) (3 × 96 = 288 格 100% 逐位一致) 且 ATRA (K48:P63) == DOX@E-PSiNPs + ATRA (K67:P82) (2 × 96 = 192 格 100% 逐位一致)；2) Figure 4d (纳米颗粒降解率，列头明确标示为重复 #1/#2/#3) 中 PSiNPs (H18:J22) 与 E-PSiNPs (K18:M22) 连续 10/10 个时间点呈现精确到 0.000 的人工对称三复孔 #2=#1-δ, #3=#1+δ (PSiNPs: 26.29±1.23, 33.44±0.88, 35.78±1.54, 36.75±0.91, 36.86±1.21；E-PSiNPs: 3.38±0.29, 4.44±0.34, 4.65±0.32, 4.86±0.65, 5.23±0.54)。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-05 · L1</span>
+          <span class="badge direct">本课题组通讯 (杨祥良 / 甘璐 / 罗志强)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-026-79002-w" target="_blank">10.1038/s41467-026-79002-w</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2026/10/26</div>
+      </div>
+      <h3>Dynamically adaptive soft bioelectronics for neuro-immunomodulatory cancer therapy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Xiangliang Yang, Lu Gan &amp; Zhiqiang Luo (华中科技大学国家纳米药物工程技术研究中心) <span class="sub">(种子 PI 角色: senior+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2026_79002_MOESM4_ESM.xlsx</span> → <strong>Fig. 3i (ISC-1..5)</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">未在网页致谢解析</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: 刘文亮 | lastModifiedBy: 文亮 刘 | created: 2015-06-05T18:19:34Z | modified: 2026-09-22T08:11:07Z</span></div>
+      </div>
+      <div class="mech">核心机制：5 复孔全行精确常数平移 (+0.041 致 15 位 SD 相同) + 2 组精确等差数列 (+0.002/+0.005) + 7/7 行严升序且均值全为精确 3 位小数（受影响单元格 ≈ 35）</div>
+      <p class="proof">Fig. 3i 短路电流 ISC-1..5 (7 个声压梯度 × 5 复孔，R12:R18) 呈现多重叠加人工构造特征：1) 87.99 kPa (R16: 0.186, 0.198, 0.202, 0.206, 0.213) 等于 76.50 kPa (R15: 0.145, 0.157, 0.161, 0.165, 0.172) 全部 5/5 复孔精确 +0.041000，致两组 15 位样本标准差完全相同 (SD = 0.01004987562112089)；2) 122.41 kPa (R18) 前 4/5 复孔等于 106.71 kPa (R17) 精确 +0.023000；3) 19.13 kPa (R12: 0.049..0.057, 步长 +0.002) 与 61.20 kPa (R14: 0.118..0.138, 步长 +0.005) 为完全精确的 5 项等差数列；4) 全部 7/7 行均值均为精确 3 位小数 (0.053, 0.084, 0.128, 0.160, 0.201, 0.226, 0.251，5 复孔和全被 5 整除，P=0.2^7=1.3×10^-5) 且 7/7 行严格升序。2026 年 10 月刚发表，core.xml creator=&#x27;刘文亮&#x27;, modified=&#x27;2026-09-22&#x27;。(注：Fig. 3j/3k 经核查为跨量级负载电阻正常线性关系，已排除。)</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-06 · L1</span>
+          <span class="badge samecenter">同中心合作者通讯 (罗亮 HUST / 涂家生 / 孙春萌；杨祥良中间作者)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-019-12771-9" target="_blank">10.1038/s41467-019-12771-9</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2019/10/25</div>
+      </div>
+      <h3>Mild photothermal therapy potentiates anti-PD-L1 treatment for immunologically cold tumors via an all-in-one and all-in-control strategy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Jiasheng Tu (CPU), Liang Luo (华中科技大学国家纳米药物工程技术研究中心), Chunmeng Sun (CPU) <span class="sub">(种子 PI 角色: middle (same HUST center))</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2019_12771_MOESM4_ESM.xlsx</span> → <strong>Figure 4 (Figure 4b,c)</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2018YFA0208903, 81673364, 81972894</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: Lenovo | lastModifiedBy: Lenovo | created: 2015-06-05T18:17:20Z | modified: 2019-09-10T12:00:04Z</span></div>
+      </div>
+      <div class="mech">核心机制：异组小鼠肿瘤生长曲线 18/18 格逐位复制 + 冻结循环引用公式 =AVERAGE(B29:I29) 永久锁存原 PBS 均值铁证（受影响单元格 ≈ 27）</div>
+      <p class="proof">Figure 4b,c 肿瘤生长曲线中，aPD-L1/I@LG-L 组 (R29:R37) 的 sample 4 (E29:E37) 与 sample 5 (F29:F37) 全部 18/18 个时序体积值与 PBS 组 (E5:F13) 100% 逐位一致；更为致命的是，G29:G37 均值列保留了错误循环引用公式 &#x27;=AVERAGE(B29:I29)&#x27; (将自身 G29 含入求均值范围)，导致 Excel 拒绝重算并将整列缓存冻结为原 PBS 均值 (59.359236..1125.888)，与该组前 3 只小鼠实际均值 (Day 0 实为 36.74 而非 59.36；Day 24 实为 880.69 而非 1125.89) 严重矛盾——形成法医学化石级证据，证明作者直接整块复制 PBS 组数据后仅改写 sample 1–3，遗留 sample 4–5 与 PBS 均值缓存！按诚实归因原则：通讯作者为罗亮 (与杨祥良同属华中大国家纳米药物中心，共享资助 2018YFA0208903) 及涂家生/孙春萌，杨祥良为中间作者。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-07 · L1</span>
+          <span class="badge extcollab">合作者课题组通讯 (南方医科大学赵小阳/饶爽/刘招婷；欧湘红中间作者)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-022-34990-3" target="_blank">10.1038/s41467-022-34990-3</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2022/11/28</div>
+      </div>
+      <h3>Targeting APLN/APJ restores blood-testis barrier and improves spermatogenesis in murine and human diabetic models</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Shuan Rao, Zhaoting Liu &amp; Xiao-Yang Zhao (南方医科大学基础医学院发育生物学系) <span class="sub">(种子 PI 角色: middle (external collab))</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2022_34990_MOESM6_ESM.xlsx</span> → <strong>Fig6.f</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2019YFA0801802, 2020YFA0113300, 2021YFA1102700, 2022YFA0806303, 31970787, 32170869, 82071711, 82072587, 82271631</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">lastModifiedBy: 宋可哈哈 | created: 2022-03-22T01:45:00Z | modified: 2022-10-28T09:09:58Z</span></div>
+      </div>
+      <div class="mech">核心机制：两不同蛋白且相反处理组 40/40 格完全逐位克隆 (GJA1 Control == TJP1 ML221)，并双双进入显著性 t 检验（受影响单元格 ≈ 40）</div>
+      <p class="proof">Fig6.f 免疫荧光定量中，GJA1 Control 组全部 40/40 个细胞值 (G8:G47: 15.8, 23.4, 16.7, 5, ..., 27.8) 与另一蛋白相反处理臂 TJP1 ML221 组 (B8:B47) 100% 逐位一致；且同一列 40 个数据在同表被分别作为 &#x27;给药组&#x27; 与 &#x27;对照组&#x27; 运行两次 GraphPad 独立样本 t 检验 (TJP1: t=2.950, df=78, P=0.0042 **；GJA1: t=3.408, df=78, P=0.001 **)。严格执行不连坐归因：本论文通讯作者为南方医科大学赵小阳/饶爽/刘招婷 (core.xml lastModifiedBy=&#x27;宋可哈哈&#x27;，对应第一作者 Ke Song)，欧湘红仅为中间合作者，不计入欧湘红本组通讯 L1 率。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <div>
+          <span class="badge red">C43-L1-08 · L1</span>
+          <span class="badge extcollab">合作者课题组通讯 (浙江大学张进/清华大学胡泽平；范衡宇中间作者)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s42255-021-00464-x" target="_blank">10.1038/s42255-021-00464-x</a></span>
+        </div>
+        <div class="jmeta">Nature Metabolism · 2021/10/14</div>
+      </div>
+      <h3>Metabolic remodelling during early mouse embryo development</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Zeping Hu (清华大学) &amp; Jin Zhang (浙江大学基础医学院/浙大一院) <span class="sub">(种子 PI 角色: middle (external collab))</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">42255_2021_464_MOESM7_ESM.xlsx</span> → <strong>Fig 3i (H3K4me3); Fig 3k (H3K9me3)</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2018YFA0107100, 2018YFA0107103, 2018YFC1005002, 2019YFA0802102, 31871453, 91857116, 92057209</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: jing zhao | lastModifiedBy: 赵静 | created: 2021-08-14T08:36:00Z | modified: 2021-08-18T03:58:19Z</span></div>
+      </div>
+      <div class="mech">核心机制：雄原核 18/19 个定量单元格逐位复制自雌原核 (含 Ctl 组错位 1 行复制 + 2-HG 组 9/9 原样复制)（受影响单元格 ≈ 20）</div>
+      <p class="proof">Fig 3i (H3K4me3 平均荧光强度) 中，male PN (雄原核) 两组 19 个数据中有 18 个直接逐位复制自 female PN (雌原核)：male PN 2-HG (E6:E14, 9/9) == female PN 2-HG (C6:C14, 9/9) 100% 逐位一致；male PN Ctl (D7:D15, 9/10) == female PN Ctl (B6:B14, 9/9) 整体下移 1 行逐位一致 (仅首行 D6 前置 12.466)；另 Fig 3k late2C Ctl 存在 2 格重复 (I20:I21 == I22:I23 = 29.934, 49.622)。严格执行不连坐归因：通讯作者为胡泽平 (清华) 与张进 (浙大一院，core.xml creator=&#x27;jing zhao&#x27;)，范衡宇为中间合作者，不计入范衡宇本组通讯 L1 率。</p>
+    </div>
+    <div class="card l2">
+      <div class="card-head">
+        <div>
+          <span class="badge orange">C43-L2-01 · L2</span>
+          <span class="badge direct">本课题组通讯 (纪晓元 / 张竹红)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-025-57672-2" target="_blank">10.1038/s41467-025-57672-2</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2025/03/10</div>
+      </div>
+      <h3>Magnetically triggered thermoelectric heterojunctions with an efficient magnetic-thermo-electric energy cascade conversion for synergistic cancer therapy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Zhuhong Zhang &amp; Xiaoyuan Ji (天津大学医学部) <span class="sub">(种子 PI 角色: last+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2025_57672_MOESM4_ESM.xlsx</span> → <strong>Figure 5i</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">32071322, 32122044</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: 袁雪 | lastModifiedBy: 张竹红 | created: 2015-06-05T18:19:34Z | modified: 2025-01-05T12:36:32Z</span></div>
+      </div>
+      <div class="mech">核心机制：全套 8/8 个处理组 Rep 3 与 Rep 2 逐位一致至 9 位小数 (单图板复孔整行复制)（受影响单元格 ≈ 8）</div>
+      <p class="proof">Figure 5i (DNA damage ratio，8 个处理组 Control..CFO/STO+AMF) 中，第 3 复孔整行 (R8: C8:J8) 与第 2 复孔整行 (R7: C7:J7) 8/8 单元格完全逐位一致至 9 位小数 (0, 0.02463, 0.44698, 0.41724385, 0.110963308, 0.157542133, 1.10582078, 1.166709878)。同受 NSFC 优青 32122044 资助；因局限于单图板整行复制未见多面板手动篡改，按零误报分层规则定级为 L2。core.xml creator=&#x27;袁雪&#x27;, lastModifiedBy=&#x27;张竹红&#x27;。</p>
+    </div>
+    <div class="card l2">
+      <div class="card-head">
+        <div>
+          <span class="badge orange">C43-L2-02 · L2</span>
+          <span class="badge direct">本课题组通讯 (杨祥良 / 甘璐)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-023-41438-9" target="_blank">10.1038/s41467-023-41438-9</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2023/09/13</div>
+      </div>
+      <h3>Cell microparticles loaded with tumor antigen and resiquimod reprogram tumor-associated macrophages and promote stem-like CD8 + T cells to boost anti-PD-1 therapy</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Xiangliang Yang &amp; Lu Gan (华中科技大学国家纳米药物工程技术研究中心) <span class="sub">(种子 PI 角色: last+senior+corresponding)</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2023_41438_MOESM3_ESM.xlsx</span> → <strong>Figure S21 (Fig. S21b AST)</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2020YFA0710700, 2021YFA1201200, 2022YFA1206000, 81627901, 81974459, 82073796, 82203061, 82272844</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: zhangxiaoqiong | lastModifiedBy: Ttan | created: 2023-02-13T14:14:00Z | modified: 2023-09-02T06:56:57Z</span></div>
+      </div>
+      <div class="mech">核心机制：血清 AST 中两组独立 5 鼠给药臂整列重复 (R848 == R848@M2pep-MPs 且 R848@MPs == R848@MPsAFP)（受影响单元格 ≈ 10）</div>
+      <p class="proof">Figure S21b 血清 AST (U/L) 中出现两对独立 5 鼠给药臂整列逐位重复：R848 (H18:H22: 125.06, 125.58, 126.36, 97.24, 130) == R848@M2pep-MPs (J18:J22) 且 R848@MPs (I18:I22: 113.36, 100.88, 90.22, 96.72, 106.86) == R848@MPsAFP (K18:K22) (共 10/10 格跨 4 组完全重合)。同表 ALT/CK/LDH/CREA 数值均独立无重合，故按保守定级归为 L2。core.xml creator=&#x27;zhangxiaoqiong&#x27;。</p>
+    </div>
+    <div class="card l2">
+      <div class="card-head">
+        <div>
+          <span class="badge orange">C43-L2-03 · L2</span>
+          <span class="badge samecenter">同中心合作者通讯 (罗亮 HUST / 邹艳 / 师冰洋；杨祥良中间作者)</span>
+          <span class="badge dark">未撤稿 · 无更正</span>
+          <span class="mono doi"><a href="https://doi.org/10.1038/s41467-022-34462-8" target="_blank">10.1038/s41467-022-34462-8</a></span>
+        </div>
+        <div class="jmeta">Nature Communications · 2022/11/11</div>
+      </div>
+      <h3>Near infrared-activatable biomimetic nanogels enabling deep tumor drug penetration inhibit orthotopic glioblastoma</h3>
+      <div class="meta-grid">
+        <div><span class="lbl">真实通讯归属：</span>Yan Zou, Bingyang Shi (河南大学) &amp; Liang Luo (华中科技大学国家纳米药物工程技术研究中心) <span class="sub">(种子 PI 角色: middle (same HUST center))</span></div>
+        <div><span class="lbl">问题文件/工作表：</span><span class="mono">41467_2022_34462_MOESM4_ESM.xlsx</span> → <strong>Supplementary Fig. 12</strong></div>
+        <div><span class="lbl">资助基金：</span><span class="mono">2018YFA0208903, 2018YFA0209800, 21877042, 22107032, 31800841, 32071388, 51803049</span></div>
+        <div><span class="lbl">XML 元数据 (core.xml)：</span><span class="mono">creator: Fiona Gillespie | lastModifiedBy: Liang Luo | created: 2017-11-15T12:34:53Z | modified: 2022-10-07T14:55:36Z</span></div>
+      </div>
+      <div class="mech">核心机制：7/7 复孔 Free ICG + L 细胞活力整行逐位克隆自 PBS + L（受影响单元格 ≈ 7）</div>
+      <p class="proof">Supplementary Fig. 12 (细胞活力 %，7 复孔) 中，Free ICG + L 组整行 (D10:J10) 与 PBS + L 组整行 (D5:J5) 7/7 单元格 100% 逐位一致 (95.36787, 94.98487, 89.08995, 88.94007, 85.926, 90.42213, 95.86744)。单图板整行粘贴归为 L2；通讯作者为邹艳/师冰洋/罗亮 (core.xml lastModifiedBy=&#x27;Liang Luo&#x27;，与杨祥良同属华中大纳米药物中心)，杨祥良为中间作者。</p>
+    </div>
+</div>
+</body>
+</html>

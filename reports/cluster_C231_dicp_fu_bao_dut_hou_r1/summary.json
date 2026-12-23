@@ -1,0 +1,101 @@
+{
+  "cluster": "C231",
+  "date_utc": "2026-12-21",
+  "server": "R2 (~/audit_C231_dicp_fu_bao_dut_hou_r1/)",
+  "mission": "High-stakes Ring-1 Escalation from C223 (CAS DICP Qiang Fu & Xinhe Bao, DUT Jungang Hou, ZJU Bin Yang / Chen Sun) + Ring-3 CAS DICP Independent Baseline (N=20 distinct PIs)",
+  "exclusions": {
+    "c223_seeds": ["PMC13527068", "PMC12722310", "PMC13824453"],
+    "c213_seed": ["PMC13396357"],
+    "c201_dicp_fu_bao": ["PMC9899253 (Qiang Fu, C201 SD paste omission)", "PMC11751377 (Xinhe Bao, C201 clean)"],
+    "c201_all_manifest_pmcids": 29,
+    "prior_pmcids_total": 92588,
+    "prior_dois_total": 143865
+  },
+  "totals": {
+    "oa_papers_non_excl": 51,
+    "open_excel_papers": 37,
+    "unpacked_workbooks": 377,
+    "total_ooxml_formulas": 96871,
+    "papers_with_susp_formulas": 6,
+    "sd_paste_omission_exclusions": 1,
+    "verified_l1": 3,
+    "verified_l2": 0,
+    "arm1_excel_l1_rate": "2/17 (11.8%)",
+    "arm2_excel_l1_rate": "1/20 (5.0%)"
+  },
+  "verified_l1_hits": [
+    {
+      "hit_id": "C231-L1-01",
+      "hub_id": "Arm1A_DICP_Bao_only",
+      "pmcid": "PMC13493855",
+      "doi": "10.1038/s41467-026-75580-x",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "last_author": "Xinhe Bao",
+      "fu_present": false,
+      "anomaly": "BIT_IDENTICAL_XRD_SPECTRUM (Supplementary Fig. 36b Co-LSF == 36c Fe-LSF, 1817/1817 pts, uniq=1146, max|diff|=0.0, pixel-identical in published SI PDF p.37)",
+      "retracted": false
+    },
+    {
+      "hit_id": "C231-L1-02",
+      "hub_id": "Arm1C_ZJU_BinYang_ChenSun",
+      "pmcid": "PMC12307728",
+      "doi": "10.1038/s41467-025-62290-z",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "last_author": "Yang Hou",
+      "bin_yang_role": "middle",
+      "chen_sun_present": false,
+      "anomaly": "EXACT_SCALAR_SCALED_LSV (Supplementary Fig. 11a carbon paper vs 11b FTO, 4/4 catalysts exact scalar ratios across 997/997 pts: 1.250000, 14/9=1.555556 [max|res|=2.84e-14], 1.322667, 1.164706)",
+      "retracted": false
+    },
+    {
+      "hit_id": "C231-L1-03",
+      "hub_id": "Arm2_DICP_Baseline",
+      "pmcid": "PMC12852849",
+      "doi": "10.1038/s41467-025-68270-7",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "last_author": "Xinmiao Liang",
+      "anomaly": "BIT_IDENTICAL_PROTEOMICS_REPLICATES (Table-S24-Figure_5f.xlsx Protein sheet: C_4==B_4, C_5==B_5, C_6==B_6 bit-identical across 6770/6770 proteins = 20,310/20,310 exact values while C_1..3 != B_1..3)",
+      "retracted": false
+    }
+  ],
+  "conservative_exclusions": [
+    {
+      "pmcid": "PMC11001857",
+      "doi": "10.1038/s41467-024-47397-z",
+      "hub_id": "Arm1A_DICP_Fu_only",
+      "last_author": "Qiang Fu",
+      "reason": "Source Data paste omission (Fig 1a col H air exposure == col P Ar-H2O, 551/551 bit-identical), but published PDF Fig. 1a clearly shows distinct curves for Air exposure vs in Ar-H2O. Excluded from L1 under 0.0% FP rule."
+    },
+    {
+      "pmcid": "PMC11828911",
+      "doi": "10.1038/s41467-025-56881-z",
+      "hub_id": "Arm1A_DICP_Bao_only",
+      "last_author": "Zhong-Shuai Wu",
+      "reason": "Legitimate reference reuse: Fig 3a 50 mV/s unstretched CV reused as Fig 3d inset eA=0% baseline."
+    },
+    {
+      "pmcid": "PMC13402329",
+      "doi": "10.1038/s41467-026-74188-5",
+      "hub_id": "Arm1B_DUT_JungangHou",
+      "last_author": "Jungang Hou",
+      "reason": "Benign x-axis time column (0.1, 0.2, 0.3... s) matched across KOH-K2SO4 vs KOH-KCl-K2SO4."
+    },
+    {
+      "pmcid": "PMC13486476",
+      "doi": "10.1038/s41467-026-75053-1",
+      "hub_id": "Arm2_DICP_Baseline",
+      "last_author": "Dong Yang",
+      "reason": "Benign physics identity: MPPT PCE (%) = J * V_MPP (V_MPP=1.01 V)."
+    },
+    {
+      "pmcid": "PMC13575240",
+      "doi": "10.1038/s41467-026-76696-w",
+      "hub_id": "Arm2_DICP_Baseline",
+      "last_author": "Guowang Xu",
+      "reason": "Benign formula +F8+1.00782503 is exact proton mass [M+H]+; Fig 6 zscore m=-1 is 2-group z-score identity."
+    }
+  ]
+}

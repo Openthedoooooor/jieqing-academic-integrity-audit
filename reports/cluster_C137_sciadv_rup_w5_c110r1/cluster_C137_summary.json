@@ -1,0 +1,172 @@
+{
+  "cluster_id": "C137",
+  "cluster_name": "cluster_C137_sciadv_rup_w5_c110r1",
+  "completed_utc": "2026-12-20T11:19:00Z",
+  "scope": "Science Advances + Rockefeller Univ Press (JCB/JEM) Wave-5 non-Nature Source Data + US/EU Top-6 External Control + 6 C110 Ring-1 Hubs",
+  "compute_host": "R2 (max 6 workers)",
+  "dedup_vs_live_unique_l1_master": {
+    "master_rows": 1211,
+    "doi_overlap": 0,
+    "pmcid_overlap": 0,
+    "pmid_overlap": 0
+  },
+  "denominators": {
+    "total_excel_papers_audited": 143,
+    "total_workbooks_audited": 540,
+    "arm1a_sciadv_china": 60,
+    "arm1b_rup_jcb_china": 20,
+    "arm1b_rup_jem_china": 20,
+    "arm1_china_subtotal": 100,
+    "arm1c_intl_ctrl_quarantined": 30,
+    "arm2_ring1_excel_papers": 13,
+    "arm2_ring1_oa_xmls": 146,
+    "arm2_ring1_xml_tables": 207,
+    "arm2_paywalled_non_pmc_logged": 98
+  },
+  "findings": {
+    "verified_L1": 0,
+    "verified_L2": 0,
+    "l3_informational_notes": 5,
+    "statcheck_decision_errors": 0,
+    "iclac_v14_hits": 0,
+    "live_omics_missing_confirmed": 0
+  },
+  "audit_science_addons": {
+    "excel_paper_hit_counts": {
+      "fraction_pct_mismatch": 0,
+      "arm_sum_mismatch": 0,
+      "effect_outside_ci": 0,
+      "reversed_ci": 0,
+      "seeded_stream_affine": 2,
+      "any_position_midpoint": 4
+    },
+    "xml_tables_scanned": 207,
+    "xml_fraction_pct_alerts_raw": 27,
+    "xml_arm_sum_alerts_raw": 1,
+    "xml_effect_outside_ci_raw": 0,
+    "all_verified_benign": true
+  },
+  "l3_notes": [
+    {
+      "pmcid": "PMC8076685",
+      "group_id": "C137_H6_JunyuShi_NinthSJTU",
+      "type": "data_availability_typo",
+      "detail": "Data Availability Statement cites PRJNA70700 (5 digits, 404); Methods text right above cites correct PRJNA707007."
+    },
+    {
+      "pmcid": "PMC9856750",
+      "group_id": "Arm1B_RUP_JEM_China",
+      "type": "ooxml_timestamp_inversion",
+      "detail": "JEM_20220440_TableS2.xlsx & TableS5.xlsx show modified time 3–4h earlier than created time (timezone/export artifact; zero numerical anomalies)."
+    },
+    {
+      "pmcid": "PMC12005116",
+      "group_id": "Arm1B_RUP_JCB_China",
+      "type": "excel_gene_date_conversion",
+      "detail": "jcb_202407198_tables4.xlsx R88 displays '4-Mar' (classic Excel auto-conversion of gene MARCH4); data values intact."
+    },
+    {
+      "pmcid": "PMC12092253",
+      "group_id": "C137_H3_ChenZhang_CCMU_PKU",
+      "type": "statcheck_rounding",
+      "detail": "F(1,24)=1.969, reported p=0.170 vs recomputed p=0.17336 (diff=0.00336; no decision error)."
+    },
+    {
+      "pmcid": "PMC13773890",
+      "group_id": "C137_H3_ChenZhang_CCMU_PKU",
+      "type": "statcheck_rounding",
+      "detail": "F(1,29)=8.266, reported p=0.008 vs recomputed p=0.007492 (diff=0.000508; no decision error)."
+    }
+  ],
+  "fp_rejections": [
+    {
+      "detector": "formula_perturb_direct",
+      "pmcids": [
+        "PMC13544226",
+        "PMC13801711",
+        "PMC9381809"
+      ],
+      "reason": "Genuine live qRT-PCR ΔΔCt formulas (=E5-13.605, =L5-13), geochemistry stoichiometry (FeO = 0.8998 * Fe2O3T), and Western blot control-mean normalization (=C12/1.9748)."
+    },
+    {
+      "detector": "seeded_stream_affine",
+      "pmcids": [
+        "PMC13600246",
+        "PMC13715695"
+      ],
+      "reason": "Thermodynamic linear identity (GFE = -28.5*NOSC + 60.3) and stratigraphic age-depth model (age = -0.0079661*height + 251.941)."
+    },
+    {
+      "detector": "any_position_midpoint",
+      "pmcids": [
+        "PMC12755866",
+        "PMC9884582",
+        "PMC13693651",
+        "PMC13693653"
+      ],
+      "reason": "Explicitly labeled mean summary columns (baseMean, KO, WT, ExpMean, avg_log2)."
+    },
+    {
+      "detector": "fraction_pct_mismatch / arm_sum_mismatch (XML)",
+      "pmcids": [
+        "PMC7461925",
+        "PMC9063954",
+        "PMC9823013",
+        "PMC11949621",
+        "PMC12925073"
+      ],
+      "reason": "JATS XML colspan shifts or explicitly labeled subgroup denominators (e.g., RHC n=19/49, cultured patients n=102, 1829=351+462+1016)."
+    },
+    {
+      "detector": "keyboard_seq_hits (calibrated p<1e-10)",
+      "pmcids": [
+        "PMC13544238"
+      ],
+      "reason": "Exact rational fractions k/648 (648 = 8*81) whose repeating decimal is 0.0015432098765..."
+    },
+    {
+      "detector": "mod3_digit_hits",
+      "pmcids": [
+        "PMC13588193",
+        "PMC13186567",
+        "PMC13261057"
+      ],
+      "reason": "Experimental group counts divisible by 6 (N=114, 162, 204, 198) and GO/count tables."
+    },
+    {
+      "detector": "excel_hardcoded_override",
+      "pmcids": [
+        "PMC13496201",
+        "PMC8127007",
+        "PMC13186567"
+      ],
+      "reason": "Stacked sub-tables (lizard cooling times), division-by-zero safe value 1.0, and header read-depth counts above formula rows."
+    },
+    {
+      "detector": "excel_tier2_offset_duplicate",
+      "pmcids": [
+        "PMC12893710",
+        "PMC12005116"
+      ],
+      "reason": "Exact statistical identity BIC - AIC = k*(ln(n)-2) = +162.134 and sorted -log10(p) column."
+    },
+    {
+      "detector": "w3_frh / w2_ef exact & linear",
+      "pmcids": [
+        "PMC9647903",
+        "PMC13488892",
+        "PMC13418735",
+        "PMC13781094"
+      ],
+      "reason": "Genomic start/end coordinates, climate/meta-analysis tables, and IMPC statistical threshold column (d_08 = 0.8*WT_sd)."
+    },
+    {
+      "detector": "w1_comments",
+      "pmcids": [
+        "PMC13496201",
+        "PMC13831881"
+      ],
+      "reason": "Benign Metascape GO clustering note and WorldClim 2.1 °C/mm unit tooltip."
+    }
+  ]
+}

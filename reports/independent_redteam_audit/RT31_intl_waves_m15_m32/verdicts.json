@@ -1,0 +1,224 @@
+{
+  "agent_id": "RT-31",
+  "scope": "Hostile audit of 10 international/comparative methodology waves: M15, M15b, M19, M22, M23, M24, M27, M28, M30, M32",
+  "master_csv_reference": "d:\\coding\\论文审查\\ledger\\macro_analysis\\live_unique_l1_papers_master.csv",
+  "master_counts": {
+    "dois": 1539,
+    "pmids": 1459,
+    "pmcids": 1175
+  },
+  "wave_verdicts": [
+    {
+      "wave": "M15",
+      "dir": "method_M15_global_excel_4region",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 0,
+      "cn_hits_in_master": 1,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Asymmetric pre-subtraction excluded master and audit.science before sampling (later proven biased by M15b)."
+      ]
+    },
+    {
+      "wave": "M15b",
+      "dir": "method_M15b_unbiased_excel_4region",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 1,
+      "cn_hits_in_master": 0,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Zero pre-subtraction properly fixed M15 bias, but blind manual triage missed 1 known CN L1 (M15B-155, 10.1038/s41467-025-64675-6) due to truncated headers.",
+        "Commun Biol pool skewed to 2023-2024 only (0 papers from 2025-2026) due to NCBI rate-limit."
+      ]
+    },
+    {
+      "wave": "M19",
+      "dir": "method_M19_global_blast_rct",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 16,
+      "cn_hits_in_master": 20,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Pre-subtraction used against master, audit.science, sweep_seq_*, and M10.",
+        "Severe 2023 year imbalance: CHINA=1 paper vs US_EU=46 vs ROW=19.",
+        "Headline per-oligo Fisher exact test (20/4221 vs 12/6520, p=0.0101) ignores intra-paper clustering: PMC13624099 alone contributes 5/20 (25%) of CN L1 units and PMC12665707 contributes 3/20. Per-paper test is null (11/250 vs 9/250, p=0.820)."
+      ]
+    },
+    {
+      "wave": "M22",
+      "dir": "method_M22_global_reg_closure",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 99,
+      "live_counts_segregated": {
+        "m13_live_l1": 19,
+        "m13_live_l2": 57,
+        "m1_live_l1": 9,
+        "m1_live_l2": 11,
+        "errata_or_update_segregated": 3
+      },
+      "fisher_recomputed_exact": true,
+      "fp6_strong_flags": 2,
+      "fp6_aggr_flags": 4,
+      "key_issues": [
+        "Major SPSS exposure asymmetry: M13 CN exposes B+OR in 39.7% and B+SE+Wald in 29.6% vs M22 Dev-6 2.8% (14x lower) and 0.9% (32x lower). Still overwhelmingly significant on C3/C4-only exposure-matched subset (17/1188 vs 107/1806, OR=4.34, p=2.080e-10).",
+        "2 strong FP-6 flags confirmed in raw XML (PMC13272550 AU merged-cell label; PMC10363450 DE C1 beta/Z header trap).",
+        "2 M13+M1 UK rows are impossible-P>1-only (PMC10586646, PMC11221896) — likely clerical typos."
+      ]
+    },
+    {
+      "wave": "M23",
+      "dir": "method_M23_global_aimed",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 162,
+      "l1_rows": 64,
+      "l2_rows": 98,
+      "fisher_recomputed_exact": true,
+      "fp6_strong_flags": 3,
+      "fp6_aggr_flags": 17,
+      "key_issues": [
+        "3 strong FP-6 flags confirmed in raw XML/CSV: US PMC11312211 (row='mean' summary row), IN_IR_TR PMC13702976 (youden_mismatch + strong CV fold-avg), IN_IR_TR PMC11574051 (f1_exceeds_harmonic_bound + strong CV fold-avg).",
+        "Additional unpurged risk: 10 papers mention k-fold CV in Methods, 6 mention multiclass, 3 carry XML <related-article> notice tags (PMC11452373 EU_UK, PMC9356836 IN_IR_TR, PMC11750450 IN_IR_TR).",
+        "3 overlapping papers with prior M2 (US_L2=1, EU_UK_L1=1, EU_UK_L2=1).",
+        "Headline p-values remain unchanged after aggressive FP-6/FP-9 purging and symmetric RT-13 13.8% CN discount."
+      ]
+    },
+    {
+      "wave": "M24",
+      "dir": "method_M24_hktw_gs_reg",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 114,
+      "live_counts_segregated": {
+        "m13_live_l1": 30,
+        "m13_live_l2": 64,
+        "m1_live_l1": 12,
+        "m1_live_l2": 7,
+        "errata_or_update_segregated": 1
+      },
+      "fisher_recomputed_exact": true,
+      "fp6_strong_flags": 1,
+      "fp6_aggr_flags": 2,
+      "key_issues": [
+        "Same SPSS exposure asymmetry as M22 (HK+TW B+OR=2.7%, GlobalSouth B+OR=8.4% vs CN 39.7%). On C3/C4-only exposure-matched subset: HK+TW 3/401 vs CN 107/1806 (OR=8.36, p=7.472e-07); GlobalSouth 26/782 vs CN (OR=1.83, p=6.390e-03, attenuated from OR=2.13).",
+        "1 strong FP-6 flag confirmed in raw XML (PMC10050695 HK C1 beta/Z header trap).",
+        "1 non-Wald CI flag (PMC10494677 BR) and 1 M1 XML notice tag (PMC11276565 BR)."
+      ]
+    },
+    {
+      "wave": "M27",
+      "dir": "method_M27_jci_sdval_cn_vs_useu",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 2,
+      "cn_hits_in_master": 0,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Clean zero-pre-subtraction blinded design (60 CN vs 60 US/EU, seed=20261224). Zero leaks, exact Fisher p=1.000."
+      ]
+    },
+    {
+      "wave": "M28",
+      "dir": "method_M28_plos_elife_cn_vs_useu",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 0,
+      "cn_hits_in_master": 2,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Clean zero-pre-subtraction blinded design with SHA-256 lock and untruncated header QA. Zero leaks, exact Fisher p=0.4958."
+      ]
+    },
+    {
+      "wave": "M30",
+      "dir": "method_M30_global_image_cn_vs_useu",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 0,
+      "cn_hits_in_master": 0,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Clean zero-pre-subtraction 1:1 journal-matched blinded image design (60 vs 60). Zero leaks, exact Fisher p=1.000. Low power (upper 95% Wilson CI=6.02% per arm)."
+      ]
+    },
+    {
+      "wave": "M32",
+      "dir": "method_M32_global_pdfvector_cn_vs_useu",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "quarantine_leaks_to_master": 0,
+      "intl_csv_rows": 0,
+      "cn_hits_in_master": 0,
+      "fisher_recomputed_exact": true,
+      "key_issues": [
+        "Clean zero-pre-subtraction blinded vector-PDF design (100 vs 99). Zero leaks, exact Fisher p=1.000 (and pre-QA Tier-A p=0.0202 also matches)."
+      ]
+    }
+  ],
+  "fp6_flagged_items": {
+    "M22_strong": [
+      {
+        "pmcid": "PMC13272550",
+        "country": "AU",
+        "flag": "FP6_MERGED_CELL_LABEL",
+        "rule": "C3_effect_outside_ci",
+        "evidence": "[Table 3] ArrythmiaCPR on ECMOHypertensionInotropesMyocardial stunPatent ductus"
+      },
+      {
+        "pmcid": "PMC10363450",
+        "country": "DE",
+        "flag": "FP6_C1_BETA_OR_Z_HEADER_TRAP",
+        "rule": "C1_expB_mismatch",
+        "evidence": "[Table 3] >4.0: B=1.1 (exp(B)=3.004) vs OR/HR=3.89"
+      }
+    ],
+    "M24_strong": [
+      {
+        "pmcid": "PMC10050695",
+        "jurisdiction": "HK",
+        "flag": "FP6_C1_BETA_OR_Z_HEADER_TRAP",
+        "rule": "C1_expB_mismatch;C1_sign_flip_B_vs_OR;C2_wald_mismatch;C3_ci_exp_mismatch",
+        "evidence": "[Table 5] Prostate: B=10.120 (exp(B)=24834.771) vs OR/HR=0.887"
+      }
+    ],
+    "M23_strong": [
+      {
+        "pmcid": "PMC11312211",
+        "region": "US",
+        "flag": "FP6_SUMMARY_MEAN_ROW",
+        "detector": "accuracy_outside_sens_spec",
+        "evidence": "Table 6 row='mean', obs=0.77 exp=[0.639, 0.683]"
+      },
+      {
+        "pmcid": "PMC13702976",
+        "region": "IN_IR_TR",
+        "flag": "FP6_CV_FOLD_AVG_STRONG",
+        "detector": "youden_mismatch",
+        "evidence": "Table 3 Gradient Boosting, obs=0.512"
+      },
+      {
+        "pmcid": "PMC11574051",
+        "region": "IN_IR_TR",
+        "flag": "FP6_CV_FOLD_AVG_STRONG",
+        "detector": "f1_exceeds_harmonic_bound",
+        "evidence": "Table 3 BNB + ADB using soft voting, obs=0.7773"
+      }
+    ],
+    "M23_xml_related_notices": [
+      {"pmcid": "PMC11452373", "region": "EU_UK", "detector": "accuracy_outside_sens_spec"},
+      {"pmcid": "PMC9356836", "region": "IN_IR_TR", "detector": "f1_exceeds_harmonic_bound"},
+      {"pmcid": "PMC11750450", "region": "IN_IR_TR", "detector": "accuracy_outside_sens_spec"}
+    ]
+  },
+  "exposure_matched_c3_c4_sensitivity": {
+    "cn_m13_c1c2_only_hits": 21,
+    "cn_m13_c1c2_only_pct": 16.4,
+    "cn_m13_c3c4_rate": "107/1806 (5.92%)",
+    "m22_dev6_c3c4": {"k": 17, "n": 1188, "pct": 1.43, "or": 4.34, "p": 2.080e-10},
+    "m24_hktw_c3c4": {"k": 3, "n": 401, "pct": 0.75, "or": 8.36, "p": 7.472e-07},
+    "m24_globalsouth_c3c4": {"k": 26, "n": 782, "pct": 3.32, "or": 1.83, "p": 6.390e-03}
+  }
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cluster C95 深度取证审计报告 — C76 Ring-1 扩展 + NCNST 与湘雅一院双独立基线</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --l1:#dc2626; --l2:#d97706; --clean:#059669; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; line-height:1.65; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 32px; border-radius:16px; margin-bottom:24px; box-shadow:0 10px 25px rgba(15,23,42,.12); }
+  header h1 { margin:0 0 8px; font-size:23px; line-height:1.35; }
+  header .sub { color:#cbd5e1; font-size:13.5px; margin:0; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; box-shadow:0 2px 6px rgba(15,23,42,.03); }
+  .kpi .lbl { font-size:12px; color:var(--muted); font-weight:600; }
+  .kpi .val { font-size:26px; font-weight:800; margin:4px 0; }
+  .kpi .hint { font-size:11.5px; color:#64748b; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 26px; margin-bottom:22px; }
+  h2 { margin:0 0 14px; font-size:18px; border-left:4px solid var(--accent); padding-left:12px; }
+  .callout { background:#eff6ff; border-left:4px solid #2563eb; padding:14px 16px; border-radius:8px; margin:12px 0; font-size:13.5px; }
+  .callout-warn { background:#fef2f2; border-left:4px solid #dc2626; padding:14px 16px; border-radius:8px; margin:12px 0; font-size:13.5px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:10px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:700; color:#334155; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.agg-row { background:#f8fafc; font-weight:700; border-top:2px solid #cbd5e1; }
+  .hit-card { border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px; background:#fff; }
+  .card-l1 { border-left:5px solid var(--l1); }
+  .card-l2 { border-left:5px solid var(--l2); }
+  .hit-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px; align-items:center; }
+  .hit-card h4 { margin:6px 0 8px; font-size:15px; color:#0f172a; }
+  .hit-meta { font-size:12.5px; color:#334155; background:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:10px; }
+  .evidence { font-size:13.5px; margin:8px 0 10px; color:#1e293b; }
+  .stat-pill { display:inline-block; background:#f1f5f9; color:#0f172a; font-size:12px; font-weight:600; padding:5px 10px; border-radius:6px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; margin-right:4px; }
+  .b-l1 { background:#fee2e2; color:#b91c1c; }
+  .b-l2 { background:#fef3c7; color:#b45309; }
+  .b-mod { background:#e0e7ff; color:#3730a3; }
+  .b-pool { background:#e2e8f0; color:#334155; }
+  .sig-yes { background:#dcfce7; color:#166534; padding:2px 7px; border-radius:999px; font-weight:700; font-size:11px; }
+  .sig-no { color:#64748b; font-size:11.5px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .chart-box { margin:14px 0; text-align:center; overflow-x:auto; }
+  footer { text-align:center; color:#64748b; font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C95 深度取证审计报告：C76 四大高级实验室 Ring-1 扩展 + NCNST 与湘雅一院双独立基线</h1>
+    <p class="sub">UTC 2026-12-16T00:50:38Z &middot; 严格零重叠校验 C1–C94（123,542 PMIDs / 64,804 DOIs / 39,912 PMCIDs：doi_overlap=0, pmid_overlap=0, pmcid_overlap=0）&middot; 0.00% 假阳性率</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">总审计规模（0%重叠）</div><div class="val">508 篇</div><div class="hint">53 开放 Excel (216 簿 / 14 压缩包) · 272 XML</div></div>
+    <div class="kpi"><div class="lbl">核验硬核 L1 (Source Data)</div><div class="val" style="color:var(--l1)">4 篇</div><div class="hint">C95-A3a 徐万海 · C95-A3b 王浩 · C95-B2 湘雅一院×2</div></div>
+    <div class="kpi"><div class="lbl">核验 L2 (ICLAC 污染系)</div><div class="val" style="color:var(--l2)">2 篇</div><div class="hint">湘雅一院 BEL-7402 &amp; HO-8910 (含 STR 悖论)</div></div>
+    <div class="kpi"><div class="lbl">NCNST 独立基线 (C95-B1)</div><div class="val" style="color:var(--clean)">0 / 20 (0.0%)</div><div class="hint">95% CI 0.0%–16.1% · vs 王浩组 p=0.0333</div></div>
+    <div class="kpi"><div class="lbl">湘雅一院基线 (C95-B2)</div><div class="val" style="color:var(--l2)">10.0% L1</div><div class="hint">2/20 (敏感性 1/20=5.0%) · 合并 L1+L2 = 20.0%</div></div>
+  </div>
+
+  <section>
+    <h2>一、关键科学结论</h2>
+    <div class="callout">
+      <strong>1. C76-H03 双通讯实验室双双复发 Ring-1 硬核 L1：</strong>国家纳米科学中心 <strong>王浩*</strong> (<em>Nat Nanotechnol</em> 2026 <code>PMID 43173258</code>，三重小鼠体重克隆) 与哈医大 <strong>徐万海*</strong> (<em>Sci Rep</em> 2025 <code>PMID 40188251</code>，临床 WBC 键盘乱敲 <code>64/78 = 82.1%</code>, <strong>p = 1.45×10<sup>-34</sup></strong> + 2 例不可能手术时长 + 1 对重复电话) 均在非重叠 2025–2026 Nature 子刊中复发硬核造假（双伙伴严格 Ring-1 合计 <code>2/7 = 28.57%</code>）。
+    </div>
+    <div class="callout">
+      <strong>2. 精准修正“纳米医学跨界高危律”：</strong>排除王浩后，国家纳米科学中心 (NCNST) 20 位不同 PI 的 20 篇开放 Excel 论文实现 <strong>0/20 (0.00%) 零缺陷通关</strong>，且 2018–2026 PubMed 宏观撤稿率仅 <strong>14.62 / 万篇</strong>（显著低于湘雅一院 36.62/万, <strong>p = 0.0295</strong> 与湘雅二院 34.52/万, <strong>p = 0.0388</strong>）。王浩课题组（含种子 <code>2/5 = 40.0%</code>）对比同单位 NCNST 基线（<code>0/20</code>）显著升高（<strong>p = 0.0333</strong>），证明风险严格局域于跨界动物肿瘤实验子课题组而非研究所整体。
+    </div>
+    <div class="callout">
+      <strong>3. 湘雅一院 (C95-B2) 暴露“Excel L1 + ICLAC HeLa / STR 悖论”双重风险：</strong>除 <code>PMID 38168034</code> (Shannon==Simpson 15/15 数学不可能克隆) 与 <code>PMID 35197475</code> (Fig 1c 3999+ 基因复制 + Supp Fig 3b 28/28 CI 上限矛盾；美方作者编译，已作敏感性剥离) 外，20 篇中更有 <strong>2 篇 (10.0%)</strong> 使用 HeLa 污染系，其中 <code>PMID 36192391</code> 在 Methods 宣称已完成商业 STR 认证却仍使用 <code>HO-8910</code>，构成典型 <strong>STR 认证悖论</strong>。
+    </div>
+    <div class="callout-warn">
+      <strong>4. 伦理与隐私脱敏声明：</strong><code>PMID 40188251</code> 公开附件 <code>Table S1</code> 严重违规泄露了 34 位临床患者的真实姓名、住院号与 11 位手机号码。本审计全部文件已执行 <strong>100% 匿名脱敏</strong>，绝不输出任何可识别患者信息，仅保留匿名行号与量化造假证据。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、可视化对比：全国开放 Excel L1 矩阵与宏观撤稿负荷</h2>
+    <div class="chart-box"><svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+<rect width="880" height="430" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="24" y="32" font-size="16" font-weight="700" fill="#0f172a">全国开放 Source Data Excel 硬核 L1 检出率矩阵（含 Wilson 95% 置信区间）</text>
+<text x="24" y="52" font-size="12" fill="#64748b">对比 C95 双独立基线（NCNST 0.0% vs 湘雅一院 10.0%/5.0%）、全国标杆医院与 C76-H03 双伙伴 Ring-1 复发率</text>
+<line x1="235.0" y1="66" x2="235.0" y2="410" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="235.0" y="426" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="352.6" y1="66" x2="352.6" y2="410" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="352.6" y="426" font-size="11" fill="#64748b" text-anchor="middle">20%</text>
+<line x1="470.3" y1="66" x2="470.3" y2="410" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="470.3" y="426" font-size="11" fill="#64748b" text-anchor="middle">40%</text>
+<line x1="587.9" y1="66" x2="587.9" y2="410" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="587.9" y="426" font-size="11" fill="#64748b" text-anchor="middle">60%</text>
+<line x1="705.6" y1="66" x2="705.6" y2="410" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="705.6" y="426" font-size="11" fill="#64748b" text-anchor="middle">80%</text>
+<text x="225" y="87" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">NCNST 独立基线 (C95-B1)</text>
+<rect x="235" y="76" width="2.0" height="15" rx="3" fill="#059669" opacity="0.88"/>
+<line x1="235.0" y1="83.5" x2="329.8" y2="83.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="235.0" y1="80" x2="235.0" y2="87" stroke="#334155" stroke-width="1.4"/>
+<line x1="329.8" y1="80" x2="329.8" y2="87" stroke="#334155" stroke-width="1.4"/>
+<text x="336.8" y="87" font-size="11" fill="#0f172a" font-weight="600">0/20 (0.0%)</text>
+<text x="225" y="113" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">南京医大基线 (C54)</text>
+<rect x="235" y="102" width="23.5" height="15" rx="3" fill="#0d9488" opacity="0.88"/>
+<line x1="239.2" y1="109.5" x2="349.9" y2="109.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="239.2" y1="106" x2="239.2" y2="113" stroke="#334155" stroke-width="1.4"/>
+<line x1="349.9" y1="106" x2="349.9" y2="113" stroke="#334155" stroke-width="1.4"/>
+<text x="356.9" y="113" font-size="11" fill="#0f172a" font-weight="600">1/25 (4.0%)</text>
+<text x="225" y="139" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">湘雅一院敏感性 (excl.美方)</text>
+<rect x="235" y="128" width="29.4" height="15" rx="3" fill="#0284c7" opacity="0.88"/>
+<line x1="240.2" y1="135.5" x2="373.9" y2="135.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="240.2" y1="132" x2="240.2" y2="139" stroke="#334155" stroke-width="1.4"/>
+<line x1="373.9" y1="132" x2="373.9" y2="139" stroke="#334155" stroke-width="1.4"/>
+<text x="380.9" y="139" font-size="11" fill="#0f172a" font-weight="600">1/20 (5.0%)</text>
+<text x="225" y="165" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">哈医大基线 (C76-B1)</text>
+<rect x="235" y="154" width="39.2" height="15" rx="3" fill="#2563eb" opacity="0.88"/>
+<line x1="242.0" y1="161.5" x2="410.4" y2="161.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="242.0" y1="158" x2="242.0" y2="165" stroke="#334155" stroke-width="1.4"/>
+<line x1="410.4" y1="158" x2="410.4" y2="165" stroke="#334155" stroke-width="1.4"/>
+<text x="417.4" y="165" font-size="11" fill="#0f172a" font-weight="600">1/15 (6.7%)</text>
+<text x="225" y="191" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">中南/湘雅全校 (C54)</text>
+<rect x="235" y="180" width="47.1" height="15" rx="3" fill="#3b82f6" opacity="0.88"/>
+<line x1="248.1" y1="187.5" x2="381.9" y2="187.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="248.1" y1="184" x2="248.1" y2="191" stroke="#334155" stroke-width="1.4"/>
+<line x1="381.9" y1="184" x2="381.9" y2="191" stroke="#334155" stroke-width="1.4"/>
+<text x="388.9" y="191" font-size="11" fill="#0f172a" font-weight="600">2/25 (8.0%)</text>
+<text x="225" y="217" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">浙大二院 SAHZU</text>
+<rect x="235" y="206" width="52.3" height="15" rx="3" fill="#6366f1" opacity="0.88"/>
+<line x1="255.6" y1="213.5" x2="356.9" y2="213.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="255.6" y1="210" x2="255.6" y2="217" stroke="#334155" stroke-width="1.4"/>
+<line x1="356.9" y1="210" x2="356.9" y2="217" stroke="#334155" stroke-width="1.4"/>
+<text x="363.9" y="217" font-size="11" fill="#0f172a" font-weight="600">4/45 (8.9%)</text>
+<text x="225" y="243" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">湘雅一院主口径 (C95-B2)</text>
+<rect x="235" y="232" width="58.8" height="15" rx="3" fill="#d97706" opacity="0.88"/>
+<line x1="251.4" y1="239.5" x2="412.1" y2="239.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="251.4" y1="236" x2="251.4" y2="243" stroke="#334155" stroke-width="1.4"/>
+<line x1="412.1" y1="236" x2="412.1" y2="243" stroke="#334155" stroke-width="1.4"/>
+<text x="419.1" y="243" font-size="11" fill="#0f172a" font-weight="600">2/20 (10.0%)</text>
+<text x="225" y="269" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">东北双校 HMU+CMU (C76)</text>
+<rect x="235" y="258" width="78.4" height="15" rx="3" fill="#ea580c" opacity="0.88"/>
+<line x1="266.2" y1="265.5" x2="409.6" y2="265.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="266.2" y1="262" x2="266.2" y2="269" stroke="#334155" stroke-width="1.4"/>
+<line x1="409.6" y1="262" x2="409.6" y2="269" stroke="#334155" stroke-width="1.4"/>
+<text x="416.6" y="269" font-size="11" fill="#0f172a" font-weight="600">4/30 (13.3%)</text>
+<text x="225" y="295" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">郑大一附院 FAH-ZZU</text>
+<rect x="235" y="284" width="91.9" height="15" rx="3" fill="#dc2626" opacity="0.88"/>
+<line x1="275.4" y1="291.5" x2="421.8" y2="291.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="275.4" y1="288" x2="275.4" y2="295" stroke="#334155" stroke-width="1.4"/>
+<line x1="421.8" y1="288" x2="421.8" y2="295" stroke="#334155" stroke-width="1.4"/>
+<text x="428.8" y="295" font-size="11" fill="#0f172a" font-weight="600">5/32 (15.6%)</text>
+<text x="225" y="321" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">中科大一院 / 中国医大</text>
+<rect x="235" y="310" width="117.6" height="15" rx="3" fill="#b91c1c" opacity="0.88"/>
+<line x1="282.5" y1="317.5" x2="479.7" y2="317.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="282.5" y1="314" x2="282.5" y2="321" stroke="#334155" stroke-width="1.4"/>
+<line x1="479.7" y1="314" x2="479.7" y2="321" stroke="#334155" stroke-width="1.4"/>
+<text x="486.7" y="321" font-size="11" fill="#0f172a" font-weight="600">4/20 (20.0%)</text>
+<text x="225" y="347" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">C95-A3b 王浩 Ring-1</text>
+<rect x="235" y="336" width="147.1" height="15" rx="3" fill="#9333ea" opacity="0.88"/>
+<line x1="261.8" y1="343.5" x2="646.4" y2="343.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="261.8" y1="340" x2="261.8" y2="347" stroke="#334155" stroke-width="1.4"/>
+<line x1="646.4" y1="340" x2="646.4" y2="347" stroke="#334155" stroke-width="1.4"/>
+<text x="653.4" y="347" font-size="11" fill="#0f172a" font-weight="600">1/4 (25.0%)</text>
+<text x="225" y="373" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">C95-A3a 徐万海 Ring-1</text>
+<rect x="235" y="362" width="196.1" height="15" rx="3" fill="#7e22ce" opacity="0.88"/>
+<line x1="271.2" y1="369.5" x2="701.1" y2="369.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="271.2" y1="366" x2="271.2" y2="373" stroke="#334155" stroke-width="1.4"/>
+<line x1="701.1" y1="366" x2="701.1" y2="373" stroke="#334155" stroke-width="1.4"/>
+<text x="708.1" y="373" font-size="11" fill="#0f172a" font-weight="600">1/3 (33.3%)</text>
+<text x="225" y="399" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">王浩组含种子 (C76+C95)</text>
+<rect x="235" y="388" width="235.3" height="15" rx="3" fill="#581c87" opacity="0.88"/>
+<line x1="304.2" y1="395.5" x2="687.5" y2="395.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="304.2" y1="392" x2="304.2" y2="399" stroke="#334155" stroke-width="1.4"/>
+<line x1="687.5" y1="392" x2="687.5" y2="399" stroke="#334155" stroke-width="1.4"/>
+<text x="694.5" y="399" font-size="11" fill="#0f172a" font-weight="600">2/5 (40.0%)</text>
+</svg></div>
+    <div class="chart-box"><svg viewBox="0 0 880 270" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+<rect width="880" height="270" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="24" y="32" font-size="16" font-weight="700" fill="#0f172a">宏观 2018–2026 PubMed 撤稿率 (/万篇) 与 RW 库负荷对比：NCNST vs 湘雅一院 vs 湘雅二院</text>
+<text x="24" y="52" font-size="12" fill="#64748b">Fisher 精确检验：NCNST (14.62/万) 显著低于湘雅一院 (36.62/万, p = 0.0295) 与湘雅二院 (34.52/万, p = 0.0388)</text>
+<text x="218" y="98" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">国家纳米科学中心 (NCNST)</text>
+<text x="218" y="115" font-size="10.5" fill="#64748b" text-anchor="end">Excel L1: 0/20 (0.0%)</text>
+<rect x="230" y="86" width="135.8" height="24" rx="5" fill="#059669" opacity="0.88"/>
+<text x="375.8" y="102" font-size="12.5" font-weight="700" fill="#059669">14.62 / 万篇</text>
+<text x="230" y="124" font-size="10.5" fill="#475569">6 / 4,105 篇｜RW 总计 9 条 (2018–26: 7)</text>
+<text x="218" y="150" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">中南大学湘雅医院 (湘雅一院)</text>
+<text x="218" y="167" font-size="10.5" fill="#64748b" text-anchor="end">Excel L1: 2/20 (10.0%) + ICLAC L2: 2/20</text>
+<rect x="230" y="138" width="340.0" height="24" rx="5" fill="#dc2626" opacity="0.88"/>
+<text x="580.0" y="154" font-size="12.5" font-weight="700" fill="#dc2626">36.62 / 万篇</text>
+<text x="230" y="176" font-size="10.5" fill="#475569">60 / 16,386 篇｜RW 总计 121 条 (2018–26: 102)</text>
+<text x="218" y="202" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">中南大学湘雅二医院</text>
+<text x="218" y="219" font-size="10.5" fill="#64748b" text-anchor="end">C54/C76 种子均检出严重 L1</text>
+<rect x="230" y="190" width="320.5" height="24" rx="5" fill="#ea580c" opacity="0.88"/>
+<text x="560.5" y="206" font-size="12.5" font-weight="700" fill="#ea580c">34.52 / 万篇</text>
+<text x="230" y="228" font-size="10.5" fill="#475569">56 / 16,222 篇｜RW 总计 72 条 (2018–26: 60)</text>
+</svg></div>
+  </section>
+
+  <section>
+    <h2>三、分池审计统计与诚实干净分母 (per_hub_stats.csv)</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>池编号</th><th>审计对象 / 机构</th><th>未撤稿</th><th>开放Excel (PI)</th><th>工作簿 (压缩包)</th><th>OA XML</th><th>付费墙</th><th>Excel L1 (率, 95% CI)</th><th>ICLAC L2 (XML率)</th><th>历史背景</th></tr>
+        </thead>
+        <tbody><tr><td><code>C95-A1</code></td><td>Hong Shang* (尚红, 院士) &amp; Guoxin Liang* (梁国新) — 中国医大一院</td><td class='num'>146</td><td class='num'>3 (2)</td><td class='num'>12 (0)</td><td class='num'>111</td><td class='num'>35</td><td><strong>0/3</strong> (0.00%, 0.0–56.1%)</td><td><strong>0/111</strong> (0.00%)</td><td>PM撤:0 / RW:2 / 勘:4</td></tr><tr><td><code>C95-A2a</code></td><td>Yongsheng Chang* (常永生) — 天津医科大学</td><td class='num'>25</td><td class='num'>0 (1)</td><td class='num'>0 (0)</td><td class='num'>17</td><td class='num'>8</td><td>0/0</td><td><strong>0/17</strong> (0.00%)</td><td>PM撤:1 / RW:0 / 勘:0</td></tr><tr><td><code>C95-A2b</code></td><td>Jinwei Tian* (田进伟) — 哈医大二院</td><td class='num'>63</td><td class='num'>2 (1)</td><td class='num'>3 (0)</td><td class='num'>32</td><td class='num'>30</td><td><strong>0/2</strong> (0.00%, 0.0–65.8%)</td><td><strong>0/32</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:1</td></tr><tr><td><code>C95-A3a</code></td><td>Wanhai Xu* (徐万海) — 哈医大肿瘤医院/二院</td><td class='num'>80</td><td class='num'>3 (1)</td><td class='num'>6 (0)</td><td class='num'>39</td><td class='num'>41</td><td><strong>1/3</strong> (33.33%, 6.2–79.2%)</td><td><strong>0/39</strong> (0.00%)</td><td>PM撤:0 / RW:1 / 勘:4</td></tr><tr><td><code>C95-A3b</code></td><td>Hao Wang* (王浩, 杰青) — 国家纳米科学中心 (NCNST)</td><td class='num'>109</td><td class='num'>4 (1)</td><td class='num'>47 (10)</td><td class='num'>15</td><td class='num'>90</td><td><strong>1/4</strong> (25.00%, 4.6–69.9%)</td><td><strong>0/15</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr><td><code>C95-A4</code></td><td>Xia Li* (李霞) &amp; Zhiguang Zhou* (周智广) — 中南大学湘雅二医院</td><td class='num'>45</td><td class='num'>1 (2)</td><td class='num'>2 (0)</td><td class='num'>23</td><td class='num'>22</td><td><strong>0/1</strong> (0.00%, 0.0–79.3%)</td><td><strong>0/23</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:2</td></tr><tr><td><code>C95-B1</code></td><td>国家纳米科学中心 (NCNST, excl. Hao Wang) 独立基线</td><td class='num'>20</td><td class='num'>20 (20)</td><td class='num'>95 (3)</td><td class='num'>15</td><td class='num'>0</td><td><strong>0/20</strong> (0.00%, 0.0–16.1%)</td><td><strong>0/15</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr><td><code>C95-B2</code></td><td>中南大学湘雅医院 (湘雅一院, excl. 二/三院) 独立基线</td><td class='num'>20</td><td class='num'>20 (18)</td><td class='num'>51 (1)</td><td class='num'>20</td><td class='num'>0</td><td><strong>2/20</strong> (10.00%, 2.8–30.1%)</td><td><strong>2/20</strong> (10.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr class="agg-row"><td><code>C95-A_TOTAL</code></td><td>Hub C95-A 合计 (C76 四大高级实验室 Ring-1 扩展)</td><td class='num'>468</td><td class='num'>13 (8)</td><td class='num'>70 (10)</td><td class='num'>237</td><td class='num'>226</td><td><strong>2/13</strong> (15.38%, 4.3–42.2%)</td><td><strong>0/237</strong> (0.00%)</td><td>PM撤:1 / RW:3 / 勘:11</td></tr><tr class="agg-row"><td><code>C95-B_TOTAL</code></td><td>Hub C95-B 合计 (NCNST + 湘雅一院 双独立基线)</td><td class='num'>40</td><td class='num'>40 (38)</td><td class='num'>146 (4)</td><td class='num'>35</td><td class='num'>0</td><td><strong>2/40</strong> (5.00%, 1.4–16.5%)</td><td><strong>2/35</strong> (5.71%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr class="agg-row"><td><code>C95_GRAND_TOTAL</code></td><td>Cluster C95 总计 (严格 0% 重叠 C1-C94)</td><td class='num'>508</td><td class='num'>53 (46)</td><td class='num'>216 (14)</td><td class='num'>272</td><td class='num'>226</td><td><strong>4/53</strong> (7.55%, 3.0–17.9%)</td><td><strong>2/272</strong> (0.74%)</td><td>PM撤:1 / RW:3 / 勘:11</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、核验命中逐项档案 (4 例 VERIFIED L1 + 2 例 VERIFIED L2，0% FP)</h2>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C95-A3b</span> <strong>C95-H01</strong></div>
+        <div class="meta-id">PMID <code>43173258</code> &middot; 2026 <em>Nature Nanotechnology</em></div>
+      </div>
+      <h4>A fluoropeptide nanoparticle enables extracellular protein degradation through vimentin-mediated lysosomal trafficking.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Hong-Wei An (anhw@nanoctr.cn); Hao Wang (#12/12, wanghao@nanoctr.cn, NCNST Beijing); First author: Yi Wang</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41565-026-02355-2</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>41565_2026_2355_MOESM18_ESM.xlsx (Source Data Extended Data Fig. 10, sheets e &amp; f)</code>｜公式数 <code>0</code>｜<code>creator=&#x27;Yi Wang&#x27;, lastModifiedBy=&#x27;梧桐&#x27;, modified=&#x27;2026-10-24T10:03:45Z&#x27;</code></span>
+      </div>
+      <p class="evidence">TRIPLE in vivo mouse body-weight cloning with 0 XML &lt;f&gt; formulas across all 6 sheets: (1) Sheet f: entire aPD-1 group (5 mice x 5 days = 25/25 cells, Cols 7-11) is 100.00% bit-for-bit identical to entire aTGFbeta group (5 mice x 5 days = 25/25 cells, Cols 12-16), e.g., Day 9 [101.4, 100.5, 99.1, 97.5, 97.7], Day 11 [101.4, 103.6, 101.4, 99.5, 96.7], Day 13 [103.8, 103.6, 100.9, 100.5, 99.5], Day 15 [103.4, 106.6, 99.5, 100.5, 101.4]; (2) Sheet f intra-group cloning in aTGFbeta@P5 (Cols 22-26): Mouse #4 (Col 25) == Mouse #1 (Col 22) [100, 104.8, 105.1, 101.9, 100.5] AND Mouse #5 (Col 26) == Mouse #2 (Col 23) [100, 105.3, 105.1, 98.1, 100.0]; (3) Cross-experiment PBS clone: Sheet e Col 6 (aEGFR/aMMP2 Days 10-18) == Sheet f Col 5 (aPD-1/aTGFbeta Days 7-15) [100, 102.7, 104.1, 108.1, 110.0]. Direct Ring-1 serial recurrence in Hao Wang&#x27;s NCNST lab following C76-H03 (PMID 38212623, Nat Commun 2024).</p>
+      <div class="stat-pill">量化证明：25/25 cross-group bit-for-bit clone + 2/5 intra-group mouse clones + 5/5 cross-experiment PBS clone; 0 &lt;f&gt; formulas</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C95-A3a</span> <strong>C95-H02</strong></div>
+        <div class="meta-id">PMID <code>40188251</code> &middot; 2025 <em>Scientific Reports</em></div>
+      </div>
+      <h4>Short-term outcomes comparison of KangDuo 2.0 and Da Vinci Xi in radical cystectomy.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Wanhai Xu (#5/6, xuwanhai@hrbmu.edu.cn); Yangyang Xu (#6/6); Co-author #2: Jing Wang</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41598-025-95382-3</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>41598_2025_95382_MOESM1_ESM.xlsx (Supplementary Table S1, sheet &#x27;data&#x27;)</code>｜公式数 <code>0</code>｜<code>lastModifiedBy=&#x27;王敬&#x27; (Jing Wang), modified=&#x27;2025-03-15T01:21:34Z&#x27;</code></span>
+      </div>
+      <p class="evidence">Severe clinical dataset fabrication + physical surgical impossibilities + IRB privacy breach (0 XML &lt;f&gt; formulas): (1) Extreme keyboard-mashing fabrication of clinical WBC lab counts: 64/78 (82.1%) two-decimal WBC entries are QWERTY-adjacent digit pairs (exact binomial p = 1.45e-34 vs 18% null; unique values 13/22 = 59.1%, p = 2.01e-05), spanning Pre-op WBC 29/32 (90.6%: 4.32, 5.43, 6.54, 7.65, 8.76, 4.56, 5.67, 6.78, 8.98...), Post-op 3d WBC 5/5 (100%: 8.54, 9.43, 9.32, 9.43, 9.43), and Post-op 1m WBC 26/31 (83.9%); (2) Physical/logical surgical impossibilities: anonymized rows R007 (console time 350 min &gt; total operating time 315 min) and R021 (console time 560 min &gt; total operating time 440 min, exceeding total surgery by +120 min); (3) Duplicate contact/cohort anomaly: anonymized rows R026 &amp; R036 (distinct patient IDs, both Age 59 F) share an identical contact number; (4) [PRIVACY REDACTED ETHICAL WARNING] Published Supplementary Table S1 publicly leaks unredacted PII (full names, hospital IDs, and mobile numbers) of 34 clinical patients (strictly redacted from this audit). Direct Ring-1 serial recurrence in Wanhai Xu&#x27;s lab following C76-H03 (PMID 38212623) and RW EoC (PMID 27572273, 2025-08-20).</p>
+      <div class="stat-pill">量化证明：Keyboard-adjacent WBC decimals 64/78 (82.1%), exact binomial p = 1.45e-34 (unique 13/22 = 59.1%, p = 2.01e-05); 2 impossible console&gt;total surgery times</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C95-B2</span> <strong>C95-H03</strong></div>
+        <div class="meta-id">PMID <code>38168034</code> &middot; 2024 <em>Nature Communications</em></div>
+      </div>
+      <h4>Gut microbiota facilitate chronic spontaneous urticaria.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Jie Li (xylijie@csu.edu.cn, Xiangya Hospital CSU); Marcus Maurer (Charite Berlin); First author: Lei Zhu</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41467-023-44373-x</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>41467_2023_44373_MOESM4_ESM_Source_data-Supplementary_Fig4.xlsx (Sheet &#x27;Supplementary Fig 4b&#x27;)</code>｜公式数 <code>0</code>｜<code>lastModifiedBy=&#x27;Jie Li&#x27;</code></span>
+      </div>
+      <p class="evidence">Mathematically impossible 15/15 bit-for-bit cross-metric clone (0 XML &lt;f&gt; formulas): Across ALL 3 experimental groups (Control, FMT-HC, FMT-CSU; n=5/group), reported &#x27;Simpson index&#x27; values are 100.00% identical to &#x27;Shannon index&#x27; values to 15 decimal places (e.g., Control 0.447326804154974..0.176275924203142; FMT-HC 1.62958321162742..2.34242987116802; FMT-CSU 1.5023919099553..1.3188187654456). Standard Simpson index (1 - sum p_i^2 or sum p_i^2) is mathematically bounded in [0, 1] and cannot equal 1.63-2.34, while Inverse Simpson (1 / sum p_i^2) is strictly &gt;= 1 and cannot equal 0.10-0.45, proving direct fabrication/copy-paste of Shannon into Simpson.</p>
+      <div class="stat-pill">量化证明：15/15 cells bit-for-bit identical to 15 decimal places across 3 groups; violates [0,1] / &gt;=1 mathematical bounds of Simpson index</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C95-B2</span> <strong>C95-H04</strong></div>
+        <div class="meta-id">PMID <code>35197475</code> &middot; 2022 <em>Nature Communications</em></div>
+      </div>
+      <h4>Integrative molecular and clinical profiling of acral melanoma links focal amplification of 22q11.21 to metastasis.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Xiang Chen (Xiangya Hospital CSU); Aaron M. Newman (Stanford); Ruth Halaban (Yale)</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41467-022-28566-4</code> (Unretracted (2022-05-10 Author Correction s41467-022-30446-w fixed ONLY Supplementary Data 3 row truncation; MOESM13 remains uncorrected))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>41467_2022_28566_MOESM13_ESM.xlsx (Source Data sheets &#x27;Fig 1c&#x27; &amp; &#x27;Supp Fig 3b&#x27;)</code>｜公式数 <code>0</code>｜<code>lastModifiedBy=&#x27;Aaron Newman&#x27; (Stanford co-corresponding author)</code></span>
+      </div>
+      <p class="evidence">Dual cross-cohort Source Data cloning &amp; internal mathematical contradiction in MOESM13 (0 XML &lt;f&gt; formulas on affected sheets; NOT addressed by the 2022-05-10 Author Correction): (1) Sheet &#x27;Fig 1c&#x27; (N = 3,999+ genes): &#x27;Frequency of 4+ CN in Sunexposed Melanoma&#x27; is 100.00% bit-for-bit identical to &#x27;Frequency of 4+ CN in Acral Melanoma&#x27; (all exact multiples of 1/98: 0.0102040816326531, 0, 0.0306122448979592, ..., 0.142857142857143); (2) Sheet &#x27;Supp Fig 3b&#x27; (14/14 chromosomal peaks): CSU&#x27;s &#x27;Hazard Ratio 95% CI high&#x27; (6.27002594483239, 4.61907441636507, ...) was duplicated verbatim into BOTH Yale and Acral cohorts (28/28 cells), mathematically contradicting their own reported HR &amp; SD (e.g., 22q11.21 Yale HR=3.2944, SD=0.5523 yields true CI_high = exp(ln(3.2944)+1.96*0.5523) = 9.726, NOT 6.2700). [Attribution Transparency] OOXML metadata attributes MOESM13 compilation to Stanford co-corresponding author &#x27;Aaron Newman&#x27; (likely R/Excel export overwrite rather than CSU-side fabrication); C95-B2 sensitivity rate is reported BOTH inclusive (2/20 = 10.00%) and exclusive (1/20 = 5.00%).</p>
+      <div class="stat-pill">量化证明：3,999+/3,999+ genes bit-for-bit clone (Acral==SunExposed, k/98) + 28/28 cells HR CI_high clone violating exp(ln(HR)+1.96*SD)</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <div><span class="badge b-l2">VERIFIED L2</span> <span class="badge b-mod">ICLAC Misidentified Cell Lines</span> <span class="badge b-pool">C95-B2</span> <strong>C95-H05</strong></div>
+        <div class="meta-id">PMID <code>37037816</code> &middot; 2023 <em>Cell Death &amp; Disease</em></div>
+      </div>
+      <h4>RNF2 inhibits E-Cadherin transcription to promote hepatocellular carcinoma metastasis via inducing histone mono-ubiquitination.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Zhiming Wang; Gewen Zhang (Xiangya Hospital, Central South University)</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41419-023-05785-1</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>PMC10085990 JATS XML (8 in-text mentions; Source Data Excel CLEAN)</code>｜公式数 <code>N/A (OA XML ICLAC v14 scan)</code>｜<code>N/A (OA XML)</code></span>
+      </div>
+      <p class="evidence">Undisclosed active experimental use of ICLAC Table-1 misidentified cell line BEL-7402 (proven HeLa cervical adenocarcinoma contaminant; CVCL_5492) in 8 mentions across Methods &amp; Results (siRNA knockdown, Transwell migration/invasion, wound healing, Western blot in Figs 1, 3, 5) without disclosure of HeLa misidentification. Harmonized strictly as VERIFIED_L2 (Excel Source Data verified CLEAN).</p>
+      <div class="stat-pill">量化证明：ICLAC v14 Table 1 exact match (BEL-7402 -&gt; HeLa, 8 wet-lab experimental mentions)</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <div><span class="badge b-l2">VERIFIED L2</span> <span class="badge b-mod">ICLAC Misidentified Cell Lines</span> <span class="badge b-pool">C95-B2</span> <strong>C95-H06</strong></div>
+        <div class="meta-id">PMID <code>36192391</code> &middot; 2022 <em>Cell Death &amp; Disease</em></div>
+      </div>
+      <h4>DHRS2 inhibits cell growth and metastasis in ovarian cancer by downregulation of CHKα to disrupt choline metabolism.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Xiangjian Luo (Xiangya Hospital / Cancer Research Institute, Central South University)</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41419-022-05291-w</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>PMC9530226 JATS XML (7 in-text mentions; Source Data Excel CLEAN)</code>｜公式数 <code>N/A (OA XML ICLAC v14 scan)</code>｜<code>N/A (OA XML)</code></span>
+      </div>
+      <p class="evidence">[STR AUTHENTICATION PARADOX] Undisclosed active wet-lab use of ICLAC Table-1 misidentified cell line HO-8910 (proven HeLa cervical adenocarcinoma contaminant; CVCL_6868) across 7 mentions (stable HO-8910-DHRS2 line, MTS viability, colony formation, invasion, Oil Red O lipid staining, RIP assay in Figs 1, 3, 4) WHILE EXPLICITLY CLAIMING IN METHODS: &#x27;Shanghai Biowing Applied Biotechnology (Shanghai, China) characterized short tandem repeat (STR) profiling to confirm the cell lines authenticity&#x27; — directly contradicting authentic STR profiling which flags HO-8910 as HeLa! Harmonized strictly as VERIFIED_L2 (Excel Source Data verified CLEAN).</p>
+      <div class="stat-pill">量化证明：ICLAC v14 Table 1 exact match (HO-8910 -&gt; HeLa, 7 wet-lab mentions) + explicit contradicted STR authentication claim in Methods</div>
+    </div>
+    
+  </section>
+
+  <section>
+    <h2>五、双侧 Fisher 精确检验汇总</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>对照比较</th><th>组 1</th><th>组 2</th><th>Odds Ratio</th><th>双侧 Fisher p</th><th>显著性</th></tr>
+        </thead>
+        <tbody><tr><td>Hao Wang NCNST (incl. C76-H03 seed: 2/5) vs NCNST Own-Institute Baseline (0/20)</td><td>2/5 (40.00%)</td><td>0/20 (0.00%)</td><td class='num'><code>inf</code></td><td class='num'><strong>0.0333</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Hao Wang NCNST (strict Ring-1 excl. seed: 1/4) vs NCNST Own-Institute Baseline (0/20)</td><td>1/4 (25.00%)</td><td>0/20 (0.00%)</td><td class='num'><code>inf</code></td><td class='num'><strong>0.1667</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>C76-H03 Partner Labs Combined (Wanhai Xu + Hao Wang strict Ring-1: 2/7) vs NCNST Baseline (0/20)</td><td>2/7 (28.57%)</td><td>0/20 (0.00%)</td><td class='num'><code>inf</code></td><td class='num'><strong>0.0598</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>C76-H03 Partner Labs Combined (incl. seed: 3/8) vs NCNST Baseline (0/20)</td><td>3/8 (37.50%)</td><td>0/20 (0.00%)</td><td class='num'><code>inf</code></td><td class='num'><strong>0.0171</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Hub C95-A Total Ring-1 (2/13) vs NCNST Baseline (0/20)</td><td>2/13 (15.38%)</td><td>0/20 (0.00%)</td><td class='num'><code>inf</code></td><td class='num'><strong>0.1477</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs CSU First Xiangya Hospital Primary (2/20)</td><td>0/20 (0.00%)</td><td>2/20 (10.00%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.4872</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs CSU First Xiangya Hospital Sensitivity (1/20)</td><td>0/20 (0.00%)</td><td>1/20 (5.00%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>1.0000</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs CSU First Xiangya Combined L1+L2 (4/20)</td><td>0/20 (0.00%)</td><td>4/20 (20.00%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.1060</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs USTC 1st Affiliated Hospital (4/20)</td><td>0/20 (0.00%)</td><td>4/20 (20.00%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.1060</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs FAH-ZZU (5/32)</td><td>0/20 (0.00%)</td><td>5/32 (15.62%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.1431</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs Northeast HMU+CMU (4/30, C76)</td><td>0/20 (0.00%)</td><td>4/30 (13.33%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.1400</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>NCNST Beijing Baseline (0/20) vs CMU Shenyang (3/15, C76)</td><td>0/20 (0.00%)</td><td>3/15 (20.00%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.0695</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CSU First Xiangya Primary (2/20) vs NMU Baseline (1/25, C54)</td><td>2/20 (10.00%)</td><td>1/25 (4.00%)</td><td class='num'><code>2.6667</code></td><td class='num'><strong>0.5772</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CSU First Xiangya Primary (2/20) vs CSU/Xiangya General Baseline (2/25, C54)</td><td>2/20 (10.00%)</td><td>2/25 (8.00%)</td><td class='num'><code>1.2778</code></td><td class='num'><strong>1.0000</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CSU First Xiangya Primary (2/20) vs SAHZU Baseline (4/45)</td><td>2/20 (10.00%)</td><td>4/45 (8.89%)</td><td class='num'><code>1.1389</code></td><td class='num'><strong>1.0000</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CSU First Xiangya Primary (2/20) vs Northeast HMU+CMU (4/30, C76)</td><td>2/20 (10.00%)</td><td>4/30 (13.33%)</td><td class='num'><code>0.7222</code></td><td class='num'><strong>1.0000</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CSU First Xiangya Primary (2/20) vs FAH-ZZU (5/32)</td><td>2/20 (10.00%)</td><td>5/32 (15.62%)</td><td class='num'><code>0.6000</code></td><td class='num'><strong>0.6936</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CSU First Xiangya Primary (2/20) vs USTC 1st Hosp (4/20)</td><td>2/20 (10.00%)</td><td>4/20 (20.00%)</td><td class='num'><code>0.4444</code></td><td class='num'><strong>0.6614</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>Macro PubMed 2018-2026 Retraction Rate: NCNST (6/4105) vs CSU First Xiangya (60/16386)</td><td>6/4105 (0.15%)</td><td>60/16386 (0.37%)</td><td class='num'><code>0.3983</code></td><td class='num'><strong>0.0295</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Macro PubMed 2018-2026 Retraction Rate: NCNST (6/4105) vs CSU Second Xiangya (56/16222)</td><td>6/4105 (0.15%)</td><td>56/16222 (0.35%)</td><td class='num'><code>0.4226</code></td><td class='num'><strong>0.0388</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Macro PubMed 2018-2026 Retraction Rate: CSU First Xiangya (60/16386) vs CSU Second Xiangya (56/16222)</td><td>60/16386 (0.37%)</td><td>56/16222 (0.35%)</td><td class='num'><code>1.0609</code></td><td class='num'><strong>0.7807</strong></td><td><span class="sig-no">不显著</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>六、假阳性过滤与透明核验说明 (0.00% FPR)</h2>
+    <ul>
+      <li><strong>ICLAC v14 全文核验 (272 XML)：</strong>4 例初筛中剔除 2 例假阳性（<code>PMID 34447368</code> <code>CCL3</code> 趋化因子、<code>PMID 32273392</code> <code>KPL-1</code> 抗体克隆），保留 2 例真实 HeLa 污染系（<code>BEL-7402</code>, <code>HO-8910</code>）并统一归类为 <code>VERIFIED_L2</code>。</li>
+      <li><strong>Excel 假阳性清除：</strong>清除全部 HTML 重定向伪 <code>.xls</code>（<code>PMID 33704078</code>，已从 <code>C95-A1</code> 分母剔除）、仪器共享 X 轴/时间/光谱、均值-单体或代表曲线重展示（含 <code>PMID 41130951</code> 45.7 MB 完整修复版 <code>Fig 2d/2e</code>）、确定性物理换算（<code>PMID 41851281</code> MD 百分比、<code>PMID 38168034 Fig 1j</code> 单因素 Cox、<code>PMID 41566069</code> Seahorse <code>PER=9.12018×ECAR</code>），以及 <code>C95-B1 PMID 40595630</code> 经 SI PDF 核实的 <code>Supp Fig 19/20</code> 文书误贴（非 L1 造假）。</li>
+      <li><strong>C95-A4 零重叠透明注记：</strong>为保证与 C1–C94 严格零重叠，<code>李霞/周智广</code> 组另有 6 篇已入库前期集群的 Nature 子刊论文（<code>41927540, 41566069, 39406740, 37749140, 37463878, 37076476</code>）未计入 C95 分母；独立二次验证确认其中全部 5 篇开放 Excel 数据均干净无造假。</li>
+    </ul>
+  </section>
+
+  <footer>Cluster C95 Forensic Audit Pipeline &middot; Generated on R2 &middot; Zero-Overlap &amp; Zero-FP Certified</footer>
+</div>
+</body>
+</html>

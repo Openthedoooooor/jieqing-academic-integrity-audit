@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C157 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px auto; max-width: 1200px; padding: 0 20px; color: #1e293b; background: #f8fafc; line-height: 1.5; }
+  h1, h2 { color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 26px; }
+  .kpi { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .kpi .v { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .kpi .l { font-size: 12px; color: #475569; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi.alert .v { color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin: 14px 0 26px; font-size: 13px; border: 1px solid #cbd5e1; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #f8fafc; font-weight: 600; }
+  td.l1 { color: #b91c1c; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge.l1 { background: #b91c1c; }
+  .badge.l2 { background: #b45309; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+  .meta { color: #475569; font-size: 13px; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<h1>Cluster C157 Scientific Data Integrity Audit Report</h1>
+<p class="meta">C141 Ring-1 Escalation (Zhuofeng Lin + Jia Li/Yi Zang) &amp; 4 Unaudited Medical University Ring-3 Baselines (NTU, GZMU Non-SKLRD, HNMU, ZMU) &bull; Compute: R2 (max 6 threads) &bull; Generated: 2026-12-20T12:35:18Z &bull; <code>doi_overlap=0, pmid_overlap=0</code></p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="l">OA Papers Scanned</div><div class="v">127</div></div>
+  <div class="kpi"><div class="l">Open-XLSX / Workbooks</div><div class="v">29 / 80</div></div>
+  <div class="kpi alert"><div class="l">Verified Hard L1 (Nat Commun 2026)</div><div class="v">3</div></div>
+  <div class="kpi"><div class="l">Verified L2 (4 ICLAC + 1 Excel)</div><div class="v">5</div></div>
+</div>
+<h2>Per-Hub Exact Clean Denominators</h2>
+<table>
+  <thead><tr><th>Hub</th><th>Tier</th><th>OA</th><th>XML OK</th><th>Open-XLSX</th><th>WBs</th><th>Arch/Resc</th><th>PIs</th><th>L1</th><th>L1 Rate</th><th>Clean XLSX</th><th>L2</th></tr></thead>
+  <tbody><tr><td><code>C157_A1_GDMU_ZhuofengLin</code></td><td>Ring-1</td><td>22</td><td>21</td><td>0</td><td>0</td><td>0/0</td><td>1</td><td class=''>0</td><td>0.00%</td><td>0/0</td><td>0</td></tr><tr><td><code>C157_A2_SIMM_JiaLi_YiZang</code></td><td>Ring-1</td><td>26</td><td>23</td><td>1</td><td>1</td><td>0/0</td><td>2</td><td class=''>0</td><td>0.00%</td><td>1/1</td><td>0</td></tr><tr><td><code>C157_B1_NTU</code></td><td>Ring-3</td><td>20</td><td>19</td><td>5</td><td>14</td><td>0/0</td><td>20</td><td class=''>0</td><td>0.00%</td><td>5/5</td><td>2</td></tr><tr><td><code>C157_B2_GZMU_NonSKLRD</code></td><td>Ring-3</td><td>20</td><td>20</td><td>11</td><td>26</td><td>1/4</td><td>20</td><td class='l1'>1</td><td>9.09%</td><td>10/11</td><td>1</td></tr><tr><td><code>C157_B3_HNMU</code></td><td>Ring-3</td><td>19</td><td>19</td><td>5</td><td>28</td><td>2/17</td><td>19</td><td class='l1'>1</td><td>20.00%</td><td>4/5</td><td>1</td></tr><tr><td><code>C157_B4_ZMU</code></td><td>Ring-3</td><td>20</td><td>20</td><td>7</td><td>11</td><td>1/0</td><td>20</td><td class='l1'>1</td><td>14.29%</td><td>6/7</td><td>1</td></tr></tbody>
+</table>
+<h2>Verified New Hits (0.0% FP Raw-Evidence Gate, All Unretracted)</h2>
+<table>
+  <thead><tr><th>ID</th><th>Modality</th><th>Institution</th><th>Journal / IDs</th><th>PI</th><th>Summary</th></tr></thead>
+  <tbody><tr><td><span class='badge l1'>L1</span> <code>C157-L1-01</code></td><td>Source Data Excel</td><td>Hainan Medical University (HNMU)</td><td>Nature Communications 2026<br><small><code>PMC13402708</code> / PMID 42270615</small></td><td>Guo-Qiang Chen*</td><td>HNMU Nat Commun 2026 (Guo-Qiang Chen*): .zip-rescued Supp Fig.2d CETSA 6/6 temperatures across all 3 DMSO &amp; 3 ANDS replicates shifted by exact integers preserving 5-6 trailing decimal digits (&lt;f&gt;=0, p&lt;1e-120).</td></tr><tr><td><span class='badge l1'>L1</span> <code>C157-L1-02</code></td><td>Source Data Excel</td><td>Guangzhou Medical University Non-SKLRD (GZMU)</td><td>Nature Communications 2026<br><small><code>PMC13332157</code> / PMID 42045197</small></td><td>Keke Wu*</td><td>GZMU Non-SKLRD Nat Commun 2026 (Keke Wu*): Fig.4b stress-strain curves S2.0LAA vs S0.5LAA Stress (MPa) obey exact constant ratio 15/11=1.36363636 (std=3.49e-16, n=300, &lt;f&gt;=0) while strains diverge completely.</td></tr><tr><td><span class='badge l1'>L1</span> <code>C157-L1-03</code></td><td>Source Data Excel</td><td>Zunyi Medical University (ZMU)</td><td>Nature Communications 2026<br><small><code>PMC13111594</code> / PMID 41813659</small></td><td>Ting-Hua Wang*</td><td>ZMU Nat Commun 2026 (Ting-Hua Wang*): Fig.1b NCX1 qPCR clones 28+ rows incl. 13-dp IEEE-754 floats across Cols R &amp; AE with +/-0.001..0.002 tweaks, plus Col E shifted +14 rows into R/AE (&lt;f&gt;=0).</td></tr><tr><td><span class='badge l2'>L2</span> <code>C157-L2-01</code></td><td>ICLAC v14</td><td>Nantong University (NTU)</td><td>Oncogene 2026<br><small><code>PMC13033448</code> / PMID 41832266</small></td><td>Qicheng Zhang*</td><td>NTU Oncogene 2026 (Qicheng Zhang*): ICLAC v14 misidentified HeLa-derivative NPC lines CNE1 &amp; CNE2 (33 mentions) paired with explicit STR profiling claim (harmonized as L2).</td></tr><tr><td><span class='badge l2'>L2</span> <code>C157-L2-02</code></td><td>ICLAC v14</td><td>Guangzhou Medical University Non-SKLRD (GZMU)</td><td>Oncogene 2026<br><small><code>PMC13731137</code> / PMID 42839019</small></td><td>Yang Zhao*</td><td>GZMU Non-SKLRD Oncogene 2026 (Yang Zhao*): 3x ICLAC v14 HeLa-derivative lines (HO-8910, MGC-803, SGC-7901) paired with explicit STR profiling authentication claim (harmonized as L2).</td></tr><tr><td><span class='badge l2'>L2</span> <code>C157-L2-03</code></td><td>ICLAC v14</td><td>Nantong University (NTU)</td><td>Scientific Reports 2026<br><small><code>PMC13287578</code> / PMID 42045304</small></td><td>Kan Ni*</td><td>NTU Sci Rep 2026 (Kan Ni*): ICLAC v14 HeLa-derivative QSG-7701 used as &#x27;normal hepatocyte control&#x27; (harmonized as L2).</td></tr><tr><td><span class='badge l2'>L2</span> <code>C157-L2-04</code></td><td>ICLAC v14</td><td>Zunyi Medical University (ZMU)</td><td>Scientific Reports 2026<br><small><code>PMC13470208</code> / PMID 42230926</small></td><td>Shengtao Yao*</td><td>ZMU Sci Rep 2026 (Shengtao Yao*): ICLAC v14 misidentified line MKN-28 (MKN-74 derivative; harmonized as L2).</td></tr><tr><td><span class='badge l2'>L2</span> <code>C157-L2-05</code></td><td>Source Data Excel</td><td>Hainan Medical University (HNMU)</td><td>Communications Biology 2026<br><small><code>PMC13096404</code> / PMID 41933055</small></td><td>Hua Wang*</td><td>HNMU Commun Biol 2026 (Hua Wang*): Fig1 Safranin O raw CH-CVL (P58:P62) is 5/5 bit-identical to NC (J58:J62) feeding separate plot columns (conservatively graded L2).</td></tr></tbody>
+</table>
+</body>
+</html>

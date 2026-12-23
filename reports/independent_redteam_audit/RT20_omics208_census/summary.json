@@ -1,0 +1,138 @@
+{
+  "audit_id": "RT-20",
+  "audit_date": "2026-12-21T05:06:00Z",
+  "scope": "100% live API census of ALL 198 separated Pure Omics papers + ALL 10 Cross-Modal Omics L1 papers still in live_unique_l1_papers_master.csv = 208 papers total.",
+  "accounting_check": {
+    "adv11_original_pure_omics_pool": 206,
+    "adv11_purged_iprox_mirror_fps": 8,
+    "current_pure_omics_open_science_csv": 198,
+    "overlap_between_pure198_and_master1539": 0,
+    "cross_modal_omics_in_master1539": 10,
+    "total_audited_rt20": 208
+  },
+  "unique_accessions_probed": {
+    "mtbls_total": 220,
+    "mtbls_by_status": {
+      "PRIVATE_OR_CURATION_401": 220
+    },
+    "pxd_total_including_zero_padded": 4,
+    "pxd_details": {
+      "PXD040377": {
+        "classification": "PUBLIC_VERIFIED",
+        "pride_http": 200,
+        "pc_http": 200,
+        "iprox_http": 200,
+        "iprox_accession": null
+      },
+      "PXD040380": {
+        "classification": "PUBLIC_VERIFIED",
+        "pride_http": 200,
+        "pc_http": 200,
+        "iprox_http": 200,
+        "iprox_accession": null
+      },
+      "PXD054616": {
+        "classification": "PUBLIC_VERIFIED",
+        "pride_http": 200,
+        "pc_http": 200,
+        "iprox_http": 200,
+        "iprox_accession": null
+      },
+      "PXD54616": {
+        "classification": "NOT_FOUND",
+        "pride_http": 404,
+        "pc_http": 404,
+        "iprox_http": 200,
+        "iprox_accession": null
+      }
+    },
+    "ncbi_total": 23,
+    "ncbi_by_status": {
+      "PUBLIC_VERIFIED": 7,
+      "NOT_FOUND_404": 13,
+      "UNFIELDED_MENTION_ONLY": 3
+    }
+  },
+  "negative_controls": {
+    "MTBLS99999999": {
+      "classification": "BAD_REQUEST_400",
+      "http": 400
+    },
+    "PXD99999999": {
+      "classification": "NOT_FOUND",
+      "http": {
+        "pride": 404,
+        "proteomecentral": 404,
+        "iprox": 200
+      }
+    },
+    "PRJNA99999999": {
+      "classification": "NOT_FOUND_404",
+      "http": {
+        "bioproject": 0,
+        "gds": 0,
+        "sra": 0
+      }
+    },
+    "GSE99999999": {
+      "classification": "NOT_FOUND_404",
+      "http": {
+        "bioproject": 0,
+        "gds": 0,
+        "sra": 0
+      }
+    }
+  },
+  "crossref_live_status_208": {
+    "checked": 208,
+    "remaining_429_or_error": 0,
+    "retractions": 0,
+    "corrections_found": [
+      {
+        "doi": "10.1038/s41598-024-83544-8",
+        "notice_doi": "10.1038/s41598-025-89175-x",
+        "notice_title": "Author Correction: Non-targeted LC–MS metabolomics reveals serum metabolites for high-altitude adaptation in Tibetan donkeys",
+        "pool": "PURE_OMICS_198"
+      },
+      {
+        "doi": "10.1073/pnas.2505752122",
+        "notice_doi": "10.1073/pnas.2536034123",
+        "notice_title": "Correction for Li et al., Tubular ACSM3 deficiency impairs medium-chain fatty acid metabolism and aggravates kidney fibrosis",
+        "pool": "PURE_OMICS_198"
+      },
+      {
+        "doi": "10.1186/s12915-021-01118-w",
+        "notice_doi": "10.1186/s12915-021-01175-1",
+        "notice_title": "Publisher Correction to: An increase of phosphatidylcholines in follicular fluid implies attenuation of embryo quality on day 3 post-fertilization",
+        "pool": "PURE_OMICS_198"
+      }
+    ]
+  },
+  "verdict_counts_all_208": {
+    "QUALIFIED_L1_ALT_POSSIBLE": 12,
+    "RETRACT_CLAIM_FP": 188,
+    "CONFIRMED_PRIORITY_L1": 8
+  },
+  "verdict_counts_pure_198": {
+    "QUALIFIED_L1_ALT_POSSIBLE": 10,
+    "RETRACT_CLAIM_FP": 188
+  },
+  "verdict_counts_cross_10": {
+    "QUALIFIED_L1_ALT_POSSIBLE": 2,
+    "CONFIRMED_PRIORITY_L1": 8
+  },
+  "sub_class_counts_all_208": {
+    "NCBI_ACCESSION_404_OPEN_SCIENCE": 10,
+    "OPEN_SCIENCE_MTBLS_401_ONLY": 188,
+    "CROSS_MODAL_OMICS401_PLUS_BLAST_QUALIFIED": 1,
+    "CROSS_MODAL_OMICS401_PLUS_SOURCE_DATA_EXCEL": 9
+  },
+  "key_challenges_to_adv11": [
+    "100% CENSUS UPGRADE: ADV-11 only sampled 32/188 MTBLS studies; RT-20 probed ALL 220 unique MTBLS accessions across all 198 papers and proved 220/220 (100.0%) are HTTP 401 curation/private backlog (0 became HTTP 200 public, 0 are HTTP 404/400 nonexistent).",
+    "CROSSREF NOTICE MISS IN ADV-11: ADV-11 reported 0 corrections in its 50-paper sample; RT-20's 100% 208-paper Crossref census caught 3 published Corrections in PURE_OMICS_198 (10.1038/s41598-024-83544-8, 10.1186/s12915-021-01118-w, 10.1073/pnas.2505752122) and 0 retractions.",
+    "TYPO MISCHARACTERIZED AS MISSING ACCESSION: In CROSS_MODAL_10 paper 10.1038/s41467-025-57334-3, the ledger calls 'PXD54616' a malformed/missing accession, but zero-padding to 'PXD054616' resolves to a PUBLIC_VERIFIED dataset on BOTH PRIDE v2 and ProteomeCentral (HTTP 200).",
+    "ZERO REMAINING UNPURGED iProX MIRROR FPs: All 8 ADV-11 PXD/IPX FPs are cleanly removed from pure_omics_open_science_compliance.csv (206 - 8 = 198) and absent from live_unique_l1_papers_master.csv (0 DOI overlap). The only other PXD IDs (PXD040377, PXD040380 in s41467-024-44772-8) are already PUBLIC_VERIFIED.",
+    "NCBI 404 REALITY CHECK: 10/10 Pure Omics NCBI papers genuinely have >=1 author-generated PRJNA/GSE accession with 0 hits across bioproject/gds/sra (13 unique 404 accessions total, including 4 separate 404 BioProjects in 10.1002/advs.202508541). However, 3 PRJNA IDs (PRJNA1076161, PRJNA1161608, PRJNA544880) return hits via unfielded esearch (highlighting an [ACCN] query quirk for BioProject).",
+    "CROSS-MODAL OMICS TAG AUDIT: ALL 10 Cross-Modal papers in live_unique_l1_papers_master.csv carry Omics tags backed only by MTBLS HTTP 401 curation backlog (FP-12). Keep them in the master ledger ONLY on the strength of their non-omics evidence (9 Source Data Excel + 1 ADV-5-qualified BLAST), and strip/relabel their Omics tags to Open-Science metadata."
+  ]
+}

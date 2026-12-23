@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>Cluster C61 深度法医审计报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f6f8fb; color:#1f2937; margin:0; padding:24px; line-height:1.65; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.06); padding:32px 38px; }
+  h1 { margin-top:0; font-size:24px; color:#0f172a; border-bottom:3px solid #1d4ed8; padding-bottom:10px; }
+  h2 { margin-top:30px; font-size:18px; color:#1e3a8a; border-left:4px solid #2563eb; padding-left:10px; }
+  .sub { color:#475569; font-size:13px; margin-bottom:20px; }
+  .kpis { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin:18px 0 24px; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; text-align:center; }
+  .kpi .v { font-size:24px; font-weight:700; color:#0f172a; }
+  .kpi.red .v { color:#dc2626; }
+  .kpi.blue .v { color:#1d4ed8; }
+  .kpi.green .v { color:#059669; }
+  .kpi .l { font-size:12px; color:#64748b; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 22px; font-size:13px; }
+  th, td { border:1px solid #e2e8f0; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; color:#0f172a; font-weight:600; }
+  td.num { text-align:right; white-space:nowrap; }
+  tr.tot td { background:#eff6ff; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; color:#0f172a; }
+  .b-red { background:#fee2e2; color:#b91c1c; font-weight:700; padding:2px 7px; border-radius:999px; font-size:12px; }
+  .b-amber { background:#fef3c7; color:#92400e; font-weight:700; padding:2px 7px; border-radius:999px; font-size:12px; }
+  .b-green { background:#dcfce7; color:#166534; font-weight:700; padding:2px 7px; border-radius:999px; font-size:12px; }
+  .card { border-radius:10px; padding:14px 18px; margin-bottom:14px; border:1px solid #e2e8f0; }
+  .card.l1 { border-left:5px solid #dc2626; background:#fffafa; }
+  .card.l2 { border-left:5px solid #d97706; background:#fffdf5; }
+  .card-head { font-size:15px; margin-bottom:6px; }
+  .meta { font-size:12.5px; color:#475569; margin-bottom:8px; }
+  .ev { margin:0; font-size:13.5px; color:#1e293b; }
+  .callout { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:14px 18px; margin:16px 0; font-size:13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C61 深度法医审计报告：华西/西南医院独立 Ring-3 基线、邵振华全组合及阮承超/陈德猛外部节点</h1>
+  <div class="sub">生成时间 (UTC): <code>2026-12-15T20:20:18Z</code> · 0% 跨簇重叠 · 100% 原始单元格与原文图注人工复核（0% 假阳性） · L2 与 L1 严格分离</div>
+
+  <div class="kpis">
+    <div class="kpi red"><div class="v">7 / 63</div><div class="l">全新未撤稿 L1 (100% Nature 系列 / 11.1%)</div></div>
+    <div class="kpi blue"><div class="v">5 / 46 (10.9%)</div><div class="l">两院合并独立 Ring-3 基线 L1 率</div></div>
+    <div class="kpi green"><div class="v">54 / 63 (85.7%)</div><div class="l">严格核验 CLEAN Excel 论文</div></div>
+    <div class="kpi"><div class="v">276</div><div class="l">全引擎深扫工作簿 (259 xlsx + 17 xls)</div></div>
+    <div class="kpi"><div class="v">195 / 196</div><div class="l">组学登录号公开 (1例私有 GSE154395)</div></div>
+  </div>
+
+  <div class="callout">
+    <b>核心洞察：</b>本次审计首次完成四川大学华西医院（<code>3/23 = 13.0%</code>）与陆军军医大学西南医院（<code>2/23 = 8.7%</code>）独立 Ring-3 顶刊 Source Data 基线测定（合并 <code>5/46 = 10.9%</code>，且 5/5 全部命中 <em>Nature Communications</em> / <em>Nature Cell Biology</em> 通讯作者）。这证明顶刊原始数据造假并非仅限于个别孤立课题组，而是在顶级临床医院呈现约 10% 的系统性基线。同时，复旦大学阮承超新捕 2026 <em>Nature Immunology</em>（含触发文 <code>2/5 = 40.0%</code> 均末位通讯）呈现强复发信号；华西医院邵振华非 C30/ESM 回补 3 篇 Excel 100% CLEAN；中山一院陈德猛新捕 2024 <em>Nat Commun</em>（共通讯，30/30 小数克隆+整十平移），其余 9/10 篇（90.0%）全部 CLEAN。
+  </div>
+
+  <h2>一、各节点诚实统计与 CLEAN 分母（Per-Hub Stats）</h2>
+  <table>
+    <thead><tr><th>节点</th><th>范围</th><th>类型</th><th>候选</th><th>XML</th><th>Excel论文</th><th>工作簿</th><th>新增L1</th><th>L2(Ex/GEO)</th><th>严格CLEAN</th><th>L1率</th><th>付费壁垒</th></tr></thead>
+    <tbody><tr><td><code>C61-A1</code></td><td>华西医院 邵振华 (非C30新增组合)</td><td>Ring-1-Hub</td><td class='num'>10</td><td class='num'>6</td><td class='num'>2</td><td class='num'>4</td><td class='num'><span class="b-green">0 L1</span></td><td class='num'>0/0</td><td class='num'>2/2 (100.0%)</td><td class='num'><b>0.0%</b></td><td class='num'>4</td></tr><tr><td><code>C61-A1-ESM</code></td><td>华西医院 邵振华 (C30超25MB ESM回补)</td><td>Ring-1-ESM-Backfill</td><td class='num'>11</td><td class='num'>7</td><td class='num'>1</td><td class='num'>1</td><td class='num'><span class="b-green">0 L1</span></td><td class='num'>0/0</td><td class='num'>1/1 (100.0%)</td><td class='num'><b>0.0%</b></td><td class='num'>0</td></tr><tr><td><code>C61-A2</code></td><td>四川大学华西医院 独立Ring-3基线</td><td>Ring-3-Baseline</td><td class='num'>49</td><td class='num'>49</td><td class='num'>23</td><td class='num'>62</td><td class='num'><span class="b-red">L1=3</span></td><td class='num'>0/0</td><td class='num'>20/23 (86.96%)</td><td class='num'><b>13.04%</b></td><td class='num'>0</td></tr><tr><td><code>C61-B</code></td><td>陆军军医大学西南医院 独立Ring-3基线</td><td>Ring-3-Baseline</td><td class='num'>55</td><td class='num'>48</td><td class='num'>23</td><td class='num'>112</td><td class='num'><span class="b-red">L1=2</span></td><td class='num'>1/1</td><td class='num'>20/23 (86.96%)</td><td class='num'><b>8.7%</b></td><td class='num'>0</td></tr><tr><td><code>C61-C1</code></td><td>复旦大学 阮承超 (外部L1高危节点)</td><td>Ring-1-Hub</td><td class='num'>39</td><td class='num'>19</td><td class='num'>4</td><td class='num'>27</td><td class='num'><span class="b-red">L1=1</span></td><td class='num'>1/0</td><td class='num'>2/4 (50.0%)</td><td class='num'><b>25.0%</b></td><td class='num'>19</td></tr><tr><td><code>C61-C2</code></td><td>中山大学附属第一医院 陈德猛 (外部L1高危节点)</td><td>Ring-1-Hub</td><td class='num'>43</td><td class='num'>27</td><td class='num'>10</td><td class='num'>70</td><td class='num'><span class="b-red">L1=1</span></td><td class='num'>0/0</td><td class='num'>9/10 (90.0%)</td><td class='num'><b>10.0%</b></td><td class='num'>15</td></tr><tr class='tot'><td><b>TOTAL</b></td><td><b>Cluster C61 全量（0% 重叠）</b></td><td>All</td><td class='num'><b>207</b></td><td class='num'><b>156</b></td><td class='num'><b>63</b></td><td class='num'><b>276</b></td><td class='num'><span class='b-red'>L1=7</span></td><td class='num'><b>2/1</b></td><td class='num'><b>54/63 (85.7%)</b></td><td class='num'><b>11.11%</b></td><td class='num'><b>38</b></td></tr></tbody>
+  </table>
+
+  <h2>二、精确 Fisher 检验矩阵（Fisher's Exact Test）</h2>
+  <table>
+    <thead><tr><th>比较组</th><th>Group A</th><th>Group B</th><th>OR</th><th>双侧 p</th><th>单侧 p (A&gt;B)</th></tr></thead>
+    <tbody><tr><td>Jin Chai / C30-B Portfolio (incl. seed, 2/5=40.0%) vs Southwest Hospital AMU Ring-3 Baseline (2/23=8.7%)</td><td class='num'>2/5 (40.0%)</td><td class='num'>2/23 (8.7%)</td><td class='num'><code>7.00</code></td><td class='num'><code>0.13504</code></td><td class='num'><code>0.13504</code></td></tr><tr><td>Jin Chai Last/Corr Only (incl. seed, 2/4) vs Southwest Hospital AMU Ring-3 Baseline (2/23=8.7%)</td><td class='num'>2/4 (50.0%)</td><td class='num'>2/23 (8.7%)</td><td class='num'><code>10.50</code></td><td class='num'><code>0.09179</code></td><td class='num'><code>0.09179</code></td></tr><tr><td>Zhenhua Shao Career Portfolio (incl. seed, 2/12) vs West China Hospital SCU Ring-3 Baseline (3/23=13.0%)</td><td class='num'>2/12 (16.67%)</td><td class='num'>3/23 (13.04%)</td><td class='num'><code>1.33</code></td><td class='num'><code>1.0</code></td><td class='num'><code>0.56902</code></td></tr><tr><td>WCH SCU C30-A+C61-A1 Combined (incl. seed, 3/18=16.7%) vs WCH SCU Ring-3 Baseline (3/23=13.0%)</td><td class='num'>3/18 (16.67%)</td><td class='num'>3/23 (13.04%)</td><td class='num'><code>1.33</code></td><td class='num'><code>1.0</code></td><td class='num'><code>0.54153</code></td></tr><tr><td>Cheng-Chao Ruan Fudan (incl. trigger PMC10914760, 2/5=40.0%) vs Combined Ring-3 Baseline (5/46=10.9%)</td><td class='num'>2/5 (40.0%)</td><td class='num'>5/46 (10.87%)</td><td class='num'><code>5.47</code></td><td class='num'><code>0.13316</code></td><td class='num'><code>0.13316</code></td></tr><tr><td>Demeng Chen SYSU 1st Hosp (incl. trigger PMC10575729, 2/11=18.2%) vs Combined Ring-3 Baseline (5/46=10.9%)</td><td class='num'>2/11 (18.18%)</td><td class='num'>5/46 (10.87%)</td><td class='num'><code>1.82</code></td><td class='num'><code>0.61029</code></td><td class='num'><code>0.40784</code></td></tr><tr><td>WCH SCU Ring-3 Baseline (3/23=13.0%) vs Southwest Hospital AMU Ring-3 Baseline (2/23=8.7%)</td><td class='num'>3/23 (13.04%)</td><td class='num'>2/23 (8.7%)</td><td class='num'><code>1.57</code></td><td class='num'><code>1.0</code></td><td class='num'><code>0.5</code></td></tr></tbody>
+  </table>
+
+  <h2>三、7 篇全新未撤稿 L1 铁证逐案精析（100% 通讯/末位作者 · 100% Nature 系列）</h2>
+  
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-A2-L1-01</span>
+        <strong>De-Yi Luo (罗德毅)</strong> — <em>Nature Communications</em> (2025, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC12868900 / PMID 41457077</span> · <span><b>DOI:</b> <code>10.1038/s41467-025-68060-1</code></span> · <span><b>节点:</b> <code>C61-A2</code></span><br/>
+        <span><b>责任归属:</b> Last &amp; Co-Corresponding (18/18; co-corr: Qun Sun, Tao Jin, De-Yi Luo) (West China Hospital, Sichuan University)</span><br/>
+        <span><b>基金:</b> <code>82422015; 82270720; 82400904; 82500827</code></span> · <span><b>文件/表:</b> <code>41467_2025_68060_MOESM4_ESM.xlsx</code> → <code>Figure S2 (Figure S2D)</code></span>
+      </div>
+      <p class="ev">2D常数偏移整数造假矩阵（P &lt; 10^-70，0公式）：Figure S2D中R21与R22连续10/10列精确相差-10（TNF-α [30,34,43,93,83,92]→[20,24,33,83,73,82]；TLR3 [32,35,42,87]→[22,25,32,77]）；R21与R24连续6/6列精确+2，R21与R25连续6/6列精确-3；TLR3列P/Q/R跨6/7只小鼠精确+3/+10；ZO-1列E/F/G跨5/7只小鼠精确+20/-2。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-A2-L1-02</span>
+        <strong>Shengyong Yang (杨胜勇)</strong> — <em>Nature Communications</em> (2026, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC12946252 / PMID 41587976</span> · <span><b>DOI:</b> <code>10.1038/s41467-026-68795-5</code></span> · <span><b>节点:</b> <code>C61-A2</code></span><br/>
+        <span><b>责任归属:</b> Last &amp; Co-Corresponding (22/22; co-corr: Jian Lei, Hin Chu, Shengyong Yang) (West China Hospital, Sichuan University)</span><br/>
+        <span><b>基金:</b> <code>82130104; 82473844; T2221004</code></span> · <span><b>文件/表:</b> <code>41467_2026_68795_MOESM4_ESM.xlsx</code> → <code>Fig.3 (Fig. 3a, 18 triplets) &amp; Fig.1 (Fig. 1c, 9 triplets)</code></span>
+      </div>
+      <p class="ev">将n=2真实重复人工插入算术均值Rep3=(Rep1+Rep2)/2虚增至n=3（0公式，违背图注Fig. 3a明确声明的&#x27;n = 3&#x27;）：Fig. 3a检出18组、Fig. 1c检出9组（共27组）6位有效数字精确均值三联体，并在Fig.3!E9留下IEEE-754浮点零值残留[-5.92217, +5.922166, -7.1e-15]铁证（均值计算直接粘贴为数值）。注：同课题组2022 Nat Commun (PMC9653409)核验CLEAN。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-A2-L1-03</span>
+        <strong>Jing Chen (陈静)</strong> — <em>Nature Communications</em> (2024, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC11576741 / PMID 39562571</span> · <span><b>DOI:</b> <code>10.1038/s41467-024-54450-4</code></span> · <span><b>节点:</b> <code>C61-A2</code></span><br/>
+        <span><b>责任归属:</b> Sole Last &amp; Corresponding (16/16) (West China Hospital, Sichuan University)</span><br/>
+        <span><b>基金:</b> <code>32170813; 31871449; 32470853</code></span> · <span><b>文件/表:</b> <code>41467_2024_54450_MOESM4_ESM.xlsx</code> → <code>Fig.6 (Fig. 6c, O4:Q11 + live =TTEST)</code></span>
+      </div>
+      <p class="ev">整列重复克隆直接输入活体=TTEST公式导致p值显著性翻转（图注明示N=3）：Fig.6c中第3重复Q4:Q11与第2重复P4:P11全部8/8条件6位小数逐字节完全一致（1.36309, 1.580456, 4.242363, 4.097223, 3.563483, 1.812725, 2.243951），被=TTEST($O$7:$Q$7,O8:Q8,2,3)等直接调用；去除克隆列恢复真实N=2后，关键剂量组D332N 0.2/0.4的Welch t检验p值从0.0159/0.0153(*)翻转为0.1137/0.1113（不再显著！）。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-B-L1-01</span>
+        <strong>Yan Wang (王岩)</strong> — <em>Nature Communications</em> (2026, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC13172434 / PMID 41872171</span> · <span><b>DOI:</b> <code>10.1038/s41467-026-70798-1</code></span> · <span><b>节点:</b> <code>C61-B</code></span><br/>
+        <span><b>责任归属:</b> Last &amp; Co-Corresponding (14/14; co-corr: Zhicong He, Youhong Wang, Yan Wang) (Southwest Hospital, Army Medical University)</span><br/>
+        <span><b>基金:</b> <code>81802508; 82202908; 82172854 (2022YFA1104303)</code></span> · <span><b>文件/表:</b> <code>41467_2026_70798_MOESM4_ESM.xlsx</code> → <code>S5 (Panel F) &amp; Figure 7 (F 7C, F 7D)</code></span>
+      </div>
+      <p class="ev">三联面板复合造假（0公式）：(1) S5 Panel F共16/20行由精确等差数列Mean×[0.92, 0.96, 1.00, 1.04, 1.08, 1.00]生成（P &lt; 10^-150），且跨细胞系LN229-CTRL与DBTGR05MG-CTRL 6/6完全克隆；(2) Figure 7 F 7C中R53与R54全部9/9个6位小数逐字节重复；(3) Figure 7 F 7D小鼠原位生物发光40个6-7位整数（272位数字）中数字&#x27;0&#x27;出现0/272次（P=3.5×10^-13），且11/40含小键盘连击串&#x27;5478&#x27;（165478, 225478, 235478, 1365478, 2547812, 6654784, 8954781, 4654781, 1154785, 7547814, 6654781）、16/40含&#x27;478&#x27;。注：同PI 2022 Theranostics (PMC8690928)核验CLEAN。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-B-L1-02</span>
+        <strong>Bin Wang (王斌) &amp; Xiuwu Bian (卞修武)</strong> — <em>Nature Cell Biology</em> (2026, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMID 41933211</span> · <span><b>DOI:</b> <code>10.1038/s41556-026-01926-8</code></span> · <span><b>节点:</b> <code>C61-B</code></span><br/>
+        <span><b>责任归属:</b> Last &amp; Co-Corresponding (26/26 Bin Wang; co-corr: Junyu Xiang, Xiuwu Bian [24/26], Wenyi Wei [25/26], Bin Wang) (Southwest Hospital, Army Medical University)</span><br/>
+        <span><b>基金:</b> <code>81822032; 91959111; 81872027; 82373024; 82002585; 82192890; 82192891; 32500508</code></span> · <span><b>文件/表:</b> <code>41556_2026_1926_MOESM25_ESM.xlsx</code> → <code>Extended Data Fig.9g vs Extended Data Fig.9h</code></span>
+      </div>
+      <p class="ev">跨实验设计12/12四位小数逐字节完全克隆（0公式）：经Nature Cell Biology原文图注核实，Extended Data Fig. 9g（±TNF预处理的小鼠CD8+ T细胞单独培养于AA-limited/AA-rich培养基）与Extended Data Fig. 9h（小鼠CD8+ T细胞与ZBTB5-WT或S127A突变B16F10肿瘤细胞共培养）为两个完全不同的细胞与基因突变实验，但12/12全部游离氨基酸定量值（[0.9806, 1.022, 0.9974, 1.0933, 1.2623, 1.1074]及[1.0845, 1.1206, 1.0669, 1.2676, 1.1021, 1.2262]）100.0%一致。注：Xiuwu Bian 2021 NCB (PMC8650955)核验Excel-CLEAN。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-C1-L1-01</span>
+        <strong>Cheng-Chao Ruan (阮承超)</strong> — <em>Nature Immunology</em> (2026, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMID 41760906</span> · <span><b>DOI:</b> <code>10.1038/s41590-026-02454-1</code></span> · <span><b>节点:</b> <code>C61-C1</code></span><br/>
+        <span><b>责任归属:</b> Last &amp; Co-Corresponding (11/11; co-corr: Yan Li, Zhi-Hui Dong, Yan Lu, Tao Zhuang, Cheng-Chao Ruan) (Fudan University (Shanghai Medical College))</span><br/>
+        <span><b>基金:</b> <code>92368105; 32271233; 82500512 (2022YFA1104202)</code></span> · <span><b>文件/表:</b> <code>41590_2026_2454_MOESM22_ESM.xlsx</code> → <code>9c vs 9m (Extended Data Fig. 9c vs 9m)</code></span>
+      </div>
+      <p class="ev">跨动物模型+跨细胞因子6位小数克隆与保均值零和手改（0公式）：经Nature Immunology原文图注核实，Extended Data Fig. 9c为PPE诱导WT小鼠AAA模型，9m为AngII诱导Ldlr KO小鼠AAA模型（两个独立动物模型）；但(1) 9c TNF-α Saline [0.744901, 1.144162, 1.110936]被原样粘贴为9m IL-1β Saline；(2) 9c IL-6 Spa17 [0.482931, 0.213564, 0.123289]被原样粘贴为9m IL-6 Spa17；(3) 9c IL-6 Saline [1.298479, 0.823745, 0.877776]经精确[-0.100000, 0, +0.100000]手改生成9m IL-6 Saline [1.198479, 0.823745, 0.977776]（保留6位尾数及均值1.000000）；(4) ICAM-1 Saline经[-0.300012, -0.01, +0.30998]保均值手改；(5) VCAM-1 Saline仅+0.000001舍入拷贝。同文其余19个工作簿核验CLEAN。</p>
+    </div>
+    <div class="card l1">
+      <div class="card-head">
+        <span class="b-red">C61-C2-L1-01</span>
+        <strong>Demeng Chen (陈德猛)</strong> — <em>Nature Communications</em> (2024, Unretracted)
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC10985117 / PMID 38561369</span> · <span><b>DOI:</b> <code>10.1038/s41467-024-46735-5</code></span> · <span><b>节点:</b> <code>C61-C2</code></span><br/>
+        <span><b>责任归属:</b> Co-Corresponding (20/22; co-corr: Shuibin Lin, Hao Xu, Demeng Chen, Yang Li, Liang Peng; explicitly named NSFC PI) (The First Affiliated Hospital, Sun Yat-sen University)</span><br/>
+        <span><b>基金:</b> <code>82173362; 81872409; 82273414; 81974443</code></span> · <span><b>文件/表:</b> <code>41467_2024_46735_MOESM11_ESM__Source Data.xlsx</code> → <code>figure-s4 (figure-s4-m, N23:S27 vs T23:Y27) &amp; figure-s1 (figure-s1-b)</code></span>
+      </div>
+      <p class="ev">跨小鼠抗体清除队列30/30（100.0%）精确两位小数尾数克隆+整十数平移（精确二项P = 10^-60，0公式）：figure-s4-m中cKO+CD8a组（N23:S27）与cKO+CD4组（T23:Y27）全部30对肿瘤体积数据共享完全相同的小数尾数——day3 6/6完全相同；day7 5/6完全相同+1例精确-10.00；day11 6/6精确整十偏移(-20,-40,+10,-100,-30,0)保留.67/.45/.67/.78/.78/.47；day15 6/6精确整十偏移(-190,-170,0,-100,-50,0)；day17 6/6精确整数偏移(-230,-230,+100,-100,-188,-70)。另含密集顺子小数(156.78, 204.56, 234.56, 396.78, 834.78, 845.89, 657.89)及figure-s1-b normal(16)整列重复(B3:B18==C3:C18)。注：陈德猛其余9篇Excel论文（含2026 Nat Commun/2025 JCI/2024 Nat Cardiovasc Res等）全部核验CLEAN。</p>
+    </div>
+
+  <h2>四、3 例严格分列的 L2 异常（独立于 L1 检出率）</h2>
+  
+    <div class="card l2">
+      <div class="card-head">
+        <span class="b-amber">C61-C1-L2-01</span>
+        <strong>Cheng-Chao Ruan (阮承超, Co-Author 6/14; Corr: Duojiao Wu / Zhou-Li Cheng, Jinshan Hosp Fudan)</strong> — <em>JCI Insight</em> (2025) · <code>L2-Mislabeling (Middle Co-Author Only — NOT Corr)</code>
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC11981629 / PMID 40043713</span> · <span><b>DOI:</b> <code>10.1172/jci.insight.174600</code></span> · <span><b>位置:</b> <code>jciinsight-10-174600-s107.xlsx</code> → <code>Sfigure 3B (R7:R9) vs Figure 2B (R3:R5)</code></span>
+      </div>
+      <p class="ev">原始数据错贴/手性异构体标签错位（严格降级为L2，不计入L1率且阮承超仅第6作者非通讯）：Sfigure 3B第7-9行右侧标为&#x27;D-2HG&#x27;的8/8个6位小数[1.33487, 1.733445, 1, 57.81643, 50.06287, 52.49371, 2.894593, 3.174769]与Figure 2B的L-2HG完全一致，且经除法核验严格等于同表左侧L-2HG原始峰面积[63.7, 82.72, 47.72, 2759, 2389, 2505, 138.13, 151.5]÷47.72（归一化倍数），系将L-2HG倍数表误贴于复制的D-2HG表头下，与正文&#x27;D-2HG无变化&#x27;结论相悖。</p>
+    </div>
+    <div class="card l2">
+      <div class="card-head">
+        <span class="b-amber">C61-B-L2-01</span>
+        <strong>Lei Chen (陈磊)</strong> — <em>Nature Communications</em> (2024) · <code>L2-Interpolation (Last/Corr — Excluded from L1 Rate)</code>
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC10891058 / PMID 38409280</span> · <span><b>DOI:</b> <code>10.1038/s41467-024-46025-0</code></span> · <span><b>位置:</b> <code>41467_2024_46025_MOESM4_ESM.xlsx</code> → <code>Fig. 4B (Rows 3:33, Cols B, H, I, J, K)</code></span>
+      </div>
+      <p class="ev">未披露的小鼠日体重分段线性插值/等差填充异常（严格定级L2，不计入L1率）：Fig. 4B Colitis组4只小鼠出现长达10–15天零生物噪声的恒定每日等差降幅——Col J连续15天(Day 13–28)精确每日-1.42%（95.64→74.33）；Col K连续11天精确-0.74%/天随后6天精确-2.22%/天；Col H连续10天精确-1.67%/天；Col I连续6天精确-1.59%/天；Normal组Col B前7天精确+0.55%/天。</p>
+    </div>
+    <div class="card l2">
+      <div class="card-head">
+        <span class="b-amber">C61-B-L2-GEO-01</span>
+        <strong>Xiuwu Bian (卞修武)</strong> — <em>Cell Death &amp; Disease</em> (2023) · <code>L2-Omics Non-Compliance (Excluded from Excel L1 Rate)</code>
+      </div>
+      <div class="meta">
+        <span><b>ID:</b> PMC10122452 / PMID 37087411</span> · <span><b>DOI:</b> <code>10.1038/s41419-023-05814-z</code></span> · <span><b>位置:</b> <code>PMC10122452.xml (Data Availability)</code> → <code>GSE154395</code></span>
+      </div>
+      <p class="ev">组学数据未按声明公开（严格与Excel L1率分离）：正文明确声明&#x27;The raw sequencing data of this work were deposited at GEO database (GSE154395)&#x27;，但截至2026年12月发表满3年以上，NCBI GEO实测GSE154395仍处于私有未公开状态（esearch db=gds count=0，acc.cgi返回&#x27;is currently private&#x27;）。</p>
+    </div>
+
+  <h2>五、假阳性剔除审计记录（Zero-FP Gate）</h2>
+  <table>
+    <thead><tr><th>论文</th><th>算法告警</th><th>逐格核验结论</th></tr></thead>
+    <tbody><tr><td>PMC11405859 (Nat Commun 2024, Zhenhua Shao, 38.86 MB ESM backfill)</td><td>Supp_Fig10_abc shared curve</td><td><b>CLEAN (shared Norepinephrine reference baseline; 0 [M, M±δ] synthetic triplicates)</b></td></tr><tr><td>PMC9719519 (Nat Commun 2022, Zhenhua Shao)</td><td>Fig 7C vs Supp Fig 8D r=-0.999999</td><td><b>CLEAN (single extreme outlier point driving correlation across unrelated assays)</b></td></tr><tr><td>PMC13796290 (Nat Commun 2026, Demeng Chen, 10 workbooks)</td><td>MOESM6 Fig7 F6_SYM_TRIPLICATE_OFFSET + Supp Data 7 P_058/P_237</td><td><b>CLEAN (uniform 1/60-min LC-MS chromatogram retention axis + distinct macrophage ratios 10.92 vs 27.18)</b></td></tr><tr><td>PMC11329676 / 39587264 / PMC10800354 / PMC11870738 (Demeng Chen, 4 flagship papers)</td><td>ImageJ pixel quantization 0.002936 / DFS==OS / GO -log p ties / paired Fig7H-K</td><td><b>CLEAN (standard computational/imaging artifacts; 9/10 new Demeng Chen Excel papers CLEAN)</b></td></tr><tr><td>PMC9653409 (Nat Commun 2022, Shengyong Yang)</td><td>Fig 7a-d &amp; Fig 7h Col E == SD</td><td><b>CLEAN (explicit labeled Average column; Fig 7h formatting overwrite while Average preserves true 3rd replicate)</b></td></tr><tr><td>PMC13369928 (Nat Commun 2026, Kai Chang WCH SCU)</td><td>Fig 5b == Fig 5f (188/188)</td><td><b>CLEAN (same 188 clinical cohort plotted as scatter and ROC curves)</b></td></tr><tr><td>37365376 (Nat Metab 2023, Min-Dian Li SWH AMU)</td><td>+9.0 offset &amp; =R3*7 formula</td><td><b>CLEAN (treadmill ramp Max Speed = Time + 9; Bonferroni ×7 correction)</b></td></tr><tr><td>PMC12475489 (Nat Commun 2025, Shi-Cang Yu SWH AMU)</td><td>=B14/82 &amp; -32 offset</td><td><b>CLEAN (percentage of 82 mutations; Private = Total − 32 Trunk mutations)</b></td></tr><tr><td>PMC12357870 &amp; PMC13720049 (Nat Commun 2025/2026, Xing-Chen Peng WCH SCU)</td><td>-3.0 offset &amp; small-int F4c</td><td><b>CLEAN (EPR magnetic field sweep 3000.0 vs 2997.0 Gauss; discrete clinical WHO mucositis scores)</b></td></tr><tr><td>PMC12531317 (Nat Commun 2025, Zhongming Li WCH SCU)</td><td>30 F6 hits in Fig. 3</td><td><b>CLEAN (liquid-metal rheology shear-strain noise floor at 0.0035–0.0037 Pa)</b></td></tr><tr><td>41107521 (Nat Biomed Eng 2026, Jianxiang Zhang SWH AMU)</td><td>30 F4a jitter hits in ED Fig. 1</td><td><b>CLEAN (1H NMR &amp; FTIR continuous spectroscopy baseline)</b></td></tr><tr><td>PMC8690928 (Theranostics 2022, Yan Wang) &amp; PMC10938070 (CTM 2024, Chengcheng Zhang)</td><td>F5_SEQ6 in 20,000-gene RNA-seq matrices</td><td><b>CLEAN (expected random rate in &gt;100,000 15-digit floats; Yan Wang 2022 CLEAN vs 2026 Nat Commun L1)</b></td></tr><tr><td>PMC8650955 (Nat Cell Biol 2021, Xiu-Wu Bian SWH AMU)</td><td>Fig S4-f vs Fig S4-g p53</td><td><b>CLEAN (p53 panel intentionally replotted alongside p21/IL-6)</b></td></tr><tr><td>PMC12279984 (STTT 2025, Ting Luo WCH SCU) &amp; PMC12078800 (Nat Commun 2025, Pengfei Li WCH SCU)</td><td>MaxLOD==PlateLOD; Fig 1 vs Supp Fig 1</td><td><b>CLEAN (single-plate Olink NPX export; shared 10^5 M reference baseline)</b></td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

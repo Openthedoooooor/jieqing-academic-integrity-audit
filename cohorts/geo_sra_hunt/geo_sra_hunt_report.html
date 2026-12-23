@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSFC 杰青/青A 生命与医学论文 GEO/SRA 测序与表达矩阵实战取证报告</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --text: #1c2434; --muted: #5b677d;
+    --border: #e2e8f0; --accent: #1d4ed8; --red: #dc2626; --amber: #d97706;
+    --green: #059669; --blue: #2563eb;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px 18px; line-height: 1.65; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(15,23,42,.15); }
+  .hero h1 { margin: 0 0 10px 0; font-size: 24px; letter-spacing: .3px; }
+  .hero .meta { font-size: 13px; opacity: .88; display: flex; flex-wrap: wrap; gap: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin: 4px 0; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .val-green { color: var(--green); } .val-red { color: var(--red); } .val-amber { color: var(--amber); } .val-blue { color: var(--blue); }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+  .section h2 { margin-top: 0; font-size: 18px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; }
+  tr:hover td { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-amber { background: #fef3c7; color: #b45309; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-green { background: #d1fae5; color: #047857; }
+  .badge-gray { background: #e2e8f0; color: #334155; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #0f172a; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .callout { background: #eff6ff; border-left: 4px solid var(--blue); padding: 14px 16px; border-radius: 6px; font-size: 14px; margin: 12px 0; }
+  .fp-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 15px; margin-bottom: 10px; font-size: 13px; }
+  .fp-card p { margin: 4px 0; }
+  .fp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>NSFC 生命科学部 &amp; 医学科学部杰青/青A 论文 GEO/SRA 原始测序与表达矩阵实战取证报告</h1>
+    <div class="meta">
+      <span>📅 审查日期：2026-12-15</span>
+      <span>🖥️ 计算节点：R2 服务器（sratoolkit 3.2.1 + sourmash 4.9.4）</span>
+      <span>🎯 基金范围：31525*–32525*（生命） &amp; 81925*–82525*（医学）</span>
+      <span>🛡️ R1 NGSCheckMate 升级：未触发（0 例超阈复制库）</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">严格杰青论文 / 组学登录号</div><div class="val val-blue">3,159 / 989</div><div class="sub">341 篇关联组学论文（469 GSE + 469 PRJNA 等）</div></div>
+    <div class="kpi"><div class="lbl">实时公开库元数据审查</div><div class="val val-blue">353</div><div class="sub">240 个 GEO GSE + 113 个未关联 BioProject/SRP</div></div>
+    <div class="kpi"><div class="lbl">深度取证 GEO 表达矩阵</div><div class="val val-blue">60 份</div><div class="sub">60 个独立 GSE（含 8 份 .xlsx 全 XML 扫描）</div></div>
+    <div class="kpi"><div class="lbl">抽样原始 SRA FASTQ</div><div class="val val-blue">50 Run</div><div class="sub">9 个杰青项目 · 250 万 reads · 961 对 sourmash 比对</div></div>
+    <div class="kpi"><div class="lbl">L1 实锤造假（矩阵/FASTQ）</div><div class="val val-green">0</div><div class="sub">0 RNG/均匀抖动克隆 · 0 复制/伪造 FASTQ</div></div>
+    <div class="kpi"><div class="lbl">L2 数据失信/超期封锁</div><div class="val val-red">9 个登录号</div><div class="sub">涉及 8 篇杰青论文（2 私有 + 3 404 + 4 空壳）</div></div>
+    <div class="kpi"><div class="lbl">L3 表格/命名缺陷</div><div class="val val-amber">6 份矩阵</div><div class="sub">5 份 Excel 日期损坏基因名 + 1 份误标 TPM</div></div>
+  </div>
+
+  <div class="section">
+    <h2>一、总体取证结论</h2>
+    <div class="callout">
+      <strong>核心结论（100% 实证、零虚报）：</strong>对 <strong>60 份</strong>真实下载的杰青 GEO 补充表达矩阵及 <strong>50 个</strong>原始 SRA 测序 Run（250 万条 reads）执行全套法医体检后，<strong>未发现 L1 级表达矩阵造假（<code>=RAND()</code> 公式、复制加箱型均匀抖动、跨条件列克隆）或原始 FASTQ 跨项目/跨条件伪造复用</strong>。与此同时，针对未入库 elink 论文的 PMC 全文定向穿透审查实锤发现了 <strong>9 起 L2 级数据可获得性严重违规（涉及 8 篇发表逾 6.9–26.4 个月的杰青论文：2 例 GEO 超期私有锁至 2027–2028 年、3 例 NCBI/ENA 全库 404 失联 BioProject、4 例注册多年但零实际测序数据的空壳 BioProject）</strong>，并在表达矩阵中发现 <strong>6 起 L3 级 Excel 日期基因名损坏与文件误标缺陷</strong>。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>二、L2 级实锤发现：超期私有封锁、404 失联与零数据空壳 BioProject（9 例 / 8 篇论文）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>违规类型</th><th>登录号</th><th>杰青批准号</th><th>末位作者</th><th>期刊 / 发表时间</th><th>PMID / DOI</th><th>多库交叉取证证据</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>1</td>
+          <td><span class="badge badge-red">GEO 超期私有封锁</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256427" target="_blank"><strong>GSE256427</strong></a></td>
+          <td><code>32025031</code><br><small>生命科学部</small></td>
+          <td>Shuai Zhang</td>
+          <td><em>Plant Physiol</em><br><small>2024-Dec-23（已逾 <strong>23.7</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/39331521/" target="_blank">PMID 39331521</a><br><small><a href="https://doi.org/10.1093/plphys/kiae517" target="_blank">10.1093/plphys/kiae517</a></small></td>
+          <td>论文已于 2024-Dec-23 正式发表（距 2026-12-15 已逾 23.7 个月），且 PubMed 官方 DataBankList 明确登记 GSE256427；实时查询 NCBI GEO 官方 SOFT 接口显示该数据集仍处于 PRIVATE（私有封锁）状态，预定解禁日期被推迟至 Feb 17, 2028。</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="badge badge-red">GEO 超期私有封锁</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236190" target="_blank"><strong>GSE236190</strong></a></td>
+          <td><code>31525024</code><br><small>生命科学部</small></td>
+          <td>Qinghui Ai</td>
+          <td><em>FASEB J</em><br><small>2024-Nov-30（已逾 <strong>24.5</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/39570029/" target="_blank">PMID 39570029</a><br><small><a href="https://doi.org/10.1096/fj.202401279RR" target="_blank">10.1096/fj.202401279RR</a></small></td>
+          <td>论文已于 2024-Nov-30 正式发表（距 2026-12-15 已逾 24.5 个月），且 PubMed 官方 DataBankList 明确登记 GSE236190；实时查询 NCBI GEO 官方 SOFT 接口显示该数据集仍处于 PRIVATE（私有封锁）状态，预定解禁日期被推迟至 May 15, 2027。</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><span class="badge badge-red">BioProject 全库 404/未公开</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1193680" target="_blank"><strong>PRJNA1193680</strong></a></td>
+          <td><code>32125034</code><br><small>生命科学部</small></td>
+          <td>Aide Wang</td>
+          <td><em>Plant Physiol</em><br><small>2024-Dec-23（已逾 <strong>23.7</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/39607735/" target="_blank">PMID 39607735</a><br><small><a href="https://doi.org/10.1093/plphys/kiae635" target="_blank">10.1093/plphys/kiae635</a></small></td>
+          <td>论文发表于 2024-Dec-23（距今 23.7 个月），在 pubmed_databank:BioProject 明确宣称原始测序数据存储于 PRJNA1193680；经 R2 实时交叉核验 NCBI BioProject/SRA/BioSample/Assembly/Nucleotide/GDS 六库全返回 0 条记录，且 ENA 官方 API 返回 HTTP 404（从未公开或登录号错误/失效）。</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><span class="badge badge-red">BioProject 全库 404/未公开</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1231219" target="_blank"><strong>PRJNA1231219</strong></a></td>
+          <td><code>82125023</code><br><small>医学科学部</small></td>
+          <td>Hui Xie</td>
+          <td><em>Bone Res</em><br><small>2026-May-20（已逾 <strong>6.9</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/42161908/" target="_blank">PMID 42161908</a><br><small><a href="https://doi.org/10.1038/s41413-026-00541-5" target="_blank">10.1038/s41413-026-00541-5</a></small></td>
+          <td>论文发表于 2026-May-20（距今 6.9 个月），在 pubmed_databank:BioProject 明确宣称原始测序数据存储于 PRJNA1231219；经 R2 实时交叉核验 NCBI BioProject/SRA/BioSample/Assembly/Nucleotide/GDS 六库全返回 0 条记录，且 ENA 官方 API 返回 HTTP 404（从未公开或登录号错误/失效）。</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><span class="badge badge-amber">BioProject 零数据空壳</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1019695" target="_blank"><strong>PRJNA1019695</strong></a></td>
+          <td><code>32325045</code><br><small>生命科学部</small></td>
+          <td>Qingmei Guan</td>
+          <td><em>Adv Sci (Weinh)</em><br><small>2025-Jul-25（已逾 <strong>16.7</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/40278790/" target="_blank">PMID 40278790</a><br><small><a href="https://doi.org/10.1002/advs.202504405" target="_blank">10.1002/advs.202504405</a></small></td>
+          <td>论文发表于 2025-Jul-25（距今 16.7 个月），在正文 Data Availability 明确登记 PRJNA1019695；NCBI BioProject 存在空壳元数据（标题：&quot;Malus domestica cultivar:GL-3 Transcriptome or Gene expression&quot;，数据类型：Transcriptome or Gene expression，注册日期：2023/09/21 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><span class="badge badge-amber">BioProject 零数据空壳</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1019696" target="_blank"><strong>PRJNA1019696</strong></a></td>
+          <td><code>32325045</code><br><small>生命科学部</small></td>
+          <td>Qingmei Guan</td>
+          <td><em>Adv Sci (Weinh)</em><br><small>2025-Jul-25（已逾 <strong>16.7</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/40278790/" target="_blank">PMID 40278790</a><br><small><a href="https://doi.org/10.1002/advs.202504405" target="_blank">10.1002/advs.202504405</a></small></td>
+          <td>论文发表于 2025-Jul-25（距今 16.7 个月），在正文 Data Availability 明确登记 PRJNA1019696；NCBI BioProject 存在空壳元数据（标题：&quot;MdDSK2 MdMTA MeRIP&quot;，数据类型：Other，注册日期：2023/09/21 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><span class="badge badge-amber">BioProject 零数据空壳</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA827447" target="_blank"><strong>PRJNA827447</strong></a></td>
+          <td><code>32225042</code><br><small>生命科学部</small></td>
+          <td>Jun-Bo Luan</td>
+          <td><em>Proc Natl Acad Sci U S A</em><br><small>2025-Jun-17（已逾 <strong>17.9</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/40504144/" target="_blank">PMID 40504144</a><br><small><a href="https://doi.org/10.1073/pnas.2427053122" target="_blank">10.1073/pnas.2427053122</a></small></td>
+          <td>论文发表于 2025-Jun-17（距今 17.9 个月），在正文 Data Availability 明确登记 PRJNA827447；NCBI BioProject 存在空壳元数据（标题：&quot;Role of small RNAs in whitefly-Hamiltonella  interactions&quot;，数据类型：Raw sequence reads，注册日期：2022/04/16 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0（同文配对的 mRNA BioProject PRJNA827505 已有 6 个公开 SRA Run，而 piRNA 项目 PRJNA827447 始终为空壳）。</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><span class="badge badge-red">BioProject 全库 404/未公开</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1232059" target="_blank"><strong>PRJNA1232059</strong></a></td>
+          <td><code>32325025</code><br><small>生命科学部</small></td>
+          <td>Haitao Wu</td>
+          <td><em>Adv Sci (Weinh)</em><br><small>2025-Aug-31（已逾 <strong>15.5</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/40448601/" target="_blank">PMID 40448601</a><br><small><a href="https://doi.org/10.1002/advs.202504200" target="_blank">10.1002/advs.202504200</a></small></td>
+          <td>论文发表于 2025-Aug-31（距今 15.5 个月），在 pmc_data_availability 明确宣称原始测序数据存储于 PRJNA1232059；经 R2 实时交叉核验 NCBI BioProject/SRA/BioSample/Assembly/Nucleotide/GDS 六库全返回 0 条记录，且 ENA 官方 API 返回 HTTP 404（从未公开或登录号错误/失效）。</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><span class="badge badge-amber">BioProject 零数据空壳</span></td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA824204" target="_blank"><strong>PRJNA824204</strong></a></td>
+          <td><code>32225049</code><br><small>生命科学部</small></td>
+          <td>Peng Xu</td>
+          <td><em>BMC Genomics</em><br><small>2024-Oct-02（已逾 <strong>26.4</strong> 个月）</small></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/39358679/" target="_blank">PMID 39358679</a><br><small><a href="https://doi.org/10.1186/s12864-024-10838-6" target="_blank">10.1186/s12864-024-10838-6</a></small></td>
+          <td>论文发表于 2024-Oct-02（距今 26.4 个月），在正文 Data Availability 明确登记 PRJNA824204；NCBI BioProject 存在空壳元数据（标题：&quot;Bulk transcriptomes of common carp during embryogenesis and under thermal stress&quot;，数据类型：Raw sequence reads，注册日期：2022/04/06 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0（同文配对的 PRJNA823855 仅有 1 个公开 SRA Run，而注册为鲤鱼转录组的 PRJNA824204 始终为空壳）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>三、Wave-1：60 份真实 GEO 表达矩阵体检与 L3 缺陷清单（6 例）</h2>
+    <p>全部 60 份矩阵覆盖 60 个独立杰青 GSE（连续 FPKM/TPM <code>33</code> 份、原始整数计数 <code>24</code> 份、Log/Z-score <code>3</code> 份；其中 8 份 <code>.xlsx</code> 经 XML 公式全检含 <strong>0 个 RNG/硬编码偏移公式</strong>）。人工复核后确认 0 例 L1 克隆与 6 例 L3 数据处理规范缺陷：</p>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>GSE</th><th>补充文件名</th><th>L3 缺陷类型</th><th>杰青号 / 末位作者</th><th>期刊 / PMID</th><th>实证详情</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>1</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241079" target="_blank"><strong>GSE241079</strong></a></td>
+          <td><code>GSE241079_FPKM_anno.txt.gz</code></td>
+          <td><span class="badge badge-blue">Excel 日期基因损坏 (24 个)</span></td>
+          <td><code>82225005</code> / Junjie Xiao</td>
+          <td><em>EMBO Rep</em> (2026)<br><a href="https://pubmed.ncbi.nlm.nih.gov/41526719/" target="_blank">PMID 41526719</a></td>
+          <td>GEO 补充表达矩阵 GSE241079_FPKM_anno.txt.gz（16716 基因 × 12 样本）检出 24 个被 Microsoft Excel 自动转换为日期格式的基因名（如 1-Mar, 2-Mar, 11-Mar, 3-Mar, 5-Mar, 6-Mar，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244429" target="_blank"><strong>GSE244429</strong></a></td>
+          <td><code>GSE244429_BMP910_EC_count.txt.gz</code></td>
+          <td><span class="badge badge-blue">Excel 日期基因损坏 (27 个)</span></td>
+          <td><code>82225009</code> / Li Tang</td>
+          <td><em>Elife</em> (2024)<br><a href="https://pubmed.ncbi.nlm.nih.gov/39453386/" target="_blank">PMID 39453386</a></td>
+          <td>GEO 补充表达矩阵 GSE244429_BMP910_EC_count.txt.gz（48820 基因 × 6 样本）检出 27 个被 Microsoft Excel 自动转换为日期格式的基因名（如 2-Sep, 2-Mar, 10-Sep, 9-Mar, 8-Sep, 4-Sep，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262508" target="_blank"><strong>GSE262508</strong></a></td>
+          <td><code>GSE262508_TPM.csv.gz</code></td>
+          <td><span class="badge badge-blue">Excel 日期基因损坏 (26 个)</span></td>
+          <td><code>31925009</code> / Hongjie Yao</td>
+          <td><em>Cell Prolif</em> (2025)<br><a href="https://pubmed.ncbi.nlm.nih.gov/39682078/" target="_blank">PMID 39682078</a></td>
+          <td>GEO 补充表达矩阵 GSE262508_TPM.csv.gz（24597 基因 × 9 样本）检出 26 个被 Microsoft Excel 自动转换为日期格式的基因名（如 1-Mar, 2-Mar, 10-Mar, 11-Mar, 3-Mar, 4-Mar，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263864" target="_blank"><strong>GSE263864</strong></a></td>
+          <td><code>GSE263864_raw-counts.txt.gz</code></td>
+          <td><span class="badge badge-blue">Raw-Count 命名误标 (实为 TPM)</span></td>
+          <td><code>82125014</code> / Shidou Zhao</td>
+          <td><em>Cell Commun Signal</em> (2025)<br><a href="https://pubmed.ncbi.nlm.nih.gov/40122822/" target="_blank">PMID 40122822</a></td>
+          <td>文件名为 GSE263864_raw-counts.txt.gz（宣称 raw-counts），但实际 98.33% 非零值为小数；人工核查表头确认其真实列为 [&#x27;Aged TPM&#x27;, &#x27;Aged_sec TPM&#x27;, &#x27;Young TPM&#x27;, &#x27;A/Y&#x27;, &#x27;AS/A&#x27;]（实为 TPM 标准化表达值及比值），属良性文件命名误标（非计数造假），但缺少原始整数计数矩阵。</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271163" target="_blank"><strong>GSE271163</strong></a></td>
+          <td><code>GSE271163_normalized_read_count.csv.gz</code></td>
+          <td><span class="badge badge-blue">Excel 日期基因损坏 (26 个)</span></td>
+          <td><code>32225012</code> / Wu Guangming</td>
+          <td><em>FEBS Open Bio</em> (2025)<br><a href="https://pubmed.ncbi.nlm.nih.gov/39737574/" target="_blank">PMID 39737574</a></td>
+          <td>GEO 补充表达矩阵 GSE271163_normalized_read_count.csv.gz（56424 基因 × 21 样本）检出 26 个被 Microsoft Excel 自动转换为日期格式的基因名（如 1-Mar, 2-Mar, 10-Mar, 11-Mar, 3-Mar, 4-Mar，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE260684" target="_blank"><strong>GSE260684</strong></a></td>
+          <td><code>GSE260684_CON_DFO_FAC.txt.gz</code></td>
+          <td><span class="badge badge-blue">Excel 日期基因损坏 (23 个)</span></td>
+          <td><code>82225001</code> / Songmin Ying</td>
+          <td><em>Adv Healthc Mater</em> (2025)<br><a href="https://pubmed.ncbi.nlm.nih.gov/39853900/" target="_blank">PMID 39853900</a></td>
+          <td>GEO 补充表达矩阵 GSE260684_CON_DFO_FAC.txt.gz（16645 基因 × 27 样本）检出 23 个被 Microsoft Excel 自动转换为日期格式的基因名（如 8-Sep, 9-Mar, 9-Sep, 6-Sep, 2-Mar, 1-Sep，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护；且其 GEO 样本元数据 GSM8122362–8122364 存在 Excel 拖拽递增填充失误（treatment 字段被误填为 IL33 → IL34 → IL35）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>四、Wave-2：SRA 原始 FASTQ 抽样与 <code>sourmash (k=31, scaled=1000)</code> 全量指纹审计</h2>
+    <p>共抽检 <strong>9 个杰青 BioProject / 50 个 SRR Run</strong>（各 50,000 reads = 250 万条 reads），主队列 946 对 + 定向复核 15 对 = <strong>961 对全两两比对</strong>：最高 <code>sourmash Max Containment = 0.30097</code>（严格 &lt; 0.50），重复 Read ID 对数 = <strong>0</strong>，跨项目流通池冲突 = <strong>0</strong>，合成 RNG/平坦 Phred FASTQ = <strong>0</strong>。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>BioProject</th><th>关联论文 / 杰青号</th><th>物种 / 策略</th><th>抽样/总 Run</th><th>测序仪:运行:流通池:Lane 指纹</th><th>最高 sourmash 包含度</th><th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>1</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1006367" target="_blank"><strong>PRJNA1006367</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/41526719/" target="_blank">PMID 41526719</a><br><code>82225005</code></td>
+          <td>Mus musculus<br><small>RNA-Seq</small></td>
+          <td><strong>6</strong> / 12</td>
+          <td><code>A00456:480:HJ2TLDSXY:2 (+1)</code></td>
+          <td>0.2840</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1023030" target="_blank"><strong>PRJNA1023030</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/43114432/" target="_blank">PMID 43114432</a><br><code>82225007</code></td>
+          <td>Homo sapiens<br><small>RNA-Seq</small></td>
+          <td><strong>6</strong> / 9</td>
+          <td><code>A00265:984:HLHNTDSX3:4</code></td>
+          <td>0.2703</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1050310" target="_blank"><strong>PRJNA1050310</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/41526719/" target="_blank">PMID 41526719</a><br><code>82225005</code></td>
+          <td>Mus musculus<br><small>RNA-Seq</small></td>
+          <td><strong>6</strong> / 16</td>
+          <td><code>A00582:415:HJWWMDSXY:3</code></td>
+          <td>0.2840</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1072960" target="_blank"><strong>PRJNA1072960</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/41832971/" target="_blank">PMID 41832971</a><br><code>32425022</code></td>
+          <td>Mus musculus<br><small>ATAC-seq, Hi-C, OTHER, RNA-Seq</small></td>
+          <td><strong>6</strong> / 21</td>
+          <td><code>A01403:153:HFTJMDSX5:3 (+3)</code></td>
+          <td>&lt; 0.05</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1074098" target="_blank"><strong>PRJNA1074098</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/42191895/" target="_blank">PMID 42191895</a><br><code>82025002</code></td>
+          <td>Mus musculus<br><small>RNA-Seq</small></td>
+          <td><strong>6</strong> / 15</td>
+          <td><code>A00459:24:H7KWJDSXX:1 (+4)</code></td>
+          <td>&lt; 0.05</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1078318" target="_blank"><strong>PRJNA1078318</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/41728947/" target="_blank">PMID 41728947</a><br><code>32225011</code></td>
+          <td>Homo sapiens<br><small>RIP-Seq</small></td>
+          <td><strong>4</strong> / 4</td>
+          <td><code>E00513:221:HFK7MCCX2:4</code></td>
+          <td>&lt; 0.05</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1078324" target="_blank"><strong>PRJNA1078324</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/41728947/" target="_blank">PMID 41728947</a><br><code>32225011</code></td>
+          <td>Homo sapiens<br><small>RNA-Seq</small></td>
+          <td><strong>6</strong> / 18</td>
+          <td><code>E00511:502:HHGTVCCX2:1 (+1)</code></td>
+          <td>0.3010</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1078325" target="_blank"><strong>PRJNA1078325</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/41728947/" target="_blank">PMID 41728947</a><br><code>32225011</code></td>
+          <td>Homo sapiens<br><small>RNA-Seq</small></td>
+          <td><strong>4</strong> / 6</td>
+          <td><code>E00513:298:HHFKVCCX2:5</code></td>
+          <td>0.2834</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1381679" target="_blank"><strong>PRJNA1381679</strong></a></td>
+          <td><a href="https://pubmed.ncbi.nlm.nih.gov/42107071/" target="_blank">PMID 42107071</a><br><code>82325003</code></td>
+          <td>Mus musculus<br><small>RNA-Seq</small></td>
+          <td><strong>6</strong> / 6</td>
+          <td><code>A00808:1129:HKKVCDSX5:1 (+1)</code></td>
+          <td>0.2041</td>
+          <td><span class="badge badge-green">真实通过</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>五、零误报纪律：深度复核排除的良性假阳性透明记录</h2>
+    
+        <div class="fp-card">
+          <div class="fp-head"><strong>GSE313852 / PRJNA1381679 (PMID 42107071, Adv Sci 2026, Grant 82325003)</strong> <span class="badge badge-gray">CLEARED_BENIGN（DESeq2 rlog 正常收缩效应，原始测序数据完全真实独立）</span></div>
+          <p><strong>初筛触发：</strong>NEAR_DUP_COLS(6)：WT-1/2/3 与 KO-1/2/3 组内两两 r = 0.999958–0.999967</p>
+          <p><strong>复核依据：</strong>1) 矩阵深度体检：min=-1.968、max=18.06、28,965 个全零基因完全一致，且差值分布具强重尾（kurtosis=4.65–457.3，绝非均匀抖动 -1.2），低表达 Q1 方差（0.004）远小于高表达 Q3/Q4（0.068），符合 GEO 元数据声明的 DESeq2 (v1.28.1) rlog() 正则化对数收缩物理特征；2) 原始 SRA 实证：进一步抽样测序库 PRJNA1381679 全部 6 个 Run（SRR36462330–SRR36462335，各 5 万条 reads），均为真实 NovaSeq A00808 下机数据，存在正常 3&#x27; 端 Phred 衰减（3.55–4.25），6 样本两两 sourmash 最大包含度仅 0.2041，共享 Read ID 为 0。</p>
+        </div>
+        <div class="fp-card">
+          <div class="fp-head"><strong>GSE301343 (PMID 41738493) &amp; GSE260684 (PMID 39853900)</strong> <span class="badge badge-gray">CLEARED_BENIGN（同一样本不同标准化口径并列展示，跨样本完全正常）</span></div>
+          <p><strong>初筛触发：</strong>同矩阵内列对 r = 1.000000（EXACT/NEAR_DUP_COLS）</p>
+          <p><strong>复核依据：</strong>逐列核对表头：`GSE301343` 中完全一致列为 `st_gene_id` 与 `gene_id`（均为 Entrez Gene ID），高相关列为同一样本的 `fpkm_*` vs `tpm_*` 与 `read_count_*` vs `norm_read_count_*`；`GSE260684` 为同一样本 `fpkm_FAC6A` vs `tpm_FAC6A`。</p>
+        </div>
+        <div class="fp-card">
+          <div class="fp-head"><strong>GSE193282 (PMID 39438470), GSE249865 (PMID 39915446), GSE308694 (PMID 41974704)</strong> <span class="badge badge-gray">CLEARED_BENIGN（基因组起止坐标自然共线性，非样本表达列）</span></div>
+          <p><strong>初筛触发：</strong>初筛列对 r = 0.999997–0.999999</p>
+          <p><strong>复核依据：</strong>核查表头为基因组坐标注释列 `gene_start`/`gene_end`（或 `start_position`/`end_position`），升级列过滤器剔除注释列后全部清零。</p>
+        </div>
+        <div class="fp-card">
+          <div class="fp-head"><strong>GSE281154 (PMID 41484221, GSE281154_CD8+_T_cells_Gene_expr_with_pval.xlsx)</strong> <span class="badge badge-gray">CLEARED_BENIGN（正常火山图 -log10(p) 公式）</span></div>
+          <p><strong>初筛触发：</strong>XLSX 检出 252 个残留 Excel 公式单元格</p>
+          <p><strong>复核依据：</strong>逐条解析 `xl/worksheets/sheet1.xml` `&lt;f&gt;` 标签，全部 252 个公式均为火山图绘图转换 `-LOG10(I2)` 等标准对数公式，含 0 个 `RAND`/`RANDBETWEEN` 或硬编码偏移。</p>
+        </div>
+        <div class="fp-card">
+          <div class="fp-head"><strong>PRJNA1006367 (SRR25667423) vs PRJNA1050310 (SRR27154011)</strong> <span class="badge badge-gray">CLEARED_BENIGN（同物种同心肌组织高丰度线粒体/管家转录本自然重合）</span></div>
+          <p><strong>初筛触发：</strong>跨项目 50k reads 抽样共享 3,789 条 150bp 完全一致序列（占比 10.6%）</p>
+          <p><strong>复核依据：</strong>核查两项目样本组织与原始序列：两者均为小鼠心肌组织（IRI 心肌缺血与衰老心肌）NovaSeq 6000 150bp RNA-seq，分属不同流通池（HHVLCDSXY vs HJWWMDSXY），共享 Read ID 为 0，sourmash 最大包含度仅 0.2228；高频共享序列为小鼠高丰度线粒体 rRNA/mRNA 固定酶切起始片段，属同组织高表达转录本自然重合。</p>
+        </div>
+        <div class="fp-card">
+          <div class="fp-head"><strong>PRJNA1095168 (PMID 39095478), PRJNA786258 (PMID 39806170), SRP39858539 等及 9 个基因组组装 BioProject</strong> <span class="badge badge-gray">CLEARED_BENIGN（多库交叉验证排除假阳性）</span></div>
+          <p><strong>初筛触发：</strong>Stage 4c 单库检索初筛为 0 Run</p>
+          <p><strong>复核依据：</strong>经 Stage 4d/4e 多库核查：`PRJNA1095168` 通过 `elink bioproject_sra` 确有 40 个 SRA Run；`PRJNA786258` 在 ENA XML 公开（HTTP 200）；`SRP39858539` 等 4 例为 PMC JATS XML 表格单元格无空格拼接伪影（实为 6 位有效号 `SRP398585` + 表格数字 `39`）；另有 9 个 `PRJNA`/`PRJEB` 为 GenBank 全基因组组装/核酸库项目（`Assembly`/`Nucleotide` 有公开数据，而非 SRA 项目）。</p>
+        </div>
+  </div>
+
+  <footer>
+    NSFC Jieqing GEO/SRA Live Forensics Hunt (Agent 12) · Generated 2026-12-15 · All numbers verified directly on R2 raw data &amp; live NCBI/ENA APIs
+  </footer>
+</div>
+</body>
+</html>

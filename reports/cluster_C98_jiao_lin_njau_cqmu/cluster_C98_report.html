@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster C98 法医学审查报告 — 焦雨铃/林水宾/张晓/陈明远 + NJAU &amp; CQMU 双三环基线</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --red:#ef4444; --amber:#f59e0b; --green:#22c55e; --blue:#38bdf8; --purple:#a855f7; }
+  body { margin:0; padding:28px; background:var(--bg); color:var(--text); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.6; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 8px; color:#f8fafc; }
+  h2 { font-size:19px; margin:30px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); color:var(--blue); }
+  .subtitle { color:var(--muted); font-size:13.5px; margin-bottom:22px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi .k { font-size:12px; color:var(--muted); text-transform:uppercase; }
+  .kpi .v { font-size:26px; font-weight:700; margin:4px 0; color:#f8fafc; }
+  .kpi .s { font-size:12px; color:var(--muted); }
+  .kpi.danger .v { color:#f87171; }
+  .kpi.good .v { color:#4ade80; }
+  .kpi.amber .v { color:#fbbf24; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:20px; font-size:13px; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0b1220; color:#cbd5e1; font-weight:600; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  tr.sig { background:rgba(239,68,68,0.08); }
+  .sub { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .muted { color:var(--muted); font-size:11.5px; }
+  code { background:#0b1220; color:#7dd3fc; padding:1px 5px; border-radius:4px; font-size:12px; font-family:Consolas,monospace; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
+  .b-l1 { background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.5); }
+  .b-l2 { background:rgba(245,158,11,0.2); color:#fcd34d; border:1px solid rgba(245,158,11,0.5); }
+  .b-iclac { background:rgba(168,85,247,0.2); color:#d8b4fe; border:1px solid rgba(168,85,247,0.5); }
+  .b-clean { background:rgba(34,197,94,0.18); color:#86efac; border:1px solid rgba(34,197,94,0.4); }
+  .b-warn { background:rgba(239,68,68,0.12); color:#fecaca; border:1px solid rgba(239,68,68,0.35); margin-left:auto; }
+  .hit-card { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--red); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+  .hit-hdr { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .hit-title { font-weight:700; font-size:15px; color:#f8fafc; }
+  .hit-meta { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .hit-body { font-size:13.5px; color:#e2e8f0; }
+  .matrix-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:980px) { .matrix-grid { grid-template-columns:1fr; } }
+  .callout { background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:13px 16px; margin-bottom:18px; font-size:13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>集群 C98 深度法医学审查报告</h1>
+  <div class="subtitle">C67 四位旗舰 L1 通讯作者全生涯一环扩围（北大焦雨铃* / 中山一院林水宾* / 中肿张晓* &amp; 陈明远*）＋ 南京农业大学（NJAU）与重庆医科大学（CQMU）双独立三环基线 ｜ UTC `2026-12-16T01:04:03Z` ｜ 零重叠核验 PASS（排除 95 个前期集群 67,494 DOI / 138,801 PMID）</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k">全新候选 / Excel 实审</div><div class="v">240 / 51</div><div class="s">243 个工作簿 · 100 篇 OA XML · 189 付费墙</div></div>
+    <div class="kpi danger"><div class="k">新实锤未撤稿 L1（Excel）</div><div class="v">7</div><div class="s">7/7 零编辑部关注 · 7/7 原始 XML &lt;f&gt;=0</div></div>
+    <div class="kpi amber"><div class="k">新实锤未撤稿 L2</div><div class="v">10</div><div class="s">2 篇 Excel 复制 + 8 篇 ICLAC v14 Table 1</div></div>
+    <div class="kpi good"><div class="k">全集群 Excel L1-清白率</div><div class="v">86.27%</div><div class="s">44/51 篇未见 L1 造假 · 0% 假阳性</div></div>
+    <div class="kpi danger"><div class="k">NJAU 独立三环基线</div><div class="v">15.00%</div><div class="s">3/20 L1 (95% CI 5.24%–36.04%) · 20 独立 PI</div></div>
+    <div class="kpi danger"><div class="k">CQMU 独立三环基线</div><div class="v">15.00%</div><div class="s">3/20 L1 · 宏观撤稿 0.5641% (NJAU 的 4.67 倍)</div></div>
+  </div>
+
+  <div class="callout">
+    <b>核弹级双焦点突破：</b>
+    (1) <b>北大生科院杰青 焦雨铃*</b> 在 <i>Nature Plants</i> 2022（<code>PMID 35851621</code>）复现与 C67 <i>Nature Plants</i> 2026 完全相同的逐行复制微调（Copy-Jitter）指纹，北大时期 <code>2/2 = 100.0%</code> L1（对比北大生科院其余 34 位 PI <code>0/34</code>，<code>P = 0.0016</code>；其早期中科院遗传发育所时期 <code>0/2</code> 清白）；
+    (2) <b>CQMU 第一附属医院 Jing Wu* / Peng Zheng*</b> 的 <i>Communications Biology</i> 2025（<code>PMID 40057654</code>）经与作者本人上传至 NCBI GEO 的原始 16S rRNA 计数表（<code>GSE289698</code>）逐格交叉复算，以 <b>IEEE-754 机器误差（max_err ≤ 5.11 × 10⁻¹⁵，192/192 格）</b> 实锤证明小鼠 C11 的 14/16 个 ASV 计数被强行覆写为小鼠 C12（保留 C11 在 ASV92/ASV3 的低值），直接令 <code>ASV111</code> 从不显著（<code>P = 0.06508</code>）翻转为显著（<code>P = 0.00492</code>）。
+  </div>
+
+  <h2>一、五大模块（Per-Hub）完整统计与清白分母</h2>
+  <table>
+    <thead><tr><th>模块 ID 与范围</th><th>层级</th><th class="num">候选</th><th class="num">Excel 实审</th><th class="num">工作簿</th><th class="num">OA XML</th><th class="num">Excel L1</th><th class="num">L2 (Excel/ICLAC)</th><th class="num">Excel L1 率 (95% CI)</th><th class="num">Excel L1-清白率</th></tr></thead>
+    <tbody>
+      <tr>
+      <td><code>C98-A1_YulingJiao</code><div class='sub'>北京大学生命科学学院/原中科院遗传发育所国家杰青焦雨铃*全生涯核查 (2016–2026，排除C67 Nat Plants 2026 41813825)</div></td>
+      <td>Ring-1 Escalation</td>
+      <td class='num'>55</td>
+      <td class='num'>3 <span class='muted'>(2 PI)</span></td>
+      <td class='num'>34</td>
+      <td class='num'>18</td>
+      <td class='num'><span class='badge b-l1'>1</span></td>
+      <td class='num'>0 / 0</td>
+      <td class='num'><strong>33.33% (6.15%–79.23%)</strong></td>
+      <td class='num'>2/3 (66.67%)</td>
+    </tr><tr>
+      <td><code>C98-A2_ShuibinLin</code><div class='sub'>中山一院/中肿SKL国家杰青林水宾*全生涯核查 (2016–2026，排除C67 Nat Cancer 2026 42457944与2023撤稿通告37973993)</div></td>
+      <td>Ring-1 Escalation</td>
+      <td class='num'>37</td>
+      <td class='num'>3 <span class='muted'>(2 PI)</span></td>
+      <td class='num'>3</td>
+      <td class='num'>23</td>
+      <td class='num'><span class='badge b-clean'>0</span></td>
+      <td class='num'>0 / 0</td>
+      <td class='num'><strong>0.00% (0.00%–56.15%)</strong></td>
+      <td class='num'>3/3 (100.00%)</td>
+    </tr><tr>
+      <td><code>C98-A3_XiaoZhang_MYChen</code><div class='sub'>中山大学肿瘤防治中心张晓*与陈明远*全生涯核查 (2016–2026，严格消歧排除同名37633889与C67种子)</div></td>
+      <td>Ring-1 Escalation</td>
+      <td class='num'>69</td>
+      <td class='num'>5 <span class='muted'>(3 PI)</span></td>
+      <td class='num'>22</td>
+      <td class='num'>29</td>
+      <td class='num'><span class='badge b-clean'>0</span></td>
+      <td class='num'>1 / 8</td>
+      <td class='num'><strong>0.00% (0.00%–43.45%)</strong></td>
+      <td class='num'>5/5 (100.00%)</td>
+    </tr><tr>
+      <td><code>C98-B1_NJAU_Ring3_Baseline</code><div class='sub'>南京农业大学 (NJAU) 独立三环基线 (2021–2026，20位独立通讯作者，每通讯=1篇，100%隶属NJAU)</div></td>
+      <td>Ring-3 Baseline</td>
+      <td class='num'>34</td>
+      <td class='num'>20 <span class='muted'>(20 PI)</span></td>
+      <td class='num'>105</td>
+      <td class='num'>7</td>
+      <td class='num'><span class='badge b-l1'>3</span></td>
+      <td class='num'>1 / 0</td>
+      <td class='num'><strong>15.00% (5.24%–36.04%)</strong></td>
+      <td class='num'>17/20 (85.00%)</td>
+    </tr><tr>
+      <td><code>C98-B2_CQMU_Ring3_Baseline</code><div class='sub'>重庆医科大学及附属医院 (CQMU) 独立三环基线 (2021–2026，19位独立通讯作者，每通讯≤2篇，100%隶属CQMU)</div></td>
+      <td>Ring-3 Baseline</td>
+      <td class='num'>45</td>
+      <td class='num'>20 <span class='muted'>(19 PI)</span></td>
+      <td class='num'>79</td>
+      <td class='num'>23</td>
+      <td class='num'><span class='badge b-l1'>3</span></td>
+      <td class='num'>0 / 0</td>
+      <td class='num'><strong>15.00% (5.24%–36.04%)</strong></td>
+      <td class='num'>17/20 (85.00%)</td>
+    </tr>
+      <tr style="font-weight:700;background:#0b1220;">
+        <td>Cluster C98 全集群合计</td><td>全集群</td><td class="num">240</td><td class="num">51</td><td class="num">243</td><td class="num">100</td>
+        <td class="num"><span class="badge b-l1">7</span></td><td class="num">2 / 8</td>
+        <td class="num">13.73% (6.81%–25.72%)</td>
+        <td class="num">44/51 (86.27%)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>二、全国农学四大支柱矩阵 &amp; 重庆/西南临床对照矩阵</h2>
+  <div class="matrix-grid">
+    <div>
+      <table>
+        <thead><tr><th>全国农学四大支柱（独立基线）</th><th class="num">L1 / N</th><th class="num">L1 检出率</th><th class="num">95% Wilson CI</th></tr></thead>
+        <tbody>
+          <tr><td>中国农业大学 CAU 北京（C74）</td><td class="num">3 / 15</td><td class="num"><b>20.00%</b></td><td class="num">7.05%–45.19%</td></tr>
+          <tr class="sig"><td><b>南京农业大学 NJAU 南京（C98-B1）</b></td><td class="num"><b>3 / 20</b></td><td class="num"><b>15.00%</b></td><td class="num"><b>5.24%–36.04%</b></td></tr>
+          <tr><td>华中农业大学 HZAU 武汉（C93-B1）</td><td class="num">2 / 20</td><td class="num"><b>10.00%</b></td><td class="num">2.79%–30.10%</td></tr>
+          <tr><td>中国农业科学院 CAAS 北京（C74）</td><td class="num">0 / 15</td><td class="num"><span class="badge b-clean">0.00%</span></td><td class="num">0.00%–20.39%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>重庆同城及西南临床 vs 清白基础院校</th><th class="num">L1 / N</th><th class="num">L1 检出率</th><th class="num">95% Wilson CI</th></tr></thead>
+        <tbody>
+          <tr class="sig"><td><b>重庆医科大学及附属医院 CQMU（C98-B2）</b></td><td class="num"><b>3 / 20</b></td><td class="num"><b>15.00%</b></td><td class="num"><b>5.24%–36.04%</b></td></tr>
+          <tr><td>四川大学华西医院（C61）</td><td class="num">3 / 23</td><td class="num"><b>13.04%</b></td><td class="num">4.54%–32.13%</td></tr>
+          <tr><td>陆军军医大学西南医院（C61，重庆同城）</td><td class="num">2 / 23</td><td class="num"><b>8.70%</b></td><td class="num">2.42%–26.80%</td></tr>
+          <tr><td>北大生科院 PKU SLS（C67）/ 中大生科院（C39+C51）</td><td class="num">1/35 · 1/60</td><td class="num"><span class="badge b-clean">2.86% · 1.67%</span></td><td class="num">0.51%–14.53%</td></tr>
+          <tr><td>中科院 BIG + IM（C93）</td><td class="num">0 / 37</td><td class="num"><span class="badge b-clean">0.00%</span></td><td class="num">0.00%–9.41%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>三、精确双侧 Fisher 检验汇总</h2>
+  <table>
+    <thead><tr><th>统计对照检验</th><th>组 A</th><th>组 B</th><th class="num">Odds Ratio</th><th class="num">双侧 Fisher P</th></tr></thead>
+    <tbody><tr class=''><td>NJAU vs 中国农大 CAU (C74)</td><td>3/20 (15.00%)</td><td>3/15 (20.00%)</td><td class='num'>0.7059</td><td class='num'><code>1.0000</code></td></tr><tr class=''><td>NJAU vs 华中农大 HZAU (C93)</td><td>3/20 (15.00%)</td><td>2/20 (10.00%)</td><td class='num'>1.5882</td><td class='num'><code>1.0000</code></td></tr><tr class=''><td>NJAU vs 中国农科院 CAAS (C74)</td><td>3/20 (15.00%)</td><td>0/15 (0.00%)</td><td class='num'>inf</td><td class='num'><code>0.2437</code></td></tr><tr class='sig'><td>三大农林高校 (CAU+NJAU+HZAU) vs 中科院 BIG/IM (C93)</td><td>8/55 (14.55%)</td><td>0/37 (0.00%)</td><td class='num'>inf</td><td class='num'><code>0.0196</code></td></tr><tr class=''><td>CQMU vs 陆军军医大学西南医院 (C61, 重庆同城)</td><td>3/20 (15.00%)</td><td>2/23 (8.70%)</td><td class='num'>1.8529</td><td class='num'><code>0.6504</code></td></tr><tr class=''><td>CQMU vs 四川大学华西医院 (C61)</td><td>3/20 (15.00%)</td><td>3/23 (13.04%)</td><td class='num'>1.1765</td><td class='num'><code>1.0000</code></td></tr><tr class='sig'><td>CQMU vs 中山大学生科院 SYSU SLS (C39+C51)</td><td>3/20 (15.00%)</td><td>1/60 (1.67%)</td><td class='num'>10.4118</td><td class='num'><code>0.0463</code></td></tr><tr class='sig'><td>CQMU vs 中科院 BIG/IM (C93)</td><td>3/20 (15.00%)</td><td>0/37 (0.00%)</td><td class='num'>inf</td><td class='num'><code>0.0390</code></td></tr><tr class='sig'><td>CQMU vs NJAU 2018–2026 PubMed 宏观撤稿率</td><td>192/34034 (0.56%)</td><td>24/19875 (0.12%)</td><td class='num'>4.6926</td><td class='num'><code>1.562e-17</code></td></tr><tr class='sig'><td>CQMU vs 北大生科院 2018–2026 PubMed 宏观撤稿率</td><td>192/34034 (0.56%)</td><td>2/6657 (0.03%)</td><td class='num'>18.8783</td><td class='num'><code>1.382e-12</code></td></tr><tr class='sig'><td>焦雨铃北大时期 (含C67) vs 北大生科院其余 34 PI</td><td>2/2 (100.00%)</td><td>0/34 (0.00%)</td><td class='num'>inf</td><td class='num'><code>0.0016</code></td></tr><tr class='sig'><td>张晓* ICLAC Table 1 污染 vs C98 其余 94 篇 XML</td><td>6/6 (100.00%)</td><td>2/94 (2.13%)</td><td class='num'>inf</td><td class='num'><code>2.349e-08</code></td></tr></tbody>
+  </table>
+
+  <h2>四、7 篇全新未撤稿 L1 级造假论文原始 OOXML / GEO 实锤证据卡片</h2>
+  <div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-01 · L1</span>
+        <span class='hit-title'>Nature Plants (2022) · PMID 35851621 · Yuling Jiao*</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>Peking University School of Life Sciences / CAS IGDB (yuling.jiao@pku.edu.cn) ｜ <b>DOI：</b><code>10.1038/s41477-022-01197-9</code> ｜ <b>涉事文件：</b><code>41477_2022_1197_MOESM4_ESM.xlsx::Fig.1j &amp; Fig.1k; MOESM13_ESM.xlsx::Extended Data Fig.10a</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>&lt; 1e-20</code></div>
+      <div class='hit-body'>REPEAT Nature Plants L1 offender (2nd consecutive Nature Plants L1 with identical Copy-Jitter signature to C67 2026 PMID 41813825). Raw OOXML (&lt;f&gt;=0): (1) MOESM4::Fig.1j Col B (bdduo1-1, n=20) vs Col C (bdduo1_m1, n=15): 14/15 (93.3%) bit-exact in exact row order R3..R17 (only R4 edited 58-&gt;56); (2) MOESM4::Fig.1k Col B vs Col C (3-digit integers 498..524): 14/15 (93.3%) bit-exact in exact row order R3..R17 (only R3 edited 524-&gt;500; ALL 14 consecutive rows R4..R17 identical: 498,512,513,521,514,509,521,517,518,517,518,516,511,518; P&lt;1e-20); (3) MOESM13::Extended Data Fig.10a Col B (gDUO-B1/duo-B1_m1#1) vs Col C (#2): 15/20 (75.0%) bit-exact in exact row order across two independent transgenic lines.</div>
+    </div><div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-02 · L1</span>
+        <span class='hit-title'>Nature Plants (2026) · PMID 41617858 · Ruifu Zhang*</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>Nanjing Agricultural University (NJAU) ｜ <b>DOI：</b><code>10.1038/s41477-025-02217-0</code> ｜ <b>涉事文件：</b><code>41477_2025_2217_MOESM12_ESM.xlsx::Extended_Data_Fig_3d</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>&lt; 1e-48</code></div>
+      <div class='hit-body'>Raw OOXML (&lt;f&gt;=0, creator: Aiyuan Ma): Mass fabrication of the final 3 columns AC1:AE12 (36 cells across 12 treatments CK..SynM3) from columns N1:P12. 24/36 (66.7%) cells in AC..AE share EXACT 4-decimal fractional tails with N..P (plus U8 518.7321 -&gt; AC3 469.7321 [-49] = 25/36 exact 4-dec tails): 14 bit-exact copies (diff=0.0000: N1-&gt;AC1 337.4026, N4-&gt;AC4 510.9439, N6-&gt;AC6 323.0045, N7-&gt;AC7 481.7409, N9-&gt;AC9 399.3969, N11-&gt;AC11 484.0993, O2-&gt;AD2 526.4030, O5-&gt;AD5 361.8616, O6-&gt;AD6 408.7888, O8-&gt;AD8 387.1455, P1-&gt;AD4 359.9861, P2-&gt;AE9 431.9194, P12-&gt;AD12 637.4213, N5-&gt;AC2 357.7075) + 10 exact integer-offset clones preserving ALL 4 decimal places (N8-&gt;AC8 -100, N10-&gt;AC10 +100, O3-&gt;AD3 -20, O7-&gt;AD7 -100, O9-&gt;AD9 +100, O1-&gt;AD10 +200, O10-&gt;AE10 +100, N2-&gt;AE3 -100, N3-&gt;AD1 -200, P3-&gt;AE2 -200; binomial P &lt; 1e-48).</div>
+    </div><div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-03 · L1</span>
+        <span class='hit-title'>Nature Microbiology (2026) · PMID 41398396 · Zhe Ma*</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>Nanjing Agricultural University (NJAU) ｜ <b>DOI：</b><code>10.1038/s41564-025-02194-2</code> ｜ <b>涉事文件：</b><code>41564_2025_2194_MOESM4_ESM.xlsx::Extended Data Fig.S2</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>&lt; 1e-100</code></div>
+      <div class='hit-body'>Raw OOXML (&lt;f&gt;=0, creator: Yuan Chen): Three independent fabrications on the same sheet Extended Data Fig.S2: (1) S2b (With Kanamycin, clone D4, Col F vs Col G, R33..R50): 17/18 consecutive hourly 4-decimal OD600 readings bit-exact (0.0059..0.4097; only Hour 1 swapped 0.0015 vs 0.0028); (2) S2b (With Kanamycin, clone A12, Col AE vs Col AF, R33..R50): 17/18 consecutive hourly 4-decimal OD600 readings bit-exact (0.0058..0.3903; only Hour 1 swapped 0.0028 vs 0.0015); (3) S2e (30 mice 6x6 organ genetic-distance matrices): ENTIRE 6x6 8-decimal matrix (36/36 cells, 15 unique 8-decimal pairwise distances 0.87812117, 0.88070697, 0.89804763, ...) of Mouse 6h #2 (R70..R75) duplicated 100% bit-for-bit as Mouse 6h #3 (R77..R82).</div>
+    </div><div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-04 · L1</span>
+        <span class='hit-title'>Nature Plants (2026) · PMID 41975123 · Zhengguang Zhang*</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>Nanjing Agricultural University (NJAU) ｜ <b>DOI：</b><code>10.1038/s41477-026-02276-x</code> ｜ <b>涉事文件：</b><code>41477_2026_2276_MOESM3_ESM.xlsx::Extended Fig7</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>&lt; 1e-150</code></div>
+      <div class='hit-body'>Raw OOXML (&lt;f&gt;=0, creator: 美娇 李): ALL 24/24 16-decimal-place RT-qPCR 2^-ddCt values (both +EST 12/12 R106..R117==R134..R145 AND -EST 12/12 R118..R129==R146..R157) are 100.000% bit-exact between two distinct genes: Extended Data Fig. 7n (Est::OsCLPP1-RNAi #1/#2/#3) and Extended Data Fig. 7o (Est::OsCLPP6-RNAi #1/#2/#3). Furthermore, the copy-pasted ANOVA block in ED Fig. 7o (R135..R140) retains the wrong gene name &#x27;zh11 vs. Est::OsCLPP1-RNAi #1/#2/#3&#x27; while reporting statistically significant Adjusted P Values (* 0.0142, * 0.0351, ** 0.0034) that directly contradict ED Fig. 7n (ns 0.1138, ns 0.0668, ns 0.0753) despite 100% identical raw data.</div>
+    </div><div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-05 · L1</span>
+        <span class='hit-title'>Cell Death &amp; Disease (2026) · PMID 42265086 · Lin Ye*</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>Chongqing Medical University (CQMU First Affiliated Hospital) ｜ <b>DOI：</b><code>10.1038/s41419-026-08934-4</code> ｜ <b>涉事文件：</b><code>41419_2026_8934_MOESM1_ESM.xlsx::1E &amp; 1F</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>&lt; 1e-200</code></div>
+      <div class='hit-body'>Raw OOXML (&lt;f&gt;=0, creator: 徐忠, lastModifiedBy: weiyan peng) + PMC13473094 Fig.1E/1F captions: (1) Sheet 1E (qMSP TBX1 promoter methylation across 26 NR + 22 PR = 48 clinical ESCC patients, 144 cells): ALL 48/48 clinical patient replicates generated by exact scalar multipliers: NR Col B = 1.21492 * Col A (r=0.999999999999, SD=5.04e-5), NR Col C = 1.05108 * Col A (r=0.999999999999, SD=9.96e-6), PR Col E = 1.29435 * Col D (r=0.999999999996, SD=2.77e-5), PR Col F = 1.38212 * Col D (r=0.999999999994, SD=6.49e-5). (2) Sheet 1F (qRT-PCR across same 48 patients): First 18/26 NR (R2..R19) and 15/22 PR (R2..R16) patients exhibit exact constant-ratio 3rd replicates (Col C = 0.1294 * mean(A,B); Col F = 0.1294 * mean(D,E)) plus step-constant additive B-A offsets.</div>
+    </div><div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-06 · L1</span>
+        <span class='hit-title'>Cell Death &amp; Disease (2025) · PMID 41120277 · Changchun Li*</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>Children&#x27;s Hospital of Chongqing Medical University (CQMU) ｜ <b>DOI：</b><code>10.1038/s41419-025-08048-3</code> ｜ <b>涉事文件：</b><code>41419_2025_8048_MOESM3_ESM.xlsx::Figure 4K, 4L, 2J, 3A, S2A, S4A, S4B, S4C, S4D</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>&lt; 1e-150</code></div>
+      <div class='hit-body'>Raw OOXML (11/14 qPCR sheets &lt;f&gt;=0) + PMC12540984 captions: Multi-sheet qPCR Ct fabrication factory: (1) Figure 4K &amp; Figure 4L (&lt;f&gt;=0): ALL 18/18 raw 18s Ct values (6 samples x 3 technical reps) are 100.000% bit-exact between TWO DIFFERENT HUMAN NEUROBLASTOMA CELL LINES IMR-32 (R2..R7) and SK-N-BE(2) (R10..R15) across both panels (72/72 cells identical, carrying identical IEEE-754 arithmetic drift 17.310000000000006, 17.550000000000004, 18.270000000000003); (2) Figure 2J (10 clinical patient tumors): Normal 3=Normal 4=Normal 5 (18s=[18.54,18.55,18.58]) AND Amplify 3=Amplify 4=Amplify 5 (18s=[18.85,18.85,18.59]); (3) Cross-sheet constant-offset serial shifts (&lt;f&gt;=0): Figure S4B -&gt; S4C (18s +0.51 on 26/36=72.2% cells with IEEE-754 drift), Figure S4C -&gt; S4D (18s -0.30 on si-NC 9/9 and -0.12 on R9..R13 15/15; CELF6 +0.21 on si-NC), Figure 3A (shRNA) -&gt; Figure S4A (siRNA) (+0.02/+0.01), Figure 3A -&gt; S2A (-0.8400 on 18/36 target Ct cells).</div>
+    </div><div class='hit-card'>
+      <div class='hit-hdr'>
+        <span class='badge b-l1'>C98-L1-07 · L1</span>
+        <span class='hit-title'>Communications Biology (2025) · PMID 40057654 · Jing Wu* (co-corr: Peng Zheng*)</span>
+        <span class='badge b-warn'>NONE (Unretracted, Zero Editor&#x27;s Note)</span>
+      </div>
+      <div class='hit-meta'><b>机构：</b>The First Affiliated Hospital of Chongqing Medical University (CQMU) ｜ <b>DOI：</b><code>10.1038/s42003-025-07850-1</code> ｜ <b>涉事文件：</b><code>42003_2025_7850_MOESM2_ESM.xlsx::figure 2c (cross-verified vs live NCBI GEO GSE289698)</code> ｜ <b>原始 XML 公式：</b><code>&lt;f&gt; = 0</code> ｜ <b>统计显著性：</b><code>exact GEO tampering (max_err &lt;= 5.11e-15)</code></div>
+      <div class='hit-body'>MACHINE-EPSILON (&lt;=5.11e-15) RAW GEO-VS-SOURCE-DATA TAMPERING PROOF (&lt;f&gt;=0, creator: 瑞菁 杨): In MOESM2::figure 2c (16 differential gut-microbiome ASVs x 12 mice), Go-through-tube Mouse 3 (Col E = C12) and Mouse 4 (Col F = C11) have 14/16 ASVs (8 non-zero positive ASVs + 6 zeros) 100.000% bit-exact to 16 decimal places while differing on ASV92 and ASV3. Cross-verifying against the authors&#x27; OWN deposited raw 16S rRNA count matrix on NCBI GEO (GSE289698_FL-GTT_ASVabundance.csv.gz) proves to IEEE-754 double precision (max_abs_err &lt;= 5.11e-15 across ALL 192/192 cells!) that Mouse C11 originally had completely distinct read counts on 11 of those 14 ASVs (ASV136: 38 vs 29, ASV226: 29 vs 14, ASV506: 33 vs 7, ASV166: 8 vs 44, ASV815: 13 vs 0, ASV577: 28 vs 0, ASV614: 0 vs 5, ASV68: 49 vs 105, ASV111: 19 vs 76, ASV127: 0 vs 9, ASV170: 0 vs 28). Mouse C11 was overwritten with Mouse C12 on those 14 ASVs (while selectively keeping C11&#x27;s favorable low counts on ASV92=37 and ASV3=859) BEFORE computing published row z-scores — flipping ASV111 (Muribaculaceae) from non-significant in raw GEO (two-sided Mann-Whitney P=0.06508) to highly significant (P=0.00492, 13.2x P-value drop) and improving P-values on 9/11 overwritten ASVs.</div>
+    </div>
+
+  <h2>五、10 篇全新未撤稿 L2 级严重异常清单（2 篇 Excel + 8 篇 ICLAC v14 Table 1）</h2>
+  <table>
+    <thead><tr><th>ID</th><th>模块</th><th>模态</th><th>PMID / PMCID</th><th>年份 / 期刊</th><th>通讯/资深作者</th><th>核验摘要</th></tr></thead>
+    <tbody><tr>
+      <td><code>C98-L2-01</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-l2'>Source Data Excel</span></td>
+      <td><code>33995666 / PMC8120233</code></td>
+      <td>2021 <em>Theranostics</em></td>
+      <td>Ming-Yuan Chen*</td>
+      <td>Raw OOXML (&lt;f&gt;=0, unpacked archive): Single-row cross-patient RNA-seq QC metadata duplication in Table S2 (RNA_sequencing): ALL 17/19 columns (D..T: Total reads=80,568,622; Percent duplicates=67.98025016%; Uniq map reads=64,929,698; Uniq map rate=0.8059; Muti map reads=6,269,463; Median insert size=213; X1/5/10/30/50 coverage; Avg_gc=52.1419981) are 100.000% bit-exact between Patient 40 cervical lymph node (R55 P40-Lyn) and Patient 42 primary nasopharynx (R56 P42-Pri). Table S4 WES neoantigen profiles for P40-Lyn (70 neoantigens) vs P42-Pri (498 neoantigens) are distinct -&gt; conservatively classified L2 (single-row QC table copy-paste).</td>
+    </tr><tr>
+      <td><code>C98-L2-02</code></td>
+      <td><code>C98-B1_NJAU_Ring3_Baseline</code></td>
+      <td><span class='badge b-l2'>Source Data Excel</span></td>
+      <td><code>41872469</code></td>
+      <td>2026 <em>Nature Plants</em></td>
+      <td>Haifeng Zhang*</td>
+      <td>Raw OOXML + exact Dunnett&#x27;s test recomputation: All 6/6 16-decimal One-Way ANOVA Dunnett P-values in Fig.4b (Plant height, J6..J11: 0.580249, 0.055696, 0.861930, 0.999998, 1.000000, 0.999419) are exact duplicates of Fig.4c (1000 grains weight, J16..J21). Recomputing Dunnett&#x27;s test confirms reported P-values match Fig.4c ([0.580255, 0.055765, 0.861961, 0.999998, 1.0, 0.999420]) whereas true Fig.4b P-values are [0.177317, 0.955765, 0.457464, 0.351164, 0.567396, 0.351208] (all ns). Raw measurements in 4b and 4c are completely distinct -&gt; conservatively classified L2 (copy-pasted statistical summary table).</td>
+    </tr><tr>
+      <td><code>C98-L2-03</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>34834989 / PMC8624110</code></td>
+      <td>2021 <em>Viruses</em></td>
+      <td>Xiao Zhang*</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) as an EBV/nasopharyngeal carcinoma epithelial model (Xiao Zhang = last/corresponding author).</td>
+    </tr><tr>
+      <td><code>C98-L2-04</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>34960650 / PMC8707153</code></td>
+      <td>2021 <em>Viruses</em></td>
+      <td>Yixin Chen* (co-senior: Xiao Zhang*)</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) in EBV neutralization assays (Xiao Zhang = co-senior author).</td>
+    </tr><tr>
+      <td><code>C98-L2-05</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>35711430 / PMC9197244</code></td>
+      <td>2022 <em>Frontiers in Immunology</em></td>
+      <td>Yixin Chen* (co-senior: Xiao Zhang*)</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) as EBV epithelial infection target (Xiao Zhang = co-senior author).</td>
+    </tr><tr>
+      <td><code>C98-L2-06</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>36424667 / PMC9685953</code></td>
+      <td>2022 <em>Virology Journal</em></td>
+      <td>Xiao Zhang*</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) as EBV epithelial infection model (Xiao Zhang = last/corresponding author).</td>
+    </tr><tr>
+      <td><code>C98-L2-07</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>37992686 / PMC10694767</code></td>
+      <td>2023 <em>Cell Reports Medicine</em></td>
+      <td>Ningshao Xia* (co-senior: Xiao Zhang*)</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) in EBV gH/gL vaccine epithelial neutralization assays (Xiao Zhang = co-senior author).</td>
+    </tr><tr>
+      <td><code>C98-L2-08</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>41589895 / PMC12911890</code></td>
+      <td>2026 <em>Journal of Virology</em></td>
+      <td>Miao Xu* (co-senior: Xiao Zhang*)</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Continued 2026 active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) as an EBV epithelial target cell line (6/6=100% of Xiao Zhang audited OA XMLs; Xiao Zhang = co-senior author).</td>
+    </tr><tr>
+      <td><code>C98-L2-09</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>39695702 / PMC11653747</code></td>
+      <td>2024 <em>Journal of Translational Medicine</em></td>
+      <td>Ming-Yuan Chen*</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Active experimental use of HeLa-contaminated CNE-2 (ICLAC-00474, CVCL_6889) as a nasopharyngeal carcinoma cell model (Ming-Yuan Chen = last/corresponding author).</td>
+    </tr><tr>
+      <td><code>C98-L2-10</code></td>
+      <td><code>C98-A3_XiaoZhang_MYChen</code></td>
+      <td><span class='badge b-iclac'>ICLAC Misidentified Cell Lines</span></td>
+      <td><code>36438489 / PMC9691354</code></td>
+      <td>2022 <em>Theranostics</em></td>
+      <td>Ming-Yuan Chen*</td>
+      <td>Official ICLAC v14 Table 1 (No Known Authentic Stock): Simultaneous active experimental use of TWO distinct misidentified cell lines — Tca8113 (ICLAC-00578, HeLa-contaminated) AND ARO / ARO81-1 (Table 1, HT-29 colon cancer-contaminated) — explicitly treated as &#x27;representative HNSCC cell lines&#x27; alongside HeLa itself (Ming-Yuan Chen = last/corresponding author).</td>
+    </tr></tbody>
+  </table>
+
+  <h2>六、零假阳性（0% FP）排除记录与辅助电池清白声明</h2>
+  <div class="callout">
+    <b>全量辅助电池：</b> 100 篇 OA PMC XML <code>statcheck</code> 严重决策错误 = <code>0</code>；跨论文 Excel 精确块匹配 = <code>0</code>；81/81 公开组学库（57 GSE + 18 PRJNA + 6 PXD）实时核验封锁数 = <code>0</code>；ICLAC v14 严格排除 Table 2 有真实株系细胞系（<code>J-82</code>、<code>Eca-109</code>）。<br>
+    <b>典型清白排除：</b> 林水宾* <i>Nat Commun</i> 2022（<code>35304469</code>，Stage1-2 与 N0 自然 TNM 子集重叠）与 <i>Nat Commun</i> 2024（<code>39638793</code>，单 tRNA 与总集包含关系）、CQMU <code>41565652</code>（蛋白质组精确列中位数填补）、<code>41136751</code>（AgeDiff 差值定义）、<code>43052282</code>（显式公式 <code>=D53+2.4</code>）、<code>40789858</code>（GTT 末行 AUC 杠杆点）、NJAU <code>40738999</code>（多环境 BLUP/GWAS 精度特性）均经原始 XML 核验判定为 100% 清白。
+  </div>
+</div>
+</body>
+</html>

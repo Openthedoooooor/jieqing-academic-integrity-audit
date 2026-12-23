@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>集群 C80 学术诚信法医审计报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 24px; background: #f4f6f9; color: #1e293b; line-height: 1.6; }
+  .wrap { max-width: 1320px; margin: 0 auto; background: #fff; padding: 32px 38px; border-radius: 14px; box-shadow: 0 4px 20px rgba(15,23,42,.08); }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #0f172a; }
+  .subtitle { color: #475569; font-size: 14px; margin-bottom: 22px; }
+  h2 { margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 12px; font-size: 19px; color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .kpi .v { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .kpi.red .v { color: #dc2626; }
+  .kpi.green .v { color: #15803d; }
+  .kpi.blue .v { color: #1d4ed8; }
+  .kpi .k { font-size: 12px; color: #64748b; margin-top: 2px; }
+  .callout { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 14px; }
+  .callout.warn { background: #fef2f2; border-color: #fecaca; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  tr.subtotal { background: #f8fafc; font-weight: 600; }
+  tr.grandtotal { background: #e0f2fe; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge.l1 { background: #fee2e2; color: #b91c1c; }
+  .badge.l2 { background: #fef3c7; color: #b45309; }
+  .badge.clean { background: #dcfce7; color: #15803d; }
+  .badge.pool { background: #e0e7ff; color: #3730a3; }
+  .badge.muted { background: #e2e8f0; color: #475569; }
+  .hit-card { border: 1px solid #fecaca; background: #fffafa; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .hit-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .hit-title { font-weight: 600; font-size: 14px; color: #0f172a; margin-bottom: 4px; }
+  .hit-sub { font-size: 12.5px; color: #475569; margin-bottom: 6px; }
+  .hit-ev { font-size: 13.5px; color: #1e293b; background: #fff; border-left: 3px solid #dc2626; padding: 8px 12px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+  .chip { background: #ecfdf5; border: 1px solid #bbf7d0; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>集群 C80 学术诚信法医级审计报告</h1>
+  <div class="subtitle">武大中南医院/医研院续查 × 哈佛/BIDMC 魏文毅跨国分层对比 × 中科院水生所 36-PI 基线 × 山东大学/厦门大学复核 ｜ 零重叠断言 <code>doi_overlap=0, pmid_overlap=0</code>（vs C1–C79 + Wave-3 <code>PMC13075795</code>）｜ 466 工作簿 <code>xl/comments</code> 全扫 ｜ 生成于 2026-12-16T00:56:45Z</div>
+
+  <div class="kpi-grid">
+    <div class="kpi blue"><div class="v">705</div><div class="k">同行评议论文（11 子池）</div></div>
+    <div class="kpi blue"><div class="v">112</div><div class="k">审计 Excel 论文（466 工作簿）</div></div>
+    <div class="kpi red"><div class="v">12</div><div class="k">新核实未撤稿 L1 Excel（12/12 断言通过）</div></div>
+    <div class="kpi green"><div class="v">100 (89.3%)</div><div class="k">L1 清白 Excel 论文分母</div></div>
+    <div class="kpi"><div class="v">16</div><div class="k">核实 L2 非 Excel（13 ICLAC / 1 GEO / 2 闭源组学）</div></div>
+    <div class="kpi green"><div class="v">30 / 36 (83.3%)</div><div class="k">中科院水生所 Ring-3 清白独立课题组</div></div>
+  </div>
+
+  <div class="callout warn">
+    <b>核心突破发现：</b>
+    (1) <b>哈佛/BIDMC 魏文毅（<code>Wenyi Wei*</code>）</b>跨国分层彻底打破“中国轴心专属”假设：纯美国本土（16/16 美国作者、零中国机构）L1 率 <b>33.33% (2/6)</b> 高于中国合作轴 <b>16.67% (2/12)</b>（双侧 Fisher <code>p = 0.5686</code>；含 C42/C61 种子后 <code>p = 1.0000</code>），其中末位通讯 <i>Nat Commun</i> 2025（<code>s41467-025-63882-5</code>）70 只小鼠第 5 天呈现 <code>+1.00000</code> 克隆、第 8 天 14/14 鼠完全复制。<br>
+    (2) <b>中科院水生所（CAS IHB）</b>呈现显著多实验室聚集：<code>C1</code> 孙玉华（<i>eLife</i> 2026 100 格 5 基因跨实验克隆，连续第 2 篇 L1）与 <code>C2</code> 独立 Ring-3 非重叠基线（<b>6/50 = 12.00%</b>，涵盖 6 位末位 PI / 5 个独立大组，含 <code>Wuhan Xiao* &amp; Jing Wang*</code> 连续 2 篇 L1，已剥离 Wave-3 既有 <code>PMC13075795</code>）合计 <b>7/56 (12.50%)</b>，显著高于同城武大纯清白基线（0/45，Fisher <code>p = 0.0161</code>）。<br>
+    (3) <b>山东大学苑得天/李石洋</b>确认连续第 2 篇 L1（<i>Nat Commun</i> 2025 跨基因型手术 6/6 克隆 + 20 格拷贝微扰 <code>r = 0.99857</code>）。
+  </div>
+  <div class="callout">
+    <b>零株连与如实清白分母：</b>
+    <b>武大中南医院王行环其余 19 篇开放 Excel（19/19）及 Hub C80-A 全部 24/24 开放 Excel 论文 100% L1 清白</b>；<b>厦门大学袁晶/崔慧婷其余 10/10 开放 Excel 论文 100% 清白（0 L1, 0 L2）</b>；<b>中科院水生所 30/36（83.33%）非重叠独立 PI 课题组（含同所孙永华 <code>Yonghua Sun</code> 4/4）100% L1 清白</b>。
+  </div>
+
+  <h2>一、分枢纽与分子池全景统计</h2>
+  <table>
+    <thead><tr><th>枢纽</th><th>子池</th><th>说明</th><th>论文数</th><th>勘误</th><th>XML</th><th>审计 Excel</th><th>工作簿</th><th>新 L1 异常</th><th>清白 Excel</th><th>L1 率</th><th>清白率</th><th>L2 非 Excel</th></tr></thead>
+    <tbody><tr><td>Hub_A_WHU_Serial</td><td><code>A1_Xinghuan_Wang</code></td><td>WHU Zhongnan Hosp President Xinghuan Wang (王行环)</td><td>234</td><td>17</td><td>170</td><td><b>19</b></td><td>48</td><td><span class='badge clean'>0</span></td><td>19</td><td><b>0.00%</b></td><td>100.00%</td><td>8</td></tr><tr><td>Hub_A_WHU_Serial</td><td><code>A2_Youjun_Li</code></td><td>WHU MRI/CLS Youjun Li (李友军)</td><td>18</td><td>1</td><td>10</td><td><b>0</b></td><td>0</td><td><span class='badge clean'>0</span></td><td>0</td><td><b>—</b></td><td>—</td><td>3</td></tr><tr><td>Hub_A_WHU_Serial</td><td><code>A3_Guoliang_Qing</code></td><td>WHU MRI Guoliang Qing (卿国良)</td><td>24</td><td>1</td><td>16</td><td><b>1</b></td><td>1</td><td><span class='badge clean'>0</span></td><td>1</td><td><b>0.00%</b></td><td>100.00%</td><td>0</td></tr><tr><td>Hub_A_WHU_Serial</td><td><code>A4_Gang_Chen</code></td><td>WHU Stomatology/Zhongnan Gang Chen (陈刚)</td><td>71</td><td>3</td><td>24</td><td><b>2</b></td><td>12</td><td><span class='badge clean'>0</span></td><td>2</td><td><b>0.00%</b></td><td>100.00%</td><td>1</td></tr><tr><td>Hub_A_WHU_Serial</td><td><code>A5_Hao_Yin</code></td><td>WHU MRI Hao Yin (殷昊)</td><td>24</td><td>2</td><td>15</td><td><b>2</b></td><td>2</td><td><span class='badge clean'>0</span></td><td>2</td><td><b>0.00%</b></td><td>100.00%</td><td>0</td></tr><tr><td>Hub_B_Wenyi_Wei</td><td><code>C80-B1_China_Axis</code></td><td>Harvard/BIDMC Wenyi Wei — Stratum A: China-Axis</td><td>60</td><td>6</td><td>52</td><td><b>12</b></td><td>61</td><td><span class='badge l1'>2</span></td><td>10</td><td><b>16.67%</b></td><td>83.33%</td><td>2</td></tr><tr><td>Hub_B_Wenyi_Wei</td><td><code>C80-B2_Pure_Western</code></td><td>Harvard/BIDMC Wenyi Wei — Stratum B: Pure-Western</td><td>46</td><td>2</td><td>41</td><td><b>6</b></td><td>10</td><td><span class='badge l1'>2</span></td><td>4</td><td><b>33.33%</b></td><td>66.67%</td><td>1</td></tr><tr><td>Hub_C_IHB_SDU_XMU</td><td><code>C1_IHB_Yuhua_Sun</code></td><td>CAS IHB Yuhua Sun (孙玉华, C42 Escalation)</td><td>17</td><td>0</td><td>14</td><td><b>6</b></td><td>29</td><td><span class='badge l1'>1</span></td><td>5</td><td><b>16.67%</b></td><td>83.33%</td><td>0</td></tr><tr><td>Hub_C_IHB_SDU_XMU</td><td><code>C2_IHB_CAS_Ring3</code></td><td>CAS IHB Independent Ring-3 Baseline (2022–2026, excl. Wave-3)</td><td>174</td><td>6</td><td>88</td><td><b>50</b></td><td>232</td><td><span class='badge l1'>6</span></td><td>44</td><td><b>12.00%</b></td><td>88.00%</td><td>0</td></tr><tr><td>Hub_C_IHB_SDU_XMU</td><td><code>C3_SDU_Detian_Yuan</code></td><td>Shandong Univ Detian Yuan / Shiyang Li (苑得天/李石洋)</td><td>18</td><td>2</td><td>12</td><td><b>4</b></td><td>21</td><td><span class='badge l1'>1</span></td><td>3</td><td><b>25.00%</b></td><td>75.00%</td><td>1</td></tr><tr><td>Hub_C_IHB_SDU_XMU</td><td><code>C4_XMU_Jing_Yuan_Cui</code></td><td>Xiamen Univ Jing Yuan / Huiting Cui (袁晶/崔慧婷)</td><td>19</td><td>1</td><td>14</td><td><b>10</b></td><td>50</td><td><span class='badge clean'>0</span></td><td>10</td><td><b>0.00%</b></td><td>100.00%</td><td>0</td></tr><tr class='subtotal'><td>Hub_A_WHU_Serial</td><td><code>SUBTOTAL_Hub_A_WHU_Serial</code></td><td>SUBTOTAL Hub C80-A (WHU Zhongnan &amp; C42 WHU Serial Labs)</td><td>371</td><td>24</td><td>235</td><td><b>24</b></td><td>63</td><td><span class='badge clean'>0</span></td><td>24</td><td><b>0.00%</b></td><td>100.00%</td><td>12</td></tr><tr class='subtotal'><td>Hub_B_Wenyi_Wei</td><td><code>SUBTOTAL_Hub_B_Wenyi_Wei</code></td><td>SUBTOTAL Hub C80-B (Harvard/BIDMC Wenyi Wei Stratified)</td><td>106</td><td>8</td><td>93</td><td><b>18</b></td><td>71</td><td><span class='badge l1'>4</span></td><td>14</td><td><b>22.22%</b></td><td>77.78%</td><td>3</td></tr><tr class='subtotal'><td>Hub_C_IHB_SDU_XMU</td><td><code>SUBTOTAL_Hub_C_IHB_SDU_XMU</code></td><td>SUBTOTAL Hub C80-C (CAS IHB + SDU Detian Yuan + XMU Jing Yuan)</td><td>228</td><td>9</td><td>128</td><td><b>70</b></td><td>332</td><td><span class='badge l1'>8</span></td><td>62</td><td><b>11.43%</b></td><td>88.57%</td><td>1</td></tr><tr class='grandtotal'><td>ALL_C80</td><td><code>GRAND_TOTAL_C80</code></td><td>GRAND TOTAL Cluster C80 (Zero-Overlap vs C1-C79 + Wave-3)</td><td>705</td><td>41</td><td>456</td><td><b>112</b></td><td>466</td><td><span class='badge l1'>12</span></td><td>100</td><td><b>10.71%</b></td><td>89.29%</td><td>16</td></tr></tbody>
+  </table>
+
+  <h2>二、精确双侧 Fisher 检验</h2>
+  <table>
+    <thead><tr><th>检验项</th><th>组 A</th><th>组 B</th><th>OR</th><th>双侧 p 值</th><th>显著性</th><th>结论解读</th></tr></thead>
+    <tbody><tr><td><code>Wenyi_Wei_ChinaAxis_vs_PureWestern_NonSeed</code></td><td>2/12 (16.67%)</td><td>2/6 (33.33%)</td><td>0.4000</td><td><code>0.5686</code></td><td><span class='badge muted'>NS</span></td><td>Non-overlapping C80 Excel papers: NO China-Axis specificity (Pure-US 33.3% &gt; China-Axis 16.7%; stark contrast vs C57 Yihai Cao!).</td></tr><tr><td><code>Wenyi_Wei_ChinaAxis_vs_PureWestern_InclC42C61Seeds</code></td><td>4/14 (28.57%)</td><td>2/6 (33.33%)</td><td>0.8000</td><td><code>1.0000</code></td><td><span class='badge muted'>NS</span></td><td>Including C42 (NCB 2020) &amp; C61 (NCB 2026) China-Axis seeds: still NO geographic difference (28.6% vs 33.3%, p=1.0000).</td></tr><tr><td><code>Wenyi_Wei_LastCorrOnly_ChinaAxis_vs_PureWestern_NonSeed</code></td><td>1/7 (14.29%)</td><td>1/2 (50.00%)</td><td>0.1667</td><td><code>0.4167</code></td><td><span class='badge muted'>NS</span></td><td>Restricted to Wenyi Wei as last/corresponding author only (non-seed).</td></tr><tr><td><code>Wenyi_Wei_AllNonSeed_vs_WHU_CleanCampusControls</code></td><td>4/18 (22.22%)</td><td>0/45 (0.00%)</td><td>Inf</td><td><code>0.0051</code></td><td><span class='badge l1'>p &lt; 0.05</span></td><td>Wenyi Wei total C80 non-seed Excel (4/18=22.2%) vs WHU clean campus controls (C1 SPH Ring-3 0/23 + C20 Pure CLS 0/22 = 0/45).</td></tr><tr><td><code>IHB_CAS_CombinedNonSeed_vs_WHU_CleanCampusControls</code></td><td>7/56 (12.50%)</td><td>0/45 (0.00%)</td><td>Inf</td><td><code>0.0161</code></td><td><span class='badge l1'>p &lt; 0.05</span></td><td>CAS IHB non-overlapping (C1 Yuhua Sun 1/6 + C2 Ring-3 6/50 = 7/56 = 12.50%; excl. Wave-3 PMC13075795) vs WHU pure clean campus controls (0/45).</td></tr><tr><td><code>IHB_CAS_Ring3Alone_vs_WHU_CleanCampusControls</code></td><td>6/50 (12.00%)</td><td>0/45 (0.00%)</td><td>Inf</td><td><code>0.0277</code></td><td><span class='badge l1'>p &lt; 0.05</span></td><td>CAS IHB independent Ring-3 alone (6/50 = 12.00%, excl. Wave-3 PMC13075795) vs WHU pure clean campus controls (0/45).</td></tr><tr><td><code>IHB_Yuhua_Sun_NonSeed_vs_IHB_Ring3</code></td><td>1/6 (16.67%)</td><td>6/50 (12.00%)</td><td>1.4667</td><td><code>0.5693</code></td><td><span class='badge muted'>NS</span></td><td>Yuhua Sun non-seed (1/6 = 16.7%) vs rest of IHB CAS Ring-3 (6/50 = 12.0%): institute-wide baseline is elevated across multiple labs.</td></tr><tr><td><code>IHB_Yuhua_Sun_InclSeed_vs_IHB_Ring3</code></td><td>2/7 (28.57%)</td><td>6/50 (12.00%)</td><td>2.9333</td><td><code>0.2520</code></td><td><span class='badge muted'>NS</span></td><td>Yuhua Sun incl. C42 seed (2/7 = 28.6%) vs rest of IHB CAS Ring-3 (6/50 = 12.0%).</td></tr><tr><td><code>HubA_WHU_NonSeed_vs_HubB_Wenyi_Wei</code></td><td>0/24 (0.00%)</td><td>4/18 (22.22%)</td><td>0.0000</td><td><code>0.0273</code></td><td><span class='badge l1'>p &lt; 0.05</span></td><td>Hub A WHU remaining non-seed open Excel (0/24 = 0.0% CLEAN) vs Hub B Wenyi Wei (4/18 = 22.2%).</td></tr><tr><td><code>SDU_Detian_Yuan_InclSeed_vs_WHU_CleanCampusControls</code></td><td>2/5 (40.00%)</td><td>0/45 (0.00%)</td><td>Inf</td><td><code>0.0082</code></td><td><span class='badge l1'>p &lt; 0.05</span></td><td>Shandong Univ Detian Yuan / Shiyang Li (C42 Nat Metab 2023 + C80 Nat Commun 2025 = 2/5 = 40.0%) vs clean baseline (0/45).</td></tr><tr><td><code>XMU_Jing_Yuan_Cui_NonSeed_vs_IHB_CAS_Combined</code></td><td>0/10 (0.00%)</td><td>7/56 (12.50%)</td><td>0.0000</td><td><code>0.5831</code></td><td><span class='badge muted'>NS</span></td><td>XMU Jing Yuan / Huiting Cui non-seed (0/10 = 100% CLEAN!) vs CAS IHB combined non-overlapping (7/56 = 12.50%).</td></tr></tbody>
+  </table>
+
+  <h2>三、12 篇新核实未撤稿 L1 Excel 异常铁证（原始 OOXML 程序化零空值验证）</h2>
+  
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-01 · L1 EXCEL</span>
+        <span class="badge pool">C80-B1_China_Axis</span>
+        <span class="doi"><a href="https://doi.org/10.1038/s41467-022-28910-8" target="_blank">10.1038/s41467-022-28910-8</a></span>
+        <span class="meta">Nature communications (2022) · PMID 35318320 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">S6K1-mediated phosphorylation of PDK1 impairs AKT kinase activity and oncogenic functions.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Jianping Guo* (SYSU); Wenyi Wei (co-author) ｜ <b>文件与表：</b><code>41467_2022_28910_MOESM4_ESM.xlsx</code> → <code>FigS8 (FigS8F, FigS8G); FigS4 (FigS4D)</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">不同药物与剂量整块完全克隆：`FigS8F`（多柔比星 Dox 0/1/2/3 μM，`D26:I29`）24/24 个 10 位有效数字细胞活力值与 `FigS8G`（顺铂 Cisp 0/10/20/40 μM，`D17:I20`）及 `FigS4D`（顺铂，`C12:H15`）逐字节一致（如 `98.73729339` 至 `14.60485991`），0 公式。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-02 · L1 EXCEL</span>
+        <span class="badge pool">C80-B1_China_Axis</span>
+        <span class="doi"><a href="https://doi.org/10.1038/s41556-023-01170-4" target="_blank">10.1038/s41556-023-01170-4</a></span>
+        <span class="meta">Nature cell biology (2023) · PMID 37400498 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Prolonged hypoxia alleviates prolyl hydroxylation-mediated suppression of RIPK1 to promote necroptosis and inflammation.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Daichao Xu* &amp; Junying Yuan* (SIOC CAS); Wenyi Wei* (last/corr, Harvard/BIDMC) ｜ <b>文件与表：</b><code>41556_2023_1170_MOESM30_ESM.xlsx</code> → <code>Extended Data Fig.9 (ED Fig.9m)</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">`Extended Data Fig.9m`（`C44:N46`，36 格，0 公式）出现 6 组跨组/跨时间点 4 位小数尾数克隆与整数平移（`.3059` 出现 4 次：`98.3059/95.3059/90.3059/87.3059`；`103.5867` ×2；`98.5078` ×2；`.6089` 差 `-40.0`；`.5978` 差 `+19.0`；`.5976` 差 `-1.0`），且全部 144 个小数位中数字 `{1,2,3,4}` 仅出现 14/144（二项检验 `p = 4.53e-16`，`χ² = 68.08`, `p = 3.61e-11`），呈现典型右排数字键人工敲入特征（另在 `MOESM21` `xl/comments1.xml!B31` 检出空白批注头 `Daichao Xu:`）。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-03 · L1 EXCEL</span>
+        <span class="badge pool">C80-B2_Pure_Western</span>
+        <span class="doi"><a href="https://doi.org/10.1038/s41467-025-63882-5" target="_blank">10.1038/s41467-025-63882-5</a></span>
+        <span class="meta">Nature communications (2025) · PMID 41038820 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Dual membrane receptor degradation via folate receptor targeting chimera.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Dingpeng Zhang* &amp; Wenyi Wei* (last/corr, Harvard/BIDMC; 16/16 US authors, 0 China) ｜ <b>文件与表：</b><code>41467_2025_63882_MOESM4_ESM.xlsx</code> → <code>Sup Fig 8 (8j, 8k); Sup Fig 6 (6c, 6f, 6g, 6i); Sup Fig 1 (1j)</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">16/16 纯美国作者论文（0 公式）：① `Sup Fig 8j` 全部 5 个独立 14 鼠队列（70 只小鼠）第 5 天肿瘤体积完全相同，且每组内部 `Mice 9–14` 等于 `Mice 1–6` 精确加 `+1.00000`；② 第 8 天 `PD-L1 Ab`（`R35`）与 `PD-L1_VISTA Ab`（`R51`）全部 14/14 只小鼠体积 6–8 位有效数字完全一致（而第 7 天完全不同：`39.75` vs `96.05`）；③ `Sup Fig 8k` `PBS Mice-12`（第 7–14 天）与 `Sup Fig 8j` `FOLTAC-dual 1.0 Mice-10` 5/5 逐点一致；④ `Sup Fig 6f` 与 `6g` 跨细胞系 64 格一致，`6g` 与 `6i (HFF1)` 在 0.5/5 nM 精确平移 `+20.00`，`6c` Trastuzumab 重复1==重复2（8/8）且 Combo 10 nM 等于 5 nM 精确减 `20/32/20`；⑤ `Sup Fig 1j` TCGA 癌种标签错位重复。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-04 · L1 EXCEL</span>
+        <span class="badge pool">C80-B2_Pure_Western</span>
+        <span class="doi"><a href="https://doi.org/10.1172/jci.insight.186504" target="_blank">10.1172/jci.insight.186504</a></span>
+        <span class="meta">JCI insight (2025) · PMID 39846251 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Endothelial FOXM1 and Dab2 promote diabetic wound healing.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Hong Chen* (Boston Children's/HMS); Wenyi Wei (co-author; 16/16 US authors, 0 China) ｜ <b>文件与表：</b><code>jciinsight-10-186504-s117.xlsx</code> → <code>Fig 3B; Fig 4D</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">16/16 纯美国作者论文（0 公式）：`Fig 4D`（`High Glucose +LNP` `A2:A4` 与 `+Dab2` `B2:B4`）全部 6/6 单元格完整保留 `Fig 3B`（`WT Diabetic` `B2:B4` 与 `WT Control` `A2:A4`）的 4–6 位小数尾数，仅做精确偶数平移（`+2, +2, +6, +4, +8, +0`），如 `26.806283 -&gt; 32.806283`、`46.88889 -&gt; 54.88889`。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-05 · L1 EXCEL</span>
+        <span class="badge pool">C1_IHB_Yuhua_Sun</span>
+        <span class="doi"><a href="https://doi.org/10.7554/elife.108272" target="_blank">10.7554/elife.108272</a></span>
+        <span class="meta">eLife (2026) · PMID 42704655 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Trpv4 links environmental temperature to testicular differentiation in hermaphroditic ricefield eel.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Yuhua Sun* (IHB CAS — SERIAL L1 #2 after C42 Nat Commun 2020) ｜ <b>文件与表：</b><code>elife-108272-fig2-data1 / fig2-figsupp1-data1 / fig3-data3 / fig3-figsupp1-data3</code> → <code>Figure 2D; Figure 2-fig supp 1A; Figure 3B; Figure 2C; Figure 3-fig supp 1B</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所孙玉华（`Yuhua Sun*`）连续第 2 篇 L1 论文（0 公式）：将体外卵巢变温实验（`Fig 2D` 与 `Fig 2-fig supp 1A`）整块克隆至体内药物注射动物实验（`Fig 3B`），覆盖全部 5 个基因共 100 格——其中 `trpv4` 跨基因克隆至 `kdm6b`（19/20 保留 4 位小数尾数并做 `-0.6..-2.4` 精确平移，25℃ 组 5/5 完全一致），`cyp19a1a` 20/20 整列互换完全克隆，`dmrt1`（18/20）、`sox9a`（19/20）、`foxl2`（19/20）全套精确小数尾数平移；另见 `Fig 2C` 3 组精确 `SYM_TRIP` 及 `Fig 3-supp 1B` `gsdf-&gt;kdm6b` 精确 `-9/-10/-8/-11` 平移。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-06 · L1 EXCEL</span>
+        <span class="badge pool">C3_SDU_Detian_Yuan</span>
+        <span class="doi"><a href="https://doi.org/10.1038/s41467-025-57351-2" target="_blank">10.1038/s41467-025-57351-2</a></span>
+        <span class="meta">Nature communications (2025) · PMID 40025016 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Chenodeoxycholic acid modulates cholestatic niche through FXR/Myc/P-selectin axis in liver endothelial cells.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Detian Yuan* &amp; Shiyang Li* (Shandong Univ — SERIAL L1 #2 after C42 Nat Metab 2023) ｜ <b>文件与表：</b><code>41467_2025_57351_MOESM4_ESM.xlsx</code> → <code>Fig.S5 (Fig.S5c, Fig.S5b)</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">山东大学苑得天（`Detian Yuan*`）与李石洋（`Shiyang Li*`）连续第 2 篇 L1 论文（0 公式）：① `Fig.S5c` 中 `Sham|Lyve1-MycLSL/+`（`I11:N11`：`6345, 5980, 5778, 5667, 5636, 5642`）6/6 逐字节克隆至不同基因型且不同手术组的 `BDL|WT`（`C12:H12`）；② `Fig.S5b` 中 `WT` 组第 5–8 号小鼠（`G3:J7`）在全部 5 种肝细胞类型上系第 1–4 号小鼠（`C3:F7`）微小扰动克隆（20 对数据整体 `r = 0.998565`, `p = 2.44e-24`；肝细胞 `r = 0.99965`）。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-07 · L1 EXCEL</span>
+        <span class="badge pool">C2_IHB_CAS_Ring3</span>
+        <span class="doi"><a href="https://doi.org/10.7554/elife.108048" target="_blank">10.7554/elife.108048</a></span>
+        <span class="meta">eLife (2026) · PMID 41705328 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Male-biased Cyp17a2 orchestrates antiviral sexual dimorphism in fish via STING stabilization and viral protein degradation.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Shun Li* (IHB CAS) &amp; Zhan Yin ｜ <b>文件与表：</b><code>elife-108048-fig3-data3 / fig3-figsupp1-data3 / fig4-data3</code> → <code>3I; 3G; 4G</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所 `Shun Li*`（0 公式）：① 相反干预完全克隆：`Fig 3I` `Cyp17a2` 过表达（`D4:E8` 5 个病毒基因均值与标准差共 10 格）与 `Fig 3-supp 1G` `sh-cyp17a2#2` 敲低（`D4:E8`）10/10 逐字节一致；② `Fig 4G` 共聚焦荧光线扫曲线（第 87–126 行连续 40 个微米坐标）：绿色通道 40/40 完全一致，`Red-STING` 全部 40/40 保留 `Red-mCherry` 3–4 位小数尾数，其中 17 点被精确加减 `100` 的整数倍（`-800` 至 `+400`）以制造共定位峰。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-08 · L1 EXCEL</span>
+        <span class="badge pool">C2_IHB_CAS_Ring3</span>
+        <span class="doi"><a href="https://doi.org/10.1371/journal.ppat.1014590" target="_blank">10.1371/journal.ppat.1014590</a></span>
+        <span class="meta">PLoS pathogens (2026) · PMID 42758706 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Grass carp reovirus activates fish Ppp1r3g to suppress innate immunity and exacerbate hemorrhage via the 14-3-3ζ/Itgb3 signaling axis.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Hong Cao* (IHB CAS) ｜ <b>文件与表：</b><code>ppat.1014590.s011.xlsx</code> → <code>Figure2G</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所 `Hong Cao*`（0 公式）：`Figure2G` 中肠道（`intestine`，`D16:O18`）3 基因×4 组共 36 格 9 位小数 qPCR 数据中，35/36 与肝脏（`liver`，`D4:O6`）逐字节一致，唯一改动的 `O17` 格系 `O5` 精确减去 `24.0000`（`57.0692 -&gt; 33.0692`），排除误粘贴可能。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-09 · L1 EXCEL</span>
+        <span class="badge pool">C2_IHB_CAS_Ring3</span>
+        <span class="doi"><a href="https://doi.org/10.1038/s42003-025-08200-x" target="_blank">10.1038/s42003-025-08200-x</a></span>
+        <span class="meta">Communications biology (2025) · PMID 40399570 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">MYLIP attenuates hypoxia tolerance by inducing K27-linked polyubiquitination and subsequent proteasomal degradation of HIF-α.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Wuhan Xiao* &amp; Jing Wang* (IHB CAS — SERIAL L1 #1) ｜ <b>文件与表：</b><code>42003_2025_8200_MOESM8_ESM.xlsx</code> → <code>Supplementary Fig10; Supplementary Fig1; Supplementary Fig3; Supplementary Fig6; Supplementary Fig7</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所 `Wuhan Xiao*` 与 `Jing Wang*` 连续 L1 第 1 篇（0 公式）：① `Supplementary Fig10` 中 `panel a vegf`（`D15:I17` 18/18 格 6 位小数）逐字节克隆为 `panel b pdk1`（`D21:I23`，不同基因与子图）；② `Supp Fig1b mylipa`（`F9:K9` 6/6 格 9 位小数）完整复制到 `Supp Fig3b mylipa`（`D15:I15`，与同表其余 6 位小数基因精度格格不入）；③ `Supp Fig6c` 与 `7b` 12/12 格完全一致。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-10 · L1 EXCEL</span>
+        <span class="badge pool">C2_IHB_CAS_Ring3</span>
+        <span class="doi"><a href="https://doi.org/10.1371/journal.ppat.1012227" target="_blank">10.1371/journal.ppat.1012227</a></span>
+        <span class="meta">PLoS pathogens (2024) · PMID 38739631 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Zebrafish mylipb attenuates antiviral innate immunity through two synergistic mechanisms targeting transcription factor irf3.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Jing Wang* &amp; Wuhan Xiao* (IHB CAS — SERIAL L1 #2) ｜ <b>文件与表：</b><code>ppat.1012227.s012.xlsx</code> → <code>Figure S10F; Figure S10G</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所 `Jing Wang*` 与 `Wuhan Xiao*` 连续 L1 第 2 篇（0 公式）：`Figure S10F`（`ISRE` 启动子荧光素酶报告基因，`G11:J13`）与 `Figure S10G`（`IFN` 启动子报告基因，`G11:J13`）全部 12/12 格 6 位有效数字逐字节完全相同。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-11 · L1 EXCEL</span>
+        <span class="badge pool">C2_IHB_CAS_Ring3</span>
+        <span class="doi"><a href="https://doi.org/10.1371/journal.ppat.1013491" target="_blank">10.1371/journal.ppat.1013491</a></span>
+        <span class="meta">PLoS pathogens (2025) · PMID 40920830 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Hnf4α integrates AIF and caspase 3/9 signaling to restrict single and coinfecting pathogens in teleosts.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Ming Xian Chang* (IHB CAS) ｜ <b>文件与表：</b><code>ppat.1013491.s012.xlsx</code> → <code>Figure 3 (Fig 3D)</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所 `Ming Xian Chang*`（0 公式）：`Fig 3D` 中 `caspase 8`（`FLAG`，`C28:E30` 三种感染模型共 9 格 6 位小数）逐字节完全克隆为不同基因 `caspase 9`（`FLAG`，`C33:E35`）。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge l1">C80-L1-12 · L1 EXCEL</span>
+        <span class="badge pool">C2_IHB_CAS_Ring3</span>
+        <span class="doi"><a href="https://doi.org/10.1371/journal.ppat.1013481" target="_blank">10.1371/journal.ppat.1013481</a></span>
+        <span class="meta">PLoS pathogens (2025) · PMID 40911632 · UNRETRACTED</span>
+      </div>
+      <div class="hit-title">Sialic acid serves as a functional receptor for grass carp reovirus.</div>
+      <div class="hit-sub"><b>主要/资深作者：</b>Libo He*, Yaping Wang &amp; Zuoyan Zhu (IHB CAS) ｜ <b>文件与表：</b><code>ppat.1013481.s009.xlsx</code> → <code>S3 Figure (S3M, S3N)</code>（XML <code>&lt;f&gt;</code> = 0）</div>
+      <div class="hit-ev">中科院水生所 `Libo He* / Zuoyan Zhu`（0 公式）：`S3M Fig`（`Neu5Gc` 0/1/10/50/100 μg/ml 浓度梯度，`C86:E90` 共 15 格 9 位小数 CCK-8 细胞活力值）逐字节克隆为不同处理与浓度梯度的 `S3N Fig`（`5Ac+5Gc` 0/50/100/200/300 μg/ml，`C93:E97`）。</div>
+    </div>
+
+  <h2>四、16 篇核实 L2 非 Excel 合规问题</h2>
+  <table>
+    <thead><tr><th>编号</th><th>子池</th><th>DOI</th><th>期刊（年份）</th><th>末位作者</th><th>类别</th><th>核实详情</th></tr></thead>
+    <tbody><tr><td><code>C80-L2-01</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.3389/fcell.2021.720349' target='_blank'>10.3389/fcell.2021.720349</a></td><td>Frontiers in cell and developmental biology (2021)</td><td>Tao Liu</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>EJ (T24 bladder cancer cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-02</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.2147/ott.s257056' target='_blank'>10.2147/ott.s257056</a></td><td>OncoTargets and therapy (2020)</td><td>Yu Xiao</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>EJ (T24 cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-03</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.1038/s41418-018-0198-0' target='_blank'>10.1038/s41418-018-0198-0</a></td><td>Cell death and differentiation (2019)</td><td>Min Wu</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>HL7702 (HeLa cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-04</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.7150/jca.19967' target='_blank'>10.7150/jca.19967</a></td><td>Journal of Cancer (2017)</td><td>Xinghuan Wang</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>EJ (T24 cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-05</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.1038/srep35783' target='_blank'>10.1038/srep35783</a></td><td>Scientific reports (2016)</td><td>Xinghuan Wang</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>EJ (T24 cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-06</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.18632/oncotarget.12146' target='_blank'>10.18632/oncotarget.12146</a></td><td>Oncotarget (2016)</td><td>Xinghuan Wang</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>EJ (T24 cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-07</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.1038/s41419-023-05770-8' target='_blank'>10.1038/s41419-023-05770-8</a></td><td>Cell death &amp; disease (2023)</td><td>Xinghuan Wang</td><td><span class='badge l2'>GEO_INVALID_ACCESSION_TYPO</span></td><td>Fig. 2D cites non-existent live NCBI GEO accession GSE27488 (Data Availability cites GSE27448)</td></tr><tr><td><code>C80-L2-08</code></td><td><code>A1_Xinghuan_Wang</code></td><td><a href='https://doi.org/10.1016/j.gendis.2024.101384' target='_blank'>10.1016/j.gendis.2024.101384</a></td><td>Genes &amp; diseases (2025)</td><td>Xinghuan Wang</td><td><span class='badge l2'>OMICS_ON_REQUEST_NO_ACCESSION</span></td><td>Generated new urinary-exosome lncRNA chip sequencing (Fig. 1) with Data Availability 'upon reasonable request' and 0 public accession</td></tr><tr><td><code>C80-L2-09</code></td><td><code>A2_Youjun_Li</code></td><td><a href='https://doi.org/10.1038/s41419-018-0523-z' target='_blank'>10.1038/s41419-018-0523-z</a></td><td>Cell death &amp; disease (2018)</td><td>Youjun Li</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>HL-7702 (HeLa cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-10</code></td><td><code>A2_Youjun_Li</code></td><td><a href='https://doi.org/10.1038/cddis.2017.309' target='_blank'>10.1038/cddis.2017.309</a></td><td>Cell death &amp; disease (2017)</td><td>Youjun Li</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>HL7702 + BEL-7402 (both HeLa cross-contaminated, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-11</code></td><td><code>A2_Youjun_Li</code></td><td><a href='https://doi.org/10.18632/oncotarget.7653' target='_blank'>10.18632/oncotarget.7653</a></td><td>Oncotarget (2016)</td><td>Youjun Li</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>BEL7402 (HeLa cross-contamination, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-12</code></td><td><code>A4_Gang_Chen</code></td><td><a href='https://doi.org/10.1136/jitc-2026-015038' target='_blank'>10.1136/jitc-2026-015038</a></td><td>Journal for immunotherapy of cancer (2026)</td><td>Wei Zhang</td><td><span class='badge l2'>OMICS_ON_REQUEST_NO_ACCESSION</span></td><td>Generated brand-new scRNA-seq of surgically resected human OSCC tumors (Fig. 3) with Data Availability 'upon reasonable request' and 0 public accession</td></tr><tr><td><code>C80-L2-13</code></td><td><code>C80-B1_China_Axis</code></td><td><a href='https://doi.org/10.1016/j.molcel.2017.12.024' target='_blank'>10.1016/j.molcel.2017.12.024</a></td><td>Molecular cell (2018)</td><td>Wenyi Wei</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>MDA-MB-435 (M14 melanoma misidentified as breast cancer, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-14</code></td><td><code>C80-B1_China_Axis</code></td><td><a href='https://doi.org/10.1038/s41467-018-04815-3' target='_blank'>10.1038/s41467-018-04815-3</a></td><td>Nature communications (2018)</td><td>Lingqiang Zhang</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>SMMC-7721 (HeLa cross-contamination, ICLAC v14 Table-1) described as 'hepatocellular cancer' claimed 'purchased from ATCC' and 'STR authenticated' alongside HeLa</td></tr><tr><td><code>C80-L2-15</code></td><td><code>C80-B2_Pure_Western</code></td><td><a href='https://doi.org/10.1126/scisignal.aao3810' target='_blank'>10.1126/scisignal.aao3810</a></td><td>Science signaling (2018)</td><td>Alex Toker</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>MDA-MB-435 (M14 melanoma misidentified as breast cancer, ICLAC v14 Table-1, undisclosed)</td></tr><tr><td><code>C80-L2-16</code></td><td><code>C3_SDU_Detian_Yuan</code></td><td><a href='https://doi.org/10.1016/j.ebiom.2020.102676' target='_blank'>10.1016/j.ebiom.2020.102676</a></td><td>EBioMedicine (2020)</td><td>Chunhong Ma</td><td><span class='badge l2'>ICLAC_V14_TABLE1_UNDISCLOSED</span></td><td>BEL7402 + SMMC7721 (both HeLa cross-contaminated, ICLAC v14 Table-1, undisclosed)</td></tr></tbody>
+  </table>
+
+  <h2>五、中科院水生所 Ring-3 完全清白课题组名录（30 / 36 位非重叠独立 PI = 83.33%）</h2>
+  <div class="chips"><span class='chip'>Yonghua Sun (4/4 CLEAN)</span><span class='chip'>Cheng-Cai Zhang (3/3 C80-CLEAN; Wave-3 excl.)</span><span class='chip'>Dong Zhang (2/2 CLEAN)</span><span class='chip'>Gui-Tang Wang (2/2 CLEAN)</span><span class='chip'>Jian-Fang Gui (2/2 CLEAN)</span><span class='chip'>Jun Xu (2/2 CLEAN)</span><span class='chip'>Wei Miao (2/2 CLEAN)</span><span class='chip'>Daji Luo (1/1 CLEAN)</span><span class='chip'>Dian-Chang Zhang (1/1 CLEAN)</span><span class='chip'>Guangfu Hu (1/1 CLEAN)</span><span class='chip'>Guiquan Guan (1/1 CLEAN)</span><span class='chip'>Hai Xia Xie (1/1 CLEAN)</span><span class='chip'>Hanhua Hu (1/1 CLEAN)</span><span class='chip'>Hao Chi (1/1 CLEAN)</span><span class='chip'>Inge Seim (1/1 CLEAN)</span><span class='chip'>Jingou Tong (1/1 CLEAN)</span><span class='chip'>Kun Wang (1/1 CLEAN)</span><span class='chip'>Li Zhou (1/1 CLEAN)</span><span class='chip'>Liandong Yang (1/1 CLEAN)</span><span class='chip'>Lirong Song (1/1 CLEAN)</span><span class='chip'>Mugen Liu (1/1 CLEAN)</span><span class='chip'>Pin Nie (1/1 CLEAN)</span><span class='chip'>Ping Xie (1/1 CLEAN)</span><span class='chip'>Qi-Ya Zhang (1/1 CLEAN)</span><span class='chip'>Songhai Li (1/1 CLEAN)</span><span class='chip'>Tao Li (1/1 CLEAN)</span><span class='chip'>Wen-Sheng Shu (1/1 CLEAN)</span><span class='chip'>William R T Darwall (1/1 CLEAN)</span><span class='chip'>Xudong Xu (1/1 CLEAN)</span><span class='chip'>Zhan Yin (1/1 CLEAN)</span></div>
+</div>
+</body>
+</html>

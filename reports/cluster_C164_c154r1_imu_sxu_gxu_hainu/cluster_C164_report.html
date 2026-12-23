@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C164 Scientific Integrity Audit Report</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1180px; margin: 28px auto; padding: 0 18px; color: #1f2937; line-height: 1.5; }
+h1, h2, h3 { color: #111827; }
+.kpi { display: flex; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
+.kpi div { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; min-width: 160px; }
+.kpi .val { font-size: 1.45em; font-weight: 700; color: #0f172a; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88em; margin: 14px 0; }
+th, td { border: 1px solid #d1d5db; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f9fafb; }
+.card { background: #fef2f2; border-left: 4px solid #b91c1c; padding: 12px 16px; margin: 14px 0; border-radius: 4px; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<h1>Cluster C164 Report — C154 Ring-1 Escalation &amp; IMU / SXU / GXU / HAINU Ring-3 Baselines</h1>
+<p><b>Compute:</b> R2 (max 6 threads) &nbsp;|&nbsp; <b>Exclusions:</b> 7,285 DOIs / 1,281 PMIDs / 1,042 PMCIDs (<code>doi_overlap=0</code>, <code>pmid_overlap=0</code> PASS) &nbsp;|&nbsp; <b>Live Check:</b> PubMed + Crossref (0% FP)</p>
+<div class="kpi">
+  <div><div>Screened OA / XML</div><div class="val">303</div></div>
+  <div><div>Excel Papers</div><div class="val">82</div></div>
+  <div><div>Workbooks</div><div class="val">169</div></div>
+  <div><div>Arm 1 New L1</div><div class="val">0 / 15 (0.0%)</div></div>
+  <div><div>Arm 2 Ring-3 L1</div><div class="val">2 / 67 (2.99%)</div></div>
+</div>
+<h2>Verified New L1 Hits (Unretracted, 0 Errata)</h2>
+<div class='card'><h3>C164-L1-01 — IMU_R3 | PMC13627670 (PMID 42816468)</h3><p><b>DOI:</b> <code>10.1038/s41467-026-75533-4</code> &nbsp;|&nbsp; <b>Journal:</b> <i>Nature Communications</i> (2026) &nbsp;|&nbsp; <b>Status:</b> Unretracted</p><p><b>PI / Institution:</b> Limin Wu* (co-corr Rui-Ting Gao*, Lei Wang*) — Inner Mongolia University (IMU; dual Fudan Univ)</p><p>Multi-sheet zero-formula (&lt;f&gt;=0) 2D affine &amp; rational-scaling synthesis in 41467_2026_75533_MOESM5_ESM.xlsx (creator=&#x27;3115524418@qq.com&#x27;, lastModifiedBy=&#x27;陈昊杰&#x27;, 38 sheets, 0 comments): (1) Supplementary Fig. 11a (IMPS Nyquist profiles, n=152 points per curve): BOTH real (X) and imaginary (Y) axes of distinct photoelectrodes obey identical 2D affine transforms to ±5.00e-6 (exact 5-dp rounding half-ULP), e.g. Col A-&gt;I &amp; Col B-&gt;J: y = 1.1*x - 0.0043 (max_abs_err=5.000e-06, mean=2.572e-06/2.934e-06, r=1.0000000000); A-&gt;C &amp; B-&gt;D (1.028038x + 0.000916), A-&gt;E &amp; B-&gt;F (1.047619x - 0.005143), A-&gt;G &amp; B-&gt;H (1.078432x - 0.001236), A-&gt;K &amp; B-&gt;L (1.132353x - 0.002397); same pattern repeats in Supplementary Fig. 11b (n=136: 1.0294x, 1.0500x, 1.0704x, 0.9804x, 0.9775x). Internal negative control Fig. 11a(A) vs Fig. 11b(R): r=0.981296 (non-affine). (2) Supplementary Fig. 29b (In situ Raman *OOH intermediate spectra, n=435): zero-formula curves obey baseline-centered rational scaling (Y-1800) = (11/12)*(X-1800) (max_abs_err=9.167e-03, mean=3.236e-03, r=0.9999999999); also W vs X (24/23, int=-1800/23), W vs Y (22/23, int=+1800/23), Q vs R (120/121, int=+1800/121). (3) Supplementary Fig. 44a (n=459): B = 1.11*D (r=1.0000000000, rel_resid=2.157e-06). Live PubMed/Crossref verified Unretracted, 0 errata.</p></div>
+<div class='card'><h3>C164-L1-02 — HAINU_R3 | PMC13760036 (PMID 43020882)</h3><p><b>DOI:</b> <code>10.1038/s42003-026-10688-w</code> &nbsp;|&nbsp; <b>Journal:</b> <i>Communications Biology</i> (2026) &nbsp;|&nbsp; <b>Status:</b> Unretracted</p><p><b>PI / Institution:</b> Zhu Liu* — Hainan University / Yunnan Agricultural University (dual affil; co-author Juanjuan Li HAINU)</p><p>Double-series zero-formula (&lt;f&gt;=0) constant-offset &amp; hand-edited decimal-tail-locked growth curve fabrication in 42003_2026_10688_MOESM3_ESM.xlsx (creator=&#x27;wzc&#x27;, lastModifiedBy=&#x27;孤独的行路者1413612196&#x27;, Application=&#x27;WPS 表格&#x27;), sheet &#x27;Original data for the chart&#x27;, rows R109-R144 (t=0.0-22.6 h): (1) Col B (&#x27;WT+H2O2&#x27;) vs Col M: after R110 (0.0986 vs 0.0937), 34/34 consecutive timepoints (R111-R144) differ by exact +0.045600 (e.g. R111: 0.0934-&gt;0.1390; R118: 0.2666-&gt;0.3122; R142: 1.0283-&gt;1.0739; R144: 1.0425-&gt;1.0881; binomial p &lt; 1e-130). (2) Col H (&#x27;Δnrf+H2O2&#x27;) vs Col W (&#x27;Δnrf::nrf+H2O2&#x27;): rows R110-R119 are bit-identical (0.0000 diff), then rows R120-R144 (25/25 consecutive points) subtract hand-typed round hundredths/tenths (-0.03, -0.06, -0.13, -0.20, -0.25, -0.29, -0.29, -0.30, -0.32, -0.34, -0.37, -0.40, -0.43, -0.44, -0.46, -0.47, -0.48, -0.50, -0.53, -0.55, -0.55, -0.56, -0.56, -0.53, -0.60) while preserving ALL trailing 3rd-5th decimal digits (e.g. R142: 0.98053 -&gt; 0.42053, exact -0.56000; R143: 0.9518 -&gt; 0.4218, exact -0.5300; R144: 1.0266 -&gt; 0.4266, exact -0.6000). Live PubMed/Crossref verified Unretracted, 0 errata.</p></div>
+<h2>Per-Hub Clean Denominators</h2>
+<table>
+<thead><tr><th>Arm</th><th>Hub</th><th>Screened OA</th><th>Excel</th><th>WBs</th><th>L1</th><th>L2</th><th>Clean</th><th>L1 %</th><th>Notes</th></tr></thead>
+<tbody><tr><td>Arm1_C154_Escalation</td><td><code>TAO_GM_R1</code></td><td>26</td><td>1</td><td>8</td><td><b>0</b></td><td>0</td><td>1</td><td>0.00%</td><td>1/1 non-seed Excel paper (PMC13538708 Nat Commun 2026) auto-flagged on scientific-notation E-8/E-9 near-zero diff only; 0 verified new L1; combined incl. C154 seed PMC12749790 = 1/2 (50.0%)</td></tr>
+<tr><td>Arm1_C154_Escalation</td><td><code>CHE_RC_R1</code></td><td>55</td><td>8</td><td>11</td><td><b>0</b></td><td>0</td><td>8</td><td>0.00%</td><td>8/8 non-seed Excel CLEAN after raw-OOXML/physics verification: PMC12219658 = Cole-Cole re-plot of Fig 4a; PMC13194725 Fig 13c-d = exact Debye sigma/(2*pi*eps0*f) law (E*f=14.9264 const); Fig 4a = monotonic TGA drift; combined incl. C154 seed PMC13745501 = 1/9 (11.1%)</td></tr>
+<tr><td>Arm1_C154_Escalation</td><td><code>XIA_XL_R1</code></td><td>30</td><td>6</td><td>28</td><td><b>0</b></td><td>0</td><td>6</td><td>0.00%</td><td>6/6 non-seed Excel CLEAN (PMC10688041 = STRING DB textmining==combined_score; PMC7415184 = RNA-seq PValue/FDR sci-notation; PMC11197194 = middle author); combined incl. C154 seed PMC12328635 = 1/7 (14.3%)</td></tr>
+<tr><td>Arm2_Ring3_D1C</td><td><code>IMU_R3</code></td><td>40</td><td>20</td><td>56</td><td><b>1</b></td><td>0</td><td>19</td><td>5.00%</td><td>1/20 L1 (C164-L1-01 PMC13627670 Nat Commun 2026 Limin Wu*: IMPS 2D affine ±5e-6 + 1800-centered Raman 11/12 + 1.11x scaling); 19/20 CLEAN (95.0%)</td></tr>
+<tr><td>Arm2_Ring3_D1C</td><td><code>SXU_R3</code></td><td>92</td><td>15</td><td>18</td><td><b>0</b></td><td>0</td><td>15</td><td>0.00%</td><td>15/15 CLEAN (100.0%); all auto-flags rejected (IEEE-754 1-dp float reps, XPS/Raman peak quantization, monotonic drifts)</td></tr>
+<tr><td>Arm2_Ring3_D1C</td><td><code>GXU_R3</code></td><td>34</td><td>16</td><td>19</td><td><b>0</b></td><td>0</td><td>16</td><td>0.00%</td><td>16/16 CLEAN (100.0%); PMC12976049 Fig S5 shared M-CTA control + Fig 3c 1/6 quantization; PMC13377217 flat baseline; PMC13536869 paralog/dup locus p-values</td></tr>
+<tr><td>Arm2_Ring3_D1C</td><td><code>HAINU_R3</code></td><td>26</td><td>16</td><td>29</td><td><b>1</b></td><td>0</td><td>15</td><td>6.25%</td><td>1/16 L1 (C164-L1-02 PMC13760036 Comms Biol 2026 Zhu Liu* [dual HAINU/YNAU]: 34/34 exact +0.0456 offset + 25/25 hand-edited round subtraction preserving 4-5 dp); 15/16 CLEAN (93.75%)</td></tr>
+<tr><td>Arm1_Subtotal</td><td><code>C164_ARM1_SUBTOTAL</code></td><td>111</td><td>15</td><td>47</td><td><b>0</b></td><td>0</td><td>15</td><td>0.00%</td><td>0/15 new non-seed Excel L1; combined incl. 3 C154 seeds = 3/18 (16.67%). Zero recurrence detected in non-seed OA Excel pool.</td></tr>
+<tr><td>Arm2_Subtotal</td><td><code>C164_R3_SUBTOTAL</code></td><td>192</td><td>67</td><td>122</td><td><b>2</b></td><td>0</td><td>65</td><td>2.99%</td><td>2/67 L1 (2.99%), 65/67 CLEAN (97.01%); tightly matches C154 211 Ring-3 baseline (3/105 = 2.86%). 0 closed-form XML &amp; 0 ICLAC Table-1 hits across all 303 OA XMLs.</td></tr></tbody>
+</table>
+</body>
+</html>

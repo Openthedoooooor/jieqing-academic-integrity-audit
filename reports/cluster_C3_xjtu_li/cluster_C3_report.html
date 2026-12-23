@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team C3 三环聚类扩展法证审计报告 — 西安交大一附院（李磊/曾津课题组及同院基线）</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --l1:#b91c1c; --l1bg:#fef2f2; --l2:#b45309; --l2bg:#fffbeb; --clean:#047857; --cleanbg:#ecfdf5; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--text); margin:0; padding:24px; line-height:1.65; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:22px; box-shadow:0 6px 20px rgba(15,23,42,.15); }
+  .hero h1 { margin:0 0 8px 0; font-size:24px; }
+  .hero p { margin:4px 0; opacity:.92; font-size:14px; }
+  .kpi-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .kpi .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .kpi .val { font-size:28px; font-weight:700; margin:4px 0; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .txt-l1 { color:var(--l1); } .txt-l2 { color:var(--l2); } .txt-clean { color:var(--clean); } .txt-acc { color:var(--accent); }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-bottom:20px; }
+  h2 { margin:0 0 14px 0; font-size:18px; border-bottom:2px solid var(--border); padding-bottom:8px; color:#0f172a; }
+  h3 { margin:10px 0 8px 0; font-size:16px; }
+  .seed-box { background:#eff6ff; border-left:4px solid #2563eb; padding:14px 18px; border-radius:6px; font-size:14px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; color:#0f172a; word-break:break-all; }
+  .hit-card { border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:14px; }
+  .card-l1 { border-left:5px solid var(--l1); background:#fffafa; }
+  .card-l2 { border-left:5px solid var(--l2); background:#fffdf5; }
+  .hit-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .hit-journal { font-weight:600; color:#334155; font-size:13px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; margin-right:4px; }
+  .badge-l1 { background:var(--l1); color:#fff; }
+  .badge-l2 { background:var(--l2); color:#fff; }
+  .badge-ring { background:#1e293b; color:#fff; }
+  .badge-status { background:#fee2e2; color:#991b1b; }
+  .badge-fah { background:#dbeafe; color:#1e40af; }
+  .badge-ext { background:#e2e8f0; color:#334155; }
+  .badge-esc { background:#7c3aed; color:#fff; }
+  .badge-clean { background:var(--cleanbg); color:var(--clean); }
+  .meta-grid { display:grid; grid-template-columns:1fr; gap:4px; font-size:13px; margin:8px 0 10px 0; color:#334155; }
+  .evidence-box { background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-size:13.5px; color:#0f172a; }
+  .muted { color:var(--muted); }
+  details summary { cursor:pointer; font-weight:600; color:var(--accent); padding:6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Team C3 三环聚类扩展法证审计报告：西安交通大学第一附属医院</h1>
+    <p><strong>调查核心：</strong>李磊 / 曾津 / 范义增课题组（Ring 1）· 泌尿外科及哈佛合作网络（Ring 2）· 同院其他科室基线（Ring 3）</p>
+    <p><strong>协议原则：</strong>严格「零连坐」与「零假阳性人工逐格复核门禁」· 如实记录全部清白分母 · 生成时间：2026-12-15T17:18:59Z</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="lbl">探测与全文扫描规模</div><div class="val txt-acc">325 / 268</div><div class="sub">325 篇探测 · 268 篇 OA 全文 statcheck</div></div>
+    <div class="kpi"><div class="lbl">开放 Excel 审计总量</div><div class="val">57 篇 / 138 簿</div><div class="sub">806 工作表 · 111 万+ 数值单元格</div></div>
+    <div class="kpi"><div class="lbl">新增确证未撤稿 L1</div><div class="val txt-l1">3 篇</div><div class="sub">Ring 2 ×1（直接桥接种子）· Ring 3 ×2（本院独立课题组）</div></div>
+    <div class="kpi"><div class="lbl">新增确证未撤稿 L2</div><div class="val txt-l2">3 项</div><div class="sub">Ring 1 JCI 近复制 · Ring 2 无效 GEO · Ring 3 外单位主导</div></div>
+    <div class="kpi"><div class="lbl">逐格核验清白分母</div><div class="val txt-clean">51 / 56</div><div class="sub">91.07% 非种子开放 `.xlsx` 论文清白</div></div>
+    <div class="kpi"><div class="lbl">全院 RW 撤稿 / 勘误</div><div class="val">55 / 256</div><div class="sub">泌尿外科含 2 撤稿 + 10 图像勘误</div></div>
+  </div>
+
+  <section>
+    <h2>一、种子触发器复现与三环定量对比</h2>
+    <div class="seed-box">
+      <strong>已确证 L1 种子触发器（<code>SD-L1-04</code>，未撤稿，已作为阳性对照复现通过）：</strong>
+      <em>Nature Cell Biology</em> (2025-03-03)，DOI <code>10.1038/s41556-025-01610-3</code>，国自然杰青 <code>81925028</code>（范义增、曾津、<strong>李磊</strong>，联合哈佛医学院 Wenyi Wei、MD Anderson Boyi Gan）。单本工作簿 <code>41556_2025_1610_MOESM19_ESM.xlsx</code> 存在 4 处跨细胞系、跨药物整块数据复用与精确常数平移。下表严格区分「不含种子的新增统计」与「含种子参考行」。
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>审计环层与范围</th><th>检索/消歧总数</th><th>开放 `.xlsx` 审计篇数</th><th>数值单元格</th><th>新增 L1</th><th>新增 L2</th><th>清白分母</th><th>L1 / L1+L2 率</th><th>RW 撤稿</th><th>PubMed 勘误（图像）</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><strong>Ring1_SeedLab_ExclSeed</strong><br><small class="muted">Lei Li, Jin Zeng, Yizeng Fan (FAH-XJTU Urology, 2016-2026; strictly disambiguated, excl. Seed SD-L1-04 &amp; 35 homonyms)</small></td>
+        <td class="num">128</td>
+        <td class="num">10 (31 簿 / 133 表)</td>
+        <td class="num">248,579</td>
+        <td class="num"><strong class="txt-l1">0</strong></td>
+        <td class="num"><strong class="txt-l2">1</strong></td>
+        <td class="num"><strong class="txt-clean">9</strong></td>
+        <td class="num">0.00% / 10.00%</td>
+        <td class="num">1</td>
+        <td class="num">4 (4)</td>
+      </tr>
+    
+      <tr>
+        <td><strong>Ring1_InclSeed_Reference</strong><br><small class="muted">Ring 1 Seed Lab INCLUDING verified trigger Seed Paper SD-L1-04 (reference row)</small></td>
+        <td class="num">129</td>
+        <td class="num">11 (33 簿 / 151 表)</td>
+        <td class="num">267,218</td>
+        <td class="num"><strong class="txt-l1">1</strong></td>
+        <td class="num"><strong class="txt-l2">1</strong></td>
+        <td class="num"><strong class="txt-clean">9</strong></td>
+        <td class="num">9.09% / 18.18%</td>
+        <td class="num">1</td>
+        <td class="num">4 (4)</td>
+      </tr>
+    
+      <tr>
+        <td><strong>Ring2_CoreCollaborators</strong><br><small class="muted">Core XJTU 1st Affil Hosp Urology Collaborators &amp; Wenyi Wei/Jing Liu Network (2018-2026; strictly disjoint from Ring 1)</small></td>
+        <td class="num">181</td>
+        <td class="num">12 (25 簿 / 113 表)</td>
+        <td class="num">262,144</td>
+        <td class="num"><strong class="txt-l1">1</strong></td>
+        <td class="num"><strong class="txt-l2">0</strong></td>
+        <td class="num"><strong class="txt-clean">11</strong></td>
+        <td class="num">8.33% / 8.33%</td>
+        <td class="num">1</td>
+        <td class="num">8 (6)</td>
+      </tr>
+    
+      <tr>
+        <td><strong>Ring3_HospitalBaseline_OtherDepts</strong><br><small class="muted">First Affiliated Hospital of Xi&#x27;an Jiaotong University OTHER departments (non-Urology, 2019-2026; strictly disjoint from Ring 1 &amp; Ring 2)</small></td>
+        <td class="num">10,123</td>
+        <td class="num">34 (80 簿 / 542 表)</td>
+        <td class="num">599,420</td>
+        <td class="num"><strong class="txt-l1">2</strong></td>
+        <td class="num"><strong class="txt-l2">1</strong></td>
+        <td class="num"><strong class="txt-clean">31</strong></td>
+        <td class="num">5.88% / 8.82%</td>
+        <td class="num">53</td>
+        <td class="num">223 (全院汇总)</td>
+      </tr>
+    </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:13.5px;"><strong>跨论文区块比对 &amp; 「整数前缀篡改保留小数尾数」专项扫描结论：</strong>全部 57 篇跨三环工作簿之间<strong>未检出跨论文数值块复用（<code>cross_exact=0, cross_offset=0</code>）</strong>；针对种子论文 <code>MOESM19_ESM.xlsx</code> 新增暴露的「百位/整数前缀篡改保留小数尾数」（阳性对照命中 <code>Fig. 4f</code> Day 27 <code>[-200,-100,+100,0,-100]</code> 与 <code>Fig. 6</code> <code>[-30,-30,-30]</code> 共 8 处），在其余全部 56 篇 Ring 1/2/3 论文中专项检出为 <strong>0/56</strong>。</p>
+  </section>
+
+  <section>
+    <h2>二、人工逐格复核确证的新增 L1 / L2 发现（共 6 项，零假阳性）</h2>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div>
+          <span class="badge badge-l1">L1 · C3-L1-01</span>
+          <span class="badge badge-ring">Ring2</span>
+          <span class="badge badge-status">UNRETRACTED</span>
+          <span class="badge badge-ext">跨单位合作/外单位主导</span> <span class="badge badge-esc">建议升级 Ring 1/2 审计</span>
+        </div>
+        <div class="hit-journal">Nature Communications (2023)</div>
+      </div>
+      <h3>PRMT1 mediated methylation of cGAS suppresses anti-tumor immunity.</h3>
+      <div class="meta-grid">
+        <div><strong>DOI / PMID / PMCID：</strong><code>10.1038/s41467-023-38443-3</code> | PMID <code>37193698</code> | PMC10188589</div>
+        <div><strong>归属与网络关联：</strong>Seed-Lab Core Collaborator Bridge: First Author Jing Liu (dual-affiliated at BIDMC/Harvard &amp; XJTU MOE Key Lab of Environment and Genes Related to Diseases; current PI at FAH-XJTU Dept. of Urology jingliu@xjtu.edu.cn with 12 Lei Li co-authored papers 2020-2026); Senior Author Wenyi Wei (exact Harvard co-corresponding author of Seed Paper SD-L1-04 10.1038/s41556-025-01610-3).</div>
+        <div><strong>核心作者：</strong>Jing Liu (1st), Xia Bu, ..., Gordon J Freeman, Wenyi Wei (Corresponding)</div>
+        <div><strong>异常类型：</strong><code>L1-A Cross-Organ &amp; Cross-Drug Exact Source Data Duplication (10/10 6-decimal cells + identical 17-digit TTEST p-value)</code></div>
+        <div><strong>涉事文件与元数据：</strong><code>Source_data_for_bar_graph.xlsx</code> (creator=Microsoft Office User; created=2023-03-30T09:30:28Z; modified=2023-04-03T13:10:14Z)</div>
+        <div><strong>精确单元格坐标：</strong><code>figure 6g!D12:E16 (pancreas: Vehicle vs MS023 i.p. 50 mg/kg) === figure 6i!D5:E9 (small intestine: PBS vs GSK3368715 gavage 80 mg/kg); E17 === E10 (=TTEST p=0.011555681231199773)</code></div>
+      </div>
+      <div class="evidence-box"><strong>逐格法证复核证据：</strong>Source Data 工作簿 Source_data_for_bar_graph.xlsx 中，表 figure 6g（腹腔注射 50 mg/kg PRMT1 抑制剂 MS023 处理 14 天后小鼠胰腺 pancreas 组织 mPD-L1 定量，Vehicle D12:D16 = [0.734583, 2.318013, 0.510535, 0.776799, 0.660069]，MS023 E12:E16 = [4.108932, 3.706788, 5.066939, 3.078615, 9.987175]）与表 figure 6i（灌胃 80 mg/kg PRMT5 抑制剂 GSK3368715 处理 14 天后小鼠小肠 small intestine 组织 mPD-L1 定量，PBS D5:D9 与 GSK3368715 E5:E9）全部 10/10 个 6 位小数实测值 100% 逐格完全一致（跨器官、跨药物、跨给药途径、跨对照组），并由此计算得出 17 位有效数字完全一致的 TTEST p 值 0.011555681231199773。该文第一作者 Jing Liu 署名西安交大教育部环境与疾病相关基因重点实验室（后入职西交大一附院泌尿外科任 PI，与李磊合著 12 篇论文），通讯作者 Wenyi Wei 与种子论文 SD-L1-04（Nature Cell Biology 2025）为同一哈佛医学院通讯作者。</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div>
+          <span class="badge badge-l1">L1 · C3-L1-02</span>
+          <span class="badge badge-ring">Ring3</span>
+          <span class="badge badge-status">UNRETRACTED</span>
+          <span class="badge badge-fah">本院主导</span> <span class="badge badge-esc">建议升级 Ring 1/2 审计</span>
+        </div>
+        <div class="hit-journal">Cell Death &amp; Differentiation (2026)</div>
+      </div>
+      <h3>FKBP10 dictates RAD51 stability to drive resistance of DNA-damaging therapies in breast cancer.</h3>
+      <div class="meta-grid">
+        <div><strong>DOI / PMID / PMCID：</strong><code>10.1038/s41418-026-01927-y</code> | PMID <code>43058217</code> | PMC13786416</div>
+        <div><strong>归属与网络关联：</strong>FAH-XJTU Other Department (100% Primary First &amp; Corresponding Lab): Department of Endocrinology &amp; Metabolism and International Joint Research Center for Tumor Precision Medicine of Shaanxi Province, The First Affiliated Hospital of Xi&#x27;an Jiaotong University.</div>
+        <div><strong>核心作者：</strong>Zhen Yang (1st), Yan Liu, Hexiang Li, ..., Peng Hou (Corresponding, phou@xjtu.edu.cn)</div>
+        <div><strong>异常类型：</strong><code>L1-A Proteomics Table Cross-Protein Exact 16-Digit Row Duplication + Dual Sort-Order Break on Title-Hero Protein RAD51</code></div>
+        <div><strong>涉事文件与元数据：</strong><code>41418_2026_1927_MOESM4_ESM.xlsx</code> (creator=振 杨; lastModifiedBy=振 杨; created=2025-10-13T15:22:41Z; modified=2026-08-31T05:38:21Z)</div>
+        <div><strong>精确单元格坐标：</strong><code>Supplementary Table S3!D11:L11 (Q06609, RAD51) === Supplementary Table S3!D44:L44 (Q8NBS9, TXNDC5)</code></div>
+      </div>
+      <div class="evidence-box"><strong>逐格法证复核证据：</strong>在定量蛋白质组差异表 Supplementary Table S3（MCF-7 细胞敲低 FKBP10 与对照 NC 组的 115 个差异蛋白，Down 组严格按 SH/NC Ratio 升序排列）中，论文标题核心靶蛋白 Row 11（Q06609, RAD51）与完全无关的内质网硫氧还蛋白 Row 44（Q8NBS9, TXNDC5）的全部 8/8 个 16 位 IEEE-754 双精度浮点数值逐位完全一致：SH/NC Ratio=0.4403478311138964、P=8.950061146562924e-08、NC_01~03=[1.136011123929513, 1.153013302609523, 1.166419826946524]、SH_01~03=[0.5073209499831769, 0.5114160007627145, 0.5028604318114521]。更具决定性的是排序破口证据：整张 117 行表格按 SH/NC Ratio 升序排列，全表仅存在 2 处排序破坏，恰好就是 Row 11（RAD51=0.4403 排在 Row 10 FASN=0.4510 之后，且 FASN 的 Ratio 仅保留 9 位小数而非其余行的 16 位）与 Row 44（TXNDC5=0.4403 夹在 Row 43 SLC43A3=0.5917 与 Row 45 RNPS1=0.6015 之间）。RAD51 与 TXNDC5 无共享肽段，8/8 个 16 位质谱定量值完全一致且伴随双重排序破口，构成确凿的 L1 级蛋白组表人工篡改/行覆盖证据。按三环协议建议对该课题组（侯鹏课题组）独立升级启动 Ring 1/2 审计。</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div>
+          <span class="badge badge-l1">L1 · C3-L1-03</span>
+          <span class="badge badge-ring">Ring3</span>
+          <span class="badge badge-status">UNRETRACTED</span>
+          <span class="badge badge-fah">本院主导</span> <span class="badge badge-esc">建议升级 Ring 1/2 审计</span>
+        </div>
+        <div class="hit-journal">Nature Communications (2026)</div>
+      </div>
+      <h3>CCDC120 phase separation contributes to desmosomal integrity and epidermal barrier function.</h3>
+      <div class="meta-grid">
+        <div><strong>DOI / PMID / PMCID：</strong><code>10.1038/s41467-026-72821-x</code> | PMID <code>42098154</code> | PMC13365428</div>
+        <div><strong>归属与网络关联：</strong>FAH-XJTU Co-Corresponding Author: Ning Huang (Department of Anesthesiology &amp; Center for Brain Science, The First Affiliated Hospital of Xi&#x27;an Jiaotong University + Institute of Neuroscience, XJTU, ning.huang@xjtu.edu.cn); co-corresponding with Junlin Teng &amp; Jianguo Chen (Peking University).</div>
+        <div><strong>核心作者：</strong>Hui Meng (1st, XJTU), Wei Zhao, ..., Junlin Teng (PKU), Jianguo Chen (PKU), Ning Huang (FAH-XJTU/XJTU, Corresponding)</div>
+        <div><strong>异常类型：</strong><code>L1-A Multi-Column FRAP Sample-Size Inflation Block Duplication (6 consecutive droplets x 29 timepoints = 174 cells + Fig. S4i duplicate WT curve)</code></div>
+        <div><strong>涉事文件与元数据：</strong><code>41467_2026_72821_MOESM4_ESM.xlsx</code> (creator=MH; lastModifiedBy=Huang Ning; created=2023-05-12T11:15:00Z; modified=2026-03-19T07:33:12Z)</div>
+        <div><strong>精确单元格坐标：</strong><code>Fig. 3j!M2:R30 (droplet#12..#17) === Fig. 3j!AA2:AF30 (droplet#26..#31) [6x29=174 cells exact]; Fig. S4i!G3:G21 (WT#6) === Fig. S4i!H3:H21 (WT#7) [19 cells exact]</code></div>
+      </div>
+      <div class="evidence-box"><strong>逐格法证复核证据：</strong>Source Data 工作簿 41467_2026_72821_MOESM4_ESM.xlsx（lastModifiedBy=Huang Ning）存在两处独立确凿的整列克隆：(1) 在 Fig. 3j（CCDC120 体外液滴 FRAP 荧光漂白恢复曲线，正文图注明确声明 &#x27;n = 31 droplets were measured from three independent experiments&#x27;）中，连续 6 列 droplet#26~#31（AA2:AF30，每列 29 个时间点共 174 个 6 位小数荧光值）与 droplet#12~#17（M2:R30）100% 逐格完全一致——即实际仅 25 个独立液滴，通过整块复制 6 列将样本量从 n=25 虚增至 n=31；(2) 同工作簿 Fig. S4i 中，WT#7（H3:H21，19 个时间点 6–7 位小数）与 WT#6（G3:G21）100% 逐格完全一致。按三环协议建议对该通讯课题组独立升级启动 Ring 1/2 审计。</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <div>
+          <span class="badge badge-l2">L2 · C3-L2-01</span>
+          <span class="badge badge-ring">Ring1</span>
+          <span class="badge badge-status">UNRETRACTED</span>
+          <span class="badge badge-fah">本院主导</span> 
+        </div>
+        <div class="hit-journal">The Journal of Clinical Investigation (2025)</div>
+      </div>
+      <h3>Cancer-associated SPOP mutations enlarge nuclear size and facilitate nuclear envelope rupture upon farnesyltransferase inhibitor treatment.</h3>
+      <div class="meta-grid">
+        <div><strong>DOI / PMID / PMCID：</strong><code>10.1172/jci189048</code> | PMID <code>40662365</code> | PMC12259254</div>
+        <div><strong>归属与网络关联：</strong>Ring 1 Seed Lab (100% Primary Lab): Jian Ma, Jing Liu, Yang Gao, Lei Li (Corresponding), Dept. of Urology, The First Affiliated Hospital of Xi&#x27;an Jiaotong University.</div>
+        <div><strong>核心作者：</strong>Jian Ma (Co-Corresponding), Jing Liu, Yang Gao, Chenji Wang, Lei Li (Corresponding)</div>
+        <div><strong>异常类型：</strong><code>L2 Dual-Figure Near-Duplicate / Copy-Jitter Replicates (Fig. 2C WB CHX r=0.999976 + Fig. S6F Xenograft Tumor r=0.999920 with Monotonic Drift)</code></div>
+        <div><strong>涉事文件与元数据：</strong><code>JCI189048.sdval.xlsx</code> (creator=admin; lastModifiedBy=MA JIAN; created=2015-06-05T18:19:34Z; modified=2025-04-03T09:32:26Z)</div>
+        <div><strong>精确单元格坐标：</strong><code>Fig. 2C!E3:E8 vs G3:G8 (MYC SPOP Rep1 vs Rep3, r=0.999976); Fig. S6F!S3:S9 vs T3:T9 (Lonafarnib+SPOP F133V Mouse 3 vs Mouse 4, r=0.999920)</code></div>
+      </div>
+      <div class="evidence-box"><strong>逐格法证复核证据：</strong>在李磊/马建团队 2025 年 JCI 支持数据工作簿 JCI189048.sdval.xlsx（lastModifiedBy=MA JIAN）中检出两处高风险近复制/微扰（严格定级为 L2 需调取原始 WB 全膜与动物测量记录核查）：(1) Fig. 2C（LMNB2 环己酰亚胺半衰期实验，正文图注明确声明 &#x27;mean ± SD of 3 biological replicates (n = 3)&#x27;）中，MYC SPOP 组复孔 1（E3:E8）与复孔 3（G3:G8）跨 6 个非单调时间点相关性高达 r=0.999976，差值 G-E 恒负且极小（[-0.00527, -0.00582, -0.00571, -0.00112, -0.00202, -0.00158]），两者在 t=8h 同时反常回升 +0.0135/+0.0136（复孔 2 F 列呈下降 -0.0389）且在 t=16h 同时回升 +0.0256/+0.0247；(2) Fig. S6F（Lonafarnib+SPOP F133V 小鼠皮下瘤体积曲线，Day 0–18 共 7 个时间点）中，第 3 只与第 4 只小鼠（S3:S9 vs T3:T9）在经历 Day 0→3 上升、Day 3→15 缩小、Day 15→18 回弹的两次非单调拐点下相关性仍达 r=0.999920，且逐日差值严格单调递增（T-S = [+0.44, +0.57, +0.63, +0.67, +0.80, +0.86, +1.03] mm³）。</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <div>
+          <span class="badge badge-l2">L2 · C3-L2-02</span>
+          <span class="badge badge-ring">Ring3</span>
+          <span class="badge badge-status">UNRETRACTED</span>
+          <span class="badge badge-ext">跨单位合作/外单位主导</span> 
+        </div>
+        <div class="hit-journal">Nature Cell Biology (2025)</div>
+      </div>
+      <h3>The nuclear matrix stabilizes primed-specific genes in human pluripotent stem cells.</h3>
+      <div class="meta-grid">
+        <div><strong>DOI / PMID / PMCID：</strong><code>10.1038/s41556-024-01595-5</code> | PMID <code>39789220</code> | 无</div>
+        <div><strong>归属与网络关联：</strong>External Corresponding Lab (SUSTech Andrew P Hutchins &amp; Yiming Li + Guangzhou Med Univ Dongwei Li); FAH-XJTU Reproductive Medicine (Wenting Yang, Guoqing Tong) are middle co-authors ONLY — NOT FAH-XJTU-led.</div>
+        <div><strong>核心作者：</strong>Gang Ma (1st, SUSTech), ..., Wenting Yang (FAH-XJTU), Guoqing Tong (FAH-XJTU), ..., Yiming Li &amp; Andrew P Hutchins (Corresponding, SUSTech)</div>
+        <div><strong>异常类型：</strong><code>L2 Undisclosed Control Relabeling / Cross-Condition Reuse (Wild-Type H1 STORM data relabeled as shLUC knockdown control, 41/41 cells x 2 metrics)</code></div>
+        <div><strong>涉事文件与元数据：</strong><code>41556_2024_1595_MOESM8_ESM.xlsx</code> (N/A)</div>
+        <div><strong>精确单元格坐标：</strong><code>raw data and plot data!C775:C815 &amp; F775:F815 (EDF 6d,f untransfected H1) === C824:C864 &amp; F824:F864 (EDF 6h,j shLUC knockdown control) === D55:D95 (Fig 3b,c Primed)</code></div>
+      </div>
+      <div class="evidence-box"><strong>逐格法证复核证据：</strong>在 41556_2024_1595_MOESM8_ESM.xlsx 中，Extended Data Fig. 6h,j 的慢病毒敲低对照组 shLUC（HNRNPU 聚类密度 C824:C864 及共定位比例 F824:F864，共 41 个单细胞×2 指标=82 个 5 位小数数值）与 Extended Data Fig. 6d,f 未转染野生型 H1（C775:C815、F775:F815）及 Fig. 3b,c Primed 组（D55:D95）100% 逐格完全一致。因该文通讯及第一单位为南方科技大学与广州医科大学（西交大一附院生殖医学科仅为中间合作作者），且不能完全排除共用对照未在图注声明的情形，严格定级为 L2 并在医院基线统计中明确标注非本院主导。</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <div>
+          <span class="badge badge-l2">L2 · C3-L2-03</span>
+          <span class="badge badge-ring">Ring2</span>
+          <span class="badge badge-status">UNRETRACTED</span>
+          <span class="badge badge-fah">本院主导</span> 
+        </div>
+        <div class="hit-journal">Cell Death &amp; Disease (2024) &amp; Cell Death Discovery (2022) (2024)</div>
+      </div>
+      <h3>Two Urology Ring-2 papers citing non-existent NCBI GEO accession GSE62293</h3>
+      <div class="meta-grid">
+        <div><strong>DOI / PMID / PMCID：</strong><code>10.1038/s41419-024-06464-5;10.1038/s41420-022-01069-3</code> | PMID <code>38246916;35668070</code> | PMC10817881;PMC9203556</div>
+        <div><strong>归属与网络关联：</strong>Ring 2 Core Collaborators (FAH-XJTU Dept. of Urology): Kaijie Wu, Xinyang Wang, Dalin He, Shiqi Wu, Yanan Gu.</div>
+        <div><strong>核心作者：</strong>Yanan Gu, Shiqi Wu, ..., Xinyang Wang, Dalin He, Kaijie Wu</div>
+        <div><strong>异常类型：</strong><code>L2 Cross-Paper Propagation of Non-Existent GEO Accession (GSE62293 -&gt; NOT_FOUND in NCBI GEO)</code></div>
+        <div><strong>涉事文件与元数据：</strong><code>N/A (GEO/XML Omics Compliance Audit)</code> (Live verified via NCBI GEO acc.cgi)</div>
+        <div><strong>精确单元格坐标：</strong><code>PMC9203556 (2022) Methods &amp; Fig. 1B; PMC10817881 (2024) Results &amp; Supp Fig. 1A</code></div>
+      </div>
+      <div class="evidence-box"><strong>逐格法证复核证据：</strong>西交大一附院泌尿外科 Ring 2 核心合作团队（吴开杰、王新阳、贺大林等）2022 年 Cell Death Discovery（PMID 35668070）与 2024 年 Cell Death &amp; Disease（PMID 38246916）两篇论文均在正文中声称下载并分析了公共队列 GSE62293，但经 NCBI GEO 官方接口实时核验，GSE62293 为不存在的无效编号（疑似将真实前列腺癌队列 GSE69223 笔误后跨年度复制传播，且 2022 年论文在同一段既列了 GSE69223 又列了无效的 GSE62293，2024 年论文进一步仅列 GSE62293）。</div>
+    </div>
+    
+  </section>
+
+  <section>
+    <h2>三、Ring 1 与 Ring 2 历史撤稿及勘误档案（均已调取官方通知全文核实）</h2>
+    <table>
+      <thead><tr><th>环层</th><th>原文 PMID / DOI</th><th>期刊（年份）</th><th>状态与通知日期</th><th>官方通知原文要点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ring 1</strong></td><td><code>33145996</code><br><code>10.1002/2211-5463.13025</code></td><td><em>FEBS Open Bio</em> (2020/2021)</td><td><span class="badge badge-l1">已撤稿</span> 2022-12-12</td><td>李磊末位作者、梁亮一作。官方声明 <code>PMC9891741</code> 指出第三方举报揭示本文与先前文章存在「不恰当且无法解释的重复」，经主编与作者协商撤稿；RW 标注图像重复/论文工厂/虚假署名。</td></tr>
+        <tr><td><strong>Ring 1</strong></td><td><code>28182001</code><br><code>10.1038/cddis.2017.9</code></td><td><em>Cell Death &amp; Disease</em> (2017)</td><td><span class="badge badge-l2">图像勘误</span> 2026-04-17</td><td>曾津/贺大林/王新阳等。<code>PMC13090392</code> 替换 <strong>4 处误用图像面板</strong>（Fig. 3A, 4C, 4F, 4G）。</td></tr>
+        <tr><td><strong>Ring 1</strong></td><td><code>26625310</code> / <code>28030804</code> / <code>29467870</code></td><td><em>Oncotarget</em> (2016, 2017), <em>Oncol Lett</em> (2018)</td><td><span class="badge badge-l2">3 篇图像勘误</span> 2019–2022</td><td>全部 3 篇均为明确图像错误/重复/面板重叠替换（<code>PMC6570470</code>, <code>PMC8901075</code>, <code>PMC8228379</code>）。Ring 1 勘误 4/4（100%）为图像问题。</td></tr>
+        <tr><td><strong>Ring 2</strong></td><td><code>33846765</code><br><code>10.3892/ijmm.2021.4932</code></td><td><em>Int J Mol Med</em> (2021)</td><td><span class="badge badge-l1">已撤稿</span> 2023-06-09</td><td>吴开杰（与 Ring 1 合著 20 篇）等，署名西交大第一医院泌尿外科。RW 标注图像重复/第三方调查/论文工厂。</td></tr>
+        <tr><td><strong>Ring 2</strong></td><td><code>31164632</code>, <code>31534497</code>, <code>30226607</code>, <code>32901879</code>, <code>32902124</code>, <code>29702203</code></td><td><em>CDDis</em>, <em>Theranostics</em>, <em>Oncol Rep</em> ×2, <em>JCMM</em>, <em>Cell Signal</em></td><td><span class="badge badge-l2">6 篇图像勘误</span> 2022–2026</td><td>分别承认 Fig. 6B 误用、Fig. 2 GAPDH 条带误用、划痕/迁移图重复及图件错误替换（另 1 篇 <code>39289451</code> 仅共同一作漏标，属良性勘误已排除）。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、清白分母完整核验台账（51 篇确认 CLEAN 的开放 Excel 论文）</h2>
+    <p style="font-size:13.5px;color:var(--muted);">遵循「零连坐」原则，以下 51 篇经人工逐格核验无任何 L1/L2 异常的开放 Source Data 论文（含 Ring 1 其他论文 9 篇、Ring 2 合作论文 11 篇、Ring 3 本院其他科室论文 31 篇）均如实计入清白分母。</p>
+    <details>
+      <summary>展开查看全部 51 篇已核验清白论文明细（点击展开）</summary>
+      <table>
+        <thead><tr><th>环层</th><th>年份</th><th>DOI / PMID</th><th>期刊</th><th>科室</th><th>工作簿/表数</th><th>状态</th><th>人工放行理由</th></tr></thead>
+        <tbody>
+      <tr>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1002/advs.79077</code></td>
+        <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany)</td>
+        <td>Urology</td>
+        <td class="num">3 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1038/s41388-025-03588-6</code></td>
+        <td>Oncogene</td>
+        <td>Urology</td>
+        <td class="num">1 / 3</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Table S4 explicitly states &#x27;Merged lipidomic results of Chain Types from Supplementary Table 2&#x27;.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1038/s41467-024-45796-w</code></td>
+        <td>Nature communications</td>
+        <td>Urology</td>
+        <td class="num">6 / 20</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Supp Fig 1c RB1/MYC cell-line panel legitimately re-plotted in Supp Fig 2c-d IC50 correlations; Fig 4 / Supp Fig 12 linear hit was high-leverage dose header (50/100 uM).</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1126/sciadv.adk8908</code></td>
+        <td>Science advances</td>
+        <td>Urology</td>
+        <td class="num">1 / 2</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1016/j.ebiom.2024.105162</code></td>
+        <td>EBioMedicine</td>
+        <td>Urology</td>
+        <td class="num">1 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1038/s41467-024-54978-5</code></td>
+        <td>Nature communications</td>
+        <td>Urology</td>
+        <td class="num">1 / 14</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: 12 shared near-zero 6-dec floats between 500-patient TCGA wGII and 2000-row ITC calorimetry trace are benign numeric collisions.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2023</td>
+        <td><code>10.1172/jci166647</code></td>
+        <td>The Journal of clinical investigation</td>
+        <td>Urology</td>
+        <td class="num">1 / 3</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2023</td>
+        <td><code>10.1038/s41467-023-37499-5</code></td>
+        <td>Nature communications</td>
+        <td>Urology</td>
+        <td class="num">1 / 8</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Fig 6 linear hit was high-leverage drug concentration header (125 vs 250) above small viability values.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring1</td>
+        <td>2020</td>
+        <td><code>10.1038/s41556-020-0562-4</code></td>
+        <td>Nature cell biology</td>
+        <td>Urology</td>
+        <td class="num">15 / 41</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Same MDA-MB-231 cDNA batch GAPDH housekeeping Ct shared across panels + benign qPCR ΔCt→ΔΔCt subtraction + duplicate NIHMS archive copies.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2025</td>
+        <td><code>10.1007/s00335-024-10081-0</code></td>
+        <td>Mammalian genome : official journal of the International Mammalian Genome Society</td>
+        <td>Urology</td>
+        <td class="num">1 / 5</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Cochran&#x27;s Q heterogeneity p-value vs MR-PRESSO global test p-value naturally correlate (r=0.998) on the same SNP set.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2025</td>
+        <td><code>10.1186/s12967-025-06138-6</code></td>
+        <td>Journal of translational medicine</td>
+        <td>Urology</td>
+        <td class="num">1 / 2</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2025</td>
+        <td><code>10.1080/21505594.2025.2473631</code></td>
+        <td>Virulence</td>
+        <td>Urology</td>
+        <td class="num">1 / 12</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Mathematical identity OR = exp(beta) ≈ 1 + beta for small beta in GSMR table.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2024</td>
+        <td><code>10.1186/s12920-024-01825-7</code></td>
+        <td>BMC medical genomics</td>
+        <td>Urology</td>
+        <td class="num">3 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2024</td>
+        <td><code>10.1038/s41598-024-66020-1</code></td>
+        <td>Scientific reports</td>
+        <td>Urology</td>
+        <td class="num">1 / 0</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2024</td>
+        <td><code>10.1038/s43018-024-00822-0</code></td>
+        <td>Nature cancer</td>
+        <td>Urology</td>
+        <td class="num">12 / 23</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: ExD Fig 5a/5b/5c are nested clinical trial pathological response strata (pT0 ⊂ pCR ⊂ pDS) of the same patient cohort.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2024</td>
+        <td><code>10.1038/s41598-024-72985-w</code></td>
+        <td>Scientific reports</td>
+        <td>Urology</td>
+        <td class="num">1 / 5</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2024</td>
+        <td><code>10.1186/s13098-024-01520-8</code></td>
+        <td>Diabetology &amp; metabolic syndrome</td>
+        <td>Urology</td>
+        <td class="num">1 / 13</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Taxonomic nesting (family Bifidobacteriaceae = sole family in order Bifidobacteriales in MiBioGen) + Table 9 significant subset of Table 10.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2024</td>
+        <td><code>10.1002/cam4.70506</code></td>
+        <td>Cancer medicine</td>
+        <td>Urology</td>
+        <td class="num">1 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2023</td>
+        <td><code>10.1007/s13402-023-00813-w</code></td>
+        <td>Cellular oncology (Dordrecht, Netherlands)</td>
+        <td>Urology</td>
+        <td class="num">1 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring2</td>
+        <td>2022</td>
+        <td><code>10.1038/s41467-022-29401-6</code></td>
+        <td>Nature communications</td>
+        <td>Urology</td>
+        <td class="num">1 / 10</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Fig 6 group curves legitimately match Supp Fig 6 individual mouse spider plots (same mouse IDs A1..C5); Supp Fig 3 =C31/0.13315 is benign PCMV6=1.0 normalization.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41418-025-01563-y</code></td>
+        <td>Cell death and differentiation</td>
+        <td>Hematology</td>
+        <td class="num">3 / 4</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: ChIP-seq raw counts vs log2rpm normalization.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41418-025-01620-6</code></td>
+        <td>Cell death and differentiation</td>
+        <td>Cardiovascular Surgery</td>
+        <td class="num">1 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41419-026-08433-6</code></td>
+        <td>Cell death &amp; disease</td>
+        <td>Clinical Laboratory</td>
+        <td class="num">1 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-69311-5</code></td>
+        <td>Nature communications</td>
+        <td>Clinical Laboratory</td>
+        <td class="num">1 / 12</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: High-leverage single outlier (6171 pg/mL ELISA stacked with ~1.0 mRNA in same column).</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-70858-6</code></td>
+        <td>Nature communications</td>
+        <td>Radiation Oncology</td>
+        <td class="num">1 / 15</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-71388-x</code></td>
+        <td>Nature communications</td>
+        <td>Dermatology</td>
+        <td class="num">1 / 82</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-71882-2</code></td>
+        <td>Nature communications</td>
+        <td>Gynecology and Obstetrics</td>
+        <td class="num">1 / 6</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: AMI vs NMI clustering metrics + Bin_Start vs Bin_End histogram bin edges.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-73290-y</code></td>
+        <td>Nature communications</td>
+        <td>Gastroenterology</td>
+        <td class="num">2 / 40</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Microbiome proportion summary legitimately shared between Fig 5C and Supp Fig S5B.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41591-026-04441-3</code></td>
+        <td>Nature medicine</td>
+        <td>Cardiovascular Medicine</td>
+        <td class="num">8 / 19</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-75162-x</code></td>
+        <td>Nature communications</td>
+        <td>Psychiatry and Center for Brain Science</td>
+        <td class="num">1 / 16</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-76393-8</code></td>
+        <td>Nature communications</td>
+        <td>Hematology</td>
+        <td class="num">2 / 0</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-76392-9</code></td>
+        <td>Nature communications</td>
+        <td>Other/Unspecified</td>
+        <td class="num">5 / 23</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Clinical ctDNA patient measurements legitimately re-plotted across main Fig 3G/5D and Supp Fig S9A-C.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-76372-z</code></td>
+        <td>Nature communications</td>
+        <td>Pathology</td>
+        <td class="num">1 / 42</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Pathology LLM benchmark Fig 2c legitimately re-plotted in Supp Fig 2a-b; discrete small-n accuracy fractions k/22.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-77298-2</code></td>
+        <td>Nature communications</td>
+        <td>Clinical Laboratory</td>
+        <td class="num">1 / 13</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-78434-8</code></td>
+        <td>Nature communications</td>
+        <td>Other/Unspecified</td>
+        <td class="num">1 / 10</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Stacked high-leverage count block (6459 vs 5024) above small values.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s41467-026-79101-8</code></td>
+        <td>Nature communications</td>
+        <td>Hepatobiliary Surgery</td>
+        <td class="num">1 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2026</td>
+        <td><code>10.1038/s42003-026-10899-1</code></td>
+        <td>Communications biology</td>
+        <td>Medical Imaging</td>
+        <td class="num">2 / 8</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: EEG Sham raw table (Fig 3 A:I) legitimately reformatted side-by-side with Theta-DLPFC (K:P) + duplicate ESM copy.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-56513-6</code></td>
+        <td>Nature communications</td>
+        <td>Medical Oncology and Department of Talent Highland</td>
+        <td class="num">1 / 0</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1186/s12885-025-13657-4</code></td>
+        <td>BMC cancer</td>
+        <td>Breast Surgery</td>
+        <td class="num">1 / 7</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1186/s13046-025-03338-2</code></td>
+        <td>Journal of experimental &amp; clinical cancer research : CR</td>
+        <td>Endocrinology and International Joint Research Center for Tumor Precision Medicine of Shaanxi Province</td>
+        <td class="num">2 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41591-025-03651-5</code></td>
+        <td>Nature medicine</td>
+        <td>Otolaryngology</td>
+        <td class="num">8 / 9</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41591-025-03658-y</code></td>
+        <td>Nature medicine</td>
+        <td>Internal Medicine Oncology</td>
+        <td class="num">2 / 4</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-61443-4</code></td>
+        <td>Nature communications</td>
+        <td>Cardiology</td>
+        <td class="num">8 / 63</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Sorted mouse aging-clock quantiles (FAMY/GRAIL) + same 18-mo muscle DEG list in Fig 6c volcano and Fig 7c pathway.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s42003-025-08628-1</code></td>
+        <td>Communications biology</td>
+        <td>Dermatology</td>
+        <td class="num">1 / 8</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41419-025-08144-4</code></td>
+        <td>Cell death &amp; disease</td>
+        <td>Renal Transplantation</td>
+        <td class="num">3 / 1</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-65421-8</code></td>
+        <td>Nature communications</td>
+        <td>Critical Care Nephrology and Blood Purification</td>
+        <td class="num">7 / 7</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-65555-9</code></td>
+        <td>Nature communications</td>
+        <td>Other/Unspecified</td>
+        <td class="num">2 / 21</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Hardcoded 0 in =G/F*100 column when denominator F=0 (#DIV/0! guard) + Supp Data 3 raw table vs Fig 3e plot data.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-66307-5</code></td>
+        <td>Nature communications</td>
+        <td>Respiratory and Critical Care Medicine</td>
+        <td class="num">1 / 12</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-67967-z</code></td>
+        <td>Nature communications</td>
+        <td>Radiotherapy</td>
+        <td class="num">1 / 13</td>
+        <td><span class="badge badge-clean">CLEAN_ZERO_RAW_FLAGS</span></td>
+        <td><small>Zero raw anomalies across all XML/formula/3-tier/jitter/2D checks.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2025</td>
+        <td><code>10.1038/s41467-025-67578-8</code></td>
+        <td>Nature communications</td>
+        <td>Orthopedics</td>
+        <td class="num">1 / 23</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: GWAS Both-gender mean vs Female mean + small SE values across traits.</small></td>
+      </tr>
+    
+      <tr>
+        <td>Ring3</td>
+        <td>2024</td>
+        <td><code>10.1186/s12885-024-12916-0</code></td>
+        <td>BMC cancer</td>
+        <td>Hepatobiliary and Pancreatic Surgery</td>
+        <td class="num">1 / 6</td>
+        <td><span class="badge badge-clean">CLEAN_AFTER_MANUAL_CHECK</span></td>
+        <td><small>Cleared: Benign blank subtraction (siRNA vs siRNA-blank, NC vs NC-blank) and qPCR ΔCt/ΔΔCt formula.</small></td>
+      </tr>
+    </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section>
+    <h2>五、待调取机构 PDF 深化审计优先队列（共 85 篇，展示前 25 篇）</h2>
+    <p style="font-size:13.5px;color:var(--muted);">完整队列已输出至 <code>need_institutional_pdf.csv</code>，重点覆盖 Ring 1 李磊/曾津/范义增课题组发表于 <em>Cancer Cell</em>、<em>Cell Metabolism</em>、<em>Molecular Cell</em>、<em>Cancer Research</em>、<em>Cancer Letters</em> 等闭源顶刊的未审计全文。</p>
+    <table>
+      <thead><tr><th>优先级</th><th>环层</th><th>年份</th><th>DOI / PMID</th><th>期刊</th><th>标题</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1016/j.ccell.2025.12.013</code></td>
+        <td>Cancer cell</td>
+        <td>Ubiquitination-directed cytosolic DNA degradation governs cGAS-STING-mediated immune </td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1016/j.molcel.2026.05.010</code></td>
+        <td>Molecular cell</td>
+        <td>NuRD-enabled CTCF-TET crosstalk orchestrates epigenome reprogramming and genome archi</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1016/j.cmet.2026.11.013</code></td>
+        <td>Cell metabolism</td>
+        <td>Energy status governs itaconate abundance to regulate tumor progression.</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1016/j.cmet.2024.11.012</code></td>
+        <td>Cell metabolism</td>
+        <td>Itaconate transporter SLC13A3 confers immunotherapy resistance via alkylation-mediate</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1158/0008-5472.can-24-4096</code></td>
+        <td>Cancer research</td>
+        <td>A Peptide-Based PROTAC Degrader of BRCA2 Sensitizes Metastatic Castration-Resistant P</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1016/j.molcel.2024.08.001</code></td>
+        <td>Molecular cell</td>
+        <td>Consecutive palmitoylation and phosphorylation orchestrates NLRP3 membrane traffickin</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2023</td>
+        <td><code>10.1016/j.molcel.2023.09.007</code></td>
+        <td>Molecular cell</td>
+        <td>Targeting LYPLAL1-mediated cGAS depalmitoylation enhances the response to anti-tumor </td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2021</td>
+        <td><code>10.1016/j.canlet.2021.02.003</code></td>
+        <td>Cancer letters</td>
+        <td>OTUD5-mediated deubiquitination of YAP in macrophage promotes M2 phenotype polarizati</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2020</td>
+        <td><code>10.1016/j.canlet.2019.12.018</code></td>
+        <td>Cancer letters</td>
+        <td>Androgen receptor suppresses prostate cancer metastasis but promotes bladder cancer m</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2019</td>
+        <td><code>10.1016/j.canlet.2019.03.044</code></td>
+        <td>Cancer letters</td>
+        <td>Activation of PSGR with β-ionone suppresses prostate cancer progression by blocking a</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2017</td>
+        <td><code>10.1016/j.canlet.2017.03.022</code></td>
+        <td>Cancer letters</td>
+        <td>Targeting androgen receptor versus targeting androgens to suppress castration resista</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2017</td>
+        <td><code>10.1016/j.canlet.2017.03.035</code></td>
+        <td>Cancer letters</td>
+        <td>Natural killer cells suppress enzalutamide resistance and cell invasion in the castra</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2017</td>
+        <td><code>10.1016/j.canlet.2017.08.014</code></td>
+        <td>Cancer letters</td>
+        <td>Androgen-deprivation therapy with enzalutamide enhances prostate cancer metastasis vi</td>
+      </tr>
+    
+      <tr>
+        <td><code>P0_RING1_FLAGSHIP_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2016</td>
+        <td><code>10.1016/j.canlet.2015.11.006</code></td>
+        <td>Cancer letters</td>
+        <td>Non-canonical GLI1/2 activation by PI3K/AKT signaling in renal cell carcinoma: A nove</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2027</td>
+        <td><code>10.1016/j.bios.2026.119246</code></td>
+        <td>Biosensors &amp; bioelectronics</td>
+        <td>Application of a magnetic biosensor based on novel cracker-shaped noble metal nanopar</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1016/j.ejmech.2026.118571</code></td>
+        <td>European journal of medicinal chemistry</td>
+        <td>Multi-stimuli activated PROTAC prodrug for controlled protein degradation with enhanc</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1111/iju.70455</code></td>
+        <td>International journal of urology : official journal of the Japanese Urological Association</td>
+        <td>Niraparib With Abiraterone Acetate Plus Prednisone as First-Line Therapy in Patients </td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1007/s12020-026-04617-4</code></td>
+        <td>Endocrine</td>
+        <td>Single-nucleus RNA sequencing reveals the cellular composition and the mechanism unde</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2026</td>
+        <td><code>10.1007/s11701-026-03888-3</code></td>
+        <td>Journal of robotic surgery</td>
+        <td>Perioperative safety and survival outcomes of robot-assisted partial nephrectomy in e</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1016/j.bbrc.2025.151870</code></td>
+        <td>Biochemical and biophysical research communications</td>
+        <td>Structure-based artificial intelligence-aided design of MYC-targeting degradation dru</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1016/j.bios.2025.117635</code></td>
+        <td>Biosensors &amp; bioelectronics</td>
+        <td>AgAu@Ag core-shell triangular nanonet jointed with composite SERS enhanced substrate </td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1002/anie.202509783</code></td>
+        <td>Angewandte Chemie (International ed. in English)</td>
+        <td>Concurrent Ferroptosis and Pyroptosis Induced by a Dual-Organelle-Targeted Type I/II </td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2025</td>
+        <td><code>10.1016/j.jphotobiol.2025.113305</code></td>
+        <td>Journal of photochemistry and photobiology. B, Biology</td>
+        <td>A novel 450 nm blue laser-mediated sinoporphyrin sodium-based photodynamic therapy in</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1002/pros.24647</code></td>
+        <td>The Prostate</td>
+        <td>PrLZ regulates EMT and invasion in prostate cancer via the TGF-β1/p-smad2/miR-200 fam</td>
+      </tr>
+    
+      <tr>
+        <td><code>P1_RING1_PAYWALL</code></td>
+        <td>Ring1</td>
+        <td>2024</td>
+        <td><code>10.1007/s10528-023-10634-z</code></td>
+        <td>Biochemical genetics</td>
+        <td>Gut Microbiota Disorders in Obesity-Associated Benign Prostatic Hyperplasia in Rats.</td>
+      </tr>
+    </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

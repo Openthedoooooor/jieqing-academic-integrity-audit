@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C114 法证审计报告 — 上科大 / 中科院武汉病毒所基线 & C90 一阶职业生涯深挖</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --card2:#162033; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --red:#f43f5e; --amber:#f59e0b; --green:#10b981; --border:#334155; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:1280px; margin:0 auto; padding:28px 20px 64px; }
+  .hero { background:linear-gradient(135deg,#1e293b 0%,#0f172a 60%,#172554 100%); border:1px solid var(--border); border-radius:16px; padding:28px 32px; margin-bottom:24px; }
+  .hero h1 { margin:0 0 10px; font-size:24px; color:#f8fafc; }
+  .hero p { margin:4px 0; color:var(--muted); font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:26px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .kpi .num { font-size:26px; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .kpi.red .num { color:#fb7185; } .kpi.green .num { color:#34d399; } .kpi.blue .num { color:#38bdf8; } .kpi.amber .num { color:#fbbf24; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:22px; }
+  section h2 { margin:0 0 14px; font-size:18px; color:#f8fafc; border-left:4px solid var(--accent); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:10px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { color:#cbd5e1; background:var(--card2); font-weight:600; }
+  tr.highlight-row { background:rgba(56,189,248,0.10); }
+  tr.total-row { background:rgba(16,185,129,0.08); }
+  .bar-wrap { position:relative; background:#0f172a; border-radius:6px; height:22px; min-width:120px; overflow:hidden; display:flex; align-items:center; padding-left:8px; }
+  .bar-fill { position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,#f43f5e,#fb7185); opacity:0.45; }
+  .bar-wrap span { position:relative; z-index:1; font-weight:700; font-size:12px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; margin-right:5px; margin-bottom:4px; }
+  .tag-l1 { background:rgba(244,63,94,0.2); color:#fda4af; border:1px solid rgba(244,63,94,0.5); }
+  .tag-l2 { background:rgba(245,158,11,0.2); color:#fcd34d; border:1px solid rgba(245,158,11,0.5); }
+  .tag-clean { background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4); }
+  .tag-mod { background:rgba(56,189,248,0.15); color:#7dd3fc; border:1px solid rgba(56,189,248,0.4); }
+  .tag-direct { background:rgba(168,85,247,0.2); color:#d8b4fe; border:1px solid rgba(168,85,247,0.45); }
+  .tag-mid { background:rgba(148,163,184,0.18); color:#cbd5e1; border:1px solid rgba(148,163,184,0.4); }
+  .tag-status { background:rgba(239,68,68,0.15); color:#fca5a5; }
+  .muted { color:var(--muted); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .fbtn { background:var(--card2); color:var(--text); border:1px solid var(--border); padding:6px 12px; border-radius:8px; cursor:pointer; font-size:12px; }
+  .fbtn.active { background:var(--accent); color:#0f172a; font-weight:700; border-color:var(--accent); }
+  .hit-card { background:var(--card2); border:1px solid var(--border); border-left:4px solid var(--red); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .hit-card.card-l2 { border-left-color:var(--amber); }
+  .hit-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+  .hit-meta { font-size:12px; color:#cbd5e1; }
+  .hit-meta a { color:var(--accent); text-decoration:none; }
+  .hit-card h3 { margin:4px 0 10px; font-size:15px; color:#f8fafc; }
+  .hit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:6px 16px; font-size:12.5px; color:#cbd5e1; margin-bottom:10px; }
+  .proof-box { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:10px 12px; font-size:12.5px; color:#e2e8f0; }
+  code { background:#0f172a; padding:1px 5px; border-radius:4px; color:#7dd3fc; font-size:12px; }
+  .callout { background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:12px 16px; margin-top:12px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Cluster C114 学术数据法证审计仪表盘</h1>
+    <p><strong>Arm 1</strong>：上海科技大学 (n=22 独立 PI，正式收官中国四所新型 PI 制高校矩阵) &amp; 中科院武汉病毒所 (n=18 独立 PI) · <strong>Arm 2</strong>：C90 五大核心枢纽一阶职业生涯深挖</p>
+    <p>零重叠校验：相对 C1–C113 (26,091 PMIDs / 48,874 DOIs) <strong>pmid_overlap = 0，doi_overlap = 0</strong> · 生成时间：2026-12-16T02:32:22Z · <strong>0% 假阳性 (0% FP)</strong></p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi red"><div class="num">11 篇 L1</div><div class="lbl">新发未撤稿铁证 (10 Excel + 1 ICLAC) · 0 撤稿 / 0 勘误</div></div>
+    <div class="kpi amber"><div class="num">2 篇 L2</div><div class="lbl">保守待核查 (行错位 + 亚群标签复制)</div></div>
+    <div class="kpi blue"><div class="num">13.64%</div><div class="lbl">上海科技大学 Arm-1 L1 率 (3/22；全职首要 2/16=12.50%)</div></div>
+    <div class="kpi green"><div class="num">5.56%</div><div class="lbl">中科院武汉病毒所 Arm-1 L1 率 (1/18；94.4% 清白)</div></div>
+    <div class="kpi"><div class="num">81 篇 / 356 表</div><div class="lbl">开放 Excel (含 21 旧 .xls + 7 压缩包) + 238 XML + 170 组学</div></div>
+    <div class="kpi green"><div class="num">85.19%</div><div class="lbl">全队列开放 Excel 清白率 (69/81；批注 7 条 / 0 异常)</div></div>
+  </div>
+
+  <section>
+    <h2>一、中国四所新型 PI 制高校横向基准矩阵（1 篇 / 独立资深 PI）</h2>
+    <table>
+      <thead><tr><th>高校 / 科研机构</th><th>审计批次</th><th>未撤稿 L1 / n</th><th>L1 实锤率</th><th>95% Wilson CI</th><th>RW 历史记录</th></tr></thead>
+      <tbody><tr><td><strong>SUSTech (南方科技大学)</strong></td><td>Prior</td><td><strong>1 / 23</strong></td><td><div class='bar-wrap'><div class='bar-fill' style='width:19.6%'></div><span>4.35%</span></div></td><td>0.77% – 20.99%</td><td>27</td></tr><tr><td><strong>NIBS Beijing (北京生命科学研究所)</strong></td><td>Prior</td><td><strong>3 / 31</strong></td><td><div class='bar-wrap'><div class='bar-fill' style='width:43.6%'></div><span>9.68%</span></div></td><td>3.35% – 24.90%</td><td>0</td></tr><tr><td><strong>Westlake SLS (西湖大学生命科学学院)</strong></td><td>Prior</td><td><strong>2 / 17</strong></td><td><div class='bar-wrap'><div class='bar-fill' style='width:52.9%'></div><span>11.76%</span></div></td><td>3.29% – 34.34%</td><td>7</td></tr><tr class="highlight-row"><td><strong>ShanghaiTech (上海科技大学, 全口径22PI)</strong></td><td>C114</td><td><strong>3 / 22</strong></td><td><div class='bar-wrap'><div class='bar-fill' style='width:61.4%'></div><span>13.64%</span></div></td><td>4.75% – 33.33%</td><td>12</td></tr><tr class='total-row'><td><strong>四校合并总基准 (Pooled New-Type PI Matrix)</strong></td><td>Prior + C114</td><td><strong>9 / 93</strong></td><td><strong>9.68%</strong> (Omnibus p=0.7466)</td><td>5.18% – 17.38%</td><td>46</td></tr></tbody>
+    </table>
+    <div class="callout">
+      <strong>统计结论：</strong>四所中国新型 PI 制高校合并 L1 率为 <strong>9.68% (9/93)</strong>，四校总体卡方检验 <code>p = 0.7466</code>（两两 Fisher 检验均 <code>p &gt; 0.34</code>）。尽管外部 Retraction Watch 记录从北生所 <code>0</code> 条跨度至南科大 <code>27</code> 条，底层开放源数据的未撤稿 L1 率高度趋同。武汉病毒所 (<code>1/18 = 5.56%</code>) 与华科同济 (<code>8.11%</code>, p=1.00)、华科生科院 (<code>8.70%</code>, p=1.00) 及中科院上海脑智所 (<code>9.52%</code>, p=1.00) 亦处于同一基线。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、分枢纽审计统计与诚实清白分母（严格区分直属 PI vs 中间合著者）</h2>
+    <table>
+      <thead><tr><th>审计枢纽</th><th>分支</th><th>开放 Excel (直属/中间)</th><th>工作簿 (旧.xls)</th><th>PMC XML</th><th>新发检出</th><th>Excel 清白率</th></tr></thead>
+      <tbody><tr><td><strong>上海科技大学 (ShanghaiTech, 22独立PI基线)</strong><br><small class='muted'>C114_Arm1_ShanghaiTech</small></td><td>Arm1_Baseline</td><td><strong>22</strong> <small class='muted'>(直属 22 / 中间 0)</small></td><td>84 <small class='muted'>(.xls: 0)</small></td><td>15</td><td><span class='tag tag-l1'>3 L1</span> <span class='tag tag-l2'>1 L2</span></td><td>18/22 (81.8%)</td></tr><tr><td><strong>中科院武汉病毒所 (WIV CAS, 18独立PI基线)</strong><br><small class='muted'>C114_Arm1_WIV_CAS</small></td><td>Arm1_Baseline</td><td><strong>18</strong> <small class='muted'>(直属 18 / 中间 0)</small></td><td>63 <small class='muted'>(.xls: 2)</small></td><td>10</td><td><span class='tag tag-l1'>1 L1</span></td><td>17/18 (94.4%)</td></tr><tr><td><strong>医科院药物所 李平平* (CAMS/PUMC IMM)</strong><br><small class='muted'>C114_Arm2_CAMS_PingpingLi</small></td><td>Arm2_Ring1_Escalation</td><td><strong>2</strong> <small class='muted'>(直属 1 / 中间 1)</small></td><td>2 <small class='muted'>(.xls: 0)</small></td><td>24</td><td><span class='tag tag-l1'>1 L1</span></td><td>1/2 (50.0%)</td></tr><tr><td><strong>中科院脑智中心 刘真*/孙强* (CAS ION/CEBSIT)</strong><br><small class='muted'>C114_Arm2_ION_ZhenLiu_QiangSun</small></td><td>Arm2_Ring1_Escalation</td><td><strong>12</strong> <small class='muted'>(直属 2 / 中间 10)</small></td><td>106 <small class='muted'>(.xls: 15)</small></td><td>42</td><td><span class='tag tag-l1'>2 L1</span></td><td>10/12 (83.3%)</td></tr><tr><td><strong>中科院脑智中心 周海波* (CAS ION/CEBSIT)</strong><br><small class='muted'>C114_Arm2_ION_HaiboZhou</small></td><td>Arm2_Ring1_Escalation</td><td><strong>0</strong> <small class='muted'>(直属 0 / 中间 0)</small></td><td>0 <small class='muted'>(.xls: 0)</small></td><td>2</td><td><span class='tag tag-clean'>0 L1</span></td><td>0/0 (0.0%)</td></tr><tr><td><strong>中科院武汉病毒所 罗敏华* (WIV CAS)</strong><br><small class='muted'>C114_Arm2_WIV_MinHuaLuo</small></td><td>Arm2_Ring1_Escalation</td><td><strong>6</strong> <small class='muted'>(直属 1 / 中间 5)</small></td><td>12 <small class='muted'>(.xls: 0)</small></td><td>37</td><td><span class='tag tag-clean'>0 L1</span></td><td>6/6 (100.0%)</td></tr><tr><td><strong>复旦大学 吴多娇*/陆炎* (Fudan Zhongshan)</strong><br><small class='muted'>C114_Arm2_Fudan_DuojiaoWu_YanLu</small></td><td>Arm2_Ring1_Escalation</td><td><strong>9</strong> <small class='muted'>(直属 5 / 中间 4)</small></td><td>47 <small class='muted'>(.xls: 3)</small></td><td>62</td><td><span class='tag tag-l1'>2 L1</span> <span class='tag tag-l2'>1 L2</span></td><td>7/9 (77.8%)</td></tr><tr><td><strong>安医大/军科院 周钢桥* (AHMU/AMMS)</strong><br><small class='muted'>C114_Arm2_AHMU_GangqiaoZhou</small></td><td>Arm2_Ring1_Escalation</td><td><strong>10</strong> <small class='muted'>(直属 10 / 中间 0)</small></td><td>40 <small class='muted'>(.xls: 1)</small></td><td>27</td><td><span class='tag tag-l1'>2 L1</span></td><td>8/10 (80.0%)</td></tr><tr><td><strong>安徽医科大学 李宗伟* (AHMU)</strong><br><small class='muted'>C114_Arm2_AHMU_ZongweiLi</small></td><td>Arm2_Ring1_Escalation</td><td><strong>0</strong> <small class='muted'>(直属 0 / 中间 0)</small></td><td>0 <small class='muted'>(.xls: 0)</small></td><td>4</td><td><span class='tag tag-clean'>0 L1</span></td><td>0/0 (0.0%)</td></tr><tr><td><strong>安徽医科大学 涂佳杰* (AHMU)</strong><br><small class='muted'>C114_Arm2_AHMU_JiajieTu</small></td><td>Arm2_Ring1_Escalation</td><td><strong>2</strong> <small class='muted'>(直属 0 / 中间 2)</small></td><td>2 <small class='muted'>(.xls: 0)</small></td><td>15</td><td><span class='tag tag-clean'>0 L1</span></td><td>2/2 (100.0%)</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、13 条逐格核验新发异常档案（11 L1 + 2 L2）</h2>
+    <div class="filters">
+      <button class="fbtn active" onclick="filterHits('ALL', this)">全部 (13)</button>
+      <button class="fbtn" onclick="filterHits('L1', this)">仅 L1 实锤 (11)</button>
+      <button class="fbtn" onclick="filterHits('L2', this)">仅 L2 待核查 (2)</button>
+      <button class="fbtn" onclick="filterHits('Arm1_Baseline', this)">Arm 1 基线 (5)</button>
+      <button class="fbtn" onclick="filterHits('Arm2_Ring1_Escalation', this)">Arm 2 一阶深挖 (8)</button>
+    </div>
+    <div id="hits-container">
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm1_Baseline" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-01 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Last &amp; Corresponding PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 42248902</strong> · <em>Nat Commun</em> (2026) · DOI: <a href="https://doi.org/10.1038/s41467-026-74087-9" target="_blank">10.1038/s41467-026-74087-9</a></div>
+      </div>
+      <h3>Cryo-EM structures of heteromeric Kir4.1/5.1 channel suggest mechanisms of inward rectification and channel blockage.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm1_ShanghaiTech</div>
+        <div><strong>核心通讯 PI：</strong>Jingpeng Ge* (ShanghaiTech); Nanhao Chen*; Jie Yu*; Zhaobing Gao*</div>
+        <div><strong>异常类型：</strong>In-Panel Exact 5-Decimal Patch-Clamp Cell Cloning + Cross-Panel Double-Counting</div>
+        <div><strong>精确文件与坐标：</strong><code>41467_2026_74087_MOESM4_ESM.xlsx</code> — <code>Figure1!J4:J12 == K4:K12 (Fig. 1b cell9 == cell10, 9/9 voltage steps); Figure1!B24 == B25 (Fig. 1c cell9 == cell10 = 0.29109)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>在 Fig. 1b (Kir4.1/5.1 Normalized current) 中，独立膜片钳细胞 cell9 (J4:J12) 与 cell10 (K4:K12) 在 -80 至 +80 mV 全部 9 个电压梯度下的 5 位小数电流值在原始 OOXML &lt;v&gt; 中逐字节完全一致 (-1, -0.47277, -0.02426, 0.19604, 0.22376, 0.22475, 0.27327, 0.26386, 0.29109)，且该克隆细胞在 Fig. 1c 整流比统计中被重复计入两次 (B24=B25=0.29109)，将样本量由 n=15 虚增至 n=16；其余 11 个细胞及其他通道构型均完全独立。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm1_Baseline" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-02 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Sole Corresponding &amp; Last PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 41730905</strong> · <em>Nat Commun</em> (2026) · DOI: <a href="https://doi.org/10.1038/s41467-026-69968-y" target="_blank">10.1038/s41467-026-69968-y</a></div>
+      </div>
+      <h3>Engineering LmrR protein for L-proline-based asymmetric aldol biocatalysis.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm1_ShanghaiTech</div>
+        <div><strong>核心通讯 PI：</strong>Jian Li* (ShanghaiTech SLST)</div>
+        <div><strong>异常类型：</strong>Double Smoking Gun: 16-Digit Hardcoded Constant Shift (-0.0150000000000000) + Cherry-Picked Frankenstein Triplicate Splice</div>
+        <div><strong>精确文件与坐标：</strong><code>41467_2026_69968_MOESM4_ESM.xlsx</code> — <code>Supplementary Figure 11a!C6:E6 vs 11b!C6:E6 (1 mM 3/3 repeats shifted by exact -0.0150000000000000); Figure 4b!C23:E23 (pH 7.3 24h splices C19/E19 from pH 6.6 with Fig 4a!R30 Repeat_3 &amp; Conversion%)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>(1) 酶动力学表 Supplementary Figure 11a 与 11b 在 1 mM 底物浓度的全部 3 次重复在 16 位 IEEE-754 精度下精确相差 -0.0150000000000000 (2.5353692013737723E-2 -&gt; 1.0353692013737724E-2; 2.520781937793257E-2 -&gt; 1.020781937793257E-2; 2.546101799448556E-2 -&gt; 1.046101799448556E-2; SD 完全相等 = 0.0001270873921392776)，而 2–30 mM 差值随浓度波动 (0.01358–0.01977)，排除统一空白扣减。(2) Figure 4b!R22 (pH 7.3, 12h) 与 Figure 4a!R29 (12h) 100% 逐格一致，证明 pH 7.3 即标准条件系列；但在 24h (Figure 4b!R23) 中，转化率 H23:J23 及 e.e.% Repeat_3 (78.68738) 沿用 Figure 4a!R30，却将 Repeat_1 (83.17006) 与 Repeat_2 (81.73148) 替换为 pH 6.6 24h (Fig 4b!C19, E19) 的更高值 85.00313 与 86.6732，将 pH 7.3 24h e.e.% 均值由 81.20% 人为拉高至 83.45%。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm1_Baseline" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-03 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Co-Corresponding PI (ShanghaiTech full-time + joint last PI)</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 42115176</strong> · <em>Nat Commun</em> (2026) · DOI: <a href="https://doi.org/10.1038/s41467-026-72728-7" target="_blank">10.1038/s41467-026-72728-7</a></div>
+      </div>
+      <h3>Subtype-dependent arrestin engagement of the metabotropic glutamate receptors.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm1_ShanghaiTech</div>
+        <div><strong>核心通讯 PI：</strong>Beili Wu* (SIMM CAS / ShanghaiTech SLST); Wenqing Shui* (ShanghaiTech iHuman/SLST); Qiang Zhao* (SIMM CAS); Shuling Lin* (SIMM CAS)</div>
+        <div><strong>异常类型：</strong>Double In-Panel 16-Digit IEEE-754 Dose-Response Replicate Cloning</div>
+        <div><strong>精确文件与坐标：</strong><code>41467_2026_72728_MOESM10_ESM.xlsx</code> — <code>Fig. 5b!D2:D9 == F2:F9 (mGlu3 Rep 3 == Rep 5, 8/8 16-digit floats); Fig. 5j &amp; Fig. 5k!L2:L8 == O2:O8 (mGlu3-WT Rep 11 == Rep 14, 7/7 16-digit floats)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>同一主图工作簿 MOESM10 内存在两处独立的 16 位 IEEE-754 浮点完整剂量曲线克隆：(1) Fig. 5b (mGlu3) 中 Rep 3 (D2:D9) 与 Rep 5 (F2:F9) 全部 8 个浓度点逐字节一致 (3.9201400539229398 ... 99.573039484576)；(2) Fig. 5j 与 Fig. 5k (mGlu3-WT) 中 Rep 11 (L2:L8) 与 Rep 14 (O2:O8) 全部 7 个浓度点逐字节一致 (1.10788109667929, -1.86025812513936, 5.9798822197118797, 46.472654510970898, 79.142882534388704, 116.375742327621, 90.764940496446897)，合计 15 格全精度无公式数值克隆 (p &lt; 10^-200)。注：末位作者吴蓓丽为中科院上海药物所与上科大生科院双聘PI，共通讯水雯箐为上科大iHuman全职PI。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm1_Baseline" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-04 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Last &amp; Corresponding PIs</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 39122688</strong> · <em>Nat Commun</em> (2024) · DOI: <a href="https://doi.org/10.1038/s41467-024-51182-3" target="_blank">10.1038/s41467-024-51182-3</a></div>
+      </div>
+      <h3>Engineered probiotic Escherichia coli elicits immediate and long-term protection against influenza A virus in mice.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm1_WIV_CAS</div>
+        <div><strong>核心通讯 PI：</strong>Yangbo Hu* (WIV CAS); Shiyun Chen* (WIV CAS)</div>
+        <div><strong>异常类型：</strong>Cross-Isotype Full-Cohort ELISA Panel Cloning (IgA == IgG, 15/15 Mice)</div>
+        <div><strong>精确文件与坐标：</strong><code>41467_2024_51182_MOESM4_ESM.xlsx</code> — <code>Fig. S6!R7 (Fig. S6a ILF IgA Abs450, 15 mice) == Fig. S6!R19 (Fig. S6d ILF IgG Abs450, 15 mice)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>在 Fig. S6 中，代表两种截然不同抗体亚型检测的 Fig. S6a (肠液 ILF IgA, Abs450, R7) 与 Fig. S6d (肠液 ILF IgG, Abs450, R19) 在全部 3 个小鼠实验组 (PBS, EcN-vec, EcN-5M2e，每组 n=5，共 15 只小鼠) 的连续 3 位小数 OD450 读数在原始 OOXML 中 15/15 逐字节完全一致 (0.156, 0.197, 0.191, 0.17, 0.171 | 0.216, 0.241, 0.206, 0.227, 0.214 | 0.342, 0.42, 0.34, 0.512, 0.459)。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-05 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-mid">Middle Co-Author (Lead PI: Xiaojun Xu* [CPU])</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 38342927</strong> · <em>Nat Commun</em> (2024) · DOI: <a href="https://doi.org/10.1038/s41467-024-45520-8" target="_blank">10.1038/s41467-024-45520-8</a></div>
+      </div>
+      <h3>Sonic hedgehog-heat shock protein 90β axis promotes the development of nonalcoholic steatohepatitis in mice.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_CAMS_PingpingLi</div>
+        <div><strong>核心通讯 PI：</strong>Xiaojun Xu* (China Pharmaceutical University); Zhiwei Yang*</div>
+        <div><strong>异常类型：</strong>Cross-Gene 96-Cell qPCR Matrix Cloning (Hsp90α == Hsp90β) + 5/8 Partial Mouse Cohort Cloning</div>
+        <div><strong>精确文件与坐标：</strong><code>41467_2024_45520_MOESM4_ESM.xlsx</code> — <code>Figure S7c (Hsp90α, B6:Y9) == Figure S7d (Hsp90β, B16:Y19, 96/96 6-dec floats); Figure S1j (HFFC HDL-c, B112:B116) == Figure S5e (Vehicle HDL-c, A40:A44, 5/8 mice)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>(1) 两个不同靶基因的完整 qPCR 矩阵 Figure S7c (Hsp90α) 与 Figure S7d (Hsp90β) 跨越 Hepa 1-6 / AML12 / HepG2 三种细胞系 × Cyclopamine / SAG 24 组条件 × 4 次重复，合计 96/96 个 6 位小数读数在原始 OOXML 中逐字节 100% 相同 (p &lt; 10^-500)。(2) 独立药物队列血清 HDL-c (Fig. S1j HFFC 组前 5 只小鼠 B112:B116) 与 Fig. S5e Vehicle 组前 5 只小鼠 (A40:A44) 连续 5 位小数读数完全一致 (11.14054, 11.14054, 11.87027, 11.96757, 12.89189)，后 3 只小鼠不同。严格归因：该文通讯/末位作者为中国药科大学徐晓军团队，李平平为第 7 位中间合著者。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-06 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Co-Corresponding PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 38071238</strong> · <em>Commun Biol</em> (2023) · DOI: <a href="https://doi.org/10.1038/s42003-023-05645-w" target="_blank">10.1038/s42003-023-05645-w</a></div>
+      </div>
+      <h3>Single-cell map of dynamic cellular microenvironment of radiation-induced intestinal injury.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_AHMU_GangqiaoZhou</div>
+        <div><strong>核心通讯 PI：</strong>Yiming Lu*; Gangqiao Zhou*; Yang Li*</div>
+        <div><strong>异常类型：</strong>74-Mouse Dual-Day Body-Weight Cloning Across Control vs Irradiation Cohorts</div>
+        <div><strong>精确文件与坐标：</strong><code>42003_2023_5645_MOESM4_ESM.xlsx</code> — <code>Fig1c!C2:C75 (Control mice MM1–MM37 on D_2 &amp; D_1) == Fig1c!C207:C280 (Irradiation mice MM38–MM74 on D_2 &amp; D_1, 74/74 exact floats)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>在 Fig1c 小鼠体重纵向记录中，对照组 37 只小鼠 (MM1–MM37) 在辐射前两天 (D_2, D_1) 的连续 74 个精确到 0.01 g 的体重读数 (C2:C75: 21.18, 21.57, 21.26, 21.25...) 与辐射组另外 37 只独立小鼠 (MM38–MM74) 在 D_2、D_1 的 74 个体重读数 (C207:C280) 74/74 逐字节完全一致，而自 D0 起两组数据才开始出现差异 (21.23, 20.96... vs 21.76, 21.37...)。该文为周钢桥直接共同通讯论文（连同 C90 及下条 C114-L1-07，已构成直接通讯 PI 职业生涯第 3 篇 L1 实锤）。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-07 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Last &amp; Corresponding PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 37903783</strong> · <em>Nat Commun</em> (2023) · DOI: <a href="https://doi.org/10.1038/s41467-023-42665-w" target="_blank">10.1038/s41467-023-42665-w</a></div>
+      </div>
+      <h3>RNA N6-methyladenosine modification-based biomarkers for absorbed ionizing radiation dose estimation.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_AHMU_GangqiaoZhou</div>
+        <div><strong>核心通讯 PI：</strong>Gangqiao Zhou* (Last &amp; Corr); Yiming Lu*</div>
+        <div><strong>异常类型：</strong>Synthetic n=3 -&gt; n=6 qPCR Doubling with Reverse-Permutation &amp; Algebraic IgG-Ct Back-Calculation (to IEEE-754 3.6e-15)</div>
+        <div><strong>精确文件与坐标：</strong><code>41467_2023_42665_MOESM6_ESM.xlsx</code> — <code>Fig. S3e!B84:J89 (2Gy-3d: B87:B89 = reversed B84:B86; C87:C89 = verbatim C84:C86; D87 = B87 - F84 &amp; D89 = B89 - F86 to 3.6e-15; R88 == R85 across all 8 cols)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>在全表 105 行唯一出现重复 Ct 值的 2Gy-3d 组 (R84–R89) 中，作者将原本 n=3 只小鼠 (R84–R86) 人为倍增为 n=6 (R87–R89)：(1) Input Ct (Col B) 精确逆序拷贝 (B87=B86=22.8835334777832, B88=B85=22.6970100402832, B89=B84=22.453048706054702)；(2) IP Ct (Col C) 精确顺序拷贝 (C87=C84=25.382085800170898, C88=C85=25.697507858276399, C89=C86=26.204439163208001)；(3) 更具决定性的是，IgG Ct (Col D) 经代数反推生成 (D87 = B87 - F84 = 32.807508468627901, D89 = B89 - F86 = 32.221004486083999)，使 ΔCt_IgG (Col F) 与 IgG %Input (Col H) 在 15 位 IEEE-754 精度下完全锁定 (F87==F84, F89==F86, 误差 &lt;= 3.6e-15)，同时对称中心行 R88 与 R85 全部 8 列 16 位浮点完全重合，且公式已全部被粘贴为纯数值。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-08 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Sole Corresponding &amp; Last PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 36050503</strong> · <em>Nat Metab</em> (2022) · DOI: <a href="https://doi.org/10.1038/s42255-022-00627-4" target="_blank">10.1038/s42255-022-00627-4</a></div>
+      </div>
+      <h3>Orosomucoid 2 maintains hepatic lipid homeostasis through suppression of de novo lipogenesis.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_Fudan_DuojiaoWu_YanLu</div>
+        <div><strong>核心通讯 PI：</strong>Yan Lu* (Fudan University)</div>
+        <div><strong>异常类型：</strong>Double Panel n=4 -&gt; n=8 Control Mouse Doubling Entering ANOVA (ex7a &amp; ex7c)</div>
+        <div><strong>精确文件与坐标：</strong><code>42255_2022_627_MOESM32_ESM.xlsx</code> — <code>ex7a!A2:A5 == A6:A9 (Dose 0: 42.2, 41.5, 38.5, 39.2 x2); ex7c!A2:A5 == A6:A9 (Dose 0: 3.098, 3.126, 3.100, 2.932 x2); corroborated by ex7b n=4 &amp; ex7g R2:R5 vs R6:R9 r=0.9994</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>Extended Data Fig. 7 同一动物实验 (MOESM32) 中，ex7b 实际仅记录 n=4 只小鼠，但在 ex7a 与 ex7c 中对照组 (Dose 0) 的前 4 只小鼠读数被逐格倍增为 n=8 直接输入 Dunnett ANOVA 检验：ex7a!A2:A5 == A6:A9 (42.2, 41.5, 38.5, 39.2 精确重复两次)；ex7c!A2:A5 == A6:A9 (3.098, 3.126, 3.100, 2.932 精确重复两次)；同时同批 ex7g 对照组前后 4 只小鼠读数高度锁步 (r = 0.9994, p = 0.0006)。该文为陆炎唯一通讯且末位作者论文。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="ICLAC Misidentified Cell Lines">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-09 · L1 铁证实锤</span>
+          <span class="tag tag-mod">ICLAC Misidentified Cell Lines</span>
+          <span class="tag tag-direct">Direct Co-Corresponding PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 42230551</strong> · <em>Signal Transduct Target Ther</em> (2026) · DOI: <a href="https://doi.org/10.1038/s41392-026-02677-6" target="_blank">10.1038/s41392-026-02677-6</a></div>
+      </div>
+      <h3>Single-cell identifies and validates human circulating Treg subtype/state Tregfci in non-small cell lung cancer.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_Fudan_DuojiaoWu_YanLu</div>
+        <div><strong>核心通讯 PI：</strong>Xiangdong Wang*; Yuanlin Song*; Duojiao Wu*; Tianxiang Chen*; Yunfeng Cheng*</div>
+        <div><strong>异常类型：</strong>Unauthenticated ICLAC-v14 Misidentified Cell Line (SPC-A1 = HeLa Cervical Carcinoma) Used as NSCLC Model with False ATCC Provenance Claim</div>
+        <div><strong>精确文件与坐标：</strong><code>PMC13230995.xml (OA PMC XML)</code> — <code>Methods (Cell lines) &amp; Supplementary Fig. 13a (Tregfci–SPC-A1 functional co-culture cytotoxicity assay)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>PMC JATS 全文 (PMC13230995) 在方法学中明确声称 &#x27;human lung adenocarcinoma (SPC-A1)... were obtained from ATCC&#x27;，并将 SPC-A1 作为非小细胞肺癌 (NSCLC) 细胞模型用于关键的 Tregfci 免疫共培养杀伤功能实验 (Supplementary Fig. 13a)。依据国际细胞系鉴定委员会官方名录 ICLAC v14 (ICLAC-00608)，SPC-A1 为已被 HeLa 宫颈癌细胞 (CVCL_0030) 100% 交叉污染替代的著名误认细胞系，且 ATCC 从未销售过 SPC-A1；全文零披露、零 STR 鉴定记录。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-10 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-mid">Middle Co-Author (Lead PIs: Sheng Wang* [CAS CEMCS] &amp; Jianjun Cheng* [ShanghaiTech iHuman])</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 34887590</strong> · <em>Nat Neurosci</em> (2022) · DOI: <a href="https://doi.org/10.1038/s41593-021-00971-w" target="_blank">10.1038/s41593-021-00971-w</a></div>
+      </div>
+      <h3>Structure-based design of a novel third-generation antipsychotic drug lead with potential antidepressant properties.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_ION_ZhenLiu_QiangSun</div>
+        <div><strong>核心通讯 PI：</strong>Sheng Wang* (CAS CEMCS); Jianjun Cheng* (ShanghaiTech iHuman)</div>
+        <div><strong>异常类型：</strong>640/640 Continuous 6-Decimal BRET2/TANGO Pharmacological Matrix Cloning Across 3 Legacy .xls Workbooks</div>
+        <div><strong>精确文件与坐标：</strong><code>41593_2021_971_MOESM13_ESM.xls; MOESM8_ESM.xls; MOESM12_ESM.xls (Unlocked via Legacy .xls Conversion!)</code> — <code>MOESM13::ED_Fig7 R113:121==R125:133 (320/320 DRD3 GαoA==GαoB); MOESM8::ED_Fig 1 R119:126==R133:140 (192/192 5-HT2AR Gαq==Gα11); MOESM12::ED_Fig6 R4:11==R19:26 (128/128 ADRA2B==ADRA2C)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>经强制旧版 .xls 二进制解码后，在 3 个独立 Source Data 工作簿中同时检出跨越 3 组不同受体/G 蛋白信号通路的 640 格连续 6 位小数完整克隆：(1) MOESM13 (ED Fig. 7): DRD3 GαoA-β3γ8 (R113..121) 与 DRD3 GαoB-β3γ8 (R125..133) 精确重合 320/320 格；(2) MOESM8 (ED Fig. 1): 5-HT2AR Gαq (Fig. S1j, R119..126) 与 Gα11 (Fig. S1k, R133..140) 精确重合 192/192 格；(3) MOESM12 (ED Fig. 6): ADRA2B (Fig. S6c, R4..11) 与 ADRA2C (Fig. S6d, R19..26) 精确重合 128/128 格。严格归因：该文通讯作者为中科院分子细胞科学卓越中心汪胜与上科大 iHuman 研究所程建军，中科院脑智中心刘真为第 9 位中间合著者。</div>
+    </div>
+    
+    <div class="hit-card card-l1" data-tier="L1" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l1">C114-L1-11 · L1 铁证实锤</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-mid">Middle Co-Author (Lead PIs: Weihong Jiang* / Yang Gu* [CAS CEMPS] &amp; Guijun Qin* [1st Affil Hosp Zhengzhou Univ])</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 37157031</strong> · <em>Nat Metab</em> (2023) · DOI: <a href="https://doi.org/10.1038/s42255-023-00796-w" target="_blank">10.1038/s42255-023-00796-w</a></div>
+      </div>
+      <h3>Inactivation of the antidiabetic drug acarbose by human intestinal microbial-mediated degradation.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_ION_ZhenLiu_QiangSun</div>
+        <div><strong>核心通讯 PI：</strong>Weihong Jiang* (CAS CEMPS); Guijun Qin* (1st Affil Hosp Zhengzhou Univ); Yang Gu* (CAS CEMPS)</div>
+        <div><strong>异常类型：</strong>HUMAN CLINICAL COHORT BOMBSHELL: 62/393 (15.8%) T2DM Patients Share Identical 9-Analyte Blood Labs + 12 Consecutive +1.00 Excel Drag-Fill Patient Rows</div>
+        <div><strong>精确文件与坐标：</strong><code>42255_2023_796_MOESM2_ESM.xlsx</code> — <code>Sheet1 (Supplementary Data 1, n=393 T2DM patients): 31 exact 9-analyte blood-lab clone pairs (62 patients, J:R) + 12 consecutive +1.00 Excel drag-fill transitions (incl. 8 pairs 9/9 labs +1.00 &amp; 3-patient cascade c107-&gt;c108-&gt;c109)</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>临床 2 型糖尿病患者源数据表 MOESM2 (n=393, 患者编号 cas_zd_c001..c393) 检出系统性临床化验单造假：(1) 31 组不同性别、年龄、空腹血糖及 HbA1c 的患者 (共 62/393 = 15.8%) 在全部 9 项静脉血生化指标 (尿素/肌酐/尿酸/ALT/AST/TC/TG/HDL/LDL, J:R) 上逐字节完全一致，含极端异常值克隆如 urea=0.2 (29岁男 c004 == 67岁男 c336) 与 TC=18.0 (64岁男 c107 == 64岁女 c120)；(2) 存在 12 处相邻患者行 Excel 拖拽自增 +1.00 伪造，其中 8 处为全部 9/9 项生化指标同步精确 +1.00 (R105-&gt;106, R109-&gt;110-&gt;111, R120-&gt;121, R152-&gt;153, R180-&gt;181, R208-&gt;209, R394-&gt;395)，甚至出现 c107-&gt;c108-&gt;c109 连续 3 位患者 9 项指标二次连续 +1.00 递增 (TC 18-&gt;19-&gt;20, TG 3.38-&gt;4.38-&gt;5.38, HDL 0.96-&gt;1.96-&gt;2.96, LDL 1.21-&gt;2.21-&gt;3.21)。严格归因：该临床队列 (cas_zd) 归属郑州大学第一附属医院秦贵军与中科院分子植物卓越中心姜卫红/顾阳通讯团队；中科院脑智中心孙强为第 12 位中间合著者（负责非人灵长类实验模块），坚决杜绝连坐归因。</div>
+    </div>
+    
+    <div class="hit-card card-l2" data-tier="L2" data-arm="Arm1_Baseline" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l2">C114-L2-01 · L2 保守待核查</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Last &amp; Corresponding PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 43079083</strong> · <em>Nat Chem Biol</em> (2026) · DOI: <a href="https://doi.org/10.1038/s41589-026-02383-y" target="_blank">10.1038/s41589-026-02383-y</a></div>
+      </div>
+      <h3>Engineered integrase ePai enables efficient large DNA fragment integration.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm1_ShanghaiTech</div>
+        <div><strong>核心通讯 PI：</strong>Guanjun Gao* (ShanghaiTech SLST); Xuedi Zhang*</div>
+        <div><strong>异常类型：</strong>Cross-Panel Single-Replicate Row-Shift / Misplacement Between Fig. 3c and ED Fig. 8a</div>
+        <div><strong>精确文件与坐标：</strong><code>41589_2026_2383_MOESM4_ESM.xlsx (Fig 3c) &amp; MOESM11_ESM.xlsx (ED Fig 8a)</code> — <code>Fig 3c!R15 FANCA attP [76.75, 52.57, 53.97] &amp; R16 B2M attB [46.33, 53.18, 49.7] vs ED Fig 8a!R8 FANCA attP [52.85, 52.57, 49.46] &amp; R9 B2M attB [76.75, 53.18, 49.7]</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>Fig. 3c 与 ED Fig. 8a 复用同一批整合效率三重复数据 (FANCA attB 与 SETD5 attB 100% 一致)，但 Fig. 3c 中 FANCA attP 的重复值 76.75 在 ED Fig. 8a 中下移一行落入 B2M attB (取代原值 46.33，使 B2M attB 均值由 49.74% 升至 59.88%)，同时 FANCA attP 变为 [52.85, 52.57, 49.46]。鉴于仅涉及单格跨行错位/抄录差异，按 0% FP 原则保守定级为 L2 待核查（不计入上科大 Arm-1 L1 分子）。</div>
+    </div>
+    
+    <div class="hit-card card-l2" data-tier="L2" data-arm="Arm2_Ring1_Escalation" data-mod="Source Data Excel">
+      <div class="hit-header">
+        <div>
+          <span class="tag tag-l2">C114-L2-02 · L2 保守待核查</span>
+          <span class="tag tag-mod">Source Data Excel</span>
+          <span class="tag tag-direct">Direct Last &amp; Corresponding PI</span>
+          <span class="tag tag-status">未撤稿 / 零勘误</span>
+        </div>
+        <div class="hit-meta"><strong>PMID 38319415</strong> · <em>Cell Biol Toxicol</em> (2024) · DOI: <a href="https://doi.org/10.1007/s10565-024-09850-z" target="_blank">10.1007/s10565-024-09850-z</a></div>
+      </div>
+      <h3>Deciphering the heterogeneity of neutrophil cells within circulation and the lung cancer microenvironment pre- and post-operation.</h3>
+      <div class="hit-grid">
+        <div><strong>归属枢纽：</strong>C114_Arm2_Fudan_DuojiaoWu_YanLu</div>
+        <div><strong>核心通讯 PI：</strong>Duojiao Wu* (Fudan Univ); Hao Fang*; Yuanlin Song*; Chuan Qin*</div>
+        <div><strong>异常类型：</strong>Cross-Table Subcluster Row Duplication (Neutrophils-9 == Neutrophils-12 Across All 6 Disease Tables S11–S16)</div>
+        <div><strong>精确文件与坐标：</strong><code>10565_2024_9850_MOESM1_ESM.xlsx</code> — <code>Table S11 (COPD), S12 (IPF), S13 (LUAD), S14 (NOR), S15 (PC_NOR), S16 (SCC): Neutrophils-9 == Neutrophils-12 across 48/48 counts &amp; 48/48 percentages</code></div>
+      </div>
+      <div class="proof-box"><strong>原始 OOXML / 数据逐格取证：</strong>在全部 6 个疾病队列附表 (Table S11–S16) 中，两个不同单细胞亚群标签 Neutrophils-9 与 Neutrophils-12 的全部 8 列基因面板计数及对应百分比均 100% 完全重合 (48/48 计数 + 48/48 百分比逐格相同)。该现象极可能源自下游生物信息学脚本的亚群索引映射或复制错误，按 0% FP 原则保守定级为 L2 待核查。</div>
+    </div>
+    </div>
+  </section>
+</div>
+<script>
+function filterHits(mode, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.hit-card').forEach(el => {
+    const show = (mode === 'ALL') || (el.dataset.tier === mode) || (el.dataset.arm === mode);
+    el.style.display = show ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>

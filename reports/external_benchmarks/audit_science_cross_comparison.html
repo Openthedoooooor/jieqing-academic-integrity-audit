@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>audit.science 全球开源库宏观统计与本项目 1,211 篇 L1 交叉比对报告</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --blue:#1d4ed8; --teal:#0f766e; --red:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:1220px; margin:0 auto; padding:28px 20px 64px; }
+  header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0f766e 100%); color:#fff; border-radius:16px; padding:28px 32px; margin-bottom:24px; }
+  header h1 { margin:0 0 8px; font-size:26px; font-weight:800; letter-spacing:-0.3px; }
+  header p { margin:0; opacity:.9; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .kpi .lbl { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+  .kpi .val { font-size:28px; font-weight:800; margin:4px 0 2px; color:var(--ink); }
+  .kpi .val.teal { color:var(--teal); }
+  .kpi .val.blue { color:var(--blue); }
+  .kpi .val.red { color:var(--red); }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
+  .card h2 { margin:0 0 6px; font-size:19px; color:#0f172a; }
+  .card .desc { margin:0 0 16px; font-size:13.5px; color:var(--muted); }
+  .chart-svg { width:100%; height:auto; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:700; color:#334155; position:sticky; top:0; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.small { font-size:12px; color:#334155; }
+  .strong-teal { color:var(--teal); font-weight:700; }
+  code { font-family:Consolas,monospace; font-size:11.5px; background:#f1f5f9; padding:1px 5px; border-radius:4px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+  .badge-excl { background:#ccfbf1; color:#0f766e; }
+  .badge-ov { background:#fee2e2; color:#991b1b; }
+  .badge-sev-critical { background:#fee2e2; color:#991b1b; }
+  .badge-sev-high { background:#ffedd5; color:#9a3412; }
+  .badge-sev-medium { background:#fef3c7; color:#92400e; }
+  .badge-sev-low { background:#e2e8f0; color:#334155; }
+  .note-box { background:#eff6ff; border-left:4px solid #2563eb; padding:12px 16px; border-radius:8px; font-size:13.5px; margin-bottom:16px; }
+  .table-wrap { overflow-x:auto; max-height:540px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; }
+  .search-bar { width:100%; max-width:380px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>audit.science 全球开源审查库统计 &amp; 本项目 1,211 篇 L1 交叉比对报告</h1>
+    <p>快照时间：2026-12-17T14:41:14.560320+00:00 · 外部源：audit.science 公开 JSON-RPC（489,493 篇已审 / 5,994 篇去重确诊论文） vs 本项目严格去重未撤稿 L1 总库（1,004 硬核 L1 + 207 纯组学 L1 = 1,211 篇）</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">audit.science 全库规模</div>
+      <div class="val blue">489,493</div>
+      <div class="sub">已审论文 · 7,971 条确诊发现 · 5,994 篇去重论文（Critical+High 1,575 篇）</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">本项目硬核 L1 独家首发率</div>
+      <div class="val teal">91.2%</div>
+      <div class="sub">916 / 1,004 篇硬核 L1 在 audit.science 全库完全未检出（重合 88 篇）</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">主刊 Nature (27篇) 独家首发率</div>
+      <div class="val teal">96.3%</div>
+      <div class="sub">26 / 27 篇主刊 Nature L1 独家检出 · 仅 1 篇重合（外库共收 Nature 108 篇）</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">全口径 1,211 篇 L1 重合度</div>
+      <div class="val red">88 篇 (7.3%)</div>
+      <div class="sub">其中落入外库 Critical+High 为 58 篇 · 独家未曝光 1,123 篇 (92.7%)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. 交叉比对核心矩阵：按本项目 L1 模态拆解重合度与独家首发率</h2>
+    <p class="desc">严格按规范化 DOI（主键）+ PMCID（次键）+ 标题精确比对（本库 1,211 篇 100% 具 DOI；匹配方式分布：{&quot;DOI&quot;: 88}）。</p>
+    <div class="note-box">
+      <strong>核心方法学洞见：</strong>两大系统呈现极强的<strong>深度互补性</strong>。<code>audit.science</code> 横向普扫近 49 万篇全球 OA 论文，强项在于 <code>miscalculation_or_reporting</code>（2,976 篇）与 <code>PDF 矢量图 XObject 查重</code>；而本项目纵深攻坚中国高校/医院队列、强制解包 <code>.zip/.rar</code> 补充材料与多维浮点机器精度取证（尾数锁死平移、中点复孔、键盘顺子、活公式与引物 BLAST），因此在硬核 L1 中仍保持高达 <strong>91.2%</strong> 的独家首发检出率！
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>本项目 L1 模态</th><th class="num">本地独立论文数</th><th class="num">与 audit.science 全严重度重合</th><th class="num">落入外库 Critical+High</th><th class="num">本项目独家首发（外库未见）</th></tr></thead>
+        <tbody><tr><td><strong>Source Data Excel</strong></td><td class='num'>838</td><td class='num'>87 (10.4%)</td><td class='num'>58</td><td class='num strong-teal'>751 (89.6%)</td></tr><tr><td><strong>Omics Repository Lockouts</strong></td><td class='num'>217</td><td class='num'>1 (0.5%)</td><td class='num'>1</td><td class='num strong-teal'>216 (99.5%)</td></tr><tr><td><strong>Primer/shRNA BLAST (R1)</strong></td><td class='num'>156</td><td class='num'>3 (1.9%)</td><td class='num'>1</td><td class='num strong-teal'>153 (98.1%)</td></tr><tr><td><strong>Image Forensics (CV / GPU)</strong></td><td class='num'>19</td><td class='num'>0 (0.0%)</td><td class='num'>0</td><td class='num strong-teal'>19 (100.0%)</td></tr><tr><td><strong>Biomedical Statcheck / Recomputed Stats</strong></td><td class='num'>2</td><td class='num'>0 (0.0%)</td><td class='num'>0</td><td class='num strong-teal'>2 (100.0%)</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 时间分布对比（2015–2026）：全球 AI 普查 vs 本项目近年冰山深挖</h2>
+    <p class="desc">蓝柱为 audit.science 全库去重论文按发表年份分布（深蓝为 Critical+High），红线为本项目 1,004 篇硬核 L1 按发表年份分布。</p>
+    <svg viewBox="0 0 900 320" class="chart-svg">
+<rect x="62" y="34" width="776" height="240" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="62" y1="274.0" x2="838" y2="274.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="54" y="278.0" text-anchor="end" font-size="11" fill="#1d4ed8">0</text>
+<text x="846" y="278.0" text-anchor="start" font-size="11" fill="#b91c1c">0</text>
+<line x1="62" y1="214.0" x2="838" y2="214.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="54" y="218.0" text-anchor="end" font-size="11" fill="#1d4ed8">214</text>
+<text x="846" y="218.0" text-anchor="start" font-size="11" fill="#b91c1c">79</text>
+<line x1="62" y1="154.0" x2="838" y2="154.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="54" y="158.0" text-anchor="end" font-size="11" fill="#1d4ed8">428</text>
+<text x="846" y="158.0" text-anchor="start" font-size="11" fill="#b91c1c">159</text>
+<line x1="62" y1="94.0" x2="838" y2="94.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="54" y="98.0" text-anchor="end" font-size="11" fill="#1d4ed8">643</text>
+<text x="846" y="98.0" text-anchor="start" font-size="11" fill="#b91c1c">238</text>
+<line x1="62" y1="34.0" x2="838" y2="34.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="54" y="38.0" text-anchor="end" font-size="11" fill="#1d4ed8">857</text>
+<text x="846" y="38.0" text-anchor="start" font-size="11" fill="#b91c1c">317</text>
+<rect x="80.1" y="223.6" width="28.5" height="50.4" rx="3" fill="#93c5fd"/>
+<rect x="80.1" y="259.4" width="28.5" height="14.6" rx="3" fill="#1d4ed8"/>
+<text x="94.3" y="219.6" text-anchor="middle" font-size="10" fill="#1e40af">180</text>
+<text x="94.3" y="292" text-anchor="middle" font-size="11" fill="#334155">2015</text>
+<rect x="144.8" y="208.4" width="28.5" height="65.6" rx="3" fill="#93c5fd"/>
+<rect x="144.8" y="256.6" width="28.5" height="17.4" rx="3" fill="#1d4ed8"/>
+<text x="159.0" y="204.4" text-anchor="middle" font-size="10" fill="#1e40af">234</text>
+<text x="159.0" y="292" text-anchor="middle" font-size="11" fill="#334155">2016</text>
+<rect x="209.4" y="170.6" width="28.5" height="103.4" rx="3" fill="#93c5fd"/>
+<rect x="209.4" y="251.3" width="28.5" height="22.7" rx="3" fill="#1d4ed8"/>
+<text x="223.7" y="166.6" text-anchor="middle" font-size="10" fill="#1e40af">369</text>
+<text x="223.7" y="292" text-anchor="middle" font-size="11" fill="#334155">2017</text>
+<rect x="274.1" y="156.3" width="28.5" height="117.7" rx="3" fill="#93c5fd"/>
+<rect x="274.1" y="246.8" width="28.5" height="27.2" rx="3" fill="#1d4ed8"/>
+<text x="288.3" y="152.3" text-anchor="middle" font-size="10" fill="#1e40af">420</text>
+<text x="288.3" y="292" text-anchor="middle" font-size="11" fill="#334155">2018</text>
+<rect x="338.8" y="133.9" width="28.5" height="140.1" rx="3" fill="#93c5fd"/>
+<rect x="338.8" y="239.8" width="28.5" height="34.2" rx="3" fill="#1d4ed8"/>
+<text x="353.0" y="129.9" text-anchor="middle" font-size="10" fill="#1e40af">500</text>
+<text x="353.0" y="292" text-anchor="middle" font-size="11" fill="#334155">2019</text>
+<rect x="403.4" y="104.8" width="28.5" height="169.2" rx="3" fill="#93c5fd"/>
+<rect x="403.4" y="234.8" width="28.5" height="39.2" rx="3" fill="#1d4ed8"/>
+<text x="417.7" y="100.8" text-anchor="middle" font-size="10" fill="#1e40af">604</text>
+<text x="417.7" y="292" text-anchor="middle" font-size="11" fill="#334155">2020</text>
+<rect x="468.1" y="99.2" width="28.5" height="174.8" rx="3" fill="#93c5fd"/>
+<rect x="468.1" y="235.6" width="28.5" height="38.4" rx="3" fill="#1d4ed8"/>
+<text x="482.3" y="95.2" text-anchor="middle" font-size="10" fill="#1e40af">624</text>
+<text x="482.3" y="292" text-anchor="middle" font-size="11" fill="#334155">2021</text>
+<rect x="532.8" y="99.2" width="28.5" height="174.8" rx="3" fill="#93c5fd"/>
+<rect x="532.8" y="229.5" width="28.5" height="44.5" rx="3" fill="#1d4ed8"/>
+<text x="547.0" y="95.2" text-anchor="middle" font-size="10" fill="#1e40af">624</text>
+<text x="547.0" y="292" text-anchor="middle" font-size="11" fill="#334155">2022</text>
+<rect x="597.4" y="147.4" width="28.5" height="126.6" rx="3" fill="#93c5fd"/>
+<rect x="597.4" y="240.9" width="28.5" height="33.1" rx="3" fill="#1d4ed8"/>
+<text x="611.7" y="143.4" text-anchor="middle" font-size="10" fill="#1e40af">452</text>
+<text x="611.7" y="292" text-anchor="middle" font-size="11" fill="#334155">2023</text>
+<rect x="662.1" y="70.6" width="28.5" height="203.4" rx="3" fill="#93c5fd"/>
+<rect x="662.1" y="219.1" width="28.5" height="54.9" rx="3" fill="#1d4ed8"/>
+<text x="676.3" y="66.6" text-anchor="middle" font-size="10" fill="#1e40af">726</text>
+<text x="676.3" y="292" text-anchor="middle" font-size="11" fill="#334155">2024</text>
+<rect x="726.8" y="78.5" width="28.5" height="195.5" rx="3" fill="#93c5fd"/>
+<rect x="726.8" y="207.3" width="28.5" height="66.7" rx="3" fill="#1d4ed8"/>
+<text x="741.0" y="74.5" text-anchor="middle" font-size="10" fill="#1e40af">698</text>
+<text x="741.0" y="292" text-anchor="middle" font-size="11" fill="#334155">2025</text>
+<rect x="791.4" y="205.9" width="28.5" height="68.1" rx="3" fill="#93c5fd"/>
+<rect x="791.4" y="246.5" width="28.5" height="27.5" rx="3" fill="#1d4ed8"/>
+<text x="805.7" y="201.9" text-anchor="middle" font-size="10" fill="#1e40af">243</text>
+<text x="805.7" y="292" text-anchor="middle" font-size="11" fill="#334155">2026</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.8" points="94.3,272.5 159.0,271.7 223.7,271.7 288.3,267.2 353.0,258.1 417.7,235.4 482.3,230.1 547.0,215.8 611.7,193.9 676.3,155.3 741.0,90.3 805.7,70.6"/>
+<circle cx="94.3" cy="272.5" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="159.0" cy="271.7" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="223.7" cy="271.7" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="288.3" cy="267.2" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="353.0" cy="258.1" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="353.0" y="249.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">21</text>
+<circle cx="417.7" cy="235.4" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="417.7" y="226.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">51</text>
+<circle cx="482.3" cy="230.1" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="482.3" y="221.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">58</text>
+<circle cx="547.0" cy="215.8" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="547.0" y="206.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">77</text>
+<circle cx="611.7" cy="193.9" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="611.7" y="184.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">106</text>
+<circle cx="676.3" cy="155.3" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="676.3" y="146.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">157</text>
+<circle cx="741.0" cy="90.3" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="741.0" y="81.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">243</text>
+<circle cx="805.7" cy="70.6" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="805.7" y="61.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">269</text>
+<rect x="62" y="8" width="12" height="12" rx="2" fill="#93c5fd"/>
+<text x="78" y="18" font-size="11.5" fill="#1e293b">audit.science 全部已确认论文（左轴）</text>
+<rect x="292" y="8" width="12" height="12" rx="2" fill="#1d4ed8"/>
+<text x="308" y="18" font-size="11.5" fill="#1e293b">其中 Critical+High（左轴）</text>
+<line x1="487" y1="14" x2="507" y2="14" stroke="#dc2626" stroke-width="3"/>
+<text x="512" y="18" font-size="11.5" fill="#991b1b">本项目硬核 L1 核心 1,004 篇（右轴）</text>
+</svg>
+  </div>
+
+  <div class="card">
+    <h2>3. audit.science 全球确诊论文问题类型分布（N = 5,994 去重论文）</h2>
+    <p class="desc">红色高亮为硬核数据合成/复制/图像/错靶试剂类问题；蓝色为统计计算报告错误及其他诊断。</p>
+    <svg viewBox="0 0 860 330" class="chart-svg">
+<text x="240" y="35" text-anchor="end" font-size="12" fill="#1e293b">计算/统计报告错误 (Miscalculation)</text>
+<rect x="250" y="22" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="22" width="378.3" height="16" rx="4" fill="#2563eb"/>
+<text x="636.3" y="35" font-size="11.5" font-weight="600" fill="#0f172a">2,976 篇 (49.6%)</text>
+<text x="240" y="65" text-anchor="end" font-size="12" fill="#1e293b">PDF矢量/数据复制 (Vector/Data Dup)</text>
+<rect x="250" y="52" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="52" width="144.3" height="16" rx="4" fill="#dc2626"/>
+<text x="402.3" y="65" font-size="11.5" font-weight="600" fill="#0f172a">1,135 篇 (18.9%)</text>
+<text x="240" y="95" text-anchor="end" font-size="12" fill="#1e293b">不可能统计量 (Impossible Stats)</text>
+<rect x="250" y="82" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="82" width="76.6" height="16" rx="4" fill="#2563eb"/>
+<text x="334.6" y="95" font-size="11.5" font-weight="600" fill="#0f172a">603 篇 (10.1%)</text>
+<text x="240" y="125" text-anchor="end" font-size="12" fill="#1e293b">未解释图像复制 (Image Dup)</text>
+<rect x="250" y="112" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="112" width="69.3" height="16" rx="4" fill="#dc2626"/>
+<text x="327.3" y="125" font-size="11.5" font-weight="600" fill="#0f172a">545 篇 (9.1%)</text>
+<text x="240" y="155" text-anchor="end" font-size="12" fill="#1e293b">错靶试剂/引物 (Wrong Reagent)</text>
+<rect x="250" y="142" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="142" width="34.2" height="16" rx="4" fill="#dc2626"/>
+<text x="292.2" y="155" font-size="11.5" font-weight="600" fill="#0f172a">269 篇 (4.5%)</text>
+<text x="240" y="185" text-anchor="end" font-size="12" fill="#1e293b">合成/伪随机数据 (Synthetic/PRNG)</text>
+<rect x="250" y="172" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="172" width="26.9" height="16" rx="4" fill="#dc2626"/>
+<text x="284.9" y="185" font-size="11.5" font-weight="600" fill="#0f172a">212 篇 (3.5%)</text>
+<text x="240" y="215" text-anchor="end" font-size="12" fill="#1e293b">传统污染细胞系 (Legacy Cell Line)</text>
+<rect x="250" y="202" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="202" width="24.9" height="16" rx="4" fill="#2563eb"/>
+<text x="282.9" y="215" font-size="11.5" font-weight="600" fill="#0f172a">196 篇 (3.3%)</text>
+<text x="240" y="245" text-anchor="end" font-size="12" fill="#1e293b">跨论文图像复用 (Cross-Paper Image)</text>
+<rect x="250" y="232" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="232" width="4.6" height="16" rx="4" fill="#2563eb"/>
+<text x="262.6" y="245" font-size="11.5" font-weight="600" fill="#0f172a">36 篇 (0.6%)</text>
+<text x="240" y="275" text-anchor="end" font-size="12" fill="#1e293b">其他问题 (Other)</text>
+<rect x="250" y="262" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="262" width="2.0" height="16" rx="4" fill="#2563eb"/>
+<text x="260.0" y="275" font-size="11.5" font-weight="600" fill="#0f172a">12 篇 (0.2%)</text>
+<text x="240" y="305" text-anchor="end" font-size="12" fill="#1e293b">retracted_source_dependency</text>
+<rect x="250" y="292" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="292" width="2.0" height="16" rx="4" fill="#2563eb"/>
+<text x="260.0" y="305" font-size="11.5" font-weight="600" fill="#0f172a">10 篇 (0.2%)</text>
+</svg>
+  </div>
+
+  <div class="card">
+    <h2>4. audit.science Top 12 高发期刊分布（N = 5,994 去重论文）</h2>
+    <p class="desc">与本项目一致，Nature Communications 以 1,358 篇绝对居首，印证强制 Source Data 公开期刊是数值取证的最富矿区。</p>
+    <svg viewBox="0 0 860 390" class="chart-svg">
+<text x="240" y="35" text-anchor="end" font-size="12" fill="#1e293b">Nature Communications</text>
+<rect x="250" y="22" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="22" width="378.3" height="16" rx="4" fill="#1d4ed8"/>
+<text x="636.3" y="35" font-size="11.5" font-weight="600" fill="#0f172a">1,358 篇 (22.7%)</text>
+<text x="240" y="65" text-anchor="end" font-size="12" fill="#1e293b">Cell Death &amp; Disease</text>
+<rect x="250" y="52" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="52" width="41.8" height="16" rx="4" fill="#1d4ed8"/>
+<text x="299.8" y="65" font-size="11.5" font-weight="600" fill="#0f172a">150 篇 (2.5%)</text>
+<text x="240" y="95" text-anchor="end" font-size="12" fill="#1e293b">Scientific Reports</text>
+<rect x="250" y="82" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="82" width="40.1" height="16" rx="4" fill="#1d4ed8"/>
+<text x="298.1" y="95" font-size="11.5" font-weight="600" fill="#0f172a">144 篇 (2.4%)</text>
+<text x="240" y="125" text-anchor="end" font-size="12" fill="#1e293b">eLife</text>
+<rect x="250" y="112" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="112" width="39.8" height="16" rx="4" fill="#1d4ed8"/>
+<text x="297.8" y="125" font-size="11.5" font-weight="600" fill="#0f172a">143 篇 (2.4%)</text>
+<text x="240" y="155" text-anchor="end" font-size="12" fill="#1e293b">Nature</text>
+<rect x="250" y="142" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="142" width="30.1" height="16" rx="4" fill="#0f766e"/>
+<text x="288.1" y="155" font-size="11.5" font-weight="600" fill="#0f172a">108 篇 (1.8%)</text>
+<text x="240" y="185" text-anchor="end" font-size="12" fill="#1e293b">Oncotarget</text>
+<rect x="250" y="172" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="172" width="29.0" height="16" rx="4" fill="#1d4ed8"/>
+<text x="287.0" y="185" font-size="11.5" font-weight="600" fill="#0f172a">104 篇 (1.7%)</text>
+<text x="240" y="215" text-anchor="end" font-size="12" fill="#1e293b">PLOS ONE</text>
+<rect x="250" y="202" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="202" width="22.6" height="16" rx="4" fill="#1d4ed8"/>
+<text x="280.6" y="215" font-size="11.5" font-weight="600" fill="#0f172a">81 篇 (1.4%)</text>
+<text x="240" y="245" text-anchor="end" font-size="12" fill="#1e293b">Critical Care</text>
+<rect x="250" y="232" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="232" width="21.7" height="16" rx="4" fill="#1d4ed8"/>
+<text x="279.7" y="245" font-size="11.5" font-weight="600" fill="#0f172a">78 篇 (1.3%)</text>
+<text x="240" y="275" text-anchor="end" font-size="12" fill="#1e293b">Frontiers in Oncology</text>
+<rect x="250" y="262" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="262" width="19.2" height="16" rx="4" fill="#1d4ed8"/>
+<text x="277.2" y="275" font-size="11.5" font-weight="600" fill="#0f172a">69 篇 (1.2%)</text>
+<text x="240" y="305" text-anchor="end" font-size="12" fill="#1e293b">PLOS Biology</text>
+<rect x="250" y="292" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="292" width="15.6" height="16" rx="4" fill="#1d4ed8"/>
+<text x="273.6" y="305" font-size="11.5" font-weight="600" fill="#0f172a">56 篇 (0.9%)</text>
+<text x="240" y="335" text-anchor="end" font-size="12" fill="#1e293b">Theranostics</text>
+<rect x="250" y="322" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="322" width="13.4" height="16" rx="4" fill="#1d4ed8"/>
+<text x="271.4" y="335" font-size="11.5" font-weight="600" fill="#0f172a">48 篇 (0.8%)</text>
+<text x="240" y="365" text-anchor="end" font-size="12" fill="#1e293b">PLoS ONE</text>
+<rect x="250" y="352" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="352" width="12.8" height="16" rx="4" fill="#1d4ed8"/>
+<text x="270.8" y="365" font-size="11.5" font-weight="600" fill="#0f172a">46 篇 (0.8%)</text>
+</svg>
+  </div>
+
+  <div class="card">
+    <h2>5. audit.science 开源流水线扫描器晋级精确率 Top 10（≥20 篇复核）</h2>
+    <p class="desc">源自 <code>stats.pipeline</code> 的 120 个生产规则真实淘汰统计，可直接反哺我们 Skill 的扫描器优先级排序。</p>
+    <svg viewBox="0 0 860 330" class="chart-svg">
+<text x="240" y="35" text-anchor="end" font-size="12" fill="#1e293b">batch_v7/youden_mismatch</text>
+<rect x="250" y="22" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="22" width="353.4" height="16" rx="4" fill="#0f766e"/>
+<text x="611.4" y="35" font-size="11.5" font-weight="600" fill="#0f172a">81.2% (104/128 晋级)</text>
+<text x="240" y="65" text-anchor="end" font-size="12" fill="#1e293b">batch_v7/arm_sum_mismatch</text>
+<rect x="250" y="52" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="52" width="344.3" height="16" rx="4" fill="#0f766e"/>
+<text x="602.3" y="65" font-size="11.5" font-weight="600" fill="#0f172a">79.1% (129/163 晋级)</text>
+<text x="240" y="95" text-anchor="end" font-size="12" fill="#1e293b">batch_v5/repeated_stat_collision</text>
+<rect x="250" y="82" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="82" width="314.2" height="16" rx="4" fill="#0f766e"/>
+<text x="572.2" y="95" font-size="11.5" font-weight="600" fill="#0f172a">72.2% (26/36 晋级)</text>
+<text x="240" y="125" text-anchor="end" font-size="12" fill="#1e293b">batch_v7/fraction_pct_mismatch</text>
+<rect x="250" y="112" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="112" width="310.5" height="16" rx="4" fill="#0f766e"/>
+<text x="568.5" y="125" font-size="11.5" font-weight="600" fill="#0f172a">71.4% (938/1314 晋级)</text>
+<text x="240" y="155" text-anchor="end" font-size="12" fill="#1e293b">batch_v3/effect_outside_ci</text>
+<rect x="250" y="142" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="142" width="308.5" height="16" rx="4" fill="#0f766e"/>
+<text x="566.5" y="155" font-size="11.5" font-weight="600" fill="#0f172a">70.9% (61/86 晋级)</text>
+<text x="240" y="185" text-anchor="end" font-size="12" fill="#1e293b">batch_v3/prevalence</text>
+<rect x="250" y="172" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="172" width="308.1" height="16" rx="4" fill="#0f766e"/>
+<text x="566.1" y="185" font-size="11.5" font-weight="600" fill="#0f172a">70.8% (529/747 晋级)</text>
+<text x="240" y="215" text-anchor="end" font-size="12" fill="#1e293b">batch_v4/regression_exp_beta</text>
+<rect x="250" y="202" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="202" width="301.8" height="16" rx="4" fill="#0f766e"/>
+<text x="559.8" y="215" font-size="11.5" font-weight="600" fill="#0f172a">69.4% (34/49 晋级)</text>
+<text x="240" y="245" text-anchor="end" font-size="12" fill="#1e293b">batch_v4/f1_exceeds_harmonic_bound</text>
+<rect x="250" y="232" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="232" width="286.3" height="16" rx="4" fill="#0f766e"/>
+<text x="544.3" y="245" font-size="11.5" font-weight="600" fill="#0f172a">65.8% (52/79 晋级)</text>
+<text x="240" y="275" text-anchor="end" font-size="12" fill="#1e293b">batch_v7/tp_fp_tn_fn_rate_mismatch</text>
+<rect x="250" y="262" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="262" width="282.6" height="16" rx="4" fill="#0f766e"/>
+<text x="540.6" y="275" font-size="11.5" font-weight="600" fill="#0f172a">65.0% (76/117 晋级)</text>
+<text x="240" y="305" text-anchor="end" font-size="12" fill="#1e293b">batch_v6/seeded_stream_affine</text>
+<rect x="250" y="292" width="435" height="16" rx="4" fill="#f1f5f9"/>
+<rect x="250" y="292" width="281.8" height="16" rx="4" fill="#0f766e"/>
+<text x="539.8" y="305" font-size="11.5" font-weight="600" fill="#0f172a">64.8% (46/71 晋级)</text>
+</svg>
+  </div>
+
+  <div class="card">
+    <h2>6. 本项目 27 篇未撤稿主刊 Nature L1 逐篇对表（26 篇独家首发 / 1 篇跨库印证）</h2>
+    <p class="desc">重合条目同时提供了“双独立体系互证”铁证；未重合条目证明常规全球 AI 普查对复杂 Source Data 造假仍有大面积盲区。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>年份</th><th>DOI</th><th>主要机构</th><th>通讯/PI</th><th>本地模态</th><th>比对状态</th><th>audit.science 对应记录</th></tr></thead>
+        <tbody><tr><td>2025</td><td><code>10.1038/s41586-025-08678-9</code></td><td></td><td></td><td>Source Data Excel</td><td><span class='badge badge-ov'>重合 · CRITICAL · #7678</span></td><td class='small'>vector_or_data_duplication (Grade C) — Mandimycin B sphingomyelin UV-vis titration curves are constant-offset copies of phosphatidylcholine curves</td></tr><tr><td>2017</td><td><code>10.1038/nature23275</code></td><td></td><td>Sheng-Cai Lin (XMU); Chen-Song Zhang</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2018</td><td><code>10.1038/s41586-018-0415-5</code></td><td></td><td>Xiangdong Fu</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2018</td><td><code>10.1038/s41586-018-0437-z</code></td><td>State Key Laboratory of Organ Regeneration</td><td>Guang-Hui Liu / Jing Qu (刘光慧/曲静)</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2021</td><td><code>10.1038/s41586-021-03239-2</code></td><td></td><td></td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2021</td><td><code>10.1038/s41586-021-04127-5</code></td><td>Lab 4：刘勇 (武汉大学生命科学学院 / 医学研究院)</td><td>Yong Liu</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2022</td><td><code>10.1038/s41586-022-04888-7</code></td><td></td><td>Yulong He, Changhua Zhang, Anguraj S</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2022</td><td><code>10.1038/s41586-022-05030-3</code></td><td></td><td>Yihai Cao (Karolinska Institutet); Y</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2022</td><td><code>10.1038/s41586-022-05299-4</code></td><td>PKU Health Science Center (Dept. of Physio</td><td>Changtao Jiang</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2023</td><td><code>10.1038/s41586-023-06519-1</code></td><td></td><td></td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2024</td><td><code>10.1038/s41586-024-07620-9</code></td><td>Sun Yat-sen University (The Seventh Affili</td><td>Yulong He; Axel Behrens; Dong Yin; C</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2024</td><td><code>10.1038/s41586-024-07669-6</code></td><td></td><td>Feng Tian* (田丰, CAU State Key Lab of</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2024</td><td><code>10.1038/s41586-024-07992-y</code></td><td></td><td></td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-024-08307-x</code></td><td></td><td>Deng-Li Hong</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-024-08329-5</code></td><td></td><td></td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-024-08348-2</code></td><td></td><td></td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-024-08540-4</code></td><td></td><td>Scott J Russo</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-025-08656-1</code></td><td>11135.370000 0001 2256 9319Institute of Mo</td><td>Aibin He* (何爱彬, NSFC Jieqing 3202501</td><td>Primer/shRNA BLAST (R1)</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-025-08792-8</code></td><td>PKU Health Science Center (Dept. of Physio</td><td>Changtao Jiang &amp; Wei Kong</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-025-09110-y</code></td><td>Institute of Zoology, Chinese Academy of S</td><td>Le Kang (康乐)</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2025</td><td><code>10.1038/s41586-025-09574-y</code></td><td></td><td>Anguraj Sadanandam, Shao-Zhen Lin, C</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2026</td><td><code>10.1038/s41586-025-09831-0</code></td><td></td><td>Jie Li*, Xiaolong Wang*, Alfonso Mar</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2026</td><td><code>10.1038/s41586-026-10167-6</code></td><td>School of Life Sciences, Tsinghua Universi</td><td>Wanli Liu</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2026</td><td><code>10.1038/s41586-026-10346-5</code></td><td>Second Affiliated Hospital, Zhejiang Unive</td><td>Xinyang Hu</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2026</td><td><code>10.1038/s41586-026-10361-6</code></td><td>CAS Center for Excellence in Molecular Pla</td><td>Zuhua He (何祖华) [Co-author on Ertao W</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2026</td><td><code>10.1038/s41586-026-10591-8</code></td><td>Center for Plant Biology, School of Life S</td><td>Xiaofeng Fang</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr><tr><td>2026</td><td><code>10.1038/s41586-026-10603-7</code></td><td>Institute of Genetics and Developmental Bi</td><td>Cao Xu (许操)</td><td>Source Data Excel</td><td><span class='badge badge-excl'>本项目独家首发</span></td><td class='small'>audit.science 全库未检出</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>7. 跨库重合论文明细（按外库严重度与引用量降序，展示前 80 / 共 88 篇）</h2>
+    <p class="desc">支持实时关键词过滤；完整明细见同目录 <code>audit_science_local_overlap.csv</code>。</p>
+    <input id="q" class="search-bar" type="text" placeholder="搜索 DOI / 期刊 / 模态 / 严重度 / 问题类型..." oninput="filterTbl()"/>
+    <div class="table-wrap">
+      <table id="ovTbl">
+        <thead><tr><th>年份</th><th>DOI</th><th>期刊</th><th>本地 L1 模态</th><th>外库严重度</th><th>外库问题类型</th><th class="num">引用</th><th>外库标题摘要</th></tr></thead>
+        <tbody><tr><td>2021</td><td><code>10.1038/s41556-021-00639-4</code></td><td>Nature Cell Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>326</td><td class='small'>57 of 88 qPCR replicate triplets in Extended Data Fig. 1b are exact arithmetic midpoints with shared quan</td></tr><tr><td>2021</td><td><code>10.1038/s41467-021-23201-0</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>253</td><td class='small'>Supplementary Figure 5 shows a repeated midpoint pattern in 16 groups described as independent triplicate</td></tr><tr><td>2025</td><td><code>10.1038/s41586-025-08678-9</code></td><td>Nature</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>99</td><td class='small'>Mandimycin B sphingomyelin UV-vis titration curves are constant-offset copies of phosphatidylcholine curv</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-28469-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>99</td><td class='small'>Widespread duplicate treatment columns, exact constant-offset shifts (-13.0, -0.38, -0.32), and 5-value b</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-58254-y</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>87</td><td class='small'>The same 12 vascular coverage measurements underpin two distinct intervention comparisons</td></tr><tr><td>2021</td><td><code>10.1038/s41467-021-23904-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>67</td><td class='small'>Three sets of shifted triplicates connect pancreatic cell metabolism curves in Figures 2, S10 and S12</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-28692-z</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>unexplained_image_duplication</td><td class='num'>63</td><td class='small'>Shifted overlap of Oil Red O liver micrograph between Fig. 2p (Het+HFD) and Fig. 8h (AAV8-shK2)</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-41218-5</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>57</td><td class='small'>Figures 3J and 4Q share 189 of 192 volumes across differently labelled combinations</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-33891-9</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>57</td><td class='small'>Supplementary Figure 9c repeats control readings with shifts in multiples of ten across sampling days</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-54576-5</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>50</td><td class='small'>Two enamel substitute tests give stiffness values exactly 10 GPa apart</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-42341-z</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>47</td><td class='small'>Twenty-eight YAP measurements in Fig. 7A and 7D share linked nuclear and total intensity differences</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-39703-y</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>46</td><td class='small'>Six 10a–αvβ3 binding traces share one sequence across 3,603 readings</td></tr><tr><td>2022</td><td><code>10.1038/s42255-022-00547-3</code></td><td>Nature Metabolism</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>46</td><td class='small'>Plasma and stool measurements share decimal digits across treatment groups</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-51495-3</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>45</td><td class='small'>Two cell lines share the last digits at every intermediate drug dose</td></tr><tr><td>2024</td><td><code>10.1038/s41564-024-01701-1</code></td><td>Nature Microbiology</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>45</td><td class='small'>Two mouse groups share the last digits of all six blood measurements</td></tr><tr><td>2020</td><td><code>10.1038/s41467-019-14186-y</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>43</td><td class='small'>qPCR values in three experiments share decimal digits and fixed shifts</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-29029-6</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>unexplained_image_duplication</td><td class='num'>40</td><td class='small'>A rotated TRAP field appears in miR-320e inhibitor and vesicle-free control panels</td></tr><tr><td>2025</td><td><code>10.1038/s41467-024-55452-y</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>37</td><td class='small'>One of four cell viability readings equals the average of the other three at every dose</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-56507-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>34</td><td class='small'>Body weights in both control arms differ by exactly 4 g across models in 57 of 58 paired entries</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-49546-w</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>34</td><td class='small'>Two vaccine formulations share a release pattern</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-49315-9</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>32</td><td class='small'>Two mouse comparisons share decimal endings in all ten rows</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-52705-8</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>32</td><td class='small'>177 of 180 fluorescence values match a seeded random sequence</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-37013-x</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>miscalculation_or_reporting</td><td class='num'>31</td><td class='small'>Five gene tests lose significance when values matching the average are omitted</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-60476-z</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>24</td><td class='small'>Two respiration results depend on counting a midpoint as a third sample</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-52585-y</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>23</td><td class='small'>Hardcoded midpoint values and live =AVERAGE() formulas supplied as third independent replicates across fo</td></tr><tr><td>2021</td><td><code>10.1038/s41467-021-25827-6</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>22</td><td class='small'>Fig. 5d and Supplementary Fig. 5e: fork-spacing readings recur under different cell-type labels, includin</td></tr><tr><td>2024</td><td><code>10.1038/s41594-023-01165-7</code></td><td>Nature Structural &amp; Molecular Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>18</td><td class='small'>Cross-species offset-spliced ER-length reuse between Fig. 7a (mouse MEFs) and Extended Data Fig. 4b (huma</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-68817-2</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>17</td><td class='small'>Bone spacing and step length share long runs of final digits</td></tr><tr><td>2025</td><td><code>10.1038/s41467-024-54826-6</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>17</td><td class='small'>Two experiments share nearly identical decimal digits in 84 pairs of readings</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-58869-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>17</td><td class='small'>Figure 7i actin-decay source data contains 40 formula-generated replicate traces across all four experime</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-68514-0</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>12</td><td class='small'>114 of 120 neighboring pore-size ratios round to 0.97 or 0.99</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-55973-0</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>10</td><td class='small'>Three Figure 5b activity traces follow the same curve at different scales</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-58218-2</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>9</td><td class='small'>Two cell comparisons share all 70 values after opposite rescaling</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-67197-3</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>7</td><td class='small'>Repeated decimal sequences in TNK2 and HVEM tumor measurements</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-68813-6</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>4</td><td class='small'>Fig. 4g and Fig. 5f Source Data generate alkb-1(D247A) fluorescence values by adding exactly +6 to wild-t</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-71524-7</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>3</td><td class='small'>Sciatic nerve G-ratios repeat in blocks with changes of exactly one to three tenths</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-74474-2</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>2</td><td class='small'>Disease-free survival times follow a capped exponential random sequence</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-78253-x</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>2</td><td class='small'>Undisclosed mean-preserving replicate padding across all 6 genotypes in 3 core grain-quality traits of Fi</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-77217-5</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>1</td><td class='small'>53 young-control fetal weights differ by exactly 0.0100 g between Figures 5a and 7d</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-74197-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>vector_or_data_duplication</td><td class='num'>0</td><td class='small'>Shifted carbon dioxide traces span yeast strains and Figure 5f and 5g map to opposite sheets</td></tr><tr><td>2026</td><td><code>10.1371/journal.pbio.3003649</code></td><td>PLOS Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-critical'>CRITICAL</span></td><td>synthetic_or_prng_data</td><td class='num'>0</td><td class='small'>A mitochondrial phenotype control series follows rounded normal draws</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-32411-z</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>276</td><td class='small'>Fe K-edge sample traces coincide across catalysts and occupy part of the carbon-edge table</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-29082-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>miscalculation_or_reporting</td><td class='num'>215</td><td class='small'>Figure 5b reverses the 12- and 48-hour means in both deoxygenated hemoglobin control curves</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-50312-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>impossible_statistics</td><td class='num'>65</td><td class='small'>Fig. 7 fractional shortening is incompatible with the reported diameters under the standard same-measurem</td></tr><tr><td>2023</td><td><code>10.1038/s41594-023-01107-3</code></td><td>Nature Structural &amp; Molecular Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>61</td><td class='small'>Three wild-type traces repeat with fixed shifts across two source workbooks</td></tr><tr><td>2021</td><td><code>10.1038/s41467-020-20425-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>52</td><td class='small'>Three calcium-imaging and screening panels in Figures 1 and 2 contain spliced or duplicated measurements</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-47327-z</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>unexplained_image_duplication</td><td class='num'>51</td><td class='small'>Fig. 8A upper tissue Doppler traces align across two treatment columns</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-36409-z</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>unexplained_image_duplication</td><td class='num'>44</td><td class='small'>Identical retinal tip-cell micrograph presented as untreated CTR in Figure 1D and ACEI-treated CTR+ACEI i</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-50970-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>miscalculation_or_reporting</td><td class='num'>35</td><td class='small'>A third entry matches the average of the first two for 16 gene measurements</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-56615-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>34</td><td class='small'>Nine BMDM acidification readings retain six decimals across assay phases</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-55917-8</code></td><td>Nature Communications</td><td>Omics Repository Lockouts; Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>31</td><td class='small'>Two versions of heart respiration readings disagree</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-56735-8</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>22</td><td class='small'>Two activator groups in Figure 2c show identical fluorescence readings</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-61528-0</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>21</td><td class='small'>Supplementary Fig. 5 FRAP source data duplicate four 31-timepoint replicate curves across four distinct c</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-50611-7</code></td><td>Nature Communications</td><td>Primer/shRNA BLAST (R1); Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>20</td><td class='small'>Two batches repeat 125 gene readings with the same shift</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-70153-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>12</td><td class='small'>Two groups share 42 values in Supplementary Figure 8i</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-65012-7</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>synthetic_or_prng_data</td><td class='num'>11</td><td class='small'>Figure 1A IP-MS proteomics supplementary table reports constant-ratio scaled copies across all three biol</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-50464-0</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>10</td><td class='small'>Different calcium measurements share two series of error values</td></tr><tr><td>2026</td><td><code>10.1038/s41467-026-69924-w</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-high'>HIGH</span></td><td>vector_or_data_duplication</td><td class='num'>2</td><td class='small'>Figure 4a calcium trace splices 20 consecutive timepoints from an adjacent animal via live &#x27;+0.03&#x27; formul</td></tr><tr><td>2019</td><td><code>10.1038/s41467-019-11718-4</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>783</td><td class='small'>Five treatment groups share just two complete body-weight datasets in Supplementary Figure 33k</td></tr><tr><td>2019</td><td><code>10.1038/s41467-019-12771-9</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>565</td><td class='small'>All 50 distal-tumor SEM entries include the day in the dispersion calculation</td></tr><tr><td>2019</td><td><code>10.1038/s41467-019-09712-x</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>317</td><td class='small'>Figure 1d repeats 108 nonsmoker measurements across two microRNAs and fails to reproduce the miR-6727-5p </td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-32505-8</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>274</td><td class='small'>Fig. 6f and k annotations change threshold under the captioned unpaired analysis</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-30166-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>165</td><td class='small'>Five medium spectra in Fig. 10c differ by wavelength-independent shifts</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-47801-8</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>122</td><td class='small'>Fig. 1g tumor-only controls match across opposite target labels</td></tr><tr><td>2022</td><td><code>10.1038/s41467-022-33932-3</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>121</td><td class='small'>Supplementary Fig. 15c source data repeat Fig. 7h values under different day labels</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-36448-6</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>103</td><td class='small'>Figure 2e shows twelve entries per group despite N=10 and alternating Laser/RB overlap</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-53392-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>100</td><td class='small'>Four source ESR traces recur across radical assays with two labels exchanged, while Fig. 3k and l differ</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-39958-5</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>impossible_statistics</td><td class='num'>100</td><td class='small'>C7 gene-set statistics conflict with raw p-values and BH order across the .05 boundary</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-47581-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>60</td><td class='small'>Fig. 3h source repeats 3g despite distinct published correlation clouds</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-63456-5</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>48</td><td class='small'>Two microsphere formulations share all 301 values in a 20 µL spectrum</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-47959-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>39</td><td class='small'>Five calcium traces match across two treatment blocks in Figure 7d source data</td></tr><tr><td>2023</td><td><code>10.1038/s41467-023-35899-1</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>wrong_target_reagent</td><td class='num'>39</td><td class='small'>The same RNA sequences are listed for ACOX1 and NRF2</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-57404-6</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>synthetic_or_prng_data</td><td class='num'>35</td><td class='small'>A sixth sample matches the average of two others in 46 of 48 groups</td></tr><tr><td>2024</td><td><code>10.1038/s41467-024-54081-9</code></td><td>Nature Communications</td><td>Primer/shRNA BLAST (R1); Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>35</td><td class='small'>Three supplementary nanoparticle sheets repeat data from Figure 1</td></tr><tr><td>2019</td><td><code>10.1371/journal.pbio.3000525</code></td><td>PLOS Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>miscalculation_or_reporting</td><td class='num'>35</td><td class='small'>Astrocyte and H9 formulas include the preceding experiment</td></tr><tr><td>2025</td><td><code>10.1016/j.xcrm.2025.102292</code></td><td>Cell Reports Medicine</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>wrong_target_reagent</td><td class='num'>27</td><td class='small'>Both printed CD147 (BSG) lentiviral shRNA sequences in the Key Resources Table match ACSL4 instead of BSG</td></tr><tr><td>2025</td><td><code>10.1038/s41467-025-61199-x</code></td><td>Nature Communications</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>17</td><td class='small'>Source Data for Supplementary Fig. 15D duplicates all 12 exact p-values verbatim from Fig. S15E despite d</td></tr><tr><td>2024</td><td><code>10.1371/journal.pbio.3002940</code></td><td>PLOS Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>13</td><td class='small'>Two cell models share 30 consecutive cilium lengths in Figure 1 source data</td></tr><tr><td>2026</td><td><code>10.1038/s41592-025-02962-2</code></td><td>Nat Methods</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>10</td><td class='small'>Two fluorescence traces share decimal digits for 185 consecutive readings</td></tr><tr><td>2025</td><td><code>10.1038/s41556-025-01760-4</code></td><td>Nature Cell Biology</td><td>Source Data Excel</td><td><span class='badge badge-sev-medium'>MEDIUM</span></td><td>vector_or_data_duplication</td><td class='num'>10</td><td class='small'>Extended Data Fig. 8v (SARC) and 8w (THYM) Tumor Source Data duplicate Extended Data Fig. 8m (STAD) Norma</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+function filterTbl() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const rows = document.querySelectorAll('#ovTbl tbody tr');
+  rows.forEach(tr => {
+    tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

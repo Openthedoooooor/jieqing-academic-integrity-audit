@@ -1,0 +1,255 @@
+{
+  "cluster": "C224",
+  "title": "4 Major 985 Campus Baselines (JLU, XMU-non-Chem, SCU-Chem-Poly-Mat, SDU-non-Qilu) — Zero Pre-Sub, N=80",
+  "server": "R2 (104 CPUs)",
+  "date": "2026-12-21",
+  "design": "Strictly stratified, zero-pre-subtraction Source Data Excel benchmark (2024-2026 OA Nature Communications / Communications Biology / Communications Chemistry / Communications Materials; N=20 distinct last-author PIs per campus, hospital & XMU-Chemistry purity verified with 0 leaks)",
+  "totals": {
+    "scanned_clean": 80,
+    "distinct_last_pis": 80,
+    "workbooks_total": 151,
+    "workbooks_scanned": 149,
+    "raw_rescan_hits": 549,
+    "raw_rescan_papers": 32,
+    "dangerous_live_rng_formulas": 0,
+    "confirmed_L1": 0,
+    "confirmed_L1_rate_pct": 0.0,
+    "confirmed_L2": 0,
+    "confirmed_L2_rate_pct": 0.0,
+    "retracted": 0,
+    "erratum_notices": 1,
+    "purity_leaks": 0,
+    "prior_cluster_overlaps": 4
+  },
+  "per_hub": [
+    {
+      "hub_id": "JLU",
+      "institution": "Jilin University (Campus Chemistry/Materials/LifeSci, excl. JLU1/JLU2 Hospitals)",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_pis": 20,
+      "workbooks_total": 27,
+      "workbooks_scanned": 25,
+      "raw_rescan_papers": 10,
+      "raw_rescan_hits": 120,
+      "L1": 0,
+      "L1_rate_pct": 0.0,
+      "L2": 0,
+      "L2_rate_pct": 0.0,
+      "retracted": 0,
+      "erratum_notices": 0,
+      "prior_cluster_overlaps": 0,
+      "years_2024_2025_2026": "3/5/12",
+      "journals_natcomm_commbiol": "16/4"
+    },
+    {
+      "hub_id": "XMU",
+      "institution": "Xiamen University (Campus Life Sciences & Medicine, excl. Chemistry C202 & Hospitals)",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_pis": 20,
+      "workbooks_total": 65,
+      "workbooks_scanned": 65,
+      "raw_rescan_papers": 4,
+      "raw_rescan_hits": 20,
+      "L1": 0,
+      "L1_rate_pct": 0.0,
+      "L2": 0,
+      "L2_rate_pct": 0.0,
+      "retracted": 0,
+      "erratum_notices": 0,
+      "prior_cluster_overlaps": 2,
+      "years_2024_2025_2026": "1/9/10",
+      "journals_natcomm_commbiol": "16/4"
+    },
+    {
+      "hub_id": "SCU",
+      "institution": "Sichuan University (Campus Chemistry/Polymer/Materials, excl. West China Hospital)",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_pis": 20,
+      "workbooks_total": 30,
+      "workbooks_scanned": 30,
+      "raw_rescan_papers": 12,
+      "raw_rescan_hits": 351,
+      "L1": 0,
+      "L1_rate_pct": 0.0,
+      "L2": 0,
+      "L2_rate_pct": 0.0,
+      "retracted": 0,
+      "erratum_notices": 0,
+      "prior_cluster_overlaps": 1,
+      "years_2024_2025_2026": "0/7/13",
+      "journals_natcomm_commbiol": "20/0"
+    },
+    {
+      "hub_id": "SDU",
+      "institution": "Shandong University (Campus Chemistry/Materials/LifeSci, excl. Qilu Hospital)",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_pis": 20,
+      "workbooks_total": 29,
+      "workbooks_scanned": 29,
+      "raw_rescan_papers": 6,
+      "raw_rescan_hits": 58,
+      "L1": 0,
+      "L1_rate_pct": 0.0,
+      "L2": 0,
+      "L2_rate_pct": 0.0,
+      "retracted": 0,
+      "erratum_notices": 1,
+      "prior_cluster_overlaps": 1,
+      "years_2024_2025_2026": "0/5/15",
+      "journals_natcomm_commbiol": "18/2"
+    }
+  ],
+  "forensics_raw_alert_counts": {
+    "fractional_tail_null_scored": {
+      "alerts": 30331,
+      "papers": 60,
+      "verdict": "Benign rounding/instrumentation precision distribution"
+    },
+    "exact_block_clone": {
+      "alerts": 2380,
+      "papers": 52,
+      "verdict": "Benign shared X-axes, cross-fig replots, DFT spin-symmetry, shared controls"
+    },
+    "keyboard_walk_numpad": {
+      "alerts": 690,
+      "papers": 68,
+      "verdict": "Benign monotonic experimental grids (2theta/wavelength/time)"
+    },
+    "const_offset_shift": {
+      "alerts": 575,
+      "papers": 20,
+      "verdict": "Benign vertical stacking offsets for XRD/FTIR/Raman/PL spectra"
+    },
+    "seeded_stream_affine": {
+      "alerts": 235,
+      "papers": 36,
+      "verdict": "Benign linear x-grids / unit conversions / model curves"
+    },
+    "const_ratio_affine": {
+      "alerts": 202,
+      "papers": 35,
+      "verdict": "Benign unit conversions, calibration curves, linear-elastic FEM scaling"
+    },
+    "live_fab_formula": {
+      "alerts": 128,
+      "papers": 5,
+      "verdict": "All 5 audited manually: HPLC calibration curve (XMU PMC12084309), % inhibition (XMU PMC13066000), power-law model (SCU PMC12789673), 5x dilution (SDU PMC13507219), Ct/C0 t=0 normalization (SDU PMC13852242)"
+    },
+    "any_position_midpoint": {
+      "alerts": 59,
+      "papers": 26,
+      "verdict": "Benign monotonic curves / theoretical grids / mean columns"
+    },
+    "double_upload_diff": {
+      "alerts": 1,
+      "papers": 1,
+      "verdict": "Benign subset overlap between MOESM3 (23KB) and MOESM5 (889KB) in SCU PMC12789673"
+    }
+  },
+  "key_benign_adjudications": [
+    {
+      "hub_id": "SCU",
+      "pmcid": "PMC13324438",
+      "doi": "10.1038/s41467-026-72278-y",
+      "last_author": "Ting Zheng",
+      "flag": "Fig. S11 (KNN) == Fig. S12 (Ag, Cu, Ni) == Fig. S15 (3 um) (n=1003, 100% exact)",
+      "verdict": "BENIGN_FEM_VERIFIED_BY_SI_PDF",
+      "basis": "Visually verified at 150 DPI in 41467_2026_72278_MOESM1_ESM.pdf (p.9-10). Fig. S12 explicitly states varying electrode material has only a minor effect on stress within the much thicker KNN ceramic layer (curves completely overlap in published plot); Fig. S13 shows distinct electrode stress peaks (Ag ~500 MPa, Cu ~800 MPa, Ni ~1150 MPa). Fig. S11 BTO/KNN = exact 6.1610275x linear-elastic FEM scaling."
+    },
+    {
+      "hub_id": "XMU",
+      "pmcid": "PMC13448076",
+      "doi": "10.1038/s41467-026-74930-x",
+      "last_author": "Liang Liu",
+      "flag": "Figure 5!B:D == M:O == X:Z == AI:AK (n=48, 8-dp exact)",
+      "verdict": "BENIGN_SHARED_CONTROL",
+      "basis": "All 4 identical blocks are explicitly labeled 'Ctrl' across 4 L-arabinose doses (0.05, 0.1, 0.25, 0.5 mg/ml); XML caption states controls are repressed by 0.2% D-glucose and shared across dose panels."
+    },
+    {
+      "hub_id": "SDU",
+      "pmcid": "PMC13852242",
+      "doi": "10.1038/s41467-026-78256-w",
+      "last_author": "Yifeng Wang",
+      "flag": "live_fab_formula (Figure 5a-b) + 23 curve clones (Fig 3f vs Fig 6b)",
+      "verdict": "BENIGN_NORMALIZATION_AND_REPLOT",
+      "basis": "Live formulas in Figure 5b are explicit Ct/C0 normalization by t=0 values (U4=0.782, V4=0.795, W4=0.805; AM4=0.789, AN4=0.806, AO4=0.812). Figure 6b explicitly replots TiMn/TiCr/TiMnCr-0.67 from Fig. 3e/f alongside intermediate molar ratios TiMnCr-0.5/0.85."
+    },
+    {
+      "hub_id": "SCU",
+      "pmcid": "PMC12722216",
+      "doi": "10.1038/s41467-025-66430-3",
+      "last_author": "Shuang Li",
+      "flag": "217 EXACT_CURVE_CLONE (incl. S14-17 CO2_up == CO2_down)",
+      "verdict": "BENIGN_DFT_SPIN_SYMMETRY_AND_REPLOT",
+      "basis": "CO2_up == CO2_down is spin-unpolarized closed-shell DFT PDOS symmetry; remaining clones are cross-figure replots (Fig 1 vs S18/S24)."
+    },
+    {
+      "hub_id": "JLU",
+      "pmcid": "PMC13547212",
+      "doi": "10.1038/s41467-026-76523-7",
+      "last_author": "Guangshe Li",
+      "flag": "15 EXACT_CURVE_CLONE (Fig 1!AJ vs Fig S2!H)",
+      "verdict": "BENIGN_CROSS_FIG_REPLOT",
+      "basis": "Identical La0.4Ca0.4TiO3-δ (x=0.4) observed Rietveld PXRD pattern replotted in Fig. S2 composition series."
+    },
+    {
+      "hub_id": "XMU",
+      "pmcid": "PMC12914055",
+      "doi": "10.1038/s41467-026-68454-9",
+      "last_author": "Yongyou Zhang",
+      "flag": "6 EXACT_CURVE_CLONE (Fig 1c left & S1f)",
+      "verdict": "BENIGN_DUPLICATE_EXPORT",
+      "basis": "Both columns in Fig 1c left are labeled 'SensorName: t1B8, Conc. 25'; S1f contains paired identical raw/mean export columns."
+    }
+  ],
+  "post_hoc_prior_cluster_overlaps": [
+    {
+      "hub_id": "XMU",
+      "pmcid": "PMC12528437",
+      "doi": "10.1038/s41467-025-64158-8",
+      "last_author": "Jing Yuan",
+      "prior_cluster": "cluster_C26_xmu_r3",
+      "in_master_l1": true
+    },
+    {
+      "hub_id": "XMU",
+      "pmcid": "PMC13365562",
+      "doi": "10.1038/s41467-026-71363-6",
+      "last_author": "Chao Liu",
+      "prior_cluster": "cluster_C26_xmu_r3",
+      "in_master_l1": true
+    },
+    {
+      "hub_id": "SCU",
+      "pmcid": "PMC13448494",
+      "doi": "10.1038/s41467-026-73463-9",
+      "last_author": "Yifan Zhang",
+      "prior_cluster": "cluster_C92_botang_nankaichem_wmu_jlu",
+      "in_master_l1": false
+    },
+    {
+      "hub_id": "SDU",
+      "pmcid": "PMC13187295",
+      "doi": "10.1038/s41467-026-70932-z",
+      "last_author": "Hongbin Liu",
+      "prior_cluster": "cluster_C2_sdu_qin",
+      "in_master_l1": true
+    }
+  ],
+  "status_check": {
+    "total_dois_checked": 80,
+    "retracted": 0,
+    "erratum_notices": [
+      {
+        "hub_id": "SDU",
+        "pmcid": "PMC13820726",
+        "doi": "10.1038/s41467-026-80453-4",
+        "note": "Author Correction article pointing to 2023 Nat Commun (10.1038/s41467-023-42757-7, PMID 37914707)."
+      }
+    ]
+  }
+}

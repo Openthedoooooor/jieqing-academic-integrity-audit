@@ -1,0 +1,37 @@
+{
+  "audit_id": "RT25_hallucinated_doi_census",
+  "date_utc": "2026-12-21",
+  "scope": {
+    "total_unique_dois_checked": 1810,
+    "master_csv_rows": 1539,
+    "top100_csv_rows": 100,
+    "graded_csv_rows": 1721,
+    "epmc_doi_hits": 1798,
+    "crossref_http_200": 1539,
+    "crossref_http_404": 5,
+    "crossref_other_err": 2
+  },
+  "critical_findings": {
+    "bo_huang_paper_17_fake_doi": "10.1016/j.immuni.2019.09.006 (PMID 31628053, UK Hayday/Willcox paper; Tier S 183 cites in graded CSV)",
+    "bo_huang_paper_17_real_doi": "10.1016/j.immuni.2019.06.014 (PMID 31471107, CAMS & PUMC)",
+    "bo_huang_paper_17_erratum_2025": "10.1016/j.immuni.2025.06.015 (PMID 40562039, Immunity 58(7):1869, 2025-07-08)",
+    "bo_huang_paper_17_verdict": "ALREADY_CORRECTED_OR_EOC (ERRATUM_SCOPE_UNVERIFIABLE_CELL_403)",
+    "confirmed_hallucinated_swapped_doi_master": 1,
+    "doi_404_checkdigit_hallucinations_graded_only": 4,
+    "non_placeholder_pi_mismatches_among_1052_latin_pi_rows": 0,
+    "blank_metadata_blind_spot_rows_master": 4,
+    "pmcid_doi_mismatches_master_csv": 38,
+    "pmcid_doi_mismatches_top100_csv": 2,
+    "pmid_doi_mismatches_master_csv": 0,
+    "pmid_doi_mismatches_top100_csv": 0,
+    "pmid_doi_mismatches_graded_csv": 34,
+    "title_mismatches_sim_jac_lt_0_65": 10,
+    "title_mismatches_top100": 1,
+    "top100_non_mainland_last2_authors_flagged": 4,
+    "top100_confirmed_non_mainland_corresponding_leak": 1
+  },
+  "benign_fp_traps_filtered": {
+    "placeholder_na_cohort_level_pi_strings": 27,
+    "co_corresponding_cn_uk_paper_rank52": 1
+  }
+}

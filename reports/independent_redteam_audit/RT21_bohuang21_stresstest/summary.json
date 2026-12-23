@@ -1,0 +1,36 @@
+{
+  "agent_id": "RT-21",
+  "closure_broken": true,
+  "reason_closure_broken": "All 11 Priority L1 papers survive raw verification, BUT live_unique_l1_papers_master.csv is severely out of sync with the calibrated 21-paper dossier, verify_6_sequences_via_ncbi_api.py hits HTTP 429 on 5/14 entries without retry/backoff, and unrevised old summary text/filenames persist in 00_黄波21篇L1汇总总表.csv and 00_总说明_独立AI复核指南.md.",
+  "counts": {
+    "CONFIRMED_PRIORITY_L1": 11,
+    "ALREADY_CORRECTED_OR_EOC": 1,
+    "QUALIFIED_L1_ALT_POSSIBLE": 9,
+    "RETRACT_CLAIM_FP": 0,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 0
+  },
+  "master_csv_sync_defects": {
+    "downgraded_qualified_still_PRIORITY_INVESTIGATION": ["12", "13", "16", "18"],
+    "priority_papers_completely_missing": ["17"],
+    "priority_papers_still_API_LOCKED_UNFLAGGED": ["02", "03", "08", "09", "10"],
+    "missing_pmid": ["05", "13", "18"],
+    "missing_journal": ["19"]
+  },
+  "script_reliability_defects": {
+    "verify_6_sequences_via_ncbi_api_py_http_429_failures": [
+      "13_m_Sox2",
+      "13_m_Oct34",
+      "13_m_Klf4",
+      "13_m_Actb_CTRL",
+      "17_h_TGFB1"
+    ],
+    "note": "All 5 passed 100% on R1 when re-run with 1.5s sleep and exponential backoff; 10_m_Fli1 F also confirmed on NM_008026.6 (190-211+)."
+  },
+  "rule6_and_metadata_hygiene_defects": {
+    "stale_xml_filenames_in_guide_md": ["04 (PubMed_40106635.xml)", "17 (PubMed_31315035.xml)"],
+    "stale_panel_label_in_csv_and_filename": ["21 (Fig. 1e instead of Fig. 1f)"],
+    "withdrawn_claims_still_in_csv_核心摘要": ["09 (5c clone)", "12 (患者 P14/P18)", "14 (<f>=0 & 39 groups)", "16 (119 count & 100x error)"],
+    "minor_precision_caveats": ["02 (Ext Fig 9g max|H-1.154F|=0.000810)", "07 (LC D15->17: 5 exact +300, 2 at +300.0000005)"],
+    "overstated_words_in_00_summary_csv": {"造假": 1, "物理上不可能": 1, "铁证": 1, "绝对": 1, "团伙": 1, "吸烟枪": 1, "克隆": 2, "实锤": 1, "100%": 3}
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "cluster": "C226",
+  "title": "Replication Test of C219 Specialist 211/Tech/Normal Tier Signal (Zero Pre-Subtraction)",
+  "design": {
+    "target_campuses": [
+      "WHUT (Wuhan University of Technology)",
+      "NNU (Nanjing Normal University)",
+      "CCNU (Central China Normal University)",
+      "DHU (Donghua University)"
+    ],
+    "distinct_last_author_pi_per_campus": true,
+    "pre_subtraction": false,
+    "post_hoc_overlap_check": true,
+    "workbooks_manifest_total": 145,
+    "workbooks_rescanned_xlsx_xlsm": 142
+  },
+  "totals": {
+    "papers": 76,
+    "distinct_pis": 76,
+    "scanned_clean": 71,
+    "L1": 5,
+    "L2": 0,
+    "L1_rate_pct": 6.58,
+    "L1_plus_L2_rate_pct": 6.58,
+    "existing_corrections": 1,
+    "existing_retractions": 0,
+    "post_hoc_prior_overlap_papers": 8,
+    "net_new_papers": 68,
+    "net_new_L1": 3,
+    "net_new_L1_rate_pct": 4.41
+  },
+  "replication_comparison": {
+    "C219_specialist_4univs": "5/80 (6.25% L1, 1/80 L2)",
+    "C226_sister_4univs_full_zero_presub": "5/76 (6.58% L1, 0/76 L2)",
+    "C226_strict_net_new_zero_overlap": "3/68 (4.41% L1, 0/68 L2)",
+    "top8_chemistry_ref": "1.19%",
+    "top4_lifesci_ref": "0.00%",
+    "conclusion": "REPLICATED — Specialist 211 Tech/Materials/Normal tier consistently exhibits ~6.25%-6.58% L1 Source Data Excel fabrication (net new 4.41%), driven especially by Materials/Fiber/Energy tech campuses (WHUT 10.53%, DHU 10.00%, echoing C219 ECUST 10.00%)."
+  },
+  "per_hub": {
+    "WHUT": {"papers": 19, "distinct_pis": 19, "workbooks": 24, "scanned_clean": 17, "L1": 2, "L2": 0, "L1_rate_pct": 10.53, "corrections": 0, "retractions": 0, "prior_overlap": 0, "net_new_L1": 2},
+    "NNU":  {"papers": 20, "distinct_pis": 20, "workbooks": 71, "scanned_clean": 20, "L1": 0, "L2": 0, "L1_rate_pct": 0.00,  "corrections": 1, "retractions": 0, "prior_overlap": 4, "net_new_L1": 0},
+    "CCNU": {"papers": 17, "distinct_pis": 17, "workbooks": 24, "scanned_clean": 16, "L1": 1, "L2": 0, "L1_rate_pct": 5.88,  "corrections": 0, "retractions": 0, "prior_overlap": 1, "net_new_L1": 0},
+    "DHU":  {"papers": 20, "distinct_pis": 20, "workbooks": 26, "scanned_clean": 18, "L1": 2, "L2": 0, "L1_rate_pct": 10.00, "corrections": 0, "retractions": 0, "prior_overlap": 3, "net_new_L1": 1}
+  },
+  "post_hoc_overlaps": [
+    {"hub": "NNU", "pmcid": "PMC13745505", "doi": "10.1038/s42003-026-10669-z", "prior_cluster": ["method_M10_blast_esm_w7"]},
+    {"hub": "NNU", "pmcid": "PMC12534381", "doi": "10.1038/s41467-025-64288-z", "prior_cluster": ["cluster_C132_fmmu_neuro_qdu_shu_nnu"]},
+    {"hub": "NNU", "pmcid": "PMC12059026", "doi": "10.1038/s41467-025-59599-0", "prior_cluster": ["cluster_C132_fmmu_neuro_qdu_shu_nnu"]},
+    {"hub": "NNU", "pmcid": "PMC9010432",  "doi": "10.1038/s41467-022-29569-x", "prior_cluster": ["cluster_C132_fmmu_neuro_qdu_shu_nnu"]},
+    {"hub": "CCNU","pmcid": "PMC12749790", "doi": "10.1038/s41467-025-66489-y", "prior_cluster": ["cluster_C154_c142r2_bfu_nefu_scnu_ccnu"]},
+    {"hub": "DHU", "pmcid": "PMC13538356", "doi": "10.1038/s41467-026-76319-4", "prior_cluster": ["cluster_C186_c180r1_985_4"]},
+    {"hub": "DHU", "pmcid": "PMC12612091", "doi": "10.1038/s41467-025-64955-1", "prior_cluster": ["cluster_C153_materials_chem_w2"]},
+    {"hub": "DHU", "pmcid": "PMC12589619", "doi": "10.1038/s41467-025-64755-7", "prior_cluster": ["cluster_C198_c191r1_mat3"]}
+  ],
+  "existing_notices": [
+    {"hub": "NNU", "pmcid": "PMC12059026", "doi": "10.1038/s41467-025-59599-0", "type": "correction", "notice_doi": "10.1038/s41467-025-66665-0"}
+  ],
+  "benign_rule_outs": [
+    "WHUT PMC12712024 Fig. S21: E_field ratio exactly 4/3=1.333333 with distinct Polarization curves (film thickness/voltage-sweep ratio d1/d2=4/3)",
+    "WHUT PMC13529656 Fig. 3a/4e/S19/S23: CE = Specific_capacity * 1.25 (fixed Q_chg=80 mAh/g constant-capacity half-cell test)",
+    "WHUT PMC13357542 Fig. 4a: B/rho0(T) ratio equals constant resistivity ratio rho0(T1)/rho0(T2)",
+    "WHUT PMC11543929 Supp. Fig. 16b: spin-polarized DOS up/down antisymmetry (-1.0)",
+    "CCNU PMC11830795 Supp. Fig. 29a/b: balanced-fold Acc = (Rec + Spe)/2",
+    "WHUT PMC11621445 Fig. 2: meta-analysis mean and symmetric 95% CI; MOESM6 SD imputation via CV factor",
+    "NNU PMC10435555 Supp. Data 3: explicit '80%*Minimum' ORF cutoff row (=E50*0.8)"
+  ],
+  "verified_L1_hits": [
+    "WHUT PMC11082236 (10.1038/s41467-024-48372-4) — NEW",
+    "WHUT PMC11316771 (10.1038/s41467-024-51359-w) — NEW",
+    "CCNU PMC12749790 (10.1038/s41467-025-66489-y) — OVERLAP C154 (joint HUST aff#1 / CCNU aff#5)",
+    "DHU PMC12284097 (10.1038/s41467-025-62049-6) — NEW",
+    "DHU PMC12858939 (10.1038/s41467-025-67914-y) — OVERLAP C198"
+  ]
+}

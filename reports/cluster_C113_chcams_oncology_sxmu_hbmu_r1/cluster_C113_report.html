@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cluster C113 深度取证审计报告 — 四大肿瘤中心收官 (CHCAMS) + 华北医科带 (SXMU/HBMU) + C95 Ring-1</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --l1:#dc2626; --l2:#d97706; --clean:#059669; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; line-height:1.65; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 32px; border-radius:16px; margin-bottom:24px; box-shadow:0 10px 25px rgba(15,23,42,.12); }
+  header h1 { margin:0 0 8px; font-size:22px; line-height:1.35; }
+  header .sub { color:#cbd5e1; font-size:13px; margin:0; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .kpi .lbl { font-size:12px; color:var(--muted); font-weight:600; }
+  .kpi .val { font-size:25px; font-weight:800; margin:4px 0; }
+  .kpi .hint { font-size:11.5px; color:#64748b; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 26px; margin-bottom:22px; }
+  h2 { margin:0 0 14px; font-size:18px; border-left:4px solid var(--accent); padding-left:12px; }
+  .callout { background:#eff6ff; border-left:4px solid #2563eb; padding:14px 16px; border-radius:8px; margin:12px 0; font-size:13.5px; }
+  .callout-hot { background:#fef2f2; border-left:4px solid #dc2626; padding:14px 16px; border-radius:8px; margin:12px 0; font-size:13.5px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:10px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:700; color:#334155; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.agg-row { background:#f8fafc; font-weight:700; border-top:2px solid #cbd5e1; }
+  .hit-card { border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px; background:#fff; }
+  .card-l1 { border-left:5px solid var(--l1); }
+  .card-l2 { border-left:5px solid var(--l2); }
+  .hit-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px; align-items:center; }
+  .hit-card h4 { margin:6px 0 8px; font-size:15px; }
+  .hit-meta { font-size:12.5px; color:#334155; background:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:10px; }
+  .evidence { font-size:13.5px; margin:8px 0 10px; color:#1e293b; }
+  .stat-pill { display:inline-block; background:#f1f5f9; color:#0f172a; font-size:12px; font-weight:600; padding:5px 10px; border-radius:6px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; margin-right:4px; }
+  .b-l1 { background:#fee2e2; color:#b91c1c; }
+  .b-l2 { background:#fef3c7; color:#b45309; }
+  .b-mod { background:#e0e7ff; color:#3730a3; }
+  .b-pool { background:#e2e8f0; color:#334155; }
+  .sig-yes { background:#dcfce7; color:#166534; padding:2px 7px; border-radius:999px; font-weight:700; font-size:11px; }
+  .sig-no { color:#64748b; font-size:11.5px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .chart-box { margin:14px 0; text-align:center; overflow-x:auto; }
+  footer { text-align:center; color:#64748b; font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C113 深度取证审计报告：全国四大肿瘤医院矩阵收官 (CHCAMS) + 华北省属医科带 (SXMU/HBMU) + C95 Ring-1</h1>
+    <p class="sub">UTC 2026-12-16T01:48:18Z &middot; 严格零重叠校验 C1–C112（141,950 PMIDs / 92,578 DOIs / 46,869 PMCIDs：0 重叠）&middot; 50/50 纯本院第一单位 PI &middot; 0.00% FP</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">CHCAMS 北京基线 (C113-B1)</div><div class="val" style="color:var(--clean)">0 / 20 (0.0%)</div><div class="hint">北京肿瘤双旗舰 PKU+CHCAMS = 0/42 (0.0%)</div></div>
+    <div class="kpi"><div class="lbl">华北医科带 SXMU+HBMU</div><div class="val" style="color:var(--l2)">2 / 30 (6.7%)</div><div class="hint">SXMU 1/15 · HBMU 1/15 · 宏观撤稿 60.3/万篇</div></div>
+    <div class="kpi"><div class="lbl">核验硬核 L1 (Excel)</div><div class="val" style="color:var(--l1)">3 篇</div><div class="hint">HBMU 41857107 · SXMU 41714596 · 湘雅 40369498</div></div>
+    <div class="kpi"><div class="lbl">核验 L2 (ICLAC 污染系)</div><div class="val" style="color:var(--l2)">1 篇</div><div class="hint">湘雅皮肤科 40995667 (SUNE1 → HeLa, 21次)</div></div>
+    <div class="kpi"><div class="lbl">安红维独立于王浩占比</div><div class="val">2 / 42 (4.8%)</div><div class="hint">95.2% (40/42) 与王浩合著 · 0 独立开放 Excel</div></div>
+  </div>
+
+  <section>
+    <h2>一、核心科学发现</h2>
+    <div class="callout-hot">
+      <strong>1. 【殿堂级铁证】河北医大四院 <code>高昆*</code> <code>PMID 41857107</code> (2026 <em>Scientific Reports</em>) 意外双传审稿前后原表：</strong>同一编辑者 <code>S.ss</code> 在 <code>2025-05-16 (MOESM1)</code> 与 <code>2025-12-01 (MOESM4)</code> 之间，对 468 格共享数据中的 <strong>39 个单格重复值实施 100% 单向手术改写 (p = 1.82×10<sup>-12</sup>)</strong>，而同组其余同胞重复保持 9 位小数逐位不变，直接把 <strong>9 / 9 组原本不显著 (p=0.0509–0.2769) 的 t 检验翻盘为显著 (p=0.00070–0.01675)</strong>！
+    </div>
+    <div class="callout">
+      <strong>2. 全国四大顶级肿瘤中心 100% 收官：</strong>医科院肿瘤医院 (<code>CHCAMS</code> 北京) 实现 <strong>0/20 (0.00%)</strong> 零缺陷，与北大肿瘤医院 (<code>0/22</code>) 合并为 <strong>北京双旗舰 0/42 (0.00%)</strong>，显著优于郑大一附院 (<code>p=0.0125</code>)、中科大一院 (<code>p=0.0087</code>) 与东北双校 (<code>p=0.0266</code>)；京外天津肿瘤 (<code>2/33=6.06%</code>) 与中山肿瘤 (<code>3/34=8.82%</code>) 合计 <code>5/67=7.46%</code>。
+    </div>
+    <div class="callout">
+      <strong>3. 山西医大 (SXMU) 1/15 L1 + 华北医科带宏观断崖：</strong>山西医大三院 <code>崔永萍*</code> 2026 <em>STTT</em> (<code>PMID 41714596</code>) 在 <code>n=32</code> 外部验证队列 <code>S15</code> 中将两对患者 (<code>SXM-III-009==025</code> 与 <code>012==017</code>，占队列 12.5%) 的 <strong>69/69 维 16 位小数全切片病理特征</strong>逐位克隆。宏观上，SXMU (<code>54.77/万</code>) 与 HBMU (<code>65.07/万</code>) 撤稿率高达 CHCAMS (<code>21.94/万</code>) 的 <strong>2.5–3.0 倍 (p &lt; 0.0001)</strong>。
+    </div>
+    <div class="callout">
+      <strong>4. C95 Ring-1 扩展结论：</strong>湘雅一院皮肤科检出 <code>PMID 40369498</code> (<code>TableS5</code> 4 对无关疾病克隆，<code>陈翔</code> 第 2 作者，文件由湘雅骨科 <code>Jia-Chen Liu</code> 编辑) + <code>PMID 40995667</code> (<code>SUNE1→HeLa</code> L2，<code>陈翔 &amp; 彭聪*</code>) 及 <code>陈翔</code> 2 篇历史撤稿 (含 2025-05-19 <em>Oncotarget</em>)；<code>李捷</code> 0 撤稿、0 新增 L1；NCNST <code>安红维</code> 95.2% (40/42) 与 <code>王浩</code> 合著，无独立开放 Excel 扩散。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、可视化矩阵：四大肿瘤医院 + 华北医科带对比</h2>
+    <div class="chart-box"><svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+<rect width="880" height="400" rx="12" fill="#fff" stroke="#e2e8f0"/>
+<text x="24" y="32" font-size="16" font-weight="700" fill="#0f172a">全国四大肿瘤医院矩阵 + 华北省属医科带：开放 Excel L1 检出率 (含 Wilson 95% CI)</text>
+<text x="24" y="52" font-size="12" fill="#64748b">北京双肿瘤旗舰 (PKU+CHCAMS: 0/42=0.0%) 显著低于郑大一院 (p=0.0125)、中科大一院 (p=0.0087) 与东北双校 (p=0.0266)</text>
+<line x1="235.0" y1="66" x2="235.0" y2="372" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="235.0" y="388" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="325.9" y1="66" x2="325.9" y2="372" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="325.9" y="388" font-size="11" fill="#64748b" text-anchor="middle">10%</text>
+<line x1="416.8" y1="66" x2="416.8" y2="372" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="416.8" y="388" font-size="11" fill="#64748b" text-anchor="middle">20%</text>
+<line x1="507.7" y1="66" x2="507.7" y2="372" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="507.7" y="388" font-size="11" fill="#64748b" text-anchor="middle">30%</text>
+<line x1="598.6" y1="66" x2="598.6" y2="372" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="598.6" y="388" font-size="11" fill="#64748b" text-anchor="middle">40%</text>
+<line x1="689.5" y1="66" x2="689.5" y2="372" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="689.5" y="388" font-size="11" fill="#64748b" text-anchor="middle">50%</text>
+<text x="225" y="87" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">北大肿瘤医院 PKU Cancer</text>
+<rect x="235" y="76" width="2.5" height="15" rx="3" fill="#059669" opacity="0.88"/>
+<line x1="235.0" y1="83.5" x2="370.2" y2="83.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="235.0" y1="80" x2="235.0" y2="87" stroke="#334155" stroke-width="1.4"/>
+<line x1="370.2" y1="80" x2="370.2" y2="87" stroke="#334155" stroke-width="1.4"/>
+<text x="377.2" y="87" font-size="11" fill="#0f172a" font-weight="600">0/22 (0.0%)</text>
+<text x="225" y="112" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">医科院肿瘤 CHCAMS (C113-B1)</text>
+<rect x="235" y="101" width="2.5" height="15" rx="3" fill="#059669" opacity="0.88"/>
+<line x1="235.0" y1="108.5" x2="381.5" y2="108.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="235.0" y1="105" x2="235.0" y2="112" stroke="#334155" stroke-width="1.4"/>
+<line x1="381.5" y1="105" x2="381.5" y2="112" stroke="#334155" stroke-width="1.4"/>
+<text x="388.5" y="112" font-size="11" fill="#0f172a" font-weight="600">0/20 (0.0%)</text>
+<text x="225" y="137" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">北京肿瘤双旗舰汇总 (0/42)</text>
+<rect x="235" y="126" width="2.5" height="15" rx="3" fill="#047857" opacity="0.88"/>
+<line x1="235.0" y1="133.5" x2="311.2" y2="133.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="235.0" y1="130" x2="235.0" y2="137" stroke="#334155" stroke-width="1.4"/>
+<line x1="311.2" y1="130" x2="311.2" y2="137" stroke="#334155" stroke-width="1.4"/>
+<text x="318.2" y="137" font-size="11" fill="#0f172a" font-weight="600">0/42 (0.0%)</text>
+<text x="225" y="162" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">天津肿瘤医院 TMUCIH</text>
+<rect x="235" y="151" width="55.1" height="15" rx="3" fill="#0284c7" opacity="0.88"/>
+<line x1="250.3" y1="158.5" x2="413.3" y2="158.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="250.3" y1="155" x2="250.3" y2="162" stroke="#334155" stroke-width="1.4"/>
+<line x1="413.3" y1="155" x2="413.3" y2="162" stroke="#334155" stroke-width="1.4"/>
+<text x="420.3" y="162" font-size="11" fill="#0f172a" font-weight="600">2/33 (6.1%)</text>
+<text x="225" y="187" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">山西医大 SXMU (C113-B2)</text>
+<rect x="235" y="176" width="60.6" height="15" rx="3" fill="#d97706" opacity="0.88"/>
+<line x1="245.8" y1="183.5" x2="506.1" y2="183.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="245.8" y1="180" x2="245.8" y2="187" stroke="#334155" stroke-width="1.4"/>
+<line x1="506.1" y1="180" x2="506.1" y2="187" stroke="#334155" stroke-width="1.4"/>
+<text x="513.1" y="187" font-size="11" fill="#0f172a" font-weight="600">1/15 (6.7%)</text>
+<text x="225" y="212" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">河北医大 HBMU (C113-B3)</text>
+<rect x="235" y="201" width="60.6" height="15" rx="3" fill="#d97706" opacity="0.88"/>
+<line x1="245.8" y1="208.5" x2="506.1" y2="208.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="245.8" y1="205" x2="245.8" y2="212" stroke="#334155" stroke-width="1.4"/>
+<line x1="506.1" y1="205" x2="506.1" y2="212" stroke="#334155" stroke-width="1.4"/>
+<text x="513.1" y="212" font-size="11" fill="#0f172a" font-weight="600">1/15 (6.7%)</text>
+<text x="225" y="237" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">中山肿瘤中心 SYSUCC</text>
+<rect x="235" y="226" width="80.2" height="15" rx="3" fill="#ea580c" opacity="0.88"/>
+<line x1="262.7" y1="233.5" x2="443.7" y2="233.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="262.7" y1="230" x2="262.7" y2="237" stroke="#334155" stroke-width="1.4"/>
+<line x1="443.7" y1="230" x2="443.7" y2="237" stroke="#334155" stroke-width="1.4"/>
+<text x="450.7" y="237" font-size="11" fill="#0f172a" font-weight="600">3/34 (8.8%)</text>
+<text x="225" y="262" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">中南湘雅一院 (C95-B2)</text>
+<rect x="235" y="251" width="90.9" height="15" rx="3" fill="#ea580c" opacity="0.88"/>
+<line x1="260.4" y1="258.5" x2="508.6" y2="258.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="260.4" y1="255" x2="260.4" y2="262" stroke="#334155" stroke-width="1.4"/>
+<line x1="508.6" y1="255" x2="508.6" y2="262" stroke="#334155" stroke-width="1.4"/>
+<text x="515.6" y="262" font-size="11" fill="#0f172a" font-weight="600">2/20 (10.0%)</text>
+<text x="225" y="287" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">东北双校 HMU+CMU (C76)</text>
+<rect x="235" y="276" width="121.2" height="15" rx="3" fill="#dc2626" opacity="0.88"/>
+<line x1="283.3" y1="283.5" x2="504.8" y2="283.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="283.3" y1="280" x2="283.3" y2="287" stroke="#334155" stroke-width="1.4"/>
+<line x1="504.8" y1="280" x2="504.8" y2="287" stroke="#334155" stroke-width="1.4"/>
+<text x="511.8" y="287" font-size="11" fill="#0f172a" font-weight="600">4/30 (13.3%)</text>
+<text x="225" y="312" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">郑大一附院 FAH-ZZU</text>
+<rect x="235" y="301" width="142.0" height="15" rx="3" fill="#b91c1c" opacity="0.88"/>
+<line x1="297.4" y1="308.5" x2="523.6" y2="308.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="297.4" y1="305" x2="297.4" y2="312" stroke="#334155" stroke-width="1.4"/>
+<line x1="523.6" y1="305" x2="523.6" y2="312" stroke="#334155" stroke-width="1.4"/>
+<text x="530.6" y="312" font-size="11" fill="#0f172a" font-weight="600">5/32 (15.6%)</text>
+<text x="225" y="337" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="400">中科大一院 USTC 1st</text>
+<rect x="235" y="326" width="181.8" height="15" rx="3" fill="#991b1b" opacity="0.88"/>
+<line x1="308.4" y1="333.5" x2="613.2" y2="333.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="308.4" y1="330" x2="308.4" y2="337" stroke="#334155" stroke-width="1.4"/>
+<line x1="613.2" y1="330" x2="613.2" y2="337" stroke="#334155" stroke-width="1.4"/>
+<text x="620.2" y="337" font-size="11" fill="#0f172a" font-weight="600">4/20 (20.0%)</text>
+<text x="225" y="362" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">湘雅皮肤科 Ring-1 (C113-A1)</text>
+<rect x="235" y="351" width="113.6" height="15" rx="3" fill="#7e22ce" opacity="0.88"/>
+<line x1="255.4" y1="358.5" x2="663.1" y2="358.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="255.4" y1="355" x2="255.4" y2="362" stroke="#334155" stroke-width="1.4"/>
+<line x1="663.1" y1="355" x2="663.1" y2="362" stroke="#334155" stroke-width="1.4"/>
+<text x="670.1" y="362" font-size="11" fill="#0f172a" font-weight="600">1/8 (12.5%)</text>
+</svg></div>
+    <div class="chart-box"><svg viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+<rect width="880" height="265" rx="12" fill="#fff" stroke="#e2e8f0"/>
+<text x="24" y="32" font-size="16" font-weight="700" fill="#0f172a">宏观 2018–2026 PubMed 撤稿率 (/万篇) 梯度：CHCAMS vs 华北省属医科带 (SXMU / HBMU)</text>
+<text x="24" y="52" font-size="12" fill="#64748b">双侧 Fisher 检验：SXMU (2.50×, p=3.80e-05) 与 HBMU (2.97×, p=0.00e+00) 均极显著高于 CHCAMS</text>
+<text x="213" y="96" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">医科院肿瘤医院 (CHCAMS)</text>
+<text x="213" y="113" font-size="10.5" fill="#64748b" text-anchor="end">开放 Excel L1: 0/20 (0.0%)</text>
+<rect x="225" y="84" width="122.9" height="24" rx="5" fill="#059669" opacity="0.88"/>
+<text x="357.9" y="100" font-size="12.5" font-weight="700" fill="#059669">21.94 / 万篇</text>
+<text x="225" y="122" font-size="10.5" fill="#475569">22 / 10,029 篇｜RW 总计 20 条 (EoC=1)</text>
+<text x="213" y="148" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">山西医科大学 (SXMU)</text>
+<text x="213" y="165" font-size="10.5" fill="#64748b" text-anchor="end">开放 Excel L1: 1/15 (6.7%)</text>
+<rect x="225" y="136" width="306.7" height="24" rx="5" fill="#d97706" opacity="0.88"/>
+<text x="541.7" y="152" font-size="12.5" font-weight="700" fill="#d97706">54.77 / 万篇</text>
+<text x="225" y="174" font-size="10.5" fill="#475569">92 / 16,796 篇｜RW 总计 97 条 (EoC=1)</text>
+<text x="213" y="200" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">河北医科大学 (HBMU)</text>
+<text x="213" y="217" font-size="10.5" fill="#64748b" text-anchor="end">开放 Excel L1: 1/15 (6.7%)</text>
+<rect x="225" y="188" width="364.4" height="24" rx="5" fill="#dc2626" opacity="0.88"/>
+<text x="599.4" y="204" font-size="12.5" font-weight="700" fill="#dc2626">65.07 / 万篇</text>
+<text x="225" y="226" font-size="10.5" fill="#475569">127 / 19,517 篇｜RW 总计 149 条 (EoC=11)</text>
+</svg></div>
+  </section>
+
+  <section>
+    <h2>三、分池审计统计 (per_hub_stats.csv)</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>池编号</th><th>审计对象 / 机构</th><th>未撤稿</th><th>开放Excel (PI)</th><th>工作簿 (压缩包)</th><th>OA XML</th><th>付费墙</th><th>Excel L1 (率, 95% CI)</th><th>ICLAC L2 (XML率)</th><th>历史背景</th></tr>
+        </thead>
+        <tbody><tr><td><code>C113-B1</code></td><td>中国医学科学院肿瘤医院 / 国家癌症中心 (CHCAMS 北京, 纯本院 1 paper/PI)</td><td class='num'>20</td><td class='num'>20 (20)</td><td class='num'>50 (1)</td><td class='num'>16</td><td class='num'>0</td><td><strong>0/20</strong> (0.00%, 0.0–16.1%)</td><td><strong>0/16</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr><td><code>C113-B2</code></td><td>山西医科大学及附属医院 (SXMU 太原, 纯本院 1 paper/PI)</td><td class='num'>15</td><td class='num'>15 (15)</td><td class='num'>55 (2)</td><td class='num'>15</td><td class='num'>0</td><td><strong>1/15</strong> (6.67%, 1.2–29.8%)</td><td><strong>0/15</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr><td><code>C113-B3</code></td><td>河北医科大学及附属医院 (HBMU 石家庄, 纯本院 1 paper/PI)</td><td class='num'>15</td><td class='num'>15 (15)</td><td class='num'>26 (1)</td><td class='num'>14</td><td class='num'>0</td><td><strong>1/15</strong> (6.67%, 1.2–29.8%)</td><td><strong>0/14</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr><td><code>C113-A1</code></td><td>湘雅一院皮肤科 李捷* &amp; 陈翔* (2018–2026 全职业扩展)</td><td class='num'>248</td><td class='num'>8 (2)</td><td class='num'>20 (0)</td><td class='num'>135</td><td class='num'>112</td><td><strong>1/8</strong> (12.50%, 2.2–47.1%)</td><td><strong>1/135</strong> (0.74%)</td><td>PM撤:1 / RW:1 / 勘:11</td></tr><tr><td><code>C113-A2</code></td><td>国家纳米中心 安红维* (严格排除王浩, 2018–2026 独立论文)</td><td class='num'>2</td><td class='num'>0 (1)</td><td class='num'>0 (0)</td><td class='num'>1</td><td class='num'>1</td><td>0/0</td><td><strong>0/1</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr class="agg-row"><td><code>C113-BELT_TOTAL</code></td><td>华北省属医科带合计 (SXMU + HBMU, 30 纯本院 PI)</td><td class='num'>30</td><td class='num'>30 (30)</td><td class='num'>81 (3)</td><td class='num'>29</td><td class='num'>0</td><td><strong>2/30</strong> (6.67%, 1.9–21.3%)</td><td><strong>0/29</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr class="agg-row"><td><code>C113-B_TOTAL</code></td><td>Arm 1 + Arm 2 基线合计 (CHCAMS + SXMU + HBMU, 50 纯本院 PI)</td><td class='num'>50</td><td class='num'>50 (50)</td><td class='num'>131 (4)</td><td class='num'>45</td><td class='num'>0</td><td><strong>2/50</strong> (4.00%, 1.1–13.5%)</td><td><strong>0/45</strong> (0.00%)</td><td>PM撤:0 / RW:0 / 勘:0</td></tr><tr class="agg-row"><td><code>C113-A_TOTAL</code></td><td>Arm 3 Ring-1 合计 (湘雅皮肤科 + NCNST 安红维独立)</td><td class='num'>250</td><td class='num'>8 (3)</td><td class='num'>20 (0)</td><td class='num'>136</td><td class='num'>113</td><td><strong>1/8</strong> (12.50%, 2.2–47.1%)</td><td><strong>1/136</strong> (0.74%)</td><td>PM撤:1 / RW:1 / 勘:11</td></tr><tr class="agg-row"><td><code>C113_GRAND_TOTAL</code></td><td>Cluster C113 总计 (严格 0% 重叠 C1–C112)</td><td class='num'>300</td><td class='num'>58 (53)</td><td class='num'>151 (4)</td><td class='num'>181</td><td class='num'>113</td><td><strong>3/58</strong> (5.17%, 1.8–14.1%)</td><td><strong>1/181</strong> (0.55%)</td><td>PM撤:1 / RW:1 / 勘:11</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、核验命中逐项档案 (3 例 VERIFIED L1 + 1 例 VERIFIED L2，0% FP)</h2>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C113-B3</span> <strong>C113-H01</strong></div>
+        <div class="meta-id">PMID <code>41857107</code> &middot; 2026 <em>Scientific Reports</em></div>
+      </div>
+      <h4>ID1 in TAMs promoted the progression of non-small-cell carcinoma via increasing NF-κB/NPM1/SHP1/SHP2 signaling induced M2 polarization.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Kun Gao (Fourth Hospital of Hebei Medical University, Shijiazhuang)</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41598-026-44075-6</code> (Unretracted (received 2024-10-11, accepted 2026-03-09; CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>41598_2026_44075_MOESM1_ESM.xlsx (May 2025) vs 41598_2026_44075_MOESM4_ESM.xlsx (Dec 2025, &#x27;Supplementary file 2: Raw data for this study&#x27;)</code>｜公式数 <code>0</code>｜<code>Both files: lastModifiedBy=&#x27;S.ss&#x27;, created=&#x27;2023-05-12T11:15:00Z&#x27;; MOESM1 modified=&#x27;2025-05-16T07:17:40Z&#x27; vs MOESM4 modified=&#x27;2025-12-01T08:32:25Z&#x27;</code></span>
+      </div>
+      <p class="evidence">SMOKING-GUN DUAL UPLOAD OF PRE- vs POST-MANIPULATION RAW DATA DURING PEER REVIEW (0 XML &lt;f&gt; formulas in both workbooks; same user &#x27;S.ss&#x27;): Between 2025-05-16 (MOESM1) and 2025-12-01 (MOESM4), 39/468 shared numeric cells across 9 assays (Fig 2A ID1, Fig 2B SHP1, Fig 3A IL-10/Arginase-1/IL-4, Fig 3B Cathepsin-L/K/S, Fig 4A A549-migration) were surgically rewritten while 429/468 cells — including ALL NC, ID1-OE, CD206, NPM1, p-NF-kB, p-P50, p-P65, SHP2, CCK8, tumor volume/weight AND 1-2 sibling replicates INSIDE THE SAME n=3 edited groups — remained 100.000% bit-for-bit identical to 9 decimal places (ruling out any genuine experimental repeat!). ALL 39/39 edits were 100% unidirectional toward manufacturing an NPM1-OE rescue effect (11/11 SN50/ID1-OE+SN50 edits pushed DOWN; 28/28 NPM1-OE rescue edits pushed UP; exact binomial p = 2^-39 = 1.82e-12), flipping 9/9 borderline non-significant (p = 0.0509-0.2769) two-sample t-tests in MOESM1 to statistically significant (p = 0.00070-0.01675) in MOESM4: IL-10 (0.0575-&gt;0.00070; 0.0661-&gt;0.00129), Arginase-1 (0.2769-&gt;0.00556; 0.1526-&gt;0.00301), IL-4 (0.0655-&gt;0.00538), Cathepsin-L (0.0793-&gt;0.00537), Cathepsin-K (0.0579-&gt;0.01675), Cathepsin-S (0.0517-&gt;0.00696; 0.0509-&gt;0.00088).</p>
+      <div class="stat-pill">量化证明：39/468 surgical replicate edits (39/39 unidirectional, p=1.82e-12); 9/9 NS-&gt;SIG t-test flips (p=0.051-0.277 -&gt; p=0.00070-0.01675) while sibling replicates stay bit-for-bit identical to 9 decimals</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C113-B2</span> <strong>C113-H02</strong></div>
+        <div class="meta-id">PMID <code>41714596</code> &middot; 2026 <em>Signal Transduction and Targeted Therapy</em></div>
+      </div>
+      <h4>The consensus molecular subtypes of esophageal squamous cell carcinoma.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Yongping Cui (Cancer Center, Third Hospital of Shanxi Medical University / Key Lab of Cellular Physiology, School of Basic Medical Sciences, SXMU, Taiyuan)</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1038/s41392-026-02577-y</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>41392_2026_2577_MOESM2_ESM.xlsx (Sheet &#x27;S15&#x27;: Supplementary Data 15, spatial organization features of SXM-III external validation cohort)</code>｜公式数 <code>0</code>｜<code>creator=&#x27;Zhongxu ZHU&#x27;, lastModifiedBy=&#x27;Kaizheng Long&#x27;, modified=&#x27;2025-12-19T03:08:01Z&#x27;</code></span>
+      </div>
+      <p class="evidence">Bit-for-bit cloning of 69-dimensional IEEE-754 (16-decimal) whole-slide H&amp;E pathomics spatial organization feature vectors across TWO distinct patient ID pairs inside the n=32 SXM-III external AI validation cohort (4/32 = 12.5% of the validation cohort; 0 XML &lt;f&gt; formulas on S15): (1) Patient &#x27;SXM-III-009&#x27; (Row 11) == Patient &#x27;SXM-III-025&#x27; (Row 27) across 69/69 continuous 16-decimal spatial features (Whole_Slide_Ratio_Con=0.1561154910879, Whole_Slide_Ratio_Epi=0.0246446304712933, ..., 0.100849228354997); (2) Patient &#x27;SXM-III-012&#x27; (Row 14) == Patient &#x27;SXM-III-017&#x27; (Row 19) across 69/69 continuous 16-decimal spatial features (Whole_Slide_Ratio_Con=0.0935719568892137, Whole_Slide_Ratio_Epi=0.0279589848881187, ..., 0.0280551865670927). Two independent ESCC patients&#x27; whole-slide pathology images cannot yield 69/69 identical 16-decimal segmentation ratios, proving patient/slide duplication inside the external ROC validation cohort.</p>
+      <div class="stat-pill">量化证明：138/138 continuous 16-decimal whole-slide pathomics cells bit-for-bit cloned across 2 patient pairs (4/32 = 12.5% of SXM-III validation cohort); 0 &lt;f&gt; formulas on S15</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <div><span class="badge b-l1">VERIFIED L1</span> <span class="badge b-mod">Source Data Excel</span> <span class="badge b-pool">C113-A1</span> <strong>C113-H03</strong></div>
+        <div class="meta-id">PMID <code>40369498</code> &middot; 2025 <em>BMC Psychiatry</em></div>
+      </div>
+      <h4>Exploring glucagon-like peptide-1 receptor agonists as potential disease-modifying agent in psychiatric and neurodevelopmental conditions: evidence from a drug target Mendelian randomization.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Yantao Xu (Dept. Dermatology, Xiangya Hospital CSU); Jiachen Liu (Dept. Orthopedics, Xiangya Hospital CSU); Zhongchun Liu (Renmin Hospital of Wuhan Univ); Co-author #2: Xiang Chen (Dept. Dermatology, Xiangya Hospital CSU)</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1186/s12888-025-06914-0</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>12888_2025_6914_MOESM2_ESM.xlsx (Sheet &#x27;TableS5&#x27;: MR-PRESSO results &amp; &#x27;TableS4&#x27;: IVW MR results)</code>｜公式数 <code>0</code>｜<code>creator=&#x27;Jia-Chen Liu&#x27;, lastModifiedBy=&#x27;Jia-Chen Liu&#x27;, modified=&#x27;2025-03-02T04:10:39Z&#x27;</code></span>
+      </div>
+      <p class="evidence">Quadruple cross-disease bit-for-bit row cloning + internal IVW/MR-PRESSO mathematical contradiction (0 XML &lt;f&gt; formulas): In TableS5 (MR-PRESSO), 4 pairs of completely unrelated psychiatric/metabolic GWAS outcomes share 100.00% identical 5-decimal Raw OR, 95% CI, Raw P, and Global P (20/20 cells cloned): (1) Anorexia Nervosa (ieu-a-1186) == Bulimia nervosa (finn-b-F5_BULIMIA): [0.80407, 0.39768, 1.62576, 0.5438, Global P=0.131]; (2) Bipolar disorder (ebi-a-GCST003724) == Depression (ebi-a-GCST003769): [0.83311, 0.55901, 1.24161, 0.36977, Global P=0.566]; (3) Major depressive disorder (ebi-a-GCST005904) == OCD (ieu-a-1189): [1.80381, 0.77896, 4.17701, 0.16854, Global P=0.508]; (4) Schizophrenia (finn-b-F5_SCHZPHR) == Type 2 diabetes (ebi-a-GCST90029024): [0.95690, 0.62927, 1.45511, 0.83678, Global P=0.267]. ALL 8 outcomes directly contradict their own TableS4 IVW ORs (e.g., Bulimia IVW OR=0.34358 vs 0.80407; OCD IVW OR=2.30470 vs 1.80381; Schizophrenia IVW OR=0.64887 vs 0.95690), an orphan copy-paste fragment of Autism sits at Row 39, and TableS4 Row 30 T2D reports b=-0.1121 yet OR=0.98885 instead of exp(-0.1121)=0.89395. [Attribution Transparency] Xiang Chen is #2/5 co-author; OOXML metadata attributes file authorship to co-corresponding author Jia-Chen Liu (Dept. Orthopedics, Xiangya Hospital CSU).</p>
+      <div class="stat-pill">量化证明：4 unrelated disease pairs (20/20 5-decimal cells) bit-for-bit cloned in TableS5 + 8/8 IVW-vs-MR-PRESSO contradictions + orphan Row 39 + exp(b) error</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <div><span class="badge b-l2">VERIFIED L2</span> <span class="badge b-mod">ICLAC Misidentified Cell Lines</span> <span class="badge b-pool">C113-A1</span> <strong>C113-H04</strong></div>
+        <div class="meta-id">PMID <code>40995667</code> &middot; 2025 <em>Advanced Science</em></div>
+      </div>
+      <h4>Vinburnine Sensitizes Radiotherapy Efficacy in Nasopharyngeal Carcinoma by Triggering Pyroptosis and Immune Responses via Activation of EDAR-NFκB Pathway.</h4>
+      <div class="hit-meta">
+        <span><strong>归属与通讯：</strong>Cong Peng (#10/10, last author); Xiang Chen (#9/10) — Dept. Dermatology, Xiangya Hospital, Central South University</span><br/>
+        <span><strong>DOI / 状态：</strong><code>10.1002/advs.202506139</code> (Unretracted (CrossRef/PubMed verified))</span><br/>
+        <span><strong>涉事文件 / OOXML：</strong><code>PMC12697895 JATS XML (21 wet-lab mentions; no open Excel SI)</code>｜公式数 <code>N/A (OA XML ICLAC v14 scan)</code>｜<code>N/A (OA XML)</code></span>
+      </div>
+      <p class="evidence">Undisclosed active wet-lab use of ICLAC v14 Table-1 misidentified cell line SUNE1 (ICLAC-00595, CVCL_6946; claimed nasopharyngeal carcinoma, proven HeLa cervical adenocarcinoma contaminant, Ye et al. 2015) across 21 in-text experimental mentions (electron microscopy mitochondrial damage, RNA-seq differential expression, and n=7 SUNE1 tumor-bearing mouse xenografts) with 0 mentions of HeLa contamination or STR authentication. Harmonized strictly as VERIFIED_L2.</p>
+      <div class="stat-pill">量化证明：ICLAC v14 Table 1 exact match (SUNE1 / ICLAC-00595 -&gt; HeLa, 21 wet-lab mentions incl. RNA-seq &amp; n=7 mouse xenografts)</div>
+    </div>
+    
+  </section>
+
+  <section>
+    <h2>五、双侧 Fisher 精确检验汇总</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>对照比较</th><th>组 1</th><th>组 2</th><th>Odds Ratio</th><th>双侧 Fisher p</th><th>显著性</th></tr>
+        </thead>
+        <tbody><tr><td>CHCAMS Beijing (0/20) vs SYSUCC Guangzhou (3/34)</td><td>0/20 (0.00%)</td><td>3/34 (8.82%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.2872</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>CHCAMS Beijing (0/20) vs TMUCIH Tianjin (2/33)</td><td>0/20 (0.00%)</td><td>2/33 (6.06%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.5210</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>Beijing Flagship Oncology (PKU Cancer + CHCAMS: 0/42) vs Non-Beijing Oncology (TMUCIH + SYSUCC: 5/67)</td><td>0/42 (0.00%)</td><td>5/67 (7.46%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.1541</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>Beijing Flagship Oncology (0/42) vs FAH-ZZU (5/32)</td><td>0/42 (0.00%)</td><td>5/32 (15.62%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.0125</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Beijing Flagship Oncology (0/42) vs USTC 1st Affiliated Hospital (4/20)</td><td>0/42 (0.00%)</td><td>4/20 (20.00%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.0087</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Beijing Flagship Oncology (0/42) vs Northeast HMU+CMU (4/30, C76)</td><td>0/42 (0.00%)</td><td>4/30 (13.33%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.0266</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Beijing Flagship Oncology (0/42) vs North China Provincial Belt SXMU+HBMU (2/30)</td><td>0/42 (0.00%)</td><td>2/30 (6.67%)</td><td class='num'><code>0.0000</code></td><td class='num'><strong>0.1702</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>Top-4 National Oncology Centers Pooled (5/109) vs FAH-ZZU (5/32)</td><td>5/109 (4.59%)</td><td>5/32 (15.62%)</td><td class='num'><code>0.2596</code></td><td class='num'><strong>0.0475</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Top-4 National Oncology Centers Pooled (5/109) vs USTC 1st Hosp (4/20)</td><td>5/109 (4.59%)</td><td>4/20 (20.00%)</td><td class='num'><code>0.1923</code></td><td class='num'><strong>0.0323</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>North China Provincial Belt SXMU+HBMU (2/30) vs CHCAMS Beijing (0/20)</td><td>2/30 (6.67%)</td><td>0/20 (0.00%)</td><td class='num'><code>inf</code></td><td class='num'><strong>0.5102</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>North China Provincial Belt SXMU+HBMU (2/30) vs Northeast HMU+CMU (4/30, C76)</td><td>2/30 (6.67%)</td><td>4/30 (13.33%)</td><td class='num'><code>0.4643</code></td><td class='num'><strong>0.6707</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>North China Provincial Belt SXMU+HBMU (2/30) vs NMU Baseline (1/25, C54)</td><td>2/30 (6.67%)</td><td>1/25 (4.00%)</td><td class='num'><code>1.7143</code></td><td class='num'><strong>1.0000</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>North China Provincial Belt SXMU+HBMU (2/30) vs CSU First Xiangya (2/20, C95)</td><td>2/30 (6.67%)</td><td>2/20 (10.00%)</td><td class='num'><code>0.6429</code></td><td class='num'><strong>1.0000</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>North China Provincial Belt SXMU+HBMU (2/30) vs FAH-ZZU (5/32)</td><td>2/30 (6.67%)</td><td>5/32 (15.62%)</td><td class='num'><code>0.3857</code></td><td class='num'><strong>0.4267</strong></td><td><span class="sig-no">不显著</span></td></tr><tr><td>Macro PubMed 2018-2026 Retraction: CHCAMS (22/10029) vs SXMU (92/16796)</td><td>22/10029 (0.22%)</td><td>92/16796 (0.55%)</td><td class='num'><code>0.3992</code></td><td class='num'><strong>0.0000</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Macro PubMed 2018-2026 Retraction: CHCAMS (22/10029) vs HBMU (127/19517)</td><td>22/10029 (0.22%)</td><td>127/19517 (0.65%)</td><td class='num'><code>0.3357</code></td><td class='num'><strong>0.0000</strong></td><td><span class="sig-yes">p &lt; 0.05 显著</span></td></tr><tr><td>Macro PubMed 2018-2026 Retraction: SXMU (92/16796) vs HBMU (127/19517)</td><td>92/16796 (0.55%)</td><td>127/19517 (0.65%)</td><td class='num'><code>0.8409</code></td><td class='num'><strong>0.2213</strong></td><td><span class="sig-no">不显著</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Cluster C113 Forensic Audit Pipeline &middot; Generated on R2 &middot; Zero-Overlap &amp; Zero-FP &amp; Pure-Primary Certified</footer>
+</div>
+</body>
+</html>

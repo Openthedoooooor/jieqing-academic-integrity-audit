@@ -1,0 +1,116 @@
+{
+  "generated_at_utc": "2026-12-15T16:43:00Z",
+  "r2_dir": "/home/auditor/10T3/paper_audit/s3_fast_feeder",
+  "selection_stats": {
+    "total_jsonl": 3151,
+    "in_2019_2024_with_pmcid": 825,
+    "excluded_pubmed_flagged": 26,
+    "excluded_retraction_watch": 0,
+    "strictly_unflagged_pool": 799,
+    "selected_target_count": 250,
+    "selected_flagship_count": 250,
+    "selected_wetlab_count": 73
+  },
+  "s3_harvest_stats": {
+    "papers_queried": 250,
+    "papers_found_on_s3": 234,
+    "papers_with_excel": 57,
+    "s3_pdfs": 496,
+    "s3_xmls": 247,
+    "s3_figures": 1813,
+    "s3_excel_objects": 205,
+    "s3_csv_tsv_objects": 4,
+    "excel_files_downloaded": 191,
+    "excel_download_skipped_or_failed": 14,
+    "skip_breakdown": {
+      "skipped_too_large_gt20mb": 8,
+      "skipped_slow_gt20s": 6
+    }
+  },
+  "gpu_manifest_stats": {
+    "local_path": "d:/coding/论文审查/ledger/master_dashboard/s3_figure_urls_for_gpu.json",
+    "r2_path": "/home/auditor/10T3/paper_audit/s3_fast_feeder/s3_figure_urls_for_gpu.json",
+    "size_bytes": 208192,
+    "total_groups": 136,
+    "multi_paper_groups": 45,
+    "total_papers_with_figures": 232,
+    "total_figure_urls": 1778
+  },
+  "audit_totals": {
+    "papers_audited_excel": 53,
+    "ooxml_workbooks_scanned": 185,
+    "legacy_xls_files": 6,
+    "agent2_raw_tiers": {
+      "L1": 12878,
+      "L2": 198,
+      "L3": 0
+    },
+    "raw_ooxml": {
+      "workbooks_ooxml": 185,
+      "total_formulas": 1861,
+      "rng_formula_hits": 0,
+      "offset_scale_formula_hits": 1,
+      "hidden_sheets_with_data": 0,
+      "comments_found": 106
+    },
+    "papers_with_automated_signal": 26
+  },
+  "verified_manual_review": {
+    "zero_fp_policy": "Every automated hit was manually verified against raw cell values, headers, formulas, and article JATS XML captions on R2.",
+    "l1_verified_count": 3,
+    "l2_verified_count": 1,
+    "fp_filtered_summary": "100% of benign bioinformatics false positives filtered out: all 106 Metascape GO template comments, Sciex MultiQuant LC-MS hidden retention-time columns (PMC9053567), AKTA FPLC elution axes (PMC10781750), 2-isotopologue M0+M8=1 sum identities (PMC11489267), high-leverage 5-point linear correlations (PMC11555417/PMC10520690), low-count DESeq2/Seurat discrete ties (PMC10212707/PMC10733381/PMC10953540), MaxQuant integer peptide counts (PMC11182772), and legitimate shared-membrane GAPDH controls (PMC9184850 Fig 4A).",
+    "l1_verified_hits": [
+      {
+        "tier": "L1",
+        "pmcid": "PMC9184850",
+        "doi": "10.1083/jcb.202108015",
+        "journal": "The Journal of Cell Biology",
+        "year": 2022,
+        "grant": "81925015",
+        "pi": "Wei Li",
+        "file": "JCB_202108015_DataS1.xlsx",
+        "location": "Fig S4B!F11:I12 vs Fig S4D!F15:I16 & Fig 5H!I7:L7 vs I11:L11",
+        "summary_zh": "官方 Source Data 中两处独立客观异常：(1) 不同靶蛋白 TALPID3 (Fig S4B #2, NC 0-2h) 与 BBS4 (Fig S4D #3, NC 0-2h) 灰度值前3点完全重合 [92, 94, 84.2] 且 GAPDH 完全相同 [676, 777, 1100, 1500]，产生16位浮点一致的归一化值；(2) Fig 5H 同构体 MYC-IFT46-KR-Mut 两个独立重复 #1 与 #2 虽 MYC 灰度截然不同，却共用完全相同的4泳道 GAPDH 灰度 [190, 161, 188, 131]。建议本地 RTX 5060 GPU 优先核验该文 S3 图版。"
+      },
+      {
+        "tier": "L1",
+        "pmcid": "PMC10477896",
+        "doi": "10.1002/advs.202206663",
+        "journal": "Advanced Science",
+        "year": 2023,
+        "grant": "82125028",
+        "pi": "Wen Liu",
+        "file": "ADVS-10-2206663-s008.xlsx",
+        "location": "Sheet5 (#E2 induced lncRNAs) vs Sheet6 (#E2 repressed lncRNAs)",
+        "summary_zh": "补充表格 Table S1 中标注为“#E2 induced lncRNAs (in at least three ER+ cell lines)”的 Sheet5（107行）完整重复了 Sheet6（#E2 repressed lncRNAs，106行）全部 106 个下调 lncRNA 行（A:F 列 106/106 比特级一致，105 行 log2FC < 0），仅额外包含文章标题核心基因 LINC02568 (log2FC=+3.27) 1 行。"
+      },
+      {
+        "tier": "L1",
+        "pmcid": "PMC11099042",
+        "doi": "10.1038/s44318-024-00086-5",
+        "journal": "The EMBO Journal",
+        "year": 2024,
+        "grant": "31925009",
+        "pi": "Hongjie Yao",
+        "file": "44318_2024_86_MOESM9_ESM.xlsx",
+        "location": "Sheet1!B3:G6 (Eef1a1, Hsp90ab1, Atp5b, Hsp90aa1)",
+        "summary_zh": "Dataset EV2（19,522 个差异表达基因）顶部最高表达的 4 个独立管家基因（Eef1a1、Hsp90ab1、Atp5b、Hsp90aa1）在全部 6 列 DESeq2 统计量上呈现16位 IEEE-754 浮点比特级完全一致（BaseMean=86396.3578957635, log2FC=-0.0351935968250453, padj=0.090401298641745），为全表唯一高表达 (BaseMean>50) 重复组，系典型的顶部行下拉覆盖/复制错误。"
+      }
+    ],
+    "l2_verified_hits": [
+      {
+        "tier": "L2",
+        "pmcid": "PMC8349662",
+        "doi": "10.1111/cpr.13080",
+        "journal": "Cell Proliferation",
+        "year": 2021,
+        "grant": "81925015",
+        "pi": "Wei Li",
+        "file": "CPR-54-e13080-s003.xlsx",
+        "location": "Table S1!H5 (formula =G5*0.7184)",
+        "summary_zh": "ChIP-seq 质控附表 Table S3 中 Aligned reads 整行 (C5:I5) 为带小数的非整数读数（由过滤读数乘4位比对率反算）；且单元格 H5 (RNF20-KO_IgG_1) 遗留原始 Excel 公式 =G5*0.7184，错误引用相邻样本 RNF20-KO_SOX2_2 的比对读数 G5 (28,569,660.02) 而非本样本过滤读数 H4 (27,841,558)，导致报告比对读数虚高 +523,068 (+2.6%)。"
+      }
+    ]
+  }
+}

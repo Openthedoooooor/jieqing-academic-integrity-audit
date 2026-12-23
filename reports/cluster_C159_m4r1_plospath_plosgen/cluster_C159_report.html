@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cluster C159 Audit Report — M4 Ring-1 + PLOS Pathogens &amp; PLOS Genetics Wave-2</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --red:#f43f5e; --green:#10b981; --amber:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .container { max-width:1180px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:1.65rem; color:#f8fafc; }
+  h2 { margin:28px 0 12px; font-size:1.18rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .meta { color:var(--muted); font-size:0.9rem; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:18px 0; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:1.6rem; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-top:4px; }
+  .kpi.red .val { color:var(--red); }
+  .kpi.green .val { color:var(--green); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:0.86rem; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#0b1220; color:#cbd5e1; font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:none; }
+  tr.total td { background:#0b1220; font-weight:700; }
+  .card { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--red); border-radius:10px; padding:16px 20px; margin:14px 0; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.74rem; font-weight:700; background:rgba(244,63,94,0.18); color:var(--red); }
+  .badge.clean { background:rgba(16,185,129,0.18); color:var(--green); }
+  code { background:#0b1220; padding:1px 5px; border-radius:4px; font-size:0.84em; color:#7dd3fc; }
+  ul.compact li { margin:4px 0; font-size:0.88rem; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C159 Audit Report</h1>
+  <div class="meta">M4 Ring-1 Escalation (AHMU De-Xiang Xu / Fudan Mingliang Fang &amp; Jingwen Wang / ZJU Wu-Tian-Hong) + <em>PLOS Pathogens</em> &amp; <em>PLOS Genetics</em> Fresh Chinese Source Data Wave-2 &bull; 2026-12-20 UTC &bull; R2 (<code>max_workers=6</code>)</div>
+
+  <div class="grid">
+    <div class="kpi"><div class="val">118</div><div class="lbl">Dirs Scanned (101 Manifest)</div></div>
+    <div class="kpi"><div class="val">108</div><div class="lbl">Papers With Parsed Workbooks</div></div>
+    <div class="kpi"><div class="val">268</div><div class="lbl">Workbooks Parsed (0 Errors)</div></div>
+    <div class="kpi red"><div class="val">1 L1</div><div class="lbl">Unretracted Verified (0% FP)</div></div>
+    <div class="kpi green"><div class="val">99.07%</div><div class="lbl">Clean (107 / 108 Parsed)</div></div>
+    <div class="kpi green"><div class="val">0 / 0 / 0</div><div class="lbl">DOI / PMID / PMCID Overlap</div></div>
+  </div>
+
+  <h2>1. Exact Per-Hub Clean Denominators</h2>
+  <table>
+    <thead>
+      <tr><th>Arm</th><th>Hub</th><th class="num">Raw OA</th><th class="num">Excl.</th><th class="num">Cand.</th><th class="num">Harvested</th><th class="num">Dirs</th><th class="num">Parsed</th><th class="num">WBs</th><th class="num">Formulas</th><th class="num">L1</th><th class="num">L2</th><th class="num">Clean (%)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Arm 1</td><td>AHMU &mdash; De-Xiang Xu (<code>Xu DX</code>)</td><td class="num">45</td><td class="num">2</td><td class="num">39</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">N/A</td></tr>
+      <tr><td>Arm 1</td><td>Fudan &mdash; Mingliang Fang</td><td class="num">85</td><td class="num">3</td><td class="num">14</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">N/A</td></tr>
+      <tr><td>Arm 1</td><td>Fudan &mdash; Jingwen Wang</td><td class="num">48</td><td class="num">3</td><td class="num">33</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="badge clean">3/3 (100.00%)</span></td></tr>
+      <tr><td>Arm 1</td><td>ZJU &mdash; Yongjun Wu / He Tian / Zijian Hong</td><td class="num">59</td><td class="num">1</td><td class="num">48</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">22</td><td class="num">756</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="badge clean">7/7 (100.00%)</span></td></tr>
+      <tr><td>Arm 2</td><td><em>PLOS Pathogens</em> CN-senior (2025&ndash;2026)</td><td class="num">400</td><td class="num">49</td><td class="num">330</td><td class="num">45</td><td class="num">45</td><td class="num">43</td><td class="num">95</td><td class="num">2,356</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="badge clean">43/43 (100.00%)</span></td></tr>
+      <tr><td>Arm 2</td><td><em>PLOS Genetics</em> CN-senior (2023&ndash;2026)</td><td class="num">184</td><td class="num">10</td><td class="num">136</td><td class="num">45</td><td class="num">45</td><td class="num">43</td><td class="num">113</td><td class="num">6,623</td><td class="num"><strong>1</strong></td><td class="num">0</td><td class="num">42/43 (97.67%)</td></tr>
+      <tr><td>Arm 2</td><td><em>PLOS</em> Wave-2 batch overrun (0 overlap)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">17</td><td class="num">12</td><td class="num">35</td><td class="num">510</td><td class="num">0</td><td class="num">0</td><td class="num"><span class="badge clean">12/12 (100.00%)</span></td></tr>
+      <tr class="total"><td colspan="2">Cluster C159 Total</td><td class="num">821</td><td class="num">68</td><td class="num">600</td><td class="num">101</td><td class="num">118</td><td class="num">108</td><td class="num">268</td><td class="num">10,245</td><td class="num">1</td><td class="num">0</td><td class="num">107/108 (99.07%)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Verified L1 Hit (Unretracted, 0.0% FP)</h2>
+  <div class="card">
+    <div><span class="badge">L1</span> &nbsp;<strong>PMC11918346</strong> &bull; PMID <code>40100806</code> &bull; DOI <a href="https://doi.org/10.1371/journal.pgen.1011622">10.1371/journal.pgen.1011622</a> &bull; <em>PLOS Genetics</em> (2025-03-18, Crossref <code>updated-by: None</code>)</div>
+    <p><strong>Senior Author (<code>corresponding_last</code>):</strong> Zhenguo Liu &mdash; Department of Infectious Disease, The Third Xiangya Hospital, Central South University, Changsha, Hunan, P.R. China.</p>
+    <p><strong>Artifact:</strong> <code>pgen.1011622.s005.xlsx</code> (<code>&lt;cp:lastModifiedBy&gt;幻城&lt;/cp:lastModifiedBy&gt;</code>, modified <code>2025-02-05T09:43:43Z</code>, 13 sheets: Fig 1&ndash;9 &amp; S1&ndash;S4, raw replicates <code>&lt;f&gt;=0</code>).</p>
+    <ul class="compact">
+      <li><strong>Control Triplet Variance Collapse (<code>p = 1.18 &times; 10<sup>&minus;30</sup></code>):</strong> Across <code>113</code> control triplets with <code>r<sub>1</sub> = 1.00</code>, mean spread is <code>0.177</code> (expected independent <code>SD(r<sub>2</sub>+r<sub>3</sub>&minus;2) &approx; 0.250</code>), yet observed <code>SD(r<sub>2</sub>+r<sub>3</sub>&minus;2) = <strong>0.0316</strong></code> (<strong>62.5&times; variance collapse</strong>). Exact <code>r<sub>2</sub>+r<sub>3</sub> = 2.00</code> occurs in <code>32/113 (28.3%)</code> (<code>p = 1.18&times;10<sup>&minus;30</sup></code> vs <code>0.0159</code>; <code>p = 6.13&times;10<sup>&minus;16</sup></code> vs <code>0.05</code>); <code>58/113 (51.3%)</code> within <code>&plusmn;0.01</code>; <code>72/113 (63.7%)</code> within <code>&plusmn;0.02</code>.</li>
+      <li><strong>All-Sheet Positional Midpoint Bias (<code>p = 6.53 &times; 10<sup>&minus;12</sup></code>):</strong> Across all <code>791</code> <code>=AVERAGE</code>-anchored <code>n=3</code> triplets, <code>69/791 (8.7%)</code> are exact arithmetic midpoints (<code>p = 6.07&times;10<sup>&minus;6</sup></code>) and <code>51/69 (73.9%)</code> place the exact midpoint in column <code>r<sub>1</sub></code> (<code>p = 6.53&times;10<sup>&minus;12</sup></code> vs <code>1/3</code>).</li>
+      <li><strong>Non-Control Examples (<code>mean &ne; 1.00</code>):</strong> <code>19/37 (51.4%)</code> exact midpoints sit in <code>r<sub>1</sub></code> (<code>p = 0.0178</code>), e.g., Fig 2 <code>[2.38, 2.91, 1.85]</code> &amp; <code>[2.65, 3.14, 2.16]</code>; Fig 6 <code>P-&beta;-catenin</code> <code>[0.82, 0.89, 0.75]</code> &amp; <code>[0.20, 0.12, 0.28]</code>; Fig 1 <code>COL1A1</code> <code>[0.61, 0.68, 0.54]</code>; Fig 4 <code>&alpha;-SMA</code> <code>[0.38, 0.31, 0.45]</code>.</li>
+    </ul>
+  </div>
+
+  <h2>3. Exclusion Set &amp; Zero-FP Rejections</h2>
+  <p>Global exclusion union: <code>36,680</code> DOIs, <code>30,837</code> PMIDs, <code>12,565</code> PMCIDs (M4 + Master + <code>audit.science</code> + all 253 M4 download dirs/manifests). Twenty major automated alerts were verified and rejected as benign: qPCR <code>&Delta;&Delta;Ct</code> subtraction (<code>PMC12614593</code>), PXRD <code>log10</code> decade shift (<code>PMC10063548</code>), quantized behavioral <code>k/30</code> &amp; <code>m/35</code> indices (<code>PMC9250499</code>), DaPars <code>PDUI</code> diff (<code>PMC10645366</code>), DFT bandstructure eigenvalues (<code>PMC11186751</code>), DESeq2 <code>BaseMean</code> (<code>PMC12626333</code>), Spectronaut DIA-MS float32 quantization (<code>PMC13075716</code>), Proteome Discoverer normalization (<code>PMC11975131</code>), GWAS Bonferroni (<code>PMC11233024</code>), GO enrichment columns (<code>PMC12313066</code>, <code>PMC12140413</code>), fraction complements (<code>PMC11801721</code>, <code>PMC12822986</code>), declared shared controls (<code>PMC11703001</code>, <code>PMC11801721</code>), ImageJ x-axis grids (<code>PMC13588506</code>), smooth 2D grids (<code>PMC13230585</code>, <code>PMC11696802</code>), 2-dp FPKM tables (<code>PMC13405287</code>, <code>PMC12503277</code>), and <code>n=3</code> read averages (<code>PMC7275331</code>).</p>
+</div>
+</body>
+</html>

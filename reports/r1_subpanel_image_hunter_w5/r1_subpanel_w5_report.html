@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>R1 Sub-Panel &amp; WB Image Hunter — Wave-5 Forensic Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:28px; line-height:1.55; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { color:#f8fafc; margin-bottom:6px; font-size:26px; }
+  h2 { color:#93c5fd; border-bottom:1px solid #334155; padding-bottom:6px; margin-top:32px; }
+  .sub { color:#94a3b8; font-size:14px; margin-bottom:20px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin:18px 0 26px; }
+  .kpi { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:24px; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em; margin-top:4px; }
+  .kpi.alert { border-color:#ef4444; background:#2a1215; }
+  .kpi.alert .val { color:#fca5a5; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:12px; padding:18px 20px; margin:16px 0; }
+  .card.l1-card { border-left:5px solid #ef4444; }
+  .card.err-card { border-left:5px solid #a855f7; }
+  .meta { font-size:13px; color:#cbd5e1; margin:6px 0 12px; }
+  .plate { width:100%; max-width:1200px; border-radius:8px; border:1px solid #475569; margin-top:12px; display:block; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13px; background:#1e293b; border-radius:8px; overflow:hidden; }
+  th, td { padding:9px 11px; border-bottom:1px solid #334155; text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:#93c5fd; font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.tot { background:#0f172a; font-weight:700; }
+  code { background:#0f172a; padding:2px 5px; border-radius:4px; color:#fde68a; font-size:12px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge.l1 { background:#991b1b; color:#fecaca; }
+  .badge.err { background:#581c87; color:#e9d5ff; }
+  .badge.clean { background:#065f46; color:#a7f3d0; }
+  .badge.fp { background:#334155; color:#cbd5e1; }
+  ul { margin:8px 0 0 20px; }
+  li { margin-bottom:5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>R1 Two-Stage Sub-Panel &amp; Western Blot Image Hunter — Wave-5 Final Report</h1>
+  <div class="sub">
+    Generated 2026-12-16 09:12:34 | R1 Server (<code>--threads 12</code> cap) |
+    Zero overlap against <b>2,516</b> prior image-audited PMCIDs +
+    <b>32,932</b> Retraction Watch PMIDs |
+    100% Human-Eye Visual QA + Full-DPI Native PDF Verification | <b>0.0% FP</b>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">209</div><div class="lbl">Zero-Homonym OA Papers</div></div>
+    <div class="kpi"><div class="val">1,416</div><div class="lbl">Unique Whole Figures</div></div>
+    <div class="kpi"><div class="val">9,570</div><div class="lbl">Sub-Panels (8,973 Photo + 597 WB)</div></div>
+    <div class="kpi"><div class="val">4,018,105</div><div class="lbl">Pairwise Checks (4.02M)</div></div>
+    <div class="kpi alert"><div class="val">1 L1</div><div class="lbl">Strictly Unflagged L1 (0% FP)</div></div>
+    <div class="kpi"><div class="val">1</div><div class="lbl">Segregated Erratum Recall</div></div>
+  </div>
+
+  <h2>1. Strictly Unflagged L1 Finding (<code>W5_L1_01</code>)</h2>
+  <div class="card l1-card">
+    <h3>W5_L1_01 — <code>PMC11926273</code> (<i>Diabetes</i>, Apr 2025, Vol. 74, pp. 596–610) — Sifan Chen* &amp; Li Yan* (SYSMH Endocrinology)</h3>
+    <div class="meta">
+      <b>Hub</b>: <code>W5-2_SYSMH_MultiDept</code> | <b>PMID</b>: 39854218 | <b>DOI</b>: <code>10.2337/db24-0701</code> |
+      <b>Grants</b>: NSFC <code>82222014</code> (Youqing), 32271185, 82200902 |
+      <b>Prior Status</b>: <span class="badge l1">STRICTLY UNFLAGGED (0 Errata / 0 Retractions / 0 PubPeer)</span>
+    </div>
+    <ul>
+      <li><b>Exact Photographic + Inset Clone (Full-DPI Native PDF Verified)</b>: <b>Fig. 4K (<code>NC</code>, miRNA mimic negative control)</b> and <b>Fig. 5H (<code>NC mimics</code>, rescue co-transfection negative control)</b> reuse the exact same Matrigel endothelial tube-formation micrograph AND identical black-framed bottom-left zoomed inset (Scanner: <code>30</code> inliers, <code>Bio-HP-NCC=0.823</code>, <code>Raw-NCC=0.927</code>; Native PDF full-DPI: <code>40</code> SIFT inliers).</li>
+      <li><b>Irrefutably Independent Experiments (NOT a Shared Control)</b>: Companion wound-healing panels (<code>24h/48h</code> in Fig. 4K vs <code>0h/24h</code> in Fig. 5H) and crystal-violet Transwell panels in the exact same columns are completely distinct photographs.</li>
+      <li><b>Mutually Contradictory Quantification Bar Graphs</b>: Adjacent bar graphs quantify the identical tube-formation image as <b>~55 mm/mm&sup2; &amp; ~48 tubes/field</b> in Fig. 4K <code>NC</code> vs <b>~22 mm/mm&sup2; (&lt; half!) &amp; ~180 tubes/field (~3.8&times; higher!)</b> in Fig. 5H <code>NC mimics</code>. Zero disclosure in legends or text.</li>
+    </ul>
+    <img class="plate" src="verified_evidence/W5_L1_01_PMC11926273_Diabetes2025_SifanChen_Fig4K_vs_Fig5H_TubeFormation.jpg" alt="W5_L1_01 PMC11926273 Evidence Plate">
+  </div>
+
+  <h2>2. Segregated Already-Corrected Erratum Recall Validation (<code>W5_ERR_01</code> — Excluded from Unflagged Counts)</h2>
+  <div class="card err-card">
+    <h3>W5_ERR_01 — <code>PMC11657131</code> (<i>Journal of Hematology &amp; Oncology</i>, 2024) — Guoxiang Cai* (FUSCC)</h3>
+    <div class="meta">
+      <b>Hub</b>: <code>W5-1_Fudan_SHMC_Zhongshan</code> | <b>PMID</b>: 39696364 | <b>DOI</b>: <code>10.1186/s13045-024-01643-5</code> |
+      <b>Published Correction</b>: <code>10.1186/s13045-025-01685-3</code> (2025-03-18) |
+      <span class="badge err">SEGREGATED — NOT COUNTED AS UNFLAGGED</span>
+    </div>
+    <p>Engine 1 (<code>WHOLE_SELF</code>) autonomously caught <b>Fig. 7F Liver tumor 2 (LvPWAR6)</b> as a <code>-89.18&deg;</code> (90&deg;) rotated duplicate of <b>Liver tumor 1 (Control)</b> (<code>26</code> inliers, <code>Bio-HP-NCC=0.779</code>, <code>Raw-NCC=0.805</code>), validating rotation-invariant recall. Live PubMed/CrossRef check confirmed this panel was already replaced by the March 18, 2025 Correction.</p>
+    <img class="plate" src="verified_evidence/W5_ERR_01_SEGREGATED_PMC11657131_JHO2024_GuoxiangCai_Fig7F_Rot90.jpg" alt="W5_ERR_01 PMC11657131 Evidence Plate">
+  </div>
+
+  <h2>3. Per-Hub Zero-Homonym Audit Denominators</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Hub Key</th><th>Named PIs</th><th class="num">Clean OA Papers</th>
+        <th class="num">Unique Figs</th><th class="num">Sub-Panels</th>
+        <th class="num">Total Pairs</th><th class="num">Audited Cands</th><th>Verified Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>W5-1_Fudan_SHMC_Zhongshan</code></td><td>Huixiong Xu* (Zhongshan), Guoxiang Cai* (FUSCC), Chao Zhao* (Fudan Med Mol Virol)</td><td class='num'><b>36</b></td><td class='num'>233</td><td class='num'>1,410 <small>(1,331+79)</small></td><td class='num'>522,930</td><td class='num'>22</td><td><span class="badge err">0 Unflagged (1 Erratum Recall)</span></td></tr><tr><td><code>W5-2_SYSMH_MultiDept</code></td><td>Sifan Chen* (Endocrinol), Jun Shen* (Radiol), Jinsong Li*/Song Fan* (Oral Surg) — SYSMH</td><td class='num'><b>38</b></td><td class='num'>234</td><td class='num'>1,677 <small>(1,591+86)</small></td><td class='num'>735,255</td><td class='num'>19</td><td><span class="badge l1">1 STRICT L1</span></td></tr><tr><td><code>W5-3_GZLab_SKLRD</code></td><td>Deyin Guo* (GZLab), Yuxia Zhang* (82125015), Du Feng* (SKLRD), Huisheng Liu* (GZLab)</td><td class='num'><b>34</b></td><td class='num'>240</td><td class='num'>2,024 <small>(1,884+140)</small></td><td class='num'>924,238</td><td class='num'>40</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W5-4_SYSUPharm_TMUCIH</code></td><td>Xianzhang Bu*/Zhenwei Peng* (SYSU), Demeng Chen* (SYSU 1st Hosp), Zhiqiang Liu* (TMUCIH Myeloma)</td><td class='num'><b>32</b></td><td class='num'>204</td><td class='num'>1,455 <small>(1,361+94)</small></td><td class='num'>665,077</td><td class='num'>8</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W5-5_Xiangya2_HMU_CMU</code></td><td>Feng Liu*/Yang Xiao*/Xia Li* (CSU 2nd Xiangya), Wanhai Xu* (HMU), Yongsheng Chang*/Jinwei Tian* (TMU/HMU)</td><td class='num'><b>36</b></td><td class='num'>264</td><td class='num'>1,441 <small>(1,316+125)</small></td><td class='num'>553,044</td><td class='num'>30</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr><tr><td><code>W5-6_SMHC_SUSTech_Ruijin</code></td><td>Ti-Fei Yuan* (SMHC), Guozhi Xiao* (SUSTech), Jieming Qu* (SJTU Ruijin Hosp)</td><td class='num'><b>33</b></td><td class='num'>241</td><td class='num'>1,563 <small>(1,490+73)</small></td><td class='num'>617,561</td><td class='num'>14</td><td><span class="badge clean">0 (CLEAN OA)</span></td></tr>
+      <tr class="tot">
+        <td>TOTAL (Zero Homonyms)</td><td>6 Hubs (16 PIs; 3 W5-1 XML homonyms purged)</td>
+        <td class="num">209</td>
+        <td class="num">1,416</td>
+        <td class="num">9,570 <small>(8,973+597)</small></td>
+        <td class="num">4,018,105</td>
+        <td class="num">133</td>
+        <td><span class="badge l1">1 STRICT L1</span> <span class="badge err">1 Segregated Erratum</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Zero-FP Verification Log — Notable Benign Rejections</h2>
+  <table>
+    <thead>
+      <tr><th>PMCID</th><th>Journal / Year</th><th>PI</th><th>Disposition</th><th>Verification Proof</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>PMC12875703</code></td><td>Chinese Medical Journal, 2026</td><td>Yongsheng Chang</td><td><span class='badge fp'>REJECTED_BENIGN_EXPLICITLY_DISCLOSED</span></td><td>JATS XML explicitly discloses verbatim: 'The bands corresponding to GAPDH in Figure 2A, Figure 4A, and Figure 5A are the same images.'</td></tr><tr><td><code>PMC9780327</code></td><td>Nature Communications, 2022</td><td>Huixiong Xu*</td><td><span class='badge fp'>REJECTED_BENIGN_SAME_FIELD_ROTATION_TYPO</span></td><td>Native 350-DPI PDF raster audit (xref=132: 1798x1985) confirmed Fig. 3a 'MHS + US Merge' is accidentally rotated 90 deg CCW relative to its own DCFH-DA, DAPI, and BF channels of the exact same field of view (not cross-group reuse). Official MOESM4_ESM.xlsx (3.8 MB, 18 sheets) audited with 0 data-duplication hits.</td></tr><tr><td><code>PMC8007762</code></td><td>Frontiers in Cardiovascular Medicine, 2021</td><td>Jinwei Tian*</td><td><span class='badge fp'>REJECTED_BENIGN_ADJACENT_OVERLAP_INSETS</span></td><td>Overlapping border strip between two immediately adjacent zoom boxes drawn side-by-side on the same arterial cross-section in Fig. 5A.</td></tr><tr><td><code>PMC6787291</code></td><td>Frontiers in Microbiology, 2019</td><td>Jieming Qu*</td><td><span class='badge fp'>REJECTED_BENIGN_EXPLICIT_MAGNIFIED_INSET</span></td><td>Explicit arrow-linked magnified photograph of the same BAL (12 hrs) blood agar dish.</td></tr><tr><td><code>PMC5342574</code></td><td>Oncotarget, 2016</td><td>Chao Zhao*</td><td><span class='badge fp'>REJECTED_BENIGN_1D_COOMASSIE_LADDER</span></td><td>1D Coomassie whole-liver lysate SDS-PAGE bands show clear lane-to-lane band-height differences in Cyan/Red overlay.</td></tr><tr><td><code>PMC5449988 & PMC5598550</code></td><td>Nanomaterials 2017 & Int J Nanomedicine 2017</td><td>Jun Shen*</td><td><span class='badge fp'>REJECTED_BENIGN_LONGITUDINAL_IN_VIVO_MRI</span></td><td>Longitudinal 1W-8W in vivo rat brain T2-weighted MRI of the same live animal showing expected anatomical continuity.</td></tr><tr><td><code>PMC7119081, PMC13408177, PMC11015237, PMC11086492, PMC12037843, PMC13796290, PMC11563685</code></td><td>2020-2026</td><td>Various</td><td><span class='badge fp'>REJECTED_BENIGN_STANDARD_PATTERNS</span></td><td>Single-channel vs Merge fluorescence panels, explicit zoomed insets, UMAP/spatial-transcriptomics coordinate layouts, and graphical abstract schematics.</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

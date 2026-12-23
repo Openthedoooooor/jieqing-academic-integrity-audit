@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<title>Cluster C23 专项审计报告 — 南方医科大学跨院系多实验室溯源升级</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(15,23,42,.08);padding:32px 38px}
+h1{font-size:24px;margin:0 0 8px;border-bottom:3px solid #1e3a8a;padding-bottom:10px}
+h2{font-size:18px;color:#1e3a8a;margin:28px 0 10px;border-left:4px solid #2563eb;padding-left:10px}
+h3{font-size:15px;margin:14px 0 8px}
+.meta{font-size:12.5px;color:#475569;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0 22px}
+.kpi{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px}
+.kpi.red{background:#fef2f2;border-color:#fecaca}.kpi.red .v{color:#b91c1c}
+.kpi.amb{background:#fffbeb;border-color:#fde68a}.kpi.amb .v{color:#b45309}
+.kpi.grn{background:#f0fdf4;border-color:#bbf7d0}.kpi.grn .v{color:#15803d}
+.v{font-size:22px;font-weight:700}.l{font-size:12px;color:#475569;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0 20px}
+th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#1e293b;color:#fff}.num{text-align:right;white-space:nowrap}
+tr:nth-child(even) td{background:#f8fafc}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:11.5px}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:600}
+.b-red{background:#fee2e2;color:#991b1b}.b-amber{background:#fef3c7;color:#92400e}.b-green{background:#dcfce7;color:#166534}.b-blue{background:#dbeafe;color:#1e40af}.b-slate{background:#e2e8f0;color:#334155}
+.card{border:1px solid #cbd5e1;border-radius:10px;padding:16px 18px;margin:14px 0}
+.card.l1{border-left:5px solid #dc2626;background:#fffafa}.card.ext{border-left:5px solid #7c3aed;background:#faf5ff}
+.card.l2{border-left:5px solid #d97706;background:#fffdf5}.card.ret{border-left:5px solid #991b1b;background:#fef2f2}
+.hl{background:#fee2e2;font-weight:700;color:#991b1b}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1e3a8a;margin:12px 0}
+</style></head><body><div class="wrap">
+<h1>Cluster C23 专项审计报告：南方医科大学跨院系多实验室溯源升级</h1>
+<div class="meta">审计范围：C5 新暴露的 5 个南医大系统 L1 实验室（6 条 PI 独立消歧轨，2016–2026） | 严格零 C5 重叠（剔除 6 种子） | 100% 合法 OA 源数据 | 100% 逐格人工复核（0% 假阳性） | 2026-12-16 UTC</div>
+<div class="kpis">
+  <div class="kpi"><div class="v">168 / 175</div><div class="l">新未撤稿池 / 总消歧（剔除 6 C5 种子 + 1 撤稿）</div></div>
+  <div class="kpi red"><div class="v">2 / 11 (18.18%)</div><div class="l">新增未撤稿 L1 Excel（1 南医大共同通讯 + 1 中科院合作主导）</div></div>
+  <div class="kpi grn"><div class="v">9 / 11 (81.82%)</div><div class="l">核实洁净（CLEAN）开放 Excel（LAB1 4/4 CLEAN）</div></div>
+  <div class="kpi red"><div class="v">6.86% (3.06×)</div><div class="l">撤稿+勘误率（1 新 2026 撤稿 + 11 勘误/1 EoC；基线 2.24%）</div></div>
+  <div class="kpi amb"><div class="v">1 例 L2</div><div class="l">占位符 GEO <code>GSEzzm</code> 未上传测序数据</div></div>
+  <div class="kpi grn"><div class="v">0 异常 / 96 XML</div><div class="l">statcheck 0 错 | 23/23 自存 NCBI 库 PUBLIC | 0 RNG 公式</div></div>
+</div>
+<div class="note"><strong>归责与防连坐声明：</strong>严格区分 PI 通讯主导与外部合作实验室主导，如实记录全部 9/11 洁净（CLEAN）开放 Excel 论文。</div>
+<h2>一、分实验室量化统计与洁净分母</h2>
+<table><thead><tr><th>实验室</th><th>PI 与附属院系</th><th>排除 C5 种子</th><th class="num">总消歧</th><th class="num">撤稿</th><th class="num">勘误(EoC)</th><th class="num">撤+勘率</th><th class="num">新未撤(主导)</th><th class="num">XML</th><th class="num">Excel(表)</th><th class="num">CLEAN</th><th class="num">新增 L1</th><th class="num">L2</th><th class="num">待PDF</th></tr></thead><tbody><tr><td><code>LAB1_HAIJUN_DENG</code></td><td><strong>Haijun Deng (邓海军)</strong><br><small style='color:#64748b'>南方医科大学南方医院 普通外科 (Dept. of General Surgery, Nanfang Hospital, SMU)</small></td><td><code>C5-L1-06 (PMC12216989)</code></td><td class='num'>57</td><td class='num'>0</td><td class='num'>3 (0)</td><td class='num'><span class='badge b-amber'>5.26%</span></td><td class='num'>56 (31)</td><td class='num'>27</td><td class='num'>4 (9)</td><td class='num'><span class='badge b-green'>4/4</span></td><td class='num'><span class='badge b-green'>0</span></td><td class='num'>0</td><td class='num'>52</td></tr><tr><td><code>LAB2_HUI_ZENG</code></td><td><strong>Hui Zeng (曾辉)</strong><br><small style='color:#64748b'>南方医科大学附属广东省人民医院 血液科 (Dept. of Hematology, Guangdong Provincial People&#x27;s Hospital, SMU)</small></td><td><code>C5-L1-07 (PMC11794619)</code></td><td class='num'>39</td><td class='num'>0</td><td class='num'>2 (0)</td><td class='num'><span class='badge b-amber'>5.13%</span></td><td class='num'>38 (31)</td><td class='num'>24</td><td class='num'>3 (13)</td><td class='num'><span class='badge b-green'>1/3</span></td><td class='num'><span class='badge b-red'>2 (1 PI / 1 合作)</span></td><td class='num'>0</td><td class='num'>35</td></tr><tr><td><code>LAB3_RUNGUANG_LI</code></td><td><strong>Runguang Li (李润光)</strong><br><small style='color:#64748b'>南方医科大学第三附属医院 骨科医学中心 (Center for Orthopaedic Surgery, The Third Affiliated Hospital of SMU)</small></td><td><code>C5-L1-08 (PMC12905121)</code></td><td class='num'>21</td><td class='num'><span class='badge b-red'>1</span></td><td class='num'>0 (0)</td><td class='num'><span class='badge b-slate'>4.76%</span></td><td class='num'>19 (12)</td><td class='num'>13</td><td class='num'>1 (5)</td><td class='num'><span class='badge b-green'>1/1</span></td><td class='num'><span class='badge b-green'>0</span></td><td class='num'>0</td><td class='num'>18</td></tr><tr><td><code>LAB4_HONGYING_FAN</code></td><td><strong>Hongying Fan (范红英)</strong><br><small style='color:#64748b'>南方医科大学 公共卫生学院微生物学系 (School of Public Health, SMU)</small></td><td><code>C5-L1-09 (PMC13187033)</code></td><td class='num'>29</td><td class='num'>0</td><td class='num'>1 (0)</td><td class='num'><span class='badge b-slate'>3.45%</span></td><td class='num'>28 (23)</td><td class='num'>17</td><td class='num'>2 (4)</td><td class='num'><span class='badge b-green'>2/2</span></td><td class='num'><span class='badge b-green'>0</span></td><td class='num'>0</td><td class='num'>26</td></tr><tr><td><code>LAB5A_JUN_WANG</code></td><td><strong>Jun Wang (王军)</strong><br><small style='color:#64748b'>南方医科大学南方医院 肾内科/重症医学 (Division of Nephrology, Nanfang Hospital, SMU)</small></td><td><code>C5-L1-04 (PMC12361471)</code></td><td class='num'>18</td><td class='num'>0</td><td class='num'>4 (1)</td><td class='num'><span class='badge b-red'>22.22%</span></td><td class='num'>17 (7)</td><td class='num'>9</td><td class='num'>0 (0)</td><td class='num'><span class='badge b-green'>0/0</span></td><td class='num'><span class='badge b-green'>0</span></td><td class='num'>0</td><td class='num'>17</td></tr><tr><td><code>LAB5B_JIAJIA_XU</code></td><td><strong>Jiajia Xu (徐佳佳)</strong><br><small style='color:#64748b'>南方医科大学南方医院 脊柱外科 (Division of Spine Surgery, Nanfang Hospital, SMU)</small></td><td><code>C5-L1-05 (PMC13771049)</code></td><td class='num'>11</td><td class='num'>0</td><td class='num'>1 (0)</td><td class='num'><span class='badge b-amber'>9.09%</span></td><td class='num'>10 (7)</td><td class='num'>6</td><td class='num'>1 (3)</td><td class='num'><span class='badge b-green'>1/1</span></td><td class='num'><span class='badge b-green'>0</span></td><td class='num'><span class='badge b-amber'>1</span></td><td class='num'>9</td></tr></tbody></table>
+<h2>二、人工逐格核实的新增未撤稿异常证据（0% 假阳性）</h2>
+<div class="card l1">
+  <h3><span class="badge b-red">C23-L1-01</span> <span class="badge b-blue">南医大 PI 共同通讯主导</span> <em>Journal of Clinical Investigation</em> (2025) — <code>PMC11870731</code> / <code>PMID 39786963</code></h3>
+  <p><strong>归责</strong>：一作 <code>Jue Li</code>；共同通讯 <code>Gang Huang</code> (UT Health San Antonio)、<code>Paul R. Andreassen</code> (Cincinnati Children's)、<strong><code>Hui Zeng</code>（曾辉，广东省人民医院血液科）</strong>。源文件 <code>jci-135-184069-s223.xlsx</code>（无公式）。</p>
+  <p><strong>异常 A（脾脏 <code>Figure S6D</code> 跨基因型整鼠复制 -> <code>Figure S6E</code> 精确 ×1.050000）</strong>：</p>
+  <table><thead><tr><th>脾脏谱系</th><th class="num">S6D!D (CPT1a f/f #3)</th><th class="num">S6D!I (Cpt1a Δ/Δ #3)</th><th class="num">S6E!D (×0.720)</th><th class="num">S6E!I (×0.756)</th><th class="num">S6E!I / S6E!D</th></tr></thead><tbody>
+  <tr><td>B cells</td><td class="num hl">62.32063</td><td class="num hl">62.32063</td><td class="num">44.87086</td><td class="num">47.11440</td><td class="num hl">1.050000</td></tr>
+  <tr><td>Myeloid</td><td class="num hl">4.206582</td><td class="num hl">4.206582</td><td class="num">3.028739</td><td class="num">3.180176</td><td class="num hl">1.050000</td></tr>
+  <tr><td>Granulocytes</td><td class="num hl">0.517514</td><td class="num hl">0.517514</td><td class="num">0.372610</td><td class="num">0.391241</td><td class="num hl">1.050001</td></tr>
+  <tr><td>Monocytes</td><td class="num hl">0.264418</td><td class="num hl">0.264418</td><td class="num">0.190381</td><td class="num">0.199900</td><td class="num hl">1.050000</td></tr>
+  <tr><td>T cells</td><td class="num hl">23.08288</td><td class="num hl">23.08288</td><td class="num">16.61967</td><td class="num">17.45066</td><td class="num hl">1.050000</td></tr>
+  </tbody></table>
+  <p><strong>异常 B（外周血 <code>Figure S6A</code> -> 骨髓 <code>Figure S6B</code> 跨器官 5 只小鼠精确 7 位小数恒定倍数）</strong>：<code>S6B</code> 追加的全部 5 只骨髓小鼠（<code>E,F,K,L,M</code>，均缺失于骨髓绝对数 <code>S6C</code>）与外周血 <code>S6A</code>（<code>C,D,F,G,H</code>）在 5 个谱系上呈精确恒定倍数：<code>×0.9447201</code> (5/5)、<code>×1.0868722</code> (5/5)、<code>×1.0000001</code> (4/5)、<code>×1.2509600</code> (5/5)、<code>×0.9396627</code> (5/5)，系数跨越 &lt;1/=1/&gt;1 排除母门归一化。</p>
+</div>
+<div class="card ext">
+  <h3><span class="badge b-red">C23-L1-02</span> <span class="badge b-slate">外部合作主导（中科院动物所）</span> <em>Nature Biomedical Engineering</em> (2026) — <code>PMID 41057651</code></h3>
+  <p><strong>严格归责</strong>：<code>Hui Zeng</code>（曾辉）仅为第 <strong>19/24 位中间作者</strong>；实际通讯主导为 <strong>中科院动物所 <code>Jinyong Wang</code> & <code>Mengyun Zhang</code></strong> 及 <strong>医科院血研所 <code>Xiaofan Zhu</code></strong>。更正 <code>PMID 41299032</code> 仅改摘要未触及 <code>Fig. 3f</code>。</p>
+  <p><strong>异常证据</strong>：<code>41551_2025_1522_MOESM3_ESM.xlsx</code>（无公式）<code>Fig. 3f</code>（K562 杀伤，<code>n = 3</code>），<code>iNK</code> 复孔 #1 (<code>F4:F7</code>) 与 #2 (<code>G4:G7</code>) 10 位有效数字完全一致（<code>0, 33.68729006, 60.77581536, 72.9114747</code>），复孔 #3 及 UCB-NK 均不同。（<code>Fig. 5h==5i</code> 经图注核实为同数据重绘，已排除。）</p>
+</div>
+<div class="card l2">
+  <h3><span class="badge b-amber">C23-L2-01</span> <span class="badge b-blue">PI 共同通讯</span> <em>Biomarker Research</em> (2025) — <code>PMC11863437</code>（占位符 <code>GSEzzm</code> 未公开测序数据）</h3>
+  <p><strong>归责</strong>：<code>Zhongmin Zhang</code> & <strong><code>Jiajia Xu</code>（徐佳佳，共同通讯，`LAB5B`）</strong>。正式发表正文残留末位通讯姓名缩写占位符 <code>GSEzzm</code> 并明言 <em>"this data has not yet been uploaded to the public database"</em>（其开放 Excel <code>Table S6</code> 核实为 CLEAN）。</p>
+</div>
+<h2>三、新发现 2026 撤稿（RW 尚未收录）与高密度勘误/EoC</h2>
+<div class="card ret">
+  <h3><span class="badge b-red">2026-03-09 新撤稿</span> <code>LAB3_RUNGUANG_LI</code>（李润光，共一 <code>na1</code>）— <em>Experimental & Molecular Medicine</em> (2021)</h3>
+  <p><code>PMID 34012023</code>（撤稿公告 <code>PMID 41803452</code>，<code>10.1038/s12276-026-01700-8</code>）：Fig. 6I GAPDH 条带与无关论文 Pang et al. (<em>Neurochem Res</em> 2022) Fig. 5A AKT 完全一致，作者对索要源数据与撤稿联系均未回复。</p>
+</div>
+<p><strong>高密度勘误警示</strong>：<code>LAB5A_JUN_WANG</code> 18 篇含 <strong>4 勘误 + 1 EoC（22.22%，全院基线 9.9×）</strong>，3 篇末位通讯于 2025 年集中勘误；<code>LAB1_HAIJUN_DENG</code> 含 3 篇勘误（含 2024 年 <em>Oncol Rep</em> WB 重复勘误 <code>38666532</code>）。</p>
+<h2>四、核实洁净（CLEAN）的开放 Excel 论文清单（9 / 11 = 81.82%）</h2>
+<table><thead><tr><th>实验室</th><th>论文 ID</th><th>期刊与年份</th><th>核实结论</th><th>人工排除依据（0% FP）</th></tr></thead><tbody><tr><td><code>LAB1_HAIJUN_DENG</code></td><td><code>PMC13101128</code></td><td>J Transl Med 2026</td><td><span class="badge b-green">CLEAN</span></td><td>全表 0 命中</td></tr><tr><td><code>LAB1_HAIJUN_DENG</code></td><td><code>PMC11701130</code></td><td>npj Digit Med 2025</td><td><span class="badge b-green">CLEAN</span></td><td>视频时长秒转分(÷60)自然产生 .333/.667 循环尾数</td></tr><tr><td><code>LAB1_HAIJUN_DENG</code></td><td><code>PMC12117712</code></td><td>J Exp Clin Cancer Res 2025</td><td><span class="badge b-green">CLEAN</span></td><td>MOESM6 中英文患者对照表；MOESM7/8 低 BCAA 鼠粮 4 kcal/g 与 1.19035× 等热卡补偿</td></tr><tr><td><code>LAB1_HAIJUN_DENG</code></td><td><code>PMC10589235</code></td><td>Nat Commun 2023</td><td><span class="badge b-green">CLEAN</span></td><td>Fig 2 (3年OS) vs Fig 3 (3年DFS) 共享 242 例 RCT 患者，36月无病删失者 OS==DFS</td></tr><tr><td><code>LAB2_HUI_ZENG</code></td><td><code>PMC9852877</code></td><td>Front Genet 2022</td><td><span class="badge b-green">CLEAN</span></td><td>全表 0 命中</td></tr><tr><td><code>LAB3_RUNGUANG_LI</code></td><td><code>PMID41296172</code></td><td>Genes &amp; Genomics 2026</td><td><span class="badge b-green">CLEAN</span></td><td>MOESM5 Cytoscape BiNGO 节点渲染色/字号与 MOESM3 GSEA 重叠通路 leading-edge 截断排名属软件正常输出</td></tr><tr><td><code>LAB4_HONGYING_FAN</code></td><td><code>PMC12130557</code></td><td>iMeta 2025</td><td><span class="badge b-green">CLEAN</span></td><td>S3 极端值 p.adjust 假相关；PRJNA48274833 核实为引用公共库 PRJNA482748 时误拼接上标文献号 33</td></tr><tr><td><code>LAB4_HONGYING_FAN</code></td><td><code>PMC10908214</code></td><td>J Transl Med 2024</td><td><span class="badge b-green">CLEAN</span></td><td>全表 0 命中；自存 PRJNA827030 核实为 PUBLIC</td></tr><tr><td><code>LAB5B_JIAJIA_XU</code></td><td><code>PMC11863437</code></td><td>Biomarker Research 2025</td><td><span class="badge b-amber">Excel CLEAN / L2</span></td><td>Table S6 p.adjust/qvalue 比值 0.7176 属 Storey pi0 良性换算；仅因正文残留占位符 GSEzzm 且未上传测序数据另列 C23-L2-01</td></tr></tbody></table>
+</div></body></html>

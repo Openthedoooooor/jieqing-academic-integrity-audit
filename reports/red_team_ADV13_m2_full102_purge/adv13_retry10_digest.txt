@@ -1,0 +1,159 @@
+==========================================================================================
+RETRY | PMC13435572 | 10.1186/s12902-026-02340-9 | 2026 | BMC Endocrine Disorders | src=epmc_xml
+  CLAIM: [f1_exceeds_harmonic_bound] Table 2 | row=XGBoost | obs=0.74 exp=0.70986 diff=0.03014 | Violates AM-HM theorem: F1=0.74 > AM(P,R)=0.71 and > max(P,R)=0.72 (HM=0.70986, diff=+0.0301).
+  HINT: [CV_MENTION] high-dimensional classification tasks. Five-fold cross-validation was applied during model training to enhance robustness and
+  HINT: [BOOTSTRAP] ultiple distinct decision trees through bootstrap sampling and integrating them into the final model. Its advantages lie in random feature selection and sampling. The XG
+  HINT: [RELATED_WORK] ndetected hypoglycemic events. Finally, state-of-the-art model explanation methods failed to account for nonlinear d
+  --- TABLE: Table 2 | rows=5 ---
+  CAP: Predictive performance of each model for developing hypoglycemia in hospitalized T2DM patients in the validation set
+  FOOT: LR logistic regression, XGBoost Extreme Gradient Boosting, RF random forest, SVM support vector machine
+    R00: Model | AUC | Precision | Accuracy | F1-score | Sensitivity | Specificity
+    R01: RF | 0.75 | 0.74 | 0.82 | 0.71 | 0.68 | 0.81
+    R02: SVM | 0.72 | 0.71 | 0.80 | 0.70 | 0.69 | 0.80
+    R03: LR | 0.76 | 0.72 | 0.80 | 0.73 | 0.70 | 0.83
+    R04: XGBoost | 0.78 | 0.72 | 0.83 | 0.74 | 0.70 | 0.84
+==========================================================================================
+RETRY | PMC13097796 | 10.1186/s12911-026-03433-0 | 2026 | BMC Medical Informatics and Decision Making | src=ncbi_xml
+  CLAIM: [accuracy_outside_sens_spec] Table 4 | row=GBDT | obs=0.731 exp="[0.621, 0.667]" diff=0.064 | Binary mathematical impossibility: Accuracy=0.731 strictly outside [Sens,Spec]=[0.621, 0.667] by 0.0640.
+  HINT: [CV_MENTION] election operator (LASSO) combined with 10-fold cross-validation was adopted to reduce the dimensionality of the redundant f | yperparameters tuned via grid search in 10-fold cross-validation; (2) An integrated model combining 
+  HINT: [COHORT_SPLIT] nd samples being a random subset of the training set (n = 12), and the feature contributions were presented quantitative | hen divided into training (n = 121) and test sets (n = 52, 7:3 ratio). Significant intergroup differen
+  --- TABLE: Table 4 | rows=8 ---
+  CAP: Diagnostic performance of radiomics-based machine learning models in the test set
+    R00: Models | AUC (95% CI) | Accuracy | Sensitivity | Specificity | F1 score | Brier Score | ECE
+    R01: Clinical | 0.810 (0.680~0.918) | 0.769 | 0.680 | 0.851 | 0.739 | 0.186 | 0.115
+    R02: LR | 0.827(0.688~0.944) | 0.788 | 0.889 | 0.680 | 0.756 | 0.172 | 0.167
+    R03: SVM | 0.843(0.716~0.942) | 0.827 | 0.889 | 0.760 | 0.808 | 0.153 | 0.076
+    R04: RF | 0.771(0.629~0.896) | 0.712 | 0.704 | 0.638 | 0.706 | 0.191 | 0.159
+    R05: KNN | 0.807(0.689~0.980) | 0.731 | 0.852 | 0.600 | 0.682 | 0.188 | 0.105
+    R06: GBDT | 0.781(0.627~0.904) | 0.731 | 0.667 | 0.621 | 0.741 | 0.203 | 0.108
+    R07: XGBoost | 0.822(0.822~0.924) | 0.750 | 0.852 | 0.608 | 0.711 | 0.175 | 0.089
+==========================================================================================
+RETRY | PMC13158070 | 10.3389/fonc.2026.1750773 | 2026 | Frontiers in Oncology | src=epmc_xml
+  CLAIM: [accuracy_outside_sens_spec] Table 3 | row=Perinodular | obs=0.865 exp="[0.769, 0.813]" diff=0.052 | Binary mathematical impossibility: Accuracy=0.865 strictly outside [Sens,Spec]=[0.769, 0.813] by 0.0520.
+  HINT: [COHORT_SPLIT] ics of the patients in the training and testing sets.VariableTraining setp-valueTesting setp-valueLAC (n = 112)PC (n = 58)LAC (n = 46)PC (n = 28) Sex0.3180.168 Male65 (58
+  --- TABLE: Table 3 | rows=11 ---
+  CAP: Diagnostic performance of the clinical model and the three radiomics models.
+  FOOT: AUC, area under the curve; 95%CI, 95% confidence interval; PPV, positive predictive value; NPV, negative predictive value.
+    R00: Model | AUC (95%CI) | Specificity | Sensitivity | Accuracy | PPV | NPV
+    R01: Training set | Training set | Training set | Training set | Training set | Training set | Training set
+    R02: Clinical | 0.897 (0.841–0.938) | 0.862 | 0.884 | 0.871 | 0.916 | 0.794
+    R03: Intranodular | 0.858 (0.801–0.915) | 0.814 | 0.757 | 0.776 | 0.884 | 0.640
+    R04: Perinodular | 0.908 (0.862–0.953) | 0.814 | 0.901 | 0.871 | 0.901 | 0.814
+    R05: Combined | 0.936 (0.898–0.973) | 0.898 | 0.838 | 0.859 | 0.939 | 0.746
+    R06: Testing set | Testing set | Testing set | Testing set | Testing set | Testing set | Testing set
+    R07: Clinical | 0.752 (0.638–0.845) | 0.786 | 0.739 | 0.750 | 0.850 | 0.590
+    R08: Intranodular | 0.857 (0.771–0.942) | 0.808 | 0.812 | 0.824 | 0.907 | 0.710
+    R09: Perinodular | 0.875 (0.786–0.964) | 0.769 | 0.813 | 0.865 | 0.839 | 0.944
+    R10: Combined | 0.922 (0.859–0.985) | 0.808 | 0.854 | 0.892 | 0.870 | 0.950
+==========================================================================================
+RETRY | PMC12220082 | 10.1186/s12880-025-01705-1 | 2025 | BMC Medical Imaging | src=ncbi_xml
+  CLAIM: [repeated_stat_collision] Table 1 | row=Denoising | obs={"auc": 0.794, "accuracy": 0.771, "recall": 0.68, "specificity": 0.787, "precision": 0.386, "npv": 0.931} exp="unique metric vector" diff=0.0 | Verbatim 6-metric vector (>=3 decimals) duplicated across distinct models/rows: Table 1/Denoising; Table 1/Normalization; Table 1/SR; Table 1/Combined
+  HINT: [CV_MENTION] uning, hyperparameters were tuned using ten-fold cross-validation within the training dataset. A grid search strategy was emp | ient lambda (λ) in the LASSO model with 10-fold cross-validation when predicting risk of EC using e
+  HINT: [BOOTSTRAP] y assess model performance, we employed bootstrap resampling with 1000 iterations. In each iteration, random samples from the testing set were drawn with replacement, an | a under the PR curve (AUPRC) using 1000 bootstrap iterat
+  --- TABLE: Table 1 | rows=9 ---
+  CAP: Comparison of the diagnostic performances among model (ResNet-50) under various image pre-processing
+  FOOT: * P-values are calculated using the DeLong test to compare the AUC values between the respective image preprocessing method (Denoising, Normalization, Super Resolution, Combined) and the raw data. A P-value less than 0.05 indicates a significant difference in 
+  TBODY_ROWSPANS: r1c0:rs=2:Denoising; r3c0:rs=2:Normalization; r5c0:rs=2:SR; r7c0:rs=2:Combined
+    R00: Image preprocessing | Training | Test | Accuracy | Sensitivity | Specificity | PPV | NPV | AUROC | P-value*
+    R01: Denoising | Raw | Raw | 0.771(0.747,0.795) | 0.680(0.645,0.716) | 0.787(0.757,0.817) | 0.386(0.356,0.417) | 0.931(0.924,0.937) | 0.794(0.770,0.817) | Ref
+    R02: Denoising | Denoised | Denoised | 0.786(0.761,0.810) | 0.688(0.648,0.728) | 0.804(0.771,0.837) | 0.411(0.369,0.454) | 0.934(0.928,0.940) | 0.809(0.790,0.827) | > 0.05
+    R03: Normalization | Raw | Raw | 0.771(0.747,0.795) | 0.680(0.645,0.716) | 0.787(0.757,0.817) | 0.386(0.356,0.417) | 0.931(0.924,0.937) | 0.794(0.770,0.817) | Ref
+    R04: Normalization | Normalized | Normalized | 0.794(0.758,0.829) | 0.704(0.651,0.756) | 0.810(0.763,0.857) | 0.418(0.366,0.471) | 0.937(0.928,0.947) | 0.820(0.796,0.844) | > 0.05
+    R05: SR | Raw | Raw | 0.771(0.747,0.795) | 0.680(0.645,0.716) | 0.787(0.757,0.817) | 0.386(0.356,0.417) | 0.931(0.924,0.937) | 0.794(0.770,0.817) | Ref
+    R06: SR | SR | SR | 0.789(0.750,0.827) | 0.717(0.675,0.760) | 0.802(0.750,0.853) | 0.422(0.346,0.498) | 0.940(0.934,0.946) | 0.834(0.817,0.850) | < 0.05
+    R07: Combined | Raw | Raw | 0.771(0.747,0.795) | 0.680(0.645,0.716) | 0.787(0.757,0.817) | 0.386(0.356,0.417) | 0.931(0.924,0.937) | 0.794(0.770,0.817) | Ref
+    R08: Combined | Combined | Combined | 0.811(0.780,0.842) | 0.737(0.699,0.775) | 0.824(0.783,0.866) | 0.447(0.396,0.498) | 0.945(0.938,0.952) | 0.853(0.839,0.868) | < 0.01
+==========================================================================================
+RETRY | PMC12542241 | 10.1186/s12880-025-01960-2 | 2025 | BMC Medical Imaging | src=ncbi_xml
+  CLAIM: [accuracy_outside_sens_spec] Table 5 | row=ViT | obs=0.664 exp="[0.75, 0.825]" diff=0.086 | Binary mathematical impossibility: Accuracy=0.664 strictly outside [Sens,Spec]=[0.75, 0.825] by 0.0860.
+  HINT: [CV_MENTION] on parameter (lambda) was optimized via 10-fold cross-validation based on the 1 standard error rule of the mean squared erro | rs with a small number of trials, and a 5-fold cross-validation method was employed to evaluate the 
+  HINT: [BOOTSTRAP] s for the AUC were estimated using 1000 bootstrap samples. Statistical significance was defined as p < 0.05. The study adhered to the checklist for artificial intelligen
+  HINT: [COHORT_SPLIT] (n = 961) were randomly divided into a training set (n = 768) and an internal test set (n = 193) at an 8:2 ratio using stratified sampling, ensuring that t | obtained from center A (n = 961), where training set (n = 768; 422 
+  --- TABLE: Table 5 | rows=11 ---
+  CAP: Performance of the clinical, MRI-based Radiomics, ViT model, and combined model on the internal and external test sets
+  FOOT: ViT: Vision Transformer
+    R00: Model | AUC (95%CI) | Sensitivity | Specificity | Accuracy | Precision | F1 Score
+    R01: Internal | Internal | Internal | Internal | Internal | Internal | Internal
+    R02: Clinical | 0.740 (0.716–0.764) | 63.4% | 72.3% | 67.4% | 70.3% | 71.2%
+    R03: Radiomics | 0.691 (0.662–0.719) | 57.7% | 63.9% | 61.7% | 63.9% | 67.8%
+    R04: ViT | 0.832 (0.804–0.860) | 78.6% | 82.6% | 80.8% | 82.6% | 82.9%
+    R05: Combined | 0.857 (0.837–0.876) | 77.5% | 79.6% | 78.8% | 79.6% | 81.4%
+    R06: External | External | External | External | External | External | External
+    R07: Clinical | 0.732 (0.707–0.758) | 55.8% | 65.9% | 61.9% | 65.9% | 67.9%
+    R08: Radiomics | 0.655 (0.636–0.695) | 69.2% | 69.3% | 64.9% | 68.3% | 70.4%
+    R09: ViT | 0.739 (0.686–0.792) | 75.0% | 82.5% | 66.4% | 72.9% | 69.4%
+    R10: Combined | 0.806 (0.752–0.859) | 68.8% | 81.4% | 75.4% | 81.4% | 77.6%
+==========================================================================================
+RETRY | PMC12267015 | 10.3389/fmed.2025.1603472 | 2025 | Frontiers in Medicine | src=pmc_html
+  CLAIM: [accuracy_outside_sens_spec] Table 5 | row=Predictive modelling | obs=0.8507 exp="[0.788, 0.801]" diff=0.0497 | Binary mathematical impossibility: Accuracy=0.8507 strictly outside [Sens,Spec]=[0.788, 0.801] by 0.0497.
+  HINT: [CV_MENTION] To assess model stability, we performed 5-fold cross-validation on the entire cohort ( n = 670). The dataset was randomly p | set. The final performance metrics were averaged across all folds. After the segmentation process, th
+  HINT: [AVERAGED_FOLDS] set. The final performance metrics were averaged across all folds. After the segmentation process, the segmented region of in
+  HINT: [COHORT_SPLIT] is study, including 469 patients in the training set and 201 patients in the validation set. The baseline characteristics of incl
+  --- TABLE: HTML_T5 | rows=8 ---
+    R00: Variant | β | Wald X2 | p | OR | 95% CI
+    R01: Age (years) | 0.031 | 2.769 | 0.092 | 1.039 | 0.989–1.118
+    R02: Maximum diameter (mm) | 0.155 | 13.77 | <0.001* | 1.335 | 0.921–1.891
+    R03: Volume (mm3) | 0.677 | 11.48 | <0.001* | 1.255 | 1.012–1.548
+    R04: Mean CT value (Hu) | 0.203 | 9.97 | <0.001* | 1.002 | 0.843–1.821
+    R05: CTR | 1.009 | 14.593 | <0.001* | 2.81 | 1.784–4.721
+    R06: Burr sign | 1.396 | 0.033 | 0.728 | 1.294 | 0.082–17.21
+    R07: Pleural depression sign | 1.016 | 0.012 | 0.0889 | 1.002 | 0.287–7.69
+==========================================================================================
+RETRY | PMC12116352 | 10.3389/fonc.2025.1603672 | 2025 | Frontiers in Oncology | src=ncbi_xml
+  CLAIM: [repeated_stat_collision] Table 2 | row=RandomForest-testing | obs={"auc": 0.778, "accuracy": 0.714, "recall": 0.667, "specificity": 0.739, "precision": 0.571, "npv": 0.81} exp="unique metric vector" diff=0.0 | Verbatim 6-metric vector (>=3 decimals) duplicated across distinct models/rows: Table 2/RandomForest-testing; Table 2/XGBoost-testing
+  HINT: [CV_MENTION] ection operator (LASSO) regression with 10-fold cross-validation was implemented to optimize regularization parameters (λ), | ce the model’s hyperparameter tuning, a 5-fold cross-validation approach was systematically applied t
+  HINT: [COHORT_SPLIT] RI features of patients in training and testing sets.Clinical and MRI featuresAll (n=234)Training cohort (n=164)Testing cohort (n=70)PAge (year)63.32 ± 13.4460.97 ± 11.376 | aturesAll (n=234)Training cohort (n=164)Testing coh
+  --- TABLE: Table 2 | rows=17 ---
+  CAP: Performance comparison of different clinical models.
+    R00: Model | AUC | 95% CI | Accuracy | Sensitivity | Specificity | PPV | NPV
+    R01: LR-training | 0.820 | 0.761 ~ 0.880 | 0.671 | 0.131 | 0.990 | 0.889 | 0.658
+    R02: SVM-training | 0.775 | 0.702 ~ 0.848 | 0.762 | 0.770 | 0.757 | 0.653 | 0.848
+    R03: KNN-training | 0.818 | 0.760 ~ 0.877 | 0.659 | 0.082 | 1.000 | 1.000 | 0.648
+    R04: RandomForest-training | 0.808 | 0.746 ~ 0.870 | 0.762 | 0.770 | 0.757 | 0.653 | 0.848
+    R05: ExtraTrees-training | 0.822 | 0.763 ~ 0.880 | 0.671 | 0.131 | 0.990 | 0.889 | 0.658
+    R06: XGBoost-training | 0.808 | 0.746 ~ 0.870 | 0.762 | 0.770 | 0.757 | 0.653 | 0.948
+    R07: LightGBM-training | 0.797 | 0.735 ~ 0.860 | 0.628 | 0.000 | 1.000 | 0.000 | 0.628
+    R08: MLP-training | 0.789 | 0.725 ~ 0.834 | 0.762 | 0.770 | 0.757 | 0.653 | 0.848
+    R09: LR-testing | 0.794 | 0.696 ~ 0.892 | 0.700 | 0.125 | 1.000 | 1.000 | 0.687
+    R10: SVM-testing | 0.681 | 0.539 ~ 0.822 | 0.714 | 0.667 | 0.739 | 0.571 | 0.810
+    R11: KNN-training | 0.789 | 0.690 ~ 0.888 | 0.686 | 0.083 | 1.000 | 1.000 | 0.676
+    R12: RandomForest-testing | 0.778 | 0.676 ~ 0.880 | 0.714 | 0.667 | 0.739 | 0.571 | 0.810
+    R13: ExtraTrees-testing | 0.795 | 0.697 ~ 0.892 | 0.700 | 0.125 | 1.000 | 1.000 | 0.687
+    R14: XGBoost-testing | 0.778 | 0.676 ~ 0.880 | 0.714 | 0.667 | 0.739 | 0.571 | 0.810
+    R15: LightGBM-testing | 0.767 | 0.664 ~ 0.891 | 0.714 | 0.667 | 0.739 | 0.571 | 0.810
+    R16: MLP-testing | 0.749 | 0.638 ~ 0.860 | 0.714 | 0.667 | 0.739 | 0.571 | 0.810
+==========================================================================================
+RETRY | PMC12825770 | 10.1097/js9.0000000000003422 | 2025 | International Journal of Surgery (London, England) | src=ncbi_xml
+  CLAIM: [accuracy_outside_sens_spec] Table 3 | row=Rad model | obs=0.359 exp="[0.667, 0.7]" diff=0.308 | Binary mathematical impossibility: Accuracy=0.359 strictly outside [Sens,Spec]=[0.667, 0.7] by 0.3080.
+  HINT: [CV_MENTION] tion parameter λ was determined through 10-fold cross-validation to identify independent and stable radiomics features. For
+  HINT: [COHORT_SPLIT] d patientsCharacteristicsTotal (n = 157)Training set (n = 110)Test set (n = 47)P valueAge (year)a59.6 ± 6.560.0 ± 6.058.5 ± 7.40.228Sex–––
+  --- TABLE: Table 3 | rows=7 ---
+  CAP: Predictive performance of the established models in the test set
+  FOOT: Rad model, intratumoral radiomics model; Rad_per model, peritumoral radiomics model; Hab model, intratumoral habitat radiomics model; Hab_per model, peritumoral habitat radiomics model; ACC, accuracy; AUC, area under the curve; NPV, negative predictive value; 
+    R00: Model | AUC | ACC | Sensitivity | Specificity | NPV | PPV | F1
+    R01: Clinical model | 0.738 | 0.723 | 0.667 | 0.750 | 0.828 | 0.556 | 0.606
+    R02: Rad model | 0.681 | 0.359 | 0.700 | 0.667 | 0.688 | 0.815 | 0.500
+    R03: Rad_per model | 0.702 | 0.66 | 0.733 | 0.625 | 0.833 | 0.478 | 0.579
+    R04: Hab model | 0.756 | 0.745 | 0.733 | 0.75 | 0.857 | 0.579 | 0.647
+    R05: Hab_per model | 0.769 | 0.766 | 0.667 | 0.812 | 0.839 | 0.625 | 0.645
+    R06: Combined model | 0.915 | 0.872 | 0.733 | 0.938 | 0.882 | 0.846 | 0.786
+==========================================================================================
+RETRY | PMC10151709 | 10.3389/fonc.2023.1154327 | 2023 | Frontiers in Oncology | src=pmc_html
+  CLAIM: [accuracy_outside_sens_spec] Table 3 | row=M7 | obs=0.78 exp="[0.837, 0.875]" diff=0.057 | Binary mathematical impossibility: Accuracy=0.78 strictly outside [Sens,Spec]=[0.837, 0.875] by 0.0570.
+  HINT: [CV_MENTION] s (RSs). Machine learning classify with 5-fold cross-validation were used to establish radiomics models for predicting the | ith the EGFR mutation and subtypes with 5-fold cross-validation using the glmnet package in R language
+  HINT: [COHORT_SPLIT] enter 1) and used to build the internal validation set. A total of 42 patients (mean age: 60.12; ranging from 42 to 75) were collected fro | re with EGFR wild-type. In the external validation set, there were 18, 11, 11 and 2 
+  --- TABLE: HTML_T3 | rows=1 ---
+    R00: RS−Com−EGFR=4.161−7.881×wavelet_LHL_glsz
+==========================================================================================
+RETRY | PMC9253273 | 10.3389/fonc.2022.766243 | 2022 | Frontiers in Oncology | src=epmc_xml
+  CLAIM: [accuracy_outside_sens_spec] Table 2 | row=DLS | obs=0.837 exp="[0.887, 0.925]" diff=0.05 | Binary mathematical impossibility: Accuracy=0.837 strictly outside [Sens,Spec]=[0.887, 0.925] by 0.0500.
+  HINT: [SEGMENTATION] etwork. If the Intersection over Union (IoU) between the detection result of the classification dataset
+  --- TABLE: Table 2 | rows=6 ---
+  CAP: Comparison of esophageal cancer detection performance for the five classification methods.
+  FOOT: DLS, deep learning system; NA, not applicable.
+    R00:  | Time (Seconds) | AUC | Sensitivity (%) | Specificity (%) | Accuracy(%)
+    R01: DLS | NA | 0.906 | 92.5 | 88.7 | 83.7
+    R02: Reader1 | 72.2 | 0.890 | 87.5 | 90.6 | 89.3
+    R03: Reader1+DLS | 45.8 | 0.969 | 97.5 | 96.2 | 96.8
+    R04: Reader2 | 108.7 | 0.869 | 77.5 | 96.2 | 88.2
+    R05: Reader2+DLS | 54.1 | 0.953 | 92.5 | 98.1 | 95.7

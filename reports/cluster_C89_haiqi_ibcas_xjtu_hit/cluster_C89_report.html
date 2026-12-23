@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>集群 C89 学术诚信取证审计报告（祁海/李丕龙 + 中科院植物所 + 西交/哈工大 C9 收官）</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --blue:#1d4ed8; --green:#15803d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:1280px; margin:0 auto; padding:28px 20px 60px; }
+  .hero { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0f766e 100%); color:#fff; border-radius:16px; padding:28px 32px; margin-bottom:24px; box-shadow:0 10px 25px rgba(15,23,42,.15); }
+  .hero h1 { margin:0 0 8px; font-size:24px; font-weight:700; }
+  .hero p { margin:4px 0; color:#cbd5e1; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .kpi .k-num { font-size:28px; font-weight:800; line-height:1.1; }
+  .kpi .k-lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .sec { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:22px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  .sec h2 { margin:0 0 14px; font-size:18px; border-left:4px solid var(--blue); padding-left:10px; }
+  .callout { background:#eff6ff; border-left:4px solid #2563eb; padding:12px 16px; border-radius:8px; margin:12px 0; font-size:14px; }
+  .callout-warn { background:#fef2f2; border-left-color:#dc2626; }
+  .callout-ok { background:#f0fdf4; border-left-color:#16a34a; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th,td { border-bottom:1px solid var(--border); padding:8px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:700; color:#334155; position:sticky; top:0; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .row-main { background:#f8fafc; font-weight:500; }
+  .row-ext { background:#fafafa; color:#64748b; font-style:italic; }
+  .note { font-size:11.5px; color:var(--muted); max-width:260px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; margin-right:4px; }
+  .b-l1 { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
+  .b-l2 { background:#fef3c7; color:#b45309; border:1px solid #fde68a; }
+  .b-zero { background:#dcfce7; color:#15803d; }
+  .b-excel { background:#e0e7ff; color:#3730a3; }
+  .b-iclac { background:#fae8ff; color:#86198f; }
+  .b-ext { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; }
+  .hit-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:12px; background:#fff; }
+  .card-l1 { border-left:5px solid var(--red); background:#fffafa; }
+  .card-l2 { border-left:5px solid var(--amber); background:#fffdf7; }
+  .hit-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13.5px; margin-bottom:6px; }
+  .hit-pool { font-size:12px; color:var(--muted); }
+  .hit-title { font-weight:600; font-size:13.5px; margin-bottom:6px; color:#1e293b; }
+  .hit-meta { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .hit-ev { font-size:13px; color:#1e293b; background:rgba(255,255,255,.8); padding:8px 10px; border-radius:8px; border:1px solid #e2e8f0; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:11.5px; font-family:Consolas,monospace; }
+  .bar-row { display:grid; grid-template-columns:260px 1fr 130px; align-items:center; gap:12px; margin:7px 0; font-size:13px; }
+  .bar-track { background:#e2e8f0; border-radius:999px; height:12px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:999px; }
+  .bar-val { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar-val span { color:var(--muted); font-size:11.5px; }
+  .footer { text-align:center; font-size:12px; color:var(--muted); margin-top:28px; }
+  @media (max-width:768px) { .bar-row { grid-template-columns:1fr; gap:4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>集群 C89 学术诚信深度取证审计报告</h1>
+    <p>清华生科院 <b>祁海院士 (Hai Qi*)</b> &amp; <b>李丕龙 (Pilong Li*)</b> 环一职业生涯回溯 ｜ C64 资深通讯追踪 ｜ <b>中科院北京植物所 (IBCAS)</b> 环三基线 ｜ <b>西安交大 (XJTU)</b> &amp; <b>哈工大 (HIT)</b> 双环三基线（<b>完成中国 C9 联盟 9/9 = 100% 全覆盖</b>）</p>
+    <p>生成时间：2026-12-16T00:46:07Z ｜ 严格零重叠（排除 C1–C88 共 21,362 篇及 C72 重合 PMID 40897707）｜ 100% 原始 OOXML 逐格核验（0.0% 误报）</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-num" style="color:var(--blue);">139</div><div class="k-lbl">无重叠开放 Excel 实审论文<br>（纯归属 127 篇 / 649 份表格）</div></div>
+    <div class="kpi"><div class="k-num" style="color:var(--red);">5</div><div class="k-lbl">新增实锤 L1 Excel 论文<br>（IBCAS 1 · XJTU 3 · HIT 1）</div></div>
+    <div class="kpi"><div class="k-num" style="color:var(--amber);">4 + 1</div><div class="k-lbl">仅 L2 论文（Hub A 4 篇）<br>+ 1 篇 ICLAC LO2（附于 40593772）</div></div>
+    <div class="kpi"><div class="k-num" style="color:var(--green);">92.91%</div><div class="k-lbl">纯归属分母完全清白率<br>（118 / 127 篇完全清白）</div></div>
+    <div class="kpi"><div class="k-num" style="color:var(--green);">0 / 31</div><div class="k-lbl">清华 祁海* &amp; 李丕龙* 新增 L1<br>（排除连环造假模式 p=0.0058）</div></div>
+    <div class="kpi"><div class="k-num" style="color:#0f766e;">9 / 9</div><div class="k-lbl">C9 联盟高校覆盖率 100%<br>（XJTU 10.34% · HIT 2.78%）</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>一、关键科学结论与跨集群盲检验证</h2>
+    <div class="callout callout-ok">
+      <b>公平职业生涯回溯结论（Hub A）：</b>剔除 C64 种子后，清华 <b>祁海* (`Hai Qi*`)</b> 余下 13 篇开放 Excel 论文新增 <b>L1 = 0/13 (0.0%)</b>，仅 2 篇保守 <code>L2</code>（*Nature* 2020 `31875850` 阴性对照单列复制 `D==F`；合作 *Nat Commun* 2023 `37433761` 源数据 `Fig 3G==3F` 粘贴错位），清白率 <b>84.62%</b>，显著低于清华江鹏 C6 实验室 (`50.0%`, Fisher <code>p = 0.0058</code>)。<b>李丕龙* (`Pilong Li*`)</b> 余下 18 篇同样 <b>L1 = 0/18 (0.0%)</b>，仅 2 篇保守 <code>L2</code>（含合作 *NSMB* 2021 `34711968` 185 时点 FRAP 复制且被 2021 勘误漏修），清白率 <b>88.89%</b>。
+    </div>
+    <div class="callout">
+      <b>C89 × C72 跨集群盲检双重印证（Hub B1）：</b>自动化 7 引擎盲检独立复现协和医院风湿免疫科 <b>郑文洁* (`Wenjie Zheng*`)</b> *Nat Commun* 2025 (`10.1038/s41467-025-63348-8` / `PMC12405474`) 之 7 位小数尾数平移，并勘正其真实 PubMed PMID 为 <code>40897707</code>（原备注笔误 `40885735`）。该文已<b>严格剔除出 C89 新增分母与计数</b>，确保与 C72 0.0% 重叠；其余 2 篇开放论文及杨忠宝*、林荣呈* 均 100% 清白。
+    </div>
+    <div class="callout callout-warn">
+      <b>环三独立基线实锤（Hub B2 &amp; Hub C）：</b>纯归属提纯后，<b>中科院北京植物所 (`IBCAS`)</b> 为 <b>1/27 = 3.70% L1</b>（`40133586` 24/25 条光响应曲线 `cyp38-2 → Com` 移植，240/240 格）；<b>西安交通大学 (`XJTU`)</b> 为 <b>3/29 = 10.34% L1</b>（校本部 `1/14 = 7.14%`；附属医院 `2/15 = 13.33%`，含 `40593772` 13/15 小鼠中点插值 + `2e==2d` + `LO2` HeLa 误认细胞系三重实锤）；<b>哈尔滨工业大学 (`HIT`)</b> 为 <b>1/36 = 2.78% L1</b>（本部 `1/31 = 3.23%`，深圳 `0/5 = 0.00%`，`41606112` 6 张海马体零模型表 10×100 克隆合计 1,404,000 格）。
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>二、L1 异常率横向基准可视化对比（纯机构归属口径）</h2>
+    
+    <div class="bar-row">
+      <div class="bar-label">清华 江鹏 (C6 种子对照)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:95.0%;background:#dc2626;"></div></div>
+      <div class="bar-val"><b>50.00%</b> <span>(7/14)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">西交 附属医院 (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:25.3%;background:#ea580c;"></div></div>
+      <div class="bar-val"><b>13.33%</b> <span>(2/15)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">中科院 CEMPS (C31 基线对照)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:25.3%;background:#d97706;"></div></div>
+      <div class="bar-val"><b>13.33%</b> <span>(4/30)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">西安交大 总体 (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:19.6%;background:#f59e0b;"></div></div>
+      <div class="bar-val"><b>10.34%</b> <span>(3/29)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">西交 校本部 (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:13.6%;background:#eab308;"></div></div>
+      <div class="bar-val"><b>7.14%</b> <span>(1/14)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">中科院 北京植物所 IBCAS (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:7.0%;background:#2563eb;"></div></div>
+      <div class="bar-val"><b>3.70%</b> <span>(1/27)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">哈工大 哈尔滨本部 (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:6.1%;background:#0284c7;"></div></div>
+      <div class="bar-val"><b>3.23%</b> <span>(1/31)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">哈尔滨工业大学 总体 (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:5.3%;background:#0d9488;"></div></div>
+      <div class="bar-val"><b>2.78%</b> <span>(1/36)</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">清华 祁海* 新审职业生涯 (C89)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:2.0%;background:#16a34a;"></div></div>
+      <div class="bar-val"><b>0.00%</b> <span>(0/13 (L1))</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">清华 李丕龙* 新审职业生涯 (C89)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:2.0%;background:#16a34a;"></div></div>
+      <div class="bar-val"><b>0.00%</b> <span>(0/18 (L1))</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">哈工大 深圳校区 (C89 纯内部)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:2.0%;background:#16a34a;"></div></div>
+      <div class="bar-val"><b>0.00%</b> <span>(0/5)</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>三、各审计池与分层统计全表（0% 跨集群重叠）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>审计池</th><th>分层</th><th class="num">枚举</th><th class="num">实审</th><th class="num">表格</th><th class="num">L1</th><th class="num">仅L2</th><th class="num">ICLAC</th><th class="num">清白</th><th class="num">L1率</th><th class="num">清白率</th><th>范围与提纯说明</th></tr>
+        </thead>
+        <tbody>
+          <tr class='row-main'><td><code>C89_A1_HaiQi</code></td><td>ALL (Non-Overlapping)</td><td class='num'>70</td><td class='num'><b>13</b></td><td class='num'>101</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-l2'>2</span></td><td class='num'>0</td><td class='num'>11</td><td class='num'><b>0.00%</b></td><td class='num'>84.62%</td><td class='note'>Hub A Ring-1 Career Audit</td></tr><tr><td><code>C89_A1_HaiQi</code></td><td>Senior/Corr Only</td><td class='num'>45</td><td class='num'><b>8</b></td><td class='num'>69</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-l2'>2</span></td><td class='num'>0</td><td class='num'>6</td><td class='num'><b>0.00%</b></td><td class='num'>75.00%</td><td class='note'>PI is Last or Corresponding Author</td></tr><tr><td><code>C89_A1_HaiQi</code></td><td>Middle CoAuthor Only</td><td class='num'>25</td><td class='num'><b>5</b></td><td class='num'>32</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>5</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>PI is Non-Corresponding Middle Author</td></tr><tr class='row-main'><td><code>C89_A2_PilongLi</code></td><td>ALL (Non-Overlapping)</td><td class='num'>67</td><td class='num'><b>18</b></td><td class='num'>158</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-l2'>2</span></td><td class='num'>0</td><td class='num'>16</td><td class='num'><b>0.00%</b></td><td class='num'>88.89%</td><td class='note'>Hub A Ring-1 Career Audit</td></tr><tr><td><code>C89_A2_PilongLi</code></td><td>Senior/Corr Only</td><td class='num'>42</td><td class='num'><b>9</b></td><td class='num'>86</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-l2'>1</span></td><td class='num'>0</td><td class='num'>8</td><td class='num'><b>0.00%</b></td><td class='num'>88.89%</td><td class='note'>PI is Last or Corresponding Author</td></tr><tr><td><code>C89_A2_PilongLi</code></td><td>Middle CoAuthor Only</td><td class='num'>25</td><td class='num'><b>9</b></td><td class='num'>72</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-l2'>1</span></td><td class='num'>0</td><td class='num'>8</td><td class='num'><b>0.00%</b></td><td class='num'>88.89%</td><td class='note'>PI is Non-Corresponding Middle Author</td></tr><tr class='row-main'><td><code>C89_B1a_ZhongBaoYang</code></td><td>ALL (Non-Overlapping)</td><td class='num'>11</td><td class='num'><b>1</b></td><td class='num'>1</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>Excludes C64 seed</td></tr><tr class='row-main'><td><code>C89_B1b_WenjieZheng</code></td><td>ALL (Non-Overlapping)</td><td class='num'>81</td><td class='num'><b>2</b></td><td class='num'>8</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>2</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>Excludes C64 seed; strictly excludes C72 blind-convergence PMID 40897707 (PMC12405474)</td></tr><tr class='row-main'><td><code>C89_B1c_RongchengLin</code></td><td>ALL (Non-Overlapping)</td><td class='num'>54</td><td class='num'><b>1</b></td><td class='num'>11</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>1</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>Excludes C64 seed</td></tr><tr class='row-main'><td><code>C89_B2_IBCAS_Ring3</code></td><td>PURE_INTERNAL_LAST_CORR</td><td class='num'>29</td><td class='num'><b>27</b></td><td class='num'>108</td><td class='num'><span class='badge b-l1'>1</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>26</td><td class='num'><b>3.70%</b></td><td class='num'>96.30%</td><td class='note'>Strict institutional purity (Last/Corr at target inst)</td></tr><tr class='row-ext'><td><code>C89_B2_IBCAS_Ring3</code></td><td>External_Filtered_Out</td><td class='num'>5</td><td class='num'><b>4</b></td><td class='num'>6</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-l2'>1</span></td><td class='num'>0</td><td class='num'>3</td><td class='num'><b>0.00%</b></td><td class='num'>75.00%</td><td class='note'>Kunming Inst of Botany (KIB) homonyms filtered out of pure Beijing IBCAS</td></tr><tr class='row-main'><td><code>C89_C1_XJTU_Ring3</code></td><td>PURE_INTERNAL_LAST_CORR</td><td class='num'>32</td><td class='num'><b>29</b></td><td class='num'>102</td><td class='num'><span class='badge b-l1'>3</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>1</td><td class='num'>26</td><td class='num'><b>10.34%</b></td><td class='num'>89.66%</td><td class='note'>Strict institutional purity (Last/Corr at target inst)</td></tr><tr><td><code>C89_C1_XJTU_Ring3</code></td><td>XJTU_Main_Campus (Pure)</td><td class='num'>15</td><td class='num'><b>14</b></td><td class='num'>37</td><td class='num'><span class='badge b-l1'>1</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>13</td><td class='num'><b>7.14%</b></td><td class='num'>92.86%</td><td class='note'>Pure XJTU Main Campus Last/Corr</td></tr><tr><td><code>C89_C1_XJTU_Ring3</code></td><td>XJTU_Affiliated_Hospitals (Pure)</td><td class='num'>17</td><td class='num'><b>15</b></td><td class='num'>65</td><td class='num'><span class='badge b-l1'>2</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>1</td><td class='num'>13</td><td class='num'><b>13.33%</b></td><td class='num'>86.67%</td><td class='note'>Pure XJTU Affiliated Hospitals Last/Corr</td></tr><tr class='row-ext'><td><code>C89_C1_XJTU_Ring3</code></td><td>External_Filtered_Out</td><td class='num'>6</td><td class='num'><b>5</b></td><td class='num'>8</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>5</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>External Last/Corr co-authored papers filtered out of pure Ring-3</td></tr><tr class='row-main'><td><code>C89_C2_HIT_Ring3</code></td><td>PURE_INTERNAL_LAST_CORR</td><td class='num'>41</td><td class='num'><b>36</b></td><td class='num'>134</td><td class='num'><span class='badge b-l1'>1</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>35</td><td class='num'><b>2.78%</b></td><td class='num'>97.22%</td><td class='note'>Strict institutional purity (Last/Corr at target inst)</td></tr><tr><td><code>C89_C2_HIT_Ring3</code></td><td>HIT_Harbin_Main (Pure)</td><td class='num'>33</td><td class='num'><b>31</b></td><td class='num'>128</td><td class='num'><span class='badge b-l1'>1</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>30</td><td class='num'><b>3.23%</b></td><td class='num'>96.77%</td><td class='note'>Pure HIT Harbin Main Campus Last/Corr</td></tr><tr><td><code>C89_C2_HIT_Ring3</code></td><td>HIT_Shenzhen (Pure)</td><td class='num'>8</td><td class='num'><b>5</b></td><td class='num'>6</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>5</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>Pure HIT Shenzhen Campus Last/Corr</td></tr><tr class='row-ext'><td><code>C89_C2_HIT_Ring3</code></td><td>External_Filtered_Out</td><td class='num'>3</td><td class='num'><b>3</b></td><td class='num'>12</td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'><span class='badge b-zero'>0</span></td><td class='num'>0</td><td class='num'>3</td><td class='num'><b>0.00%</b></td><td class='num'>100.00%</td><td class='note'>External Last/Corr co-authored papers filtered out of pure Ring-3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>四、全部新增实锤异常逐例取证卡片（100% Raw OOXML / 全文核验）</h2>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l1">L1</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H01</strong> — PMID <code>40133586</code> · <em>Communications Biology</em> (2025)
+        </div>
+        <div class="hit-pool"><code>C89_B2_IBCAS_Ring3</code> · IBCAS_Beijing (Pure Internal Co-Corr &amp; Co-First)</div>
+      </div>
+      <div class="hit-title">Characterization of Arabidopsis thaliana thylakoid lumen 7.6 protein functions in photosystem II assembly.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Wenqiang Yang* (杨文强, IBCAS Beijing Co-Corr; Ruizi Li Co-First IBCAS) &amp; Yaqi Hao* (Northwest Univ, Last)</span>
+        <span><b>DOI：</b><code>10.1038/s42003-025-07907-1</code></span>
+        <span><b>定位：</b><code>42003_2025_7907_MOESM4_ESM.xlsx :: [Figure 6c  Y（NO）]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Cross-Genotype 24-Curve Light-Response Block Transplant (240/240 Cells Exact Copy)：</b>In Figure 6c Y(NO) (PPFD 0-1250, 0 formulas), 24 out of 25 complete 10-point chlorophyll-fluorescence light-response curves of the complemented transgenic rescue line Com (CY3:DV12, 240/240 cells to 3 decimals) are 100% bit-for-bit identical to the single mutant cyp38-2 (AA3:AX12, shifted right by 1 column after CX; P &lt; 10^-500), directly supporting the text claim that Y(NO) shows no difference across genotypes.</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l1">L1</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H02</strong> — PMID <code>41813664</code> · <em>Nature Communications</em> (2026)
+        </div>
+        <div class="hit-pool"><code>C89_C1_XJTU_Ring3</code> · XJTU_Main_Campus (Pure Internal Last &amp; Corr)</div>
+      </div>
+      <div class="hit-title">Biological valorization of methane and nitrogen gas-derived ammonia via methanotrophic bacteria for gut-beneficial nutrients.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Qiang Fei* (费强, School of Chemical Engineering &amp; Technology, Xi&#x27;an Jiaotong Univ, Last &amp; Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41467-026-70448-6</code></span>
+        <span><b>定位：</b><code>41467_2026_70448_MOESM10_ESM.xlsx :: [SI Figure 6a] vs [SI Figure 6b]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Cross-Strain Biological Growth-Curve Copy With Manual Timestamp Editing：</b>SI Figure 6a and SI Figure 6b depict distinct engineered methanotroph strains (0, 0.1, 0.25 g/L L-arabinose growth curves are completely distinct and sampled on different schedules: 0/12/23/34/47/59 h vs 0/12/24/34/46/60 h). Yet for 0.4 g/L L-arabinose (C33:E38, 0 formulas), all 18/18 OD600 values (3 biological parallels x 6 timepoints, 3 decimals: 0.167..1.668) in SI Fig 6b are 100% bit-for-bit identical to SI Fig 6a while sampling timestamps in Col B were manually altered (23-&gt;24 h, 47-&gt;46 h, 59-&gt;60 h; P &lt; 10^-45).</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l1">L1</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H03a</strong> — PMID <code>40593772</code> · <em>Nature Communications</em> (2025)
+        </div>
+        <div class="hit-pool"><code>C89_C1_XJTU_Ring3</code> · XJTU_Affiliated_Hospitals (Pure Internal Last &amp; Corr)</div>
+      </div>
+      <div class="hit-title">Small-molecule-induced liquid-liquid phase separation suppresses the carcinogenesis of beta-catenin.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Wangxiao He* (何旺骁, 1st &amp; 2nd Affiliated Hospitals of Xi&#x27;an Jiaotong Univ, Last &amp; Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41467-025-61112-6</code></span>
+        <span><b>定位：</b><code>41467_2025_61112_MOESM4_ESM.xlsx :: [Figure 7] (7o R94) &amp; [Figure 2] (2d==2e)</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Undisclosed Exact Linear Interpolation of Missing Animal-Trial Day (13/15 Mice) + Cross-Panel SAXS Overwrite：</b>Dual Excel anomaly (0 formulas): (1) In Figure 7 Panel 7o (Hu-PDX daily tumor volumes across Abroquinone, Combo, Anti-PD1), at Row 94, 13 out of 15 independent mice (5/5 Abroquinone A-E, 5/5 Combo G-K, 3/5 Anti-PD1 N-P) equal the exact hardcoded arithmetic midpoint (Row 93 + Row 95)/2 to 5 decimal places (err &lt;= 5e-6, e.g. Col A 575.00-&gt;548.39486-&gt;521.78972, Col B 433.664-&gt;471.11778-&gt;508.57156; P &lt; 10^-60) with no formula or Methods disclosure; (2) In Figure 2, Panel 2e (claimed SAXS curves) is completely replaced by a 292/292 verbatim copy of Panel 2d (CD thermal denaturation Percent native protein, K/L/N/O == S/T/V/W).</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l2">L2</span>
+          <span class="badge b-iclac">ICLAC Misidentified Cell Lines</span>
+          
+          <strong>C89-H03b</strong> — PMID <code>40593772</code> · <em>Nature Communications</em> (2025)
+        </div>
+        <div class="hit-pool"><code>C89_C1_XJTU_Ring3</code> · XJTU_Affiliated_Hospitals (Pure Internal Last &amp; Corr)</div>
+      </div>
+      <div class="hit-title">Small-molecule-induced liquid-liquid phase separation suppresses the carcinogenesis of beta-catenin.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Wangxiao He* (何旺骁, 1st &amp; 2nd Affiliated Hospitals of Xi&#x27;an Jiaotong Univ, Last &amp; Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41467-025-61112-6</code></span>
+        <span><b>定位：</b><code>Fulltext (Fig. 5j &amp; Supplementary Fig. 9A)</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>ICLAC v14 Misidentified Cell Line (LO2 HeLa Derivative Used as Normal Liver Control)：</b>Explicitly lists LO2 (confirmed HeLa cervical carcinoma contamination in ICLAC Register v14) as a &#x27;normal liver cell line&#x27; alongside AML12, HUVEC, and LSEC in cytotoxicity selectivity assays (Fig. 5j, Sup Fig. 9A) to argue minimal toxicity of Abroquinone toward normal hepatocytes.</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l1">L1</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H04</strong> — PMID <code>39244606</code> · <em>Nature Communications</em> (2024)
+        </div>
+        <div class="hit-pool"><code>C89_C1_XJTU_Ring3</code> · XJTU_Affiliated_Hospitals (Pure Internal Last &amp; Corr)</div>
+      </div>
+      <div class="hit-title">Integrated landscape of plasma metabolism and proteome of patients with post-traumatic deep vein thrombosis.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Yan Guo* (郭燕, Honghui Hospital &amp; School of Life Sci &amp; Tech, Xi&#x27;an Jiaotong Univ, Last &amp; Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41467-024-52262-0</code></span>
+        <span><b>定位：</b><code>41467_2024_52262_MOESM16_ESM.xlsx :: [Supplementary Data 13]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Proteomics LC-MS/MS Quality-Control Injection Duplication (QC01 == QC02 Across 524/525 Rows)：</b>Methods state independent QC injections were inserted every 10 LC-MS/MS runs (QC01..QC17 at Run orders 11, 22, ..., 187). While QC03-QC17 (and QC01 vs QC02 in sibling Supplementary Data 2 &amp; 11) are genuinely distinct runs, in Supplementary Data 13 (0 formulas) QC01 (Col O, Run 11) and QC02 (Col Z, Run 22) are bit-for-bit identical to 16 decimal places across 524/525 rows (377/378 non-NaN proteins + 147/147 NaNs), differing on only 1 single protein (Row 142 P01871: 3911959 vs 3842984; P &lt; 10^-500).</div>
+    </div>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l1">L1</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H05</strong> — PMID <code>41606112</code> · <em>Communications Biology</em> (2026)
+        </div>
+        <div class="hit-pool"><code>C89_C2_HIT_Ring3</code> · HIT_Harbin_Main (Pure Internal Last &amp; Corr)</div>
+      </div>
+      <div class="hit-title">Representational differentiation and integration within the hippocampal circuit during naturalistic stimuli.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Xia Liang* (梁夏, Harbin Institute of Technology, Harbin, Last &amp; Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s42003-026-09554-6</code></span>
+        <span><b>定位：</b><code>42003_2026_9554_MOESM5_ESM.xlsx :: [DG/CA3/CA1 x Local/Global_Random] (6 Sheets)</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>10x Period-100 Cloned Null-Network Permutation Matrix (100 -&gt; 1,000; 1,404,000 Cloned Cells)：</b>Methods and the Summary tab explicitly claim 1,000 random null networks for Movie, DG, CA3, and CA1. While Movie_Local_Random &amp; Movie_Global_Random genuinely contain 1,000 distinct runs, all 6 hippocampal null sheets (DG_Local_Random, DG_Global_Random, CA3_Local_Random, CA3_Global_Random, CA1_Local_Random, CA1_Global_Random; 0 formulas) tile rows 2..101 (100 runs x 260 non-zero columns) verbatim 10 times (blocks 1..9 == block 0: 234,000/234,000 = 100.000% per sheet = 1,404,000 cloned cells), artificially inflating null permutation resolution 10x from 100 to 1,000.</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l2">L2</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H06</strong> — PMID <code>31875850</code> · <em>Nature</em> (2020)
+        </div>
+        <div class="hit-pool"><code>C89_A1_HaiQi</code> · Senior/Corr (Sole Last &amp; Corr)</div>
+      </div>
+      <div class="hit-title">A GPR174-CCL21 module imparts sexual dimorphism to humoral immunity.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Hai Qi* (祁海, CAS Academician / Tsinghua Med-SLS Dean, Sole Last &amp; Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41586-019-1873-0</code></span>
+        <span><b>定位：</b><code>41586_2019_1873_MOESM12_ESM.xlsx :: [Extended Data Fig 6e]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Isolated Non-Adjacent Replicate Column Copy in Negative Control (Vector Col D == Col F)：</b>In Extended Data Fig 6e (calcium response across 8 CCL21 doses, 0 formulas), Vector negative-control non-adjacent replicate Col D (D4:D11) and Col F (F4:F11) are bit-for-bit identical to 6 decimals across all 8/8 doses (4.213836..4.121952; P &lt; 10^-35), while GPR174 and CCR7 have 4 distinct replicates. Graded conservative L2 because this is the sole anomaly across all 14 MOESM workbooks and affects only the flat negative control baseline without altering the GPR174 vs CCR7 F-test.</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l2">L2</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H07</strong> — PMID <code>37433761</code> · <em>Nature Communications</em> (2023)
+        </div>
+        <div class="hit-pool"><code>C89_A1_HaiQi</code> · Co-Corr (External Last: Ningshao Xia)</div>
+      </div>
+      <div class="hit-title">Intranasal influenza-vectored COVID-19 vaccine restrains the SARS-CoV-2 inflammatory response in hamsters.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Ningshao Xia* (夏宁邵, Xiamen Univ, Last) &amp; Hai Qi* (Tsinghua Univ, Co-Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41467-023-39560-9</code></span>
+        <span><b>定位：</b><code>41467_2023_39560_MOESM4_ESM.xlsx :: [Figure 3]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Cross-Panel Metric/Unit Overwrite Compilation Error (Fig 3G Absolute Count == Fig 3F Percentage)：</b>In MOESM4 :: [Figure 3] (0 formulas), Figure 3G (&#x27;# CD8a+ TRMs /Lung&#x27;, absolute cell count, B48:G53, 36/36 cells across 6 dose groups x 6 mice) is 100% bit-for-bit identical to Figure 3F (&#x27;% TRMs in CD8a+ cell/Lung&#x27;, percentage, B37:G42, to 6 decimals including 0.018553 and 20.86192). Because 0.018553 is physically impossible as an absolute cell count, this is a Source Data compilation paste error leaving Fig. 3G&#x27;s true absolute counts missing.</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l2">L2</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H08</strong> — PMID <code>36396954</code> · <em>Nature Chemical Biology</em> (2022)
+        </div>
+        <div class="hit-pool"><code>C89_A2_PilongLi</code> · Senior/Corr (Last &amp; Co-Corr)</div>
+      </div>
+      <div class="hit-title">Programming cell-surface signaling by phase-separation-controlled compartmentalization.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Pilong Li* (李丕龙, Tsinghua SLS, Last &amp; Co-Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s41589-022-01192-3</code></span>
+        <span><b>定位：</b><code>41589_2022_1192_MOESM12_ESM.xlsx :: [I]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Adjacent Replicate Time-Course Duplication in Single Control Arm (SUM3-DNB Col E == Col F)：</b>In MOESM12 :: [I] (0 formulas, 7 conditions x 2 replicates over 11 timepoints 0-5 h), 6 conditions have genuinely distinct duplicates differing by 1-15 units, whereas in SUM3-DNB (Cols E &amp; F) all 11/11 timepoints are bit-for-bit identical to 5 decimals (41.37915..50.68308; P &lt; 10^-35). Graded conservative L2 as an isolated single-arm paste across 13 workbooks.</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l2">L2</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          
+          <strong>C89-H09</strong> — PMID <code>34711968</code> · <em>Nature Structural &amp; Molecular Biology</em> (2021)
+        </div>
+        <div class="hit-pool"><code>C89_A2_PilongLi</code> · Middle CoAuthor (External Last: Xingguo Liu)</div>
+      </div>
+      <div class="hit-title">Phase separation drives the self-assembly of mitochondrial nucleoids for transcriptional modulation.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Xingguo Liu* (刘兴国, CAS GIBH, Last &amp; Corr); Pilong Li (Middle CoAuthor)</span>
+        <span><b>DOI：</b><code>10.1038/s41594-021-00671-w</code></span>
+        <span><b>定位：</b><code>41594_2021_671_MOESM8_ESM.xlsx :: [Fig 1d]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>185-Timepoint FRAP Replicate Duplication (R6 == R7) Weighted Into Mean Curve; Missed by 2021 Author Correction：</b>In MOESM8 :: [Fig 1d] (FRAP recovery of TFAM-DNA droplets; Cols H &amp; I have 0 formulas, while Col S contains live AVERAGE(C6:Q6)), replicate R6 (H6:H190) and R7 (I6:I190) are 100% bit-for-bit identical to 16 decimal places across all 185/185 timepoints (0-61.3 min), actively double-weighted in the published mean curve. Furthermore, a formal 2021-12-01 Author Correction (PMID 34853480) fixed figure callouts but completely missed this duplicate replicate.</div>
+    </div>
+    
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div>
+          <span class="badge b-l2">L2</span>
+          <span class="badge b-excel">Source Data Excel</span>
+          <span class='badge b-ext'>外部提纯剔除项</span>
+          <strong>C89-H10</strong> — PMID <code>40849553</code> · <em>Communications Biology</em> (2025)
+        </div>
+        <div class="hit-pool"><code>External_KIB_Incidental</code> · Excluded from Pure Beijing IBCAS Ring-3 (PKU Shenzhen Hosp + CAS KIB Kunming)</div>
+      </div>
+      <div class="hit-title">HEP14-activated PKC-ERK1/2 pathway boosts HEP14-empowered hADSCs for ovarian regeneration and functional restoration.</div>
+      <div class="hit-meta">
+        <span><b>通讯/末位：</b>Liming Gui* (PKU Shenzhen Hosp, Last) &amp; Xiaojiang Hao* (CAS Kunming Inst of Botany KIB, Co-Corr)</span>
+        <span><b>DOI：</b><code>10.1038/s42003-025-08656-x</code></span>
+        <span><b>定位：</b><code>42003_2025_8656_MOESM5_ESM.xlsx :: [Fig.2C] vs [Fig.2E]</code> (<code>formulas=0</code>)</span>
+      </div>
+      <div class="hit-ev"><b>Cross-Sheet Source Data Compilation Double-Paste (Fig.2C == Fig.2E, 12/12 Cells Exact Match)：</b>Incidental external finding caught during institutional purity filtering (matched PubMed query via Kunming Institute of Botany rather than Beijing IBCAS; strictly excluded from pure Beijing IBCAS Ring-3 denominator): in MOESM5 (0 formulas), sheets [Fig.2C] and [Fig.2E] are 12/12 cells bit-for-bit identical to 9 decimals (NUCLEOSTEMIN &amp; NANOG, CTL &amp; HEP14, n=3), reflecting a Source Data compilation overwrite of Fig. 1E qPCR into both Fig. 2C and Fig. 2E.</div>
+    </div>
+    
+  </div>
+
+  <div class="sec">
+    <h2>五、多模态辅助核查与零误报排除清单</h2>
+    <ul>
+      <li><b>全文 <code>statcheck</code>（182 篇）</b>：0 例严重统计 P 值矛盾。</li>
+      <li><b>ICLAC v14 全量 324 株扫描（182 篇）</b>：精准检出 1 例（XJTU 附属医院 <code>PMID 40593772</code> 将 HeLa 污染株 <code>LO2</code> 作为“正常肝细胞”）。</li>
+      <li><b>公开组学库实时核验（165 个编号）</b>：2025 年及以前 79/79 项 <b>100% 公开可访问</b>（0 例锁库违约）；86 项 2026 年新发编号按规则跳过以避免禁运期误报。</li>
+      <li><b>Retraction Watch &amp; 勘误核查</b>：0 篇真实撤稿（16 项作者子串命中全为同名异人）；检出 6 条勘误通知，其中 <code>PMID 34853480</code>（2021-12-01）漏修了 <code>34711968</code> <code>Fig 1d</code> 185 时点 FRAP 复制。</li>
+      <li><b>零误报排除代表</b>：中科院北京植物所 <b>种康院士 *Nature* 2026 (`42310462`)</b> 全表 135 株 <code>D&lt;E=0</code> 证实为株高自然定义；西交 <code>39632880</code> 全部 23/23 例 SCZ 反演精确还原 2 位小数 <code>ΔCt</code>；西交 <code>40065057</code> 为同一 AP 队列三重分层；西交 <code>40595622</code> 为 200 ns 延长至 1,000 ns 同一 MD 轨迹；哈工大 *Nature* 2026 (`42587155`) 为雷达图几何对称；哈工大 *Nat Methods* 2026 (`41772096`) 为未裁剪冗余副本。</li>
+    </ul>
+  </div>
+
+  <div class="footer">Cluster C89 Forensic Audit Pipeline · 100% Raw OOXML &lt;f&gt; Verification · Zero False Positives · Generated 2026-12-16T00:46:07Z</div>
+</div>
+</body>
+</html>

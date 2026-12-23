@@ -1,0 +1,101 @@
+{
+  "seed": 20261208,
+  "waves": {
+    "wave3_all12": {
+      "stream": "Wave3_NaturePortfolio_SourceData",
+      "pool_n": 12,
+      "sampled_n": 12,
+      "verified_n": 12,
+      "pending_n": 0,
+      "red_n": 11,
+      "orange_n": 1,
+      "fp_n": 0,
+      "red_rate_pct": 91.7,
+      "red_wilson_95": [
+        64.6,
+        98.5
+      ],
+      "reproducible_red_plus_orange_n": 12,
+      "reproducible_rate_pct": 100.0,
+      "reproducible_wilson_95": [
+        75.8,
+        100.0
+      ],
+      "fp_rate_pct": 0.0,
+      "fp_wilson_95": [
+        0.0,
+        24.2
+      ],
+      "fp_root_causes": {}
+    },
+    "m13_sample30": {
+      "stream": "method_M13_regression_closure",
+      "pool_n": 127,
+      "sampled_n": 30,
+      "verified_n": 30,
+      "pending_n": 0,
+      "red_n": 12,
+      "orange_n": 10,
+      "fp_n": 8,
+      "red_rate_pct": 40.0,
+      "red_wilson_95": [
+        24.6,
+        57.7
+      ],
+      "reproducible_red_plus_orange_n": 22,
+      "reproducible_rate_pct": 73.3,
+      "reproducible_wilson_95": [
+        55.6,
+        85.8
+      ],
+      "fp_rate_pct": 26.7,
+      "fp_wilson_95": [
+        14.2,
+        44.4
+      ],
+      "fp_root_causes": {
+        "z_labeled_as_Wald": 4,
+        "Wald_chi2_labeled_as_Z": 1,
+        "profile_likelihood_CI_vs_Wald_CI": 1,
+        "linear_beta_parsed_as_OR": 1,
+        "parser_column_shift_beta_as_OR": 1
+      }
+    },
+    "m2_sample30": {
+      "stream": "method_M2_aimed_f1_youden_audit",
+      "pool_n": 102,
+      "sampled_n": 30,
+      "verified_n": 28,
+      "pending_n": 2,
+      "red_n": 17,
+      "orange_n": 8,
+      "fp_n": 3,
+      "red_rate_pct": 60.7,
+      "red_wilson_95": [
+        42.4,
+        76.4
+      ],
+      "reproducible_red_plus_orange_n": 25,
+      "reproducible_rate_pct": 89.3,
+      "reproducible_wilson_95": [
+        72.8,
+        96.3
+      ],
+      "fp_rate_pct": 10.7,
+      "fp_wilson_95": [
+        3.7,
+        27.2
+      ],
+      "fp_root_causes": {
+        "p_values_parsed_as_metrics": 1,
+        "cited_literature": 1,
+        "ablation_duplicate_config": 1
+      }
+    }
+  },
+  "recommendations": {
+    "Wave3_NaturePortfolio_SourceData": "DO NOT PURGE — RESTORE ALL 5 ADV-1 FALSE-REJECTED PAPERS! 12/12 (100.0%) reproduce verbatim against actual signature_summary claims in raw Excel workbooks (11/12 🔴 PRIORITY, 1/12 🟠 QUALIFIED). ADV-1 failed solely because master CSV had blank evidence_brief and ADV-1 only tested exact_block_copy.",
+    "method_M13_regression_closure": "TARGETED QUARANTINE & RE-ADJUDICATION REQUIRED (especially C2_Wald_B_SE where 5/9 = 55.6% are z-vs-Wald-chi2 label FPs, and C3 negative-OR/linear-beta checks). Overall FP=8/30 (26.7%, 95% CI 14.2%-44.4%), reproducible=22/30 (73.3%), hard 🔴=12/30 (40.0%).",
+    "method_M2_aimed_f1_youden_audit": "SELECTIVE RE-ADJUDICATION RECOMMENDED (strip cited literature, P-value tables, ablation duplicate configs, and F1=HM(Sens,Spec) formula-misuse cases). Overall FP=3/28 (10.7%, 95% CI 3.7%-27.2%), reproducible=25/28 (89.3%), hard 🔴=17/28 (60.7%)."
+  }
+}

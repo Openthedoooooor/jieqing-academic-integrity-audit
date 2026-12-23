@@ -1,0 +1,541 @@
+{
+  "wave": "M2_aimed_f1_youden_tier2_qa",
+  "qa_gate": "Tier-2 Adversarial 0.0% FP Pass (Cited-Lit, Multi-Class, AUC-Required Collision, Live PubMed Check)",
+  "doi_overlap": 0,
+  "pmcid_overlap": 0,
+  "pmid_overlap": 0,
+  "quarantine_overlap": 0,
+  "live_pubmed_qa": {
+    "checked_l1_pmids": 116,
+    "total_l1_pmids": 116,
+    "retracted_purged": [],
+    "expression_of_concern": [],
+    "erratum_noted": [
+      "PMC12116352"
+    ]
+  },
+  "tier2_purged_events": {
+    "CN_REJECT_T2_CITED_LITERATURE": 29,
+    "CN_REJECT_T2_MULTICLASS_PAPER": 57,
+    "CN_REJECT_T2_MULTICLASS_TABLE": 147,
+    "USEU_REJECT_T2_CITED_LITERATURE": 4,
+    "USEU_REJECT_T2_MULTICLASS_PAPER": 48,
+    "USEU_REJECT_T2_MULTICLASS_TABLE": 15
+  },
+  "tier2_downgraded_events": {
+    "CN_COLLISION_L1_TO_L2_NO_AUC": 34,
+    "USEU_COLLISION_L1_TO_L2_NO_AUC": 8
+  },
+  "arms": {
+    "CN": {
+      "total_scanned": 2106,
+      "perf_table_papers": 1378,
+      "checked_rows": 19575,
+      "clean_papers": 1136,
+      "l1_papers": 102,
+      "l2_papers": 140,
+      "l1_rate_pct": 7.4,
+      "l1_l2_rate_pct": 17.56
+    },
+    "USEU": {
+      "total_scanned": 768,
+      "perf_table_papers": 307,
+      "checked_rows": 5448,
+      "clean_papers": 280,
+      "l1_papers": 14,
+      "l2_papers": 13,
+      "l1_rate_pct": 4.56,
+      "l1_l2_rate_pct": 8.79
+    }
+  },
+  "fisher_exact_cn_vs_useu": {
+    "L1_only": {
+      "odds_ratio": 1.673,
+      "p_value": 0.08106
+    },
+    "L1_plus_L2": {
+      "odds_ratio": 2.209,
+      "p_value": 9.5e-05
+    }
+  },
+  "by_detector": {
+    "accuracy_outside_sens_spec": {
+      "CN_L1": 57,
+      "CN_L2": 49,
+      "CN_L1_rate": 4.14,
+      "USEU_L1": 5,
+      "USEU_L2": 3,
+      "USEU_L1_rate": 1.63
+    },
+    "f1_exceeds_harmonic_bound": {
+      "CN_L1": 29,
+      "CN_L2": 40,
+      "CN_L1_rate": 2.1,
+      "USEU_L1": 4,
+      "USEU_L2": 9,
+      "USEU_L1_rate": 1.3
+    },
+    "youden_mismatch": {
+      "CN_L1": 4,
+      "CN_L2": 1,
+      "CN_L1_rate": 0.29,
+      "USEU_L1": 1,
+      "USEU_L2": 0,
+      "USEU_L1_rate": 0.33
+    },
+    "tp_fp_tn_fn_rate_mismatch": {
+      "CN_L1": 2,
+      "CN_L2": 2,
+      "CN_L1_rate": 0.15,
+      "USEU_L1": 3,
+      "USEU_L2": 0,
+      "USEU_L1_rate": 0.98
+    },
+    "repeated_stat_collision": {
+      "CN_L1": 13,
+      "CN_L2": 107,
+      "CN_L1_rate": 0.94,
+      "USEU_L1": 4,
+      "USEU_L2": 5,
+      "USEU_L1_rate": 1.3
+    }
+  },
+  "year_breakdown": [
+    {
+      "group_type": "arm_year",
+      "group_value": "CN_2021",
+      "total_scanned": 138,
+      "perf_table_papers": 79,
+      "checked_rows": 958,
+      "clean_papers": 68,
+      "l1_papers": 6,
+      "l2_papers": 5,
+      "l1_rate_pct": 7.59,
+      "l1_l2_rate_pct": 13.92
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "CN_2022",
+      "total_scanned": 192,
+      "perf_table_papers": 116,
+      "checked_rows": 1997,
+      "clean_papers": 98,
+      "l1_papers": 7,
+      "l2_papers": 11,
+      "l1_rate_pct": 6.03,
+      "l1_l2_rate_pct": 15.52
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "CN_2023",
+      "total_scanned": 219,
+      "perf_table_papers": 141,
+      "checked_rows": 1541,
+      "clean_papers": 114,
+      "l1_papers": 15,
+      "l2_papers": 12,
+      "l1_rate_pct": 10.64,
+      "l1_l2_rate_pct": 19.15
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "CN_2024",
+      "total_scanned": 341,
+      "perf_table_papers": 229,
+      "checked_rows": 3100,
+      "clean_papers": 193,
+      "l1_papers": 17,
+      "l2_papers": 19,
+      "l1_rate_pct": 7.42,
+      "l1_l2_rate_pct": 15.72
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "CN_2025",
+      "total_scanned": 647,
+      "perf_table_papers": 435,
+      "checked_rows": 6525,
+      "clean_papers": 351,
+      "l1_papers": 38,
+      "l2_papers": 46,
+      "l1_rate_pct": 8.74,
+      "l1_l2_rate_pct": 19.31
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "CN_2026",
+      "total_scanned": 569,
+      "perf_table_papers": 378,
+      "checked_rows": 5454,
+      "clean_papers": 312,
+      "l1_papers": 19,
+      "l2_papers": 47,
+      "l1_rate_pct": 5.03,
+      "l1_l2_rate_pct": 17.46
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "USEU_2021",
+      "total_scanned": 55,
+      "perf_table_papers": 28,
+      "checked_rows": 354,
+      "clean_papers": 26,
+      "l1_papers": 1,
+      "l2_papers": 1,
+      "l1_rate_pct": 3.57,
+      "l1_l2_rate_pct": 7.14
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "USEU_2022",
+      "total_scanned": 66,
+      "perf_table_papers": 27,
+      "checked_rows": 361,
+      "clean_papers": 26,
+      "l1_papers": 0,
+      "l2_papers": 1,
+      "l1_rate_pct": 0.0,
+      "l1_l2_rate_pct": 3.7
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "USEU_2023",
+      "total_scanned": 76,
+      "perf_table_papers": 28,
+      "checked_rows": 459,
+      "clean_papers": 25,
+      "l1_papers": 2,
+      "l2_papers": 1,
+      "l1_rate_pct": 7.14,
+      "l1_l2_rate_pct": 10.71
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "USEU_2024",
+      "total_scanned": 130,
+      "perf_table_papers": 41,
+      "checked_rows": 791,
+      "clean_papers": 39,
+      "l1_papers": 1,
+      "l2_papers": 1,
+      "l1_rate_pct": 2.44,
+      "l1_l2_rate_pct": 4.88
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "USEU_2025",
+      "total_scanned": 221,
+      "perf_table_papers": 96,
+      "checked_rows": 1865,
+      "clean_papers": 89,
+      "l1_papers": 2,
+      "l2_papers": 5,
+      "l1_rate_pct": 2.08,
+      "l1_l2_rate_pct": 7.29
+    },
+    {
+      "group_type": "arm_year",
+      "group_value": "USEU_2026",
+      "total_scanned": 220,
+      "perf_table_papers": 87,
+      "checked_rows": 1618,
+      "clean_papers": 75,
+      "l1_papers": 8,
+      "l2_papers": 4,
+      "l1_rate_pct": 9.2,
+      "l1_l2_rate_pct": 13.79
+    }
+  ],
+  "institution_type_breakdown": [
+    {
+      "group_type": "arm_inst_type",
+      "group_value": "CN_Hospital/Medical Center",
+      "total_scanned": 1827,
+      "perf_table_papers": 1186,
+      "checked_rows": 16027,
+      "clean_papers": 990,
+      "l1_papers": 86,
+      "l2_papers": 110,
+      "l1_rate_pct": 7.25,
+      "l1_l2_rate_pct": 16.53
+    },
+    {
+      "group_type": "arm_inst_type",
+      "group_value": "CN_Other",
+      "total_scanned": 24,
+      "perf_table_papers": 13,
+      "checked_rows": 171,
+      "clean_papers": 11,
+      "l1_papers": 1,
+      "l2_papers": 1,
+      "l1_rate_pct": 7.69,
+      "l1_l2_rate_pct": 15.38
+    },
+    {
+      "group_type": "arm_inst_type",
+      "group_value": "CN_University/Research Inst",
+      "total_scanned": 255,
+      "perf_table_papers": 179,
+      "checked_rows": 3377,
+      "clean_papers": 135,
+      "l1_papers": 15,
+      "l2_papers": 29,
+      "l1_rate_pct": 8.38,
+      "l1_l2_rate_pct": 24.58
+    },
+    {
+      "group_type": "arm_inst_type",
+      "group_value": "USEU_Hospital/Medical Center",
+      "total_scanned": 202,
+      "perf_table_papers": 65,
+      "checked_rows": 1090,
+      "clean_papers": 61,
+      "l1_papers": 2,
+      "l2_papers": 2,
+      "l1_rate_pct": 3.08,
+      "l1_l2_rate_pct": 6.15
+    },
+    {
+      "group_type": "arm_inst_type",
+      "group_value": "USEU_Other",
+      "total_scanned": 171,
+      "perf_table_papers": 51,
+      "checked_rows": 668,
+      "clean_papers": 49,
+      "l1_papers": 0,
+      "l2_papers": 2,
+      "l1_rate_pct": 0.0,
+      "l1_l2_rate_pct": 3.92
+    },
+    {
+      "group_type": "arm_inst_type",
+      "group_value": "USEU_University/Research Inst",
+      "total_scanned": 395,
+      "perf_table_papers": 191,
+      "checked_rows": 3690,
+      "clean_papers": 170,
+      "l1_papers": 12,
+      "l2_papers": 9,
+      "l1_rate_pct": 6.28,
+      "l1_l2_rate_pct": 10.99
+    }
+  ],
+  "top_journals_breakdown": [
+    {
+      "group_type": "journal",
+      "group_value": "CN_Frontiers in Oncology",
+      "total_scanned": 292,
+      "perf_table_papers": 198,
+      "checked_rows": 3063,
+      "clean_papers": 159,
+      "l1_papers": 14,
+      "l2_papers": 25,
+      "l1_rate_pct": 7.07,
+      "l1_l2_rate_pct": 19.7
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_BMC Medical Imaging",
+      "total_scanned": 99,
+      "perf_table_papers": 73,
+      "checked_rows": 1097,
+      "clean_papers": 56,
+      "l1_papers": 9,
+      "l2_papers": 8,
+      "l1_rate_pct": 12.33,
+      "l1_l2_rate_pct": 23.29
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Frontiers in Medicine",
+      "total_scanned": 112,
+      "perf_table_papers": 77,
+      "checked_rows": 1120,
+      "clean_papers": 65,
+      "l1_papers": 5,
+      "l2_papers": 7,
+      "l1_rate_pct": 6.49,
+      "l1_l2_rate_pct": 15.58
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_BMC Cancer",
+      "total_scanned": 46,
+      "perf_table_papers": 34,
+      "checked_rows": 477,
+      "clean_papers": 27,
+      "l1_papers": 3,
+      "l2_papers": 4,
+      "l1_rate_pct": 8.82,
+      "l1_l2_rate_pct": 20.59
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Frontiers in Endocrinology",
+      "total_scanned": 46,
+      "perf_table_papers": 32,
+      "checked_rows": 373,
+      "clean_papers": 24,
+      "l1_papers": 3,
+      "l2_papers": 5,
+      "l1_rate_pct": 9.38,
+      "l1_l2_rate_pct": 25.0
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Scientific Reports",
+      "total_scanned": 91,
+      "perf_table_papers": 58,
+      "checked_rows": 717,
+      "clean_papers": 46,
+      "l1_papers": 3,
+      "l2_papers": 9,
+      "l1_rate_pct": 5.17,
+      "l1_l2_rate_pct": 20.69
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Journal of Thoracic Disease",
+      "total_scanned": 31,
+      "perf_table_papers": 22,
+      "checked_rows": 223,
+      "clean_papers": 19,
+      "l1_papers": 2,
+      "l2_papers": 1,
+      "l1_rate_pct": 9.09,
+      "l1_l2_rate_pct": 13.64
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Quantitative Imaging in Medicine and Surgery",
+      "total_scanned": 58,
+      "perf_table_papers": 42,
+      "checked_rows": 697,
+      "clean_papers": 37,
+      "l1_papers": 2,
+      "l2_papers": 3,
+      "l1_rate_pct": 4.76,
+      "l1_l2_rate_pct": 11.9
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Translational Cancer Research",
+      "total_scanned": 24,
+      "perf_table_papers": 16,
+      "checked_rows": 219,
+      "clean_papers": 14,
+      "l1_papers": 2,
+      "l2_papers": 0,
+      "l1_rate_pct": 12.5,
+      "l1_l2_rate_pct": 12.5
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_BMC Medical Informatics and Decision Making",
+      "total_scanned": 23,
+      "perf_table_papers": 18,
+      "checked_rows": 461,
+      "clean_papers": 15,
+      "l1_papers": 1,
+      "l2_papers": 2,
+      "l1_rate_pct": 5.56,
+      "l1_l2_rate_pct": 16.67
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Cancer Imaging",
+      "total_scanned": 34,
+      "perf_table_papers": 20,
+      "checked_rows": 210,
+      "clean_papers": 19,
+      "l1_papers": 1,
+      "l2_papers": 0,
+      "l1_rate_pct": 5.0,
+      "l1_l2_rate_pct": 5.0
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Frontiers in Cardiovascular Medicine",
+      "total_scanned": 19,
+      "perf_table_papers": 15,
+      "checked_rows": 188,
+      "clean_papers": 13,
+      "l1_papers": 1,
+      "l2_papers": 1,
+      "l1_rate_pct": 6.67,
+      "l1_l2_rate_pct": 13.33
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Gland Surgery",
+      "total_scanned": 18,
+      "perf_table_papers": 16,
+      "checked_rows": 233,
+      "clean_papers": 14,
+      "l1_papers": 1,
+      "l2_papers": 1,
+      "l1_rate_pct": 6.25,
+      "l1_l2_rate_pct": 12.5
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Medicine",
+      "total_scanned": 30,
+      "perf_table_papers": 24,
+      "checked_rows": 226,
+      "clean_papers": 22,
+      "l1_papers": 1,
+      "l2_papers": 1,
+      "l1_rate_pct": 4.17,
+      "l1_l2_rate_pct": 8.33
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Diagnostics",
+      "total_scanned": 19,
+      "perf_table_papers": 15,
+      "checked_rows": 153,
+      "clean_papers": 15,
+      "l1_papers": 0,
+      "l2_papers": 0,
+      "l1_rate_pct": 0.0,
+      "l1_l2_rate_pct": 0.0
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Frontiers in Neurology",
+      "total_scanned": 45,
+      "perf_table_papers": 27,
+      "checked_rows": 367,
+      "clean_papers": 26,
+      "l1_papers": 0,
+      "l2_papers": 1,
+      "l1_rate_pct": 0.0,
+      "l1_l2_rate_pct": 3.7
+    },
+    {
+      "group_type": "journal",
+      "group_value": "CN_Insights into Imaging",
+      "total_scanned": 28,
+      "perf_table_papers": 19,
+      "checked_rows": 321,
+      "clean_papers": 19,
+      "l1_papers": 0,
+      "l2_papers": 0,
+      "l1_rate_pct": 0.0,
+      "l1_l2_rate_pct": 0.0
+    },
+    {
+      "group_type": "journal",
+      "group_value": "USEU_Scientific Reports",
+      "total_scanned": 55,
+      "perf_table_papers": 29,
+      "checked_rows": 693,
+      "clean_papers": 26,
+      "l1_papers": 0,
+      "l2_papers": 3,
+      "l1_rate_pct": 0.0,
+      "l1_l2_rate_pct": 10.34
+    }
+  ]
+}

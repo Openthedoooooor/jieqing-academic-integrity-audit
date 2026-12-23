@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C77 专项多模态法证审计报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; color: #1e293b; background: #f8fafc; margin: 0; padding: 28px; }
+  .container { max-width: 1220px; margin: 0 auto; background: #fff; padding: 36px 42px; border-radius: 14px; box-shadow: 0 6px 24px rgba(15,23,42,.08); }
+  h1 { font-size: 26px; color: #0f172a; margin-top: 0; border-bottom: 3px solid #2563eb; padding-bottom: 12px; }
+  h2 { font-size: 20px; color: #0f172a; margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h3 { font-size: 16px; color: #0f172a; margin: 8px 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0 28px; }
+  .kpi { background: #f1f5f9; border-radius: 10px; padding: 14px 16px; border-top: 4px solid #3b82f6; }
+  .kpi.red { border-top-color: #dc2626; background: #fef2f2; }
+  .kpi.amber { border-top-color: #d97706; background: #fffbeb; }
+  .kpi.green { border-top-color: #16a34a; background: #f0fdf4; }
+  .kpi .val { font-size: 24px; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 12px; color: #475569; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f8fafc; }
+  tr.total-row { background: #dbeafe !important; font-weight: 700; }
+  .l1-cell { color: #b91c1c; font-weight: 700; }
+  .l2-cell { color: #b45309; font-weight: 700; }
+  .hit-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 16px 0; background: #fff; }
+  .l1-card { border-left: 6px solid #dc2626; background: #fffafa; }
+  .l2-card { border-left: 6px solid #d97706; background: #fffdf5; }
+  .hit-header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; }
+  .badge-l1 { background: #dc2626; }
+  .badge-l2 { background: #d97706; }
+  .hit-meta { font-size: 12px; color: #475569; }
+  .note { font-size: 13px; color: #334155; background: #f1f5f9; padding: 8px 12px; border-radius: 6px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin: 16px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C77 专项多模态法证审计报告</h1>
+  <p><strong>范围：</strong>华西二院 贺雪莲 / Q. Richard Lu（Hub A）· 南开 孔德领/王恺 &amp; 上海儿中心 殷猛 独立组合（Hub B，严格排除赵强/李宗金）· 华西第二医院 22 位独立 PI Ring-3 基线（Hub C）<br>
+  <strong>生成时间：</strong>2026-12-15T21:14:43Z &nbsp;|&nbsp; <strong>零重叠断言（vs C1–C76）：</strong><code>doi_overlap = 0, pmid_overlap = 0, pmcid_overlap = 0</code>（索引 51,650 历史 DOI）</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">400</div><div class="lbl">消歧保留论文（零重叠）</div></div>
+    <div class="kpi"><div class="val">46 篇 / 186 表</div><div class="lbl">未撤稿开放 Excel 审计</div></div>
+    <div class="kpi red"><div class="val">3 L1 + 3 L2</div><div class="lbl">新增实锤（全部未撤稿）</div></div>
+    <div class="kpi green"><div class="val">42/46 (91.3%)</div><div class="lbl">Excel 总体 CLEAN 率</div></div>
+    <div class="kpi green"><div class="val">99/99 (100%)</div><div class="lbl">GEO/PRJNA 实时公开率</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>核心边界结论（零假阳性 · 反“连坐”）：</strong><br>
+    1. <strong>南开 孔德领/王恺 &amp; 上海儿中心 殷猛（Hub B，排除赵强/李宗金）</strong>：<code>7/7 (100%)</code> Excel 论文清白，赵强 <code>81925021</code> <code>PMC8302626</code> 源数据造假未扩散至 Ring-2 独立 Excel 作品集；但孔德领参与的 2 篇早期/合作纳米论文存在未披露 <code>ICLAC Table 1</code> HeLa 细胞系（<code>SMMC-7721</code>, <code>L02</code>，定级 <code>L2</code>）。<br>
+    2. <strong>华西第二医院独立 Ring-3 基线（Hub C，22 位独立 PI）</strong>：<code>23/24 (95.8%)</code> Excel 论文与 <code>21/22 (95.5%)</code> 独立 PI 完全清白；同时独立捕获 <strong>许文明团队 2024 <em>Nature Communications</em> (<code>PMC11443074</code>) 重磅 <code>L1</code> 造假</strong>（5 张 IF/FISH 共定位图 <code>455/624 = 72.9%</code> 恒定平移克隆 + <code>Fig 7h</code> 四基因型共享 12 位有效数字 FRAP 分母 <code>510.258322473</code> 及 <code>16/31</code> 逐比特复制）。<br>
+    3. <strong>贺雪莲 / Q. Richard Lu（Hub A）</strong>：贺雪莲个人非 C44 论文 <code>1/1</code> Excel &amp; <code>15/15</code> 全文 XML 清白；Q. Richard Lu 非 C44 合作组合虽 <code>11/14 (78.6%)</code> 清白，但新增 <strong>2 篇 <code>L1</code></strong>（FMMU 2021 <em>Nat Commun</em> <code>PMC8385008</code> 三重硬编码造假；英国 Buckingham 2021 <em>Front Endocrinol</em> <code>PMC8503278</code> 四重造假复现 <code>p&lt;0.001</code>）与 <strong>1 篇 <code>L2</code></strong>（CCHMC 2020 <em>Nat Commun</em> <code>PMC7431862</code>）。
+  </div>
+
+  <h2>一、分中心审计统计与诚实 CLEAN 分母</h2>
+  <table>
+    <thead>
+      <tr><th>子中心</th><th>消歧论文</th><th>OA</th><th>RW</th><th>勘误</th><th>Excel论文(文件)</th><th>Excel CLEAN</th><th>XML审计</th><th>XML CLEAN</th><th>总体 CLEAN</th><th>L1</th><th>L2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Hub A1: 华西二院 贺雪莲 (Xuelian He, 不含C44种子)</td><td>17</td><td>16</td><td>0</td><td>1</td><td>1 (1)</td><td><strong>1/1 (100.0%)</strong></td><td>15</td><td>15/15 (100.0%)</td><td>15/15 (100.0%)</td><td class='l1-cell'>0</td><td class='l2-cell'>0</td></tr><tr><td>Hub A2: Q. Richard Lu 外部及非C44合作组合</td><td>87</td><td>74</td><td>2</td><td>4</td><td>14 (45)</td><td><strong>11/14 (78.6%)</strong></td><td>50</td><td>50/50 (100.0%)</td><td>48/51 (94.1%)</td><td class='l1-cell'>2</td><td class='l2-cell'>1</td></tr><tr><td>Hub B1: 南开大学 孔德领/王恺 (严格排除赵强/李宗金)</td><td>186</td><td>56</td><td>1</td><td>8</td><td>7 (22)</td><td><strong>7/7 (100.0%)</strong></td><td>55</td><td>53/55 (96.4%)</td><td>55/57 (96.5%)</td><td class='l1-cell'>0</td><td class='l2-cell'>2</td></tr><tr><td>Hub B2: 上海儿中心 殷猛 (严格排除赵强/李宗金)</td><td>39</td><td>15</td><td>0</td><td>2</td><td>0 (0)</td><td><strong>0/0 (N/A)</strong></td><td>15</td><td>15/15 (100.0%)</td><td>15/15 (100.0%)</td><td class='l1-cell'>0</td><td class='l2-cell'>0</td></tr><tr><td>Hub C: 华西第二医院独立Ring-3基线 (22位独立PI)</td><td>71</td><td>66</td><td>0</td><td>1</td><td>24 (118)</td><td><strong>23/24 (95.8%)</strong></td><td>54</td><td>54/54 (100.0%)</td><td>54/55 (98.2%)</td><td class='l1-cell'>1</td><td class='l2-cell'>0</td></tr><tr class="total-row"><td>C77 总计 (严格零重叠 C1-C76)</td><td>400</td><td>227</td><td>3</td><td>16</td><td>46 (186)</td><td><strong>42/46 (91.3%)</strong></td><td>189</td><td>187/189 (98.9%)</td><td>187/193 (96.9%)</td><td class='l1-cell'>3</td><td class='l2-cell'>3</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、华西第二医院（WCH2）2018–2026 宏观撤稿与 RW 遥测</h2>
+  <p>PubMed 2018–2026 总文献 <strong>8,549</strong> 篇（OA 5,412 篇）：<code>Retracted Publication</code> <strong>25</strong> 篇（0.29%）、<code>Published Erratum</code> <strong>97</strong> 篇（1.13%）、<code>EoC</code> <strong>1</strong> 篇。Retraction Watch SQLite 全历史 WCH2 记录共 <strong>38</strong> 条（36 撤稿 + 2 EoC），其中 <strong>8/38 (21.1%)</strong> 涉及母得志（Dezhi Mu / Dezhu Mu），<strong>0</strong> 条涉及贺雪莲；主因涵盖数据疑点 (13)、图像重复 (10)、论文工厂 (7)、同行评议受损 (8)。</p>
+
+  <h2>三、新增实锤问题逐篇法证证据链（3 L1 + 3 L2）</h2>
+  
+    <div class="hit-card l1-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C77-H01 · L1</span>
+        <span class="hit-meta">Nature Communications (2021) | PMID 34429415 | PMC8385008 | DOI: 10.1038/s41467-021-25353-5</span>
+      </div>
+      <h3>Ten-eleven translocation 1 mediated-DNA hydroxymethylation is required for myelination and remyelination in the mouse brain.</h3>
+      <p><strong>子中心：</strong><code>HubA2_QRichardLu_Other</code> &nbsp;|&nbsp; <strong>状态：</strong>UNRETRACTED (0 Errata, 0 RW)</p>
+      <p><strong>精确归属：</strong>一作 Ming Zhang；通讯 Q. Richard Lu (CCHMC); Xianghui Zhao (AFMU/FMMU); Shengxi Wu (AFMU/FMMU)；基金 NSFC 82071271, 31571050 (X.Z.); NSFC 81730035 (S.W.); CCHMC Foundation (Q.R.L.)</p>
+      <p><strong>证据载体：</strong><code>41467_2021_25353_MOESM7_ESM.xlsx (lastModifiedBy=&#x27;xianghui&#x27;)</code> → <code>Figure 2!B30:M30 vs Supplementary figure 3!B10:M10; Figure 2!B6:I6 vs Supplementary figure 8!B33:I33 &amp; B39:I39; Supplementary figure 5!V5:V17 vs W5:W17</code></p>
+      <p><strong>定量法证证明：</strong>1) Fig 2j (# myelinated axons/mm^2 x10^3, t=11.0501 matches published t=11.050) vs SFig 3d (# Olig2+ cells/mm^2): 6/6 cKO values (H30:M30) == 6/6 Olig1Cre+/- values (H10:M10) to 10 sig figs (incl. internal dup 487.9924953 twice), AND 6/6 Ctrl values (B30:G30) - WT (B10:G10) == exact [+500,+500,+300,+400,+300,+300] preserving all 7-decimal tails (p &lt; 1e-84). 2) Fig 2c (% TET1+/Sox10+, B6:I6, t=17.089 matches published 17.091) -&gt; SFig 8e (% PDGFRa+/GFP+, B33:I33) -&gt; SFig 8f (% CC1+/GFP+, B39:I39): ALL 8/8 decimal tails (.227,.21,.25,.42,.2,.9,.68,.5) preserved verbatim across 3 different figures via integer shifts ([-47,-73,-60,-50,+30,+30,+30,+10] &amp; [-30,-40,-30,-40,+50,+50,+50,+30]). 3) SFig 5b: two cKO mice (Col V vs Col W) are 13/13 identical across all 65-120 dB startle intensities. All hardcoded (&lt;f&gt;=None).</p>
+      <p class="note"><strong>归因与边界说明：</strong>Strictly excludes Xuelian He (not an author). Workbook modified by co-corr Xianghui Zhao (&#x27;xianghui&#x27;, AFMU); Q. Richard Lu is co-corresponding author.</p>
+    </div>
+    <div class="hit-card l1-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C77-H02 · L1</span>
+        <span class="hit-meta">Nature Communications (2024) | PMID 39349455 | PMC11443074 | DOI: 10.1038/s41467-024-52705-8</span>
+      </div>
+      <h3>CEP112 coordinates translational regulation of essential fertility genes during spermiogenesis through phase separation in humans and mice.</h3>
+      <p><strong>子中心：</strong><code>HubC_WCH2_Ring3</code> &nbsp;|&nbsp; <strong>状态：</strong>UNRETRACTED (0 Errata, 0 RW)</p>
+      <p><strong>精确归属：</strong>一作 Xueguang Zhang (张雪广)；通讯 Wenming Xu (许文明, xuwenming@scu.edu.cn, West China Second Univ Hosp SCU); Yueqiu Tan (CSU)；基金 NSFC 82371624 (Wenming Xu)</p>
+      <p><strong>证据载体：</strong><code>41467_2024_52705_MOESM11_ESM.xlsx (creator=&#x27;zxg&#x27;, lastModifiedBy=&#x27;zxg&#x27;)</code> → <code>Figure 5 !Y4:AT29 &amp; Figure S8!A4:M29 (5 IF/FISH panels); Figure 7!M5:X35 (FRAP WT/M2/M3/M4)</code></p>
+      <p><strong>定量法证证明：</strong>1) Across 5 supposedly independent IF/RNA-FISH co-localization panels (Fig 5g hnRNPA2B1, Fig 5h EEF1A1, Fig 5i EIF4A1, Fig S8a FISH-Cfap61, Fig S8b FISH-Fsip2; 6 spermatogenesis steps x 26 cells = 156/panel): 455/624 (72.9%) 5-decimal Pearson&#x27;s r values in the 4 other panels share exact 3-decimal-tail shifts from Fig 5g across Rows 5-23 (Fig 5h: 114/156, 102 exact +0.02100; Fig 5i: 114/156, 96 exact +0.01000; Fig S8a: 113/156, 68 exact -0.01111 &amp; 19 exact -0.06111; Fig S8b: 114/156, 68 exact +0.04100 &amp; 19 exact -0.00900; p &lt; 1e-300). 2) Fig 7h HEK293T FRAP traces: Replicate 2 across ALL 4 separate constructs (WT_2 Col N, M2_2 Col Q, M3_2 Col T, M4_2 Col W) is quantized to the exact same 12-sig-fig pre-bleach denominator 1/q = 510.258322473 (29/29, 25/25, 27/28, 29/29 step diffs; (v/q) mod 1 == 0.2583), AND WT_2 (N5:N35) vs M4_2 (W5:W35) share 16/31 bit-for-bit 15-decimal identical timepoints incl. 7/7 consecutive terminal timepoints R29:R35 (t=239.5-298.8s). All hardcoded (&lt;f&gt;=None).</p>
+      <p class="note"><strong>归因与边界说明：</strong>Independent WCH2 Ring-3 PI Wenming Xu (no overlap with Dezhi Mu, Xuelian He, or Q. Richard Lu). OOXML author &#x27;zxg&#x27; matches 1st author Xueguang Zhang.</p>
+    </div>
+    <div class="hit-card l1-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C77-H03 · L1</span>
+        <span class="hit-meta">Frontiers in Endocrinology (2021) | PMID 34646232 | PMC8503278 | DOI: 10.3389/fendo.2021.698115</span>
+      </div>
+      <h3>Leanness and Low Plasma Leptin in GPR17 Knockout Mice Are Dependent on Strain and Associated With Increased Energy Intake That Is Not Suppressed by Exogenous Leptin.</h3>
+      <p><strong>子中心：</strong><code>HubA2_QRichardLu_Other</code> &nbsp;|&nbsp; <strong>状态：</strong>UNRETRACTED (0 Errata, 0 RW)</p>
+      <p><strong>精确归属：</strong>一作 Edward T. Wargent (Univ of Buckingham, UK)；通讯 Claire J. Stocker (Univ of Buckingham, UK); Co-author: Qing Richard Lu (CCHMC, generated transgenic mice)；基金 University of Buckingham Institute of Translational Medicine internal funding</p>
+      <p><strong>证据载体：</strong><code>zip_Table_1.xlsx (creator=&#x27;E  wargent&#x27;, lastModifiedBy=&#x27;E  wargent&#x27;)</code> → <code>Figure 5!D9:M10 &amp; R5; Figure 4!B5:M5 vs B10:M10; Figure 14!B10:M10; Figure 1!B24:Y30 vs Figure 14!B36:Y42</code></p>
+      <p><strong>定量法证证明：</strong>1) Sheet &#x27;Figure 5&#x27; (published Fig 4B, 129 mice 24h energy expenditure): Female HFD GPR17+/+ (D10:G10, 4/6 mice) == Female chow (D9:G9) + exact +50.0000 (incl. 4-decimal 117.0915-&gt;167.0915), AND 6/6 Female HFD GPR17-/- mice (H10:M10: 180.44, 201.04, 198.17, 215.43, 217.23, 213.88) are verbatim copies of Male HFD (R5) -&gt; directly reproducing published t=-6.040, p=1.25e-4 (&lt;0.001). 2) Sheet &#x27;Figure 4&#x27; (published Fig 3, C57Bl/6 energy intake): Male HFD (B5:M5) == Female HFD (B10:M10) 12/12 exact identical. 3) Sheet &#x27;Figure 14&#x27; R10 (published Fig 7B, Bl6 Female HFD plasma leptin): H10:M10 == B10:G10 + exact +2.00 nmol/L across 6 consecutive 2-decimal measurements, artificially doubling n=6 to n=12. 4) Sheet &#x27;Figure 1&#x27; (129 mice) vs &#x27;Figure 14&#x27; (C57Bl/6 mice): 4x24=96 fat-mass cells copied verbatim across strains. All hardcoded (&lt;f&gt;=None).</p>
+      <p class="note"><strong>归因与边界说明：</strong>CRITICAL EXACT ATTRIBUTION: Physiological in vivo data &amp; workbook generated solely by UK Buckingham lab (Edward T. Wargent / Claire J. Stocker*); Q. Richard Lu was co-author providing GPR17 KO mice.</p>
+    </div>
+    <div class="hit-card l2-card">
+      <div class="hit-header">
+        <span class="badge badge-l2">C77-H04 · L2</span>
+        <span class="hit-meta">Nature Communications (2020) | PMID 32807777 | PMC7431862 | DOI: 10.1038/s41467-020-17955-2</span>
+      </div>
+      <h3>CTCF-mediated chromatin looping in EGR2 regulation and SUZ12 recruitment critical for peripheral myelination and repair.</h3>
+      <p><strong>子中心：</strong><code>HubA2_QRichardLu_Other</code> &nbsp;|&nbsp; <strong>状态：</strong>UNRETRACTED (0 Errata, 0 RW)</p>
+      <p><strong>精确归属：</strong>一作 Jincheng Wang；通讯 Q. Richard Lu (richard.lu@cchmc.org, CCHMC); Qinjie Weng (wengqinjie@zju.edu.cn, ZJU)；基金 CCHMC / ZJU collaborative study</p>
+      <p><strong>证据载体：</strong><code>41467_2020_17955_MOESM8_ESM.xlsx (lastModifiedBy=&#x27;CCHMC&#x27;)</code> → <code>Supplementary figure 1!B108:C134 == B135:C161; Figure 3!C10:H12</code></p>
+      <p><strong>定量法证证明：</strong>1) SFig 1c Control scatter dataset (n=758): 27 consecutive 2D (Axon diameter, g-ratio) pairs (B108:C134 == B135:C161, 54 7-sig-fig floats) are duplicated back-to-back verbatim (hardcoded &lt;f&gt;=None), inflating Control n from 731 to 758 (mean g-ratio shifts 0.56370-&gt;0.56427). 2) Fig 3g qRT-PCR Control (n=6): all 3/3 genes (Prx, Mbp, Mpz) contain an exact 7-sig-fig internal duplicate replicate (C10==G10=0.9924194, C11==G11=1.009347, C12==H12=1.003037; group mean=1.000000). Conservatively graded L2 as main knockout effect remains p&lt;1e-8.</p>
+      <p class="note"><strong>归因与边界说明：</strong>Workbook lastModifiedBy=&#x27;CCHMC&#x27;; Q. Richard Lu is senior corresponding author.</p>
+    </div>
+    <div class="hit-card l2-card">
+      <div class="hit-header">
+        <span class="badge badge-l2">C77-H05 · L2</span>
+        <span class="hit-meta">Advanced Science (2024) | PMID 38368258 | PMC11077646 | DOI: 10.1002/advs.202309271</span>
+      </div>
+      <h3>Self-Assembly of Heterogeneous Ferritin Nanocages for Tumor Uptake and Penetration.</h3>
+      <p><strong>子中心：</strong><code>HubB1_Kong_Wang_Nankai</code> &nbsp;|&nbsp; <strong>状态：</strong>UNRETRACTED (2026 Correction PMC13336738 fixed Fig S7c liver H&amp;E only; SMMC-7721 unaddressed)</p>
+      <p><strong>精确归属：</strong>一作 Qiqi Liu；通讯 Xinglu Huang (huangxinglu@nankai.edu.cn, Nankai Univ); Co-author: Deling Kong (Nankai Univ)；基金 Nankai Univ State Key Lab of Medicinal Chemical Biology</p>
+      <p><strong>证据载体：</strong><code>PMC11077646.xml</code> → <code>Methods &amp; Results (in vitro panel + BALB/c nude mouse xenograft model)</code></p>
+      <p><strong>定量法证证明：</strong>Explicitly cultured SMMC7721 as &#x27;human hepatocarcinoma (SMMC7721)&#x27; and established SMMC7721 xenograft tumors in BALB/c nude mice (n=3-4) to evaluate tumor vascular permeability, with ZERO disclosure of HeLa cross-contamination anywhere in the full text. Verified 2026 Correction (PMC13336738, PMID 42220060) only replaced a wrong liver H&amp;E image in Fig S7c. Harmonized L2 per protocol.</p>
+      <p class="note"><strong>归因与边界说明：</strong>Strictly excludes Qiang Zhao &amp; Zongjin Li. Last/corr author is Xinglu Huang (Nankai Univ); Deling Kong is co-author.</p>
+    </div>
+    <div class="hit-card l2-card">
+      <div class="hit-header">
+        <span class="badge badge-l2">C77-H06 · L2</span>
+        <span class="hit-meta">Scientific Reports (2016) | PMID 26984064 | PMC4794726 | DOI: 10.1038/srep23190</span>
+      </div>
+      <h3>Far-red/near-infrared fluorescence light-up probes for specific in vitro and in vivo imaging of a tumour-related protein.</h3>
+      <p><strong>子中心：</strong><code>HubB1_Kong_Wang_Nankai</code> &nbsp;|&nbsp; <strong>状态：</strong>UNRETRACTED (0 Errata, 0 RW)</p>
+      <p><strong>精确归属：</strong>一作 Chao Chen；通讯 Dan Ding &amp; Deling Kong (Nankai Univ State Key Lab of Medicinal Chemical Biology)；基金 Nankai Univ</p>
+      <p><strong>证据载体：</strong><code>PMC4794726.xml</code> → <code>Results Fig. 4 &amp; Supplementary Fig. S12 (12 mentions of L02)</code></p>
+      <p><strong>定量法证证明：</strong>Used hepatic L02 cells explicitly as a &#x27;normal cell line&#x27; control (low LAPTM4B expression) against HepG2 cancer cells to demonstrate cancer-selective fluorescence imaging (Fig. 4, SFig. S12; 12 mentions), with ZERO disclosure that L02 is HeLa cervical carcinoma (ICLAC Table 1). Harmonized L2 per protocol.</p>
+      <p class="note"><strong>归因与边界说明：</strong>Strictly excludes Qiang Zhao &amp; Zongjin Li. Senior/co-corr authors Dan Ding &amp; Deling Kong (Nankai Univ).</p>
+    </div>
+
+  <h2>四、假阳性清零审计日志（28 项逐格人工核验排除）</h2>
+  <table>
+    <thead><tr><th>PMID / PMCID</th><th>子中心</th><th>初筛检测器</th><th>人工排除依据</th></tr></thead>
+    <tbody><tr><td><code>29431744</code> / <code>PMC5908710</code></td><td><code>HubA1_XuelianHe_SCU</code></td><td><code>v1.1 Core T1/T2</code></td><td>Sheet1 Col F (&#x27;Summed Score&#x27;) = Col D + Col E; for rows 41-102 Col E == 0 so F == D mathematically, and sorted 2-decimal scores yield natural step offsets.</td></tr>
+<tr><td><code>41849381</code> / <code>PMC13012119</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>v1.1 Core T1</code></td><td>TableS2_Rpkm Col Q (&#x27;avg&#x27;) and Col S (&#x27;Avg&#x27;) are explicitly labeled duplicate summary mean columns.</td></tr>
+<tr><td><code>32807777</code> / <code>PMC7431862</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>COL_MIDPOINT_SYNTH</code></td><td>MOESM3 Col L (&#x27;Ave fold change&#x27;) is explicitly labeled as the average of Col I (&#x27;Fold change-1&#x27;) and Col J (&#x27;Fold change-2&#x27;). (Separate genuine L2 hit found in MOESM8.)</td></tr>
+<tr><td><code>40059829</code> / <code>PMC11949068</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>Core T1 + F6_SYM_TRIP</code></td><td>Sheet 4F values are integer sphere counts normalized to Control mean 23 (multiples of 100/23%); Sheets 9B &amp; 9C re-stratify the same TCGA glioma cohort by histology vs WHO Grade.</td></tr>
+<tr><td><code>36351894</code> / <code>PMC9646854</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>v1.1 Core T1</code></td><td>Cols M &amp; N are explicitly labeled &#x27;Medians&#x27; of 3 replicates (G-I, J-L), which mathematically must equal one of the 3 replicate cells.</td></tr>
+<tr><td><code>34254999</code> / <code>PMC8282281</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>v1.1 Core T1</code></td><td>Multi-copy snoRNA Ensembl IDs (ENSG00000255137 &amp; ENSG00000199477 -&gt; SNORA31) map identical read counts.</td></tr>
+<tr><td><code>36765089</code> / <code>PMC9918503</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>SCATTERED_FLOAT</code></td><td>Public GEO medulloblastoma microarray quantile expression values across overlapping published cohorts.</td></tr>
+<tr><td><code>36732631</code> / <code></code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>CONST_RATIO_SCALE + Core T1</code></td><td>Enrichr ChIP-seq enrichment table (B&amp;H vs B&amp;Y q-value proportionality; identical 124/2000 hypergeometric overlaps).</td></tr>
+<tr><td><code>39609428</code> / <code>PMC11605073</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>TAIL_SCAN</code></td><td>Rps3 gene appears in both ribosomal (Fig 9c) and mitochondrial-associated (Fig 9d) scaled scRNA-seq heatmaps.</td></tr>
+<tr><td><code>27213272</code> / <code>PMC4877075</code></td><td><code>HubA2_QRichardLu_Other</code></td><td><code>OOXML offset_formula + Core T1</code></td><td>Formulas J215/212 are benign column averages (sum/N); Fig 1B &amp; SFig 1A explicitly re-plot the same Klf6 Cntf/T3 timecourse.</td></tr>
+<tr><td><code>38355941</code> / <code>PMC10866888</code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>OOXML hidden_sheet + Core T1/T2 + F6</code></td><td>Hidden sheet &#x27;Fig.S14&#x27; is a pre-revision 6-group draft superseded when Fig 8/9 expanded to 8 groups (editorial hygiene, not fabrication); Fig 2B/SFig 1C/SFig 2B share optimal 26G/7.5% PLCL M reference; Fig 3I/3J/3L share rheology curves; SFig 11 obeys 0.4882% OD quantization.</td></tr>
+<tr><td><code>42644248</code> / <code>PMC13608343</code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>Core T1/T2 + CONST_RATIO</code></td><td>Fig 2 H/I/J are Tukey post-hoc estimate +/- 95% CI half-width (symmetric +/-6.47396); Fig 1L correlates the same ChREBP vector vs LVEF &amp; LVFS.</td></tr>
+<tr><td><code>37898604</code> / <code>PMC10613240</code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>F6_SYM_TRIP + CONST_RATIO + Core T1</code></td><td>Fig 7c values are integer Laser-Doppler perfusion units (110, 100, 120) normalized to baseline mean 106.9 (step 0.9354537%); SFig 14a obeys Beer-Lambert UV-Vis linearity; Fig 2e/SFig 19 share Water &amp; 100 ug/mL curves.</td></tr>
+<tr><td><code>41587977</code> / <code>PMC12916818</code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>EXACT_CONST_SHIFT + SCATTERED_FLOAT</code></td><td>Fig 3c mm/v instrument baseline drift; SFig 12 microplate OD quantization (step 0.059269% = 0.001 OD / 1.687).</td></tr>
+<tr><td><code>36781994</code> / <code></code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>OOXML + EXACT_CONST_SHIFT + F6</code></td><td>B1+10 axis header; Fig 4b SEC elution volume X-axis; Fig 3f normalized histogram counts (step 0.020593); Fig 5h 3-part composition summing to 100% with middle=33.333%.</td></tr>
+<tr><td><code>38740936</code> / <code></code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>Core T1/T2</code></td><td>Uniformly spaced instrument X-axis columns (Fig 1h, 2f, 2g).</td></tr>
+<tr><td><code>36185745</code> / <code>PMC9483744</code></td><td><code>HubB1_Kong_Wang_Nankai</code></td><td><code>Core T1</code></td><td>CellPhoneDB permutation p-value matrix dominated by exact 0 and 1.</td></tr>
+<tr><td><code>42045202</code> / <code>PMC13332059</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>F6_SYM_TRIP (33) + COL_MIDPOINT + CONST_RATIO</code></td><td>MOESM10 Sheet2 Col D is explicitly labeled &#x27;Mean&#x27; of Col B (&#x27;AUROC&#x27;) and Col C (&#x27;AUPRC&#x27;); MOESM5 genomic TSS coordinates; MOESM7 clusterProfiler BH p.adjust vs Storey qvalue proportionality.</td></tr>
+<tr><td><code>42203772</code> / <code>PMC13388974</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>Core T1 + F6 + SCATTERED_FLOAT</code></td><td>Shared WT PfMDR1 reference dose-response curve re-plotted across mutant comparison figures (Fig 1b, 2e, 3f, 5f, S3b, S5a); quantized 0.001 OD ATPase steps.</td></tr>
+<tr><td><code>38715110</code> / <code>PMC11075363</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>COL_MIDPOINT + Core T1</code></td><td>MOESM7 avg_logFC_2 == -avg_logFC so midpoint == 0 matching p_val ~ 1e-160; MOESM9 scATAC annotated_cells == cells_detected.</td></tr>
+<tr><td><code>42115600</code> / <code>PMC13376936</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>F6_SYM_TRIP + SCATTERED_FLOAT</code></td><td>Fig 2l &amp; 5l are exact integer counts normalized to Control mean (multiples of 1/11.3 and 1/14.75).</td></tr>
+<tr><td><code>39448635</code> / <code>PMC11502805</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>F6_SYM_TRIP + SCATTERED_FLOAT</code></td><td>SFig 14a exact integer OD counts normalized to 0 ug/mL = 100% (multiples of 100/739 = 0.135318%).</td></tr>
+<tr><td><code>41593078</code> / <code>PMC12946277</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>SCATTERED_FLOAT + Core T1</code></td><td>Mfuzz z-scored clusters (mean=0) + MS Unique Peptides == Peptides == PSMs (=1 or 2) in Supp Data 6.</td></tr>
+<tr><td><code>42669713</code> / <code>PMC13526804</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>SCATTERED_FLOAT</code></td><td>Benjamini-Hochberg FDR rank-monotonicity ties.</td></tr>
+<tr><td><code>40140412</code> / <code>PMC11947305</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>SCATTERED_FLOAT</code></td><td>5-sig-fig proximity (non-exact) across 5,053 normalized fluorescence decay cells.</td></tr>
+<tr><td><code>39824883</code> / <code>PMC11742396</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>CONST_RATIO + Core T1</code></td><td>BrainXcan genomic-control rescaled Z-scores (exact constant factor by definition) + shared Mendelian randomization instrument SNP counts across traits.</td></tr>
+<tr><td><code>41771823</code> / <code>PMC13031383</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>Core T1</code></td><td>Antibody catalog / dilution reagent table &amp; proteomics fold-change zeros.</td></tr>
+<tr><td><code>36535930</code> / <code>PMC9763398</code></td><td><code>HubC_WCH2_Ring3</code></td><td><code>OOXML extlink + Core T1</code></td><td>Benign local external link reference + subset table overlap between Supplementary Table 1 and Table 2.</td></tr></tbody>
+  </table>
+
+  <h2>五、公开数据库、Statcheck 与机构 PDF 缺口</h2>
+  <p>实时校验 <strong>84/84 GEO (GSE)</strong> 与 <strong>15/15 BioProject (PRJNA)</strong> 全部为 <strong>PUBLIC (100%)</strong>；<code>statcheck</code> 解析 86 组统计检验实现 <strong>0 例决策反转</strong>；其余 <strong>353</strong> 篇无开放 Excel 的未撤稿论文已登记于 <code>need_institutional_pdf.csv</code>。</p>
+</div>
+</body>
+</html>

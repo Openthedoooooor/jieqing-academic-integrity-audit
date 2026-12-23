@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C191 Forensic Audit Report — SEU / HUST / Tongji / UESTC</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+    --l1: #ef4444; --ok: #22c55e; --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+  h1 { margin: 0 0 6px; font-size: 1.7rem; color: #f8fafc; }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0 26px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+  .kpi.alert .val { color: var(--l1); }
+  .kpi.good .val { color: var(--ok); }
+  section { margin-bottom: 28px; }
+  h2 { font-size: 1.25rem; color: var(--accent); border-left: 4px solid var(--accent); padding-left: 10px; margin: 24px 0 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 0.9rem; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #0b1220; color: #cbd5e1; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr.tot td { font-weight: 700; background: #162033; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-right: 8px; }
+  .badge-l1 { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
+  .badge-ok { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+  .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 12px; }
+  .evidence-grid img { width: 100%; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #0b1220; padding: 1px 5px; border-radius: 4px; font-size: 0.86em; color: #f1f5f9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C191 Forensic Audit Report</h1>
+    <div class="meta">C186 Ring-1 Escalation (<code>XJTU Xuegang Lu*</code>) + Final 4 Major 985 Campuses Ring-3 (<code>SEU</code>, <code>HUST Campus</code>, <code>Tongji Campus</code>, <code>UESTC</code>) &bull; R2 (<code>max_workers=6</code>) &bull; <code>2026-12-20</code></div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Clean Papers Audited</div><div class="val">83</div></div>
+    <div class="kpi"><div class="lbl">Excel Workbooks</div><div class="val">206</div></div>
+    <div class="kpi good"><div class="lbl">Zero-Overlap Audit</div><div class="val">0 / 0 / 0</div></div>
+    <div class="kpi alert"><div class="lbl">Verified L1 Hits</div><div class="val">3 / 80</div></div>
+    <div class="kpi alert"><div class="lbl">Arm 2 L1 Rate</div><div class="val">3.75%</div></div>
+    <div class="kpi"><div class="lbl">Raw Excel Alerts</div><div class="val">66,810</div></div>
+  </div>
+
+  <section>
+    <h2>1. Per-Hub Summary &amp; Zero-Overlap Shield</h2>
+    <p>Exclusion shield merged from <strong>62</strong> manifests (<code>79,374</code> DOIs &bull; <code>84,138</code> PMIDs &bull; <code>43,707</code> PMCIDs; explicit seed <code>PMC13150026</code> / <code>10.1038/s41467-026-70830-4</code>). Affiliation exclusion audit passed with <strong>0 violations</strong> (excluded Zhongda Hospital, Tongji Medical College, Tongji Hospital, Union Hospital, Bo Huang, Tongji affiliated hospitals, Sichuan Provincial People's Hospital).</p>
+    <table>
+      <thead>
+        <tr><th>Hub ID</th><th>Arm</th><th>XML Papers</th><th>Excel Papers</th><th>Distinct Last PIs</th><th>Workbooks</th><th>Raw Alerts</th><th>CF</th><th>ICLAC</th><th>L1</th><th>L2</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>R1_XJTU_XuegangLu</code></td><td>Arm1_Ring1</td><td>3</td><td>1</td><td>1</td><td>1</td><td>2,446</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+        <tr><td><code>R3_SEU</code></td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>55</td><td>6,164</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+        <tr><td><code>R3_HUST_Campus</code></td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>27</td><td>21,462</td><td>0</td><td>0/0</td><td><strong>2</strong></td><td>0</td></tr>
+        <tr><td><code>R3_Tongji_Campus</code></td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>41</td><td>22,075</td><td>0</td><td>0/0</td><td><strong>1</strong></td><td>0</td></tr>
+        <tr><td><code>R3_UESTC</code></td><td>Arm2_Ring3</td><td>20</td><td>20</td><td>20</td><td>82</td><td>14,663</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+        <tr class="tot"><td>Total</td><td>&mdash;</td><td>83</td><td>81</td><td>81</td><td>206</td><td>66,810</td><td>0</td><td>0/0</td><td>3</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Verified L1 Findings (All Live Crossref Unretracted)</h2>
+
+    <div class="card">
+      <h3><span class="badge badge-l1">L1</span><span class="badge badge-ok">UNRETRACTED</span><code>R3_HUST_Campus</code> &mdash; <code>PMC13039698</code> (<code>Xiaoyan Wang*</code>)</h3>
+      <p><em>Synthesis of covalent organic frameworks for photocatalytic hydrogen peroxide production guided by large language models</em>, <em>Nature Communications</em> (2026). DOI: <a href="https://doi.org/10.1038/s41467-026-69549-z">10.1038/s41467-026-69549-z</a> &bull; PMID: <code>41723143</code></p>
+      <p>Workbook <code>41467_2026_69549_MOESM6_ESM.xlsx</code>, sheet <code>Figure S7</code> (<code>formulas=0</code>, <code>creator='AUTUMN'</code>, <code>lastModifiedBy='Chang SHU'</code>): double <strong>1,866/1,866 (100.00%)</strong> bit-identical IEEE-754 FTIR duplication (<code>max|diff|=0.0</code>):</p>
+      <ul>
+        <li><code>Fig S7a Col B</code> (<code>Thz-COF, 30wt% H2O2</code>) == <code>Fig S7a Col F</code> (<code>Thz-COF, 1M NaOH</code>), <code>1,442</code> unique values.</li>
+        <li>Cross-material: <code>Fig S7a Col D</code> (<code>Thz-COF, 1M HCl</code>) == <code>Fig S7b Col N</code> (<code>Imi-COF pristine</code>), <code>1,409</code> unique values.</li>
+      </ul>
+      <div class="evidence-grid">
+        <img src="evidence/HUST_PMC13039698_FigS7_clone_plot.jpg" alt="PMC13039698 Fig S7 clone plot">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-l1">L1</span><span class="badge badge-ok">UNRETRACTED</span><code>R3_Tongji_Campus</code> &mdash; <code>PMC12914057</code> (<code>Honghan Fei*</code>)</h3>
+      <p><em>Nature Communications</em> <strong>17</strong>, 1743 (2026). DOI: <a href="https://doi.org/10.1038/s41467-026-68450-z">10.1038/s41467-026-68450-z</a> &bull; PMID: <code>41540018</code></p>
+      <p>Workbook <code>41467_2026_68450_MOESM5_ESM.xlsx</code>, sheet <code>Figure 3f</code> (<code>formulas=0</code>): across <strong>ALL 3,541/3,541 timestamps</strong> (<code>t=7.0–361.0 s</code>, <code>2,172</code> unique noisy points), <code>Col F</code> (<code>TJU-59(Br)-Fe(tpy)2, NIR</code>) / <code>Col B</code> (<code>TJU-60(I)-Fe(tpy)2, UV-vis-NIR</code>) = <strong><code>2.46438197</code></strong> (range <code>2.46437973–2.46438425</code>, residual &lt; <code>3e-6</code>). Visually confirmed against published Fig. 3f.</p>
+      <div class="evidence-grid">
+        <img src="evidence/Tongji_PMC12914057_Fig3f_ratio_plot.jpg" alt="PMC12914057 Fig 3f ratio plot">
+        <img src="evidence/PMC12914057_Fig3-05.jpg" alt="PMC12914057 published Fig 3 page 5">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge badge-l1">L1</span><span class="badge badge-ok">UNRETRACTED</span><code>R3_HUST_Campus</code> &mdash; <code>PMC13554244</code> (<code>Mingkui Wang*</code>)</h3>
+      <p><em>Regulating lattice evolution via an ordered two-dimensional intermediate phase for resilient perovskite solar cells</em>, <em>Nature Communications</em> <strong>17</strong>, 9624 (2026). DOI: <a href="https://doi.org/10.1038/s41467-026-76425-3">10.1038/s41467-026-76425-3</a> &bull; PMID: <code>42711305</code></p>
+      <p>Workbook <code>41467_2026_76425_MOESM4_ESM.xlsx</code> (<code>formulas=0</code>, <code>creator='XiaoTing Ma'</code>): dual independent anomalies:</p>
+      <ul>
+        <li><code>Supplementary Figure 20</code> (GIXRD): <code>Col C</code> (<code>Control-Light, 1.2°</code>) == <code>Col I</code> (<code>Control-Dark, 2.8°</code>), <strong>201/201 (100.00%)</strong> bit-identical IEEE-754 floats (<code>103</code> unique), confirmed in published SI Fig. 20a/b p. 24.</li>
+        <li><code>Figure1c</code> (in-situ XRD): <code>Col K / Col H</code> = <strong><code>1.86666667</code></strong> (<code>=28/15</code>, range <code>1.866553–1.866781</code>) across <strong>ALL 845/845 rows</strong> (<code>785</code> unique values).</li>
+      </ul>
+      <div class="evidence-grid">
+        <img src="evidence/HUST_PMC13554244_Fig1c_SFig20_plot.jpg" alt="PMC13554244 Fig 1c and SFig 20 plot">
+        <img src="evidence/PMC13554244_Fig1-03.jpg" alt="PMC13554244 published Fig 1 page 3">
+        <img src="evidence/PMC13554244_SFig20-24.jpg" alt="PMC13554244 published SFig 20 page 24">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Excluded False Positives &amp; Conservative Exclusions (0.0% FP Gate)</h2>
+    <div class="card">
+      <ul>
+        <li><code>R3_UESTC PMC11436765</code> (<code>Chunhua Cui</code>, <code>Fig. 7b</code>): Col F inside 2 min block matches 20 min Col I (2,000/2,000) &mdash; conservatively excluded as unplotted staging copy after PDF check.</li>
+        <li><code>R3_SEU PMC13534445</code> (<code>Tie Jun Cui</code>, <code>Fig. 2c/2f</code>): Theoretical vs Simulated DFT Fourier magnitude (<code>ratio=1.00000000</code>) &mdash; benign EM-wave simulation agreement.</li>
+        <li><code>R3_SEU PMC13201628</code> (<code>Yongping Chen</code>, <code>Fig. 6e</code>): 5-unit vs 10-unit parabolic <code>P=I&middot;V</code> curves from linearly scaled I&ndash;V data.</li>
+        <li><code>R3_HUST_Campus PMC13590496</code> (<code>Jie Deng</code>, <code>Fig. 4E/4G</code>): Normalized vs raw fluorescence intensity.</li>
+        <li><code>R3_HUST_Campus PMC13720190</code> (<code>Jiangjiang Duan</code>, <code>Fig. 4f</code>): Discharge capacity vs CE (%) with constant charge capacity (<code>9.20236 Ah L⁻¹</code>).</li>
+        <li><code>R3_Tongji_Campus PMC13598094</code> (<code>Yuping Qiu</code>): Shared XPS Binding Energy x-axis grids.</li>
+        <li><code>R3_Tongji_Campus PMC13683360</code> (<code>Fan L&uuml;</code>): Sequencing bp = <code>150 &times;</code> paired reads.</li>
+        <li><code>R3_UESTC PMC10541446</code> (<code>Yong Zhang</code>): Live GUIDE-Seq percentage formulas (<code>100*H3/1479</code>, <code>100*H77/3541</code>).</li>
+        <li><code>R3_UESTC PMC11303518</code> (<code>Weizhao Cai</code>): <code>err = 0.004 &times; Bandgap</code> (constant 0.4% error bar).</li>
+        <li><code>R3_UESTC PMC10762151</code> (<code>Qiye Wen</code>): <code>PAM</code> vs <code>PAM Debye fitting</code> reference copy.</li>
+        <li><code>R3_Tongji_Campus PMC12475162</code> (<code>Tongqing Yang</code>): Shifted reference curve (<code>ratio=0.991337</code>).</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</body>
+</html>

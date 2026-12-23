@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M29 Audit: GBD 2021 / NHANES / FAERS (2024–2026 PMC OA)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1280px;margin:24px auto;padding:0 16px;color:#1a1a2e;line-height:1.45;background:#f8fafc}
+h1{border-bottom:3px solid #1e3a8a;padding-bottom:8px;color:#0f172a}
+h2{color:#1e3a8a;margin-top:28px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px}
+.kpi .val{font-size:26px;font-weight:700;color:#1e3a8a}
+.kpi .lbl{font-size:12px;color:#475569}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0;font-size:13px}
+th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#1e3a8a;color:#fff}
+tr.l1 td:nth-child(4){color:#b91c1c;background:#fef2f2}
+tr.l2 td:nth-child(4){color:#b45309;background:#fffbeb}
+code{background:#f1f5f9;padding:1px 4px;border-radius:3px;font-size:12px}
+.note{background:#eff6ff;border-left:4px solid #2563eb;padding:10px 14px;margin:12px 0;font-size:13px}
+</style>
+</head>
+<body>
+<h1>Methodology Wave M29 — 2024–2026 Public-Database Paper-Factory Audit</h1>
+<div class="note"><strong>Zero Pre-Subtraction | 0.0% FP Manual JATS-XML Verification | seed=20261226</strong><br>
+600 Pure Mainland China (200 GBD + 200 NHANES + 200 FAERS) vs 200 Pure Non-China International Control (67 GBD + 67 NHANES + 66 FAERS). Dual CN+Non-CN and HK/TW/MO excluded for purity. Post-hoc overlap: 0/800 in master L1; 30/800 in M13 exclusions; <strong>44/44 verified hits are 100% novel</strong>.</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">11/600 (1.83%)</div><div class="lbl">CN L1 vs INTL 1/200 (0.50%)</div></div>
+  <div class="kpi"><div class="val">39/600 (6.50%)</div><div class="lbl">CN L1+L2 vs INTL 5/200 (2.50%)</div></div>
+  <div class="kpi"><div class="val">3 vs 0</div><div class="lbl">C192-Class Cross-Entity Clones (CN vs INTL)</div></div>
+  <div class="kpi"><div class="val">35 xlsx</div><div class="lbl">Downloaded &amp; OOXML-Scanned (0 FP retained)</div></div>
+</div>
+<h2>1. Sub-Genre &amp; Overall Comparison</h2>
+<table>
+<thead><tr><th>Genre</th><th>CN L1 (95% CI)</th><th>INTL L1 (95% CI)</th><th>Fisher p (L1)</th><th>CN L1+L2 (95% CI)</th><th>INTL L1+L2 (95% CI)</th><th>Fisher p (L1+L2)</th><th>Clones (CN vs INTL)</th></tr></thead>
+<tbody><tr><td><strong>GBD</strong></td><td>6/200 (3.00% [1.38%, 6.39%])</td><td>1/67 (1.49% [0.26%, 7.98%])</td><td>0.6838</td><td>15/200 (7.50% [4.60%, 12.00%])</td><td>3/67 (4.48% [1.53%, 12.36%])</td><td><strong>0.5749</strong></td><td>2 vs 0</td></tr>
+<tr><td><strong>NHANES</strong></td><td>5/200 (2.50% [1.07%, 5.72%])</td><td>0/67 (0.00% [0.00%, 5.42%])</td><td>0.3353</td><td>14/200 (7.00% [4.22%, 11.41%])</td><td>2/67 (2.99% [0.82%, 10.25%])</td><td><strong>0.3721</strong></td><td>1 vs 0</td></tr>
+<tr><td><strong>FAERS</strong></td><td>0/200 (0.00% [0.00%, 1.88%])</td><td>0/66 (0.00% [0.00%, 5.50%])</td><td>1.0000</td><td>10/200 (5.00% [2.74%, 8.96%])</td><td>0/66 (0.00% [0.00%, 5.50%])</td><td><strong>0.0716</strong></td><td>0 vs 0</td></tr>
+<tr><td><strong>ALL</strong></td><td>11/600 (1.83% [1.03%, 3.25%])</td><td>1/200 (0.50% [0.09%, 2.78%])</td><td>0.3124</td><td>39/600 (6.50% [4.79%, 8.76%])</td><td>5/200 (2.50% [1.07%, 5.72%])</td><td><strong>0.0314</strong></td><td>3 vs 0</td></tr></tbody>
+</table>
+<h2>2. Verified Hits Registry (0.0% FP, Quarantined)</h2>
+<table>
+<thead><tr><th>PMCID</th><th>Genre</th><th>Region</th><th>Sev</th><th>Primary Rule</th><th>Journal</th><th>Evidence Summary</th></tr></thead>
+<tbody><tr class='l1'><td><code>PMC12454160</code></td><td>GBD</td><td>CN</td><td><strong>L1</strong></td><td><code>CLONE_WITHIN_TABLE_ROW</code></td><td>International Journal of Public Health</td><td>Table 1 (1990-2021 AAPC): Distinct risk factors HAP (Household Air Pollution) and APM (Ambient PM) share 45/45 identical 4-decimal AAPC &amp; 95% CI numbers across all 3 sex rows (Both/Female/Male) and all 5 countries (China/Japan/Korea/USA/Global), e.g., Both: 3.3234 (2.9647-3.6833), -0.6328 (-0.8848 to -0.3802), -0.2804 (-0.537 to -0.023), -4.9982 (-5.5215 to -4.472), 0.1097 (-0.1584-0.3785).</td></tr>
+<tr class='l1'><td><code>PMC12486567</code></td><td>GBD</td><td>CN</td><td><strong>L1</strong></td><td><code>CLONE_WITHIN_TABLE_ROW</code></td><td>BMC Public Health</td><td>Table 2 (Opioid use disorder): Pakistan === the Philippines across ALL 7 columns (14/14 identical numbers: 735.1 (561.9-962.2), 0.34 (0.26-0.45), +13.2%, 116,750.3 (86,203.1-149,273.5), 54.4 (40.2-69.5), -3.1%); AND North Africa and the Middle East === France (14/14 identical numbers); PLUS Argentina DALYs 8,463.6 (57,775.1-112,375.8) is 7x below its own lower 95% UI.</td></tr>
+<tr class='l1'><td><code>PMC11362682</code></td><td>GBD</td><td>CN</td><td><strong>L1</strong></td><td><code>C2_INVERTED_CI</code></td><td>Epidemiology and Psychiatric Sciences</td><td>Table 1: 93 systematically inverted 95% UI bounds (upper printed before lower), e.g., Global 1990: 172.72 (197.44, 150.25).</td></tr>
+<tr class='l1'><td><code>PMC12207875</code></td><td>GBD</td><td>CN</td><td><strong>L1</strong></td><td><code>C2_INVERTED_CI</code></td><td>Tobacco Induced Diseases</td><td>Table 1: 459 systematically inverted 95% UI bounds (e.g., Global: 11942 (15073-8939), 0.29 (0.36-0.22)) PLUS 4 regions (South-East Asia, Central Asia, Central Europe, Caribbean) where ASDR fell 11%-26% yet entire EAPC 95% CI is strictly positive (+0.61 to +1.29).</td></tr>
+<tr class='l1'><td><code>PMC12678264</code></td><td>GBD</td><td>CN</td><td><strong>L1</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Pediatrics</td><td>Table 2 (5 rows): point estimate outside CI via sign flip, e.g., Female AAPC 1.1271 (-1.1590, -1.1018); Table 3: High-middle SDI inverted AAPC -0.5768 (-0.0683, -0.4575).</td></tr>
+<tr class='l1'><td><code>PMC11826808</code></td><td>GBD</td><td>CN</td><td><strong>L1</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Public Health</td><td>Table 1: 4 rows with point estimate outside 95% UI (e.g., Global 60.85 (57.02, 60.46)) plus 8 rows with inverted 95% UI (e.g., Male DALYs % change -14.88 (-11.84, -13.55)).</td></tr>
+<tr class='l2'><td><code>PMC13280787</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Oral Health &amp; Preventive Dentistry</td><td>Table 2: Male AAPC 0.124 (-0.141 - -0.108) — point estimate outside CI (2 rows; likely dropped minus sign).</td></tr>
+<tr class='l2'><td><code>PMC11089929</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Annals of Medicine</td><td>Table 2: Kuwait 2019 ASR 15.2 (13-7.4) — inverted 95% UI (single cell).</td></tr>
+<tr class='l2'><td><code>PMC12491323</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Global Women&#x27;s Health</td><td>Table 1: High-middle SDI Incidence AAPC -0.07 (-0.02, 0.15) — point estimate outside 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC11685632</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Scientific Reports</td><td>Table 3: Western Europe AAPC -2.22 (-2.44 to -20) — inverted 95% CI (typo -20 vs -2.0).</td></tr>
+<tr class='l2'><td><code>PMC12440859</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Frontiers in Cardiovascular Medicine</td><td>Table 1: East Asia 1990 Case number 4,115 (3,141, 552) — inverted/truncated 95% UI (3 rows).</td></tr>
+<tr class='l2'><td><code>PMC12098424</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Public Health</td><td>Table 3: Female APC% 0.987 (-1.214, -0.760) — point estimate outside 95% CI (2 rows; dropped minus sign).</td></tr>
+<tr class='l2'><td><code>PMC12801882</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>BMC Gastroenterology</td><td>Table 1: Global 2021 Number 4,831,098 (44,191,374-52,313,165) — missing digit (~10x below UI).</td></tr>
+<tr class='l2'><td><code>PMC12615406</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Frontiers in Pediatrics</td><td>Table 2: High SDI 2021 Number 45,455.91 (20,873.45, 1,744.38) — inverted/truncated 95% UI.</td></tr>
+<tr class='l2'><td><code>PMC12527201</code></td><td>GBD</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>PLOS One</td><td>Table 1: High SDI AAPC 0.2 (0.26 to 0.3) — point estimate outside 95% CI.</td></tr>
+<tr class='l1'><td><code>PMC12834830</code></td><td>NHANES</td><td>CN</td><td><strong>L1</strong></td><td><code>CLONE_WITHIN_TABLE_ROW</code></td><td>Experimental Biology and Medicine</td><td>TABLE 4 (Weighted multivariable logistic regression for OA): Distinct biomarkers NLR (neutrophil/lymphocyte ratio) and SIRI (systemic inflammation response index) share 24/24 IDENTICAL 3-decimal OR &amp; 95% CI values across all 4 models in both Tertile 2 and Tertile 3 (only Model 1 P changed from 0.001** to &lt;0.001***).</td></tr>
+<tr class='l1'><td><code>PMC13412478</code></td><td>NHANES</td><td>CN</td><td><strong>L1</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Journal of Clinical Biochemistry and Nutrition</td><td>Table 1 (Double contradiction): Continuous Model 1 prints OR=0.66 (0.70-3.62), P&lt;0.001* (point estimate outside CI AND CI spans 1.0); Q3 Model 2 prints OR=0.68 (0.53-0.88), P=0.121* (asterisked &lt;0.05; true Wald P~0.003).</td></tr>
+<tr class='l1'><td><code>PMC12708145</code></td><td>NHANES</td><td>CN</td><td><strong>L1</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Medicine</td><td>Table 2: T2 Model 3 prints HR=1.2 (0.97, 1.49), P&lt;.001 — true two-sided Wald P=0.096 (non-significant; flips NS to highly significant).</td></tr>
+<tr class='l1'><td><code>PMC12084323</code></td><td>NHANES</td><td>CN</td><td><strong>L1</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Nutrition &amp; Diabetes</td><td>Table 2: &gt;1.2 g/L Model 1 prints OR=1.35 (0.55-1.82), P=0.013 — strongly asymmetric CI spanning 1.0 contradicts P=0.013.</td></tr>
+<tr class='l1'><td><code>PMC11720436</code></td><td>NHANES</td><td>CN</td><td><strong>L1</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Osteoarthritis and Cartilage Open</td><td>Table 2: SIRI Q2 Unadjusted Model prints OR=1.20 (1.05, 1.37), P=0.1 — true two-sided Wald P=0.007 (likely dropped zero vs 0.01).</td></tr>
+<tr class='l2'><td><code>PMC13144551</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Brain and Behavior</td><td>TABLE 2 (Model 3, 3 rows): dropped minus sign on lower 95% CI turns NS beta estimates visually positive: 0.24 (0.11, 0.60) P=0.238; 0.15 (0.03, 0.33) P=0.155; 0.11 (0.03, 0.34) P=0.405.</td></tr>
+<tr class='l2'><td><code>PMC12195607</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Medicina</td><td>Table 3: Never married CV Mortality HR=0.163 (0.156, 1.170), P&lt;0.001 (likely single-digit typo 1.170 vs 0.170).</td></tr>
+<tr class='l2'><td><code>PMC11196797</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C4_CI_P_FLIP</code></td><td>Frontiers in Oncology</td><td>Table 2: Tertile2 HR=0.46 (0.35, 060), P&lt;0.001 — missing decimal point (060 vs 0.60).</td></tr>
+<tr class='l2'><td><code>PMC11976594</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C4_CI_P_FLIP</code></td><td>International Dental Journal</td><td>Table 4: Yes beta=-1.13 (-1.82 to 0.44), P=.003* — missing minus sign (0.44 vs -0.44).</td></tr>
+<tr class='l2'><td><code>PMC11292996</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Reproductive Biology and Endocrinology : RB&amp;E</td><td>Table 2: Crude Model (continuous) OR=1.26 (1.50, 1.51) — point estimate outside 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC11125449</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Toxics</td><td>Table 3: AISI Index beta=0.017 (-0.011, -0.046) — inverted 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC13525479</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>International Journal of Endocrinology</td><td>TABLE 2: Model 2 Q3 OR=2.249 (2.376-3.678) — point estimate outside 95% CI (2 rows).</td></tr>
+<tr class='l2'><td><code>PMC11198875</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Frontiers in Endocrinology</td><td>Table 2: Adjust II model OBS OR=0.98 (0.97, -0.99), P&lt;0.0001 — stray minus sign yields inverted CI.</td></tr>
+<tr class='l2'><td><code>PMC12533314</code></td><td>NHANES</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>BMC Musculoskeletal Disorders</td><td>Table 2: Triglycerides beta=-0.049 (-0.024, 0.005) P=0.191 (outside CI) and 0.026 (0.091, 0.044) P&lt;0.001 (inverted CI).</td></tr>
+<tr class='l2'><td><code>PMC11937366</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Scientific Reports</td><td>Table 3: Clozapine Weibull shape beta=0.37 (0.41, 0.50) — point estimate outside 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC10997335</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Pharmacology</td><td>TABLE 4: Itraconazole ROR=2.29 (2.34-11.65) — point estimate outside 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC11959022</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Frontiers in Pharmacology</td><td>TABLE 3: Skin disorders PRR=111.2 (9,747.2-111.41) — inverted/corrupted 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC11324468</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Pharmacology</td><td>TABLE 6: evolocumab ROR=1.40 (1.54-1.69) — point estimate outside 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC12757244</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Endocrinology</td><td>Table 3: Denosumab*Antiosteoporosis scale alpha=544.17 (582.61-621.04) — outside 95% CI (2 rows).</td></tr>
+<tr class='l2'><td><code>PMC11421680</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Translational Vision Science &amp; Technology</td><td>Table 4: Brimonidine ROR=2118.52 (719.81-235.15) — inverted 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC10978795</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Frontiers in Pharmacology</td><td>TABLE 3: Fall ROR=3.66 (18.99-22.99) — point estimate outside 95% CI (gap=15.33).</td></tr>
+<tr class='l2'><td><code>PMC12368929</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>R1_PCT_MISMATCH</code></td><td>Andrology</td><td>TABLE 1: Sex &#x27;Man&#x27; prints &#x27;29.2 (29.2%)&#x27; — percentage pasted into count slot (missing n=936 out of 3,210).</td></tr>
+<tr class='l2'><td><code>PMC11623261</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>R1_PCT_MISMATCH</code></td><td>Endocrine Connections</td><td>Table 1: Female prints 440 (44.77%) out of n=921 — true 440/921=47.77% (3.00pp digit typo).</td></tr>
+<tr class='l2'><td><code>PMC11794787</code></td><td>FAERS</td><td>CN</td><td><strong>L2</strong></td><td><code>R1_PCT_MISMATCH</code></td><td>Frontiers in Immunology</td><td>Table 2: Year 2022 Fatal CVAEs prints 17 (19.82%) out of n=57 — true 17/57=29.82% (10.00pp digit typo).</td></tr>
+<tr class='l1'><td><code>PMC13794400</code></td><td>GBD</td><td>INTL</td><td><strong>L1</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Antimicrobial Resistance and Infection Control</td><td>Table 1: Peritoneal/intra-abdominal DALYs 2021 prints 2491417 (2067279, 291556) — inverted/dropped trailing digit; Table 3: Bloodstream infections Deaths 2019 prints 97481 (85516, 85516) — duplicated lower bound, est outside UI.</td></tr>
+<tr class='l2'><td><code>PMC12062390</code></td><td>GBD</td><td>INTL</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>Clinical and Experimental Pediatrics</td><td>Table 1: Misplaced thousands comma in prevalence rates (e.g., High-middle 47,89.75 vs 4,789.75; Australasia 1,1451.22 vs 11,451.22; Western Europe 48,04.80 vs 4,804.80).</td></tr>
+<tr class='l2'><td><code>PMC12700146</code></td><td>GBD</td><td>INTL</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>Global Heart</td><td>Table 3: 25 to 34 years EAPC prints -0.23 (-0.22, -0.23) — inverted CI bounds (4 rows).</td></tr>
+<tr class='l2'><td><code>PMC10936476</code></td><td>NHANES</td><td>INTL</td><td><strong>L2</strong></td><td><code>C1_EST_OUTSIDE_CI</code></td><td>BMJ Open</td><td>Table 1: Current use of antihypertensives aPR=1.13 (1.02 to 1.09) — point estimate outside 95% CI.</td></tr>
+<tr class='l2'><td><code>PMC11380143</code></td><td>NHANES</td><td>INTL</td><td><strong>L2</strong></td><td><code>C2_INVERTED_CI</code></td><td>EJIFCC</td><td>Table 3: Model 4 Quartile 3 OR=1.66 (1.36-1.11) — inverted CI; Model 1 P for trend OR=1.76 (0.57-1.98), P&lt;0.0001 — likely typo 0.57 vs 1.57.</td></tr></tbody>
+</table>
+</body>
+</html>

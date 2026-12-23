@@ -1,0 +1,342 @@
+{
+  "wave": "M17_elite_clinical_firewall",
+  "era": "2021-2026 PMC OA",
+  "total_audited": 1200,
+  "arm_a_china": {
+    "total_audited": 600,
+    "denominators": {
+      "total": 600,
+      "has_reg_block": 301,
+      "has_B_OR": 19,
+      "has_B_SE_Wald": 13,
+      "has_B_SE_z": 0,
+      "has_OR_CI": 296,
+      "has_B_SE_CI": 12,
+      "has_CI_P": 271,
+      "has_Wald_P": 19,
+      "papers_with_raw_alert": 27
+    },
+    "elite_if10_90_reg_block": 239,
+    "bmj_open_reg_block": 62,
+    "live_unretracted_l1": 4,
+    "live_unretracted_l1_elite": 4,
+    "live_unretracted_l1_bmj_open": 0,
+    "live_unretracted_l2": 10,
+    "live_unretracted_total": 14,
+    "segregated_erratum": 1,
+    "segregated_retracted": 0
+  },
+  "arm_b_useu_quarantined": {
+    "total_audited": 600,
+    "denominators": {
+      "total": 600,
+      "has_reg_block": 252,
+      "has_B_OR": 5,
+      "has_B_SE_Wald": 1,
+      "has_B_SE_z": 0,
+      "has_OR_CI": 244,
+      "has_B_SE_CI": 2,
+      "has_CI_P": 199,
+      "has_Wald_P": 6,
+      "papers_with_raw_alert": 21
+    },
+    "elite_if10_90_reg_block": 217,
+    "bmj_open_reg_block": 35,
+    "live_unretracted_l1": 0,
+    "live_unretracted_l1_elite": 0,
+    "live_unretracted_l1_bmj_open": 0,
+    "live_unretracted_l2": 9,
+    "live_unretracted_total": 9,
+    "segregated_erratum": 2,
+    "segregated_retracted": 0
+  },
+  "fp_filtered_auto_8filters": {
+    "shifted_or_summary_row_fp": 9,
+    "ci_of_log_odds_B_fp": 2,
+    "fdr_bonferroni_adjusted_p_fp": 1
+  },
+  "fp_filtered_manual_raw_xml": {
+    "double_dash_typesetting_fp": 1,
+    "wald_z_unlabeled_fp": 1,
+    "overall_variable_p_fp": 2,
+    "md_row_in_combined_hdr_fp": 1,
+    "p_for_interaction_subgroup_fp": 1,
+    "dropped_leading_decimal_dot_fp": 2,
+    "log_odds_ratio_hdr_fp": 1,
+    "thousands_separator_count_fp": 1
+  },
+  "total_fp_papers_removed": 22,
+  "zero_overlap_assertions": {
+    "cross_arm_pmcid_overlap": 0,
+    "exclusion_pmcid_overlap": 0,
+    "exclusion_pmid_overlap": 0,
+    "exclusion_doi_overlap": 0,
+    "quarantine_verified": true,
+    "global_exclusions_applied": {
+      "pmids": 14685,
+      "pmcids": 21525,
+      "dois": 14860
+    }
+  },
+  "m13_mid_tier_benchmark": {
+    "cn_l1": 128,
+    "cn_l12": 214,
+    "cn_reg_denom": 1806,
+    "cn_l1_pct": 7.09,
+    "useu_l1": 7,
+    "useu_l12": 22,
+    "useu_reg_denom": 324,
+    "useu_l1_pct": 2.16,
+    "cn_vs_useu_fisher_p": 0.0002875
+  },
+  "fisher_cn_vs_useu": [
+    {
+      "metric": "Elite IF10-90 ONLY L1 (CN vs US/EU)",
+      "a_hits": 4,
+      "a_denom": 239,
+      "a_pct": 1.67,
+      "b_hits": 0,
+      "b_denom": 217,
+      "b_pct": 0.0,
+      "odds_ratio": null,
+      "fisher_p": 0.12509985233032606
+    },
+    {
+      "metric": "Elite IF10-90 ONLY L1+L2 (CN vs US/EU)",
+      "a_hits": 12,
+      "a_denom": 239,
+      "a_pct": 5.02,
+      "b_hits": 7,
+      "b_denom": 217,
+      "b_pct": 3.23,
+      "odds_ratio": 1.586,
+      "fisher_p": 0.36006083906055175
+    },
+    {
+      "metric": "BMJ Open Control L1 (CN vs US/EU)",
+      "a_hits": 0,
+      "a_denom": 62,
+      "a_pct": 0.0,
+      "b_hits": 0,
+      "b_denom": 35,
+      "b_pct": 0.0,
+      "odds_ratio": null,
+      "fisher_p": 1.0
+    },
+    {
+      "metric": "BMJ Open Control L1+L2 (CN vs US/EU)",
+      "a_hits": 2,
+      "a_denom": 62,
+      "a_pct": 3.23,
+      "b_hits": 2,
+      "b_denom": 35,
+      "b_pct": 5.71,
+      "odds_ratio": 0.55,
+      "fisher_p": 0.6179621569827178
+    },
+    {
+      "metric": "M17 All L1 (per reg-block, CN vs US/EU)",
+      "a_hits": 4,
+      "a_denom": 301,
+      "a_pct": 1.33,
+      "b_hits": 0,
+      "b_denom": 252,
+      "b_pct": 0.0,
+      "odds_ratio": null,
+      "fisher_p": 0.1295387373843815
+    },
+    {
+      "metric": "M17 All L1+L2 (per reg-block, CN vs US/EU)",
+      "a_hits": 14,
+      "a_denom": 301,
+      "a_pct": 4.65,
+      "b_hits": 9,
+      "b_denom": 252,
+      "b_pct": 3.57,
+      "odds_ratio": 1.317,
+      "fisher_p": 0.6698759188064384
+    },
+    {
+      "metric": "M17 All L1 (per total audited, CN vs US/EU)",
+      "a_hits": 4,
+      "a_denom": 600,
+      "a_pct": 0.67,
+      "b_hits": 0,
+      "b_denom": 600,
+      "b_pct": 0.0,
+      "odds_ratio": null,
+      "fisher_p": 0.12437474001935617
+    },
+    {
+      "metric": "M17 All L1+L2 (per total audited, CN vs US/EU)",
+      "a_hits": 14,
+      "a_denom": 600,
+      "a_pct": 2.33,
+      "b_hits": 9,
+      "b_denom": 600,
+      "b_pct": 1.5,
+      "odds_ratio": 1.569,
+      "fisher_p": 0.40027694703170863
+    }
+  ],
+  "firewall_tests_m17_vs_m13": [
+    {
+      "metric": "FIREWALL CN L1: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 4,
+      "a_denom": 239,
+      "a_pct": 1.67,
+      "b_hits": 128,
+      "b_denom": 1806,
+      "b_pct": 7.09,
+      "odds_ratio": 0.223,
+      "fisher_p": 0.0004049477197829521
+    },
+    {
+      "metric": "FIREWALL CN L1+L2: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 12,
+      "a_denom": 239,
+      "a_pct": 5.02,
+      "b_hits": 214,
+      "b_denom": 1806,
+      "b_pct": 11.85,
+      "odds_ratio": 0.393,
+      "fisher_p": 0.0009041710342624484
+    },
+    {
+      "metric": "FIREWALL CN L1: M17 All vs M13 Mid-Tier",
+      "a_hits": 4,
+      "a_denom": 301,
+      "a_pct": 1.33,
+      "b_hits": 128,
+      "b_denom": 1806,
+      "b_pct": 7.09,
+      "odds_ratio": 0.177,
+      "fisher_p": 1.6431055172820355e-05
+    },
+    {
+      "metric": "FIREWALL CN L1+L2: M17 All vs M13 Mid-Tier",
+      "a_hits": 14,
+      "a_denom": 301,
+      "a_pct": 4.65,
+      "b_hits": 214,
+      "b_denom": 1806,
+      "b_pct": 11.85,
+      "odds_ratio": 0.363,
+      "fisher_p": 7.937401388865134e-05
+    },
+    {
+      "metric": "FIREWALL US/EU L1: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 0,
+      "a_denom": 217,
+      "a_pct": 0.0,
+      "b_hits": 7,
+      "b_denom": 324,
+      "b_pct": 2.16,
+      "odds_ratio": 0.0,
+      "fisher_p": 0.04542225143410078
+    },
+    {
+      "metric": "FIREWALL US/EU L1+L2: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 7,
+      "a_denom": 217,
+      "a_pct": 3.23,
+      "b_hits": 22,
+      "b_denom": 324,
+      "b_pct": 6.79,
+      "odds_ratio": 0.458,
+      "fisher_p": 0.08098736771388296
+    },
+    {
+      "metric": "FIREWALL Combined L1: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 4,
+      "a_denom": 456,
+      "a_pct": 0.88,
+      "b_hits": 135,
+      "b_denom": 2130,
+      "b_pct": 6.34,
+      "odds_ratio": 0.131,
+      "fisher_p": 6.635429026213318e-08
+    },
+    {
+      "metric": "FIREWALL Combined L1+L2: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 19,
+      "a_denom": 456,
+      "a_pct": 4.17,
+      "b_hits": 236,
+      "b_denom": 2130,
+      "b_pct": 11.08,
+      "odds_ratio": 0.349,
+      "fisher_p": 1.5030850903082562e-06
+    }
+  ],
+  "verified_cn_l1": [
+    {
+      "pmcid": "PMC9486453",
+      "pmid": "36121654",
+      "doi": "10.1001/jamanetworkopen.2022.31956",
+      "year": 2022,
+      "journal": "JAMA Network Open",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Fudan University",
+      "n_broken_rows": 9,
+      "summary": "[Table 2.] N1: 95% CI [0.74, 1.31] widely spans 1.0 yet P=<.001 ; [Table 2.] Right: 95% CI [0.43, 0.92] excludes 1.0 cleanly yet P=.84 ; [Table 3.] N2: 95% CI [1.09, 1.67] excludes 1.0 cleanly yet P=.18"
+    },
+    {
+      "pmcid": "PMC8873940",
+      "pmid": "35243459",
+      "doi": "10.1016/j.lanwpc.2022.100406",
+      "year": 2022,
+      "journal": "Lancet Regional Health",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Drum Tower Hospital",
+      "n_broken_rows": 3,
+      "summary": "[Table 5] Other vs. urokinase: OR/HR=0.1 strictly outside 95% CI [0.9, 1.1] ; [Table 5] Stent implantation alone: 95% CI [0.49, 0.86] excludes 1.0 cleanly yet P=0.111 ; [Table 5] Other combinations: 95% CI [0.7, 0.89] excludes 1.0 cleanly yet P=0.550"
+    },
+    {
+      "pmcid": "PMC10318682",
+      "pmid": "37400817",
+      "doi": "10.1186/s12916-023-02928-1",
+      "year": 2023,
+      "journal": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Beihang University",
+      "n_broken_rows": 2,
+      "summary": "[Table 3] SBP in resting state: OR/HR=0.644 strictly outside 95% CI [0.807, 0.955] ; [Table 3] BA diameter, mm: OR/HR=11.042 strictly outside 95% CI [0.0, 0.586]"
+    },
+    {
+      "pmcid": "PMC9046105",
+      "pmid": "35497066",
+      "doi": "10.1016/j.eclinm.2022.101336",
+      "year": 2022,
+      "journal": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Hainan Hospital",
+      "n_broken_rows": 2,
+      "summary": "[Table 3] Neutrophils: OR/HR=0.09 strictly outside 95% CI [0.21, 4.66] ; [Table 4] BMI ≥24 kg/m2/ 18.5 kg/m2 to 24 kg/: Impossible P=1.302 (> 1.000)"
+    }
+  ],
+  "verified_useu_l1": [],
+  "segregated_errata": [
+    {
+      "arm": "ArmA_China",
+      "pmcid": "PMC13032148",
+      "pmid": "41893840",
+      "journal": "JAMA Network Open",
+      "reason": "2_broken_rows"
+    },
+    {
+      "arm": "ArmB_USEU",
+      "pmcid": "PMC8575307",
+      "pmid": "34695123",
+      "journal": "PLOS Medicine",
+      "reason": "2_broken_rows"
+    },
+    {
+      "arm": "ArmB_USEU",
+      "pmcid": "PMC11501007",
+      "pmid": "38183998",
+      "journal": "Lancet Specialty/Flagship OA",
+      "reason": "Single-row isolated error (C4_ci_p_flip)"
+    }
+  ]
+}

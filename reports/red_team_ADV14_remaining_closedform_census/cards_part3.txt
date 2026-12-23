@@ -1,0 +1,469 @@
+====================================================================
+#39 [other] 10.1186/s12903-023-02998-w | PMC10251555 | PMID=37291538 | method_M12_5specialties_rct
+LIVE=CLEAN [] | XML=OK (n_tables=7) | RULE=
+TITLE: Caesarean-section delivery and caries risk of 3-year-old Chinese children: a retrospective cohort study
+CLAIM: Multiple logistic regression Tables 5 & 7 violate OR=exp(B) AND Wald CIs across 11 rows (e.g., Occasional brushing: B=0.54, SE=0.14, OR=1.87 [1.54-2.60] vs true exp(0.54)=1.716 [1.30-2.26]; CS delivery: B=0.38, SE=0.03, OR=1.43 [1.10-2.83] vs true exp(0.38)=1.462 [1.38-1.55]).
+  >> Table 1 | Characteristics of children with vaginal or caesarean-section delivery as well as maternal characteristics (rows=56, cols=5)
+    R00:  | Non-exposure groupVD (%) | Exposure groupCSD (%) | χ2 | P value
+    R01: Total | 2115 | 2296 |  | 
+    R02: Child characteristics |  |  |  | 
+    R03: Sex |  |  |  | 
+    R04: Male | 1128 (53.3) | 1225 (53.4) |  | 
+    R05: Female | 987 (46.7) | 1071 (46.6) | 0.0002 | 0.99
+    R06: Gestational weeks |  |  |  | 
+    R07: ≥ 37 | 1863 (88.1) | 1843 (80.3) |  | 
+    R08: < 37 | 252 (11.9) | 453 (19.7) | 49.49 | < 0.001
+    R09: 5-min Apgar scores |  |  |  | 
+    R10: Normal | 1840 (87.0) | 1837 (80.0) |  | 
+    R11: Low | 275 (13.0) | 459 (20.0) | 38.77 | < 0.001
+    R12: Birth weight, g |  |  |  | 
+    R13: > 4000 | 508 (24.0) | 536 (23.3) |  | 
+    R14: 2500–4000 | 1476 (69.8) | 1571 (68.4) |  | 
+    R15: < 2500 | 131 (6.2) | 189 (8.3) | 6.81 | 0.03
+    R16: Feeding patterns before 6 months of age |  |  |  | 
+    R17: Breastfeeding | 302 (14.3) | 318 (13.9) |  | 
+    R18: Mainly breastfeeding | 902 (42.7) | 1060 (46.2) |  | 
+    R19: Mainly bottle feeding | 790 (37.4) | 777 (33.8) |  | 
+    R20: Bottle feeding | 121 (5.6) | 141 (6.1) | 7.36 | 0.06
+    R21: Tooth brushing |  |  |  | 
+    R22: Regular | 662 (31.3) | 722 (31.5) |  | 
+    R23: Frequent | 1082 (51.2) | 1172 (51.1) |  | 
+    R24: Occasional | 371 (17.5) | 402 (17.4) | 0.01 | 0.99
+    R25: Maternal characteristics |  |  |  | 
+    R26: Age when pregnant, years |  |  |  | 
+    R27: > 34 | 465 (22.0) | 735 (32.0) |  | 
+    R28: 25–34 | 1417 (64.0) | 1424 (62.0) |  | 
+    R29: < 25 | 233 (14.0) | 137 (6.0) | 78.38 | < 0.001
+    R30: Body mass index in early pregnancy, kg/m2 |  |  |  | 
+    R31: ≥ 25 | 465 (22.0) | 593 (25.8) |  | 
+    ... (24 more rows)
+  >> Table 2 | Prevalence of ECC in children with vaginal delivery (VD) and caesarean-section delivery (CSD) (rows=5, cols=5)
+    R00:  | VD group | CSD group | χ2/t | P value
+    R01: Total | 2115 | 2296 |  | 
+    R02: ECC (%) | 441 (20.9) | 634 (27.6) | 26.95* | < 0.001**
+    R03: dmft (overall participants) | 0.5 ± 1.2 | 0.6 ± 2.0 | 2.44*** | 0.02
+    R04: dmft (ECC children) | 1.7 ± 1.7 | 2.1 ± 2.1 | 3.92*** | < 0.001
+    FOOT: * Chi-square test; ** crude odds ratio (OR): 1.45, 95% confidence interval: 1.26 to 1.66; *** Student’s t test. ECC: early childhood caries; dmft: numbers of decayed, missing and filled primary teeth
+
+====================================================================
+#40 [M9] 10.2147/bctt.s402109 | PMC10149777 | PMID=37139241 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=2) | RULE=regression_exp_beta
+TITLE: Validation of a Disease-Free Survival Prediction Model Using UBE2C and Clinical Indicators in Breast Cancer Patients
+CLAIM: Table 2 Cox regression contains 2 exp(beta)!=OR contradictions consistent with factor-of-10 decimal shifts in beta (Age: beta=-0.13, OR=0.987 vs exp=0.878; MRM: beta=-0.26, OR=0.974 vs exp=0.771).
+  >> Table 2 | Cox Univariate and Multivariate Regression Analysis (rows=29, cols=9)
+    R00:  | Single Factor | __SPAN(Single Factor)__ | __SPAN(Single Factor)__ | __SPAN(Single Factor)__ | Multiple Factors | __SPAN(Multiple Factors)__ | __SPAN(Multiple Factors)__ | __SPAN(Multiple Factors)__
+    R01: __SPAN()__ | β | P | OR | 95% CI | β | P | OR | 95% CI
+    R02: UBE2C_mRNAa | 4.221 | <0.001* | 68.068 | 12.10–382.928 | 3.862 | 0.002* | 47.56 | 4.263–530.627
+    R03: UBE2C_IHC (Neg)b |  | 0.096 |  |  |  | 0.030* |  | 
+    R04: Low | 0.975 | 0.227 | 2.651 | 0.546–12.881 | 0.321 | 0.783 | 1.378 | 0.141–13.442
+    R05: Mid | −1.795 | 0.025* | 0.166 | 0.035–0.797 | −2.891 | 0.004* | 0.056 | 0.008–0.390
+    R06: High | 0.156 | 0.726 | 1.169 | 0.488–2.798 | 0.666 | 0.308 | 1.946 | 0.548–6.911
+    R07: Age | −0.13 | 0.577 | 0.987 | 0.943–1.033 | 0.008 | 0.819 | 1.008 | 0.945–1.075
+    R08: BMI | −0.122 | 0.347 | 0.885 | 0.686–1.442 | −0.203 | 0.259 | 0.817 | 0.574–1.161
+    R09: Operation (BCT) |  |  |  |  |  |  |  | 
+    R10: MRM | −0.26 | 0.953 | 0.974 | 0.407–2.329 | 0.400 | 0.556 | 1.491 | 0.394–5.640
+    R11: Pathological_grade (G1) |  | 0.132 |  |  |  | 0.234 |  | 
+    R12: G2 | 0.572 | 0.308 | 1.772 | 0.589–5.326 | 0.133 | 0.852 | 1.142 | 0.283–4.612
+    R13: G3 | 1.156 | 0.046* | 3.177 | 1.022–9.882 | −1.499 | 0.241 | 0.223 | 0.018–2.736
+    R14: T (T1) |  | 0.477 |  |  |  | 0.392 |  | 
+    R15: T2 | 0.380 | 0.507 | 1.462 | 0.476–4.488 | −0.262 | 0.735 | 0.769 | 0.169–3.508
+    R16: T3 | 0.940 | 0.225 | 2.560 | 0.562–11.668 | 0.890 | 0.465 | 2.434 | 0.223–26.548
+    R17: N (N0) |  | 0.22 |  |  |  | 0.438 |  | 
+    R18: N1 | 0.118 | 0.840 | 1.125 | 0.357–3.541 | −0.564 | 0.447 | 0.569 | 0.133–2.434
+    R19: N2 | 1.269 | 0.018 | 3.558 | 1.246–10.161 | 0.501 | 0.637 | 1.650 | 0.206–13.208
+    R20: ER (Neg) |  | 0.058 |  |  |  | 0.792 |  | 
+    R21: Low | −0.841 | 0.196 | 0.431 | 0.121–1.541 | 0.725 | 0.496 | 2.064 | 0.256–16.612
+    R22: High | −1.093 | 0.023* | 0.335 | 0.131–0.858 | 0.419 | 0.629 | 1.520 | 0.192–12.055
+    R23: PR (Neg) |  | 0.084 |  |  |  | 0.333 |  | 
+    R24: Low | −1.492 | 0.150 | 0.225 | 0.029–1.715 | −2.142 | 0.139 | 0.117 | 0.007–2.733
+    R25: High | −0.905 | 0.062 | 0.405 | 0.156–1.047 | −0.764 | 0.397 | 0.466 | 0.079–2.733
+    R26: HER-2 (Neg) |  |  |  |  |  |  |  | 
+    R27: Pos | −0.409 | 0.468 | 0.664 | 0.220–2.004 | −0.486 | 0.492 | 0.615 | 0.154–2.459
+    R28: Ki-67 | 0.055 | <0.001* | 1.057 | 1.029–1.085 | 0.045 | 0.013* | 1.046 | 1.009–1.083
+    FOOT: Notes: a,bUBE2C_mRNA was not included in UBE2C IHC data in the COX multifactor regression analysis, and the COX regression calculated for UBE2C IHC was not included in UBE2C_mRNA data. *Indicates a statistically significant difference in the variable between the two groups. Varia
+
+====================================================================
+#41 [M1] 10.3390/cancers15184584 | PMC10526312 | PMID=37760555 | method_M1_closedform_clinical_cn_vs_useu
+LIVE=CLEAN [] | XML=OK (n_tables=6) | RULE=effect_outside_ci
+TITLE: Development and Validation of Pretreatment Serum Total Bilirubin as a Biomarker to Predict the Clinical Outcomes in Primary Central Nervous System Lymphoma: A Multicenter Cohort Study
+CLAIM: Table 4 OS row (Gamma-GT) reports HR=0.148 (95% CI 0.995-1.030) — strictly outside CI by 0.847 — alongside an impossible p-value of 1.030 (likely column-shift/structural corruption in published table).
+  >> Table 4 | Univariate and multivariate analyses of overall survival (OS) and progression-free survival (PFS) in the discovery cohort. (rows=22, cols=5)
+    R00:  | OS | PFS | __SPAN(PFS)__ | __SPAN(PFS)__
+    R01: __SPAN()__ | HR (95% CI) | p | HR (95% CI) | p
+    R02: Univariate analysis |  |  |  | 
+    R03: Age, y | 1.061 (1.024, 1.100) | 0.001 | 1.015 (0.991, 1.039) | 0.221
+    R04: Sex (male vs. female) | 1.053 (0.487, 2.276) | 0.895 | 1.158 (0.663, 2.022) | 0.606
+    R05: Diabetes (yes vs. no) | 2.148 (0.492, 9.378) | 0.309 | 1.849 (0.731, 4.680) | 0.194
+    R06: Hypertension (yes vs. no) | 1.215 (0.515, 2.865) | 0.657 | 1.089 (0.580, 2.046) | 0.790
+    R07: BMI, kg/ m2 | 1.011 (0.901, 1.133) | 0.858 | 1.050 (0.969, 1.138) | 0.230
+    R08: ALT, U/L | 1.022 (0.993, 1.053) | 0.138 | 1.009 (0.989, 1.029) | 0.391
+    R09: AST, U/L | 1.026 (0.992, 1.062) | 0.138 | 1.011 (0.988, 1.036) | 0.351
+    R10: Gamma-GT, U/L | 0.148 (0.995, 1.030) | 1.030 | 1.005 (0.993, 1.018) | 0.412
+    R11: Total bilirubin, µmol/L (≥12.0 vs. <12.0) | 2.458 (1.087, 5.555) | 0.031 | 1.637 (0.954, 2.810) | 0.074
+    R12: Multivariate analysis |  |  |  | 
+    R13: Age, y | 1.082 (1.037, 1.128) | <0.001 | 1.015 (0.989, 1.042) | 0.266
+    R14: Sex (male vs. female) | 0.978 (0.405, 2.361) | 0.960 | 1.193 (0.642, 2.217) | 0.577
+    R15: Diabetes (yes vs. no) | 1.505 (0.271, 8.371) | 0.640 | 1.701 (0.577, 5.020) | 0.336
+    R16: Hypertension (yes vs. no) | 0.804 (0.311, 2.078) | 0.652 | 0.991 (0.487, 2.014) | 0.980
+    R17: BMI, kg/ m2 | 1.059 (0.937, 1.196) | 0.362 | 1.053 (0.965, 1.149) | 0.249
+    R18: ALT, U/L | 0.961 (0.891, 1.036) | 0.295 | 0.992 (0.942, 1.044) | 0.744
+    R19: AST, U/L | 1.029 (0.943, 1.124) | 0.516 | 1.017 (0.960, 1.077) | 0.567
+    R20: Gamma-GT, U/L | 1.021 (0.995, 1.047) | 0.119 | 1.002 (0.986, 1.019) | 0.796
+    R21: Total bilirubin, µmol/L (≥12.0 vs. <12.0) | 3.912 (1.332, 11.493) | 0.013 | 1.957 (1.042, 3.675) | 0.037
+
+====================================================================
+#42 [M1] 10.2174/1570159x21666221118164612 | PMC10190139 | PMID=36411567 | method_M1_closedform_clinical_cn_vs_useu
+LIVE=CLEAN [] | XML=OK (n_tables=4) | RULE=youden_mismatch
+TITLE: Early Efficacy of Antipsychotic Medications at Week 2 Predicts Subsequent Responses at Week 6 in a Large-scale Randomized Controlled Trial
+CLAIM: Table 2 reports Youden Index = Sens + Spec (omitting '-1') across ALL 6 rows (e.g., 74.16% + 69.17% = 143.33% reported as Youden 1.43 instead of 0.433; 89.58% + 64.03% reported as 1.54 instead of 0.536).
+  >> Table 2 | Prediction of responses at week 6 through early efficacy at week 2 and week 4 with cut-off values of 25% and 50%. (rows=7, cols=11)
+    R00: (A Cut-Off of 25%/50%) | __SPAN((A Cut-Off of 25%/50%))__ | Threshold | Specificity (%) | Sensitivity (%) | FPR (%) | PPV (%) | NPV (%) | Accuracy (%) | Youden Index (%) | AUC
+    R01: Overall sample | Week 2Predicting Week 6a | 15.48/22.52 | 69.17/72.67 | 74.16/67.42 | 30.83/27.33 | 92.25/75.75 | 35.11/63.78 | 73.32/69.73 | 1.43/1.40 | 0.766/0.769
+    R02: __SPAN(Overall sample)__ | Week 4Predicting Week 6b | 24.56/41.00 | 64.03/80.35 | 89.58/80.98 | 35.97/19.65 | 92.49/83.92 | 55.38/76.93 | 85.28/80.70 | 1.54/1.61 | 0.814/0.873
+    R03: First-onset patients | Week 2Predicting Week 6a | 15.43/27.95 | 66.01/80.71 | 75.84/57.55 | 33.99/19.29 | 91.22/80.11 | 37.00/58.46 | 74.10/67.40 | 1.42/1.38 | 0.750/0.757
+    R04: __SPAN(First-onset patients)__ | Week 4Predicting Week 6b | 22.59/40.32 | 56.86/74.73 | 91.15/83.90 | 43.14/25.27 | 90.77/81.76 | 58.00/77.46 | 85.09/80.00 | 1.48/1.59 | 0.787/0.861
+    R05: Relapsed patients | Week 2Predicting Week 6a | 15.48/22.52 | 70.54/74.06 | 73.55/67.17 | 29.46/25.94 | 92.69/76.17 | 34.44/64.64 | 73.05/70.26 | 1.44/1.41 | 0.774/0.774
+    R06: __SPAN(Relapsed patients)__ | Week 4Predicting Week 6b | 25.51/40.97 | 68.27/82.08 | 88.23/80.34 | 31.73/17.92 | 93.38/84.70 | 53.32/77.18 | 84.94/81.12 | 1.56/1.62 | 0.828/0.878
+    FOOT: Abbreviations: FPR, false positive rate; PPV, positive predictive value; NPV, negative predictive value; AUC, area under the curve.Note: aThe prediction was achieved by adopting the reduction rate of PANSS total score at week 2 as a predictor. b The prediction was achieved by ado
+
+====================================================================
+#43 [M1] 10.12659/msm.940251 | PMC10281065 | PMID=37317506 | method_M1_closedform_clinical_cn_vs_useu
+LIVE=CLEAN [] | XML=OK (n_tables=4) | RULE=youden_mismatch
+TITLE: Risk Prediction for Rapidly Progressive Interstitial Lung Disease in Anti-MDA5-Positive Dermatomyositis: The CRAFT Model
+CLAIM: Table 3 miscomputes Youden Index as Sens - Spec (instead of Sens + Spec - 1) across ALL 13 biomarker rows (e.g., Age: Sens=0.857, Spec=0.438, Youden reported 0.419 vs exact 0.295; CAR: Sens=0.714, Spec=0.219, Youden reported 0.495 vs exact -0.067).
+  >> Table 3 | The cut-off values of candidate variables. (rows=14, cols=5)
+    R00: Variables | Values | Sensitivity | Specificity | Youden index
+    R01: Age | 50.5 | 0.857 | 0.438 | 0.419
+    R02: CAR | 0.2944 | 0.714 | 0.219 | 0.495
+    R03: FIB | 3.18 | 0.905 | 0.613 | 0.292
+    R04: TT | 20.35 | 0.476 | 0.161 | 0.315
+    R05: CRP | 10.6 | 0.714 | 0.188 | 0.526
+    R06: C4 | 0.255 | 0.600 | 0.226 | 0.374
+    R07: PCT | 0.265 | 0.556 | 0.105 | 0.451
+    R08: RDW-SD | 43.25 | 0.806 | 0.450 | 0.356
+    R09: RDW-CV | 12.9 | 0.969 | 0.524 | 0.445
+    R10: ALB | 28.5 | 0.969 | 0.667 | 0.302
+    R11: Calcium | 2.25 | 0.219 | 0.000 | 0.219
+    R12: CD3+ T cells | 61.485 | 0.929 | 0.550 | 0.379
+    R13: Ts cells | 23.78 | 0.679 | 0.200 | 0.479
+    FOOT: CAR – C-reactive protein to albumin ratio; FIB – fibrinogen; TT – thrombin time; CRP – C-reactive protein; PCT – procalcitonin; RDW-SD – red blood cell distribution width-standard deviation; RDW-CV – red blood cell distribution width-coefficient of variation; ALB – albumin.
+
+====================================================================
+#44 [M9] 10.1007/s10072-023-07276-9 | PMC11081976 | PMID=38157103 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=4) | RULE=regression_exp_beta
+TITLE: Relationship between serum endothelin-1 and in-stent restenosis following vertebral artery stenting
+CLAIM: Table 4 multivariate logistic regression is mathematically broken across ALL 5 rows: 4 exp(beta)!=OR contradictions AND 4 ORs strictly outside their own 95% CIs (Stent diameter: beta=0.061, OR=2.067 [0.032-1.102]; Stent length: beta=0.067, OR=1.899 [1.116-2.237], p=0.000; LDL: OR=0.768 [1.228-3.337]; TG: beta=0.051, OR=0.882 [0.147-0.450]; ET-1: beta=0.007, OR=1.502 [0.042-0.212]).
+  >> Table 4 | Multivariate logistic regression analysis (rows=6, cols=6)
+    R00: Characters | β value | P-value | Wald | OR value | 95% CI
+    R01: Stent diameter (mm) | 0.061 | 0.494 | 3.845 | 2.067 | 0.032–1.102
+    R02: Stent length (mm) | 0.067 | 0.000 | 0.688 | 1.899 | 1.116–2.237
+    R03: LDL | − 0.232 | 0.001 | 4.442 | 0.768 | 1.228–3.337
+    R04: TG | 0.051 | 0.290 | 1.068 | 0.882 | 0.147–0.450
+    R05: ET-1 | 0.007 | 0.000 | 4.934 | 1.502 | 0.042–0.212
+    FOOT: Multivariate logistic regression analysis showed that ET-1, stent length, and LDL were independently associated with ISR (all p < 0.05)
+
+====================================================================
+#45 [M9] 10.1080/0886022x.2023.2290179 | PMC11001318 | PMID=38059492 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=2) | RULE=accuracy_outside_sens_spec
+TITLE: The value of transthoracic echocardiography and chest X-ray in locating the tip of central venous catheter in dialysis patients: a comparative study with computed tomography imaging
+CLAIM: Table 2 CXR diagnostic table contains 2 rows where Accuracy lies far outside [Sensitivity, Specificity] (Position 2: Sens=83.72%, Spec=83.72%, Acc=71.25%, gap=12.47 pp; Position 3: Sens=38.18%, Spec=72.38%, Acc=88.18%, gap=15.80 pp).
+  >> Table 2. | Comparison of diagnostic value between transthoracic ultrasound and chest X-ray. (rows=11, cols=8)
+    R00: diagnostic method | position | Sensitivity (%) | specificity (%) | positive predictive value (%) | negative predictive value (%) | accuracy (%) | Kappa value
+    R01: TTE | 1 | 60.00 | 100.00 | 100.00 | 97.40 | 97.50 | 0.738
+    R02: __SPAN(TTE)__ | 2 | 81.40 | 94.87 | 85.37 | 93.28 | 91.25 | 0.774
+    R03: __SPAN(TTE)__ | 3 | 90.91 | 90.48 | 83.33 | 95.00 | 90.63 | 0.797
+    R04: __SPAN(TTE)__ | 4 | 95.65 | 94.74 | 88.00 | 98.18 | 95.00 | 0.881
+    R05: __SPAN(TTE)__ | 5 | 50.00 | 100.00 | 100.0 | 98.09 | 98.13 | 0.019
+    R06: CXR | 1 | 40.00 | 97.33 | 50.00 | 96.05 | 93.75 | 0.412
+    R07: __SPAN(CXR)__ | 2 | 83.72 | 83.72 | 48.00 | 91.76 | 71.25 | 0.408
+    R08: __SPAN(CXR)__ | 3 | 38.18 | 72.38 | 42.00 | 69.09 | 88.18 | 0.108
+    R09: __SPAN(CXR)__ | 4 | 32.61 | 92.98 | 65.22 | 77.37 | 75.63 | 0.301
+    R10: __SPAN(CXR)__ | 5 | 16.67 | 98.05 | 25.00 | 96.79 | 95.00 | 0.012
+    FOOT: Positions 15 are respectively the Superior vena cava (SVC) entrance to the right atrium (RA) and the last 3 cm in front of it, the upper right atrium, the middle right atrium, the lower right atrium, and the Inferior vena cava (IVC).
+  PARA0: The sensitivity of TTE in locating the tip of CVC was similar to that of CXR in the upper right atrium, but higher than that of CXR in the other four positions. The specificity, positive predictive value, negative predictive value, and accuracy of TTE in locating the tip of CVC were higher than those of CXR in the last 3 cm before the SVC-RA, upper right atrium, middle right atrium, lower right at
+  PARA1: According to the expert consensus in China in 2019, the location of vascular access for hemodialysis should be in the middle and upper right atrium [7]. Most previous studies have classified the position of the CVC tip as ideal or abnormal. However, the tip position should not be divided into as such. For patients with dialysis, the catheter should not be placed in an ideal position, but should be
+  PARA2: The number of patients with correctly placed catheters in this study was lower than that previously reported [16,17]; however, this was a comparative study of the diagnostic value of TTE and CXR compared to CT. We did not closely evaluate the accuracy of catheter placement; therefore, the low number of patients seems unlikely to affect the results. The misdiagnosis rate of CXR was 47.50%, whereas 
+  PARA3: To our knowledge, this is the first study to rigorously compare TTE and CXR with CT. Our research results confirmed that TTE and CXR are more reliable than CT for identifying the tip of the catheter. TTE has good accuracy and high consistency with CT. Postoperative CXR is also feasible; however, its accuracy is poor. This study proves that the examination results of TTE can only be used as an indi
+
+====================================================================
+#46 [M1] 10.3390/diagnostics12092074 | PMC9497473 | PMID=36140476 | method_M1_closedform_clinical_cn_vs_useu
+LIVE=CLEAN [] | XML=OK (n_tables=4) | RULE=youden_mismatch
+TITLE: Can Ultrasound and Contrast-Enhanced Ultrasound Help Differentiate between Subpleural Focal Organizing Pneumonia and Primary Lung Malignancy?
+CLAIM: Table 4 omits '-1' in Youden Index (reporting Sens+Spec > 1.0) across all 3 rows (e.g., Homogeneous enhancement: Sens=0.840, Spec=0.826, Youden reported 1.666 vs exact 0.666; Air bronchial sign: 1.502 vs 0.502; Acute angle: 1.289 vs 0.289).
+  >> Table 4 | Independent Predictors of FOP From Combined use of US and CEUS Based on Logistic Regression. (rows=4, cols=10)
+    R00: Variables | Hazard Ratio (B) | Standard Error (Sx) | Wald Value | p | OR (95% CI) | Area | Sensitivity | Specificity | Youden Index
+    R01: Homogeneous enhancement | 3.433 | 1.118 | 9.438 | 0.01 | 35.26 [2.38, 522.65] | 0.833 | 0.840 | 0.826 | 1.666
+    R02: Air bronchial sign | 1.759 | 0.825 | 4.546 | 0.025 | 6.9 [1.28, 37.18] | 0.746 | 0.840 | 0.662 | 1.502
+    R03: Acute angle | 1.963 | 0.851 | 5.317 | 0.033 | 6.18 [1.16, 33.09] | 0.644 | 0.680 | 0.609 | 1.289
+    FOOT: FOP: focal organizing pneumonia; US: ultrasound; CEUS: contrast-enhanced ultrasound; OR: odds ratio; CI: confidence interval.
+
+====================================================================
+#47 [other] 10.1016/j.iliver.2022.10.004 | PMC12212652 | PMID=40636345 | method_M7_global_stratified_denominator
+LIVE=CORRECTION ['CORRECTION'] | XML=OK (n_tables=3) | RULE=arm_sum_exceeds_total
+TITLE: Anatomical hepatectomy for achieving textbook outcome for perihilar cholangiocarcinoma treated with curative-intent resection: A multicenter study
+CLAIM: [L1:arm_sum_exceeds_total] Table 1 stage IV count sum 42+24=66 exceeds Total N=52 by 14 patients
+  CR_NOTICES: [{'type': 'erratum', 'label': 'Erratum', 'doi': '10.1016/j.iliver.2025.100157', 'date': [[2025, 6, 1]]}]
+  PM_COMMENTS: [{'RefType': 'ErratumIn', 'RefSource': 'ILIVER. 2025 Apr 01;4(2):100157. doi: 10.1016/j.iliver.2025.100157.', 'PMID': '41623676'}]
+  >> Table 1 | Comparisons of the clinical characteristics between the two groups of patients according to the type of hepatectomy. (rows=39, cols=5)
+    R00: Characteristic | Total (N = 333) | AH group (N = 225) | Non-AH group (N = 108) | p-value
+    R01: Age | 58.0 (48, 64) | 56.0 (48, 63) | 62.0 (49, 66) | 0.015
+    R02: Male, sex | 214 (64.3%) | 141 (62.7%) | 73 (67.6%) | 0.380
+    R03: ASA grade >2 | 35 (10.5%) | 23 (10.2%) | 12 (11.1%) | 0.804
+    R04: Child‒Pugh grade B | 66 (19.8%) | 39 (17.3%) | 27 (25%) | 0.100
+    R05: Preoperative biliary drainage |  |  |  | 0.228
+    R06: PTCD | 74 (22.2%) | 52 (23.1%) | 22 (20.4%) | 
+    R07: ENBD | 22 (6.6%) | 19 (8.4%) | 3 (2.7%) | 
+    R08: Hepatolithiasis | 25 (7.5%) | 18 (8.0%) | 7 (6.5%) | 0.623
+    R09: Comorbidity | 83 (24.9%) | 57 (25.3%) | 26 (24.1%) | 0.804
+    R10: Chronic hepatitis | 26 (7.8%) | 14 (6.2%) | 12 (11.1%) | 0.120
+    R11: Hemoglobin, g/L | 122.1 ± 24.7 | 122.2 ± 23.1 | 122.0 ± 27.9 | 0.710
+    R12: ALT, U/L | 75.0 (49.3, 161.2) | 73.3 (49.0, 161.1) | 83.5 (52.2, 174.8) | 0.432
+    R13: AST, U/L | 80.0 (49.8, 133.0) | 77 (49.7, 133) | 85 (51.1, 133.8) | 0.652
+    R14: CA 19–9, U/L | 133.8 (49.14, 347.3) | 133.8 (48.3, 358.2) | 137.3 (51.0, 303.6) | 0.989
+    R15: TB, μmol/L | 161.1 (70.0, 256.0) | 143.4 (24.8, 253.6) | 175.2 (65.1, 285.8) | 0.093
+    R16: Cirrhosis | 30 (9.0%) | 18 (%) | 12 (11.1%) | 0.353
+    R17: Maximum tumor size | 2.9 ± 1.3 | 2.9 ± 1.3 | 2.9 ± 1.2 | 0.941
+    R18: Bismuth‒Corlette |  |  |  | 0.656
+    R19: I/II stage | 77 (23.1%) | 51 (22.7%) | 26 (24.1%) | 
+    R20: III stage | 204 (61.3%) | 132 (58.7%) | 58 (53.7%) | 
+    R21: IV stage | 52 (15.6%) | 42 (18.6%) | 24 (22.2%) | 
+    R22: 8th AJCC stage |  |  |  | 0.142
+    R23: I/II stage | 170 (51.1%) | 123 (54.7%) | 47 (43.5%) | 
+    R24: III stage | 153 (45.9%) | 95 (42.2%) | 58 (53.7%) | 
+    R25: IV stage | 10 (3%) | 7 (3.1%) | 3 (2.8%) | 
+    R26: Poor differentiation | 47 (14.1%) | 32 (14.2%) | 15 (13.9%) | 0.935
+    R27: Macrovascular invasion | 86 (25.8%) | 53 (23.6%) | 33 (30.6%) | 0.172
+    R28: Microvascular invasion | 37 (11.1%) | 26 (11.6%) | 11 (10.2%) | 0.710
+    R29: Peripheral nerve invasion | 102 (30.6%) | 72 (32.0%) | 30 (27.8%) | 0.434
+    R30: Type of hepatectomy |  |  |  | 0.876
+    R31: H1234–B | 30 (9.0%) | 19 (8.4%) | 11 (10.2%) | 
+    ... (7 more rows)
+    FOOT: Data are presented as mean ± standard deviation, n (%), or median (quartile).Abbreviations: AH, anatomical hepatectomy; AJCC, American Joint Committee on Cancer; ALT, alanine aminotransferase; ASA, American Society of Anesthesiologists; AST, aspartate transaminase; B, extrahepati
+
+====================================================================
+#48 [M9] 10.2147/jir.s383903 | PMC9739063 | PMID=36510493 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=6) | RULE=effect_outside_ci
+TITLE: NLRP3 Inflammasome May Be a Biomarker for Risk Stratification in Patients with Acute Coronary Syndrome
+CLAIM: Table 5 logistic regression uric acid row reports OR=0.338 (95% CI 0.999-1.003) strictly outside its CI alongside an impossible p-value of 1.001 (>1.0, structural table-shift corruption).
+  >> Table 5 | Logistic Regression Analysis of Predictors of High Risk in ACS Patients (rows=10, cols=7)
+    R00: Variables | OR | 95% CI | P-value | Adjusted OR | 95% CI | P-value
+    R01: Male | 1.143 | 0.690–1.893 | 0.604 |  |  | 
+    R02: HR | 1.030 | 1.012–1.048 | 0.001 | 1.017 | 0.997–1.037 | 0.105
+    R03: NLRP3 | 2.497 | 1.530–4.074 | < 0.001 | 2.013 | 1.174–3.452 | 0.011
+    R04: WBC | 1.137 | 1.059–1.222 | < 0.001 | 1.107 | 1.020–1.202 | 0.015
+    R05: CRP | 1.020 | 1.006–1.034 | 0.005 | 1.010 | 0.996–1.024 | 0.151
+    R06: D-dimer | 1.369 | 1.065–1.759 | 0.014 | 1.108 | 0.849–1.446 | 0.451
+    R07: cTnI | 1.034 | 1.003–1.066 | 0.030 |  |  | 
+    R08: LDL | 1.114 | 0.838–1.481 | 0.458 |  |  | 
+    R09: uric acid | 0.338 | 0.999–1.003 | 1.001 |  |  | 
+    FOOT: Abbreviations: ACS, acute coronary syndrome; OR, odds ratio; CI, confidence interval; HR, heart rate; WBC, white blood cell; CRP, C-reactive protein; cTnI, Troponin I; LDL, low-density lipoprotein cholesterol.
+
+====================================================================
+#49 [M9] 10.1186/s12885-021-08178-9 | PMC8077841 | PMID=33902502 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=2) | RULE=regression_exp_beta
+TITLE: Development and validation of nomograms for predicting axillary non-SLN metastases in breast cancer patients with 1–2 positive sentinel lymph node macro-metastases: a retrospective analysis of two independent cohorts
+CLAIM: Table 2 reports 3 exp(beta)!=OR contradictions across Models 1 and 2 (No. of positive SLN M1: beta=1.342, OR=2.740 vs exp=3.827; M2: beta=1.376, OR=2.786 vs exp=3.959; CEA M2: beta=0.898, OR=2.128 vs exp=2.455).
+  >> Table 2 | Risk factors for axillary non-SLN metastases in breast cancer patients with 1–2 positive sentinel lymph node (rows=13, cols=7)
+    R00:  | Model 1 | __SPAN(Model 1)__ | __SPAN(Model 1)__ | Model 2 | __SPAN(Model 2)__ | __SPAN(Model 2)__
+    R01: Intercept and variable | β | 95% OR | P value | β | 95% OR | P value
+    R02: Intercept | −1.298 |  | 0.003 | −1.168 |  | 0.011
+    R03: No. of tumor lesions | 1.014 | 2.757 (1.806 to 4.210) | < 0.001 | 1.034 | 2.811 (1.812 to 4.361) | < 0.001
+    R04: Tumor grade | 0.664 | 1.942 (1.246 to 3.027) | 0.003 | 0.655 | 1.925 (1.217 to 3.045) | 0.005
+    R05: LVI | 0.862 | 2.369 (1.574 to 3.565) | < 0.001 | 0.866 | 2.378 (1.558 to 3.630) | < 0.001
+    R06: No. of positive SLN | 1.342 | 2.740 (1.590 to 4.717) | < 0.001 | 1.376 | 2.786 (1.595 to 4.878) | < 0.001
+    R07: No. of negative SLN | __SPAN(No. of negative SLN)__ | __SPAN(No. of negative SLN)__ | __SPAN(No. of negative SLN)__ | __SPAN(No. of negative SLN)__ | __SPAN(No. of negative SLN)__ | __SPAN(No. of negative SLN)__
+    R08: ≥ 2 | reference |  |  | reference |  | 
+    R09: 1 | 0.979 | 2.662 (1.393 to 5.087) | 0.003 | 0.750 | 2.117 (1.085 to 4.130) | 0.028
+    R10: 0 | 0.729 | 2.072 (1.099 to 3.907) | 0.024 | 0.568 | 1.765 (0.919 to 3.390) | 0.088
+    R11: CA 15–3 | NA | NA | NA | 1.388 | 4.006 (2.330 to 6.887) | < 0.001
+    R12: CEA | NA | NA | NA | 0.898 | 2.128 (1.323 to 3.425) | 0.002
+    FOOT: model 1: based on clinicopathological characteristics alonemodel 2: based on clinicopathological features and serum tumor markersAbbreviations: OR odds ratio, LVI lymphovascular invasion, SLN sentinel lymph node, CA carbohydrate antigen, CEA carcinoembryonic antigen
+
+====================================================================
+#50 [other] 10.3389/fnagi.2021.698988 | PMC8414891 | PMID=34483881 | method_M11_tcm_clinical_netpharm
+LIVE=CLEAN [] | XML=OK (n_tables=3) | RULE=effect_outside_ci
+TITLE: Acupuncture Reduced the Risk for Insomnia in Stroke Patients: A Propensity-Score Matched Cohort Study
+CLAIM: Table 3 contains 2 adjusted HRs strictly outside their own 95% CIs (Age >=80: HR=0.18 [0.23-0.36], p=0.000; Cerebral hemisphere: HR=1.10 [0.12-1.01], p=0.905) alongside structural column/unit corruption (Yes Total Person-Years=1,512 vs component sum 151,281; Mental disorder Yes Crude HR=0.14 [0.14-0.42]).
+  >> Table 3 | The respective hazard ratios and Incidence rates of the acupuncture and non-acupuncture cohorts before and after adjustment for gender, age, stroke type, stroke site, and baseline  (rows=52, cols=11)
+    R00: Variables | Acupuncture treatment | __SPAN(Acupuncture treatment)__ | __SPAN(Acupuncture treatment)__ | __SPAN(Acupuncture treatment)__ | __SPAN(Acupuncture treatment)__ | __SPAN(Acupuncture treatment)__ | Compared with non-acupuncture users | __SPAN(Compared with non-acupunc)__ | __SPAN(Compared with non-acupunc)__ | __SPAN(Compared with non-acupunc)__
+    R01:  | No (n=1680) | __SPAN(No (n=1680))__ | __SPAN(No (n=1680))__ | Yes (n=1680) | __SPAN(Yes (n=1680))__ | __SPAN(Yes (n=1680))__ |  |  |  | 
+    R02:  | Event | Person | IR† | Event | Person | IR† | Crude HR | p | Adjusted HR | p
+    R03:  |  | Years |  |  | Years |  | (95% CI) | value | (95% CI) | value
+    R04: Total | 500 | 2,24,397 | 0.22 | 221 | 1,512 | 0.15 | 0.22 (0.19–0.26) | 0.000 | 0.27 (0.23–0.32) | 0.000
+    R05: Sex | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__ | __SPAN(Sex)__
+    R06: Men | 284 | 1,39,808 | 2.03 | 136 | 99,013 | 1.37 | 0.24 (0.20–0.30) | 0.000 | 0.28 (0.23–0.35) | 0.000
+    R07: Women | 216 | 84,589 | 2.55 | 85 | 52,268 | 1.62 | 0.20 (0.15–0.25) | 0.000 | 0.26 (0.20–0.34) | 0.000
+    R08: Age group | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__ | __SPAN(Age group)__
+    R09: 18–39 | 16 | 1,706 | 9.38 | 6 | 369 | 16.26 | 0.32 (0.12–0.82) | 0.017 | 0.22 (0.06–0.81) | 0.013
+    R10: 40–59 | 129 | 34,797 | 3.71 | 62 | 22,747 | 2.73 | 0.23 (0.17–0.31) | 0.000 | 0.31 (0.23–0.44) | 0.000
+    R11: 60–79 | 260 | 1,30,961 | 1.99 | 122 | 89,649 | 1.36 | 0.24 (0.19–0.29) | 0.000 | 0.28 (0.23–0.36) | 0.000
+    R12: ≥80 | 95 | 56,931 | 1.67 | 31 | 38,515 | 0.80 | 0.15 (0.10–0.23) | 0.000 | 0.18 (0.23–0.36) | 0.000
+    R13: Stroke type | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__ | __SPAN(Stroke type)__
+    R14: Ischemic stroke | 409 | 1.94 | 0.19 | 178 | 1,36,120 | 1.31 | 0.23 (0.19–0.27) | 0.000 | 0.28 (0.24–0.34) | 0.000
+    R15: Hemorrhagic stroke | 66 | 8,723 | 7.57 | 27 | 9,367 | 2.88 | 0.15 (0.10–0.24) | 0.000 | 0.17 (0.10–0.28) | 0.000
+    R16: Both types of stroke | 25 | 5,098 | 4.90 | 16 | 5,794 | 2.76 | 0.30 (0.16–0.58) | 0.000 | 0.35 (0.17–0.69) | 0.002
+    R17: Location of the stroke | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__ | __SPAN(Location of the stroke)__
+    R18: Frontal lobe | 28 | 6,293 | 4.45 | 20 | 11,435 | 1.75 | 0.35 (0.19–0.63) | 0.000 | 0.42 (0.22–0.82) | 0.015
+    R19: Basal ganglia | 89 | 35,331 | 2.52 | 45 | 38,547 | 1.17 | 0.23 (0.16–0.34) | 0.000 | 0.22 (0.15–0.33) | 0.000
+    R20: Corona radiation | 23 | 12,427 | 1.85 | 8 | 10,016 | 0.80 | 0.18 (0.08–0.42) | 0.000 | 0.35 (0.12–1.01) | 0.071
+    R21: Cerebral hemisphere | 27 | 16,405 | 1.65 | 8 | 657 | 12.18 | 0.19 (0.09–0.43) | 0.000 | 1.10 (0.12–1.01) | 0.905
+    R22: Diencephalon | 19 | 6,060 | 3.14 | 9 | 4,682 | 1.92 | 0.23 (0.09–0.43) | 0.001 | 0.20 (0.07–0.60) | 0.004
+    R23: Multiple lesions | 314 | 1,47,879 | 2.12 | 131 | 85,942 | 1.52 | 0.21 (0.17–0.26) | 0.000 | 0.26 (0.21–0.33) | 0.000
+    R24: Baseline disease | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__ | __SPAN(Baseline disease)__
+    R25: Hypertension | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__ | __SPAN(Hypertension)__
+    R26: No | 141 | 85,375 | 1.65 | 41 | 34,958 | 1.17 | 0.14 (0.10–0.19) | 0.000 | 0.21 (0.15–0.31) | 0.000
+    R27: Yes | 359 | 1,39,021 | 2.59 | 180 | 1,16,323 | 1.55 | 0.26 (0.21–0.31) | 0.000 | 0.30 (0.25–0.36) | 0.000
+    R28: Diabetes | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__ | __SPAN(Diabetes)__
+    R29: No | 304 | 1,23,265 | 2.47 | 133 | 81,295 | 1.64 | 0.21 (0.17–0.26) | 0.000 | 0.29 (0.24–0.36) | 0.000
+    R30: Yes | 196 | 1,01,131 | 1.94 | 88 | 69,986 | 1.26 | 0.24 (0.19–0.31) | 0.000 | 0.27 (0.20–0.35) | 0.000
+    R31: Hyperlipidemia | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__ | __SPAN(Hyperlipidemia)__
+    ... (20 more rows)
+    FOOT: Abbreviations: IR, incidence rates, per 1000 person-years; HR, hazard ratio; CI, confidence interval.Adjusted HR: adjusted for age, gender, diabetes, sex, age, stroke type, stroke location and baseline disease Hypertension, diabetes, hyperlipidemia, psychological disorders, repea
+
+====================================================================
+#51 [M9] 10.7150/jca.62090 | PMC8408113 | PMID=34476006 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=5) | RULE=fraction_pct_mismatch
+TITLE: Preoperative LMR and Serum CA125 Level as Risk Factors for Advanced Stage of Ovarian Cancer
+CLAIM: Table 2 has 12 count-percentage contradictions across both groups (Early BMI>=24: 46/85 [65.1%] vs exact 54.1%, sum=111.0%; Advanced G1: 123/140 [54.7%] vs exact 87.9%; G2/G3: 17/140 [45.3%] vs exact 12.1%).
+  >> Table 2 | Clinical characteristics of ovarian cancer between early stage and advanced stage (rows=29, cols=7)
+    R00: Variable | Early stage (n= 85) | __SPAN(Early stage (n= 85))__ | Advanced stage (n=140) | __SPAN(Advanced stage (n=140))__ | X2 | P value
+    R01: __SPAN(Variable)__ | n (%) | Middle (Rang) | n (%) | Middle (Rang) | __SPAN(X2)__ | __SPAN(P value)__
+    R02: Age (years) | __SPAN(Age (years))__ |  |  |  | 0.414 | 0.520
+    R03: <50 | 43 (50.6) | 43 (18~49) | 77 (55.0) | 43 (23~49) |  | 
+    R04: ≥50 | 42 (49.4) | 58 (50~89) | 63 (45.0) | 60 (50~80) |  | 
+    R05: BMI (kg/m2) | __SPAN(BMI (kg/m2))__ |  |  |  | 4.703 | 0.03
+    R06: <24 | 39 (45.9) | 20.96 (17.1~23.8) | 85 (60.7) | 25.6 (24.0~29.8) |  | 
+    R07: ≥24 | 46 (65.1) | 24.79 (24.0~29.8) | 55 (39.3) | 20.9 (16.5~23.8) |  | 
+    R08: Histologic subtype, n (%) | __SPAN(Histologic subtype, n (%))__ | __SPAN(Histologic subtype, n (%))__ |  |  |  | 
+    R09: Serous | 43 (50.6) |  | 108 (77.1) |  | 16.897 | <0.001
+    R10: Non-serous | 42 (49.4) |  | 34 (22.9) |  |  | 
+    R11: Histological grade, n (%) | __SPAN(Histological grade, n (%))__ | __SPAN(Histological grade, n (%))__ |  |  |  | 
+    R12: G1 | 59 (69.4) |  | 123 (54.7) |  | 16.897 | 0.001
+    R13: G2/G3 | 26 (30.6) |  | 17 (45.3) |  |  | 
+    R14: Malignant ascites, n (%) | __SPAN(Malignant ascites, n (%))__ | __SPAN(Malignant ascites, n (%))__ |  |  | 51.533 | <0.001
+    R15: Yes | 25 (29.4) |  | 109 (77.9) |  |  | 
+    R16: No | 60 (70.6) |  | 31 (22.1) |  |  | 
+    R17: Lymph node metastases, n (%) | __SPAN(Lymph node metastases, n )__ | __SPAN(Lymph node metastases, n )__ |  |  | 40.497 | <0.001
+    R18: Yes | 10 (11.8) |  | 76 (33.8) |  |  | 
+    R19: No | 75 (88.2) |  | 31 (66.2) |  |  | 
+    R20: White blood cell*109 | __SPAN(White blood cell*109)__ | __SPAN(White blood cell*109)__ |  |  | 0.213 | 0.644
+    R21: <6.40 | 28 | 5.5 (3.6~6.4) | 42 (60.7) | 5.35 (3.3~6.4) |  | 
+    R22: ≥6.40 | 57 | 7.7 (6.4~16.5) | 98 (39.3) | 8.63 (6.4~16.2) |  | 
+    R23: LMR |  |  |  |  | 36.470 | <0.001
+    R24: ≤3.7 | 25 (11.8) | 2.43 (0.9~3.6) | 99 (33.8) | 2.15 (0.5~3.7) |  | 
+    R25: >3.7 | 60 (88.2) | 4.93 (3.7~18.0) | 41 (66.2) | 4.93 (3.7~11.6) |  | 
+    R26: Serum CA125 (U/mL) | __SPAN(Serum CA125 (U/mL))__ | __SPAN(Serum CA125 (U/mL))__ |  |  | 39.13 | <0.001
+    R27: ≤95.7 | 52 | 34.65 (2.2~95.7) | 28 | 22.4 (1.8~74.7) |  | 
+    R28: >95.7 | 33 | 342.5 (98~1401) | 112 | 423.5 (95.8~5672.6) |  | 
+    FOOT: BMI, body mass index; LMR, lymphocyte/monocyte ratio; CA125, cancer antigen 125.
+
+====================================================================
+#52 [M9] 10.1038/s41598-021-90811-5 | PMC8166888 | PMID=34059762 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=2) | RULE=effect_outside_ci
+TITLE: Neutrophil to lymphocyte ratio and fibrinogen values in predicting patients with type B aortic dissection
+CLAIM: Table 2 d-Dimer row reports OR strictly outside its own 95% CI in BOTH Univariate (1.941 [1.23-1.892], p<0.000) and Multivariate (1.276 [1.034-1.133], p=0.005) models.
+  >> Table 2 | Univariate and multivariate analysis among the three group. (rows=15, cols=5)
+    R00:  | Univariate | __SPAN(Univariate)__ | Multivariate | __SPAN(Multivariate)__
+    R01: __SPAN()__ | OR and 95% CI | P value | OR and 95% CI | P value
+    R02: Cholesterol (mmol/l) | 1.147 (0.955–1.377) | 0.143 | NA | NA
+    R03: HDL (mmol/l) | 0.607 (0.361–1.021) | 0.06 | NA | NA
+    R04: LDL (mmol/l) | 0.991 (0.781–1.258) | 0.941 | NA | NA
+    R05: WBC (× 109/l) | 1.408 (1.285–1.543) | < 0.001 | 1.096 (0.953–1.260) | 0.197
+    R06: NLR (mg/l) | 2.013 (1.695–2.392) | < 0.001 | 1.499 (1.126–1.738) | < 0.001
+    R07: PLR (mg/l) | 1.013 (1.009–1.016) | < 0.001 | 1.004 (0.998–1.009) | 0.182
+    R08: EO (× 109/l) | 0.462 (0.131–1.634) | 0.231 | NA | NA
+    R09: d-Dimer (mg/ml) | 1.941 (1.23–1.892) | < 0.000 | 1.276 (1.034–1.133) | 0.005
+    R10: FIB (g/ml) | 2.115 (1.753–2.553) | < 0.001 | 1.914 (1.475–2.485) | < 0.001
+    R11: FDP (ug/ml) | 1.348 (1.257–1.446) | < 0.001 | 1.215 (1.207–1.432) | 0.008
+    R12: APTT (s) | 1.094 (1.055–1.134) | < 0.001 | 0.998 (0.950–1.049) | 0.994
+    R13: BNP (pg/ml) | 1.001 (1–1.002) | 0.001 | 1.0 (0.99–1.001) | 0.785
+    R14: CKMB (ng/ml) | 1.017 (1.003–1.031) | 0.02 | 1.048 (1.014–1.083) | 0.015
+    FOOT: NA represented non data available.
+
+====================================================================
+#53 [M9] 10.1155/2020/2576563 | PMC7315287 | PMID=32626736 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=6) | RULE=statcheck_p
+TITLE: Combination of DCE-MRI and DWI in Predicting the Treatment Effect of Concurrent Chemoradiotherapy in Esophageal Carcinoma
+CLAIM: Main text contains 2 severe statcheck contradictions: Z=0.841, P=0.037 (exact two-tailed p=0.400, decision flip!) and Z=5.133, P=0.029 (exact two-tailed p=2.85e-7, 5 orders of magnitude off).
+  PARA0: Results of the association between the clinical response and the variation of the MRI parameter's value (delta-parameters) between baseline and mid-CCRT are presented in Table 5. Results showed ΔKrans values of 0.046 ± 0.090 and 0.025 ± 0.088 for the CR and non-CR groups, respectively; these values significantly differed between the two groups (Z = 0.841, P = 0.037). ΔADC values amounted to 0.805 ± 0.689 and 1.029 ± 0.633, respectively, and significantly differed between the two groups (Z = 5.133, P = 0.029) (Table 5).
+
+====================================================================
+#54 [M9] 10.2147/cmar.s267731 | PMC7524199 | PMID=33061602 | method_M9_provincial_hosp_closedform
+LIVE=CLEAN [] | XML=OK (n_tables=4) | RULE=effect_outside_ci
+TITLE: miR-210 is a Serological Biomarker for Predicting Recurrence and Prognosis of Colon Carcinoma Patients with Liver Metastases After Radiofrequency Ablation Treatment
+CLAIM: Table 4 Univariate Cox regression has 4 separate HR estimates strictly outside their own 95% CIs (TNM stage: 3.343 [2.009-2.163]; Invasion depth: 0.001 [2.321-4.125]; Distant metastasis: 3.877 [1.491-3.462]; miR-210: 2.879 [1.340-2.714]).
+  >> Table 4 | Cox Analysis on Prognosis of Patients with Hepatic Metastasis from CC (rows=11, cols=5)
+    R00: Parameter | Single Factor | __SPAN(Single Factor)__ | Multiple Factors | __SPAN(Multiple Factors)__
+    R01: __SPAN(Parameter)__ | HR (95% CI) | P | HR (95% CI) | P
+    R02: Gender | 1.209 (0.789–2.164) | 0.220 | __SPAN(0.220)__ | __SPAN(0.220)__
+    R03: Age | 1.108 (0.902–1.544) | 0.103 | __SPAN(0.103)__ | __SPAN(0.103)__
+    R04: TNM stage | 3.343 (2.009–2.163) | 0.017 | 1.963 (1.226–3.078) | 0.019
+    R05: Invasion depth | 0.001 (2.321–4.125) | 0.001 | 0.828 (0.374–1.000) | 0.295
+    R06: Lymph node metastasis | 1.698 (1.218–2.649) | 0.025 | 1.733 (1.192–3.622) | 0.023
+    R07: Distant metastasis | 3.877 (1.491–3.462) | <0.001 | 2.371 (1.560–4.289) | 0.015
+    R08: Tumor size | 1.735 (1.006–2.996) | 0.048 | 1.064 (0.581–1.927) | 0.831
+    R09: Degree of pathological differentiation | 2.220 (1.202–2.507) | 0.009 | 1.475 (0.898–2.416) | 0.124
+    R10: miR-210 | 2.879 (1.340–2.714) | 0.001 | 3.006 (2.457–6.008) | 0.009
+    FOOT: Abbreviations: CC, colon carcinoma; TNM, tumor node metastasis; miR, microRNA.
+
+====================================================================
+#55 [M1] 10.1186/s12944-020-01398-1 | PMC7547505 | PMID=33036614 | method_M1_closedform_clinical_cn_vs_useu
+LIVE=CLEAN [] | XML=OK (n_tables=2) | RULE=regression_exp_beta;effect_outside_ci
+TITLE: Early postpartum dyslipidemia and its potential predictors during pregnancy in women with a history of gestational diabetes mellitus
+CLAIM: Table 2 contains both exp(beta)!=OR contradictions (HDL-C: beta=0.434, OR=1.716 vs exp=1.543; LDL-C: beta=0.986, OR=2.551 vs exp=2.680) AND an effect strictly outside its own 95% CI (TG/HDL-C: OR=1.40 [1.085-1.087], gap=0.313).
+  >> Table 2 | Logistic analysis of the factors during pregnancy associated with postpartum abnormal lipid metabolism* (rows=14, cols=9)
+    R00:  |  | β value | OR (95%CI) | P value | sensitivity | specificity | AUC | Cut-off
+    R01: Age (y) | crude | 0.048 | 1.047 (1.007–1.088) | 0.02 | 51.4 | 58 | 0.56 | 35
+    R02: __SPAN(Age (y))__ | adjust | 0.06 | 1.06 (1.014–1.109) | 0.011 | __SPAN(51.4)__ | __SPAN(58)__ | __SPAN(0.56)__ | __SPAN(35)__
+    R03: SBP (mmHg) | crude | 0.023 | 1.023 (1.008–1.038) | 0.02 | 47.1 | 69.6 | 0.593 | 123
+    R04: __SPAN(SBP (mmHg))__ | adjust | 0.022 | 1.022 (1.006–1.038) | 0.006 | __SPAN(47.1)__ | __SPAN(69.6)__ | __SPAN(0.593)__ | __SPAN(123)__
+    R05: 1 h PG | crude | 0.159 | 1.172 (1.03–1.333) | 0.016 | – | – | – | –
+    R06: HbA1c (%) | crude | 0.717 | 2.069 (1.295–3.303) | 0.002 | 55.8 | 57.4 | 0.576 | 5.1
+    R07: __SPAN(HbA1c (%))__ | adjust | 0.601 | 1.897 (1.119–3.215) | 0.017 | __SPAN(55.8)__ | __SPAN(57.4)__ | __SPAN(0.576)__ | __SPAN(5.1)__
+    R08: TC | crude | 0.669 | 1.949 (1.629–2.331) | 0.00 | – | – | – | –
+    R09: TG | crude | 0.46 | 1.566 (1.272–1.928) | 0.00 | – | – | – | –
+    R10: HDL-C | crude | 0.434 | 1.716 (1.11–2.654) | 0.015 | – | – | – | –
+    R11: LDL-C (mmol/l) | crude | 0.986 | 2.551 (1.969–3.304) | 0.00 | 63.9 | 69.2 | 0.696 | 3.56
+    R12: __SPAN(LDL-C (mmol/l))__ | adjust | 1.341 | 3.671 (1.386–9.724) | 0.009 | __SPAN(63.9)__ | __SPAN(69.2)__ | __SPAN(0.696)__ | __SPAN(3.56)__
+    R13: TG / HDL-C | crude | 0.359 | 1.4 (1.085–1.087) | 0.01 | – | – | – | –
+    FOOT: *The R2 of logistic model was 0.247crude = simple logistic regression analysis without adjust variables; adjust = Adjusted for the 1 h PG, TC, TG, HDL-C and TG/HDL-C ratio during pregnancyOR Odds ratio, CI Confidence interval, SBP Systolic blood pressure, AUC Area under the recei
+
+====================================================================
+#56 [M1] 10.5114/wiitm.2020.94270 | PMC7991940 | PMID=33786116 | method_M1_closedform_clinical_cn_vs_useu
+LIVE=CLEAN [] | XML=OK (n_tables=4) | RULE=fraction_pct_mismatch
+TITLE: Preoperative imaging evaluation of the absolute indication criteria for endoscopic submucosal dissection in early gastric cancer patients
+CLAIM: Table I prints 3 explicit k/N (p%) contradictions in subgroup metastasis rates: Male 86/518 (22.1%) vs exact 16.60%; Yes 68/296 (17.2%) vs exact 22.97%; Mucosa 29/375 (8.73%) vs exact 7.73%.
+  >> Table I | The association between LNM and other clinicopathological factors in EGC (N = 794) (rows=38, cols=5)
+    R00: Variables | LNM | __SPAN(LNM)__ | P-value | Rates of metastasis in different subgroups
+    R01: __SPAN(Variables)__ | Yes (n = 138) | No (n = 656) | __SPAN(P-value)__ | __SPAN(Rates of metastasis in di)__
+    R02: Age [years]: | __SPAN(Age [years]:)__ | __SPAN(Age [years]:)__ | 0.830 | 
+    R03: ≤ 44 | 19 | 63 |  | 19/82 (23.1%)
+    R04: 45–59 | 55 | 223 |  | 51/203 (25.1%)
+    R05: 60–74 | 50 | 302 |  | 37/202 (18.3%)
+    R06: ≥ 75 | 14 | 68 |  | 7/35 (20%)
+    R07: Sex: | __SPAN(Sex:)__ | __SPAN(Sex:)__ | 0.4253 | 
+    R08: Male | 86 | 432 |  | 86/518 (22.1%)
+    R09: Female | 53 | 224 |  | 53/277 (19.1%)
+    R10: Ulceration: | __SPAN(Ulceration:)__ | __SPAN(Ulceration:)__ | 0.0019 | 
+    R11: Yes | 68 | 228 |  | 68/296 (17.2%)
+    R12: No | 70 | 428 |  | 70/498 (14.1%)
+    R13: Lesion size [cm]: | __SPAN(Lesion size [cm]:)__ | __SPAN(Lesion size [cm]:)__ | 0.0018 | 
+    R14: ≤ 2 | 75 | 450 |  | 75/525 (14.3%)
+    R15: > 2 | 63 | 206 |  | 63/269 (23.4%)
+    R16: Invasion depth: | __SPAN(Invasion depth:)__ | __SPAN(Invasion depth:)__ | < 0.0001 | 
+    R17: Mucosa | 29 | 346 |  | 29/375 (8.73%)
+    R18: Submucosa | 109 | 310 |  | 109/419 (26.1%)
+    R19: Tumor location: | __SPAN(Tumor location:)__ | __SPAN(Tumor location:)__ | 0.5150 | 
+    R20: Upper 1/3 | 11 | 56 |  | 11/67 (16.4%)
+    R21: Middle 1/3 | 45 | 245 |  | 45/290 (15.5%)
+    R22: Lower 1/3 | 82 | 355 |  | 82/437 (18.8%)
+    R23: Differentiation: | __SPAN(Differentiation:)__ | __SPAN(Differentiation:)__ | < 0.0001 | 
+    R24: Poor | 114 | 403 |  | 114/517 (22.1%)
+    R25: Non-poor | 24 | 253 |  | 24/277 (8.7%)
+    R26: Lymphatic invasion: | __SPAN(Lymphatic invasion:)__ | __SPAN(Lymphatic invasion:)__ | 0.0038 | 
+    R27: Yes | 4 | 1 |  | 4/5 (80%)
+    R28: No | 134 | 655 |  | 134/789 (17.0%)
+    R29: Vascular invasion: | __SPAN(Vascular invasion:)__ | __SPAN(Vascular invasion:)__ | < 0.0001 | 
+    R30: Yes | 34 | 45 |  | 34/79 (43.0%)
+    R31: No | 104 | 611 |  | 104/715 (14.5%)
+    ... (6 more rows)

@@ -1,0 +1,340 @@
+{
+  "mission": "Empirically-Guided Flagship-Journal (2019-2024) Unflagged Jieqing Image Hunter — Wave-2 (Agent 19)",
+  "generated_at": "2026-12-16T03:40:00+08:00",
+  "empirical_basis": {
+    "source": "Agent 13 Retraction Watch analysis (74,615 global records; n=502 China biomedical elite flagship retractions)",
+    "flagship_image_retraction_rate": 0.675,
+    "median_detection_lag_years": "3.37-3.82",
+    "wave1_exclusion_verified": "80 Wave-1 PMCIDs strictly excluded (0 overlap verified programmatically)"
+  },
+  "compute_environment": {
+    "server": "R1 (CentOS 7, 48 cores, 250G RAM, strictly capped at 12 worker threads)",
+    "remote_dir": "/home/auditor/data4/paper_audit/r1_flagship_image_hunt_w2/",
+    "local_dir": "d:\\coding\\论文审查\\reports\\r1_flagship_image_hunt_w2\\",
+    "oa_download_endpoint": "AWS S3 pmc-oa-opendata (https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix={PMCID}.)"
+  },
+  "cohort_discovery_and_download": {
+    "esearch_unique_pmcids": 890,
+    "excluded_wave1_pmcids": 80,
+    "disjoint_esearch_pmcids": 810,
+    "retraction_watch_database_checked": {
+      "dois_checked": 114573,
+      "pmids_checked": 63935,
+      "excluded_retraction_watch": 0,
+      "excluded_non_research_title": 11,
+      "pre_filtered_disjoint_pmcids": 799
+    },
+    "s3_probed": 799,
+    "verified_disjoint_jieqing_s3_candidates": 564,
+    "verified_pool_tiers": {
+      "C9_985_AFFILIATED_HOSPITAL_MED": 304,
+      "C9_985_UNIVERSITY": 102,
+      "TOP_MED_UNIV_HOSPITAL": 51,
+      "CAS_INSTITUTE": 41,
+      "OTHER_HOSPITAL_MED": 35,
+      "OTHER": 31
+    },
+    "downloaded_papers": 120,
+    "raw_s3_figure_downloads": 928,
+    "deduplicated_s3_v1_v2_duplicates_removed": 57,
+    "unique_figure_images_scanned": 871,
+    "journal_distribution": {
+      "Advanced science (Weinheim, Baden-Wurttemberg, Germany)": 28,
+      "Nature communications": 28,
+      "Cell discovery": 21,
+      "Signal transduction and targeted therapy": 17,
+      "Theranostics": 11,
+      "Cell death & disease": 8,
+      "Molecular therapy. Nucleic acids": 2,
+      "Molecular cancer": 1,
+      "Molecular therapy : the journal of the American Society of Gene Therapy": 1,
+      "Oncogene": 1,
+      "Cancer research": 1,
+      "Journal of experimental & clinical cancer research : CR": 1
+    },
+    "year_distribution": {
+      "2019": 7,
+      "2020": 8,
+      "2021": 30,
+      "2022": 23,
+      "2023": 28,
+      "2024": 21,
+      "2025_print_2024_epub": 3
+    },
+    "institution_tier_distribution": {
+      "C9_985_AFFILIATED_HOSPITAL_MED": 116,
+      "TOP_MED_UNIV_HOSPITAL": 4
+    },
+    "lab_clusters": {
+      "shared_grant_clusters": 30,
+      "shared_pi_clusters": 44,
+      "grant_pi_paper_pairs": 50,
+      "grant_pi_institution_cluster_paper_pairs": 165
+    }
+  },
+  "scanning_pipeline_metrics": {
+    "anti_fp_gate": {
+      "min_inliers": 25,
+      "min_inlier_ratio": 0.35,
+      "homography_det_range": [0.25, 4.0],
+      "min_spatial_spread_frac": 0.15,
+      "min_highpass_ncc": 0.75,
+      "orientations_tested": ["orig", "hflip", "vflip", "rot180", "rot90/anti_transpose"],
+      "channel_modes": ["grayscale", "RGB single-channel split (R/G/B)", "FACS axis-stripped interior", "Western Blot CSTD"]
+    },
+    "pass1_coarse_subpanel_and_wb_cstd": {
+      "elapsed_sec": 219.81,
+      "subpanels_extracted_valid": 2873,
+      "subpanels_modality_breakdown": {
+        "photo_microscopy": 1291,
+        "fluorescence_rgb": 580,
+        "wb_membrane": 581,
+        "facs": 421
+      },
+      "subpanels_filtered_out": {
+        "too_small_icon": 11978,
+        "mostly_white_or_text": 111,
+        "too_few_keypoints": 100,
+        "text_table_or_legend": 45,
+        "schematic_or_chart": 28,
+        "too_thin_strip": 8,
+        "blank_or_low_std": 7,
+        "solid_or_schematic": 3,
+        "total": 12280
+      },
+      "intra_paper_pairs_checked": 46615,
+      "cross_paper_pairs_checked": 116386,
+      "cluster_paper_pairs": 165,
+      "global_cross_extra_pairs": 17837,
+      "total_pairs_checked": 163001,
+      "automated_fp_rejections": {
+        "rejected_low_inliers": 128282,
+        "modality_mismatch": 34568,
+        "rejected_low_highpass_ncc": 115,
+        "rejected_bad_homography": 5,
+        "rejected_low_spatial_spread": 3,
+        "total": 162973
+      },
+      "duplication_candidates_total": 28,
+      "duplication_candidates_visually_reviewed": 28,
+      "verified_hits_from_pass1": 0,
+      "wb_cstd_raw_triggers": 193,
+      "wb_cstd_top_visually_reviewed": 15,
+      "wb_cstd_verified_splices": 0
+    },
+    "pass2_tight_grid_1px_atomic_slicer_and_tail_rescue": {
+      "elapsed_sec": 921.64,
+      "tail_rescue_elapsed_sec": 567.0,
+      "tiles_extracted_valid": 8820,
+      "tiles_modality_breakdown": {
+        "photo_microscopy": 3768,
+        "fluorescence_rgb": 2528,
+        "wb_membrane": 1544,
+        "facs": 980
+      },
+      "tiles_filtered_out": {
+        "too_small_tile": 7342,
+        "mostly_white_or_text": 1570,
+        "too_few_keypoints": 208,
+        "text_table_or_legend": 155,
+        "schematic_or_chart": 152,
+        "too_thin_strip": 50,
+        "solid_or_schematic": 33,
+        "blank_or_low_std": 14,
+        "graphical_abstract_skipped": 4,
+        "total": 9528
+      },
+      "intra_paper_pairs_checked": 416697,
+      "pre_skipped_same_row_ch_merge": 1389,
+      "cross_paper_pairs_checked": 294876,
+      "grant_pi_paper_pairs": 50,
+      "global_cross_extra_pairs": 46124,
+      "total_pairs_checked": 711573,
+      "automated_fp_rejections": {
+        "rejected_low_inliers": 588280,
+        "modality_mismatch": 120799,
+        "rejected_low_highpass_ncc": 1533,
+        "rejected_low_spatial_spread": 432,
+        "rejected_bad_homography": 36,
+        "rejected_wb_text_header": 17,
+        "rejected_low_inlier_ratio": 9,
+        "auto_separated_zoom_inset": 5,
+        "total": 711111
+      },
+      "raw_hits_total": 462,
+      "top350_triage": {
+        "A_cross_paper": 0,
+        "B_diff_fig": 25,
+        "C_flipped_rot": 4,
+        "D_samefig_nonfluor": 48,
+        "E_nonaligned_fluor": 10,
+        "E_aligned_same_fig_fluor": 263
+      },
+      "zero_truncation_tail_rescue": {
+        "non_aligned_tail_pairs_audited": 411616,
+        "tail_hits_rescued_and_visually_reviewed": 36,
+        "total_nontrivial_candidates_visually_reviewed": 123
+      }
+    },
+    "pass3_deep_atomic_audits": {
+      "pmc11792037_pairs_checked": 2926,
+      "pmc10558635_pairs_checked": 4278,
+      "total_pass3_pairs": 7204
+    },
+    "combined_wave2_totals": {
+      "total_subpanel_representations_scanned": 11693,
+      "total_pairs_checked_pass1_and_pass2": 874574,
+      "total_intra_paper_pairs_checked": 463312,
+      "total_cross_paper_pairs_checked": 411262,
+      "total_pairs_including_pass3_audits": 881778
+    }
+  },
+  "visual_verification_summary": {
+    "undiscovered_unflagged_l1_hits": 0,
+    "undiscovered_unflagged_l2_hits": 1,
+    "blind_rediscovered_ground_truth_l1_hits_previously_corrected": 1,
+    "verified_cross_paper_hits": 0,
+    "verified_wb_cstd_splices": 0,
+    "false_positives_reported": 0,
+    "cross_wave_intelligence_highlight": "Across 200 strictly disjoint unflagged flagship Jieqing papers (Wave-1: 80, Wave-2: 120), NSFC Jieqing Grant 81925021 (PI Qiang Zhao, Nankai University) is the #1 repeat hit across BOTH independent blind waves: Wave-1 caught 2 undiscovered L1 fluorescence duplications in PMC7359093 (Theranostics 2020), and Wave-2 blindly caught an undiscovered L2 horizontal mirror-flip (hflip) defect in PMC11792037 (Advanced Science 2025) under the exact same grant!",
+    "notable_visually_rejected_near_misses": [
+      {
+        "candidate": "W2P2_065 (PMC10758046, Theranostics 2024, Grant 82325028, Fig. 2I vs Fig. 5D)",
+        "reason": "Matched ONLY the identical hand-drawn white vector mouse silhouette template stamped atop two completely different PET scans (MC38 in C57BL/6 vs 4T1 in BALB/c; interior PET signal RGB NCC=0.6489, HP-NCC=0.5980)."
+      },
+      {
+        "candidate": "W2P2_282 (PMC8922107, Advanced Science 2022, Grant 32025013, Fig. 2 Input IB:Flag vs Fig. 6 Input IB:HA)",
+        "reason": "4-lane uniform loading blots yielded coarse NCC=0.9200, but 500% visual morphology proved completely distinct band curvature (flat rectangular bands vs curved U-shaped smile bands)."
+      },
+      {
+        "candidate": "W2P2_030/032/045/049/060/061/066/096/143 (PMC10721848, STTT 2023, Grant 81725015, Figs. 2 & 3 vs Fig. 6)",
+        "reason": "Confirmed legitimate 3-marker multiplex immunofluorescence (TP63+EFNB1+EPHB4 in Fig. 6g) imaged on the exact same multistage tissue slides whose 2-marker (EFNB1+EPHB4) views were shown in Figs. 2h & 3."
+      },
+      {
+        "candidate": "CAND_016 & CAND_019 (PMC9576623, Theranostics 2022, Grant 82025006, Fig. 5C)",
+        "reason": "Both columns reside inside Fig. 5C showing paired brightfield segmentation contours (left) alongside raw red PI fluorescence overlay (right) of the same organoid."
+      },
+      {
+        "candidate": "W2P2_002 (PMC7681103, Theranostics 2021, Grant 31725013, Fig. 2 anti_transpose)",
+        "reason": "Symmetric sample-sample correlation matrix heatmap (inherently anti-transpose symmetric across the diagonal)."
+      },
+      {
+        "candidate": "WB CSTD Top 15/193 triggers & 15+ FACS/WB-header/bar-chart/UMAP/schematic candidates",
+        "reason": "100% visually verified as explicit layout borders, repeated text headers ('IB: H2AX', '100 um', 'AAV9-cTnT-ctrl'), FACS quadrant frames with distinct dot clouds, correlated EF/FS bar charts, UMAP embeddings, or schematic icons."
+      }
+    ]
+  },
+  "verified_hits": [
+    {
+      "hit_id": "W2-L2-01",
+      "tier": "L2",
+      "discovery_status": "STRICTLY_UNDISCOVERED_UNFLAGGED",
+      "confidence": "Visually Verified High-Confidence Same-Sample Horizontal Mirror-Flip Defect",
+      "pmcid": "PMC11792037",
+      "pmid": "39656938",
+      "doi": "10.1002/advs.202409744",
+      "title": "Localized COUP-TFII pDNA Delivery Modulates Stem/Progenitor Cell Differentiation to Enhance Endothelialization and Inhibit Calcification of Decellularized Allografts.",
+      "journal": "Advanced Science",
+      "year": "2025 (epub Dec 2024)",
+      "jieqing_grants": ["81925021"],
+      "corresponding_authors": ["Adam C. Midgley", "Guohao Dai", "Qiang Zhao"],
+      "primary_affiliations": [
+        "State Key Laboratory of Medicinal Chemical Biology, Frontiers Science Center for Cell Responses, Key Laboratory of Bioactive Materials (Ministry of Education), College of Life Sciences, Nankai University, Tianjin 300071, China",
+        "Department of Bioengineering, Northeastern University, Boston, MA 02115, USA",
+        "The Institute of Cardiovascular Sciences, School of Basic Medical Sciences, Peking University Health Science Center, Beijing 100191, China"
+      ],
+      "institution_tier": "C9_985_AFFILIATED_HOSPITAL_MED",
+      "unflagged_verification": {
+        "retraction_watch_status": "Not listed (checked against 114,573 DOIs & 63,935 PMIDs)",
+        "pubmed_pmc_flags": "No Retraction, No Expression of Concern, No Erratum/Correction",
+        "pubpeer_status": "0 PubPeer entries found via live web search (undiscovered)"
+      },
+      "scope": "intra_paper_intra_figure_same_row_hflip_merge_vs_single_channels",
+      "panel_a": "Figure 2E ('3M VP' row, col 1 'OC' green & col 2 'Sca-1' red single-channel panels) [ADVS-12-2409744-g007.jpg]",
+      "panel_b": "Figure 2E ('3M VP' row, col 3 'OC Sca-1 DAPI' published merged panel) [ADVS-12-2409744-g007.jpg]",
+      "modality": "fluorescence_rgb (Immunofluorescence microscopy)",
+      "transformation": "hflip (exact horizontal mirror-flip between published single channels and published Merge panel; adjacent '3M CP' row is unflipped)",
+      "detection_pass": "Pass 2 Tight-Grid (W2P2_021 & W2P2_024) + Pass 3 Full-Paper Atomic Audit (2,926 pairs)",
+      "match_channel": "ch_G->ch_G (OC) AND ch_R->ch_R (Sca-1) independently confirmed",
+      "metrics": {
+        "green_oc_inliers": 125,
+        "green_oc_good_matches": 130,
+        "green_oc_inlier_ratio": 0.9615,
+        "green_oc_det_j": 0.99,
+        "green_oc_stage2_hpncc": 0.846,
+        "green_oc_stage2_ovncc": 0.879,
+        "green_oc_400pct_orig_ncc": 0.0926,
+        "green_oc_400pct_hflip_ncc": 0.8701,
+        "green_oc_400pct_hflip_hpncc": 0.7410,
+        "red_sca1_inliers": 108,
+        "red_sca1_good_matches": 113,
+        "red_sca1_inlier_ratio": 0.9558,
+        "red_sca1_det_j": 1.00,
+        "red_sca1_stage2_hpncc": 0.859,
+        "red_sca1_stage2_ovncc": 0.903,
+        "red_sca1_400pct_orig_ncc": 0.1122,
+        "red_sca1_400pct_hflip_ncc": 0.8591,
+        "red_sca1_400pct_hflip_hpncc": 0.7646
+      },
+      "caption_excerpt": "Figure 2E: Co-immunofluorescence staining for OC and Sca-1 is shown. Scale bar: 50 um. The number of OC+Sca-1+ cells and the ratio of OC+Sca-1+ to Sca-1+ cells were quantified (n = 7).",
+      "scientific_impact": "Same-sample figure-assembly mirror-flip defect (L2, not cross-group fabrication): the published 'OC Sca-1 DAPI' Merge panel for '3M VP' is horizontally mirrored relative to its own single-channel OC and Sca-1 panels immediately to its left, while '3M CP' below is unflipped. Crucially, this paper shares NSFC Jieqing Grant 81925021 and PI Qiang Zhao with Wave-1's double-L1 paper PMC7359093.",
+      "evidence_local_path": "d:\\coding\\论文审查\\reports\\r1_flagship_image_hunt_w2\\evidence\\L2_01_PMC11792037_Fig2E_VP_hflip_Merge_vs_SingleChannels.jpg",
+      "evidence_r1_path": "/home/auditor/data4/paper_audit/r1_flagship_image_hunt_w2/evidence/L2_01_PMC11792037_Fig2E_VP_hflip_Merge_vs_SingleChannels.jpg",
+      "evidence_size_bytes": 217470
+    },
+    {
+      "hit_id": "W2-L1-GT-01",
+      "tier": "L1_BLIND_REDISCOVERY_CORRECTED",
+      "discovery_status": "PRIOR_PUBLISHER_CORRECTION_MAY_2025",
+      "confidence": "Publisher-Confirmed Ground-Truth L1 Image Duplication (Blindly Rediscovered at 9.5% Corner Overlap)",
+      "pmcid": "PMC10558635",
+      "pmid": "37544917",
+      "doi": "10.1002/advs.202304020",
+      "title": "Intra-Operative Definition of Glioma Infiltrative Margins by Visualizing Immunosuppressive Tumor-Associated Macrophages.",
+      "journal": "Advanced Science",
+      "year": 2023,
+      "jieqing_grants": ["82025019"],
+      "corresponding_authors": ["Xiao Zhu", "Ying Mao", "Xiao-Yong Zhang", "Zuhai Lei", "Cong Li"],
+      "primary_affiliations": [
+        "Key Laboratory of Smart Drug Delivery (MOE), School of Pharmacy, Department of Neurosurgery, Huashan Hospital, Fudan University, Shanghai 201203, China",
+        "State Key Laboratory of Medical Neurobiology, Zhongshan Hospital, Fudan University, Shanghai 200032, China"
+      ],
+      "institution_tier": "C9_985_AFFILIATED_HOSPITAL_MED",
+      "unflagged_verification": {
+        "retraction_watch_status": "Not retracted (0 entries in Retraction Watch)",
+        "pubmed_pmc_flags": "Formal Publisher Correction published May 2025: DOI 10.1002/advs.202500244 (PMC12097088), explicitly confirming: 'In Figure 7C, the pH 5.5-6.0 image was mistakenly chosen from the group pH 6.1-6.5 during the layout.'",
+        "pubpeer_status": "0 PubPeer entries found via live web search"
+      },
+      "scope": "intra_paper_intra_figure_cross_group_corner_overlap_he",
+      "panel_a": "Figure 7C H&E ('pH 5.5-6.0', bottom-right corner) [ADVS-10-2304020-g006.jpg]",
+      "panel_b": "Figure 7C H&E ('pH 6.1-6.5', top-left corner) [ADVS-10-2304020-g006.jpg]",
+      "modality": "photo_microscopy (H&E histology)",
+      "transformation": "orig (9.5% corner overlap at 1.078x relative scale, median H reprojection error = 0.121 px)",
+      "detection_pass": "Pass 2 Zero-Truncation Tail Rescue (W2TAIL_003) + Pass 3 4x H&E Atomic Audit (4,278 pairs)",
+      "match_channel": "gray->gray (verified across all 3 RGB channels: R=0.9480, G=0.9503, B=0.8918)",
+      "metrics": {
+        "stage2_tail_inliers": 27,
+        "stage2_tail_good_matches": 28,
+        "stage2_tail_inlier_ratio": 0.9643,
+        "stage2_tail_hpncc": 0.8835,
+        "stage2_tail_ovncc": 0.9175,
+        "pass3_4x_inliers": 66,
+        "pass3_4x_good_matches": 88,
+        "pass3_4x_inlier_ratio": 0.7500,
+        "pass3_4x_scale": 1.078,
+        "pass3_4x_med_err_px": 0.121,
+        "pass3_4x_overlap_area_pct": 9.5,
+        "pass3_4x_rgb_ncc": 0.9456,
+        "pass3_4x_r_ncc": 0.9480,
+        "pass3_4x_g_ncc": 0.9503,
+        "pass3_4x_b_ncc": 0.8918,
+        "pass3_4x_hpncc": 0.8970
+      },
+      "caption_excerpt": "Figure 7C: Representative H&E staining and (D) cell density of the excised tissues with different measured acidities (pH 5.5-6.0 vs pH 6.1-6.5 vs pH 6.6-7.0 vs pH 7.1-7.4). Scale bar: 20 um.",
+      "scientific_impact": "Gold-standard empirical validation of our zero-truncation 1px tight-grid pipeline: blindly recovered a real, publisher-verified L1 cross-group H&E duplication from only a 9.5% corner overlap (already formally corrected by Wiley in May 2025 via 10.1002/advs.202500244, hence transparently excluded from strictly undiscovered L1 counts).",
+      "evidence_local_path": "d:\\coding\\论文审查\\reports\\r1_flagship_image_hunt_w2\\evidence\\L1_GT_01_PMC10558635_Fig7C_HE_pH55_60_vs_pH61_65.jpg",
+      "evidence_r1_path": "/home/auditor/data4/paper_audit/r1_flagship_image_hunt_w2/evidence/L1_GT_01_PMC10558635_Fig7C_HE_pH55_60_vs_pH61_65.jpg",
+      "evidence_size_bytes": 228846
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>集群 C53 深度法医数据完整性审计报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; color: #1e293b; background: #f8fafc; margin: 0; padding: 28px; }
+  .wrap { max-width: 1220px; margin: 0 auto; background: #fff; padding: 36px 42px; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,23,42,.08); }
+  h1 { font-size: 26px; color: #0f172a; border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; color: #1e3a8a; margin-top: 34px; border-left: 4px solid #2563eb; padding-left: 10px; }
+  .subtitle { color: #475569; font-size: 14px; margin-bottom: 22px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 22px 0; }
+  .kpi { background: #f1f5f9; border-radius: 10px; padding: 14px 16px; text-align: center; border: 1px solid #e2e8f0; }
+  .kpi .val { font-size: 26px; font-weight: 800; color: #0f172a; }
+  .kpi .lbl { font-size: 12px; color: #475569; margin-top: 4px; }
+  .kpi.red { background: #fef2f2; border-color: #fecaca; } .kpi.red .val { color: #b91c1c; }
+  .kpi.amber { background: #fffbeb; border-color: #fde68a; } .kpi.amber .val { color: #b45309; }
+  .kpi.green { background: #f0fdf4; border-color: #bbf7d0; } .kpi.green .val { color: #15803d; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin: 16px 0; font-size: 14px; }
+  .callout-warn { background: #fef2f2; border-left: 4px solid #dc2626; padding: 14px 18px; border-radius: 6px; margin: 16px 0; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #f8fafc; font-weight: 600; }
+  tr:nth-child(even) { background: #f8fafc; }
+  tr.totrow { background: #e2e8f0 !important; font-weight: 700; }
+  td.num { text-align: right; white-space: nowrap; }
+  .l1cell { color: #b91c1c; background: #fef2f2; }
+  .l2cell { color: #b45309; background: #fffbeb; }
+  .cleancell { color: #15803d; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #0f172a; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge-l1 { background: #dc2626; } .badge-l2 { background: #d97706; }
+  .badge-sig { background: #1d4ed8; } .badge-ns { background: #64748b; }
+  .hit-card { border-radius: 10px; padding: 16px 18px; margin: 14px 0; border: 1px solid #cbd5e1; }
+  .card-l1 { border-left: 6px solid #dc2626; background: #fffafa; }
+  .card-l2 { border-left: 6px solid #d97706; background: #fffdf5; }
+  .hit-hdr { font-size: 14px; margin-bottom: 6px; }
+  .hit-title { font-style: italic; font-weight: 600; color: #0f172a; margin-bottom: 8px; }
+  .hit-meta { font-size: 13px; color: #334155; margin-bottom: 8px; }
+  .hit-ev { font-size: 13px; color: #0f172a; background: #f8fafc; padding: 10px 12px; border-radius: 6px; border: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>集群 C53 深度法医数据完整性审计报告</h1>
+  <div class="subtitle">
+    南科大 <b>Guozhi Xiao（肖国志）</b> + 南科大医/生科院 Ring-3 独立基线 + 中科大 <b>Xuebiao Yao（姚雪彪）/ Xing Liu（刘行）</b> + 山东大学青岛 <b>SKLMT</b> 独立 Ring-3 基线<br>
+    生成时间：2026-12-15 20:23 UTC ｜ 前期 10 个集群 0% 重叠 ｜ 逐单元格原始 OOXML <code>&lt;f&gt;</code> 零误报核验
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">115 / 687</div><div class="lbl">实审未撤稿论文 / 唯一工作簿</div></div>
+    <div class="kpi red"><div class="val">7 (6.1%)</div><div class="lbl">净新增铁证 L1 命中</div></div>
+    <div class="kpi amber"><div class="val">4 (3.5%)</div><div class="lbl">净新增保守 L2 命中</div></div>
+    <div class="kpi green"><div class="val">104 (90.4%)</div><div class="lbl">诚实记录 CLEAN 论文</div></div>
+    <div class="kpi"><div class="val">1 / 34</div><div class="lbl">RW 已撤稿剔除 / 付费墙待检</div></div>
+  </div>
+
+  <div class="callout">
+    <b>四大核心结论：</b>
+    <ol>
+      <li><b>南科大肖国志（Guozhi Xiao）显著聚集（<code>p = 0.0100105</code>）</b>：净新增 <code>1/7</code> 未撤稿 L1（*Nat Commun* 2022 <code>PMID 35197460</code> 三图造假）+ <code>1</code> 篇 RW 撤稿（*Bone Res* 2022 <code>PMID 35361779</code>）。合并 C18 后未撤稿 L1 率达 <b><code>4/11 (36.4%)</code></b>，较南科大独立 Ring-3 基线（<code>2/46 = 4.3%</code>）高出 8.4 倍（OR = <code>12.5714</code>）。</li>
+      <li><b>南科大独立基线并非零异常（<code>2/46 = 4.3%</code> L1）</b>：检出 Feng Rao（*Nat Chem Biol* 2026，6 图大规模常数缩放与双倍复制）与 Liang Yang（*Nat Commun* 2025，Fig. 1A 三菌株 4 位尾数同步平移，<code>p &lt; 10<sup>-20</sup></code>）2 篇净新增 L1 + 1 篇 L2。</li>
+      <li><b>中科大姚雪彪 / 刘行呈诚实阴性结果（<code>0/21 = 0.0%</code> 净新增 L1）</b>：19/21（90.5%）完全 CLEAN，仅 2 篇保守 L2（其一姚雪彪仅为东南大学主导论文的第 32/39 位非通讯作者）。合并 C18 触发案例后 <code>1/22 (4.5%)</code>，显著低于肖国志组（双侧 Fisher <code>p = 0.0325362</code>）。</li>
+      <li><b>山大青岛 SKLMT 独立基线双层发现</b>：① 亥姆霍兹-山大枢纽特有的「常数倍缩放（<code>k × curve</code>）」手法在非亥姆霍兹 SKLMT 中为 <b><code>0/41 (0.0%)</code></b>（vs <code>4/25</code> <code>p = 0.0175</code> / <code>5/29</code> <code>p = 0.0099</code>），证实该手法具课题组特异性；② <b>但整体 L1 造假并非孤立！</b>41 篇非亥姆霍兹 SKLMT 独立论文仍检出 <b><code>4/41 (9.8%)</code></b> 铁证 L1（横跨 4 个不同 SKLMT PI 课题组，集中表现为整百整千尾数保留偏移与 <code>n=2→3</code> 中点伪造，整体 L1 率与亥姆霍兹组无显著差异 <code>p = 0.46–0.71</code>）。合并 C18+C53，山大 SKLMT 累计已核验 <b>9 篇未撤稿 L1</b>（横跨 7+ 独立 PI 组）。</li>
+    </ol>
+  </div>
+
+  <h2>一、分队列精确分母与洁净率统计</h2>
+  <table>
+    <thead>
+      <tr><th>队列 ID</th><th>说明</th><th>剔除重叠</th><th>非重叠候选</th><th>RW撤稿</th><th>实审Excel</th><th>工作簿</th><th>付费墙</th><th>净新增L1</th><th>净新增L2</th><th>CLEAN</th><th>L1率</th><th>CLEAN率</th></tr>
+    </thead>
+    <tbody><tr><td><code>C53_A1_SUSTech_GuozhiXiao</code></td><td>SUSTech Guozhi Xiao (肖国志) 2018-2026 Non-Overlapping Portfolio</td><td class='num'>25</td><td class='num'>64</td><td class='num'>1</td><td class='num'><b>7</b></td><td class='num'>39</td><td class='num'>6</td><td class='num l1cell'><b>1</b></td><td class='num l2cell'>0</td><td class='num cleancell'>6</td><td class='num'><b>14.29%</b></td><td class='num'>85.71%</td></tr><tr><td><code>C53_A2_SUSTech_MedLife_Ring3</code></td><td>SUSTech School of Medicine / Life Sciences Ring-3 Baseline (Excl. Guozhi Xiao)</td><td class='num'>11</td><td class='num'>55</td><td class='num'>0</td><td class='num'><b>46</b></td><td class='num'>261</td><td class='num'>0</td><td class='num l1cell'><b>2</b></td><td class='num l2cell'>1</td><td class='num cleancell'>43</td><td class='num'><b>4.35%</b></td><td class='num'>93.48%</td></tr><tr><td><code>C53_B_USTC_Yao_Liu</code></td><td>USTC Xuebiao Yao (姚雪彪) &amp; Xing Liu (刘行) 2018-2026 Non-Overlapping Portfolio</td><td class='num'>7</td><td class='num'>118</td><td class='num'>0</td><td class='num'><b>21</b></td><td class='num'>163</td><td class='num'>28</td><td class='num l1cell'><b>0</b></td><td class='num l2cell'>2</td><td class='num cleancell'>19</td><td class='num'><b>0.00%</b></td><td class='num'>90.48%</td></tr><tr><td><code>C53_C_SDU_SKLMT_Ring3</code></td><td>SDU Qingdao SKLMT Independent Ring-3 Baseline (Excl. Helmholtz-SDU Hub)</td><td class='num'>26</td><td class='num'>55</td><td class='num'>0</td><td class='num'><b>41</b></td><td class='num'>224</td><td class='num'>0</td><td class='num l1cell'><b>4</b></td><td class='num l2cell'>1</td><td class='num cleancell'>36</td><td class='num'><b>9.76%</b></td><td class='num'>87.80%</td></tr><tr class='totrow'><td><code>TOTAL_C53</code></td><td><b>集群 C53 净新增总计（0% 重叠）</b></td><td class='num'>69</td><td class='num'>292</td><td class='num'>1</td><td class='num'><b>115</b></td><td class='num'>687</td><td class='num'>34</td><td class='num l1cell'><b>7</b></td><td class='num l2cell'><b>4</b></td><td class='num cleancell'><b>104</b></td><td class='num'><b>6.09%</b></td><td class='num'><b>90.43%</b></td></tr></tbody>
+  </table>
+
+  <h2>二、精确 Fisher 精确检验矩阵</h2>
+  <table>
+    <thead>
+      <tr><th>检验 ID</th><th>假设检验对比</th><th>组 1</th><th>组 2</th><th>OR</th><th>双侧 p 值</th><th>单侧 p 值</th><th>结论</th></tr>
+    </thead>
+    <tbody><tr><td><code>F1_GuozhiXiao_Combined_vs_SUSTech_Ring3_L1</code></td><td>Guozhi Xiao FULL unretracted Excel portfolio (C18 3 L1 + 1 clean + C53 1 L1 + 6 clean = 4/11) vs independent SUSTech Med/LifeSci Ring-3 baseline (2/46 L1)</td><td><code>4/11 (36.36%)</code></td><td><code>2/46 (4.35%)</code></td><td class='num'><code>12.5714</code></td><td class='num'><b><code>0.0100105</code></b></td><td class='num'><code>0.0100105</code></td><td><span class='badge badge-sig'>SIGNIFICANT (p&lt;0.05)</span></td></tr><tr><td><code>F2_GuozhiXiao_C53Only_vs_SUSTech_Ring3_L1</code></td><td>Guozhi Xiao strictly non-overlapping C53_A1 only (1/7 L1) vs independent SUSTech Med/LifeSci Ring-3 baseline (2/46 L1)</td><td><code>1/7 (14.29%)</code></td><td><code>2/46 (4.35%)</code></td><td class='num'><code>3.6667</code></td><td class='num'><b><code>0.352002</code></b></td><td class='num'><code>0.352002</code></td><td><span class='badge badge-ns'>NS</span></td></tr><tr><td><code>F3_GuozhiXiao_Combined_InclRetracted_vs_SUSTech_Ring3</code></td><td>Guozhi Xiao full portfolio incl. RW-retracted Bone Res 2022 PMID 35361779 (5/12) vs independent SUSTech Ring-3 baseline (2/46)</td><td><code>5/12 (41.67%)</code></td><td><code>2/46 (4.35%)</code></td><td class='num'><code>15.7143</code></td><td class='num'><b><code>0.00287027</code></b></td><td class='num'><code>0.00287027</code></td><td><span class='badge badge-sig'>SIGNIFICANT (p&lt;0.05)</span></td></tr><tr><td><code>F4_HelmholtzSDU_Ring2_vs_SKLMT_Ring3_Overall_L1</code></td><td>C18 Helmholtz-SDU Ring-2 OTHER (4/25 = 16.0% L1) vs C53 Independent Non-Helmholtz SDU SKLMT Ring-3 (4/41 = 9.8% L1) — OVERALL L1 rate</td><td><code>4/25 (16.00%)</code></td><td><code>4/41 (9.76%)</code></td><td class='num'><code>1.7619</code></td><td class='num'><b><code>0.465049</code></b></td><td class='num'><code>0.350556</code></td><td><span class='badge badge-ns'>NS</span></td></tr><tr><td><code>F5_HelmholtzSDU_Ring12Other_vs_SKLMT_Ring3_Overall_L1</code></td><td>C18 Helmholtz-SDU Ring 1+2 OTHER (4/28 = 14.3% L1) vs C53 Independent Non-Helmholtz SDU SKLMT Ring-3 (4/41 = 9.8% L1) — OVERALL L1 rate</td><td><code>4/28 (14.29%)</code></td><td><code>4/41 (9.76%)</code></td><td class='num'><code>1.5417</code></td><td class='num'><b><code>0.706387</code></b></td><td class='num'><code>0.416405</code></td><td><span class='badge badge-ns'>NS</span></td></tr><tr><td><code>F6_HelmholtzSDU_InclSeedB_vs_SKLMT_Ring3_Overall_L1</code></td><td>C18 Helmholtz-SDU incl. Seed B (5/29 = 17.2% L1) vs C53 Independent Non-Helmholtz SDU SKLMT Ring-3 (4/41 = 9.8% L1) — OVERALL L1 rate</td><td><code>5/29 (17.24%)</code></td><td><code>4/41 (9.76%)</code></td><td class='num'><code>1.9271</code></td><td class='num'><b><code>0.473675</code></b></td><td class='num'><code>0.285328</code></td><td><span class='badge badge-ns'>NS</span></td></tr><tr><td><code>F7_HelmholtzSDU_Ring2_vs_SKLMT_Ring3_ConstMultiplier_Signature</code></td><td>SPECIFIC SIGNATURE TEST: Constant-multiplier biological-replicate scaling (k*curve) in C18 Helmholtz-SDU Ring-2 (4/25 = 16.0%) vs C53 Non-Helmholtz SDU SKLMT Ring-3 (0/41 = 0.0%)</td><td><code>4/25 (16.00%)</code></td><td><code>0/41 (0.00%)</code></td><td class='num'><code>inf</code></td><td class='num'><b><code>0.0175519</code></b></td><td class='num'><code>0.0175519</code></td><td><span class='badge badge-sig'>SIGNIFICANT (p&lt;0.05)</span></td></tr><tr><td><code>F8_HelmholtzSDU_InclSeedB_vs_SKLMT_Ring3_ConstMultiplier_Signature</code></td><td>SPECIFIC SIGNATURE TEST: Constant-multiplier biological-replicate scaling (k*curve) in C18 Helmholtz-SDU incl. Seed B (5/29 = 17.2%) vs C53 Non-Helmholtz SDU SKLMT Ring-3 (0/41 = 0.0%)</td><td><code>5/29 (17.24%)</code></td><td><code>0/41 (0.00%)</code></td><td class='num'><code>inf</code></td><td class='num'><b><code>0.00981202</code></b></td><td class='num'><code>0.00981202</code></td><td><span class='badge badge-sig'>SIGNIFICANT (p&lt;0.05)</span></td></tr><tr><td><code>F9_GuozhiXiao_Combined_vs_USTC_YaoLiu_Combined_L1</code></td><td>SUSTech Guozhi Xiao combined unretracted L1 (4/11 = 36.4%) vs USTC Xuebiao Yao/Xing Liu combined incl. C18 trigger PMID 36536176 (1/22 = 4.5%)</td><td><code>4/11 (36.36%)</code></td><td><code>1/22 (4.55%)</code></td><td class='num'><code>12.0</code></td><td class='num'><b><code>0.0325362</code></b></td><td class='num'><code>0.0325362</code></td><td><span class='badge badge-sig'>SIGNIFICANT (p&lt;0.05)</span></td></tr><tr><td><code>F10_SDU_SKLMT_Ring3_vs_SUSTech_Ring3_Overall_L1</code></td><td>Independent SDU Qingdao SKLMT Ring-3 (4/41 = 9.8% L1) vs Independent SUSTech Med/LifeSci Ring-3 (2/46 = 4.3% L1)</td><td><code>4/41 (9.76%)</code></td><td><code>2/46 (4.35%)</code></td><td class='num'><code>2.3784</code></td><td class='num'><b><code>0.414571</code></b></td><td class='num'><code>0.28473</code></td><td><span class='badge badge-ns'>NS</span></td></tr></tbody>
+  </table>
+
+  <div class="callout-warn">
+    <b>Retraction Watch 精确命中（已从未撤稿实审剔除）：</b>
+    <code>C53_A1_SUSTech_GuozhiXiao</code> — <i>Bone Research</i> (2022) <code>10.1038/s41413-022-00208-x</code> (<code>PMID 35361779</code>, Guozhi Xiao #14/15), 2024-06-24 撤稿（<code>10.1038/s41413-024-00348-2</code>，理由：图像/数据重复与数据可信度问题）。
+  </div>
+
+  <h2>三、全部净新增核验命中明细（7 篇 L1 + 4 篇 L2，0% 误报）</h2>
+  
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-A1-L1-01</strong> &mdash; Nature Communications (2022)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41467-022-28692-z" target="_blank"><code>10.1038/s41467-022-28692-z</code></a>
+        &nbsp;|&nbsp; <code>PMID 35197460</code>
+      </div>
+      <div class="hit-title">Kindlin-2 haploinsufficiency protects against fatty liver by targeting Foxo1 in mice.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_A1_SUSTech_GuozhiXiao</code> &nbsp;|&nbsp; <b>机构：</b>Southern University of Science and Technology (SUSTech)<br>
+        <b>作者署名：</b>一作 Huanqing Gao；通讯/资深 Guozhi Xiao (#12/12, sole last/corr, xiaogz@sustech.edu.cn); Huiling Cao (#11/12, corr)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>s3_41467_2022_28692_MOESM4_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Supplementary Fig. 2a; Fig. 1h vs Fig. 1i; Fig. 4d vs Fig. 4g</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; across all 114 sheets. (1) Supp Fig. 2a body weights (Ctrl+NCD n=6 &amp; Het+NCD n=7): ALL 13/13 mice gain EXACT +0.6 g from Week 4 (R6) to Week 5 (R7) and EXACT +0.8 g from Week 5 (R7) to Week 6 (R8) (total +1.4 g exact across all 13 mice). (2) Fig. 1h (db/db qRT-PCR, n=4) vs Fig. 1i (ob/ob qRT-PCR, n=4 — authors even left the column header mislabeled &#x27;db/db&#x27;!): 5/8 FAS/FASN values identical to 7 sig figs (0.5801306..2.568486), while H,I,J preserve all 6 decimals under exact integer edits (-1.0, -1.0, -3.0: 3.647877-&gt;2.647877, 4.457765-&gt;3.457765, 5.488156-&gt;2.488156); Kindlin-2 preserves 5-7 trailing decimals across 6/8 mice (+0.1, -0.1, -1.0, -1.0, -1.7, 0.0). (3) Fig. 4d (PA-shNC knockdown) vs Fig. 4g (PA-EP overexpression): Col L preserves 6-8 decimal tails (-0.20000000 ACC, +0.04000000 IL-6, 0.00000000 PPARg &amp; Tnfa); Col M (4/6 genes) = exact 96/97 (0.98969072x, rel_dev=1.1e-16); Col N (4/6 genes) = exact 95/96 (0.98958333x, rel_dev=1.1e-16).</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-A2-L1-01</strong> &mdash; Nature Chemical Biology (2026)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41589-025-02005-z" target="_blank"><code>10.1038/s41589-025-02005-z</code></a>
+        &nbsp;|&nbsp; <code>PMID 40858937</code>
+      </div>
+      <div class="hit-title">Oncometabolite 5-IP7 inhibits inositol 5-phosphatase to license E-cadherin endocytosis.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_A2_SUSTech_MedLife_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Southern University of Science and Technology (SUSTech)<br>
+        <b>作者署名：</b>一作 Hongyun Zhang；通讯/资深 Feng Rao (#23/23, last/corr, raof@sustech.edu.cn)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>MOESM6, MOESM12, MOESM18, MOESM22, MOESM23 (5 workbooks)</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 5e; Fig. 2e; ED Fig. 2g/2h; ED Fig. 4c; ED Fig. 5f; ED Fig. 5g (6 figures)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; across all 5 affected workbooks. (1) MOESM12::Fig. 5e: ALL 10/10 non-zero OCRL timepoints (D5:D14) = EXACT 1.44000000x IP6 (E5:E14) to IEEE machine precision (max_rel_dev=1.6e-16: 0.006-&gt;0.00864..0.060-&gt;0.0864). (2) MOESM6::Fig. 2e: 12 consecutive IP6K2-/- cells (C14:C25) = EXACT (10/9)x (1/0.9) C2:C13 rounded to 6 dec (max |0.9*v2-v1|=5e-7). (3) MOESM18::ED Fig. 2g &amp; 2h: 2g!B23:B30 (8 cells) = EXACT 0.90x 2g!B15:B22; 2h!C3:C15 (shCtrl, 13 cells) = EXACT 0.90x 2g!B10:B22; 2h!D3:D17 (shIP6K2, 15 cells) == 2g!C8:C22 verbatim. (4) MOESM22::ED Fig. 4c (Veh, OCRLi, SHIP2i, Both; caption n=35 cells): ALL 60/60 cells in R23:R37 = EXACT 1.0578221137x R5:R19 (15/15 Col C, 15/15 Col D sorted, 15/15 Col E, 15/15 Col F). (5) MOESM23::ED Fig. 5f: ALL 20/20 cells in B23:C32 = EXACT 1.10x B13:C17 (R23:R27) and EXACT 1.20x B18:C22 (R28:R32). (6) MOESM23::ED Fig. 5g: D26:E49 (48/48 cells) = 100% verbatim copy of D2:E25, doubling n from 24 to 48.</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-A2-L1-02</strong> &mdash; Nature Communications (2025)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41467-025-65142-y" target="_blank"><code>10.1038/s41467-025-65142-y</code></a>
+        &nbsp;|&nbsp; <code>PMID 41233346</code>
+      </div>
+      <div class="hit-title">A Pseudomonas aeruginosa quorum-sensing metabolite manipulates macrophage ferroptosis through a methylation pathway.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_A2_SUSTech_MedLife_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Southern University of Science and Technology (SUSTech)<br>
+        <b>作者署名：</b>一作 Tianyuan Jia；通讯/资深 Liang Yang (#13/13, last/corr, yangl@sustech.edu.cn); Chris Soon Heng Tan (#12/13, corr)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_41467_2025_65142_MOESM8_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 1A (OD600 growth curves: PAO1, ΔpqsR, ΔpqsR+)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; in MOESM8::Fig.1. Across 24-hour OD600 growth curves of 3 independent bacterial strains (PAO1, ΔpqsR, ΔpqsR+): 8/24 timepoints of ΔpqsR preserve ALL 4 decimal digits of PAO1 with exact clean offsets (-0.04/-0.06/-0.10: R6 0.1337-&gt;0.0937, R7 0.2621-&gt;0.2021, R8 0.3934-&gt;0.3334, R9 0.5618-&gt;0.5018, R12 1.0492-&gt;0.9492, R13 1.1939-&gt;1.0939, R16 1.3384-&gt;1.2384, R21 1.3468-&gt;1.2468). Moreover, for 3 consecutive exponential-phase timepoints (t=4,5,6h; R7:R9), ALL THREE strains share identical 4-decimal tails (.xx21, .xx34, .xx18: ΔpqsR+ = PAO1 - 0.05/-0.04/-0.04), plus R11 ΔpqsR+=0.8673 = ΔpqsR(0.7873)+0.0800 (joint chance probability p &lt; 1e-20).</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-hdr">
+        <span class="badge badge-l2">L2</span>
+        <strong>C53-A2-L2-01</strong> &mdash; Nature Communications (2025)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41467-025-67194-6" target="_blank"><code>10.1038/s41467-025-67194-6</code></a>
+        &nbsp;|&nbsp; <code>PMID 41387732</code>
+      </div>
+      <div class="hit-title">Structural insights into the catalytic mechanism of ammonia monooxygenase.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_A2_SUSTech_MedLife_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Southern University of Science and Technology (SUSTech) / Tsinghua University<br>
+        <b>作者署名：</b>一作 Xiaoyun Yang；通讯/资深 Sen-Fang Sui (#7/7, last/corr, SUSTech/Tsinghua); Hong-Po Dong (#6/7, ECNU)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_41467_2025_67194_MOESM4_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Supplementary Figure 3b (26 mM Formate) vs Supplementary Figure 3d (10 mM Asc.)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; in MOESM4::Supplementary Figure 3. 20/21 cells (7 timepoints x 3 replicates) of &#x27;26 mM Formate&#x27; in Supp Fig. 3b (E13:G19) are 100% identical to &#x27;10 mM Asc.&#x27; (ascorbate) in Supp Fig. 3d (E33:G39) (only G33 differs by 0.01: 5.06 vs 5.05), despite Formate and Ascorbate being chemically distinct electron donors that yield divergent kinetics in 3a vs 3c. Conservatively tiered L2 (verbatim block copy-paste without mathematical tampering).</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-hdr">
+        <span class="badge badge-l2">L2</span>
+        <strong>C53-B-L2-01</strong> &mdash; Nature Structural &amp; Molecular Biology (2025)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41594-024-01471-8" target="_blank"><code>10.1038/s41594-024-01471-8</code></a>
+        &nbsp;|&nbsp; <code>PMID 39820605</code>
+      </div>
+      <div class="hit-title">Maternal ELL3 loss-of-function leads to oocyte aneuploidy and early miscarriage.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_B_USTC_Yao_Liu</code> &nbsp;|&nbsp; <b>机构：</b>Southeast University (lead) / USTC (collaborator Xuebiao Yao #32/39)<br>
+        <b>作者署名：</b>一作 Shiqi Zhu；通讯/资深 Chengqi Lin (#39/39, Southeast Univ); Zhuojuan Luo (#38/39, Southeast Univ); Ping Hu (#37/39); Bo Xiong (#36/39)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_41594_2024_1471_MOESM13_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 5i (ELL3/TUB Ctrl vs KIF11/TUB Tpx2 KD)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; in MOESM13::Fig.5i. Eight consecutive 7-decimal measurements from ELL3/TUB Ctrl (B19:B26: 0.9403057, 1.207818, 0.9189351, 1.3290661, 1.1049298, 0.7848202, 1.0381483, 1.1552327) appear 100% verbatim in KIF11/TUB Tpx2 KD (F23:F30), with a visible precision shift from 6 decimals (F3:F22) to 7 decimals (F23:F30). Tiered L2; Xuebiao Yao is non-corresponding middle author #32/39.</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-hdr">
+        <span class="badge badge-l2">L2</span>
+        <strong>C53-B-L2-02</strong> &mdash; Nature Cell Biology (2025)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41556-025-01688-9" target="_blank"><code>10.1038/s41556-025-01688-9</code></a>
+        &nbsp;|&nbsp; <code>PMID 40537553</code>
+      </div>
+      <div class="hit-title">Dynamic phosphorylation of ZHP-3 controls crossover designation and synaptonemal complex disassembly.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_B_USTC_Yao_Liu</code> &nbsp;|&nbsp; <b>机构：</b>USTC / UC Berkeley<br>
+        <b>作者署名：</b>一作 Huihui Guo；通讯/资深 Xuebiao Yao (#9/10, co-corr, yaoxb@ustc.edu.cn); Abby F. Dernburg (#10/10, co-corr, UC Berkeley); Xing Liu (#8/10)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_41556_2025_1688_MOESM6_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 1f (FRAP focus 4 vs focus 5, B12:Z12 == B13:Z13)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>Raw hardcoded &lt;v&gt; cells (0 &lt;f&gt; in B12:Z13; downstream summary formulas sit to the right). Focus 4 (R12) and Focus 5 (R13) are 100% identical across all 25/25 FRAP timepoints (5364.5, 3755, 320.833, 970.833, ..., 2407.167). Conservatively tiered L2 (single duplicated biological focus trace out of 17 focuses, consistent with an unflagged copy-paste error).</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-C-L1-01</strong> &mdash; Communications Biology (2023)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s42003-023-04538-2" target="_blank"><code>10.1038/s42003-023-04538-2</code></a>
+        &nbsp;|&nbsp; <code>PMID 36765168</code>
+      </div>
+      <div class="hit-title">A sulfide-sensor and a sulfane sulfur-sensor collectively regulate sulfur-oxidation for feather degradation by Bacillus licheniformis.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_C_SDU_SKLMT_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Shandong University (SDU Qingdao SKLMT)<br>
+        <b>作者署名：</b>一作 Chao Tang；通讯/资深 Yongzhen Xia (#8/8, corr, xiayongzhen2002@sdu.edu.cn); Luying Xun (#7/8, corr)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_42003_2023_4538_MOESM7_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 5b; Supp Fig. 3a; Fig. 2e; Supp Fig. 4a (4 figures)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; in MOESM7::Sheet1. (1) Fig. 5b (n=3 parallel experiments): across ALL 5/5 non-zero timepoints (10..90 min, R70:R74), sqr-pdo-R Rep2-Rep1 = +0.1300/+4.1300/+3.1300/+1.1300/+1.1300 and Rep3-Rep1 = +1.2400/+1.2400/+5.2400/+1.2400/+1.2400 (all preserving 4-dec tails!); sqr-pdo-R+NaHS Rep3 (H) minus sqr-pdo-R Rep1 (C) = EXACT -26/-16/-15/-30/-40 to 4 decimals across all 5/5 rows; R71 I:K = 77.39645, 87.39645 (+10), 97.39645 (+20). (2) Supp Fig. 3a (R138:R152): EXACT G=F-0.020 and H=G-0.003 across 15/15 rows of 5 mM Cys, 11/15 of 400 uM Cys, and 11/15 of 1 mM Cys (37/45 rows). (3) Fig. 2e &amp; Supp Fig. 4a: systematic exact-midpoint 3rd-replicate fabrication Rep3=(Rep1+Rep2)/2 (14/15 MW3, 14/15 ΔyrkD, 12/15 ΔyrkE, 15/15 200uM H2S, 14/15 100uM H2S), PLUS cross-strain/cross-dose verbatim clone: Fig. 2e ΔnreBC+50uM H2S (L18:M32) == Supp Fig. 4a MW3+200uM H2S (L162:M176) across 15/15 rows.</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-C-L1-02</strong> &mdash; Communications Biology (2023)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s42003-023-04830-1" target="_blank"><code>10.1038/s42003-023-04830-1</code></a>
+        &nbsp;|&nbsp; <code>PMID 37095292</code>
+      </div>
+      <div class="hit-title">RT-IVT method allows multiplex real-time quantification of in vitro transcriptional mRNA production.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_C_SDU_SKLMT_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Shandong University (SDU Qingdao SKLMT)<br>
+        <b>作者署名：</b>一作 Fengyu Zhang；通讯/资深 Lichuan Gu (#10/10, corr, lcgu@sdu.edu.cn); Kundi Zhang (#9/10, corr, kdzhang@sdu.edu.cn)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_42003_2023_4830_MOESM4_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Figure 4a-f (ALL 6 panels: NTP, pH, NaCl, KCl, MgCl2, MnCl2; R163:R197)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; in MOESM4::Date 1. Caption explicitly claims &#x27;mean ± SD of three repeats, Duncan&#x27;s test n=3&#x27;. In ALL 6/6 panels of Fig. 4 (47/48 condition rows = 141/144 cells across NTP, pH, NaCl, KCl, MgCl2, MnCl2), Repeat 2 &amp; Repeat 3 were fabricated from Repeat 1 by adding/subtracting exact multiples of 100/1,000 (frequently symmetric ±3000/±4000/±5000/±6000/±8000) while preserving every single trailing decimal digit (.64, .8, .85, .75, .7, .88, .16, .96, .46, .47, .94, .66, .04, .27, .072). Moreover, adjacent concentration rows share identical trailing decimals shifted by exact -10,000/-20,000/-30,000/-40,000/-50,000 (e.g., MnCl2 15-&gt;20: 96150.072-&gt;86150.072; MgCl2 55-&gt;60: 79347.7-&gt;29347.7; KCl 100-&gt;125: 83472.47-&gt;43472.47).</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-C-L1-03</strong> &mdash; Communications Biology (2023)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s42003-023-04735-z" target="_blank"><code>10.1038/s42003-023-04735-z</code></a>
+        &nbsp;|&nbsp; <code>PMID 37012372</code>
+      </div>
+      <div class="hit-title">WSSV exploits AMPK to activate mTORC2 signaling for proliferation by enhancing aerobic glycolysis.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_C_SDU_SKLMT_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Shandong University (SDU Qingdao SKLMT &amp; School of Life Sciences)<br>
+        <b>作者署名：</b>一作 Peng Zhang；通讯/资深 Jin-Xing Wang (#7/7, last/corr, jxwang@sdu.edu.cn)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_42003_2023_4735_MOESM3_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 4a; Fig. 6a==6f; Fig. 7a&#x27;==7b&#x27;; Fig. 8d/8e/8j; Fig. 9a==9b (5 figures)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; across all 21 sheets of MOESM3. (1) Exact-midpoint 3rd-replicate fabrication (n=2 -&gt; n=3): Fig. 4a ALL 16/16 rows (8/8 PBS B:D + 8/8 WSSV E:G) satisfy Rep3 = ROUND((Rep1+Rep2)/2, 6) with max_err=5e-7; plus 6/6 groups in Fig. 8d (R18:R19) &amp; Fig. 8j (R24). (2) Four independent cross-treatment / cross-tissue verbatim block clones confirmed distinct in Nature captions: Fig. 6a (dsRictor RNAi) == Fig. 6f (dsAKT RNAi) 12/12 cells; Fig. 7a&#x27; (Dorsomorphin drug p-AKT WB) == Fig. 7b&#x27; (dsRictor RNAi p-AKT WB) 12/12 6-dec cells; Fig. 8e (Intestine ATP, siAmpk-a) == Fig. 8j (Hemocytes ATP, Dorsomorphin) 6/6 6-dec cells; Fig. 9a (Intestine qPCR, 6 genes, siAmpk-a) == Fig. 9b (Hemocytes qPCR, 6 genes, dsRictor) ALL 36/36 cells.</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-hdr">
+        <span class="badge badge-l1">L1</span>
+        <strong>C53-C-L1-04</strong> &mdash; Communications Biology (2025)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s42003-025-07997-x" target="_blank"><code>10.1038/s42003-025-07997-x</code></a>
+        &nbsp;|&nbsp; <code>PMID 40175674</code>
+      </div>
+      <div class="hit-title">Structure-based modeling and engineering of Corynebacterium glutamicum LysE transporter for efficient extrusion of L-arginine.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_C_SDU_SKLMT_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>Shandong University (SDU Qingdao SKLMT)<br>
+        <b>作者署名：</b>一作 Chongzhou Li；通讯/资深 Chunyu Yang (#8/8, last/corr, ycy21th@sdu.edu.cn)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_42003_2025_7997_MOESM3_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Fig. 4e, Fig. 5b, Fig. 6a, Fig. 7a (all 4 OD600 dose-response sheets)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; across all 5 sheets of MOESM3. (1) Across ALL 761 non-tied OD600 triplicates in Fig 4-7, Rep3 falls strictly between Rep1 and Rep2 in 703/761 (92.4% vs 33.3% expected by chance, one-sided binomial p = 1.48e-258!), 482/761 (63.3%) within ±15% of the midpoint, and 52/761 exact midpoints. (2) Twelve impossible 5-decimal digits appear in Rep3 on a 4-decimal plate reader (4 equal exact half-step midpoints: 0.07875, 0.20845, 0.22615, 0.16785; others sit ±0.00004-0.00007 from exact midpoint, e.g., 0.04089 vs mid 0.04085). (3) pEASY negative-control Rep1 &amp; Rep2 (R3:R12, 20 cells) are copied verbatim across Fig. 4e, Fig. 5b, and Fig. 7a while THREE DIFFERENT fabricated Rep3 columns were invented around the midpoint in each figure, and F13:F14 shifted by exact -0.0100 (0.1993-&gt;0.1893, 0.2020-&gt;0.1920).</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-hdr">
+        <span class="badge badge-l2">L2</span>
+        <strong>C53-C-L2-01</strong> &mdash; Nature Microbiology (2026)
+        &nbsp;|&nbsp; <a href="https://doi.org/10.1038/s41564-025-02208-z" target="_blank"><code>10.1038/s41564-025-02208-z</code></a>
+        &nbsp;|&nbsp; <code>PMID 41350923</code>
+      </div>
+      <div class="hit-title">Interkingdom sensing of fungal tyrosol promotes bacterial antifungal T6SS activity in the murine gut.</div>
+      <div class="hit-meta">
+        <b>队列：</b><code>C53_C_SDU_SKLMT_Ring3</code> &nbsp;|&nbsp; <b>机构：</b>NWAFU / CAS IM / SDU Qingdao SKLMT<br>
+        <b>作者署名：</b>一作 Lingfang Zhu；通讯/资深 Xihui Shen (#16/16, NWAFU); Shuang-Jiang Liu (#15/16, co-corr, liusj@sdu.edu.cn, SDU SKLMT / CAS IM); De-Feng Li (#14/16, CAS IM)<br>
+        <b>状态与公式核验：</b>Unretracted; 0 PubMed errata/corrections；工作簿 <code>nat_41564_2025_2208_MOESM15_ESM.xlsx</code>；<b>原始 OOXML <code>&lt;f&gt;</code> = 0</b><br>
+        <b>受影响图表：</b><code>Extended Data Fig. 5e (Time 4h == EXACT 2.000x Time 2h across all 12/12 wells)</code>
+      </div>
+      <div class="hit-ev"><b>逐单元格法医证据：</b>0 XML &lt;f&gt; in MOESM15::Source Data Extended Data Fig.5. ALL 12/12 OD600 values at Time 4h (R21: 0.348, 0.356, ..., 0.244 across 4 P. pastoris strains x 3 replicates) equal EXACT 2.000000x Time 2h (R20: 0.174, 0.178, ..., 0.122). Conservatively tiered L2 (not L1) because all 72/72 cells from 4h-28h (R21:R28) have even thousandths consistent with 1:2 dilution (x2), making an accidental paste of 2h raw readings into the 4h row prior to x2 dilution scaling mechanistically indistinguishable from manual 2x imputation.</div>
+    </div>
+
+  <h2>四、0% 误报质量控制说明</h2>
+  <p>全部 11 条净新增命中均完成原始 OOXML <code>&lt;f&gt;</code> 公式数核验、Nature/PMC 原始图注核查与 PubMed 勘误比对。审计同时严格排除了稀释奇偶性存疑降级（<code>s41564-025-02208-z</code> 定级 L2）、3 空白均值尾数 <code>.xxx3333</code>（<code>pbio.3003436</code>）、显式标注平均行（<code>s41467-026-73842-2</code>）、Prism 统计输出表、补料发酵双时间戳、同表无表头草稿副本（<code>s41467-025-56574-7</code>）、Seurat 单细胞 DEG 与代谢组归一化等全部算法假阳性。</p>
+</div>
+</body>
+</html>

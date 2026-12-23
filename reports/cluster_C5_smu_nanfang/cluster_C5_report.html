@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster C5 核查报告：南方医科大学南方医院</title>
+<style>
+  :root { --bg:#f7f9fc; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#059669; --purple:#7c3aed; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); margin:0; padding:28px; line-height:1.6; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  header { background:linear-gradient(135deg, #0f172a, #1e3a5f); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:22px; }
+  header h1 { margin:0 0 8px 0; font-size:24px; }
+  header p { margin:4px 0; color:#cbd5e1; font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+  .kpi .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .kpi .val { font-size:26px; font-weight:700; margin:4px 0; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+  h2 { margin:0 0 14px 0; font-size:18px; border-left:4px solid var(--blue); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid var(--border); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  tr:nth-child(even) td { background:#fafcff; }
+  .badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:600; color:#fff; }
+  .badge-l1 { background:var(--red); }
+  .badge-l2 { background:var(--amber); }
+  .badge-nf { background:var(--blue); }
+  .badge-smu { background:var(--purple); }
+  .badge-ext { background:#64748b; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+  code.sample { display:block; margin-top:6px; white-space:pre-wrap; word-break:break-all; color:#0f172a; background:#fff7ed; border:1px solid #fed7aa; padding:6px 8px; }
+  .alert { background:#fef2f2; border:1px solid #fecaca; border-left:4px solid var(--red); border-radius:8px; padding:14px 16px; margin-bottom:14px; font-size:13.5px; }
+  .note { background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid var(--green); border-radius:8px; padding:14px 16px; font-size:13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C5 簇扩展深度取证报告：南方医科大学南方医院（Nanfang Hospital, SMU）</h1>
+    <p>生成时间（UTC）：2026-12-15T17:19:08.231033+00:00 ｜ 范围：Ring 1 种子未撤稿组合（周丽丽 / 郑磊）＋ Ring 2 核心合作者 ＋ Ring 3 全院跨科室基线</p>
+    <p>声明：所有异常均经原始 XML / openpyxl 逐格核验（确认 0 公式硬编码与实验语境），仅陈述客观数值异常特征，并如实报告 CLEAN 干净论文分母与机构主导归属。</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">未撤稿开放 XLSX 审结</div><div class="val">76 / 77 篇</div><div class="sub">165 个工作簿（Ring 1–2 零超时，1 篇 Ring 3 超时）</div></div>
+    <div class="kpi"><div class="lbl">SMU 体系新检出未撤稿 L1</div><div class="val" style="color:var(--red)">9 篇 (+1 L2)</div><div class="sub">南方医院主导 6 篇 L1 + 1 L2；SMU 姐妹单位主导 3 篇 L1</div></div>
+    <div class="kpi"><div class="lbl">种子簇 vs 本院他科聚类比</div><div class="val" style="color:var(--blue)">2.46×</div><div class="sub">核心簇 15.38% (4/26) vs 本院他科 6.25% (2/32)；郑磊组 3.20×</div></div>
+    <div class="kpi"><div class="lbl">SMU 主导干净论文占比</div><div class="val" style="color:var(--green)">84.85%</div><div class="sub">56 / 66 篇经核验完全干净（剔除 18 篇良性候选，0 误报）</div></div>
+    <div class="kpi"><div class="lbl">南方医院宏观撤稿/勘误</div><div class="val">89 RW / 1.81%</div><div class="sub">PubMed 2019–2026: 13,331 篇，勘误 241，撤稿 58 (0.435%)</div></div>
+  </div>
+
+  <div class="alert">
+    <b>跨模态与跨簇重大联动警报：</b><br>
+    1) <b>Cluster C5 ↔ Cluster C18（白晓春）直接桥梁</b>：本院骨科脊柱外科主导的 2026 <i>Nature Communications</i>（<code>PMC13771049</code>，12/18 格 <code>IL-4 == 2.0000000000× IL-1β</code>）第 15 位共同资深作者即为南方医科大学 C18 种子 PI <b>Xiaochun Bai</b>。<br>
+    2) <b>Agent 4 跨模态 P0 移交</b>：周丽丽未撤稿 2025 <i>Cell Death &amp; Disease</i>（<code>PMID 39979265 / PMC11842857</code>，脂质组学 <code>MTBLS10954</code> 发文 21.8 月仍 HTTP 401 私有）在官网无 `.xlsx` 源数据，已完整抓取 5 个 ESM 附件（17 对 qPCR 引物 + 48.9 MB Adobe Photoshop CS6 原始条带 PDF）待 R1 引物 BLAST 与 GPU 图像取证。
+  </div>
+
+  <div class="card">
+    <h2>一、三环审结分母与聚类统计（按机构主导权严格分层）</h2>
+    <table>
+      <thead>
+        <tr><th>审计层级 / 机构主导归属</th><th>未撤稿池</th><th>审结篇数</th><th>确凿 L1</th><th>确凿 L2</th><th>干净篇数（CLEAN）</th><th>L1 检出率</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>正对照（周丽丽 2026 撤稿 <code>PMC13243663</code>）</td><td>已撤稿</td><td>1</td><td>1 (246项)</td><td>0</td><td>0</td><td>100%（灵敏度验证）</td></tr>
+        <tr><td><b>Ring 1A（周丽丽，肾内科，南方医院主导）</b></td><td>81</td><td><b>4</b></td><td><b>0</b></td><td>0</td><td><b>4 (100.0%)</b></td><td><b>0.00%</b></td></tr>
+        <tr><td><b>Ring 1B（郑磊，检验医学科，南方医院主导）</b></td><td>235 (全)</td><td><b>15</b> (总17)</td><td><b>3</b></td><td>0</td><td><b>12 (80.00%)</b></td><td><b>20.00%</b> (总17.65%)</td></tr>
+        <tr><td><b>Ring 2（核心合作者，南方医院主导）</b></td><td>145 OA</td><td><b>7</b> (总8)</td><td><b>1</b></td><td>0</td><td><b>6 (85.71%)</b></td><td><b>14.29%</b> (总12.50%)</td></tr>
+        <tr><td><b>核心种子簇合计（Ring 1 + Ring 2 南方医院主导）</b></td><td>—</td><td><b>26</b></td><td><b>4</b></td><td>0</td><td><b>22 (84.62%)</b></td><td><b>15.38%</b></td></tr>
+        <tr><td><b>Ring 3A（南方医院其他科室主导，基线对照）</b></td><td>—</td><td><b>32</b></td><td><b>2</b></td><td><b>1</b></td><td><b>29 (90.62%)</b></td><td><b>6.25%</b> (L1+L2: 9.38%)</td></tr>
+        <tr><td><b>Ring 3B（南方医科大学姐妹医院/学院主导）</b></td><td>—</td><td><b>6</b></td><td><b>3</b></td><td>0</td><td><b>3 (50.00%)</b></td><td><b>50.00%</b></td></tr>
+        <tr><td>Ring 3C（外部机构主导，南方医院仅中间合作者）</td><td>—</td><td>9</td><td>0</td><td>1</td><td>8 (88.89%)</td><td>0.00%（不计入SMU率）</td></tr>
+        <tr style="background:#eff6ff;font-weight:700"><td>合计：南方医科大学全体系主导（Ring 1+2 NF + 3A + 3B）</td><td>—</td><td>66</td><td>9</td><td>1</td><td>56 (84.85%)</td><td>13.64%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>二、逐格人工核验确凿的全新未撤稿异常列表（10 项 SMU 体系 + 1 项外部合作单列）</h2>
+    <table>
+      <thead>
+        <tr><th style="width:90px">编号/分级</th><th style="width:170px">层级与归属</th><th style="width:170px">期刊与标识符</th><th style="width:165px">第一/通讯作者</th><th>逐格核验客观证据（全部 0 公式）</th><th style="width:150px">聚类关联</th></tr>
+      </thead>
+      <tbody>
+        
+      <tr>
+        <td><code>C5-L1-01</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING1B_LEI_ZHENG</small><br><small>检验医学科 (Department of Laboratory Medicine)</small></td>
+        <td><b>2025</b><br><i>Journal of Pharmaceutical Analysis</i><br><code>PMC11950751</code><br><small>10.1016/j.jpha.2024.101041</small></td>
+        <td>一作：Ze Wu<br>通讯/资深：<b>Lei Zheng (Last/Corr)</b></td>
+        <td><b>临床样本整块完全重复 + 临床参考值三重复用 (186/931 患者重复)</b><br><small>论文摘要宣称使用 sHABA 便携式分析仪验证 931 例临床尿白蛋白样本（敏感性 95.78%，特异性 90.16%）。但原始附表 mmc3.xlsx（NO.1–931，全表 0 公式）中，NO.560–745（B561:C746）与 NO.746–931（B747:C932）共 186 例连续临床样本的 Clinical level 与 10 位有效数字 Test by sHABA 数值 186/186 逐行完全一致（占宣称 931 例的 20.0%，如 267/259.7041696、77.1/85.04994395、38.2/35.05369477、…、505.1/544.0454754）；此外，R561:R746 中有 160/186 例 Clinical level 数值已在 R2:R560 出现（含 14 段长度 4–10 的连续子序列重合，共 89 行，如 R6:R15 == R562:R571 == R748:R757），即同一批临床样本被计入 2–3 次。</small><br><code class="sample">R561/R747: (267, 259.7041696); R562/R748: (77.1, 85.04994395); R563/R749: (38.2, 35.05369477); R746/R932: (505.1, 544.0454754)</code></td>
+        <td><small>Seed PI 2 (Lei Zheng, 82025024, 既往已有 2 篇撤稿)</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-02</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING1B_LEI_ZHENG</small><br><small>检验医学科 (Department of Laboratory Medicine)</small></td>
+        <td><b>2026</b><br><i>Advanced Science</i><br><code>PMC13045418</code><br><small>10.1002/advs.202512494</small></td>
+        <td>一作：Ying Gong<br>通讯/资深：<b>Haixia Li (Last) &amp; Lei Zheng (#12)</b></td>
+        <td><b>不同蛋白定量数据逐位完全复制 (OCCLUDIN == ZO-1)</b><br><small>全篇 13 位作者均来自南方医院检验医学科。在 Fig 5C（胃黏膜紧密连接蛋白定量，0 公式）中，OCCLUDIN 组（PBS + SA-EVs，A68:B71 共 8 格）与不同蛋白 ZO-1 组（PBS + SA-EVs，D68:E71 共 8 格）的全部 8 个 10 位有效数字完全一致（PBS: 12.36361407, 16.20500172, 12.09878717, 17.28036427；SA-EVs: 5.967589295, 2.442670751, 2.770752065, 2.154961731），而同表相邻 CLAUDIN18（G68:H71）为独立数值。</small><br><code class="sample">OCCLUDIN PBS/SA-EVs == ZO-1 PBS/SA-EVs: [12.36361407, 16.20500172, 12.09878717, 17.28036427] / [5.967589295, 2.442670751, 2.770752065, 2.154961731]</code></td>
+        <td><small>Seed PI 2 (Lei Zheng 团队, Haixia Li 为通讯作者)</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-03</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING1B_LEI_ZHENG</small><br><small>检验医学科 (Lei Zheng) + 骨科 (Jian Wang) + 肾内科</small></td>
+        <td><b>2026</b><br><i>Nature Communications</i><br><code>PMC13650138</code><br><small>10.1038/s41467-026-77551-8</small></td>
+        <td>一作：Lei Fan (双单位含南方医院)<br>通讯/资深：<b>Lei Zheng (nfyyzhenglei@smu.edu.cn) &amp; Jian Wang (nfyywj@126.com) &amp; Jun Li</b></td>
+        <td><b>尾数键盘敲击偏态分布 + 小数位数异常 (χ²=108.2, p=3.2e-19)</b><br><small>在 figure5（Seahorse 细胞能量代谢 OCR/ECAR 时间曲线，0 公式）中，对照组 Con（C3:E28，72 格、354 位第 2 位及以后小数）数字 0–9 分布均匀（{1..6}占 61.9%，z=+0.72，χ²(9)=11.3, p=0.26），ROD 组（F3:H28）亦正常（χ²(9)=16.9）；但相邻治疗组 EVs（I3:K28，72 格、346 位尾数）出现极端左手数字键 {1..6} 聚集：{1..6} 占比高达 85.3%（期望 60.0%，z=+9.59, p&lt;1e-21），{8,9,0} 仅占 10.4%（期望 30.0%，z=-7.95），χ²(9)=108.2（p=3.2×10^-19）；表中出现明显顺/逆序键盘序列（1.54321, 2.45321, 1.345612, 14.012311, 3.754323, 13.524533, 13.521322, 3.452445），且 EVs 组有 5 格出现 7 位小数（3.1553416, 2.5163112, 2.1534616, 2.4583642, 1.2843535），与同机导出的 6 位小数 Con/ROD 组精度不一致。</small><br><code class="sample">EVs cells: 1.54321, 2.45321, 1.345612, 14.012311, 3.754323, 13.524533, 13.521322, 3.1553416 (7dp), 2.5163112 (7dp)</code></td>
+        <td><small>横跨南方医院 检验医学科 (Lei Zheng) + 骨科 (Jian Wang) + 肾内科 三大科室</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-04</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING2_COLLABORATORS</small><br><small>肾内科 (Division of Nephrology) + 重症医学科</small></td>
+        <td><b>2025</b><br><i>Nature Communications</i><br><code>PMC12361471</code><br><small>10.1038/s41467-025-63152-4</small></td>
+        <td>一作：Liuwei Huang<br>通讯/资深：<b>Jun Wang (wangjun1975@smu.edu.cn) &amp; Fan Fan Hou (#13)</b></td>
+        <td><b>三重复时间序列跨时段精确 0.1 整数倍平移 (-0.700 等，23/24 格尾数完全锁定)</b><br><small>在 Fig6c（AD_Panx1 实时钙荧光时间序列，3 个独立重复列 AH/AI/AJ，0 公式）中，后半段 t=160–300s（R12:AJ19，共 24 格）与滞后 160s（+8 行）的前半段 t=0–140s（R4:AJ11，共 24 格）逐格相减，23/24 对差值为精确的 0.100 整数倍（百分位与千分位数字完全一致，其中 14/24 对精确相差 -0.700，4/24 对精确相差 -0.600，另有 -0.300/-0.200/-0.100/-1.100/+0.100）。在 3 位小数连续荧光曲线上，23/24 格同时保留完全相同的后两位小数随机概率 &lt; 10^-45。</small><br><code class="sample">AH R7-10-&gt;R15-18 (-0.700): 2.748-&gt;2.048, 2.769-&gt;2.069, 2.874-&gt;2.174, 2.604-&gt;1.904; AI R5-9-&gt;R13-17 (-0.700): 2.113-&gt;1.413, 2.183-&gt;1.483, 2.131-&gt;1.431, 1.692-&gt;0.992, 1.643-&gt;0.943; AJ R6-10-&gt;R14-18 (-0.700): 1.771-&gt;1.071, 1.747-&gt;1.047, 2.183-&gt;1.483, 1.885-&gt;1.185, 2.055-&gt;1.355</code></td>
+        <td><small>Ring 2 核心合作者 Fan Fan Hou (#13) 与 Seed PI 1 (Lili Zhou) 同属南方医院肾内科</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-05</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>骨科脊柱外科 (Division of Spine Surgery, Dept of Orthopaedics)</small></td>
+        <td><b>2026</b><br><i>Nature Communications</i><br><code>PMC13771049</code><br><small>10.1038/s41467-026-78662-y</small></td>
+        <td>一作：Yangshuai Gao<br>通讯/资深：<b>Jiajia Xu (xujiajia@smu.edu.cn) &amp; Zhongmin Zhang &amp; Xiaochun Bai (#15)</b></td>
+        <td><b>不同细胞因子 ELISA 浓度精确 2.0000000000 倍倍乘 (12/18 格)</b><br><small>在 Supplementary Fig. 4（全表 0 公式）中，植入物内 IL-4 浓度（Supp Fig. 4H, M69:O74）与不同细胞因子 IL-1β 浓度（Supp Fig. 4E, M39:O44）相比，18 格中有 12 格（2d 组 4/6、7d 组 3/6、14d 组 5/6）为 IL-1β 的精确 2.0000000000 倍至 10 位有效数字（如 2d: 38.27101144×2=76.54202288, 37.61782136×2=75.23564272, 36.64530528×2=73.29061056, 30.37368376×2=60.74736752；14d: 46.7193984×2=93.4387968, 54.9139664×2=109.8279328 等），并同步传递至相关性散点图 Supp Fig. 4F/4I（AI39:AP39 vs AI69:AP69）；两组标题还保留相同拼写错误 &#x27;concenreations&#x27;。</small><br><code class="sample">14d IL-1β-&gt;IL-4 (exact 2.0x): 46.7193984-&gt;93.4387968, 54.9139664-&gt;109.8279328, 42.4159632-&gt;84.8319264, 40.3966712-&gt;80.7933424, 46.3161520-&gt;92.6323040</code></td>
+        <td><small>关键跨簇桥梁：共同资深作者 #15 Xiaochun Bai 正是南方医科大学 C18 簇种子 PI（81625015）！</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-06</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>普通外科 (Department of General Surgery)</small></td>
+        <td><b>2025</b><br><i>Nature Communications</i><br><code>PMC12216989</code><br><small>10.1038/s41467-025-60958-0</small></td>
+        <td>一作：Yuechen Liu<br>通讯/资深：<b>Haijun Deng (navyd999@163.com)</b></td>
+        <td><b>动物瘤体生长全员恒定倍乘 + 跨品系跨瘤株 3 位小数尾数锁定与整行复制</b><br><small>Fig 1c（CT26 结肠癌 / BALB/c 小鼠，n=8/组）与 Fig 1e（MC38 结肠癌 / C57BL/6 小鼠，n=8/组）为两套独立小鼠品系与肿瘤模型（均 0 公式）：(1) Fig 1c 中全部 8/8 Control 小鼠 Day8/Day5 增长率精确为 2.41000 倍、Day11/Day8 精确为 2.60000 倍；全部 8/8 Caffeine 小鼠 Day8/Day5 精确为 1.55000 倍、Day11/Day8 精确为 1.80000 倍（达 6 位有效数字）；(2) Fig 1c Day5 Caffeine 组 6/8 只小鼠与 Control 组 3 位小数尾数完全相同（仅十位相差 -20/0/-10/+10）；(3) 跨小鼠品系/瘤株对比：Fig 1e（MC38 C57BL/6）Caffeine 组 Day8 有 7/8 只小鼠瘤体体积与 Fig 1c（CT26 BALB/c）Caffeine 组 Day8 逐位完全相同（100.084, 165.381, 130.394, 257.148, 223.221, 281.194, 192.284），且 Fig 1e Control 组 Day8（7/8）与 Day11（6/8）保留与 Fig 1c 完全相同的 3 位小数尾数，仅整十/整百位平移（+40/+50/+70/-100/-200）。</small><br><code class="sample">Fig1c Ctrl D8/D5=[2.4100]*8, D11/D8=[2.6000]*8; Caff D8/D5=[1.5500]*8, D11/D8=[1.8000]*8; Fig1c vs Fig1e Caff D8 exact 7/8: [100.084, 165.381, 130.394, 257.148, 223.221, 281.194, 192.284]</code></td>
+        <td><small>南方医院普外科主导（独立于肾内科与检验医学科）</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L2-01</code><br><span class="badge badge-l2">L2</span></td>
+        <td><span class="badge badge-nf">NANFANG_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>口腔医学 / 南方医院 (Buling Wu, bulingwu@smu.edu.cn)</small></td>
+        <td><b>2025</b><br><i>Communications Biology</i><br><code>PMC11742660</code><br><small>10.1038/s42003-025-07488-z</small></td>
+        <td>一作：Yeqing Yang<br>通讯/资深：<b>Buling Wu (Last/Corr, Nanfang Hospital SMU)</b></td>
+        <td><b>不同检测方法跨图高相关微扰疑似复制 (L2 Copy-Uniform-Jitter, r=0.999237)</b><br><small>Fig. 8h（DSPP 蛋白表达定量）与 Fig. 8i（ALP 细胞化学染色定量）属两种不同实验体系（0 公式），但 6 个样本点（sh-NC n=3 + sh-ITGA2 n=3）高度贴合（r=0.999237，LOO 最小 r&gt;0.998，最大绝对差 |Δ|≤0.0169），且共同呈现 sh-ITGA2 第 3 重复剧烈跌落（0.344887 vs 0.339728）及首值数字换位特征（1.093284 vs 1.092364）。按零误报原则严格定级为 L2（需原始条带与染色原图复核），不升级为 L1。</small><br><code class="sample">8h DSPP: [1.093284, 1.002378, 0.993273, 0.546954, 0.579214, 0.344887] vs 8i ALP: [1.092364, 1.018650, 0.981762, 0.555887, 0.562305, 0.339728]</code></td>
+        <td><small>南方医院口腔方向通讯作者（独立于种子科室）</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-07</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-smu">SMU_SISTER_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>合作者：南方医院血液科 (#7 Guopan Yu，非主导/非通讯)</small></td>
+        <td><b>2025</b><br><i>Nature Communications</i><br><code>PMC11794619</code><br><small>10.1038/s41467-025-56520-7</small></td>
+        <td>一作：Xiaofan Sun (Jinan Univ)<br>通讯/资深：<b>Hui Zeng (zenghui@gdph.org.cn, SMU Guangdong Prov People&#x27;s Hosp)</b></td>
+        <td><b>24/24 全矩阵 4–6 位小数尾数完全锁定、仅篡改整数位 (mod 1 = 0)</b><br><small>在 Figure 6（0 公式）中，Figure 6i（细胞活率，4 药物 × Scramble/shCHOP 共 24 格）与 Figure 6k-l（细胞凋亡率，对应 24 格）全部 24/24 格（100.0%）具有完全一致的 4–6 位小数尾数，两者差值全部为精确整数（+92, +91, +95, +92, +95, +95, +72, +70, +76, +79, +88, +89, -17, -25, -9, +14, +18, +20, -30, -41, -30, -7, -2, -3；随机概率 &lt; 10^-100）。【责任归属澄清】通讯作者单位为南方医科大学附属广东省人民医院，南方医院仅列第 7 合作作者。</small><br><code class="sample">DMSO: 104.1356-&gt;12.1356 (-92), 100.3342-&gt;9.3342 (-91), 99.44511-&gt;7.44511 (-92); Combo: 7.517091-&gt;48.517091 (+41), 23.85726-&gt;30.85726 (+7)</code></td>
+        <td><small>南方医科大学体系姐妹附属医院主导（广东省人民医院 SMU）</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-08</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-smu">SMU_SISTER_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>合作者：南方医院脊柱外科 (#2 Haoming Chen，非主导/非通讯)</small></td>
+        <td><b>2026</b><br><i>Communications Biology</i><br><code>PMC12905121</code><br><small>10.1038/s42003-026-09518-w</small></td>
+        <td>一作：Zhinan Ren (Zhengzhou Univ)<br>通讯/资深：<b>Runguang Li (lrg1979@smu.edu.cn, Third Affiliated Hospital of SMU)</b></td>
+        <td><b>不同骨肉瘤细胞系整行逐位复制 + 跨图不同干预组实验块复用</b><br><small>(1) Figure 3F（0 公式）中，两株不同人骨肉瘤细胞系 MNNG/HOS（B2:G2）与 U-2OS（B3:G3）在 shCtrl 与 shMAT2A 的全部 6/6 个 4 位小数完全一致（0.2203, 0.2126, 0.2258, 0.087, 0.0933, 0.0922）；(2) Figure 7F（U-2OS 基因挽救 MAT2A+shPARN，K16:M21）与 Figure 9D（MNNG/HOS 2.5μM 药物处理，E2:G7）在 4h–28h 的 18 格中有 13 格完全相同（含 Rep1 连续 6/6 格 4.75, 9.25, 9, 23.5, 20.5, 19.25 及 4h–20h 的 11/12 格）。【责任归属澄清】通讯作者单位为南方医科大学第三附属医院，南方医院列第 2 合作作者。</small><br><code class="sample">Fig3F MNNG/HOS==U-2OS: [0.2203, 0.2126, 0.2258, 0.087, 0.0933, 0.0922]; Fig7F K16:K21==Fig9D E2:E7: [4.75, 9.25, 9, 23.5, 20.5, 19.25]</code></td>
+        <td><small>南方医科大学第三附属医院主导（与南方医院骨科合作）</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-L1-09</code><br><span class="badge badge-l1">L1</span></td>
+        <td><span class="badge badge-smu">SMU_SISTER_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>合作者：南方医院新生儿科 &amp; 妇产科 (#4/#5，非主导/非通讯)</small></td>
+        <td><b>2026</b><br><i>Communications Biology</i><br><code>PMC13187033</code><br><small>10.1038/s42003-026-09869-4</small></td>
+        <td>一作：Wanwen Huang (School of Public Health, SMU)<br>通讯/资深：<b>Hongying Fan (gzfhy@smu.edu.cn, School of Public Health, SMU)</b></td>
+        <td><b>跨基因、跨分组 18 行 × 4 列 = 72 格 16 位原始 qPCR Ct 值整块错位复制重贴标签</b><br><small>在 S2E. Placental FXR 与 S2E. Placental CAR 两张独立基因 qRT-PCR 原始 Ct 表（均 0 公式）中，FXR 表的 ICP Sample 2–5 及 ICP+CCDC Sample 1–2（R18:F35，共 6 只小鼠 × 3 复孔 = 18 行 × 4 列 = 72 格 16 位原始浮点值）被完整上移 12 行并直接复制至 CAR 表的 Control Sample 2–5 及 ICP Sample 1–2（R6:F23），所有 GAPDH Ct、目的基因 Ct、Relative Expression 及 Average Relative Expression 达 16 位有效数字逐格完全重合（如 16.3629570007324 / 25.9766407012939）；且两张表第 4 列表头均残留错误复制痕迹 &#x27;IL-6 Target&#x27;。【责任归属澄清】第一及通讯作者单位为南方医科大学公共卫生学院，南方医院列第 4/5 合作作者。</small><br><code class="sample">FXR ICP-2..5 &amp; ICP+CCDC-1..2 == CAR Control-2..5 &amp; ICP-1..2 (72 cells exact to 16 digits, e.g. 16.3629570007324, 25.9766407012939, 0.128807844586655)</code></td>
+        <td><small>南方医科大学公共卫生学院主导（与南方医院新生儿科/妇产科合作）</small></td>
+      </tr>
+    
+      <tr>
+        <td><code>C5-EXT-L2-01</code><br><span class="badge badge-l2">L2</span></td>
+        <td><span class="badge badge-ext">EXTERNAL_LEAD</span><br><small>RING3_NANFANG_BASELINE</small><br><small>合作者：南方医院骨科 (#5 Jianlong Li，中间合作者，不计入南方医院/SMU 主导聚类率)</small></td>
+        <td><b>2026</b><br><i>Nature Cancer</i><br><code>PMC13498464</code><br><small>10.1038/s43018-026-01209-z</small></td>
+        <td>一作：Shani Dror (Weill Cornell)<br>通讯/资深：<b>David Lyden (Weill Cornell Medicine)</b></td>
+        <td><b>外部主导合作论文跨图数据列精确重合 (8 格 8–10 位有效数字一致，非 SMU 主导)</b><br><small>Ext. Fig. 2f 的 B16F10 EVPs + diphenhydramine 列（D2:D9，8 格，0 公式）与 Fig. 1h 未加药 B16F10 列尾部 8 格（D14:D21）逐格完全重合至 8–10 位有效数字（2.7073598, 2.5718084, 1.8423552, 3.4682894, 2.7055327, 2.9421334, 3.4728881, 2.5564886）。另 Ext. Fig. 5g 1h/3h PBS 为归一化基准均值 1.000 共享对照，已排除。【严格隔离归属】本文为美国 Weill Cornell Medicine 主导，南方医院仅第 5 合作者，单列外部对照且不计入南方医院/SMU 主导异常率。</small><br><code class="sample">Ext Fig 2f D2:D9 == Fig 1h D14:D21: [2.7073598, 2.5718084, 1.8423552, 3.4682894, 2.7055327, 2.9421334, 3.4728881, 2.5564886]</code></td>
+        <td><small>外部国际机构主导（单列不计入 SMU 聚类率）</small></td>
+      </tr>
+    
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>三、零误报质量控制与后续补查清单</h2>
+    <div class="note">
+      <b>零误报剔除记录（共 18 篇良性候选已全部核验并归入 CLEAN 分母）</b>：包括 IP-MS 肽段/PSM 常规重合（<code>PMC13453889</code>、<code>PMC12269530</code>）、NTA 曲线局部峰谷与 ROC 阶梯（<code>PMC11997070</code>）、同患者队列相关性/生存重绘（<code>PMC10024685</code>、<code>PMC12487692</code>、<code>PMC13550616</code>、<code>PMC12350937</code>、<code>PMC12780263</code>、<code>PMC13195097</code>）、小样本交叉验证相同混淆矩阵离散有理数（<code>PMC11801269</code>）、float32 <code>1/16</code> 量化尾数（<code>PMC11410803</code>）、二分类高相关 Cox 相同分组（<code>PMC12234899</code>）、随访缺失完整性一致（<code>PMC13201860</code>）、ELISA 三复孔含真实 <code>=AVERAGE</code> 公式（<code>PMC13588794</code>）等。
+    </div>
+    <p style="margin-top:12px;font-size:13.5px;">
+      <b>机构 PDF / 图像补查清单（<code>need_institutional_pdf.csv</code>）</b>：共收录 <b>295 篇</b> Ring 1 未撤稿且缺乏开放 `.xlsx` 源数据的论文（周丽丽 Ring 1A <code>77</code> 篇 + 郑磊 Ring 1B <code>218</code> 篇），含 P0 跨模态预警 <code>1</code> 篇（<code>PMID 39979265</code>）及 2022–2026 高影响期刊 P1 优先级 <code>76</code> 篇。
+    </p>
+  </div>
+</div>
+</body>
+</html>

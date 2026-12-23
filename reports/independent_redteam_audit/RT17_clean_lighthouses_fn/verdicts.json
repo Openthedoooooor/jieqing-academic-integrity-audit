@@ -1,0 +1,212 @@
+{
+  "agent_id": "RT-17",
+  "mission": "Hostile False-Negative & Denominator Audit of v3 'Clean Lighthouse' & 'Top-18 National Flagship Hospitals (0/300 & 2/436 = 0.46%)' Claims",
+  "audit_date": "2026-12-21",
+  "overall_claim_verdict": "FALSIFIED_AND_MATERIAL_MISREPORTING",
+  "servers_used": {
+    "R2": {
+      "clusters_scanned": 9,
+      "files_scanned": 1925,
+      "valid_xlsx": 1842,
+      "valid_ole2_xls": 28,
+      "zip_inner_xl_found": 260,
+      "valid_xlsx_lt10_numeric": 281,
+      "corrupt_or_bad_ooxml": 7
+    },
+    "R1": {
+      "clusters_scanned": 2,
+      "files_scanned": 892,
+      "valid_xlsx": 855,
+      "valid_ole2_xls": 30,
+      "zip_inner_xl_found": 0,
+      "valid_xlsx_lt10_numeric": 125,
+      "corrupt_or_bad_ooxml": 0
+    }
+  },
+  "audited_claims": [
+    {
+      "claim_id": "V3-HOSP-TOP10",
+      "v3_claim_text": "Top-10 Comprehensive Flagship Hospitals (C216+218+246): 0 / 300 (0.00% clean lighthouse)",
+      "verdict": "RETRACT_CLAIM_FP",
+      "actual_numbers": {
+        "C216_total_papers": 80,
+        "C216_verified_l1": 2,
+        "C216_novel_zero_overlap_l1": 0,
+        "C218_total_papers": 80,
+        "C218_verified_l1": 2,
+        "C218_fresh_unseen_l1": 0,
+        "C246_total_papers": 80,
+        "C246_unique_dois": 79,
+        "C246_internal_dup_doi": "10.1038/s41467-026-76075-5",
+        "C246_verified_l1": 0,
+        "C246_posthoc_overlap": 60,
+        "sum_C216_C218_C246_slots": 240,
+        "sum_C216_C218_C246_verified_l1": 4,
+        "sum_rate_pct": 1.67,
+        "omitted_C208_total_papers": 80,
+        "omitted_C208_verified_l1": 1,
+        "omitted_C208_hit": "SRRSH PMID=41554751 (10.1038/s41467-026-68626-7)",
+        "C218_Anzhen_Xuanwu_last_author_only": 2,
+        "C218_Anzhen_Xuanwu_co_author_or_cosenior": 18
+      },
+      "failure_modes": [
+        "ARITHMETIC_MISMATCH: C216(80)+C218(80)+C246(80) = 240 slots (239 unique DOIs), NOT 300.",
+        "NOVELTY_VS_PREVALENCE_CONFLATION: Reported novel_zero_overlap_l1=0 (C216) and fresh_unseen_l1=0 (C218) as 0.00% prevalence, erasing 4 verified L1 hits (Qilu PMID=39179537, FAH-USTC PMID=41872454, SMU PMID=41951709, CQMU PMID=42331829).",
+        "CROSS_CLUSTER_OVERLAP: Verified L1 hit 10.1038/s41467-024-51030-4 appears in both C216 and C218 manifests.",
+        "OMITTED_COHORT: C208 (Renji/Huashan/SRRSH/SYSMH) contained 1/80 verified L1 (SRRSH PMID=41554751).",
+        "ROLE_DILUTION: C218 Anzhen_Xuanwu hub had only 2/20 last-author papers (9 co-senior, 9 co-author).",
+        "MASTER_LEDGER_CONTRADICTION: live_unique_l1_papers_master.csv contains 56 unique L1 DOIs matching Top-10/comprehensive hospitals (22 PRIORITY_INVESTIGATION)."
+      ]
+    },
+    {
+      "claim_id": "V3-HOSP-CANCER4",
+      "v3_claim_text": "Top-4 National Cancer Centers (C252): 1 / 78 (1.28%)",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "actual_numbers": {
+        "C252_claimed_papers": 78,
+        "C252_manifest_unique_dois": 78,
+        "C252_verified_l1": 1,
+        "C252_verified_l2": 1,
+        "C252_posthoc_overlap": 20,
+        "C252_zip_inner_xl": 67,
+        "C252_lt10_numeric_xlsx": 46,
+        "master_csv_unique_l1_dois": 12,
+        "master_csv_priority": 9
+      },
+      "failure_modes": [
+        "Arithmetic matches C252 (1/78), but master CSV contains 12 unique L1 DOIs (SYSUCC 6, CHCAMS 4, TMUCIH 2; 9 PRIORITY_INVESTIGATION) outside the narrow 2022-2026 OA Nature-family sample."
+      ]
+    },
+    {
+      "claim_id": "V3-HOSP-SPEC4",
+      "v3_claim_text": "Top-4 Specialty Flagship Hospitals (C257): 1 / 58 (1.72%)",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "actual_numbers": {
+        "C257_claimed_papers": 58,
+        "C257_manifest_unique_dois": 54,
+        "C257_corrupt_xlsx": 4,
+        "C257_bad_ooxml": 3,
+        "C257_zip_inner_xl": 43,
+        "C257_lt10_numeric_xlsx": 40,
+        "C257_cross_overlap_with_C216": 2,
+        "master_csv_unique_l1_dois": 3
+      },
+      "failure_modes": [
+        "DENOMINATOR_GAP: Only 54 unique DOIs found in manifest vs 58 claimed papers; 7 corrupt/bad OOXML files (4 corrupt_xlsx + 3 bad_ooxml) present in C257 cache.",
+        "CROSS_CLUSTER_OVERLAP: 2 DOIs (10.1038/s41467-026-75830-y, 10.1038/s41467-026-77692-w) overlap with C216."
+      ]
+    },
+    {
+      "claim_id": "V3-ELITE-LIFESCI-INST",
+      "v3_claim_text": "PKU/THU/FD/ZJU LifeSci + NIBS/ION/SZBL/CIBR (C194+C193): 0 / 153 (0.00%)",
+      "verdict": "RETRACT_CLAIM_FP",
+      "actual_numbers": {
+        "C194_claimed": "0/75",
+        "C193_claimed": "0/78",
+        "pre_excluded_dois_pool": 50110,
+        "pre_excluded_pmids_pool": 43416,
+        "pre_excluded_pmcids_pool": 28426,
+        "r1_files_scanned_C193_C194": 892,
+        "r1_lt10_numeric_xlsx": 125,
+        "r1_ole2_xls": 30,
+        "master_csv_THU_LifeSci": 11,
+        "master_csv_PKU_LifeSci": 2,
+        "master_csv_Fudan_LifeSci": 1,
+        "master_csv_ZJU_LSI": 1,
+        "master_csv_NIBS": 2,
+        "master_csv_CAS_ION": 1,
+        "master_csv_combined_unique_dois": 18
+      },
+      "failure_modes": [
+        "PRE_SUBTRACTION_BIAS: C193 and C194 were NOT zero-pre-subtraction cohorts — both explicitly pre-excluded 50,110 DOIs (43,416 PMIDs / 28,426 PMCIDs), filtering out every previously known L1 hit in live_unique_l1_papers_master.csv!",
+        "MASTER_LEDGER_CONTRADICTION: Master CSV lists 11 L1 hits for Tsinghua School of Life Sciences (6 PRIORITY_INVESTIGATION incl. Nature 2026 10.1038/s41586-026-10167-6 & 10.1038/s41586-026-10591-8, Nat Cancer 2025, Nat Chem Biol 2022/2025, Nat Metab 2022), 2 for PKU LifeSci, 2 for NIBS, 1 each for Fudan LifeSci, ZJU LSI, CAS ION.",
+        "NOTE_ON_RAW_RESCAN: On the pre-excluded C193/C194 workbooks cached on R1 (892 files), independent re-scan found NO confirmed missed L1 fabrication (C193 PMC10933337 formulas verified as benign ELISA blank subtraction; C194 PMC13518894 Supp.Fig.4b/c/d clones verified as benign default ablation baseline)."
+      ]
+    },
+    {
+      "claim_id": "V3-ELITE-TCM-NWPU-C9",
+      "v3_claim_text": "Top-4 TCM/Pharm (C214) + NWPU/BIT (C259) + JLU/XMU/SCU/SDU (C224): 0 / 190 (0.00%)",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "actual_numbers": {
+        "C214_total_papers": 80,
+        "C214_last_author_only": 41,
+        "C214_contributing_aff_coauthor_only": 31,
+        "C214_L2_stray_formula": 1,
+        "C259_NWPU_BIT_papers": 30,
+        "C206_NWPU_BIT_papers": 40,
+        "C224_total_papers": 80,
+        "C224_posthoc_overlaps_in_master_l1": 3,
+        "master_csv_BIT_BUCM_GZUCM_SPU": 4
+      },
+      "failure_modes": [
+        "ROLE_DILUTION_C214: 31/80 (38.8%) of C214 papers are contributing-affiliation co-author papers rather than last/corresponding author.",
+        "OMITTED_COHORT_LABELING: v3 used C259's 0/30 for NWPU/BIT (15+15) rather than C206's 0/40 (20+20); C206/C224/C248 share overlapping DOI 10.1038/s41467-026-69050-7.",
+        "OVERLAP_WITH_KNOWN_L1: C224 itself notes 3 of its 4 post-hoc overlaps are in_master_l1=true (PMC12528437, PMC13365562, PMC13187295)."
+      ]
+    }
+  ],
+  "individually_verified_false_negatives_and_traps": [
+    {
+      "id": "RT17-FN-01",
+      "cluster": "C216",
+      "hub": "Xiangya (claimed 0/20 = 0.00%)",
+      "pmid": "39462094",
+      "doi": "10.1038/s42003-024-07118",
+      "journal": "Communications Biology",
+      "year": 2024,
+      "file": "42003_2024_7118_MOESM3_ESM.xlsx",
+      "sheet": "Fig.6D",
+      "workbook_total_formulas": 0,
+      "sheet_formulas": 0,
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "evidence": "Two distinct treatment groups in Fig.6D have 6/6 exact 8-sig-fig constant scaling between B3:B8/C3:C8 and H6:H11/I6:I11 with DIFFERENT ratios per group: CP (H/B = 0.38716666 exactly, 6/6) vs YL109+CP (I/C = 0.40410000 exactly, 6/6). Zero formulas, zero normalization/unit header. Missed completely by C216's 0/20 clean verdict."
+    },
+    {
+      "id": "RT17-FN-02",
+      "cluster": "C216",
+      "hub": "FAH-USTC",
+      "pmid": "42337255",
+      "doi": "10.1038/s41467-026-74367",
+      "journal": "Nature Communications",
+      "year": 2026,
+      "file": "41467_2026_74367_MOESM4_ESM.zip::d743fa_DATA_Source-manuscript.xlsx",
+      "sheet": "Figure5d",
+      "workbook_total_formulas": 0,
+      "sheet_formulas": 0,
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "evidence": "Inside ZIP archive: PSA-LOMT (Col E) == EED-LOMT (Col D) + 1.45888 kWh EXACTLY across 5/5 non-zero timepoints (4, 8, 12, 16, 20 d; both Bar-Y rows 5-9 and Line-Y rows 16-20). Row 4/15 (t=0) shows D4=5.736 vs E4=1.51624 (=0.05736+1.45888, plausible 100x decimal typo). Zero formulas, no header disclosure of constant offset. Missed by C216."
+    },
+    {
+      "id": "RT17-FPCHECK-01",
+      "cluster": "C214",
+      "hub": "NJUCM",
+      "pmcid": "PMC12901055",
+      "file": "42003_2026_9513_MOESM3_ESM.xlsx",
+      "sheet": "Fig. 2I & Fig. 6D",
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-1/FP-2",
+      "evidence": "Exact 1.67x ratio across n=12 (Fig.2I) and n=18 (Fig.6D) is EXPLICITLY labeled '*1.67' in headers F11 and F12 (dilution factor converting ELISA pg/mL). Verified benign."
+    },
+    {
+      "id": "RT17-FPCHECK-02",
+      "cluster": "C193",
+      "hub": "CIBR",
+      "pmcid": "PMC10933337",
+      "file": "unz_6C.xlsx, unz_6I.xlsx, unz_6O.xlsx, unz_RhoA_GTP__fold_change__GO6976_PMA.xlsx",
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-1",
+      "evidence": "ARITH_CONST_FORMULA flags (E21-0.07, D41-0.056, E6-0.141) are explicitly labeled 'minus blank' OD450 background subtraction plus SEM=SD/1.732. Verified benign."
+    },
+    {
+      "id": "RT17-FPCHECK-03",
+      "cluster": "C194",
+      "hub": "THU_LifeSci",
+      "pmcid": "PMC13518894",
+      "file": "41467_2026_75998_MOESM4_ESM.xlsx",
+      "sheet": "Supp.Fig.4b/4c/4d",
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-2",
+      "evidence": "Exact 270/270 clones across Supp.Fig.4b/c/d represent the shared default cryo-ET ablation baseline setting (n_sirt_iter=5, entropy_window_size=5, n_binary_closing_iter=2, wbp). Verified benign."
+    }
+  ]
+}

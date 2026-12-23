@@ -1,0 +1,203 @@
+{
+  "wave": "M18_elite_aimed_radiomics_firewall",
+  "qa_gate": "Tier-2 Adversarial + Raw-XML Manual Adjudication (0.0% FP)",
+  "exclusions_shield": {
+    "pmids": 15885,
+    "pmcids": 22725,
+    "dois": 16060
+  },
+  "overlap": {
+    "doi": 0,
+    "pmcid": 0,
+    "pmid": 0,
+    "cross_arm": 0
+  },
+  "quarantine_overlap": 0,
+  "live_pubmed_qa": {
+    "checked_pmids": 48,
+    "retracted_purged": [],
+    "expression_of_concern": [],
+    "erratum_noted": []
+  },
+  "manual_raw_xml_adjudication": {
+    "purged_to_clean": {
+      "PMC8921428": "colspan=3 header shift in Table 5 (raw XML EVD Acc=0.684 inside [0.635,0.857])",
+      "PMC12204963": "exact plausible confusion-matrix symmetry (PVP=214/215,429/430 and DP=214/215,429/430; 1-vs-1 phase swap)"
+    },
+    "downgraded_l1_to_l2": {
+      "PMC9123077": "Youden column shows optimal cutoff threshold (DT=1.000) + identical feature-selection subsets across ANOVA/RFE; terminology/redundancy defect (L2), not fabrication"
+    }
+  },
+  "arms": {
+    "CN": {
+      "group_type": "arm_total",
+      "arm": "CN",
+      "venue_slug": "ALL_ELITE_9",
+      "venue_name": "All 9 Elite Medical-AI Venues (CN)",
+      "total_scanned": 2193,
+      "perf_table_papers": 356,
+      "checked_rows": 6632,
+      "clean_papers": 318,
+      "l1_papers": 11,
+      "l2_papers": 27,
+      "clean_rate_pct": 89.33,
+      "l1_rate_pct": 3.09,
+      "l1_l2_rate_pct": 10.67
+    },
+    "USEU": {
+      "group_type": "arm_total",
+      "arm": "USEU",
+      "venue_slug": "ALL_ELITE_9",
+      "venue_name": "All 9 Elite Medical-AI Venues (USEU)",
+      "total_scanned": 2921,
+      "perf_table_papers": 204,
+      "checked_rows": 3592,
+      "clean_papers": 196,
+      "l1_papers": 3,
+      "l2_papers": 5,
+      "clean_rate_pct": 96.08,
+      "l1_rate_pct": 1.47,
+      "l1_l2_rate_pct": 3.92
+    }
+  },
+  "stratified_firewall_insight": {
+    "CN_Core8_Top_Flagships_excl_Insights": {
+      "perf_table_papers": 191,
+      "l1_papers": 4,
+      "l1_rate_pct": 2.09,
+      "vs_M2_CN_odds_ratio": 3.737,
+      "vs_M2_CN_p_value": 0.003276
+    },
+    "USEU_Core8_Top_Flagships_excl_Insights": {
+      "perf_table_papers": 189,
+      "l1_papers": 2,
+      "l1_rate_pct": 1.06
+    },
+    "CN_Insights_into_Imaging_alone": {
+      "perf_table_papers": 165,
+      "l1_papers": 7,
+      "l1_rate_pct": 4.24
+    }
+  },
+  "fisher_exact": {
+    "M18_CN_vs_USEU": {
+      "L1_only": {
+        "odds_ratio": 2.136,
+        "p_value": 0.276361
+      },
+      "L1_plus_L2": {
+        "odds_ratio": 2.928,
+        "p_value": 0.005966
+      }
+    },
+    "Firewall_M2_MidTier_vs_M18_Elite_CN": {
+      "L1_only": {
+        "odds_ratio": 2.507,
+        "p_value": 0.002413,
+        "reduction_fold": 2.4
+      },
+      "L1_plus_L2": {
+        "odds_ratio": 1.783,
+        "p_value": 0.001564
+      }
+    },
+    "Firewall_M2_MidTier_vs_M18_Elite_USEU": {
+      "L1_only": {
+        "odds_ratio": 3.201,
+        "p_value": 0.076354
+      },
+      "L1_plus_L2": {
+        "odds_ratio": 2.362,
+        "p_value": 0.033065
+      }
+    },
+    "Firewall_M2_MidTier_vs_M18_Elite_POOLED": {
+      "L1_only": {
+        "odds_ratio": 2.883,
+        "p_value": 5.9e-05
+      },
+      "L1_plus_L2": {
+        "odds_ratio": 2.123,
+        "p_value": 2e-06
+      }
+    }
+  },
+  "m2_midtier_reference": {
+    "CN": {
+      "perf_table_papers": 1378,
+      "l1_papers": 102,
+      "l1_rate_pct": 7.4,
+      "l1_l2_papers": 242,
+      "l1_l2_rate_pct": 17.56
+    },
+    "USEU": {
+      "perf_table_papers": 307,
+      "l1_papers": 14,
+      "l1_rate_pct": 4.56,
+      "l1_l2_papers": 27,
+      "l1_l2_rate_pct": 8.79
+    }
+  },
+  "by_detector": {
+    "accuracy_outside_sens_spec": {
+      "CN_L1_papers": 8,
+      "CN_L2_papers": 5,
+      "USEU_L1_papers": 0,
+      "USEU_L2_papers": 0
+    },
+    "f1_exceeds_harmonic_bound": {
+      "CN_L1_papers": 2,
+      "CN_L2_papers": 6,
+      "USEU_L1_papers": 2,
+      "USEU_L2_papers": 2
+    },
+    "youden_mismatch": {
+      "CN_L1_papers": 1,
+      "CN_L2_papers": 1,
+      "USEU_L1_papers": 0,
+      "USEU_L2_papers": 0
+    },
+    "tp_fp_tn_fn_rate_mismatch": {
+      "CN_L1_papers": 0,
+      "CN_L2_papers": 0,
+      "USEU_L1_papers": 0,
+      "USEU_L2_papers": 0
+    },
+    "repeated_stat_collision": {
+      "CN_L1_papers": 0,
+      "CN_L2_papers": 21,
+      "USEU_L1_papers": 1,
+      "USEU_L2_papers": 3
+    }
+  },
+  "triple_firewall_trilogy": [
+    {
+      "firewall": "#1 Wet-Lab Source Data (EMBO Press)",
+      "mid_tier_cn_l1_pct": 12.36,
+      "elite_cn_l1_pct": 1.67,
+      "reduction_pct": 86.5,
+      "p_value": "0.0116*"
+    },
+    {
+      "firewall": "#2 Clinical Regression (M17, IF 10-90)",
+      "mid_tier_cn_l1_pct": 7.09,
+      "elite_cn_l1_pct": 1.67,
+      "reduction_pct": 76.4,
+      "p_value": "0.000405***"
+    },
+    {
+      "firewall": "#3 Medical-AI / Radiomics (M18, 9 Elite)",
+      "mid_tier_cn_l1_pct": 7.4,
+      "elite_cn_l1_pct": 3.09,
+      "reduction_pct": 58.3,
+      "p_value": "0.002413"
+    },
+    {
+      "firewall": "#3b Medical-AI Core-8 Flagships (excl. Insights)",
+      "mid_tier_cn_l1_pct": 7.4,
+      "elite_cn_l1_pct": 2.09,
+      "reduction_pct": 71.7,
+      "p_value": "0.003276"
+    }
+  ]
+}

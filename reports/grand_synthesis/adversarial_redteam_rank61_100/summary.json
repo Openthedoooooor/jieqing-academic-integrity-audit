@@ -1,0 +1,71 @@
+{
+  "audit_id": "ADV-3",
+  "rank_range": "61-100",
+  "total_papers": 40,
+  "verdict_counts": {
+    "PRIORITY_INVESTIGATION": 27,
+    "QUALIFIED_ALTERNATIVE_POSSIBLE": 10,
+    "PENDING_EXTERNAL_ASSET": 1,
+    "RETRACT_CLAIM_FP": 2
+  },
+  "retract_breakdown": {
+    "true_positive_already_corrected_by_journal_2026": 2,
+    "ranks_corrected": [
+      73,
+      82
+    ],
+    "benign_false_positives": 0
+  },
+  "hard_red_survival_rate": 0.675,
+  "reproducible_anomaly_survival_rate_red_plus_orange": 0.925,
+  "bib_lock_catches": {
+    "blank_pmids_resolved": [
+      61,
+      65,
+      100
+    ],
+    "pmcid_mismatch_fixed": [
+      {
+        "rank": 74,
+        "csv": "PMC8854659",
+        "api": "PMC8854395"
+      }
+    ],
+    "title_paraphrase_flagged": [
+      {
+        "rank": 64
+      }
+    ],
+    "live_retracted": 0,
+    "live_errata_checked": [
+      61,
+      68,
+      71,
+      73,
+      82,
+      91,
+      92,
+      98
+    ]
+  },
+  "guardrail2_nonzero_wb_formula_catches": [
+    64,
+    66,
+    67,
+    70,
+    73,
+    74,
+    79,
+    81,
+    82,
+    83,
+    86,
+    90,
+    92,
+    98
+  ],
+  "guardrail5_rounding_null_downgrades": [
+    72,
+    92
+  ]
+}

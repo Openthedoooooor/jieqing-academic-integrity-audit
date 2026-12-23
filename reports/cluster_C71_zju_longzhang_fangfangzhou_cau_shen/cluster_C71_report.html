@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>集群 C71 专项核查报告 — 浙大生研院（张龙/周芳芳与独立同行基线）及浙大二院/中国农大关联实验室</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; color: #1e293b; max-width: 1220px; margin: 0 auto; padding: 28px; background: #f8fafc; }
+  h1 { color: #0f172a; border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; font-size: 1.6rem; }
+  h2 { color: #1e3a8a; margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 10px; font-size: 1.25rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .kpi .val { font-size: 1.55rem; font-weight: 700; color: #0f172a; }
+  .kpi .val.red { color: #b91c1c; }
+  .kpi .val.green { color: #15803d; }
+  .kpi .lbl { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin: 14px 0; font-size: 0.9rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  td.num { text-align: right; white-space: nowrap; }
+  td.hit { background: #fef2f2; color: #991b1b; }
+  td.clean { background: #f0fdf4; color: #166534; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #dc2626; border-radius: 8px; padding: 16px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .card h3 { margin: 0 0 8px 0; font-size: 1.05rem; color: #0f172a; }
+  .card p { margin: 4px 0; font-size: 0.92rem; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: #fff; }
+  .badge.l1 { background: #dc2626; }
+  .badge.other { background: #d97706; }
+  .hl { color: #b91c1c; font-weight: 600; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 0.92rem; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.86em; }
+</style>
+</head>
+<body>
+<h1>集群 C71 专项核查报告：浙大生研院（张龙/周芳芳及 15 位独立同行基线）与浙大二院/中国农大关联实验室</h1>
+<p><b>生成时间 (UTC)：</b>2026-12-15T21:12:37Z ｜ <b>C1–C70 零重叠校验：</b><code>doi_overlap = 0</code>, <code>pmid_overlap = 0</code>, <code>intra_c71_overlap = 0</code>（已对照 16,090 DOI / 4,340 PMID 严格断言通过）</p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">131 <small>(542表)</small></div><div class="lbl">新发零重叠开放 Excel 论文</div></div>
+  <div class="kpi"><div class="val red">6 (4.58%)</div><div class="lbl">新发未撤稿硬实锤 L1 (100% Nature系)</div></div>
+  <div class="kpi"><div class="val green">125 (95.42%)</div><div class="lbl">诚实 L1-CLEAN 干净分母</div></div>
+  <div class="kpi"><div class="val">449</div><div class="lbl">OA XML 全文审计 (0 statcheck 错)</div></div>
+  <div class="kpi"><div class="val">2 L2 / 5 跨模态</div><div class="lbl">保守 L2 与 ICLAC/未公开 BioProject</div></div>
+  <div class="kpi"><div class="val">390</div><div class="lbl">已登记付费墙目标文献</div></div>
+</div>
+
+<div class="note">
+<b>核心发现速览：</b>
+(1) <b>张龙/周芳芳（<code>C71_A1</code>）</b>新发 <b>3/30 (10.00%)</b> 硬 L1（合并 C29 种子达 <b>5/32 = 15.63%</b>），其中 <i>Nature Immunology</i> 2022（<code>35879450</code>）在 <b>2026-06-10 勘误替换“Prism 直接导出数据”后，依然残留跨蛋白/跨标签（mCherry-IRF7 2KQ vs GFP-IRF3 Dual-Ac）62/62 逐点 FRAP 克隆</b>；
+(2) <b>浙大生研院 15 位独立 PI 基线（<code>C71_A2</code>）</b>检出 <b>2/21 (9.52% 论文；2/15 = 13.33% 独立 PI；13/15 = 86.67% 独立 PI 完全 L1-CLEAN)</b>（林世贤 <i>NCB</i> 2023 <code>37945829</code>、叶存奇 <i>Nat Chem Biol</i> 2025 <code>39060393</code>），与张龙/周芳芳组无统计学差异（Fisher <code>p = 1.000</code> / <code>0.690</code>），且与 C29 浙大二院全院基线（<code>4/45 = 8.89%</code>）高度一致；
+(3) <b>张嵘/沈建忠（<code>C71_B1</code>）59/59 (100%)</b> 与 <b>张建民/史力根（<code>C71_B2</code>）17/17 (100%)</b> 新发开放 Excel 全部 L1-CLEAN（0 例公式复发），实现精准科学昭雪；
+(4) <b>徐峰/夏景艳（<code>C71_B3</code>）</b>再爆 <i>Nature Biotechnology</i> 2026（<code>40664980</code>）双重 10 鼠整行体温克隆，合并 C29 达 <b>2/5 = 40.00%</b> 实验室级复发信号（对比 <code>C71_B1</code> Fisher <code>p = 0.0056</code>）。
+</div>
+
+<h2>一、五大互斥样本池全景统计与诚实干净分母</h2>
+<table>
+<thead><tr><th>样本池</th><th>调查对象 / 机构</th><th>消歧 RW</th><th>未撤稿抓取</th><th>开放 XLSX (文件数)</th><th>OA XML</th><th>新发 Excel L1</th><th>L1-CLEAN</th><th>保守 L2</th><th>跨模态</th><th>合并 C29 累计 L1</th></tr></thead>
+<tbody>
+<tr><td><code>C71_A1_LongZhang_FangfangZhou</code></td><td>Long Zhang (张龙, ZJU LSI) &amp; Fangfang Zhou (周芳芳, 苏州大学/ZJU)</td><td class='num'>0</td><td class='num'>178</td><td class='num'><b>30</b> (127)</td><td class='num'>117</td><td class='num hit'><b>3</b> (10.00%)</td><td class='num clean'><b>27</b> (90.00%)</td><td class='num'>1</td><td>ICLAC:1 / BP:0</td><td>5/32 (15.63%)</td></tr>
+<tr><td><code>C71_A2_ZJU_LSI_Baseline</code></td><td>ZJU 生研院独立同行 Ring-3 基线 (15 位非张龙独立 PI)</td><td class='num'>1</td><td class='num'>28</td><td class='num'><b>21</b> (157)</td><td class='num'>14</td><td class='num hit'><b>2</b> (9.52%)</td><td class='num clean'><b>19</b> (90.48%)</td><td class='num'>1</td><td>ICLAC:0 / BP:0</td><td>2/21 (9.52% papers; 2/15 = 13.33% distinct PIs)</td></tr>
+<tr><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td>Rong Zhang (张嵘, 浙大二院检验科) &amp; 沈建忠院士 (中国农大)</td><td class='num'>1</td><td class='num'>429</td><td class='num'><b>59</b> (181)</td><td class='num'>183</td><td class='num clean'><b>0</b> (0.00%)</td><td class='num clean'><b>59</b> (100.00%)</td><td class='num'>0</td><td>ICLAC:2 / BP:2</td><td>1/60 (1.67%)</td></tr>
+<tr><td><code>C71_B2_JianminZhang_LigenShi</code></td><td>Jianmin Zhang (张建民) / Ligen Shi (史力根, 浙大二院神外)</td><td class='num'>0</td><td class='num'>193</td><td class='num'><b>17</b> (61)</td><td class='num'>110</td><td class='num clean'><b>0</b> (0.00%)</td><td class='num clean'><b>17</b> (100.00%)</td><td class='num'>0</td><td>ICLAC:0 / BP:0</td><td>1/18 (5.56%)</td></tr>
+<tr><td><code>C71_B3_FengXu_JingyanXia</code></td><td>Feng Xu (徐峰, 浙大二院感染科) / Jingyan Xia (夏景艳, 放疗科)</td><td class='num'>0</td><td class='num'>61</td><td class='num'><b>4</b> (16)</td><td class='num'>25</td><td class='num hit'><b>1</b> (25.00%)</td><td class='num clean'><b>3</b> (75.00%)</td><td class='num'>0</td><td>ICLAC:0 / BP:0</td><td>2/5 (40.00%)</td></tr>
+<tr style="font-weight:700;background:#f8fafc;"><td>合计 (C71)</td><td>5 个零重叠样本池</td><td class="num">2</td><td class="num">889</td><td class="num">131 (542)</td><td class="num">449</td><td class="num hit">6 (4.58%)</td><td class="num clean">125 (95.42%)</td><td class="num">2</td><td>ICLAC:3 / BP:2</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h2>二、Fisher 精确检验矩阵</h2>
+<table>
+<thead><tr><th>对比检验项</th><th>组 A</th><th>组 B</th><th>Odds Ratio</th><th>双侧 p</th><th>单侧 p (A&gt;B)</th></tr></thead>
+<tbody><tr><td>C71-A1 LongZhang/FangfangZhou (New Only) vs C71-A2 ZJU LSI Independent Peers (Papers)</td><td>3/30 (10.00%)</td><td>2/21 (9.52%)</td><td class='num'>1.056</td><td class='num'><code>1.00000</code></td><td class='num'><code>0.66861</code></td></tr>
+<tr><td>C71-A1 LongZhang/FangfangZhou (Combined w/ C29 Seeds) vs C71-A2 ZJU LSI Independent Peers (Papers)</td><td>5/32 (15.62%)</td><td>2/21 (9.52%)</td><td class='num'>1.759</td><td class='num'><code>0.68972</code></td><td class='num'><code>0.41964</code></td></tr>
+<tr><td>C71-A1 LongZhang/FangfangZhou (Combined w/ C29) vs C71-A2 ZJU LSI Independent Peers (Distinct PIs)</td><td>5/32 (15.62%)</td><td>2/15 (13.33%)</td><td class='num'>1.204</td><td class='num'><code>1.00000</code></td><td class='num'><code>0.60586</code></td></tr>
+<tr><td>C71-A1 LongZhang/FangfangZhou (New Only) vs C71-B1 RongZhang/JianzhongShen (New Only)</td><td>3/30 (10.00%)</td><td>0/59 (0.00%)</td><td class='num'>Inf</td><td class='num'><code>0.03575</code></td><td class='num'><code>0.03575</code></td></tr>
+<tr><td>C71-A1 LongZhang/FangfangZhou (Combined w/ C29) vs C71-B1 RongZhang/JianzhongShen (Combined w/ C29)</td><td>5/32 (15.62%)</td><td>1/60 (1.67%)</td><td class='num'>10.926</td><td class='num'><code>0.01822</code></td><td class='num'><code>0.01822</code></td></tr>
+<tr><td>C71-B3 FengXu/JingyanXia (Combined w/ C29) vs C71-B1 RongZhang/JianzhongShen (New Only)</td><td>2/5 (40.00%)</td><td>0/59 (0.00%)</td><td class='num'>Inf</td><td class='num'><code>0.00496</code></td><td class='num'><code>0.00496</code></td></tr>
+<tr><td>C71-B3 FengXu/JingyanXia (Combined w/ C29) vs C29 SAHZU Ring-3 Hospital Baseline (4/45)</td><td>2/5 (40.00%)</td><td>4/45 (8.89%)</td><td class='num'>6.833</td><td class='num'><code>0.10301</code></td><td class='num'><code>0.10301</code></td></tr>
+<tr><td>C71-A2 ZJU LSI Independent Peers (2/21) vs C29 SAHZU Ring-3 Hospital Baseline (4/45)</td><td>2/21 (9.52%)</td><td>4/45 (8.89%)</td><td class='num'>1.079</td><td class='num'><code>1.00000</code></td><td class='num'><code>0.62797</code></td></tr></tbody>
+</table>
+
+<h2>三、全部 6 篇新发未撤稿 Excel 硬实锤 L1 逐格取证档案</h2>
+<div class="card l1">
+      <h3><span class="badge l1">C71-L1-01</span> PMID <code>35879450</code> — <i>Nature Immunology</i> (2022) · <code>10.1038/s41590-022-01269-0</code></h3>
+      <p><b>样本池：</b><code>C71_A1_LongZhang_FangfangZhou</code> ｜ <b>角色：</b>Co-Corresponding (Fangfang Zhou &amp; Long Zhang)</p>
+      <p><b>关键作者：</b>Ziran Qin, Xiuwu Fang ... Heng Ru, Huasong Lu, Shixian Lin, Fangfang Zhou*, Long Zhang*</p>
+      <p><b>状态：</b>UNRETRACTED (June 10, 2026 Author Correction s41590-026-02574-8 FAILED to fix this!)</p>
+      <p><b>工作簿与元数据：</b><code>41590_2022_1269_MOESM10_ESM.xlsx (FIG.6) vs 41590_2022_1269_MOESM12_ESM.xlsx (FIG.7)</code> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=ThinkPad; lastModifiedBy=Meenakshi S.K; created=2026-06-03T01:13:44Z; modified=2026-06-09T07:04:27Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Cross-Protein / Cross-Tag 62-Point FRAP Verbatim Clone Surviving 2026 Author Correction</span></p>
+      <p><b>精确单元格：</b><code>MOESM10::FIG.6 BC7:BC68 (Fig. 6l mCherry-IRF7 2KQ ROI 1 %) == MOESM12::FIG.7 AO5:AO66 (Fig. 7c lower GFP-IRF3 Dual-Ac ROI 1 %)</code></p>
+      <p><b>逐格取证结论：</b>62/62 exact 3dp FRAP timepoints identical (0.996, 0.996, 0.361, 0.373, 0.370...) across TWO different proteins (IRF7 vs IRF3) &amp; tags (mCherry vs GFP); ROI 2 (1/62) &amp; ROI 3 (2/62) completely different; surviving INSIDE June 10, 2026 &#x27;directly exported from GraphPad Prism&#x27; replacement Source Data!</p>
+    </div>
+<div class="card l1">
+      <h3><span class="badge l1">C71-L1-02</span> PMID <code>41748916</code> — <i>Nature Structural &amp; Molecular Biology</i> (2026) · <code>10.1038/s41594-026-01766-y</code></h3>
+      <p><b>样本池：</b><code>C71_A1_LongZhang_FangfangZhou</code> ｜ <b>角色：</b>Co-Author (Long Zhang); Senior Corr is ZJU LSI colleague Huasong Lu &amp; Fudan Jinchuan Hu</p>
+      <p><b>关键作者：</b>Co-author: Long Zhang (3rd-to-last); Corr: Huasong Lu* (ZJU LSI) &amp; Jinchuan Hu* (Fudan)</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿与元数据：</b><code>41594_2026_1766_MOESM6_ESM.xlsx (Extended Fig. 4f &amp; Fig. 3g)</code> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=hi; lastModifiedBy=lee; created=2025-09-09T06:57:00Z; modified=2026-01-26T14:31:46Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Massive Multi-Block 9dp Single-Cell Intensity Duplication (133 Cloned Cells across 3 Groups)</span></p>
+      <p><b>精确单元格：</b><code>ED Fig. 4f Control-3h B34:B85==B171:B222 (52 consec, 90/105 at shift +137, 101 total dups/238); INTS12 KO G148:G168==G221:G241 (21 consec); Fig. 3g C63:C73==C94:C104 (11 consec)</code></p>
+      <p><b>逐格取证结论：</b>133 verbatim 9-decimal-place single-cell fluorescence intensities duplicated across 3 distinct experimental groups in 2 panels (0 formulas).</p>
+    </div>
+<div class="card l1">
+      <h3><span class="badge l1">C71-L1-03</span> PMID <code>42839083</code> — <i>Nature Chemical Biology</i> (2026) · <code>10.1038/s41589-026-02328-5</code></h3>
+      <p><b>样本池：</b><code>C71_A1_LongZhang_FangfangZhou</code> ｜ <b>角色：</b>Co-Corresponding (Long Zhang &amp; Fangfang Zhou)</p>
+      <p><b>关键作者：</b>Co-Corr: Long Zhang*, Fangfang Zhou*, Xin-Hua Feng*, Jianzhao Liu*</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿与元数据：</b><code>41589_2026_2328_MOESM22_ESM.xlsx (ED8 :: Extended Data Fig. 8j)</code> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=22731; lastModifiedBy=caojie; created=2026-06-29T11:49:57Z; modified=2026-06-29T11:49:57Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Sorted-Tail 15-Cell Sample-Size Padding Beyond Caption n=60 (n=60 -&gt; n=75)</span></p>
+      <p><b>精确单元格：</b><code>ED8::P50:P64 == ED8::P65:P79 (RLIM M phase, 15 consecutive 9dp lowest cells 0.277612199..0.249168177)</code></p>
+      <p><b>逐格取证结论：</b>Caption explicitly states n=37 (G2) and n=60 (M). H3pS10 G2=37, RLIM G2=37, H3pS10 M=60, yet RLIM M has 75 rows (60 unique) due to verbatim cloning of the lowest 15 sorted 9dp values (0 formulas).</p>
+    </div>
+<div class="card l1">
+      <h3><span class="badge l1">C71-L1-04</span> PMID <code>37945829</code> — <i>Nature Cell Biology</i> (2023) · <code>10.1038/s41556-023-01258-x</code></h3>
+      <p><b>样本池：</b><code>C71_A2_ZJU_LSI_Baseline</code> ｜ <b>角色：</b>Independent ZJU LSI PI (Shixian Lin; non-Long Zhang)</p>
+      <p><b>关键作者：</b>Last/Co-Corr: Shixian Lin* (ZJU LSI), Chuan He* (UChicago)</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿与元数据：</b><code>41556_2023_1258_MOESM34_ESM.xlsx (EDFig10b vs EDFig10d)</code> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=Administrator; lastModifiedBy=Administrator; created=2023-08-31T09:06:54Z; modified=2023-08-31T09:21:01Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Cross-Channel / Cross-Protein 23-Point FRAP Replicate-1 Verbatim Clone</span></p>
+      <p><b>精确单元格：</b><code>EDFig10b::E4:E26 (mCherry-YTHDF1-Mut Replicate-1) == EDFig10d::E4:E26 (EGFP-G3BP1 in YTHDF1-Mut Replicate-1)</code></p>
+      <p><b>逐格取证结论：</b>All 23/23 6-decimal-place FRAP recovery points identical across two distinct fluorescence channels/proteins (mCherry-YTHDF1 vs EGFP-G3BP1), while Replicate-2 &amp; Replicate-3 differ completely (0 formulas).</p>
+    </div>
+<div class="card l1">
+      <h3><span class="badge l1">C71-L1-05</span> PMID <code>39060393</code> — <i>Nature Chemical Biology</i> (2025) · <code>10.1038/s41589-024-01689-z</code></h3>
+      <p><b>样本池：</b><code>C71_A2_ZJU_LSI_Baseline</code> ｜ <b>角色：</b>Independent ZJU LSI PI (Cunqi Ye; non-Long Zhang)</p>
+      <p><b>关键作者：</b>Last/Corr: Cunqi Ye* (ZJU LSI)</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿与元数据：</b><code>41589_2024_1689_MOESM12_ESM.xlsx (Sheet6 :: Extended Data Fig. 3i)</code> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=; lastModifiedBy=; created=2015-06-05T18:19:34Z; modified=2024-06-09T09:20:08Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Hardcoded Synthetic Midpoint Replicate-3 Fabrication (n=2 -&gt; n=3, 93/94 Triples)</span></p>
+      <p><b>精确单元格：</b><code>Sheet6 (Fig.S3i): Cytidine R6:R12, Adenosine R17:R23, Guanosine R28:R34, Uridine R39:R45 (merged 3-col headers B4:D4, B15:D15, B26:D26, B37:D37)</code></p>
+      <p><b>逐格取证结论：</b>93/94 (98.94%) non-zero triples across ALL 4 nucleosides have Col3 hardcoded to 6dp as exact midpoint (Col1+Col2)/2 (0 formulas), under 3-subcolumn merged Prism headers matching 4-subcolumn replicate tables in Sheet1/3/4/5 (0/203, 1/177, 0/58, 0/147 midpoints).</p>
+    </div>
+<div class="card l1">
+      <h3><span class="badge l1">C71-L1-06</span> PMID <code>40664980</code> — <i>Nature Biotechnology</i> (2026) · <code>10.1038/s41587-025-02736-3</code></h3>
+      <p><b>样本池：</b><code>C71_B3_FengXu_JingyanXia</code> ｜ <b>角色：</b>SAHZU Co-Corresponding (Feng Xu) &amp; Co-Author (Jingyan Xia)</p>
+      <p><b>关键作者：</b>Co-Corr: Feng Xu* (SAHZU Infectious Dis), Ben Wang* (SAHZU Cancer Inst); Co-author: Jingyan Xia (SAHZU Rad Oncol)</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿与元数据：</b><code>41587_2025_2736_MOESM5_ESM.xlsx (Fig 3d)</code> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=Microsoft Office User; lastModifiedBy=Microsoft Office User; created=2025-05-05T11:33:39Z; modified=2025-06-04T03:47:30Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Double 10-Mouse Verbatim Core Body-Temperature Row Clones (Cross-Group &amp; Cross-Day)</span></p>
+      <p><b>精确单元格：</b><code>Fig 3d: (1) PBS Day 2 B4:K4 == APC Day 2 AP4:AY4 (10/10 mice); (2) APC Day 10 AP8:AY8 == APC Day 24 AP15:AY15 (10/10 mice)</code></p>
+      <p><b>逐格取证结论：</b>TWO separate 10-mouse verbatim clones in n=10 MRSA lung infection temperature curves: (1) PBS vs APC Day 2 [37.7,37.2,37.4,36.2,37.9,37.7,37.9,37.2,38.1,37.7] (Day -2 &amp; Day 0 differ completely); (2) APC Day 10 vs Day 24 [38.1,38,38.2,37.8,38.4,38.3,38.2,38.4,38,38.1] (0 formulas).</p>
+    </div>
+
+<h2>四、保守 L2 观察项（2 篇）与跨模态 XML/组学合规发现（5 项）</h2>
+<table>
+<thead><tr><th>编号</th><th>分级</th><th>样本池</th><th>PMID / DOI</th><th>期刊 (年份)</th><th>核心证据与定位</th></tr></thead>
+<tbody><tr><td><code>C71-L2-01</code></td><td><span class='badge other'>L2_CONSERVATIVE_WATCHLIST</span></td><td><code>C71_A1_LongZhang_FangfangZhou</code></td><td><code>41941628</code><br><small>10.1073/pnas.2522978123</small></td><td><i>PNAS</i> (2026)</td><td><b>Plotted MST Replicate-3 Overwritten with Replicate-1 (Raw Replicate-3 Present Adjacent)</b>：12/12 MST concentrations duplicated in plotted ΔFnorm column while genuine distinct raw Fnorm Rep3 sits adjacent; conservatively classified as L2 copy-paste corruption.</td></tr>
+<tr><td><code>C71-L2-02</code></td><td><span class='badge other'>L2_CONSERVATIVE_WATCHLIST</span></td><td><code>C71_A2_ZJU_LSI_Baseline</code></td><td><code>42014854</code><br><small>10.1038/s42003-026-10093-3</small></td><td><i>Communications Biology</i> (2026)</td><td><b>Template-Overwrite Tail Splice Contaminating Mutant Column (18 WT Cells Spliced into Chr1ci-2)</b>：Fig. 2i has WT n=86 and Chr1ci-2 n=68; in Fig. S8c Chr1ci-2 has n=86 because 18 trailing WT values were left spliced beneath the 68 Chr1ci-2 values; conservatively classified as L2.</td></tr>
+<tr><td><code>C71-MM-01</code></td><td><span class='badge other'>MULTIMODAL_ICLAC_V14</span></td><td><code>C71_A1_LongZhang_FangfangZhou</code></td><td><code>28443643</code><br><small>10.1038/ncomms15021</small></td><td><i>Nature Communications</i> (2017)</td><td><b>Undisclosed Misidentified Cell Line (MDA-MB-435 = M14 Melanoma, ICLAC-00018)</b>：Cultures and describes MDA-MB-435 as &#x27;breast cancer cells&#x27; without disclosing M14 melanoma identity (ICLAC-00018).</td></tr>
+<tr><td><code>C71-MM-02</code></td><td><span class='badge other'>MULTIMODAL_ICLAC_V14</span></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td><code>36009217</code><br><small>10.3390/antiox11081506</small></td><td><i>Antioxidants (Basel)</i> (2022)</td><td><b>Undisclosed Misidentified Cell Line (L02 / HL-7702 = HeLa, ICLAC-00575)</b>：Uses L02 (HL-7702) as normal human hepatocyte model without disclosing HeLa contamination (ICLAC-00575).</td></tr>
+<tr><td><code>C71-MM-03</code></td><td><span class='badge other'>MULTIMODAL_ICLAC_V14</span></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td><code>36139911</code><br><small>10.3390/antiox11091829</small></td><td><i>Antioxidants (Basel)</i> (2022)</td><td><b>Undisclosed Misidentified Cell Line (L02 / HL-7702 = HeLa, ICLAC-00575)</b>：Uses L02 (HL-7702) as normal human hepatocyte model without disclosing HeLa contamination (ICLAC-00575).</td></tr>
+<tr><td><code>C71-MM-04</code></td><td><span class='badge other'>MULTIMODAL_WITHHELD_OMICS</span></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td><code>38629492</code><br><small>10.1080/22221751.2024.2341975</small></td><td><i>Emerging Microbes &amp; Infections</i> (2024)</td><td><b>Withheld / Unreleased Raw Sequencing BioProject (PRJNA1037737)</b>：Live NCBI BioProject query returns count=0 and live web page found=False &gt;2 years post-publication.</td></tr>
+<tr><td><code>C71-MM-05</code></td><td><span class='badge other'>MULTIMODAL_WITHHELD_OMICS</span></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td><code>43107782</code><br><small>10.1002/advs.202512029</small></td><td><i>Advanced Science</i> (2026)</td><td><b>Withheld / Unreleased Raw Sequencing BioProject (PRJNA1379233)</b>：Live NCBI BioProject query returns count=0 and live web page found=False post-publication.</td></tr></tbody>
+</table>
+
+<h2>五、零假阳性（0% FP）审慎排除记录</h2>
+<table>
+<thead><tr><th>PMID</th><th>样本池</th><th>期刊 (年份)</th><th>初筛原始信号</th><th>人工核验排除依据</th></tr></thead>
+<tbody><tr><td><code>40931631</code></td><td><code>C71_B2_JianminZhang_LigenShi</code></td><td>CNS Neurosci Ther 2025</td><td>Sup Figure 3::C4:D7 == Sup Figure 4::C11:D14 (8/8 CD8 values)</td><td>对照 S3 原始 DOCX 图注证实 Sup 3C 仅绘制单指标 TMEM119+IBA1+ (A4:B7), 右侧 CD8 列系套用 Sup 4C 模板后遗留的未绘图残留列; 审慎排除, 不计 L1。</td></tr>
+<tr><td><code>41832195</code></td><td><code>C71_B2_JianminZhang_LigenShi</code></td><td>Nat Commun 2026</td><td>Figure 4f Full == Full - Vz (253/253) &amp; Full == Full - Pressure</td><td>2D 数位板书写落笔阶段 Vz≡0、抬笔悬空阶段 Pressure≡0, 消融该特征在物理上必然产生恒等输出, 100% 良性物理特性。</td></tr>
+<tr><td><code>40311753</code></td><td><code>C71_B2_JianminZhang_LigenShi</code></td><td>J Adv Res 2026</td><td>10 例 iNPH 患者基线元数据三表重复</td><td>同一批 10 例 iNPH 患者的三时点配对采样 (LCSF / pre-VCSF / post-VCSF), 临床基线一致属正常设计。</td></tr>
+<tr><td><code>40404899</code></td><td><code>C71_A2_ZJU_LSI_Baseline</code></td><td>Nat Chem Biol 2026 (Jianzhao Liu)</td><td>Fig. 3i (m6A-STG-arrays) == ED Fig. 5e (m6A-GSATII)</td><td>图注明确定义 m6A-GSATII RNA 即转录自 STG 阵列, 属同一阳性对照组的跨图共享展示。</td></tr>
+<tr><td><code>40783398</code></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td>Nat Commun 2025</td><td>同一人群按 Diet 与按 BMI 两次分层</td><td>同一临床队列的双向分层分析, 良性复用。</td></tr>
+<tr><td><code>38944647</code></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td>Nat Commun 2024</td><td>WT/Cecum 对照组跨面板复现</td><td>同一实验共享阴性对照, 良性。</td></tr>
+<tr><td><code>38565805</code></td><td><code>C71_B1_RongZhang_JianzhongShen</code></td><td>Nat Commun 2024</td><td>多组 OD 值在 0.039–0.042 高度一致</td><td>无菌肉汤空白/完全抑菌孔本底读数, 物理测量下限, 良性。</td></tr>
+<tr><td><code>39527628</code></td><td><code>C71_B3_FengXu_JingyanXia</code></td><td>PLoS Pathogens 2024</td><td>Fig 6C (CHX/DMSO) 与 Fig 6D/E (Fluc CHX/DMSO)</td><td>明确披露的同一环己酰亚胺半衰期对照曲线跨图复绘, 良性。</td></tr>
+<tr><td><code>35879450 (FIG.7B)</code></td><td><code>C71_A1_LongZhang_FangfangZhou</code></td><td>Nat Immunol 2022</td><td>FIG. 7B 中 wt(=FIG.6H IRF3/IRF7-WT)</td><td>表格表头已明确标注 &#x27;=FIG.6H&#x27;, 属已披露共享对照, 未计入异常(本篇仅对未披露的 Fig. 6L IRF7-2KQ vs Fig. 7C IRF3-Dual-Ac 62/62 克隆定性 L1)。</td></tr></tbody>
+</table>
+</body>
+</html>

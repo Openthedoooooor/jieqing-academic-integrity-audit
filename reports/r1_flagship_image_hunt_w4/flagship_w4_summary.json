@@ -1,0 +1,269 @@
+{
+  "wave": "R1 Full-DPI Image Hunt Wave-4 (Agent 19)",
+  "generated_at": "2026-12-16 09:34:22",
+  "server": "R1 (12-thread CPU cap, /home/auditor/data4/paper_audit/r1_flagship_image_hunt_w4/)",
+  "strict_disjointness": {
+    "zero_overlap_verified": true,
+    "prior_audited_cv_pmcids_excluded": 1796,
+    "exclusion_sources": {
+      "wave1": 308,
+      "wave2": 709,
+      "wave3": 206,
+      "agent17": 370,
+      "c47": 256,
+      "subpanel_w4_concurrent": 383,
+      "local_and_r2_cv": 371
+    },
+    "retraction_watch_excluded": {
+      "dois": 114572,
+      "pmids": 63935
+    }
+  },
+  "scope_counts": {
+    "grand_total_new_papers": 183,
+    "grand_total_papers_incl_anchor": 184,
+    "grand_total_new_figures": 1397,
+    "grand_total_figures_incl_anchor": 1402,
+    "grand_total_valid_atomic_tiles": 14032,
+    "grand_total_pairs_checked": 3894641,
+    "subpool_a_yong_xu_career": {
+      "new_papers": 45,
+      "anchor_papers": 1,
+      "anchor_pmcid": "PMC8456271",
+      "new_papers_with_pubmed_erratum": 9,
+      "new_figures": 328,
+      "valid_atomic_tiles": 3056,
+      "intra_pairs_checked": 138737,
+      "cross_paper_pairs_checked": 1965411,
+      "total_pairs_checked": 2104148,
+      "raw_hits": 292,
+      "aligned_same_fig_fluor_separated": 57,
+      "priority_hits_visually_audited": 235,
+      "contact_sheets_inspected": 42,
+      "cross_paper_genuine_reuses_81725001": 0
+    },
+    "main_w4_disjoint_pool": {
+      "total_papers": 138,
+      "b1_half_patched_erratum_papers": 65,
+      "b1_figures": 523,
+      "b1_journals": {
+        "Cell Death & Disease": 19,
+        "Advanced Science": 13,
+        "Journal of Experimental & Clinical Cancer Research : CR": 11,
+        "Molecular Cancer": 8,
+        "Theranostics": 8,
+        "Clinical and Translational Medicine": 4,
+        "Nature Communications": 1,
+        "Signal Transduction and Targeted Therapy": 1
+      },
+      "b2_newly_exposed_l1_lab_papers": 73,
+      "b2_figures": 546,
+      "b2_labs": {
+        "wei_xiong_ustc": 11,
+        "pengfei_tu_kewu_zeng_pku": 11,
+        "zhiqiang_liu_tmucih": 9,
+        "changtao_jiang_pku": 9,
+        "sifan_chen_jun_shen_sysmh": 9,
+        "youjun_li_guoliang_qing_whu": 9,
+        "xuliang_deng_pku_stom": 8,
+        "haiming_wei_ustc": 7
+      },
+      "total_figures": 1069,
+      "valid_atomic_tiles": 10976,
+      "intra_pairs_checked": 547794,
+      "cross_paper_pairs_checked": 1242699,
+      "within_lab_pi_grant_paper_pairs": 310,
+      "global_flann_extra_pairs": 56242,
+      "total_pairs_checked": 1790493,
+      "raw_hits": 624,
+      "aligned_same_fig_fluor_separated": 410,
+      "priority_hits_visually_audited": 214,
+      "contact_sheets_inspected": 48,
+      "elapsed_sec": 1338.12
+    }
+  },
+  "fp_rejection_breakdown_combined": {
+    "rejected_low_inliers": 3121738,
+    "modality_mismatch": 767061,
+    "rejected_low_highpass_ncc": 3080,
+    "rejected_low_spatial_spread": 1299,
+    "rejected_bad_homography": 448,
+    "rejected_low_inlier_ratio": 50,
+    "rejected_wb_text_header": 21,
+    "auto_separated_zoom_inset": 24,
+    "auto_separated_original_wb_source": 2,
+    "auto_separated_channel_merge": 2,
+    "aligned_same_fig_fluor_separated": 467,
+    "visual_triage_fp_rejected_across_90_sheets": 436,
+    "full_dpi_original_pdf_fp_clears": 6,
+    "prior_corrected_gt_excluded_from_new": 5
+  },
+  "verified_uncorrected_hits_count": {
+    "total": 3,
+    "L1": 2,
+    "L2": 1,
+    "false_positive_rate_after_full_dpi_gate": "0.0%"
+  },
+  "verified_uncorrected_hits": [
+    {
+      "tier": "L1",
+      "modality": "Image Forensics (CV / GPU)",
+      "pmid": "36907919",
+      "pmcid": "PMC10008839",
+      "doi": "10.1038/s41392-023-01313-x",
+      "year": 2023,
+      "journal": "Signal Transduction and Targeted Therapy",
+      "pi_name": "Juan Feng; Xian Wang (co-authors: Changtao Jiang, Wei Kong)",
+      "summary_zh": "无损PDF证实严重跨图数据克隆（0勘误、0 PubPeer）：Fig. 1b（抗CD20单抗Rituximab干预组，第5柱为2K1C+HHcy+RTX）与Fig. 7b（铁死亡抑制剂Ferrostatin-1干预组，第5柱为2K1C+HHcy+Fer-1）中全部5组共30个小鼠个体散点、柱高及误差棒像素级完全一致（RootSIFT内点190/246=77.2%，重投影误差0.204 px，全图5组RGB-NCC=0.8249，第5干预柱+RTX vs +Fer-1单独RGB-NCC=0.8195、橙色散点IoU=0.8767），仅右下角横坐标标签由RTX改为Fer-1。同图Fig. 7a（p=0.054 vs *）、Fig. 7c（n=3-4 vs n=5-6）与Fig. 7d均系完全独立动物批次，排除了共用对照解释；且Fig. 7d第5列HE/PAS组织学表头遗留未改动的“HHcy+RTX”字样，进一步印证直接沿用Fig. 1模板。",
+      "hit_id": "W4-L1-02",
+      "subpool": "Main W4 Sub-Pool B2 (PKU HSC Changtao Jiang Cluster)",
+      "grants": "81921001; 31872787; 82070462; 82170476",
+      "institution": "Department of Physiology and Pathophysiology, School of Basic Medical Sciences, Peking University Health Science Center",
+      "figures": "Fig. 1b (Plasma BUN, +RTX) vs Fig. 7b (Plasma BUN, +Fer-1) + corroborating Fig. 7d mislabeled 'HHcy+RTX'",
+      "full_dpi_metrics": "Lossless PDF 2075x2484 vs 2075x1548; Inliers=190/246 (77.2%); err=0.204px; det=1.1025; All5-NCC=0.8249; 5th-Bar(+RTX vs +Fer-1)-NCC=0.8195; Orange-Dot IoU=0.8767",
+      "erratum_status": "0 Errata (Uncorrected)",
+      "pubpeer_status": "0 PubPeer (Undiscovered)",
+      "evidence_jpg_relpath": "evidence/L1_02_PMC10008839_STTT2023_Fig1b_RTX_vs_Fig7b_Fer1_PlasmaBUN_Duplicate.jpg"
+    },
+    {
+      "tier": "L1",
+      "modality": "Image Forensics (CV / GPU)",
+      "pmid": "42305299",
+      "pmcid": "PMC13266783",
+      "doi": "10.5114/aoms.2020.98425",
+      "year": 2026,
+      "journal": "Archives of Medical Science : AMS",
+      "pi_name": "Zhili Shen; Dong Yang (co-author: Yong Xu [NMU Jiangning Hosp homonym, NOT 81725001])",
+      "summary_zh": "无损PDF独立光栅（416x313）证实6处独立IHC免疫组化跨图/跨组局部重叠复用（0勘误、0 PubPeer）：涵盖Fig. 11 PI3K、Fig. 12 AKT、Fig. 14 MMP-2与Fig. 15 MMP-9四个独立蛋白染色图。最显著两处为Fig. 11 PI3K (siLINC00152+EGFR)与Fig. 12 AKT (NC)重叠36.7%（436/485内点=89.9%，误差0.243 px，RGB-NCC=0.9766），以及Fig. 14 MMP-2 (siLINC00152)与Fig. 15 MMP-9 (siLINC00152)重叠42.5%（400/402内点=99.5%，误差0.171 px，RGB-NCC=0.9846），另含4处8.9%-14.3%局部重叠（RGB-NCC=0.9694-0.9814）。已严格核实并透明区分：本文合著者Yong Xu为南京医科大学附属江宁医院临床同名学者，并非国家杰青81725001（yjxu@njmu.edu.cn）。",
+      "hit_id": "W4-L1-01",
+      "subpool": "Sub-Pool A (NMU Yong Xu Author Disambiguation — Jiangning Hosp Homonym)",
+      "grants": "None listed in JATS XML",
+      "institution": "Department of Oncology, The Affiliated Jiangning Hospital with Nanjing Medical University",
+      "figures": "Fig. 11 (PI3K) / Fig. 12 (AKT) / Fig. 14 (MMP-2) / Fig. 15 (MMP-9) — 6 independent IHC overlaps",
+      "full_dpi_metrics": "Original PDF 416x313 rasters; Pair1(PI3K vs AKT): 436/485 (89.9%), err=0.243px, ov=36.7%, RGB-NCC=0.9766; Pair2(MMP-2 vs MMP-9): 400/402 (99.5%), err=0.171px, ov=42.5%, RGB-NCC=0.9846; +4 pairs (ov=8.9%-14.3%, NCC=0.969-0.981)",
+      "erratum_status": "0 Errata (Uncorrected)",
+      "pubpeer_status": "0 PubPeer (Undiscovered)",
+      "evidence_jpg_relpath": "evidence/L1_01_PMC13266783_6Overlap_IHC_PI3K_AKT_MMP2_MMP9.jpg"
+    },
+    {
+      "tier": "L2",
+      "modality": "Image Forensics (CV / GPU)",
+      "pmid": "32733885",
+      "pmcid": "PMC7358314",
+      "doi": "10.3389/fcell.2020.00569",
+      "year": 2020,
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "pi_name": "Yong Xu* (81725001 Quad-Modal Hub, yjxu@njmu.edu.cn)",
+      "summary_zh": "典型“半修补勘误（Half-Patched Corrigendum）”遗漏（0 PubPeer）：该文由国家杰青81725001核心PI徐涌（Yong Xu*）任通讯作者，2021年1月已发表勘误PMC7872002（PMID 33575261），但该勘误仅更正了第一作者Xiaocen Kong单位拼写错误，完全未发现Fig. 2C图像异常。全分辨率PDF（2877x1681）核实：Fig. 2C第2行（IgG WT Ang II）单通道DAPI图像相对于同行CD31及Merge图像呈精确上下垂直镜像翻转（vflip：263/273内点=96.3%，det=0.9986，重投影误差0.460 px，蓝色通道NCC=0.9330）。鉴于属同行单通道拼图翻转失误而非跨组复用，严谨定级为L2。",
+      "hit_id": "W4-L2-01",
+      "subpool": "Sub-Pool A (Quad-Modal Hub Yong Xu 81725001 Career Audit — Half-Patched Corrigendum)",
+      "grants": "NSFC Jieqing 81725001 PI portfolio (unlisted in XML grant tag)",
+      "institution": "Key Laboratory of Targeted Intervention of Cardiovascular Disease, Nanjing Medical University; Liaocheng University",
+      "figures": "Fig. 2C Row 2 (IgG WT Ang II): DAPI single channel vertically flipped (vflip) vs CD31/Merge",
+      "full_dpi_metrics": "Full-DPI PDF 2877x1681; vflip Inliers=263/273 (96.3%); det=0.9986; err=0.460px; Blue-NCC=0.9330",
+      "erratum_status": "Half-Patched Corrigendum PMC7872002 (Jan 2021, PMID 33575261 — ONLY fixed affiliation typo; Fig. 2C uncorrected)",
+      "pubpeer_status": "0 PubPeer (Undiscovered)",
+      "evidence_jpg_relpath": "evidence/L2_01_PMC7358314_YongXu_Fig2C_Row2_DAPI_vflip_HalfPatchedCorrigendum.jpg"
+    }
+  ],
+  "prior_corrected_ground_truth_validations": [
+    {
+      "gt_id": "GT-01",
+      "pmcid": "PMC10614683",
+      "pmid": "37908726",
+      "doi": "10.7150/thno.86103",
+      "year": 2023,
+      "journal": "Theranostics",
+      "subpool": "B1 Half-Patched Erratum",
+      "detected_hit": "W4_068 / W4_072: Fig. 1D sham vs oil overlap",
+      "erratum_ref": "PMC11700862 (PMID 39776811, Jan 2025, DOI 10.7150/thno.107640)",
+      "status": "Excluded from new hits — already explicitly corrected in Jan 2025 Erratum (blind ground-truth recall)."
+    },
+    {
+      "gt_id": "GT-02",
+      "pmcid": "PMC6148243",
+      "pmid": "30237423",
+      "doi": "10.1038/s41419-018-0953-7",
+      "year": 2018,
+      "journal": "Cell Death & Disease",
+      "subpool": "B1 Half-Patched Erratum",
+      "detected_hit": "W4_094: Fig. 6c AGS panel overlap",
+      "erratum_ref": "PMC12569184 (PMID 41152228, Oct 2025, DOI 10.1038/s41419-025-07918-0)",
+      "status": "Excluded from new hits — already explicitly corrected in Oct 2025 Erratum (blind ground-truth recall)."
+    },
+    {
+      "gt_id": "GT-03",
+      "pmcid": "PMC5520877",
+      "pmid": "28661477",
+      "doi": "10.1038/cddis.2017.142",
+      "year": 2017,
+      "journal": "Cell Death & Disease",
+      "subpool": "B1 Half-Patched Erratum",
+      "detected_hit": "W4_128: Fig. 1e / Fig. 4f misplaced image",
+      "erratum_ref": "PMC11564900 (PMID 39543098, Nov 2024, DOI 10.1038/s41419-024-07144-0)",
+      "status": "Excluded from new hits — already explicitly corrected in Nov 2024 Erratum (blind ground-truth recall)."
+    },
+    {
+      "gt_id": "GT-04",
+      "pmcid": "PMC5682683",
+      "pmid": "29022910",
+      "doi": "10.1038/cddis.2017.519",
+      "year": 2017,
+      "journal": "Cell Death & Disease",
+      "subpool": "B1 Half-Patched Erratum",
+      "detected_hit": "W4_185 (zero-truncation tail rescue, 26/27 inliers): Fig. 3c SMMC-7721 Lv-NC migration vs invasion",
+      "erratum_ref": "PMC11615368 (PMID 39627189, Dec 2024, DOI 10.1038/s41419-024-07101-x)",
+      "status": "Excluded from new hits — already explicitly corrected in Dec 2024 Erratum (blind ground-truth recall)."
+    },
+    {
+      "gt_id": "GT-05",
+      "pmcid": "PMC11628856",
+      "pmid": "39664433",
+      "doi": "10.1016/j.apsb.2024.09.010",
+      "year": 2024,
+      "journal": "Acta Pharmaceutica Sinica. B",
+      "subpool": "B2 Newly Exposed L1 Labs (Changtao Jiang PKU)",
+      "detected_hit": "W4_001..008: gr5.jpg == gr7.jpg bit-for-bit HTML delivery duplication",
+      "erratum_ref": "PMC12069109 (PMID 40370555, Mar 2025, DOI 10.1016/j.apsb.2024.12.022)",
+      "status": "Excluded from new hits — publisher HTML Figure 5 delivery error already fixed in Mar 2025 Erratum."
+    }
+  ],
+  "full_dpi_pdf_fp_clears": [
+    {
+      "pmcid": "PMC10238398",
+      "subpool": "Sub-Pool A",
+      "candidate": "W4A_152 (Fig. 5J vs Fig. 6D collagen wells)",
+      "reason": "Cleared on lossless 2500x1587 PDF: distinct well rims and tissue morphologies."
+    },
+    {
+      "pmcid": "PMC7430126",
+      "subpool": "Sub-Pool A",
+      "candidate": "W4A_143 (Fig. 3b vs Fig. 5a beta-actin WB; NMU homonym yxu4696@njmu.edu.cn)",
+      "reason": "Cleared on lossless 2346x1577 PDF: distinct 2-lane blot boundaries and background noise."
+    },
+    {
+      "pmcid": "PMC6161470",
+      "subpool": "Main W4 B1-ERR",
+      "candidate": "W4_140 (Mol Cancer 2018, Fig. 5a A549 vs H226 beta-actin WB)",
+      "reason": "Cleared at 400%-600% CLAHE pure-gel zoom on lossless 1949x1741 PDF (micro-grain HP-NCC=0.3757; distinct dust speck, left dark streak, and background grain)."
+    },
+    {
+      "pmcid": "PMC11395162",
+      "subpool": "Main W4 B1-ERR",
+      "candidate": "W4_148 (JECCR 2024, Fig. 2c TFK1 vs HuCCT1 STUB1 35kDa WB)",
+      "reason": "Cleared on lossless 1996x1896 PDF (HP-NCC=0.2868; low-res match driven by '-35kDa' label & black rectangle frame)."
+    },
+    {
+      "pmcid": "PMC11550832",
+      "subpool": "Main W4 B2 (SYSMH)",
+      "candidate": "W4_136 (Nat Commun 2024, Fig. 2e SKBR-3+TPM2 4 h vs TPM3 4 h)",
+      "reason": "Cleared visually: completely different cell clusters; all 75 inliers located strictly on top text banner + scale bar."
+    },
+    {
+      "pmcid": "PMC5986769",
+      "subpool": "Main W4 B2 (PKU HSC)",
+      "candidate": "W4_088/089 (Cell Death Dis 2018, Fig. 2c Light vs Merge)",
+      "reason": "Cleared visually: benign same-row Brightfield vs Merge comparison in negative-control rows where GFP fluorescence channel is pure black."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "cluster_id": "C256",
+  "title": "Ring-1 Same-PI Escalation on C253 ZZU Chem/Mat Hits (Miao Du & Qun Xu, Zhengzhou University)",
+  "date": "2026-12-21",
+  "compute_server": "R2 (104 CPUs, 503 GiB RAM)",
+  "seeds_excluded": [
+    {"pmcid": "PMC9256667", "doi": "10.1038/s41467-022-31561-4", "pmid": "35790749", "pi": "Miao Du"},
+    {"pmcid": "PMC10119309", "doi": "10.1038/s41467-023-38012-8", "pmid": "37080974", "pi": "Qun Xu"}
+  ],
+  "seed_overlap": {"pmcid_overlap": 0, "doi_overlap": 0, "pmid_overlap": 0},
+  "guardrails": {
+    "api_only_bib_lock": true,
+    "workbook_vs_target_formula_separation": true,
+    "verbatim_headers": true,
+    "benign_fp_exclusions_checked": true,
+    "proof_jpg_visually_verified": true
+  },
+  "totals": {
+    "verified_oa_papers": 19,
+    "excel_audited_papers": 3,
+    "workbooks_scanned": 3,
+    "new_l1": 1,
+    "new_l2": 0,
+    "clean": 2,
+    "l1_rate_excel_pct": 33.33,
+    "mechanism_split": {"EXACT_1X_CLONE": 1, "SYNTHETIC_SCALAR_AFFINE_SHIFT_OR_FORMULA": 0}
+  },
+  "per_hub": {
+    "MiaoDu_R1": {
+      "verified_oa_papers": 4,
+      "excel_audited_papers": 0,
+      "workbooks_scanned": 0,
+      "new_l1": 0,
+      "new_l2": 0,
+      "clean": 0,
+      "notes": "PMC10015844 (Adv Sci 2023) lists ADVS-10-2205786-s001.xlsx in XML but returned HTTP 403 on Wiley/EuropePMC and HTTP 503 on EBI. Zero non-seed Nat Commun/Communications/Sci Adv OA papers found across PubMed/EuropePMC/OpenAlex/Crossref. PMC13392458 excluded (Mengzhen Du, not Miao Du)."
+    },
+    "QunXu_R1": {
+      "verified_oa_papers": 15,
+      "excel_audited_papers": 3,
+      "workbooks_scanned": 3,
+      "new_l1": 1,
+      "new_l2": 0,
+      "clean": 2,
+      "l1_rate_excel_pct": 33.33,
+      "mechanism_split": {"EXACT_1X_CLONE": 1, "SYNTHETIC_SCALAR_AFFINE_SHIFT_OR_FORMULA": 0},
+      "notes": "PMC13542126 MOESM3_ESM.zip inspected and confirmed to contain VASP CONTCAR geometry files only. PMC10587158 and PMC10406821 cleared as CLEAN after benign-FP verification."
+    }
+  },
+  "verified_hits": [
+    {
+      "tier": "L1",
+      "investigation_tier": "PRIORITY_INVESTIGATION",
+      "hub_id": "QunXu_R1",
+      "pmcid": "PMC13542126",
+      "pmid": "42693116",
+      "doi": "10.1038/s41467-026-76427-1",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "pi_name": "Qun Xu",
+      "author_role": "corresponding_author",
+      "retracted": false,
+      "erratum": false,
+      "mechanism": "EXACT_1X_CLONE",
+      "wb_total_formulas": 9462,
+      "target_range_formulas": 0,
+      "formula_sheets": {"FigS4": 9462},
+      "file": "41467_2026_76427_MOESM5_ESM.xlsx",
+      "primary_anomaly": "Fig4a!D3='dark-20'(D4:D2804) vs E3='dark-30'(E4:E2804): 2,801/2,801 exact (max_diff=0.0, 5 dp)",
+      "colocated_anomaly": "FigS25!E2='30dark'(E3:E2803) vs F2=<unlabeled>(F3:F2803): 2,801/2,801 exact (max_diff=0.0, 8 dp)",
+      "evidence_jpg": "evidence/PMC13542126_Fig4a_dark20_vs_dark30_ExactClone.jpg"
+    }
+  ]
+}

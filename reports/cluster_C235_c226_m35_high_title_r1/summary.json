@@ -1,0 +1,102 @@
+{
+  "cluster_id": "C235",
+  "title": "High-Title PI Ring-1 Escalations from C226 & M35",
+  "server": "R2",
+  "period": "2019-2026",
+  "seeds_strictly_excluded": [
+    "PMC12284097",
+    "PMC11082236",
+    "PMC11316771",
+    "10.1038/s41590-023-01687-8"
+  ],
+  "totals": {
+    "pis_audited": 4,
+    "non_seed_papers_scanned": 21,
+    "workbooks_scanned": 57,
+    "corresponding_author_papers_scanned": 15,
+    "L1_verified": 3,
+    "L2_verified": 0,
+    "clean_papers": 18,
+    "errata_flagged_unrelated": 2
+  },
+  "per_pi": {
+    "PI_BIN_DING": {
+      "papers": 8,
+      "workbooks": 8,
+      "corr_papers": 6,
+      "L1": 0,
+      "L2": 0,
+      "clean": 8
+    },
+    "PI_SHICHUN_MU": {
+      "papers": 1,
+      "workbooks": 2,
+      "corr_papers": 0,
+      "L1": 1,
+      "L2": 0,
+      "clean": 0,
+      "hits": ["PMC11584716"]
+    },
+    "PI_TAO_WANG_WHUT": {
+      "papers": 1,
+      "workbooks": 1,
+      "corr_papers": 1,
+      "L1": 1,
+      "L2": 0,
+      "clean": 0,
+      "hits": ["PMC10562425"]
+    },
+    "PI_JIN_ZHANG_ZJU": {
+      "papers": 11,
+      "workbooks": 46,
+      "corr_papers": 8,
+      "L1": 1,
+      "L2": 0,
+      "clean": 10,
+      "hits": ["PMC11087505"]
+    }
+  },
+  "verified_hits": [
+    {
+      "pmcid": "PMC11584716",
+      "doi": "10.1038/s41467-024-54513-6",
+      "pi": "Shichun Mu",
+      "role": "co_author_not_corresponding",
+      "journal": "Nature Communications",
+      "year": 2024,
+      "mechanism": "EXACT_CURVE_CLONE_CROSS_ELECTROLYTE",
+      "panel": "Fig.3h (wastewater vs MeOH, 1000/1000 rows bit-for-bit identical, <f>=0)",
+      "erratum": "10.1038/s41467-025-55867-1 (author spelling only)"
+    },
+    {
+      "pmcid": "PMC10562425",
+      "doi": "10.1038/s41467-023-42071-2",
+      "pi": "Tao Wang",
+      "role": "last_author_sole_corresponding",
+      "journal": "Nature Communications",
+      "year": 2023,
+      "mechanism": "EXACT_CURVE_CLONE_CROSS_MATERIAL_SCLC",
+      "panel": "Supplementary Fig. 15 (PM6/C5-16 vs PM6/L8-BO, 31/31 rows x 3 cols = 93/93 cells identical, <f>=0)",
+      "erratum": null
+    },
+    {
+      "pmcid": "PMC11087505",
+      "doi": "10.1038/s41467-024-48282-5",
+      "pi": "Jin Zhang",
+      "role": "last_author_co_corresponding",
+      "journal": "Nature Communications",
+      "year": 2024,
+      "mechanism": "EXACT_COLUMN_CLONE_DOUBLE_PRECISION",
+      "panel": "fig2i (c4d0.05_2 vs c4d0.10_2, 11/11 rows identical to 16 dp)",
+      "erratum": "10.1038/s41467-024-48984-w (equal-contribution marker only)"
+    }
+  ],
+  "benign_fp_traps_filtered": [
+    "PMC10771491 Fig.2d Top (Bin Ding): 1.8x/2.0x Strain X-axis ratio with independent Stress Y-axis (excluded as gauge-length note)",
+    "10.1038_s41556-023-01341-3 (Jin Zhang, Nat Cell Biol): 12 EXACT_SCALAR_SCALE hits are live-formula =AVERAGE()-normalized relative areas/means",
+    "PMC13373241 (Jin Zhang, EMBO J): 2 EXACT_CURVE_CLONE hits are MaxQuant Peptides vs Razor+unique peptides columns",
+    "PMC11584716 Fig.S24 (Shichun Mu): shared voltage X-axis E",
+    "PMC10562425 Supp Fig.17 / Table 1 vs Supp Table 3 (Tao Wang): shared light intensity X-axis & optimal 10% INMB-F summary table",
+    "PMC6897989 Figure S6 (Bin Ding): live-formula peak normalization + 2% vertical stack offset"
+  ]
+}

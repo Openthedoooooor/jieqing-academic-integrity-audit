@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C9 跨模态取证报告 — L1 引物异常杰青种子课题组深度审计</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --text: #1b2430; --muted: #5b6778;
+    --border: #dfe5ef; --accent: #1d4ed8; --l1: #b91c1c; --l1-bg: #fef2f2;
+    --l2: #b45309; --l2-bg: #fffbeb; --ok: #047857; --ok-bg: #ecfdf5;
+    --code-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  .container { max-width: 1220px; margin: 0 auto; padding: 28px 22px 60px; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 28px 32px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+  header h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+  header p { margin: 4px 0; color: #cbd5e1; font-size: 13.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+  .kpi.l1 .val { color: var(--l1); }
+  .kpi.l2 .val { color: var(--l2); }
+  .kpi.ok .val { color: var(--ok); }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 2px 6px rgba(15,23,42,.03); }
+  h2 { margin: 0 0 14px; font-size: 18px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  h3 { margin: 18px 0 10px; font-size: 15.5px; color: #0f172a; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .badge-l1 { background: var(--l1-bg); color: var(--l1); border: 1px solid #fecaca; }
+  .badge-l2 { background: var(--l2-bg); color: var(--l2); border: 1px solid #fde68a; }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #a7f3d0; }
+  .callout { background: #eff6ff; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; margin: 12px 0 16px; font-size: 13.5px; }
+  .callout-warn { background: var(--l1-bg); border-left: 4px solid var(--l1); padding: 12px 16px; border-radius: 8px; margin: 12px 0 16px; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .hit-exact { background: #fee2e2 !important; color: #991b1b; font-weight: 700; }
+  .hit-tweak { background: #fef3c7 !important; color: #92400e; font-weight: 600; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Cluster C9 深度跨模态核查报告：L1 引物异常杰青种子课题组全量取证</h1>
+    <p><strong>种子课题组</strong>：张玉峰（<code>82025011</code> 武汉大学口腔医学院）｜ 李斌 / 陈颂（<code>81925027</code> 苏州大学附属第一医院骨科研究所）｜ 何蓉蓉 / 李怡芳（<code>82125038</code> 暨南大学药学院）</p>
+    <p><strong>生成时间（UTC）</strong>：2026-12-15T18:09:52Z ｜ <strong>核查原则</strong>：逐格原始 OOXML/openpyxl 人工复核 · 严格 0% 假阳性 · 诚实列明清白分母 · 不作主观动机推断</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">消歧未撤稿主文 (2018-26)</div><div class="val">457</div><div class="sub">张 142 · 李 165 · 何 150（撤稿均 0）</div></div>
+    <div class="kpi"><div class="label">扫描 Source Data XLSX</div><div class="val">79</div><div class="sub">20 篇论文（17 篇清白，清白率 85.0%）</div></div>
+    <div class="kpi l1"><div class="label">新确认 L1 Excel 硬异常</div><div class="val">3</div><div class="sub">均为未撤稿 <em>Nature Communications</em></div></div>
+    <div class="kpi l1"><div class="label">新确认 L1 ICLAC 细胞系</div><div class="val">2</div><div class="sub">3 株 HeLa 污染（SMMC-7721/BEL-7402/L02）</div></div>
+    <div class="kpi l2"><div class="label">新确认 L2 勘误爆发聚集</div><div class="val">1</div><div class="sub">张玉峰组 16/142=11.27% (p=7.84e-11)</div></div>
+    <div class="kpi ok"><div class="label">Ring 3 清白课题组基线</div><div class="val">89–97%</div><div class="sub">武大口腔 94.9% · 苏大附一 89.0% · 暨大药学 97.3%</div></div>
+  </div>
+
+  <section>
+    <h2>一、三大种子课题组文献队列、跨模态扫描与清白分母</h2>
+    <div class="callout">
+      <strong>与 R1 BLAST Wave-2（Agent 3）跨模态交叉印证：</strong>Agent 3 证实<strong>张玉峰组（<code>82025011</code>）</strong>在 <em>IJOS</em> 连续 3 篇论文（2023 <code>PMC10192316</code>、2024 <code>PMC10902347</code>、2026 <code>PMC13187029</code>）存在 L1 引物硬错误（含 100% 跨文复用无效 <code>Gapdh</code> 及误贴至 <code>Igf1</code> 正反向、<code>Runx2→Ifitm5</code>）；C9 确认 <code>PMC10902347</code> 无开放 Excel，<code>PMC13187029</code> 蛋白组表清白，但该组存在高度显著的 2024–2026 年跨期刊勘误爆发波（19 篇勘误，14 篇集中于 2024–2026）。另一方面，Agent 3 在<strong>李斌组（<code>81925027</code>）</strong>27 篇真实论文中未见引物复发（0 例），但 C9 在其 2025 年 <em>Nature Communications</em>（<code>PMC11926226</code>）开放 Source Data 中独立捕获 L1 流变循环拷贝微调硬异常。
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>课题组（资助号 / 种子）</th><th>所属单位</th><th class="num">未撤稿主文</th><th class="num">撤稿 (RW/PM)</th><th class="num">主文勘误 (总通告)</th><th class="num">OA 全文</th><th class="num">扫描 XLSX (篇/份)</th><th class="num">付费墙</th><th class="num">新 L1 (Excel/ICLAC)</th><th class="num">新 L2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>张玉峰</strong><br><code>82025011</code> / <code>PMC10192316</code></td><td>武汉大学口腔医学院</td><td class="num">142</td><td class="num">0 / 0</td><td class="num hit-tweak">16 (19)</td><td class="num">49</td><td class="num">6 / 19</td><td class="num">93</td><td class="num">0 / 0</td><td class="num hit-tweak">1</td></tr>
+        <tr><td><strong>李斌 / 陈颂</strong><br><code>81925027</code> / <code>PMC10189809</code></td><td>苏州大学附属第一医院骨科研究所</td><td class="num">165</td><td class="num">0 / 0</td><td class="num">4 (4)</td><td class="num">92</td><td class="num">3 / 3</td><td class="num">73</td><td class="num hit-exact">1 / 0</td><td class="num">0</td></tr>
+        <tr><td><strong>何蓉蓉 / 李怡芳</strong><br><code>82125038</code> / <code>PMC10186316</code></td><td>暨南大学药学院</td><td class="num">150</td><td class="num">0 / 0</td><td class="num">3 (4)</td><td class="num">77</td><td class="num">11 / 57</td><td class="num">73</td><td class="num hit-exact">2 / 2</td><td class="num">0</td></tr>
+        <tr><td><strong>合计</strong></td><td>3 个种子课题组</td><td class="num"><strong>457</strong></td><td class="num"><strong>0 / 0</strong></td><td class="num"><strong>23 (27)</strong></td><td class="num"><strong>218</strong></td><td class="num"><strong>20 / 79</strong></td><td class="num"><strong>239</strong></td><td class="num"><strong>3 / 2</strong></td><td class="num"><strong>1</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);">注：全部 79 份 Excel 中均未检出 RNG/伪造公式（0）、隐藏工作表（0）、批注（0）及跨论文相同浮点块（0）；218 篇 OA 全文 <code>statcheck</code> 扫描提取 APA 格式检验统计量 0 条（0 假警报）。</p>
+  </section>
+
+  <section>
+    <h2>二、人工逐格核验确认的新增未撤稿 L1 Source Data Excel 硬异常（3 篇 <em>Nature Communications</em>）</h2>
+
+    <h3><span class="badge badge-l1">L1 硬异常</span> <code>C9-XLSX-001</code> ｜ <code>PMC11926226</code>（<em>Nature Communications</em> 2025，李斌共同通讯，苏大附一院）</h3>
+    <div class="callout-warn">
+      <strong>文献</strong>：<em>Injectable bioadhesive and lubricating hydrogel with polyphenol mediated single atom nanozyme for rheumatoid arthritis therapy</em>（DOI: <code>10.1038/s41467-025-58059-z</code>，PMID: <code>40113809</code>，通讯：Bin Li <code>binli@suda.edu.cn</code> 等，未撤稿无勘误）<br>
+      <strong>位置</strong>：<code>41467_2025_58059_MOESM4_ESM.xlsx :: Supplementary Fig.11B</code>（<code>xl/worksheets/sheet46.xml</code>，无公式，<code>lastModifiedBy='瓜欢儿'</code>）<br>
+      <strong>核验铁证</strong>：第 2 高应变循环（<code>B23:B31</code>）全部 9 个连续 8 位小数 <code>G'(Pa)</code> 与 100 秒前的第 1 循环（<code>B3:B11</code>）逐位完全一致；同表 <code>G''(Pa)</code> 有 3 格未动（<code>19.218 / 21.59 / 22.051</code>）、6 格呈单数字微调（<code>+0.010 / +1.000 / -0.900</code>），直接打破第 1 循环中流变仪相角夹断比例 <code>G''/G' = 20,000</code>（第 2 循环偏离至 <code>20,955–21,925</code>）。
+    </div>
+    <table>
+      <thead><tr><th>点位</th><th>循环 1 (R3–R11)</th><th class="num">循环 1 G' (Pa)</th><th>循环 2 (R23–R31)</th><th class="num">循环 2 G' (Pa)</th><th class="num">G' 差值</th><th class="num">循环 1 G''</th><th class="num">循环 2 G''</th><th>G'' 差值与单数字编辑痕迹</th><th class="num">循环 1 G''/G'</th><th class="num">循环 2 G''/G'</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>R3 (1.00m)</td><td class="num hit-exact">0.00094307</td><td>R23 (2.67m)</td><td class="num hit-exact">0.00094307</td><td class="num hit-exact">0</td><td class="num">18.861</td><td class="num">19.762</td><td class="hit-tweak">+0.901</td><td class="num">19,999.6</td><td class="num hit-exact">20,954.9</td></tr>
+        <tr><td>2</td><td>R4 (1.08m)</td><td class="num hit-exact">0.00092533</td><td>R24 (2.75m)</td><td class="num hit-exact">0.00092533</td><td class="num hit-exact">0</td><td class="num">18.507</td><td class="num">18.517</td><td class="hit-tweak">+0.010（单数字 0→1）</td><td class="num">20,000.4</td><td class="num">20,011.2</td></tr>
+        <tr><td>3</td><td>R5 (1.17m)</td><td class="num hit-exact">0.00091939</td><td>R25 (2.83m)</td><td class="num hit-exact">0.00091939</td><td class="num hit-exact">0</td><td class="num">18.388</td><td class="num">19.378</td><td class="hit-tweak">+0.990</td><td class="num">20,000.2</td><td class="num hit-exact">21,077.0</td></tr>
+        <tr><td>4</td><td>R6 (1.25m)</td><td class="num hit-exact">0.0009609</td><td>R26 (2.92m)</td><td class="num hit-exact">0.0009609</td><td class="num hit-exact">0</td><td class="num hit-exact">19.218</td><td class="num hit-exact">19.218</td><td class="hit-exact">0.000（完全未改）</td><td class="num">20,000.0</td><td class="num">20,000.0</td></tr>
+        <tr><td>5</td><td>R7 (1.33m)</td><td class="num hit-exact">0.00105</td><td>R27 (3.00m)</td><td class="num hit-exact">0.00105</td><td class="num hit-exact">0</td><td class="num">21.079</td><td class="num">23.021</td><td class="hit-tweak">+1.942</td><td class="num">20,075.2</td><td class="num hit-exact">21,924.8</td></tr>
+        <tr><td>6</td><td>R8 (1.42m)</td><td class="num hit-exact">0.00109</td><td>R28 (3.08m)</td><td class="num hit-exact">0.00109</td><td class="num hit-exact">0</td><td class="num">21.897</td><td class="num">20.997</td><td class="hit-tweak">-0.900（末两位 .x97 相同）</td><td class="num">20,089.0</td><td class="num hit-exact">19,263.3</td></tr>
+        <tr><td>7</td><td>R9 (1.50m)</td><td class="num hit-exact">0.00101</td><td>R29 (3.17m)</td><td class="num hit-exact">0.00101</td><td class="num hit-exact">0</td><td class="num">20.207</td><td class="num">21.207</td><td class="hit-tweak">+1.000（单数字 0→1）</td><td class="num">20,006.9</td><td class="num hit-exact">20,997.0</td></tr>
+        <tr><td>8</td><td>R10 (1.58m)</td><td class="num hit-exact">0.00108</td><td>R30 (3.25m)</td><td class="num hit-exact">0.00108</td><td class="num hit-exact">0</td><td class="num hit-exact">21.59</td><td class="num hit-exact">21.59</td><td class="hit-exact">0.000（完全未改）</td><td class="num">19,990.7</td><td class="num">19,990.7</td></tr>
+        <tr><td>9</td><td>R11 (1.67m)</td><td class="num hit-exact">0.0011</td><td>R31 (3.33m)</td><td class="num hit-exact">0.0011</td><td class="num hit-exact">0</td><td class="num hit-exact">22.051</td><td class="num hit-exact">22.051</td><td class="hit-exact">0.000（完全未改）</td><td class="num">20,046.4</td><td class="num">20,046.4</td></tr>
+      </tbody>
+    </table>
+
+    <h3><span class="badge badge-l1">L1 硬异常</span> <code>C9-XLSX-002</code> ｜ <code>PMC10444825</code>（<em>Nature Communications</em> 2023，何蓉蓉共同通讯，暨南大学）</h3>
+    <div class="callout-warn">
+      <strong>文献</strong>：<em>A ferroptosis-targeting ceria anchored halloysite as orally drug delivery system for radiation colitis therapy</em>（DOI: <code>10.1038/s41467-023-40794-w</code>，PMID: <code>37607944</code>，通讯：Rong-Rong He <code>rongronghe@jnu.edu.cn</code>、Mingxian Liu，未撤稿无勘误）<br>
+      <strong>位置</strong>：<code>41467_2023_40794_MOESM4_ESM.xlsx :: Fig 6b</code>（<code>xl/worksheets/sheet22.xml</code>，无公式，<code>lastModifiedBy='Fengyue'</code>）<br>
+      <strong>核验铁证</strong>：连续 12 列共 <strong>96 个小鼠体重单元格</strong>（<code>N4:Y11</code>：<code>X-ray+HNTs</code> 6 鼠 + <code>X-ray+VE</code> 6 鼠）整体右移 <strong>+12 列</strong>克隆至完全独立的 <code>Z4:AK11</code>（<code>X-ray+DFP</code> 6 鼠 + <code>X-ray+CeO2</code> 6 鼠）并施加小幅手动微调：<strong>32/96（33.3%）逐位相等</strong>（其余 19 组对基线仅 42/912=4.6%，<code>OR=10.36, Fisher p=5.34×10⁻¹⁶</code>），<strong>62/96（64.6%）差值 ≤ 0.3 g</strong>，整体原始 <strong><code>r = 0.8634 (p = 1.11×10⁻²⁹)</code></strong>、去日均值 <strong><code>r = 0.8193 (p = 1.94×10⁻²⁴)</code></strong>。
+    </div>
+    <table>
+      <thead><tr><th>+12 列配对</th><th>对应独立实验组</th><th class="num">精确一致 (8天)</th><th class="num">|Δ| ≤ 0.3 g</th><th class="num">Pearson r</th><th>8 天逐日差值（右组 − 左组，g）</th></tr></thead>
+      <tbody>
+        <tr><td><code>N</code> vs <code>Z</code></td><td>X-ray+HNTs 鼠1 vs X-ray+DFP 鼠1</td><td class="num">2 / 8</td><td class="num">4 / 8</td><td class="num">—</td><td><code>[+0.3, +0.4, 0.0, -0.2, 0.0, +1.3, +1.7, +0.5]</code></td></tr>
+        <tr><td><code>O</code> vs <code>AA</code></td><td>X-ray+HNTs 鼠2 vs X-ray+DFP 鼠2</td><td class="num hit-exact">5 / 8</td><td class="num">5 / 8</td><td class="num">—</td><td><code>[0.0, 0.0, 0.0, +1.1, +1.7, 0.0, 0.0, -0.7]</code></td></tr>
+        <tr><td><code>P</code> vs <code>AB</code></td><td>X-ray+HNTs 鼠3 vs X-ray+DFP 鼠3</td><td class="num">2 / 8</td><td class="num">4 / 8</td><td class="num">0.9017</td><td><code>[+0.3, +0.3, 0.0, +0.7, 0.0, -0.5, +0.7, +0.4]</code></td></tr>
+        <tr><td><code>Q</code> vs <code>AC</code></td><td>X-ray+HNTs 鼠4 vs X-ray+DFP 鼠4</td><td class="num hit-exact">4 / 8</td><td class="num hit-tweak">6 / 8</td><td class="num hit-exact">0.9680</td><td><code>[0.0, -0.5, +0.1, 0.0, 0.0, -0.1, +0.8, 0.0]</code></td></tr>
+        <tr><td><code>R</code> vs <code>AD</code></td><td>X-ray+HNTs 鼠5 vs X-ray+DFP 鼠5</td><td class="num">2 / 8</td><td class="num">4 / 8</td><td class="num">0.9158</td><td><code>[-0.4, +0.6, -0.1, -1.2, 0.0, 0.0, -0.2, +0.4]</code></td></tr>
+        <tr><td><strong><code>S</code> vs <code>AE</code></strong></td><td><strong>X-ray+HNTs 鼠6 vs X-ray+DFP 鼠6</strong></td><td class="num hit-exact">6 / 8</td><td class="num hit-exact">7 / 8</td><td class="num hit-exact">0.9790</td><td><code>[0.0, 0.0, 0.0, 0.0, +0.7, 0.0, 0.0, +0.3]</code></td></tr>
+        <tr><td><code>T</code> vs <code>AF</code></td><td>X-ray+VE 鼠1 vs X-ray+CeO2 鼠1</td><td class="num">0 / 8</td><td class="num hit-tweak">6 / 8</td><td class="num">0.9299</td><td><code>[+0.2, -0.1, +0.2, -0.3, -0.6, -0.6, -0.1, +0.3]</code></td></tr>
+        <tr><td><code>U</code> vs <code>AG</code></td><td>X-ray+VE 鼠2 vs X-ray+CeO2 鼠2</td><td class="num">2 / 8</td><td class="num hit-tweak">6 / 8</td><td class="num">0.5993</td><td><code>[-0.2, +0.4, 0.0, +0.2, -2.3, 0.0, -0.2, -0.1]</code></td></tr>
+        <tr><td><code>V</code> vs <code>AH</code></td><td>X-ray+VE 鼠3 vs X-ray+CeO2 鼠3</td><td class="num">3 / 8</td><td class="num hit-exact">7 / 8</td><td class="num hit-exact">0.9415</td><td><code>[+0.1, +0.3, +0.2, 0.0, +0.9, -0.3, 0.0, 0.0]</code></td></tr>
+        <tr><td><code>W</code> vs <code>AI</code></td><td>X-ray+VE 鼠4 vs X-ray+CeO2 鼠4</td><td class="num">1 / 8</td><td class="num">4 / 8</td><td class="num">0.8924</td><td><code>[-0.1, -0.8, +0.2, -0.2, 0.0, -0.6, -0.4, -0.7]</code></td></tr>
+        <tr><td><code>X</code> vs <code>AJ</code></td><td>X-ray+VE 鼠5 vs X-ray+CeO2 鼠5</td><td class="num">3 / 8</td><td class="num">5 / 8</td><td class="num">0.9298</td><td><code>[0.0, +0.4, +0.1, 0.0, -0.4, +0.4, 0.0, -0.3]</code></td></tr>
+        <tr><td><code>Y</code> vs <code>AK</code></td><td>X-ray+VE 鼠6 vs X-ray+CeO2 鼠6</td><td class="num">2 / 8</td><td class="num">4 / 8</td><td class="num">0.9233</td><td><code>[+0.4, +0.1, 0.0, +0.4, -0.6, +0.2, -0.7, 0.0]</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3><span class="badge badge-l1">L1 硬异常</span> <code>C9-XLSX-003</code> ｜ <code>PMC7081346</code>（<em>Nature Communications</em> 2020，何蓉蓉末位通讯 / 李怡芳二作，暨南大学）</h3>
+    <div class="callout-warn">
+      <strong>文献</strong>：<em>Identification and characterization of N9-methyltransferase involved in converting caffeine into non-stimulatory theacrine in tea</em>（DOI: <code>10.1038/s41467-020-15324-7</code>，PMID: <code>32193380</code>，未撤稿无勘误）<br>
+      <strong>位置</strong>：<code>41467_2020_15324_MOESM4_ESM.xlsx :: figure 3b</code>（<code>xl/worksheets/sheet3.xml</code>，无公式）<br>
+      <strong>核验铁证</strong>：<code>Puer</code> 组全部 9 个内参 <code>Ct of GAPDH</code>（<code>F14:F22</code>）逐格 100% 复制自 <code>Kucha</code> 组目的基因 <code>Ct of CkTcS</code>（<code>G5:G13</code>：<code>19.69, 19.71, 19.77, 16.69, 16.41, 16.39, 16.68, 16.73, 16.57</code>），连 <code>Kucha A</code> 被标红剔除的离群值（<code>FFFF0000</code>）均原样粘贴。由 <code>Kucha A/B/C</code> 反算得原始真实基准 <code>Puer 平均 ΔCt = 21.3942</code>（三组均精确至 4 位小数），而代入粘贴后的 <code>F14:F22</code> 计算所得 <code>Puer</code> 相对表达量为 <code>2.134, 0.228, 0.255</code>（9.4 倍离散），与同表公布的 <code>0.9207, 0.9665, 1.1128</code> 存在不可调和数学矛盾。
+    </div>
+  </section>
+
+  <section>
+    <h2>三、新确认 L1 未披露 ICLAC Table 1 细胞系（2 篇）与 L2 勘误聚集（张玉峰组）</h2>
+    <table>
+      <thead><tr><th>编号 / 分级</th><th>论文标识</th><th>课题组</th><th>异常类型与精确证据</th></tr></thead>
+      <tbody>
+        <tr><td><code>C9-ICLAC-001</code><br><span class="badge badge-l1">L1</span></td><td><code>PMC7502081</code> / <code>32951003</code><br><em>Cell Death &amp; Disease</em> (2020)<br><code>10.1038/s41419-020-02961-5</code></td><td>何蓉蓉 / 李怡芳</td><td>原创实验（Fig. S4）将 2 株 ICLAC Table 1 无真品株 HeLa 污染系 <strong>SMMC-7721</strong>（<code>ICLAC-00151</code>）与 <strong>BEL-7402</strong>（<code>ICLAC-00249</code>）作为“不同肝细胞系（different hepatic cell lines）”筛选 RSL3 铁死亡敏感性，零披露。</td></tr>
+        <tr><td><code>C9-ICLAC-002</code><br><span class="badge badge-l1">L1</span></td><td><code>PMC8626954</code> / <code>34838052</code><br><em>J Nanobiotechnology</em> (2021)<br><code>10.1186/s12951-021-01137-3</code></td><td>何蓉蓉</td><td>原创实验（Fig. 1A、Fig. S3A–D）将购自北纳生物的 ICLAC Table 1 HeLa 污染系 <strong>L02 (L-02)</strong>（<code>ICLAC-00575</code>）作为“人正常肝细胞系（human hepatocyte cell line L02）”用于脂肪变性 sEV/CCK-8/LDH 实验，零披露。</td></tr>
+        <tr><td><code>C9-ERRATA-001</code><br><span class="badge badge-l2">L2</span></td><td>16 篇 2018–2026 主文 + 3 篇旧文勘误（共 19 篇）</td><td>张玉峰（武大口腔）</td><td>主文勘误率 <strong>11.27% (16/142)</strong> vs 武大口腔其余课题组 <code>1.06%</code>（<code>OR=11.85, p=7.84×10⁻¹¹</code>）；严格同口径带本院署名通告率 <strong>5.63% (8/142)</strong> vs <code>1.33%</code>（<code>OR=4.44, p=1.12×10⁻³</code>，单 PI 占全院 16.7%）。2024–2026 年集中爆发 14 篇勘误，开放通告（<code>PMC8825593</code>、<code>PMC12439465</code>）明确涉图片/附图更正。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、Ring 3 所属学院/医院基线与诚实清白分母</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>二级学院 / 医院</th><th class="num">RW 唯一撤稿 (历史 / 2018-26)</th><th class="num">PubMed 主文估算 (2018-26)</th><th class="num">PubMed 撤稿 (率)</th><th class="num">PubMed 勘误 (率)</th><th class="num">抽样独立组 (清白率)</th><th class="num">活跃组≥2篇 (清白率)</th><th>结构性对比解读</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>武汉大学口腔医学院</strong></td><td class="num">12 / 3</td><td class="num">3,160</td><td class="num">6 (0.19%)</td><td class="num">48 (1.52%)</td><td class="num">468 (<span class="badge badge-ok">94.87%</span>)</td><td class="num">138 (89.13%)</td><td>全院整体清白度高；张玉峰单一课题组呈现显著勘误爆发（占全院署名勘误通告 16.7%）+ 连续 3 篇 <em>IJOS</em> 引物 L1 错误。</td></tr>
+        <tr><td><strong>苏州大学附属第一医院</strong></td><td class="num hit-tweak">105 / 85</td><td class="num">14,170</td><td class="num hit-tweak">103 (0.73%)</td><td class="num">172 (1.21%)</td><td class="num">926 (<span class="badge badge-ok">88.98%</span>)</td><td class="num">167 (86.23%)</td><td>全院撤稿 105 篇（Paper Mill 35、图像重复 22）；同科室骨科 10 篇（杨惠林 3、徐耀增 2 等），李斌本人 0 撤稿但新发 1 篇 <em>Nat Commun</em> Excel L1 异常。</td></tr>
+        <tr><td><strong>暨南大学药学院</strong></td><td class="num">4 / 4</td><td class="num">4,486</td><td class="num">4 (0.09%)</td><td class="num">78 (1.74%)</td><td class="num">694 (<span class="badge badge-ok">97.26%</span>)</td><td class="num">198 (96.46%)</td><td>全院高度清白（撤稿率 0.09%，97.26% 清白组）；但何蓉蓉/李怡芳组在未撤稿高分论文中暴露 2 篇 <em>Nat Commun</em> Excel L1 + 2 篇 ICLAC L1 隐性风险。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、零假阳性（0% FP）严格剔除记录</h2>
+    <table>
+      <thead><tr><th>剔除类别</th><th>核查案例与排除依据</th><th>裁定</th></tr></thead>
+      <tbody>
+        <tr><td>光谱/热分析/XPS 分峰曲线</td><td><code>PMC13309528</code> FTIR、<code>PMC11926226</code> XPS C1s、<code>PMC10444825</code> XPS/EPR/FTIR/TGA、<code>PMC7479592</code> UV-Vis、<code>PMC6597708</code> 光热曲线</td><td><span class="badge badge-ok">FP 剔除</span></td></tr>
+        <tr><td>单位换算 / 质荷比 / 基因组坐标</td><td><code>PMC6597708</code> mg/dL→nmol (<code>k=5.265</code>)；<code>PMC12053632</code> m/z=MW+1.0073；<code>PMC10627516</code> 峰起止坐标</td><td><span class="badge badge-ok">FP 剔除</span></td></tr>
+        <tr><td>共享对照组 / 热图-柱状图联动</td><td><code>PMC13309528</code> Fig.4/S4 与 Fig.6/S10；<code>PMC10444825</code> Fig 5b/S16；<code>PMID42420525</code> Ext Fig 3b/3i vs 3c–3w；<code>PMC11452175</code> Fig 5G/5I</td><td><span class="badge badge-ok">FP 剔除</span></td></tr>
+        <tr><td>LC-MS/MS 共洗脱异构体导出</td><td><code>PMID42420525</code> Ext Fig 3b/3i（PGH1/15k-PGF1α、PGE3/PGD3、LTB4 异构体、RvE2/RvE4 同质量数共洗脱双行导出）</td><td><span class="badge badge-l2">L3 分析特征</span></td></tr>
+        <tr><td>表头杠杆 / 纵向拼接 / 万行浮点子串 / 单对偶然匹配</td><td><code>PMC11452175</code> 表头杠杆、<code>PMC13869422</code> 纵向拼接与剂量曲线、组学矩阵键盘连号、<code>PMID42420525</code> Ext Fig.10a 单对偶合（1/820）</td><td><span class="badge badge-ok">FP 剔除</span></td></tr>
+        <tr><td>同音异人 / 综述引用 / 病毒宿主株</td><td>剔除苏大胸外科/神经外科同名李斌、暨大 7 篇非本组李怡芳、2 篇综述引用及 ATCC RSV 宿主 HEp-2（<code>PMC11544174</code>）</td><td><span class="badge badge-ok">FP 剔除</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>Cluster-Expansion Specialist Team C9 ｜ 数据存档：R2 <code>/home/auditor/10T3/paper_audit/cluster_C9_primer_seeds/</code> 与本地 <code>reports/cluster_C9_primer_seeds/</code></footer>
+</div>
+</body>
+</html>

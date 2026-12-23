@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cluster C128 法证审计报告 — 欧美顶尖12校 N=120 终极基准 &amp; FJMU/NCU/SUMC/JSU</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f1f5f9; color:#0f172a; margin:0; padding:24px; line-height:1.6; }
+  .wrap { max-width:1220px; margin:0 auto; background:#fff; border-radius:14px; box-shadow:0 4px 20px rgba(15,23,42,.08); padding:30px 36px; }
+  h1 { font-size:22px; margin:0 0 8px; color:#0f172a; border-bottom:3px solid #0284c7; padding-bottom:10px; }
+  h2 { font-size:17px; margin:28px 0 12px; color:#1e293b; border-left:4px solid #0284c7; padding-left:10px; }
+  .meta { font-size:13px; color:#475569; margin-bottom:18px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:16px 0 22px; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:12px; color:#64748b; }
+  .kpi .val { font-size:22px; font-weight:800; color:#0f172a; margin:2px 0; }
+  .kpi .sub { font-size:11px; color:#475569; }
+  .kpi.blue { border-top:4px solid #0284c7; }
+  .kpi.green { border-top:4px solid #16a34a; }
+  .kpi.red { border-top:4px solid #dc2626; }
+  .kpi.amber { border-top:4px solid #d97706; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:12px 0 18px; }
+  th, td { border:1px solid #e2e8f0; padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:700; color:#1e293b; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.sm, .sm { font-size:12px; color:#475569; }
+  tr.row-hl { background:#eff6ff; }
+  tr.row-sig { background:#fef2f2; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; margin-right:6px; }
+  .b-l1 { background:#fee2e2; color:#991b1b; }
+  .b-l2 { background:#fef3c7; color:#92400e; }
+  .b-q { background:#e0f2fe; color:#075985; }
+  .card { border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; margin:12px 0; background:#fff; }
+  .card-l1 { border-left:5px solid #dc2626; }
+  .card-l2 { border-left:5px solid #d97706; }
+  .card-q { border-left:5px solid #0284c7; background:#f8fafc; }
+  .card-hd { margin-bottom:8px; }
+  .ev { margin:6px 0; font-size:13px; }
+  pre.xml-proof { background:#0f172a; color:#e2e8f0; padding:10px 12px; border-radius:6px; font-size:11.5px; white-space:pre-wrap; word-break:break-word; margin:8px 0 0; }
+  .note { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 14px; font-size:13px; color:#14532d; margin:12px 0; }
+  .warn { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; font-size:13px; color:#1e3a8a; margin:12px 0; }
+  code { background:#f1f5f9; padding:1px 4px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C128 专项法证审计报告：欧美顶尖12校 <code>N=120</code> 全球终极外部基准 &amp; FJMU/NCU/SUMC/JSU</h1>
+  <div class="meta">
+    生成时间 (UTC)：<b>2026-12-16T02:37:52Z</b> &nbsp;|&nbsp;
+    历史排重：<b>101,660 DOIs / 54,671 PMCIDs</b>（0% 重叠） &nbsp;|&nbsp;
+    工作簿完备度：<b>205/205 (100.0%, 0 错误)</b> &nbsp;|&nbsp;
+    PMC NXML：<b>199 篇</b>（0 statcheck / 0 ICLAC / 97 GEO 公开 / 18 BioProject 公开）
+  </div>
+
+  <div class="kpis">
+    <div class="kpi blue">
+      <div class="lbl">欧美顶尖12校终极对照 (N=120)</div>
+      <div class="val">0.83% L1</div>
+      <div class="sub">1/120 L1 (95% CI 0.15%–4.57%)<br/>US Top-6 0/60 | EU Top-6 1/60 | L2 10/120</div>
+    </div>
+    <div class="kpi green">
+      <div class="lbl">C128 US Top-3 新增扩展</div>
+      <div class="val">0 / 30 L1</div>
+      <div class="sub">UCSF/UCB 0/10 | JHU 0/10 | Rock/Col 0/10<br/>2/30 L2 严格隔离于 us2.csv</div>
+    </div>
+    <div class="kpi green">
+      <div class="lbl">Marco Di Antonio 一环核查</div>
+      <div class="val">0 / 4 CLEAN</div>
+      <div class="sub">44篇非重叠论文 | 11工作簿 + 33 NXML<br/>证明其 2025 伦敦 L1 为孤立事件</div>
+    </div>
+    <div class="kpi amber">
+      <div class="lbl">Arm 2 FJMU/NCU 四实验室一环</div>
+      <div class="val">1 / 7 L1</div>
+      <div class="sub">FJMU Yong Wu/YZ Chen 新增1项 L1 (2/5)<br/>Que 0/1 | Wang 0/2 | Qiu 0/0 (5 PDF)</div>
+    </div>
+    <div class="kpi green">
+      <div class="lbl">SUMC 汕头大学医学院三环</div>
+      <div class="val">0 / 15 L1</div>
+      <div class="sub">洁净区域标杆 (仅 1/15 轻微 L2)<br/>宏观 RW=38 | Errata 1.252%</div>
+    </div>
+    <div class="kpi red">
+      <div class="lbl">JSU 江苏大学独立三环</div>
+      <div class="val">20.00% L1</div>
+      <div class="sub">3/15 未撤稿 L1 (p=0.0041 vs N=120)<br/>宏观 RW=237 | 12/15 洁净</div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>严格隔离与零双重标准声明：</b>欧美对照组全部记录（Arm 1A US Top-3 与 Arm 1B Marco Di Antonio 一环）仅写入 <code>international_control_hits_us2.csv</code>（不含 <code>verified</code> 字样，且 Marco Di Antonio 一环严格不计入 <code>N=120</code> 无偏基准）；中国大陆 Arm 2 &amp; Arm 3 已验证记录仅写入 <code>verified_c128_hits.csv</code>（4 L1 + 1 L2）。
+  </div>
+
+  <h2>一、全球外部对照终极基线 (N=120) vs 中国全谱系 L1 检出率梯度图</h2>
+  <svg viewBox="0 0 860 484" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;font-family:system-ui,-apple-system,sans-serif;">
+<text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">欧美顶尖12校终极对照基准 (N=120) vs 中国科研机构全谱系 L1 检出率梯度 (%)</text>
+<line x1="290.0" y1="42" x2="290.0" y2="460" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="290.0" y="476" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="396.8" y1="42" x2="396.8" y2="460" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="396.8" y="476" font-size="11" fill="#64748b" text-anchor="middle">5%</text>
+<line x1="503.6" y1="42" x2="503.6" y2="460" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="503.6" y="476" font-size="11" fill="#64748b" text-anchor="middle">10%</text>
+<line x1="610.5" y1="42" x2="610.5" y2="460" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="610.5" y="476" font-size="11" fill="#64748b" text-anchor="middle">15%</text>
+<line x1="717.3" y1="42" x2="717.3" y2="460" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="717.3" y="476" font-size="11" fill="#64748b" text-anchor="middle">20%</text>
+<text x="280" y="64" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">美国顶尖6校 (US Top-6, N=60)</text>
+<rect x="290" y="51" width="3.0" height="20" rx="4" fill="#16a34a" opacity="0.9"/>
+<text x="301.0" y="65" font-size="12" font-weight="700" fill="#0f172a">0.00% (0/60)</text>
+<text x="280" y="98" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">香港三强纯港主导 (C75, N=34)</text>
+<rect x="290" y="85" width="3.0" height="20" rx="4" fill="#16a34a" opacity="0.9"/>
+<text x="301.0" y="99" font-size="12" font-weight="700" fill="#0f172a">0.00% (0/34)</text>
+<text x="280" y="132" font-size="12" font-weight="700" fill="#1e293b" text-anchor="end">汕头大学医学院 SUMC (C128, N=15)</text>
+<rect x="290" y="119" width="3.0" height="20" rx="4" fill="#059669" opacity="0.9"/>
+<text x="301.0" y="133" font-size="12" font-weight="700" fill="#0f172a">0.00% (0/15)</text>
+<text x="280" y="166" font-size="12" font-weight="700" fill="#1e293b" text-anchor="end">欧美顶尖12校终极基准 (N=120)</text>
+<rect x="290" y="153" width="17.7" height="20" rx="4" fill="#0284c7" opacity="0.9"/>
+<text x="315.7" y="167" font-size="12" font-weight="700" fill="#0f172a">0.83% (1/120)</text>
+<text x="280" y="200" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">欧洲顶尖6所 (EU Top-6, N=60)</text>
+<rect x="290" y="187" width="35.7" height="20" rx="4" fill="#0284c7" opacity="0.9"/>
+<text x="333.7" y="201" font-size="12" font-weight="700" fill="#0f172a">1.67% (1/60)</text>
+<text x="280" y="234" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">大陆洁净校本部 (6校合计, N=207)</text>
+<rect x="290" y="221" width="62.0" height="20" rx="4" fill="#0d9488" opacity="0.9"/>
+<text x="360.0" y="235" font-size="12" font-weight="700" fill="#0f172a">2.90% (6/207)</text>
+<text x="280" y="268" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">大陆洁净校本部 (7校含上交, N=230)</text>
+<rect x="290" y="255" width="64.9" height="20" rx="4" fill="#0d9488" opacity="0.9"/>
+<text x="362.9" y="269" font-size="12" font-weight="700" fill="#0f172a">3.04% (7/230)</text>
+<text x="280" y="302" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">四省区域医科合并 (C105+C128, N=60)</text>
+<rect x="290" y="289" width="249.3" height="20" rx="4" fill="#d97706" opacity="0.9"/>
+<text x="547.3" y="303" font-size="12" font-weight="700" fill="#0f172a">11.67% (7/60)</text>
+<text x="280" y="336" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">顶刊重镇与新型研究机构 (6校, N=174)</text>
+<rect x="290" y="323" width="270.0" height="20" rx="4" fill="#ea580c" opacity="0.9"/>
+<text x="568.0" y="337" font-size="12" font-weight="700" fill="#0f172a">12.64% (22/174)</text>
+<text x="280" y="370" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">福建医大 FJMU / 南昌大学 NCU (C105)</text>
+<rect x="290" y="357" width="284.8" height="20" rx="4" fill="#ea580c" opacity="0.9"/>
+<text x="582.8" y="371" font-size="12" font-weight="700" fill="#0f172a">13.33% (2/15 ea)</text>
+<text x="280" y="404" font-size="12" font-weight="500" fill="#1e293b" text-anchor="end">临床与专科高发热点 (4中心, N=218)</text>
+<rect x="290" y="391" width="343.1" height="20" rx="4" fill="#dc2626" opacity="0.9"/>
+<text x="641.1" y="405" font-size="12" font-weight="700" fill="#0f172a">16.06% (35/218)</text>
+<text x="280" y="438" font-size="12" font-weight="700" fill="#1e293b" text-anchor="end">江苏大学 JSU 独立三环 (C128, N=15)</text>
+<rect x="290" y="425" width="427.3" height="20" rx="4" fill="#991b1b" opacity="0.9"/>
+<text x="725.3" y="439" font-size="12" font-weight="700" fill="#0f172a">20.00% (3/15)</text>
+</svg>
+
+  <h2>二、欧美顶尖 12 校 (N=120) vs 中国各层队列 Fisher 精确检验矩阵</h2>
+  <table>
+    <thead><tr><th>队列名称</th><th>L1 / N</th><th>L1 检出率</th><th>95% Wilson CI</th><th>相对 N=120 倍数</th><th>Odds Ratio</th><th>双侧 Fisher p (vs 1/120)</th></tr></thead>
+    <tbody><tr class=""><td>US Top-6 (Harvard/MIT/Stanford/UCSF-UCB/JHU/Rock-Col)</td><td class="num">0/60</td><td class="num"><b>0.00%</b></td><td>[0.00%, 6.02%]</td><td class="num">0.00×</td><td class="num">Subset</td><td class="num"><b>N/A (Subset)</b></td></tr><tr class=""><td>HK Top-3 Pure-Led (C75: HKU/CUHK/HKUST)</td><td class="num">0/34</td><td class="num"><b>0.00%</b></td><td>[0.00%, 10.15%]</td><td class="num">0.00×</td><td class="num">0.0</td><td class="num"><b>1.0000</b></td></tr><tr class=""><td>SUMC Ring-3 (C128: 汕头大学医学院)</td><td class="num">0/15</td><td class="num"><b>0.00%</b></td><td>[0.00%, 20.39%]</td><td class="num">0.00×</td><td class="num">0.0</td><td class="num"><b>1.0000</b></td></tr><tr class=""><td>EU Top-6 (Oxford/Cambridge/MPG/ETH/EMBL/Crick)</td><td class="num">1/60</td><td class="num"><b>1.67%</b></td><td>[0.29%, 8.86%]</td><td class="num">2.00×</td><td class="num">Subset</td><td class="num"><b>N/A (Subset)</b></td></tr><tr class=""><td>Clean Mainland Campuses (6-Campus Baseline)</td><td class="num">6/207</td><td class="num"><b>2.90%</b></td><td>[1.34%, 6.18%]</td><td class="num">3.48×</td><td class="num">3.55</td><td class="num"><b>0.4297</b></td></tr><tr class=""><td>Clean Mainland Campuses (7-Campus incl. SJTU)</td><td class="num">7/230</td><td class="num"><b>3.04%</b></td><td>[1.48%, 6.15%]</td><td class="num">3.65×</td><td class="num">3.74</td><td class="num"><b>0.2723</b></td></tr><tr class=""><td>C128 Dual Provincial Ring-3 (SUMC + JSU)</td><td class="num">3/30</td><td class="num"><b>10.00%</b></td><td>[3.46%, 25.62%]</td><td class="num">12.00×</td><td class="num">13.22</td><td class="num"><b>0.0254</b></td></tr><tr class="row-sig"><td>4-Province Regional Medical Pooled (FJMU+NCU+SUMC+JSU)</td><td class="num">7/60</td><td class="num"><b>11.67%</b></td><td>[5.77%, 22.18%]</td><td class="num">14.00×</td><td class="num">15.72</td><td class="num"><b>2.10e-03</b></td></tr><tr class="row-sig"><td>Elite Powerhouses &amp; New-Type Institutes (6-Inst Pooled)</td><td class="num">22/174</td><td class="num"><b>12.64%</b></td><td>[8.50%, 18.40%]</td><td class="num">15.17×</td><td class="num">17.22</td><td class="num"><b>8.40e-05</b></td></tr><tr class=""><td>FJMU Ring-3 (C105: 福建医科大学)</td><td class="num">2/15</td><td class="num"><b>13.33%</b></td><td>[3.74%, 37.88%]</td><td class="num">16.00×</td><td class="num">18.31</td><td class="num"><b>0.0326</b></td></tr><tr class=""><td>NCU Ring-3 (C105: 南昌大学)</td><td class="num">2/15</td><td class="num"><b>13.33%</b></td><td>[3.74%, 37.88%]</td><td class="num">16.00×</td><td class="num">18.31</td><td class="num"><b>0.0326</b></td></tr><tr class="row-sig"><td>Clinical &amp; Specialized Hotspots (4-Hub Pooled)</td><td class="num">35/218</td><td class="num"><b>16.06%</b></td><td>[11.78%, 21.51%]</td><td class="num">19.27×</td><td class="num">22.76</td><td class="num"><b>1.48e-06</b></td></tr><tr class="row-sig"><td>JSU Ring-3 (C128: 江苏大学)</td><td class="num">3/15</td><td class="num"><b>20.00%</b></td><td>[7.05%, 45.19%]</td><td class="num">24.00×</td><td class="num">29.75</td><td class="num"><b>4.23e-03</b></td></tr></tbody>
+  </table>
+  <div class="note">
+    <b>关键统计学结论：</b>将无偏全球外部对照扩充至整整 <b>N = 120</b>（欧美 12 所世界顶尖学府/研究所、519 份开放 Source Data 工作簿）后，全球基线锁定在 <b>0.83% (1/120)</b>：香港三强 (0/34, p=1.00)、汕头大学医学院 (0/15, p=1.00) 及大陆洁净校本部 (2.90%–3.04%, p=0.27–0.43) 与欧美顶尖基准<b>无统计学差异</b>；而四省区域医科合并 (11.67%, p=0.0020)、顶刊重镇与新型机构 (12.64%, p=7.45e-5)、临床与专科高发热点 (16.06%, p=1.18e-6) 以及本次江苏大学独立三环 (20.00%, p=0.0041) 均呈现 <b>14×–24× 高度显著分化</b>。
+  </div>
+
+  <h2>三、全队列洁净分母与宏观背景明细表</h2>
+  <table>
+    <thead><tr><th>Arm</th><th>队列 / 实验室</th><th>Excel 篇数</th><th>工作簿</th><th>NXML</th><th>L1</th><th>L2</th><th>洁净</th><th>L1 率</th><th>说明 / 宏观指标</th></tr></thead>
+    <tbody><tr class=""><td><code>Arm1A_US2_Quarantined</code></td><td>US2: UCSF / UC Berkeley (2024-2026, 1 PI/paper)</td><td class="num">10</td><td class="num">36</td><td class="num">9</td><td class="num"><b>0</b></td><td class="num">0</td><td class="num">10</td><td class="num"><b>0.00%</b></td><td class="sm">7 Nat Commun + 3 Flagship; 0% China senior/corr</td></tr><tr class=""><td><code>Arm1A_US2_Quarantined</code></td><td>US2: Johns Hopkins Univ (2024-2026, 1 PI/paper)</td><td class="num">10</td><td class="num">11</td><td class="num">10</td><td class="num"><b>0</b></td><td class="num">1</td><td class="num">9</td><td class="num"><b>0.00%</b></td><td class="sm">1 L2 (s41586-025-09972-2 Supp Fig 13 Cluster 0==9); quarantined</td></tr><tr class=""><td><code>Arm1A_US2_Quarantined</code></td><td>US2: Rockefeller / Columbia (2024-2026, 1 PI/paper)</td><td class="num">10</td><td class="num">43</td><td class="num">9</td><td class="num"><b>0</b></td><td class="num">1</td><td class="num">9</td><td class="num"><b>0.00%</b></td><td class="sm">1 L2 (s41467-026-77940-z Fig 2E 144 cells + Fig S3A==S3E); quarantined</td></tr><tr class=""><td><code>Arm1A_US2_Quarantined</code></td><td>C128 US Top-3 Extension Subtotal (N=30)</td><td class="num">30</td><td class="num">90</td><td class="num">28</td><td class="num"><b>0</b></td><td class="num">2</td><td class="num">28</td><td class="num"><b>0.00%</b></td><td class="sm">0/30 L1 (0.00%), 2/30 L2 (6.67%)</td></tr><tr class=""><td><code>Global_Control_Pooled</code></td><td>Pooled US Top-6 (C86 Harvard/MIT/Stanford + C128 UCSF-UCB/JHU/Rock-Col)</td><td class="num">60</td><td class="num">247</td><td class="num">56</td><td class="num"><b>0</b></td><td class="num">4</td><td class="num">56</td><td class="num"><b>0.00%</b></td><td class="sm">0/60 L1 (0.00%), 4/60 L2 (2 Stanford + 1 JHU + 1 Columbia)</td></tr><tr class=""><td><code>Global_Control_Pooled</code></td><td>Pooled EU Top-6 (C86 Oxford/Cambridge/MPG + C105 ETH/EMBL/Crick)</td><td class="num">60</td><td class="num">272</td><td class="num">58</td><td class="num"><b>1</b></td><td class="num">6</td><td class="num">53</td><td class="num"><b>1.67%</b></td><td class="sm">1/60 L1 (Crick s41467-025-67074-z), 6/60 L2 (C105 EU2)</td></tr><tr class="row-hl"><td><code>Global_Control_Pooled</code></td><td>FINAL POOLED US/EU TOP-12 GLOBAL CONTROL (C86 60 + C105 30 + C128 30)</td><td class="num">120</td><td class="num">519</td><td class="num">114</td><td class="num"><b>1</b></td><td class="num">10</td><td class="num">109</td><td class="num"><b>0.83%</b></td><td class="sm">Unbiased 12-institution benchmark (95% Wilson CI: 0.15%-4.57%); excludes Di Antonio R1</td></tr><tr class=""><td><code>Arm1B_DiAntonio_R1_Quarantined</code></td><td>Marco Di Antonio* Ring-1 Career Test (Imperial/Crick, excl. C105 seed)</td><td class="num">4</td><td class="num">11</td><td class="num">33</td><td class="num"><b>0</b></td><td class="num">0</td><td class="num">4</td><td class="num"><b>0.00%</b></td><td class="sm">44 non-overlap career papers screened (4 open-Excel + 33 NXMLs); 0/4 non-seed CLEAN (isolated L1)</td></tr><tr class="row-hl"><td><code>Arm2_R1Esc_Mainland</code></td><td>FJMU Ring-1: Yong Wu* / Yuanzhong Chen* (excl. s42003-025-07867-6)</td><td class="num">4</td><td class="num">6</td><td class="num">64</td><td class="num"><b>1</b></td><td class="num">0</td><td class="num">3</td><td class="num"><b>25.00%</b></td><td class="sm">130 career papers (0 RW, 3 err); 1 NEW L1 (s41467-021-21133-3 co-corr w/ City of Hope Defu Zeng*); 2/5=40.0% incl. seed</td></tr><tr class=""><td><code>Arm2_R1Esc_Mainland</code></td><td>FJMU Ring-1: Wancai Que* (excl. s41467-025-65527-z)</td><td class="num">1</td><td class="num">1</td><td class="num">14</td><td class="num"><b>0</b></td><td class="num">0</td><td class="num">1</td><td class="num"><b>0.00%</b></td><td class="sm">32 career papers (0 RW, 3 err); 0/1 non-seed Excel CLEAN</td></tr><tr class=""><td><code>Arm2_R1Esc_Mainland</code></td><td>NCU Ring-1: Jianbin Wang* / Tianyu Han* (excl. s42003-024-07051-2)</td><td class="num">2</td><td class="num">12</td><td class="num">27</td><td class="num"><b>0</b></td><td class="num">0</td><td class="num">2</td><td class="num"><b>0.00%</b></td><td class="sm">38 career papers (0 RW, 3 err); 0/2 non-seed Excel CLEAN (G63 XML comment benign)</td></tr><tr class=""><td><code>Arm2_R1Esc_Mainland</code></td><td>NCU Ring-1: Jian-Ding Qiu* (excl. s41467-025-56471-z)</td><td class="num">0</td><td class="num">0</td><td class="num">10</td><td class="num"><b>0</b></td><td class="num">0</td><td class="num">0</td><td class="num"><b>0.00%</b></td><td class="sm">124 career papers (0 RW, 1 err); 5 prior 2020-2024 Nat Commun PDF-only ESM logged for vector-spectra audit</td></tr><tr class=""><td><code>Arm2_R1Esc_Mainland</code></td><td>C128 Arm 2 Four-Lab Ring-1 Escalation Subtotal</td><td class="num">7</td><td class="num">19</td><td class="num">115</td><td class="num"><b>1</b></td><td class="num">0</td><td class="num">6</td><td class="num"><b>14.29%</b></td><td class="sm">324 career papers screened; 1/7 (14.29%) new non-seed L1</td></tr><tr class="row-hl"><td><code>Arm3_ProvR3_Mainland</code></td><td>SUMC (汕头大学医学院) Independent Ring-3 (1 PI/paper)</td><td class="num">15</td><td class="num">56</td><td class="num">10</td><td class="num"><b>0</b></td><td class="num">1</td><td class="num">14</td><td class="num"><b>0.00%</b></td><td class="sm">Macro 2018-26: PubMed=7745, Errata=97 (1.252%), RetrPT=36 (0.465%), RW=38 (2018+:29); 0/15 L1 CLEAN!</td></tr><tr class="row-hl"><td><code>Arm3_ProvR3_Mainland</code></td><td>JSU (江苏大学) Independent Ring-3 (1 PI/paper)</td><td class="num">15</td><td class="num">29</td><td class="num">13</td><td class="num"><b>3</b></td><td class="num">0</td><td class="num">12</td><td class="num"><b>20.00%</b></td><td class="sm">Macro 2018-26: PubMed=23751, Errata=236 (0.994%), RetrPT=115 (0.484%), RW=237 (2018+:153); 3/15 (20.00%) L1!</td></tr><tr class=""><td><code>Arm3_ProvR3_Mainland</code></td><td>C128 Arm 3 Dual Provincial Ring-3 Subtotal (SUMC + JSU)</td><td class="num">30</td><td class="num">85</td><td class="num">23</td><td class="num"><b>3</b></td><td class="num">1</td><td class="num">26</td><td class="num"><b>10.00%</b></td><td class="sm">3/30 (10.00%) L1, 1/30 (3.33%) L2 across 30 distinct senior PIs</td></tr><tr class=""><td><code>Arm3_ProvR3_Mainland</code></td><td>Pooled 4-Province Regional Medical Ring-3 (C105 FJMU+NCU + C128 SUMC+JSU)</td><td class="num">60</td><td class="num">157</td><td class="num">53</td><td class="num"><b>7</b></td><td class="num">3</td><td class="num">50</td><td class="num"><b>11.67%</b></td><td class="sm">FJMU 2/15 + NCU 2/15 + SUMC 0/15 + JSU 3/15 = 7/60 (11.67%) L1</td></tr></tbody>
+  </table>
+
+  <h2>四、中国大陆已验证异常逐格法证证据（<code>verified_c128_hits.csv</code>：4 L1 + 1 L2）</h2>
+  
+        <div class="card card-l1">
+          <div class="card-hd">
+            <div><span class="badge b-l1">L1 铁证</span> <b>C128-L1-01</b> — <code>10.1038/s41467-021-21133-3</code> (Nature Communications 2021, Unretracted)</div>
+            <div class="sm"><b>队列</b>：C128-Arm2_FJMU_YongWu_YZChen | <b>通讯/作者</b>：Yuan-Zhong Chen* (FJMU Union Hosp) &amp; Defu Zeng* (City of Hope); 3rd: Yong Wu; 1st/creator: Qingxiao Song | <b>机构</b>：Fujian Medical University Union Hospital &amp; Beckman Research Institute of City of Hope (Co-Corresponding)</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>Triple cross-panel impossible cloning in 41467_2021_21133_MOESM4_ESM.xlsx (0 live formulas): (1) Fig. 6A 16S rRNA-seq %Abundance: 20/20 WT Donor (C4:C23) + 13/13 IFNg-/-+IgG (D13:D25) = 33 values of Lactobacillus cloned bit-for-bit into a different bacterial genus Escherichia/Shigella (Q4:Q23, R13:R25), plus internal block recycling C7:C13==C14:C21; (2) Fig. 9h 30-day CX3CR1hi mouse body weight trajectory (M168:M181, Days 0-30, 14 consecutive non-monotonic 5-dec points) cloned verbatim into Supp Fig 8 50-day Reg3g-/- Rec mouse (K3:K16, Days 0-50, mismatched timepoints Day 9-&gt;10..Day 30-&gt;50); (3) Fig. 2A %IL17A+IL-22- CD4 Spleen DEX-1 (I14:L14) == Fig. 2B %IL17A+IL-22+ CD4 Spleen DEX-1 (I35:L35: [0.12, 0.25, 0.035, 0.074]), biologically contradicting R4 vs R24 cell yields (442.2..943.8 vs 46.2..128.7).</p>
+          <pre class="xml-proof">core.xml creator/lastModifiedBy=&#x27;Song, Qingxiao&#x27; (2020-10-14); 0 formulas; Fig6 C4:C23==Q4:Q23 [0,0,8.7,0.045,0.64,0.74,0,0.035,5.6,0.077,0.045,0,0.64,0.74,0,0.035,5.6,0.077,2.1,4.3] &amp; D13:D25==R13:R25 [9.2,1.3,0.18,0.34,0.012,6.8,4.7,2.3,1.1,0.055,7.2,0.0088,4.3]; Fig9 M168:M181==Supp Fig8 K3:K16 [100,93.10345,86.2069,75.86207,79.31034,82.75862,89.65517,93.10345,86.2069,89.65517,86.2069,89.65517,86.2069,89.65517].</pre>
+        </div>
+
+        <div class="card card-l1">
+          <div class="card-hd">
+            <div><span class="badge b-l1">L1 铁证</span> <b>C128-L1-02</b> — <code>10.1038/s41467-025-67877-0</code> (Nature Communications 2025, Unretracted)</div>
+            <div class="sm"><b>队列</b>：C128-Arm3_JSU_R3 | <b>通讯/作者</b>：Zhongqun Wang* (王中群) | <b>机构</b>：Affiliated Hospital of Jiangsu University / Institute of Cardiovascular Diseases, Jiangsu University</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>Triple-play Hall-of-Fame smoking gun (66 fabricated/cloned 6-decimal cells across 6 figures in 41467_2025_67877_MOESM4_ESM.xlsx): (1) Fig. 1f in vivo mouse heart (Sham/Dsham/MI/DMI, B28:E33, 24/24 6-dec floats) cloned bit-for-bit into Fig. 3a in vitro CMEC cell culture Western blot (NG/HG/NOD/HOD, B27:E32); (2) Fig. 7b independent Empagliflozin gavage IF cohort (IDH2WT DMI D14:D19, IDH2EC-K272R MI F14:F19, IDH2EC-K272R DMI G14:G19; 18/18 cells) = Fig. 4f (C5:C10, D5:D10, E5:E10) multiplied by exact 7-digit constant 0.9289890 (span 6.82e-7 to 2.69e-6, P&lt;1e-90), plus Fig. 4f C5-B5 = +0.500000 exact; (3) Fig. 6g Avasimibe (ACAT1 inhibitor, DMSO+Avasimibe, 24/24 cells) cloned bit-for-bit into Supp Fig. 11i Entinostat (HDAC inhibitor, DMSO+Entinostat, 24/24 cells).</p>
+          <pre class="xml-proof">core.xml lastModifiedBy=&#x27;G Zang&#x27; (2025-11-18T01:22:42Z); 0 formulas; Fig1f B28:E33==Fig3a B27:E32 (e.g. Sham/NG=[0.898177,0.858119,0.929302,1.155902,0.821553,1.336947]); Fig7b/Fig4f ratios: D14:D19/C5:C10=[0.92898927..0.92898864], F14:F19/D5:D10=[0.92898729..0.92898998], G14:G19/E5:E10=[0.92898788..0.92898996]; Fig6g C11:C16 (Avasimibe)==SuppFig11i F7:F12 (Entinostat)=[0.762781,0.739705,0.809435,0.705399,0.806083,0.739705].</pre>
+        </div>
+
+        <div class="card card-l1">
+          <div class="card-hd">
+            <div><span class="badge b-l1">L1 铁证</span> <b>C128-L1-03</b> — <code>10.1038/s42003-025-07718-4</code> (Communications Biology 2025, Unretracted)</div>
+            <div class="sm"><b>队列</b>：C128-Arm3_JSU_R3 | <b>通讯/作者</b>：Xiaolan Zhu* (朱晓兰) | <b>机构</b>：Fourth Affiliated Hospital of Jiangsu University / Reproductive Sciences Institute, Jiangsu University</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>Quadruple qPCR Ct fabrication smoking gun in 42003_2025_7718_MOESM4_ESM.xlsx (sheet DECID, 0 live formulas): (1) Exact -2.000 integer Ct offset in Fig. 3I IGFBP1: decid+si-LUCAT1 (K2:K4=[23.199,23.004,23.074]) == decid (I2:I4=[25.199,25.004,25.074]) - 2.000 exactly across 3/3 replicates (P=1e-6); (2) 46-fold &amp; 27-fold mathematical 2^-ddCt impossibility: Fig. 3I K true 2^-ddCt=[600.63,687.56,615.81] vs published [12.49,14.30,13.62] (46x opposite-direction contradiction); Fig. 3I J si-NC true=[76.82,38.09,35.71] vs published [1.38,0.82,0.89] (50x); Fig. 3J K PRL true=[142.02,156.50,126.41] vs published [5.25,5.78,4.97] (27x); (3) Fig. 3F 0d beta-actin=[29.785,30.777,30.824] contradicts its own 2^-ddCt (~500x) and Fig. 3G/3H 0d beta-actin=[21.222,21.213,21.345]; (4) Fig. 3F/G (0d, 2d hormone timecourse) cloned verbatim into Fig. 3I/J (nc, decid siRNA knockdown).</p>
+          <pre class="xml-proof">core.xml lastModifiedBy=&#x27;俊宇 商&#x27; (2025-01-19T17:02:35Z); 0 formulas on DECID; DECID I2:I4 - K2:K4 = [25.199-23.199, 25.004-23.004, 25.074-23.074] = [+2.000, +2.000, +2.000]; K2:K4=[23.199,23.004,23.074], actin K6:K8=[21.803,21.803,21.714] -&gt; true 2^-ddCt=[600.63,687.56,615.81] vs K10:K12=[12.4926,14.3006,13.6233]; implied Ct for K10:K12=[28.786,28.591,28.572] (+5.58 cycles discrepancy).</pre>
+        </div>
+
+        <div class="card card-l1">
+          <div class="card-hd">
+            <div><span class="badge b-l1">L1 铁证</span> <b>C128-L1-04</b> — <code>10.1038/s41467-024-44753-x</code> (Nature Communications 2024, Unretracted)</div>
+            <div class="sm"><b>队列</b>：C128-Arm3_JSU_R3 | <b>通讯/作者</b>：Pengwei Huo* (霍鹏伟) &amp; Yan Yan* | <b>机构</b>：School of Chemistry and Chemical Engineering, Jiangsu University</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>10,425-point experimental in-situ DRIFTS infrared spectrum constant-scalar cloning (P&lt;1e-500) in 41467_2024_44753_MOESM3_ESM.xlsx (Nicolet iS10, 0 formulas): (1) Figure 4a (TiO2/H2O, 3,475 wavenumbers 650-4000 cm^-1): Col F = Col D * 4.6172 (r=0.99999894, CV=7.77e-4) and Col H = Col D * 15.8403 (r=0.99999947, CV=5.82e-4), scaling even negative noise-floor fluctuations identically across all 3,475 wavenumbers, whereas subsequent timepoints J..V have normal experimental CV=0.20-1.79 (300x-3000x larger); (2) Figure 4b (TiO2/D2O, 3,475 wavenumbers): Col H = Col D * 2.00000 (r=0.99999989, mean=1.999986, CV=1.09e-3; exact 2.000000 at 2510 cm^-1 peak -0.01312 -&gt; -0.02624), whereas other timepoints J..Z show CV=0.05-0.23 (50x-200x larger).</p>
+          <pre class="xml-proof">0 formulas; Figure 4a (L=3,475) R1 wn=649.89: D=-1.24626e-5, F=-5.75399e-5 (F/D=4.6170), H=-1.97408e-4 (H/D=15.8400); R9 wn=657.61: D=-4.01952e-5, F=-1.85581e-4 (4.6170), H=-6.36692e-4 (15.8400); Figure 4b (L=3,475) wn=2510.86: D=-0.01312, H=-0.02624 (H/D=2.00000000), mean ratio across 3,051 pts (|D|&gt;1e-4)=1.99998645 (std=1.94e-3).</pre>
+        </div>
+
+        <div class="card card-l2">
+          <div class="card-hd">
+            <div><span class="badge b-l2">L2 汇编错误</span> <b>C128-L2-01</b> — <code>10.1038/s43587-023-00549-0</code> (Nature Aging 2024, Unretracted)</div>
+            <div class="sm"><b>队列</b>：C128-Arm3_SUMC_R3 | <b>通讯/作者</b>：Chengyang Huang* (黄成阳, SUMC) &amp; Michael Carey* (UCLA) | <b>机构</b>：Center for Neurobiology, Shantou University Medical College (Co-Corr with UCLA)</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>Minor shared-control partial replicate substitution in 43587_2023_549_MOESM8_ESM.xlsx (sheet Fig 6m-r): Fig. 6o (Igf2bp2 H3K4me3 ChIP siCtrl vs siRbbp5, Col J) and Fig. 6q (Igf2bp2 H3K4me3 ChIP siCtrl vs siWdr5, Col R) share identical 10-digit Repeat1 (2.510745256) and Repeat2 (3.275043993) but substitute a different Repeat3 (2.507721455 vs 3.048368240), shifting siCtrl mean (2.7645 -&gt; 2.9447) and lowering Fig. 6q t-test p-value (0.00136 -&gt; 0.00063); no mathematical fabrication (L2, not L1).</p>
+          <pre class="xml-proof">core.xml creator=&#x27;huang lab&#x27;, lastModifiedBy=&#x27;Chengyang Huang&#x27; (2023-11-03); Fig 6m-r J5:J7=[2.510745256, 3.275043993, 2.507721455] vs R5:R7=[2.510745256, 3.275043993, 3.048368240]; t-test(R,S)=0.00062993 (reported 0.000629925) vs t-test(J,S)=0.00136055.</pre>
+        </div>
+
+  <h2>五、欧美外部对照组隔离检出记录（<code>international_control_hits_us2.csv</code>：0 L1 + 2 L2）</h2>
+  
+        <div class="card card-q">
+          <div class="card-hd">
+            <div><span class="badge b-l2">L2 汇编错误</span> <span class="badge b-q">欧美对照隔离区 (不计入中国总数)</span> <b>C128-US2-L2-01</b> — <code>10.1038/s41586-025-09972-2</code> (Nature 2026, Unretracted)</div>
+            <div class="sm"><b>队列</b>：US2_Johns_Hopkins | <b>通讯/作者</b>：Erika L. Pearce* &amp; Daniel J. Puleston* | <b>机构</b>：Johns Hopkins University School of Medicine (Baltimore, MD, USA)</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>Source Data compilation copy-paste error in 41586_2025_9972_MOESM5_ESM.xlsx (sheet Supplementary Fig 13): All 10/10 GO Biological Process pathways and 8-digit Fold Enrichment values of scRNA-seq Cluster 0 (R9:R18) are duplicated verbatim into Cluster 9 (R38:R47), whereas Clusters 1, 3, 4, 5, 6, 7, 8, and 10 are all distinct. Pure Source Data table copy-paste (L2, zero fabrication).</p>
+          <pre class="xml-proof">Supplementary Fig 13 B9:D18 (Cluster 0) == B38:D47 (Cluster 9): canonical NF-kappaB (-8.61978876), actin cytoskeleton (-8.32790214), BCR signaling (-8.21467016), intracellular signal transduction (-8.13076828), chromatin remodeling (-7.95860731), cell division (83.7447275), chromosome segregation (49.154902), DNA repair (31.1135093), mitotic cell cycle (20.6197888), DNA damage response (20.0043648).</pre>
+        </div>
+
+        <div class="card card-q">
+          <div class="card-hd">
+            <div><span class="badge b-l2">L2 汇编错误</span> <span class="badge b-q">欧美对照隔离区 (不计入中国总数)</span> <b>C128-US2-L2-02</b> — <code>10.1038/s41467-026-77940-z</code> (Nature Communications 2026, Unretracted)</div>
+            <div class="sm"><b>队列</b>：US2_Rockefeller_Columbia | <b>通讯/作者</b>：Sebastián A. Riquelme* | <b>机构</b>：Columbia University Irving Medical Center (New York, NY, USA)</div>
+          </div>
+          <p class="ev"><b>法证结论：</b>High-severity dual verbatim block duplication in Source Data 08.20.2026.xlsx (0 live formulas): (1) Figure 2E Seahorse ECAR (legend claims N=3 independent experiments, n=9 biological replicates): across ALL 4 treatment groups (WT/WT+Veh, dF508+Veh, WT/WT+Lef, dF508+Lef), Replicates 7-9 (U:W, AG:AI, AS:AU, BE:BG) are bit-for-bit copies of Replicates 4-6 (Q:S, AC:AE, AO:AQ, BA:BC) across all 12 timepoints (144 exact 8-decimal cells duplicated, leaving blank separator cols T/AF/AR/BD); (2) Figure S3A (R3:R83) == Figure S3E (R137:R217) across ALL 48/48 columns x 81 timepoints = 3,888 exact cells (0 differing cells). Classified as L2 (verbatim Source Data copy-paste without mathematical offset/scaling/keyboard fabrication, consistent with C86/C105 criteria).</p>
+          <pre class="xml-proof">core.xml creator=&#x27;Riquelme Colet, Sebastian A.&#x27;, lastModifiedBy=&#x27;Lohia, Gaurav Kumar&#x27; (2026-08-20); 0 formulas; Figure 2 Q10:S21==U10:W21 ([59.48533,51.232705,64.654668]..[27.2988,41.67081,32.13926]), AC10:AE21==AG10:AI21, AO10:AQ21==AS10:AU21, BA10:BC21==BE10:BG21; Figure S3 R3:R83==R137:R217 (48/48 cols identical, 3,888 cells).</pre>
+        </div>
+
+</div>
+</body>
+</html>

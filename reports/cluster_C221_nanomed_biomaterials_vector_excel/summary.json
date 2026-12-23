@@ -1,0 +1,56 @@
+{
+  "cluster": "C221",
+  "title": "Nanomedicine & Biomaterials Flagship Vector + Source Data Audit (2024-2026 CN OA)",
+  "server": "R1",
+  "date": "2026-12-21",
+  "n_total": 80,
+  "scanned_clean": 80,
+  "L1_total": 0,
+  "L2_total": 0,
+  "false_positive_rate": 0.0,
+  "exclusion_ids_checked": 7917,
+  "download_source": "NCBI PMC Open Data S3 (pmc-oa-opendata.s3.amazonaws.com) + BMC/Springer direct OA fallback",
+  "crossref_retracted": 0,
+  "crossref_errata": 0,
+  "excel_audit": {
+    "manifest_papers_with_excel": 4,
+    "manifest_excel_workbooks": 6,
+    "manifest_numeric_cells": 64082,
+    "extra_nonmanifest_excel_checked": 2,
+    "excel_l1_hits": 0,
+    "excel_l2_hits": 0,
+    "note": "Bioactive Materials and Materials Today Bio had 0/20 downloadable Excel Source Data files in PMC S3 media_urls."
+  },
+  "pdf_vector_and_raster_audit": {
+    "main_pdfs_scanned": 80,
+    "si_pdfs_scanned": 14,
+    "main_pdf_big_raster_images_ge250x200": 979,
+    "strict_vector_curves_main_pdfs": 0,
+    "strict_vector_curves_si_pdfs": 13,
+    "relaxed_vector_ge12_check": "All 42 main PDFs with >=20-vertex paths contained only repeated publisher layout/logo graphics (AdvSci banner, BMC crossmark, BioactMat ornament). All 5 SI PDFs with >=20-vertex paths were deeply checked (affine RMSE < 0.05); 1 visual candidate (PMC11831432 SI Fig S7A p.14) was rendered and visually verified as a benign Venn diagram.",
+    "cross_page_duplicate_embedded_raster_hits": 0,
+    "ruled_out_benign": [
+      {
+        "pmcid": "PMC11831432",
+        "file": "PMC11831432__ADVS-12-2408789-s001.pdf",
+        "page": 14,
+        "reason": "Venn diagram (two overlapping circles, 18012/255/279) — visually verified benign",
+        "proof": "evidence/PMC11831432_p14_venn_ruledout.png"
+      },
+      {
+        "pmcid": "19_AdvSci_main_pdfs",
+        "file": "f770bca2",
+        "page": "2..N",
+        "reason": "Repeated Wiley 2986x728 header banner image (identical xref across pages)"
+      },
+      {
+        "pmcid": "PMC11831432 & PMC11923996",
+        "file": "SI page 1",
+        "reason": "Wiley Advanced Science title-page glyph outlines"
+      }
+    ],
+    "vector_l1_hits": 0,
+    "vector_l2_hits": 0
+  },
+  "key_methodological_finding": "Unlike Nature Communications (which frequently preserves SVG/PDF vector curves), all four target nanomedicine/biomaterials OA journals (Advanced Science, Journal of Nanobiotechnology, Bioactive Materials, Materials Today Bio) rasterize nearly 100% of main-article figures during typesetting (confirmed identically for JNB S3 vs. direct Springer PDF). Consequently, pure PDF-vector curve auditing has near-zero sensitivity on main PDFs of these four journals; future audits of these venues require raster-image panel/curve forensics (local GPU/CV) or direct Source Data acquisition."
+}

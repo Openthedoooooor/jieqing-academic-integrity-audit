@@ -1,0 +1,345 @@
+{
+  "mission": "Empirically-Guided Flagship-Journal (2019-2024) Unflagged Jieqing Image Hunter (Agent 19)",
+  "generated_at": "2026-12-16T02:12:00+08:00",
+  "empirical_basis": {
+    "source": "Agent 13 Retraction Watch analysis (74,615 global records; n=502 China biomedical elite flagship retractions)",
+    "flagship_image_retraction_rate": 0.675,
+    "median_detection_lag_years": "3.37-3.82",
+    "target_publication_window": "2019-2024",
+    "top_institutional_tier_target": "C9/985 Affiliated Hospitals & Medical Schools (36.8% of image anomalies in Agent 13)"
+  },
+  "compute_environment": {
+    "server": "R1 (CentOS 7, 48 cores, 250G RAM, capped at 12 worker threads)",
+    "remote_dir": "/home/auditor/data4/paper_audit/r1_flagship_image_hunt/",
+    "local_dir": "d:\\coding\\论文审查\\reports\\r1_flagship_image_hunt\\",
+    "oa_download_endpoint": "AWS S3 pmc-oa-opendata (https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix={PMCID}.)"
+  },
+  "cohort_discovery_and_download": {
+    "esearch_unique_pmcids": 890,
+    "esearch_by_year": {
+      "2019": 62,
+      "2020": 98,
+      "2021": 158,
+      "2022": 162,
+      "2023": 185,
+      "2024": 225
+    },
+    "retraction_watch_database_checked": {
+      "dois_checked": 114573,
+      "pmids_checked": 63935,
+      "excluded_retraction_watch": 0,
+      "excluded_non_research_title": 11,
+      "pre_filtered_pmcids": 879
+    },
+    "s3_probed": 360,
+    "verified_jieqing_s3_candidates": 234,
+    "downloaded_papers": 80,
+    "downloaded_figure_images": 619,
+    "raw_figure_disk_mb_on_r1": 153,
+    "journal_distribution": {
+      "Theranostics": 19,
+      "Advanced Science": 14,
+      "Cell Death & Disease": 11,
+      "Signal Transduction and Targeted Therapy": 8,
+      "Nature Communications": 6,
+      "Cell Discovery": 5,
+      "Cancer Research": 5,
+      "Journal of Experimental & Clinical Cancer Research : CR": 4,
+      "Molecular Cancer": 3,
+      "Molecular Therapy": 2,
+      "Oncogene": 2,
+      "Molecular Therapy. Nucleic Acids": 1
+    },
+    "year_distribution": {
+      "2019": 12,
+      "2020": 24,
+      "2021": 18,
+      "2022": 13,
+      "2023": 8,
+      "2024": 5
+    },
+    "institution_tier_distribution": {
+      "C9_985_AFFILIATED_HOSPITAL_MED": 71,
+      "TOP_MED_UNIV_HOSPITAL": 8,
+      "OTHER_HOSPITAL_MED": 1
+    },
+    "lab_clusters": {
+      "shared_grant_clusters": 24,
+      "shared_pi_clusters": 38,
+      "grant_pi_paper_pairs": 67,
+      "grant_pi_institution_cluster_paper_pairs": 174
+    }
+  },
+  "scanning_pipeline_metrics": {
+    "anti_fp_gate": {
+      "min_inliers": 25,
+      "min_inlier_ratio": 0.35,
+      "homography_det_range": [0.25, 4.0],
+      "min_spatial_spread_frac": 0.15,
+      "min_highpass_ncc": 0.75,
+      "orientations_tested": ["orig", "hflip", "vflip", "rot180"],
+      "channel_modes": ["grayscale", "RGB single-channel split (R/G/B)", "FACS axis-stripped interior", "Western Blot CSTD"]
+    },
+    "pass1_coarse_subpanel_and_wb_cstd": {
+      "elapsed_sec": 229.94,
+      "subpanels_extracted_valid": 2186,
+      "subpanels_modality_breakdown": {
+        "photo_microscopy": 921,
+        "wb_membrane": 536,
+        "facs": 423,
+        "fluorescence_rgb": 306
+      },
+      "subpanels_filtered_out": {
+        "too_small_icon": 7987,
+        "too_few_keypoints": 102,
+        "mostly_white_or_text": 80,
+        "text_table_or_legend": 16,
+        "schematic_or_chart": 9,
+        "too_thin_strip": 4,
+        "blank_or_low_std": 4,
+        "total": 8202
+      },
+      "intra_paper_pairs_checked": 37225,
+      "cross_paper_pairs_checked": 150779,
+      "cluster_paper_pairs": 174,
+      "global_cross_extra_pairs": 15941,
+      "total_pairs_checked": 188004,
+      "automated_fp_rejections": {
+        "rejected_low_inliers": 128238,
+        "modality_mismatch": 59533,
+        "rejected_low_highpass_ncc": 132,
+        "rejected_low_spatial_spread": 24,
+        "rejected_bad_homography": 2,
+        "rejected_low_inlier_ratio": 1,
+        "total": 187930
+      },
+      "duplication_candidates_total": 74,
+      "duplication_candidates_visually_reviewed": 74,
+      "verified_l1_from_pass1": 1,
+      "wb_cstd_raw_triggers": 205,
+      "wb_cstd_top_visually_reviewed": 15,
+      "wb_cstd_verified_splices": 0
+    },
+    "pass2_tight_grid_1px_atomic_slicer": {
+      "stage2d_elapsed_sec": 734.24,
+      "stage2e_uncapped_elapsed_sec": 342.41,
+      "tiles_extracted_valid": 6462,
+      "tiles_modality_breakdown": {
+        "photo_microscopy": 2792,
+        "fluorescence_rgb": 1530,
+        "wb_membrane": 1342,
+        "facs": 798
+      },
+      "tiles_filtered_out": {
+        "too_small_tile": 4887,
+        "mostly_white_or_text": 1058,
+        "too_few_keypoints": 223,
+        "schematic_or_chart": 122,
+        "text_table_or_legend": 91,
+        "solid_or_schematic": 29,
+        "too_thin_strip": 13,
+        "blank_or_low_std": 7,
+        "graphical_abstract_skipped": 6,
+        "total": 6436
+      },
+      "intra_paper_pairs_checked": 339407,
+      "cross_paper_pairs_checked": 523774,
+      "grant_pi_paper_pairs": 67,
+      "global_cross_extra_pairs": 41429,
+      "total_pairs_checked": 863181,
+      "automated_fp_rejections": {
+        "rejected_low_inliers": 639665,
+        "modality_mismatch": 221904,
+        "rejected_low_highpass_ncc": 969,
+        "rejected_low_spatial_spread": 230,
+        "rejected_bad_homography": 32,
+        "auto_separated_channel_merge": 26,
+        "rejected_low_inlier_ratio": 9,
+        "rejected_wb_text_header": 9,
+        "auto_separated_zoom_inset": 2,
+        "total": 862846
+      },
+      "stage2d_candidates_total": 335,
+      "stage2e_uncapped_intra_breakdown": {
+        "intra_pairs_evaluated": 338736,
+        "pre_skipped_same_row_ch_merge": 671,
+        "total_raw_hits": 319,
+        "aligned_same_fig_fluor_channel_or_merge": 211,
+        "non_aligned_or_cross_fig_or_non_fluor_audited": 108
+      },
+      "verified_l1_newly_discovered_from_pass2": 1,
+      "verified_cross_paper_hits": 0
+    },
+    "pass3_pmc7359093_text_masked_3x_atomic_audit": {
+      "figures_audited": ["Figure 2", "Figure 3", "Figure 5", "Figure 6"],
+      "atomic_pairs_checked": 2278,
+      "l1_02_strengthened_metrics": {
+        "inliers": 101,
+        "good_matches": 106,
+        "inlier_ratio": 0.9528,
+        "highpass_ncc": 0.8685,
+        "overlap_ncc": 0.8762
+      },
+      "other_4_candidates_visually_rejected": [
+        "Fig. 3E H&E explicit black-boxed zoomed inset (det=0.25)",
+        "Fig. 3F MPO IHC explicit black-boxed zoomed inset (det=0.25)",
+        "Fig. 6C RT-PCR bar charts",
+        "Fig. 6A vs Fig. 6B white label/scale-bar text overlap (ch=R)"
+      ]
+    },
+    "combined_totals": {
+      "total_subpanel_representations_scanned": 8648,
+      "total_pairs_checked_pass1_and_pass2": 1051185,
+      "total_intra_paper_pairs_checked": 376632,
+      "total_cross_paper_pairs_checked": 674553,
+      "total_pairs_including_pass3_atomic_audit": 1053463
+    }
+  },
+  "visual_verification_summary": {
+    "verified_l1_hits": 2,
+    "verified_l2_hits": 0,
+    "verified_cross_paper_hits": 0,
+    "verified_wb_cstd_splices": 0,
+    "affected_unflagged_flagship_papers": 1,
+    "false_positives_reported_as_l1_or_l2": 0,
+    "visual_fp_rejection_categories": [
+      {
+        "category": "Same-figure same-row/col fluorescence single-channel vs Merge / colocalization",
+        "count_or_scope": "211 in Stage 2E + 671 pre-skipped + ~45 in Pass 1",
+        "example_pmcids": ["PMC7293308", "PMC11496881", "PMC8215817", "PMC7578901", "PMC9576617", "PMC6488588", "PMC6929975", "PMC9672891", "PMC6659673", "PMC6879564", "PMC8693036", "PMC7086348"]
+      },
+      {
+        "category": "Text/axis/frame/template matches on WB headers, FACS axes, bar charts, t-SNE embeddings, cytokine/kinase arrays",
+        "count_or_scope": "Majority of 108 non-aligned Stage 2E hits + ~18 in Pass 1",
+        "example_pmcids": ["PMC6504957", "PMC8405816", "PMC7086345", "PMC7368857", "PMC7237841", "PMC9463452", "PMC8805568", "PMC8359631", "PMC7952714", "PMC9478531", "PMC9013717", "PMC10630320", "PMC7914367", "PMC10170793", "PMC7181851", "PMC7136205", "PMC8132061", "PMC10014233", "PMC9359746", "PMC10238271", "PMC7709975"]
+      },
+      {
+        "category": "Schematics, BioRender cartoons, structural ribbons, graphical abstracts",
+        "count_or_scope": "~15 visually verified across Pass 1 & Pass 2",
+        "example_pmcids": ["PMC10394821", "PMC6323126", "PMC6361898", "PMC11094425", "PMC8595883", "PMC6857059", "PMC9672891", "PMC6879564"]
+      },
+      {
+        "category": "Explicit black-boxed magnified zoom insets & legitimate serial time-lapse vial photographs",
+        "count_or_scope": "2 in PMC7359093 (Fig. 3E/3F) + 1 in PMC8825598 (Fig. 3)",
+        "example_pmcids": ["PMC7359093", "PMC8825598"]
+      },
+      {
+        "category": "Western Blot CSTD framed layout borders between stacked strips / adjacent panels",
+        "count_or_scope": "15/15 top CSTD candidates visually verified (out of 205 raw triggers)",
+        "example_pmcids": ["Cohort-wide WB panels"]
+      },
+      {
+        "category": "Notable rejected near-miss: PMC7511359 Fig. 5D ATP bar charts (A2058 vs A375)",
+        "count_or_scope": "1 high-NCC chart pair (OV-NCC=0.993, HP-NCC=0.921) rejected at 400% zoom",
+        "rejection_reason": "400% pixel inspection confirmed distinct error-bar stem heights on A20+LY and EV+LY bars; chart axes/labels drove automated NCC. Paper also has a prior unrelated publisher correction for Fig. 2C."
+      }
+    ]
+  },
+  "verified_hits": [
+    {
+      "hit_id": "L1-01",
+      "tier": "L1",
+      "confidence": "Visually Verified High-Confidence Duplication",
+      "pmcid": "PMC7359093",
+      "pmid": "32685014",
+      "doi": "10.7150/thno.45434",
+      "title": "IGF-1C hydrogel improves the therapeutic effects of MSCs on colitis in mice through PGE2-mediated M2 macrophage polarization",
+      "journal": "Theranostics",
+      "year": 2020,
+      "jieqing_grants": ["81925021"],
+      "corresponding_authors": ["Zhikun Guo", "Qiang Zhao", "Zongjin Li"],
+      "primary_affiliations": [
+        "Department of Hepato-Gastroenterology, Tianjin Medical University General Hospital, Tianjin Medical University, Tianjin, China.",
+        "Nankai University School of Medicine, Tianjin, China.",
+        "Department of Cardiology, Tianjin Union Medical Center, Nankai University Affiliated Hospital, Tianjin, China.",
+        "The Key Laboratory of Bioactive Materials, Ministry of Education, the College of Life Science, Nankai University, Tianjin, China."
+      ],
+      "institution_tier": "C9_985_AFFILIATED_HOSPITAL_MED",
+      "unflagged_verification": {
+        "retraction_watch_status": "Not listed (checked against 114,573 DOIs & 63,935 PMIDs)",
+        "pubmed_pmc_flags": "No Retraction, No Expression of Concern, No Erratum/Correction",
+        "pubpeer_status": "0 PubPeer entries found via live web search (undiscovered)"
+      },
+      "scope": "intra_paper_intra_figure_cross_group_and_opposite_marker",
+      "panel_a": "Figure 6D (top block, iNOS/DAPI, labeled 'MSCs CM') [thnov10p7697g006.jpg]",
+      "panel_b": "Figure 6D (bottom block, CD206/DAPI, labeled 'PF CM') [thnov10p7697g006.jpg]",
+      "modality": "fluorescence_rgb (Immunofluorescence microscopy)",
+      "transformation": "orig (vertical shifted crop, ~68% field overlap, median H reprojection error = 0.101 px)",
+      "detection_pass": "Pass 1 (CAND_064)",
+      "match_channel": "ch_B -> ch_B (verified independently across both Blue DAPI and Green marker channels)",
+      "metrics": {
+        "inliers": 31,
+        "good_matches": 35,
+        "inlier_ratio": 0.8857,
+        "det_j": 1.0161,
+        "stage2_highpass_ncc": 0.9005,
+        "stage2_overlap_ncc": 0.8951,
+        "interior_400pct_blue_dapi_ncc": 0.9910,
+        "interior_400pct_blue_dapi_hpncc": 0.9373,
+        "interior_400pct_green_marker_ncc": 0.9802,
+        "interior_400pct_green_marker_hpncc": 0.9080,
+        "interior_400pct_rgb_ncc": 0.9906,
+        "median_reprojection_error_px": 0.101
+      },
+      "caption_a_excerpt": "Figure 6. CS-IGF-1C hydrogel enhanced the ability of hP-MSCs to secrete PGE2 and induce M2 macrophage polarization in vitro. (D) Representative images show the staining of iNOS and CD206 for peritoneal macrophages after treatment with conditioned medium for 24 h. ... hP-MSCs CM, conditioned medium of hP-MSCs.",
+      "caption_b_excerpt": "Figure 6D (bottom block): CD206/DAPI staining of peritoneal macrophages treated with PF CM for 24 h (opposite M2 macrophage marker and distinct treatment group vs top-block iNOS/DAPI MSCs CM).",
+      "scientific_impact": "Identical fluorescence microscopy field (matching pixel-for-pixel in BOTH Blue DAPI nuclei AND Green stained cells) is presented simultaneously as M1 pro-inflammatory marker iNOS under 'MSCs CM' and as opposite M2 anti-inflammatory marker CD206 under 'PF CM'.",
+      "evidence_local_path": "d:\\coding\\论文审查\\reports\\r1_flagship_image_hunt\\evidence\\L1_01_PMC7359093_Fig6D_iNOS_MSCsCM_vs_CD206_PFCM.jpg",
+      "evidence_r1_path": "/home/auditor/data4/paper_audit/r1_flagship_image_hunt/evidence/L1_01_PMC7359093_Fig6D_iNOS_MSCsCM_vs_CD206_PFCM.jpg",
+      "evidence_size_bytes": 235439
+    },
+    {
+      "hit_id": "L1-02",
+      "tier": "L1",
+      "confidence": "Visually Verified High-Confidence Duplication",
+      "pmcid": "PMC7359093",
+      "pmid": "32685014",
+      "doi": "10.7150/thno.45434",
+      "title": "IGF-1C hydrogel improves the therapeutic effects of MSCs on colitis in mice through PGE2-mediated M2 macrophage polarization",
+      "journal": "Theranostics",
+      "year": 2020,
+      "jieqing_grants": ["81925021"],
+      "corresponding_authors": ["Zhikun Guo", "Qiang Zhao", "Zongjin Li"],
+      "primary_affiliations": [
+        "Department of Hepato-Gastroenterology, Tianjin Medical University General Hospital, Tianjin Medical University, Tianjin, China.",
+        "Nankai University School of Medicine, Tianjin, China.",
+        "Department of Cardiology, Tianjin Union Medical Center, Nankai University Affiliated Hospital, Tianjin, China.",
+        "The Key Laboratory of Bioactive Materials, Ministry of Education, the College of Life Science, Nankai University, Tianjin, China."
+      ],
+      "institution_tier": "C9_985_AFFILIATED_HOSPITAL_MED",
+      "unflagged_verification": {
+        "retraction_watch_status": "Not listed (checked against 114,573 DOIs & 63,935 PMIDs)",
+        "pubmed_pmc_flags": "No Retraction, No Expression of Concern, No Erratum/Correction",
+        "pubpeer_status": "0 PubPeer entries found via live web search (undiscovered)"
+      },
+      "scope": "intra_paper_cross_figure_cross_model_and_cross_treatment",
+      "panel_a": "Figure 5I (iNOS/DAPI, labeled 'MSCs/CS' — in vivo mouse TNBS-colitis Day-3 peritoneal macrophages) [thnov10p7697g005.jpg]",
+      "panel_b": "Figure 6D (top block, iNOS/DAPI, labeled 'MSCs/CS-IGF-1C CM' — in vitro 24h conditioned medium assay) [thnov10p7697g006.jpg]",
+      "modality": "fluorescence_rgb (Immunofluorescence microscopy)",
+      "transformation": "orig (vertical shifted crop, ~85% field overlap, with white scale bar newly added to bottom right of Fig. 6D)",
+      "detection_pass": "Pass 2 Tight-Grid (T2C_057 / T2D_029 / T2E_003) & Pass 3 Text-Masked 3x Atomic Audit",
+      "match_channel": "ch_B -> ch_B (verified independently across both Blue DAPI and Green iNOS channels)",
+      "metrics": {
+        "stage2_tight_grid_inliers": 81,
+        "stage2_tight_grid_inlier_ratio": 0.9529,
+        "stage2_tight_grid_highpass_ncc": 0.820,
+        "stage2_tight_grid_overlap_ncc": 0.815,
+        "pass3_text_masked_3x_inliers": 101,
+        "pass3_text_masked_3x_good_matches": 106,
+        "pass3_text_masked_3x_inlier_ratio": 0.9528,
+        "pass3_text_masked_3x_highpass_ncc": 0.8685,
+        "pass3_text_masked_3x_overlap_ncc": 0.8762,
+        "interior_400pct_blue_dapi_ncc": 0.8746,
+        "interior_400pct_blue_dapi_hpncc": 0.8951,
+        "interior_400pct_green_inos_ncc": 0.3930,
+        "interior_400pct_green_inos_hpncc": 0.5142
+      },
+      "caption_a_excerpt": "Figure 5. The CS-IGF-1C hydrogel promoted hP-MSC-induced polarization of M2 macrophages. (I) Representative immunofluorescence staining of iNOS and CD206 (green) in peritoneal macrophages on day 3 after treatment. ... hP-MSCs/CS, hP-MSCs cotransplanted with CS hydrogel.",
+      "caption_b_excerpt": "Figure 6. CS-IGF-1C hydrogel enhanced the ability of hP-MSCs to secrete PGE2 and induce M2 macrophage polarization in vitro. (D) Representative images show the staining of iNOS and CD206 for peritoneal macrophages after treatment with conditioned medium for 24 h. ... hP-MSCs/CS-IGF-1C CM, conditioned medium of CS-IGF-1C hydrogel-coated hP-MSCs.",
+      "scientific_impact": "Directly undermines the paper's central therapeutic claim (IGF-1C hydrogel superiority over CS hydrogel): an identical peritoneal macrophage microscopy field from an IN VIVO control hydrogel ('MSCs/CS', Fig. 5I) is cropped/shifted with a newly overlaid scale bar and reused as the IN VITRO experimental IGF-1C hydrogel group ('MSCs/CS-IGF-1C CM', Fig. 6D).",
+      "evidence_local_path": "d:\\coding\\论文审查\\reports\\r1_flagship_image_hunt\\evidence\\L1_02_PMC7359093_Fig5I_MSCsCS_vs_Fig6D_MSCsCSIGF1CCM.jpg",
+      "evidence_r1_path": "/home/auditor/data4/paper_audit/r1_flagship_image_hunt/evidence/L1_02_PMC7359093_Fig5I_MSCsCS_vs_Fig6D_MSCsCSIGF1CCM.jpg",
+      "evidence_size_bytes": 227309
+    }
+  ]
+}

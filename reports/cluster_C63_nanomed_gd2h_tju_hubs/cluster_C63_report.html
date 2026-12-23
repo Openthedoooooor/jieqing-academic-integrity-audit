@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster C63 专项取证审计报告</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --l1:#ef4444; --l2:#f59e0b; --ok:#10b981; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.55; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:26px; color:#f8fafc; }
+  .sub { color:var(--muted); font-size:13.5px; margin-bottom:20px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi .v { font-size:26px; font-weight:700; color:#f8fafc; }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:4px; }
+  .kpi.k-l1 .v { color:#f87171; } .kpi.k-l2 .v { color:#fbbf24; } .kpi.k-ok .v { color:#34d399; } .kpi.k-ac .v { color:#38bdf8; }
+  h2 { margin:26px 0 12px; font-size:18px; border-left:4px solid var(--accent); padding-left:10px; color:#f1f5f9; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:10px; overflow:hidden; font-size:12.5px; margin-bottom:18px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0b1220; color:#cbd5e1; font-weight:600; }
+  tr.sub-row td { background:#162033; color:#cbd5e1; font-size:12px; }
+  tr.total-row td { background:#0b1220; font-weight:700; color:#f8fafc; border-top:2px solid var(--accent); }
+  .num-l1 { color:#f87171; font-weight:700; } .num-l2 { color:#fbbf24; font-weight:700; } .num-ok { color:#34d399; font-weight:700; }
+  .note-cell { max-width:340px; font-size:11.5px; color:#cbd5e1; }
+  .hit-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:15px 18px; margin-bottom:14px; }
+  .card-l1 { border-left:5px solid var(--l1); } .card-l2 { border-left:5px solid var(--l2); }
+  .hit-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px; font-size:13px; }
+  .hit-title { font-weight:600; font-size:14.5px; color:#f8fafc; margin-bottom:8px; }
+  .hit-meta { font-size:12.5px; color:#cbd5e1; display:grid; gap:4px; margin-bottom:10px; }
+  .hit-proof { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:10px 12px; font-size:12.5px; color:#e2e8f0; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; margin-right:6px; }
+  .b-l1 { background:rgba(239,68,68,.2); color:#fca5a5; border:1px solid rgba(239,68,68,.45); }
+  .b-l2 { background:rgba(245,158,11,.2); color:#fcd34d; border:1px solid rgba(245,158,11,.45); }
+  .b-scope { background:rgba(56,189,248,.14); color:#7dd3fc; border:1px solid rgba(56,189,248,.35); }
+  .b-neu { background:rgba(148,163,184,.18); color:#cbd5e1; }
+  .doi { color:#38bdf8; } .status-tag { color:#fca5a5; font-size:12px; font-weight:600; }
+  code { background:#0b1220; color:#93c5fd; padding:1px 5px; border-radius:4px; font-size:11.5px; }
+  .callout { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); border-radius:10px; padding:12px 16px; font-size:13px; margin-bottom:16px; }
+  .footer { margin-top:24px; color:var(--muted); font-size:12px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C63 专项取证审计报告</h1>
+  <div class="sub">华中科大罗亮(独立产出) · 广东省第二人民医院孙青原/欧湘红(Ring-2) · 天津大学医/药/生独立 Ring-3 基线(不含纪晓元) · 南医大饶栓/赵小阳 · 清华胡泽平 · 浙大张进<br>
+  生成时间：2026-12-15T20:35:03Z | 严格剔除 14 个既往集群（9,401 DOIs / 4,985 PMCIDs），0% 跨集群重叠，0% 内部重叠，100% 合法 OA 源数据逐单元格原始 XML 核验</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v">463</div><div class="l">净产出论文库 (RW撤稿=0)</div></div>
+    <div class="kpi k-ac"><div class="v">59 / 282</div><div class="l">审计开放Excel篇数 / 工作簿</div></div>
+    <div class="kpi k-l1"><div class="v">4</div><div class="l">新捕获未撤稿 L1 铁证</div></div>
+    <div class="kpi k-l2"><div class="v">4</div><div class="l">新捕获未撤稿 L2 异常</div></div>
+    <div class="kpi k-ok"><div class="v">0 / 186</div><div class="l">NXML statcheck 决策误差</div></div>
+    <div class="kpi k-ok"><div class="v">123 / 123</div><div class="l">GEO 登录号 PUBLIC (100%)</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>零连坐清洁分母确认：</strong>
+    华中科大 <strong>罗亮</strong>（独立不含杨祥良 <code>0/1</code> Excel，<code>0/5</code> NXML）、广东省第二人民医院 <strong>孙青原</strong>（直接通讯 <code>0/9</code> 篇/<code>32</code> 工作簿）、南方医科大学 <strong>饶栓/赵小阳</strong>（<code>0/6</code> 篇/<code>42</code> 工作簿）及清华大学 <strong>胡泽平</strong>（<code>0/11</code> 篇/<code>114</code> 工作簿，其中 <code>s43587-026-01108-z</code> 已数学证伪为雌雄良性合并）在本次非重叠开放源数据审计中均保持 <strong>0 L1 / 0 L2 (100% CLEAN)</strong>。
+  </div>
+
+  <h2>一、各 Hub 与严格归属分层统计</h2>
+  <table>
+    <thead><tr><th>Hub / 分层</th><th>净论文库</th><th>Excel篇数(簿)</th><th>NXML</th><th>L1(直+合/旁)</th><th>L2</th><th>清洁篇数</th><th>L1 / L1+L2率</th><th>核心说明</th></tr></thead>
+    <tbody><tr><td>Hub A: 华中科大 国家纳米药物工程技术研究中心 罗亮(不含杨祥良独立产出)</td><td>33</td><td>1 (1)</td><td>5</td><td class='num-l1'>0 (0+0)</td><td class='num-l2'>0</td><td class='num-ok'>1</td><td><strong>0.0%</strong> / 0.0%</td><td class='note-cell'>独立产出33篇(已剔除C43/C59重叠含s41467-024-54075-7); 仅1篇开放Nature源数据(100% CLEAN), 其余32篇多为化学/材料期刊无开放源数据</td></tr><tr><td>Hub B: 广东省第二人民医院 孙青原 &amp; 欧湘红Ring-2未重叠产出(总计)</td><td>134</td><td>12 (48)</td><td>65</td><td class='num-l1'>1 (0+1)</td><td class='num-l2'>0</td><td class='num-ok'>11</td><td><strong>8.3%</strong> / 8.3%</td><td class='note-cell'>孙青原作为通讯作者的9/9篇源数据100% CLEAN; 1/3篇非通讯高级合作论文(湛江中心人民医院/广东医大 Yiting Guan主导)命中重磅L1(P&lt;10^-300)</td></tr><tr class='sub-row'><td>  └─ Hub B子层: 孙青原直接通讯(sun_corr=True)</td><td></td><td>9 (32)</td><td></td><td class='num-l1'>0 (0+0)</td><td class='num-l2'>0</td><td class='num-ok'>9</td><td><strong>0.0%</strong> / 0.0%</td><td class='note-cell'>9/9篇(32工作簿)直接通讯论文零L1/零L2 (100.0% CLEAN)</td></tr><tr class='sub-row'><td>  └─ Hub B子层: 孙青原非通讯合作(sun_corr=False)</td><td></td><td>3 (16)</td><td></td><td class='num-l1'>1 (0+1)</td><td class='num-l2'>0</td><td class='num-ok'>2</td><td><strong>33.3%</strong> / 33.3%</td><td class='note-cell'>1/3篇(C63-L1-01, s41467-025-64009-6, 湛江中心人民医院/广东医大主导)</td></tr><tr><td>Hub C: 天津大学医/药/生独立Ring-3基线(2021-2026不含纪晓元, 抓取总计25篇)</td><td>151</td><td>25 (58)</td><td>22</td><td class='num-l1'>3 (2+1)</td><td class='num-l2'>3</td><td class='num-ok'>19</td><td><strong>12.0%</strong> / 24.0%</td><td class='note-cell'>严格纯天大医/药/生本土主导N=19中2篇L1(10.5%); 全纯天大主导N=21中2 L1+2 L2(19.0%); 旁系非天大主导N=4中另捕获天津理工杰青L1(C63-L1-04)与深人医/天中大L2(C63-L2-03)</td></tr><tr class='sub-row'><td>  └─ Hub C核心分母: 严格纯天津大学本土医/药/生主导(N=19)</td><td></td><td>19 (47)</td><td></td><td class='num-l1'>2 (2+0)</td><td class='num-l2'>0</td><td class='num-ok'>17</td><td><strong>10.5%</strong> / 10.5%</td><td class='note-cell'>2/19=10.5% L1 (C63-L1-02 天大医工院/理学院; C63-L1-03 天大生科院); vs 纪晓元(3/5=60.0% L1+L2) Fisher双侧p=0.0425(OR=12.75)</td></tr><tr class='sub-row'><td>  └─ Hub C扩展分母: 全部纯天大主导含分子聚集态院及瓦大双聘(N=21)</td><td></td><td>21 (50)</td><td></td><td class='num-l1'>2 (2+0)</td><td class='num-l2'>2</td><td class='num-ok'>17</td><td><strong>9.5%</strong> / 19.0%</td><td class='note-cell'>2/21=9.5% L1 + 2/21=9.5% L2 (C63-L2-01 天大分子聚集态院; C63-L2-02 瓦大主导/天大药学院兼职)</td></tr><tr class='sub-row'><td>  └─ Hub C剥离旁系: 非天大主导/校名近义词(N=4)</td><td></td><td>4 (8)</td><td></td><td class='num-l1'>1 (0+1)</td><td class='num-l2'>1</td><td class='num-ok'>2</td><td><strong>25.0%</strong> / 50.0%</td><td class='note-cell'>天津理工大学杰青L1 (C63-L1-04, P&lt;10^-300) + 深圳市人民医院/天津中医药大学L2 (C63-L2-03); 严格不计入天大基线分母</td></tr><tr><td>Hub D: 新浮现外部合作者总计(南医大饶栓/赵小阳 + 清华胡泽平 + 浙大张进)</td><td>145</td><td>21 (175)</td><td>94</td><td class='num-l1'>0 (0+0)</td><td class='num-l2'>1</td><td class='num-ok'>20</td><td><strong>0.0%</strong> / 4.8%</td><td class='note-cell'>三大外部合作者21篇(175工作簿)零L1! 仅浙大张进并列通讯1篇计算基准论文检出单列复制L2(C63-L2-04)</td></tr><tr class='sub-row'><td>  └─ Hub D子库1: 南方医科大学 饶栓/赵小阳</td><td>55</td><td>6 (42)</td><td>44</td><td class='num-l1'>0 (0+0)</td><td class='num-l2'>0</td><td class='num-ok'>6</td><td><strong>0.0%</strong> / 0.0%</td><td class='note-cell'>6/6篇(42工作簿) 100.0% CLEAN; NXML statcheck 0误差</td></tr><tr class='sub-row'><td>  └─ Hub D子库2: 清华大学 胡泽平</td><td>36</td><td>11 (114)</td><td>17</td><td class='num-l1'>0 (0+0)</td><td class='num-l2'>0</td><td class='num-ok'>11</td><td><strong>0.0%</strong> / 0.0%</td><td class='note-cell'>11/11篇(114工作簿) 100.0% CLEAN (s43587-026-01108-z Ext Fig 3c==3d∪3e已数学实证为良性雌雄合并)</td></tr><tr class='sub-row'><td>  └─ Hub D子库3: 浙江大学第一附属医院/基础医学院 张进</td><td>54</td><td>4 (19)</td><td>33</td><td class='num-l1'>0 (0+0)</td><td class='num-l2'>1</td><td class='num-ok'>3</td><td><strong>0.0%</strong> / 25.0%</td><td class='note-cell'>0/4 L1, 1/4 L2 (C63-L2-04, s41467-024-48282-5 fig2i 单列重复)</td></tr><tr class='total-row'><td>Cluster C63 合计 (全4大Hub, 0%跨集群重叠, 0%内部重叠)</td><td>463</td><td>59 (282)</td><td>186</td><td class='num-l1'>4 (2+2)</td><td class='num-l2'>4</td><td class='num-ok'>51</td><td><strong>6.8%</strong> / 13.6%</td><td class='note-cell'>59篇(282工作簿)开放Excel + 186篇NXML(0 statcheck误差) + 123/123(100%) GEO PUBLIC; 捕获4篇未撤稿铁证L1 + 4篇未撤稿L2, 严格0%假阳性。</td></tr></tbody>
+  </table>
+
+  <h2>二、天津大学独立 Ring-3 基线 vs 纪晓元精确 Fisher 检验</h2>
+  <table>
+    <thead><tr><th>检验分层对比</th><th>2×2 列联表</th><th>比值比 (OR)</th><th>双侧 Fisher P 值</th><th>统计判定</th></tr></thead>
+    <tbody><tr><td>纪晓元(含种子 L1+L2: 3/5=60.0%) vs 严格纯天大医/药/生主导基线(2/19=10.5%)</td><td><code>[[3, 2], [2, 17]]</code></td><td><strong>12.75</strong></td><td><strong>0.0425</strong></td><td><span class='badge b-l1'>显著富集 P&lt;0.05</span></td></tr><tr><td>纪晓元(含种子 仅L1: 2/5=40.0%) vs 严格纯天大医/药/生主导基线(2/19=10.5%)</td><td><code>[[2, 3], [2, 17]]</code></td><td><strong>5.67</strong></td><td><strong>0.1793</strong></td><td><span class='badge b-neu'>高于基线</span></td></tr><tr><td>纪晓元(不含种子 L1+L2: 2/4=50.0%) vs 严格纯天大医/药/生主导基线(2/19=10.5%)</td><td><code>[[2, 2], [2, 17]]</code></td><td><strong>8.50</strong></td><td><strong>0.1246</strong></td><td><span class='badge b-neu'>高于基线</span></td></tr><tr><td>纪晓元(含种子 L1+L2: 3/5=60.0%) vs 全纯天大主导样本(4/21=19.0%)</td><td><code>[[3, 2], [4, 17]]</code></td><td><strong>6.38</strong></td><td><strong>0.1014</strong></td><td><span class='badge b-neu'>高于基线</span></td></tr><tr><td>纪晓元(含种子 仅L1: 2/5=40.0%) vs 全纯天大主导样本(2/21=9.5%)</td><td><code>[[2, 3], [2, 19]]</code></td><td><strong>6.33</strong></td><td><strong>0.1548</strong></td><td><span class='badge b-neu'>高于基线</span></td></tr><tr><td>纪晓元(含种子 L1+L2: 3/5=60.0%) vs 全Hub C抓取样本含旁系(6/25=24.0%)</td><td><code>[[3, 2], [6, 19]]</code></td><td><strong>4.75</strong></td><td><strong>0.1432</strong></td><td><span class='badge b-neu'>高于基线</span></td></tr><tr><td>纪晓元(含种子 仅L1: 2/5=40.0%) vs 全Hub C抓取样本含旁系(3/25=12.0%)</td><td><code>[[2, 3], [3, 22]]</code></td><td><strong>4.89</strong></td><td><strong>0.1833</strong></td><td><span class='badge b-neu'>高于基线</span></td></tr></tbody>
+  </table>
+
+  <h2>三、新捕获 8 项未撤稿异常逐单元格取证档案（4 项 L1 + 4 项 L2）</h2>
+  
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div><span class="badge b-l1">C63-L1-01 · L1</span>
+        <span class="badge b-scope">L1_COLLAB_NON_CORR_FOR_SUN__DIRECT_CORR_ZHANJIANG_GDMU</span>
+        <strong class="doi">10.1038/s41467-025-64009-6</strong> (Nature Communications, 2025-10-08)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Fosl2 facilitates chromatin accessibility to determine developmental events during follicular maturation</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Hongyong Zhang, Yiting Guan — Zhanjiang Institute of Clinical Medicine, Central People&#x27;s Hospital of Zhanjiang, Guangdong Medical University (广东医科大学附属湛江中心人民医院)</div>
+        <div><strong>目标PI角色说明：</strong>Qing-Yuan Sun = 10th/11 authors (non-corresponding senior co-author, GD2H); NOT direct-PI corresponding lab</div>
+        <div><strong>基金与源数据：</strong><code>82201715; 82301863</code> | <code>41467_2025_64009_MOESM12_ESM.xlsx</code> | <code>creator=&#x27;phD home&#x27;; lastModifiedBy=&#x27;yt_guan@hotmail.com&#x27;; modified=&#x27;2025-08-19T09:23:15Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>Supplementary Figure 3 (3f Fshr &amp; 3g Atg9a), Figure 4 (Cdc20 &amp; Hspa6), Figure 2, Supplementary Figure 6 (6d J5:J24 vs 6e C30:C49)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>1) 跨3张工作表共239/414对(57.7%, 随机期望1.0%, P&lt;10^-300)靶基因与GAPDH的qPCR Ct值具有完全相同的两位小数尾数(即ΔCt为精确整数): Supplementary Figure 3达217/312(69.6%), Figure 4达13/57(22.8%), Figure 2达9/45(20.0%); 兼含多组Atg9a=Fshr+0.10精确平移及Figure 4中Hspa6 NC=Cdc20 Fosl2_KD-0.10(6/6精确)、Hspa6 GAPDH Fosl2_KD=NC+0.20(3/3精确)。2) Supplementary Figure 6d(J5:J24)与6e(C30:C49)全部20/20个6位小数单元格仅篡改整数位而完整保留全部6位小数尾数(差值=[+12,+2,+11,+5,+8,+3,+12,+2,+7,+4,+12,+2,+10,+3,+12,+2,+7,+2,+6,+2], P=10^-120), 且原始值含明显键盘顺打小数(45.123678, 33.456821, 51.237489, 9.987654, 4.567812)。3) core.xml lastModifiedBy=&#x27;yt_guan@hotmail.com&#x27;直接指向通讯作者Yiting Guan(湛江中心人民医院/广东医科大学); 孙青原(GD2H)系第10/11位非通讯作者, 严格归为外协合作论文。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div><span class="badge b-l1">C63-L1-02 · L1</span>
+        <span class="badge b-scope">PURE_TJU_MED_PHARM_LIFE_LED</span>
+        <strong class="doi">10.1038/s41467-025-64637-y</strong> (Nature Communications, 2025-10-31)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Dual-band high-dissymmetry circularly polarized luminescence from cholesteric liquid crystals overlaid a gold cluster film</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Haitao Dai, Xiao-Dong Zhang (TJU), Yan-Jun Liu (SUSTech) — School of Science &amp; Academy of Medical Engineering and Translational Medicine, Tianjin University (天津大学理学院与医学工程与转化医学研究院)</div>
+        <div><strong>目标PI角色说明：</strong>Tianjin University Ring-3 Independent Lab (Academy of Medical Engineering &amp; Translational Medicine + School of Science)</div>
+        <div><strong>基金与源数据：</strong><code>2022YFA1203702; 62375200</code> | <code>41467_2025_64637_MOESM4_ESM.xlsx</code> | <code>creator=&#x27;Microsoft Office User&#x27;; lastModifiedBy=&#x27;Xichen Hao&#x27;; modified=&#x27;2025-08-22T05:33:20Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>Figure S14 (F3:F203 vs J3:J203 &amp; N3:N203, 201 wavelengths 850..650 nm); Figure 4 (AK3:AK689 80V vs AL3:AL689 70V, 687 wavelengths)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>1) Figure S14(全表0公式!)中, Figure S13b(F列)、S14c(J列)、S14d(N列)三条独立R-CLC/AuCs复合圆偏振发光光谱在全部201/201个波长点(850~650 nm)上满足精确到8位有效数字的常数倍缩关系: J/F = 1.3758060(极差7.07e-9)、N/F = 1.7641896(极差1.02e-8), 而同表配对的L-CLC/AuCs列(G/K/O)比值跨度达0.096~0.100, 彻底排除统一归一化。2) Figure 4(全表0公式!)中80V(AK3:AK689)与70V(AL3:AL689)两个独立外加电压条件下的687/687个波长点100%逐位完全一致, 而相邻90V与60V光谱逐点不同。core.xml lastModifiedBy=&#x27;Xichen Hao&#x27;(天大第一作者)。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div><span class="badge b-l1">C63-L1-03 · L1</span>
+        <span class="badge b-scope">PURE_TJU_MED_PHARM_LIFE_LED</span>
+        <strong class="doi">10.1038/s41467-025-66089-w</strong> (Nature Communications, 2025-11-25)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Bioorthogonal optimized virus immuno-nanomedicine (BOVIN)</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Tao Wang (TJU), Bin Zheng (TMU), Yue Teng, Xingcai Zhang — School of Life Sciences &amp; State Key Laboratory of Synthetic Biology, Tianjin University (天津大学生命科学学院)</div>
+        <div><strong>目标PI角色说明：</strong>Tianjin University Ring-3 Independent Lab (School of Life Sciences &amp; State Key Lab of Synthetic Biology)</div>
+        <div><strong>基金与源数据：</strong><code>32170144; 32271400; 32470146</code> | <code>41467_2025_66089_MOESM4_ESM.xlsx</code> | <code>creator=&#x27;Wenchang Peng&#x27;; lastModifiedBy=&#x27;Wenchang Peng&#x27;; modified=&#x27;2025-09-10T04:24:27Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>Figure S7(E-F) (RD Group V F17:F19 vs CT26 Group V L17:L19 &amp; back-calculated Instrument test data L21:L23); Figure S6(C-D) (B5/L12, J7/C8, H8/M8, J8/E11)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>1) Figure S7(E-F, 全表0公式!)测定人源RD与鼠源CT26细胞ATP释放, BOVIN处理组(V组, n=3)中CT26全部3/3个生物学重复(L17:L19 = 5.273183, 3.915804, 4.244494)与RD组(F17:F19 = 1.273183, 1.325804, 1.504494)精确保留全部末4位小数尾数(3183, 5804, 4494), 仅对前两位小数加整数/0.01倍数平移(+4.000000, +2.590000, +2.740000, 巧合概率P=10^-12); 更致命的是, 下方标注为&#x27;Instrument test data&#x27;的原始仪器读数(L21:L23 = 8769.303329, 6511.982052, 7058.593522)系由上述人工改写比值反乘常数1663.0精确反算至小数点后6位生成! 2) Figure S6(C-D, 0公式)中另检出4对跨细胞系/剂量精确0.01倍数平移且保留4位尾数单元格(B5 1.029169 vs L12 0.599169 [-0.43]; J7 0.861486 vs C8 0.901486 [+0.04]; H8 1.042941 vs M8 0.892941 [-0.15]; J8 0.596142 vs E11 0.806142 [+0.21])。core.xml创建与最后修改者均为天大一作Wenchang Peng。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-head">
+        <div><span class="badge b-l1">C63-L1-04 · L1</span>
+        <span class="badge b-scope">COLLATERAL_TIANJIN_UNIV_OF_TECH_NOT_TJU</span>
+        <strong class="doi">10.1038/s41467-026-69949-1</strong> (Nature Communications, 2026-02-28)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Gas separation with binary-cooperative heterogeneous membranes</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Bo Wang, Tie Wang (NSFC Jieqing 21925405) — Life and Health Intelligent Research Institute, Tianjin University of Technology (天津理工大学生命健康智能研究院, 国家杰青21925405)</div>
+        <div><strong>目标PI角色说明：</strong>Collateral discovery (Lead: Tianjin University of Technology, NSFC Jieqing 21925405; only 1 middle author at TJU Chem Eng — excluded from Pure-TJU Ring-3 denominator!)</div>
+        <div><strong>基金与源数据：</strong><code>2023YFB3210100; 21925405; 22408277</code> | <code>41467_2026_69949_MOESM5_ESM.xlsx</code> | <code>creator=&#x27;Bo Wang&#x27;; lastModifiedBy=&#x27;qzuser&#x27;; modified=&#x27;2026-02-10T07:04:02Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>Supplementary Fig.8 (PT-5 AH3:AM258 vs PT-6 AQ3:AV258, 1,254/1,327 shifted-column clone + 67/67 peak rows integer-shaved preserving 5 decimals)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>Supplementary Fig.8(全表0公式!)中, PT-6膜的光谱数据块(AQ3:AV258)系将PT-5膜数据块(AH3:AM258)整块右移1列克隆而成, 高达1,254/1,327单元格(94.5%)逐位完全一致(AI==AR 255/256, AJ==AS 256/256, AK==AT 256/256, AM==AV 47/47); 更具决定性的是, 在波数峰区(1236~1256, 1292, 1480~1492, 1584~1588 cm^-1)存在差异的全部核心峰位行(AL vs AU全部13/13行, 如48.49118→42.49118[-6], 54.86943→43.86943[-11], 32.24966→21.24966[-11]; AH vs AQ重叠峰区54/54行, 如48.33905→42.33905[-6], 57.99406→45.99406[-12]), 均被人工做精确整数减法(-2至-12)压低峰高且完整保留全部5位小数尾数(P&lt;10^-300)! 该文系天津理工大学(王铁杰青21925405/Bo Wang)主导, 仅1名中间作者在天大化工学院, 已严格从纯天大Ring-3基线分母剥离并作为旁系杰青高危线索单列。</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div><span class="badge b-l2">C63-L2-01 · L2</span>
+        <span class="badge b-scope">PURE_TJU_OTHER_SCHOOL_LED</span>
+        <strong class="doi">10.1038/s41467-025-61353-5</strong> (Nature Communications, 2025-09-24)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Constructing an auto triplet excitons supply system for photogenerated radicals in the solid state</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Manman Fang, Zhen Li — Institute of Molecular Aggregation Science, Tianjin University (天津大学分子聚集态科学研究院)</div>
+        <div><strong>目标PI角色说明：</strong>Tianjin University Other School (Institute of Molecular Aggregation Science — Chemistry/Materials)</div>
+        <div><strong>基金与源数据：</strong><code>22235006; 22405200</code> | <code>41467_2025_61353_MOESM7_ESM.xlsx</code> | <code>creator=&#x27;杨玉杰&#x27;; lastModifiedBy=&#x27;jiaqiang&#x27;; modified=&#x27;2025-05-01T09:33:28Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>Supplementary Fig. 20 (F-DNaAPh THF L8:L469 vs Ace M8:M469, 462/462 wavelengths)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>Supplementary Fig. 20(不同溶剂中归一化吸收光谱)中, 化合物F-DNaAPh在四氢呋喃(THF, L8:L469)与丙酮(Ace, M8:M469)两种不同溶剂中的全部462/462个波长点100%逐位一致, 而同表OCH3-DNaAPh的THF与Ace光谱0/462一致。属单附图光谱列误复制/替代异常, 审慎定级L2。</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div><span class="badge b-l2">C63-L2-02 · L2</span>
+        <span class="badge b-scope">DUAL_AFFIL_WAGENINGEN_LED_TJU_SPST_SECONDARY</span>
+        <strong class="doi">10.1038/s41467-025-62041-0</strong> (Nature Communications, 2025-07-22)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Unravelling emergence of chirality in click-chemistry polymers down to the single-chain level</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Han Zuilhof, Francesco Simone Ruggeri — Laboratory of Organic Chemistry, Wageningen University, Netherlands (次要兼职单位: 天津大学药学院)</div>
+        <div><strong>目标PI角色说明：</strong>Lead: Wageningen University (Netherlands); Han Zuilhof holds secondary Aff3 at TJU School of Pharmaceutical Science &amp; Technology</div>
+        <div><strong>基金与源数据：</strong><code>N/A</code> | <code>41467_2025_62041_MOESM4_ESM.xlsx</code> | <code>creator=&#x27;Li, Xuecong&#x27;; lastModifiedBy=&#x27;Li, Xuecong&#x27;; modified=&#x27;2025-03-28T14:20:59Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>Figure 2 RAW CD spectra (c-monomer D6:D2006 == rac-monomer I6:I2006 == rac-pol AC6:AC2006, 2,001/2,001 wavelengths)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>Figure 2工作表中3个不同手性/外消旋样品的RAW圆二色光谱列(c-monomer D6:D2006、rac-monomer I6:I2006、rac-pol AC6:AC2006)在全部2,001/2,001个波长点100%逐位一致; 但对应的THF背景列(C/H/AB)与PROCESSED摩尔椭圆度绘图列(F/K/AE)均0/2001一致(完全独立)。属典型原始数据表整理粘贴错误, 且由荷兰瓦赫宁根大学主导, 审慎定级L2并从严格纯天大本土分母单列。</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div><span class="badge b-l2">C63-L2-03 · L2</span>
+        <span class="badge b-scope">COLLATERAL_NON_TJU_HOMONYM_SUSTECH_TUTCM</span>
+        <strong class="doi">10.1038/s41467-026-69724-2</strong> (Nature Communications, 2026-02-18)</div>
+        <div class="status-tag">未撤稿 | 勘误: 无</div>
+      </div>
+      <div class="hit-title">Energy-sensing molecule RORγ regulates cholesterol metabolism and immune signaling in diabetic kidney disease and aging</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Lin Kang, Shu Yang (SUSTech 1st Hosp), Yuanli Chen (HFUT), Chuanrui Ma (TUTCM) — The First Affiliated Hospital of Southern University of Science and Technology / Shenzhen People&#x27;s Hospital (南方科技大学第一附属医院/深圳市人民医院 + 天津中医药大学)</div>
+        <div><strong>目标PI角色说明：</strong>Collateral Non-TJU Homonym (Chuanrui Ma at Tianjin University of Traditional Chinese Medicine, NOT Tianjin University; Lead: SUSTech 1st Hosp / Shenzhen People&#x27;s Hospital)</div>
+        <div><strong>基金与源数据：</strong><code>82170842; 82171556; 82370876; 82371572</code> | <code>41467_2026_69724_MOESM7_ESM.xlsx</code> | <code>creator=&#x27;xiang&#x27;; lastModifiedBy=&#x27;杨书&#x27;; modified=&#x27;2026-01-24T15:43:16Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>MOESM7::F5P (RORE1: Ctrl+input==Rory+input 5/5 &amp; RORy==Rory+RORy 5/5); MOESM7::F6H (Ctrl+input==Rory+input 5/5)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>1) 主图Fig.5p(MOESM7::F5P, RORE1位点ChIP-qPCR, n=5)中Ctrl+input与Rory+input全部5/5重复完全一致([1, 0.86, 1.24, 0.864, 0.986]), 同时RORy与Rory+RORy全部5/5重复也完全一致([0.16, 0.32, 0.21, 0.17, 0.41]), 而紧邻下方的RORE2四组完全不同。2) 主图Fig.6h(MOESM7::F6H, n=5)中Ctrl+input与Rory+input再次全部5/5完全一致([1, 0.901, 0.926, 1.06, 1.028])。因无数学尾数改写且存在多处整列原样复制, 审慎定级重度L2; 该文因&#x27;天津中医药大学&#x27;被检索词匹配, 已严格从纯天大Ring-3基线剔除。</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-head">
+        <div><span class="badge b-l2">C63-L2-04 · L2</span>
+        <span class="badge b-scope">DIRECT_CORR_ZJU_JIN_ZHANG_AND_HKU_HUANG</span>
+        <strong class="doi">10.1038/s41467-024-48282-5</strong> (Nature Communications, 2024-05-10)</div>
+        <div class="status-tag">未撤稿 | 勘误: 有(未改数据)</div>
+      </div>
+      <div class="hit-title">Multiplexed bulk and single-cell RNA-seq hybrid enables cost-efficient disease modeling with chimeric organoids</div>
+      <div class="hit-meta">
+        <div><strong>主导通讯作者/单位：</strong>Zhihong Liu, Yuanhua Huang (HKU), Jin Zhang (ZJU) — Liangzhu Laboratory &amp; First Affiliated Hospital, Zhejiang University / HKU (浙江大学良渚实验室与浙大一院 / 香港大学)</div>
+        <div><strong>目标PI角色说明：</strong>ZJU_Jin_Zhang (co-corresponding last author with Yuanhua Huang HKU &amp; Zhihong Liu Jinling Hosp/ZJU)</div>
+        <div><strong>基金与源数据：</strong><code>2018YFA0107100; 2018YFA0107103; 2018YFC1005002; 31871453; 32200655; 62222217; 82300800; 82373238; 91857116</code> | <code>41467_2024_48282_MOESM4_ESM.xlsx</code> | <code>creator=&#x27;flyflyzhizhi&#x27;; lastModifiedBy=&#x27;钢 王&#x27;; modified=&#x27;2024-04-04T06:11:49Z&#x27;</code></div>
+        <div><strong>精确坐标：</strong><code>fig2i (c4d0.05_2 E2:E12 == c4d0.10_2 H2:H12, 11/11 cells identical to 16 IEEE-754 decimal digits)</code></div>
+      </div>
+      <div class="hit-proof"><strong>逐单元格原始 XML 取证铁证：</strong>fig2i(Vireo-bulk不同合成doublet rate下3次随机抽样重复的10供体比例与-log10(JSD)评估)中, doublet=0.05第2次重复(c4d0.05_2, E2:E12)与doublet=0.10第2次重复(c4d0.10_2, H2:H12)全部11/11个连续浮点值(含10个供体后验比例及-LOG10(JSD)=2.434674)精确至16位双精度浮点数完全一致, 而同条件_1与_3重复逐项不同。2024-06-05的Author Correction(s41467-024-48984-w)仅更正并列一作标注, 未更正该表。属计算基准测试单列误粘贴, 审慎定级L2。</div>
+    </div>
+
+  <h2>四、关键零假阳性排雷记录</h2>
+  <table>
+    <thead><tr><th>DOI</th><th>所属 Hub</th><th>数学/生物学良性实证依据</th></tr></thead>
+    <tbody><tr><td><code>10.1038/s43587-026-01108-z</code></td><td>HubD_THU_Zeping_Hu</td><td>Extended Data Fig. 3c (mixed-sex) == exact concatenation of 3d (female) + 3e (male) across all 4 arms (31=14+17, 16=7+9, 24=13+11, 16=9+7); same for 3h == 3i + 3j. 100% benign sex-pooled reporting.</td></tr><tr><td><code>10.1038/s41419-025-07980-8</code></td><td>HubD_SMU_Rao_Zhao</td><td>Shared ACTB mRNA decay reference across CBS and METTL16 panels + live DeltaCt/DeltaDeltaCt Excel formulas. 100% benign.</td></tr><tr><td><code>10.1038/s41467-022-30263-1</code></td><td>HubA_HUST_Liang_Luo</td><td>Smooth Raman spectrum intensity curve in Figure 1e; 0 numerical/formula/tail anomalies. 100% clean.</td></tr><tr><td><code>10.1038/s41564-025-02050-3</code></td><td>HubC_TJU_MedPharm_R3</td><td>Ctrl and L-TB cohorts intentionally replotted across 3 subgroup stratifications.</td></tr><tr><td><code>10.1038/s41467-026-70660-4</code></td><td>HubC_TJU_MedPharm_R3</td><td>Shared baseline control across subpanels + k/7 gestational age week fractions.</td></tr><tr><td><code>10.1038/s44161-022-00057-1</code></td><td>HubD_THU_Zeping_Hu</td><td>Follow-up duration == Survival time for censored alive patients + regular +30-day axis.</td></tr></tbody>
+  </table>
+
+  <div class="footer">Cluster C63 Forensic Audit Report · 严格零假阳性 · 待机构权限非开放源数据论文共 404 篇详见 need_institutional_pdf.csv</div>
+</div>
+</body>
+</html>

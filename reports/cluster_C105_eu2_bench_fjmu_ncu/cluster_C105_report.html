@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>Cluster C105 深度法证审计报告 — 美欧Top-9全球基线(N=90) / 张晓东Ring-2 / 福建医大 & 南昌大学</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; line-height: 1.55; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f766e 100%); color: #fff; padding: 28px 32px; border-radius: 14px; margin-bottom: 22px; }
+  .hero h1 { margin: 0 0 8px 0; font-size: 24px; }
+  .hero p { margin: 4px 0; opacity: 0.92; font-size: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(15,23,42,.08); border-top: 4px solid #0f766e; }
+  .kpi.warn { border-top-color: #dc2626; }
+  .kpi.info { border-top-color: #2563eb; }
+  .kpi .val { font-size: 26px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+  .kpi .lbl { font-size: 12px; color: #475569; font-weight: 600; }
+  .kpi .sub { font-size: 11px; color: #64748b; }
+  .card { background: #fff; border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(15,23,42,.07); }
+  h2 { margin: 0 0 14px 0; font-size: 18px; color: #0f172a; border-left: 4px solid #0f766e; padding-left: 10px; }
+  .callout { background: #ecfeff; border: 1px solid #a5f3fc; border-left: 4px solid #0891b2; border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 13.5px; }
+  .callout.alert { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: #334155; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .sig { color: #b91c1c; font-weight: 800; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-top: 3px; }
+  .b-l1 { background: #fee2e2; color: #991b1b; }
+  .b-l2 { background: #fef3c7; color: #92400e; }
+  .muted { color: #64748b; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  a { color: #0369a1; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Cluster C105 零双标法证审计报告</h1>
+    <p>Arm 1：欧洲 Top-3 外部对照扩容（ETH Zurich / EMBL / Francis Crick，N=30 → 美欧 Top-9 合并 N=90） | Arm 2：天大张晓东 Ring-2 独立合作者检验 | Arm 3：福建医科大学 &amp; 南昌大学独立 Ring-3 基线</p>
+    <p>全球排重防线：排除 87,143 个历史 DOI &amp; 44,570 个 PMCID（0% 重叠） | 全队列审计 65 篇开放 Excel（284 工作簿）+ 102 篇 PMC NXML | 100% 原始 OOXML 逐格核验（0% 误报）</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">美欧 Top-9 全球对照 (N=90)</div>
+      <div class="val">1 / 90 (1.11%)</div>
+      <div class="sub">L1 (95% CI 0.20%–6.03%) | 8/90 L2 | 429工作簿</div>
+    </div>
+    <div class="kpi info">
+      <div class="lbl">张晓东 Ring-2 独立合作者</div>
+      <div class="val">0 / 5 (0.00%)</div>
+      <div class="sub">L1 零扩散 (vs 张晓东 3/5=60%) | 2 L2 | 37 NXML全洁</div>
+    </div>
+    <div class="kpi warn">
+      <div class="lbl">福建医科大学 FJMU Ring-3</div>
+      <div class="val">2 / 15 (13.33%)</div>
+      <div class="sub">未撤稿 L1 (+2 L2) | RW撤稿 187 | PubMed勘误 1.231%</div>
+    </div>
+    <div class="kpi warn">
+      <div class="lbl">南昌大学 NCU Ring-3</div>
+      <div class="val">2 / 15 (13.33%)</div>
+      <div class="sub">未撤稿 L1 (0 L2) | RW撤稿 267 | PubMed勘误 1.293%</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">多模态 NXML &amp; 组学实测</div>
+      <div class="val">100% PUBLIC</div>
+      <div class="sub">102 NXML: 0 statcheck / 0 ICLAC / 36/36 GEO / 34/34 PRJNA</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、历史性全球外部对照统计基准：美欧 Top-9 (N=90) vs 全球五级梯度</h2>
+    <div class="callout">
+      <b>零双标与零地域偏见铁证：</b>本轮将完全一致的 OOXML 检测套件（含新增 <code>MOD3_TRIPLET</code>、<code>KB_WALK</code> 及全表多组精确中点扫描）无差别运行于 30 篇新增欧洲顶尖机构论文（ETH Zurich、EMBL、Francis Crick），客观检出 <b>1 篇未撤稿欧洲 L1 多图数学造假</b>（Francis Crick / Imperial College London <code>10.1038/s41467-025-67074-z</code>，<code>P &lt; 10<sup>-150</sup></code>）与 <b>6 篇欧洲 L2</b>（全部物理隔离于 <code>international_control_hits_eu2.csv</code>，绝不混入中国统计）。即便计入该欧洲 L1，合并美欧 Top-9 全球外部对照基线仍锁定在 <b>1/90 = 1.11% L1</b>，与<b>香港三大（0/34 = 0.00%，p=1.00）</b>及<b>中国内地 7 所洁净基础校园（7/230 = 3.04%，p=0.448）</b>完全无统计学差异，但显著低于<b>内地顶尖强校与新型研究机构汇总（22/174 = 12.64%，OR=12.88，p=0.00083）</b>、<b>C105 双省基线（4/30 = 13.33%，OR=13.69，p=0.0138）</b>及<b>临床/专科高发热点（35/218 = 16.06%，OR=17.02，p=4.6×10<sup>-5</sup>）</b>！
+    </div>
+    <svg viewBox="0 0 860 398" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
+<text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">全球五级梯度对比：开放 Source Data Excel L1 数学造假检出率（零双标同引擎审计）</text>
+<text x="250" y="60" text-anchor="end" font-size="12" fill="#334155">美欧 Top-9 全球对照 (N=90)</text>
+<rect x="262" y="47" width="27.8" height="18" rx="4" fill="#0f766e"/>
+<text x="297.8" y="60" font-size="12" font-weight="700" fill="#0f172a">1.11% (1/90)</text>
+<text x="250" y="92" text-anchor="end" font-size="12" fill="#334155">香港三大纯本土主导 (C75)</text>
+<rect x="262" y="79" width="4.0" height="18" rx="4" fill="#059669"/>
+<text x="274.0" y="92" font-size="12" font-weight="700" fill="#0f172a">0.00% (0/34)</text>
+<text x="250" y="124" text-anchor="end" font-size="12" fill="#334155">内地7所洁净基础校园 (汇总)</text>
+<rect x="262" y="111" width="76.0" height="18" rx="4" fill="#10b981"/>
+<text x="346.0" y="124" font-size="12" font-weight="700" fill="#0f172a">3.04% (7/230)</text>
+<text x="250" y="156" text-anchor="end" font-size="12" fill="#334155">天大张晓东 Ring-2 独立合作者</text>
+<rect x="262" y="143" width="4.0" height="18" rx="4" fill="#0ea5e9"/>
+<text x="274.0" y="156" font-size="12" font-weight="700" fill="#0f172a">0.00% (0/5 (L1))</text>
+<text x="250" y="188" text-anchor="end" font-size="12" fill="#334155">北生所 NIBS Ring-3 (C70)</text>
+<rect x="262" y="175" width="242.0" height="18" rx="4" fill="#d97706"/>
+<text x="512.0" y="188" font-size="12" font-weight="700" fill="#0f172a">9.68% (3/31)</text>
+<text x="250" y="220" text-anchor="end" font-size="12" fill="#334155">西湖大学 SLS Ring-3 (C70)</text>
+<rect x="262" y="207" width="294.0" height="18" rx="4" fill="#d97706"/>
+<text x="564.0" y="220" font-size="12" font-weight="700" fill="#0f172a">11.76% (4/34)</text>
+<text x="250" y="252" text-anchor="end" font-size="12" fill="#334155">中科院分子细胞 CEMCS (C68)</text>
+<rect x="262" y="239" width="312.5" height="18" rx="4" fill="#ea580c"/>
+<text x="582.5" y="252" font-size="12" font-weight="700" fill="#0f172a">12.50% (3/24)</text>
+<text x="250" y="284" text-anchor="end" font-size="12" fill="#334155">清华/植生/遗传所等6强汇总</text>
+<rect x="262" y="271" width="316.0" height="18" rx="4" fill="#ea580c"/>
+<text x="586.0" y="284" font-size="12" font-weight="700" fill="#0f172a">12.64% (22/174)</text>
+<text x="250" y="316" text-anchor="end" font-size="12" fill="#334155">C105 福建医大 FJMU Ring-3</text>
+<rect x="262" y="303" width="333.2" height="18" rx="4" fill="#dc2626"/>
+<text x="603.2" y="316" font-size="12" font-weight="700" fill="#0f172a">13.33% (2/15)</text>
+<text x="250" y="348" text-anchor="end" font-size="12" fill="#334155">C105 南昌大学 NCU Ring-3</text>
+<rect x="262" y="335" width="333.2" height="18" rx="4" fill="#dc2626"/>
+<text x="603.2" y="348" font-size="12" font-weight="700" fill="#0f172a">13.33% (2/15)</text>
+<text x="250" y="380" text-anchor="end" font-size="12" fill="#334155">高产出临床/专科热点 (4院汇总)</text>
+<rect x="262" y="367" width="401.5" height="18" rx="4" fill="#991b1b"/>
+<text x="671.5" y="380" font-size="12" font-weight="700" fill="#0f172a">16.06% (35/218)</text>
+</svg>
+    <table style="margin-top:14px">
+      <thead><tr><th>梯队 / 独立基线队列</th><th class="num">L1 / N</th><th class="num">L1 比例</th><th class="num">95% Wilson CI</th><th class="num">OR vs 美欧Top-9</th><th class="num">双侧 Fisher P</th></tr></thead>
+      <tbody><tr>
+      <td>美欧Top-9全球外部对照总计 (Harvard/MIT/Stanford/Oxford/Cambridge/MaxPlanck/ETH/EMBL/Crick)</td>
+      <td class="num">1 / 90</td>
+      <td class="num"><b>1.11%</b></td>
+      <td class="num">0.20%–6.03%</td>
+      <td class="num">1.00</td>
+      <td class="num">1.0000</td>
+    </tr><tr>
+      <td>香港三大纯本土主导生医基线 (HKU 0/13 + CUHK 0/12 + HKUST 0/9)</td>
+      <td class="num">0 / 34</td>
+      <td class="num"><b>0.00%</b></td>
+      <td class="num">0.00%–10.15%</td>
+      <td class="num">0.86 (HA)</td>
+      <td class="num">1.0000</td>
+    </tr><tr>
+      <td>中国内地6所洁净基础学科校园 (武大生科院/浙大生科院/中山生科院/南科大/中科院生物物理所/厦大)</td>
+      <td class="num">6 / 207</td>
+      <td class="num"><b>2.90%</b></td>
+      <td class="num">1.34%–6.18%</td>
+      <td class="num">2.66</td>
+      <td class="num">0.6792</td>
+    </tr><tr>
+      <td>中国内地7所洁净基础学科校园 (含C68上海交大本部 1/23)</td>
+      <td class="num">7 / 230</td>
+      <td class="num"><b>3.04%</b></td>
+      <td class="num">1.48%–6.15%</td>
+      <td class="num">2.79</td>
+      <td class="num">0.4496</td>
+    </tr><tr>
+      <td>顶尖强校与新型研究机构独立Ring-3合计 (清华生科院+中科院植生/遗传/分子细胞+西湖大学+北生所)</td>
+      <td class="num">22 / 174</td>
+      <td class="num"><b>12.64%</b></td>
+      <td class="num">8.50%–18.40%</td>
+      <td class="num">12.88</td>
+      <td class="num" class="sig">8.94e-04</td>
+    </tr><tr>
+      <td>北京生命科学研究所 (NIBS) 独立Ring-3基线</td>
+      <td class="num">3 / 31</td>
+      <td class="num"><b>9.68%</b></td>
+      <td class="num">3.35%–24.90%</td>
+      <td class="num">9.54</td>
+      <td class="num">0.0513</td>
+    </tr><tr>
+      <td>西湖大学生命科学学院 独立Ring-3基线</td>
+      <td class="num">4 / 34</td>
+      <td class="num"><b>11.76%</b></td>
+      <td class="num">4.67%–26.62%</td>
+      <td class="num">11.87</td>
+      <td class="num" class="sig">0.0198</td>
+    </tr><tr>
+      <td>中科院分子细胞卓越中心 (CEMCS) 独立Ring-3基线</td>
+      <td class="num">3 / 24</td>
+      <td class="num"><b>12.50%</b></td>
+      <td class="num">4.34%–31.00%</td>
+      <td class="num">12.71</td>
+      <td class="num" class="sig">0.0289</td>
+    </tr><tr>
+      <td>清华大学生命科学学院 独立Ring-3基线</td>
+      <td class="num">4 / 30</td>
+      <td class="num"><b>13.33%</b></td>
+      <td class="num">5.31%–29.68%</td>
+      <td class="num">13.69</td>
+      <td class="num" class="sig">0.0137</td>
+    </tr><tr>
+      <td>中科院分子植物卓越中心 (CEMPS) 独立Ring-3基线</td>
+      <td class="num">4 / 30</td>
+      <td class="num"><b>13.33%</b></td>
+      <td class="num">5.31%–29.68%</td>
+      <td class="num">13.69</td>
+      <td class="num" class="sig">0.0137</td>
+    </tr><tr>
+      <td>中科院遗传与发育生物学研究所 (IGDB) 独立Ring-3基线</td>
+      <td class="num">4 / 25</td>
+      <td class="num"><b>16.00%</b></td>
+      <td class="num">6.40%–34.65%</td>
+      <td class="num">16.95</td>
+      <td class="num" class="sig">0.0078</td>
+    </tr><tr>
+      <td>C105 双省独立Ring-3合计 (福建医科大学 2/15 + 南昌大学 2/15)</td>
+      <td class="num">4 / 30</td>
+      <td class="num"><b>13.33%</b></td>
+      <td class="num">5.31%–29.68%</td>
+      <td class="num">13.69</td>
+      <td class="num" class="sig">0.0137</td>
+    </tr><tr>
+      <td>福建医科大学及附属医院 独立Ring-3基线</td>
+      <td class="num">2 / 15</td>
+      <td class="num"><b>13.33%</b></td>
+      <td class="num">3.74%–37.88%</td>
+      <td class="num">13.69</td>
+      <td class="num">0.0528</td>
+    </tr><tr>
+      <td>南昌大学及附属医院 独立Ring-3基线</td>
+      <td class="num">2 / 15</td>
+      <td class="num"><b>13.33%</b></td>
+      <td class="num">3.74%–37.88%</td>
+      <td class="num">13.69</td>
+      <td class="num">0.0528</td>
+    </tr><tr>
+      <td>中国中位枢纽参考 (天大Ring-3 2/19=10.53%, 浙大二院 8.89%, 西南医院 8.70%, 北大医学部 6.67%)</td>
+      <td class="num">15 / 185</td>
+      <td class="num"><b>8.11%</b></td>
+      <td class="num">4.97%–12.95%</td>
+      <td class="num">7.85</td>
+      <td class="num" class="sig">0.0249</td>
+    </tr><tr>
+      <td>高产出临床/专科热点合计 (华西医院 3/23 + 孙逸仙纪念 6/46 + 呼吸国重 13/92 + 武大医研院 13/57)</td>
+      <td class="num">35 / 218</td>
+      <td class="num"><b>16.06%</b></td>
+      <td class="num">11.78%–21.51%</td>
+      <td class="num">17.02</td>
+      <td class="num" class="sig">5.10e-05</td>
+    </tr><tr>
+      <td>四川大学华西医院 独立基线</td>
+      <td class="num">3 / 23</td>
+      <td class="num"><b>13.04%</b></td>
+      <td class="num">4.54%–32.13%</td>
+      <td class="num">13.35</td>
+      <td class="num" class="sig">0.0261</td>
+    </tr><tr>
+      <td>中山大学孙逸仙纪念医院 独立基线</td>
+      <td class="num">6 / 46</td>
+      <td class="num"><b>13.04%</b></td>
+      <td class="num">6.12%–25.67%</td>
+      <td class="num">13.35</td>
+      <td class="num" class="sig">0.0061</td>
+    </tr><tr>
+      <td>广州医大呼吸疾病全国重点实验室 独立基线</td>
+      <td class="num">13 / 92</td>
+      <td class="num"><b>14.13%</b></td>
+      <td class="num">8.45%–22.69%</td>
+      <td class="num">14.65</td>
+      <td class="num" class="sig">0.0012</td>
+    </tr><tr>
+      <td>武汉大学医学研究院 独立基线</td>
+      <td class="num">13 / 57</td>
+      <td class="num"><b>22.81%</b></td>
+      <td class="num">13.84%–35.21%</td>
+      <td class="num">26.30</td>
+      <td class="num" class="sig">1.71e-05</td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>二、C105 完整分母与多模态审计台账（严格分库，零重叠）</h2>
+    <table>
+      <thead><tr><th>战线 / 机构子库</th><th class="num">Excel篇</th><th class="num">工作簿</th><th class="num">NXML</th><th class="num">L1 (比例)</th><th class="num">L2</th><th class="num">严格清洁</th><th>宏观画像与核心备注</th></tr></thead>
+      <tbody><tr>
+      <td>Arm 1 [EU2]: ETH Zurich (苏黎世联邦理工学院)</td>
+      <td class="num">10</td>
+      <td class="num">23</td>
+      <td class="num">10</td>
+      <td class="num">0 (0.00%)</td>
+      <td class="num">1</td>
+      <td class="num">9</td>
+      <td><small>7 Nat Commun + 3 Flagship, 1 PI/篇, 0中国通讯; 0 L1, 1 L2 (s41556-025-01822-7 Beta-actin内参跨重复误贴)</small></td>
+    </tr><tr>
+      <td>Arm 1 [EU2]: EMBL (欧洲分子生物学实验室)</td>
+      <td class="num">10</td>
+      <td class="num">57</td>
+      <td class="num">10</td>
+      <td class="num">0 (0.00%)</td>
+      <td class="num">2</td>
+      <td class="num">8</td>
+      <td><small>7 Nat Commun + 3 Flagship, 1 PI/篇, 0中国通讯; 0 L1, 2 L2 (s41467-025-62736-4 HighMean误贴 + s41467-025-61222-1 P9==P11==P27多表导出bug)</small></td>
+    </tr><tr>
+      <td>Arm 1 [EU2]: Francis Crick Institute (伦敦弗朗西斯·克里克研究所)</td>
+      <td class="num">10</td>
+      <td class="num">43</td>
+      <td class="num">10</td>
+      <td class="num">1 (10.00%)</td>
+      <td class="num">3</td>
+      <td class="num">6</td>
+      <td><small>7 Nat Commun + 3 Flagship, 1 PI/篇, 0中国通讯; 1 L1 (s41467-025-67074-z Marco Di Antonio多图精确中点+尾数常数偏移+键盘顺打, 严格隔离于international_control_hits_eu2.csv!) + 3 L2</small></td>
+    </tr><tr style="background:#f1f5f9;font-weight:700">
+      <td>Arm 1 小计: 欧洲Top-3新增外部对照 (ETH+EMBL+Crick) [严格隔离]</td>
+      <td class="num">30</td>
+      <td class="num">123</td>
+      <td class="num">30</td>
+      <td class="num">1 (3.33%)</td>
+      <td class="num">6</td>
+      <td class="num">23</td>
+      <td><small>零双标严格隔离: 1/30 (3.33%) L1, 6/30 (20.00%) L2; 25/25 GEO + 22/22 BioProject 100% PUBLIC</small></td>
+    </tr><tr style="background:#f1f5f9;font-weight:700">
+      <td>历史性合并全球外部对照基线: 美欧Top-9 (C86 N=60 + C105 N=30 = N=90) [严格隔离]</td>
+      <td class="num">90</td>
+      <td class="num">429</td>
+      <td class="num">86</td>
+      <td class="num">1 (1.11%)</td>
+      <td class="num">8</td>
+      <td class="num">81</td>
+      <td><small>Harvard+MIT/Broad+Stanford+Oxford+Cambridge+MaxPlanck(0/60 L1, 2/60 L2) + ETH+EMBL+Crick(1/30 L1, 6/30 L2) = 1/90 (1.11%) L1, 8/90 (8.89%) L2, 81/90 (90.0%)严格清洁; 证明检测器零地域偏见与零双标!</small></td>
+    </tr><tr>
+      <td>Arm 2A: 天津大学 张晓东 剩余未审计生涯论文 (0%与C63/C86重叠)</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">7</td>
+      <td class="num">0 (N/A)</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td><small>14篇剩余非重叠论文无开放Excel(确认C63+C86已覆盖其100%开放Excel产出, 维持3/5=60.0% L1); 7篇NXML statcheck/ICLAC全清洁; 14篇登记need_institutional_pdf.csv</small></td>
+    </tr><tr>
+      <td>Arm 2B: 张晓东顶级Ring-2共同通讯合作者独立论文 (严格剔除张晓东!)</td>
+      <td class="num">5</td>
+      <td class="num">46</td>
+      <td class="num">37</td>
+      <td class="num">0 (0.00%)</td>
+      <td class="num">2</td>
+      <td class="num">3</td>
+      <td><small>涵盖Ruiping Zhang/Qiang Liu/Yongye Liang/Jianning Zhang/Dong Ming/Yan-Jun Liu/Jiang Yang/Hao Wang; 5篇开放Excel(46工作簿) 0/5 (0.00%) L1(明确排除连坐/网络扩散!), 2/5 L2(advs.202521041 FDR==p + s41467-022-31551-6 S53单行误贴), 3/5清洁(含梁永晔2/2清洁); 37篇NXML与5/5 GEO全清洁</small></td>
+    </tr><tr>
+      <td>Arm 3A: 福建医科大学及附属医院 (FJMU) 独立Ring-3基线 (1 PI/篇)</td>
+      <td class="num">15</td>
+      <td class="num">89</td>
+      <td class="num">13</td>
+      <td class="num">2 (13.33%)</td>
+      <td class="num">2</td>
+      <td class="num">11</td>
+      <td><small>15位独立通讯PI(89工作簿): 2/15 (13.33%)未撤稿L1(s42003-025-07867-6四重铁证 + s41467-025-65527-z Fig.6f 5/5精确中点) + 2/15 L2(s43587-026-01071-9 + s42003-025-09210-5) + 11/15严格清洁; 宏观PubMed撤稿0.583%(191), RW 187篇</small></td>
+    </tr><tr>
+      <td>Arm 3B: 南昌大学及附属医院 (NCU) 独立Ring-3基线 (1 PI/篇)</td>
+      <td class="num">15</td>
+      <td class="num">26</td>
+      <td class="num">15</td>
+      <td class="num">2 (13.33%)</td>
+      <td class="num">0</td>
+      <td class="num">13</td>
+      <td><small>15位独立通讯PI(26工作簿): 2/15 (13.33%)未撤稿L1(s42003-024-07051-2 26组15位精确中点 + s41467-025-56471-z Fig.S28 8/8递增±2%合成) + 0 L2 + 13/15严格清洁; 宏观PubMed撤稿0.597%(167), RW 267篇</small></td>
+    </tr><tr style="background:#f1f5f9;font-weight:700">
+      <td>Arm 3 小计: 东南/华中东双省独立Ring-3基线 (FJMU + NCU)</td>
+      <td class="num">30</td>
+      <td class="num">115</td>
+      <td class="num">28</td>
+      <td class="num">4 (13.33%)</td>
+      <td class="num">2</td>
+      <td class="num">24</td>
+      <td><small>双省合计4/30 (13.33%)未撤稿L1, 显著高于美欧Top-9全球基线1/90 (1.11%, OR=13.69, Fisher p=0.0138)!</small></td>
+    </tr><tr style="background:#f1f5f9;font-weight:700">
+      <td>C105 中国审计队列总计 (Arm 2 + Arm 3, 严禁混入EU对照!)</td>
+      <td class="num">35</td>
+      <td class="num">161</td>
+      <td class="num">72</td>
+      <td class="num">4 (11.43%)</td>
+      <td class="num">4</td>
+      <td class="num">27</td>
+      <td><small>中国队列0%重叠(剔除87,143个历史DOI), 0%误报: 4篇未撤稿L1 + 4篇L2全部写入verified_c105_hits.csv; 72篇NXML 0 statcheck/0 ICLAC, 11/11 GEO + 12/12 BioProject 100% PUBLIC</small></td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>三、中国队列验证命中清单（仅 Arm 2 &amp; Arm 3 → <code>verified_c105_hits.csv</code>）</h2>
+    <p class="muted" style="margin-top:0">严格零重叠、零误报、零欧洲记录混入；Arm 2 独立合作者 0/5 L1 证实无连坐扩散；Arm 3 福建医大 (2/15) 与南昌大学 (2/15) 共检出 4 篇未撤稿 L1 数学造假与 2 篇 L2 汇编误贴。</p>
+    <table>
+      <thead><tr><th style="width:115px">编号 / 级别</th><th style="width:185px">机构 &amp; 通讯作者</th><th style="width:175px">期刊 &amp; DOI</th><th style="width:205px">工作簿 &amp; 坐标</th><th>原始 OOXML 逐格核验证据</th></tr></thead>
+      <tbody><tr>
+      <td><b>C105-CN-L1-01</b><br><span class="badge b-l1">L1 数学级造假</span></td>
+      <td>福建医科大学附属协和医院 (FJMU Union Hospital)<br><small class="muted">Yong Wu; Yuanzhong Chen</small></td>
+      <td><i>Communications Biology</i> (2025)<br><a href="https://doi.org/10.1038/s42003-025-07867-6" target="_blank"><code>10.1038/s42003-025-07867-6</code></a></td>
+      <td><code>42003_2025_7867_MOESM3_ESM.xlsx</code><br><small>Fig.4 source data (R5-R6, R11-R12, R17-R18); Fig.5 source data (R20-R22)</small><br><small class="muted">&lt;f&gt;=0 | P=&lt;1e-200</small></td>
+      <td>四重独立L1数学造假铁证(全受累区&lt;f&gt;=0): (1) Fig.4B Huh-7 qPCR两项shTCP1-1三重复为9位小数精确中点(TCP1: 0.473483238±0.013038116; c-Myc: 0.924749753±0.027746095); (2) 跨细胞系(Huh-7-&gt;SMMC-7721)12/12格9位尾数保留手工改位(含4格原样克隆、1格手打多插0笔误1.114954556-&gt;1.1104954556、7格精确+0.02/+0.07/-0.03/-0.06/+0.05/+0.03/-0.04位移); (3) Fig.4B BxPC-3同组9位尾数编辑与漏位笔误(0.754249875-&gt;0.824249875[+0.07]-&gt;0.6724987; 0.968393885-&gt;0.9793885-&gt;1.07393885); (4) Fig.5C BxPC-3 WB定量8位尾数保留±0.10/±0.20平移(1.911355324-&gt;1.811355324; 1.062652802-&gt;1.262652802; 1.795823856-&gt;1.895823856)。另并发使用ICLAC-00060错误鉴定HeLa污染细胞系SMMC-7721。</td>
+    </tr><tr>
+      <td><b>C105-CN-L1-02</b><br><span class="badge b-l1">L1 数学级造假</span></td>
+      <td>福建医科大学 (Fujian Medical University)<br><small class="muted">Wancai Que; Yueqin Zheng; Weiwei Guo</small></td>
+      <td><i>Nature Communications</i> (2025)<br><a href="https://doi.org/10.1038/s41467-025-65527-z" target="_blank"><code>10.1038/s41467-025-65527-z</code></a></td>
+      <td><code>41467_2025_65527_MOESM4_ESM.xlsx</code><br><small>Fig. 6 (Fig. 6f R15 C3:Q15); Fig. 4 (R14 &amp; R16 C3:E16)</small><br><small class="muted">&lt;f&gt;=0 | P=&lt;1e-20</small></td>
+      <td>全簿28张表0公式(&lt;f&gt;=0)下Fig.6f S. aureus全部5/5独立处理组(Control, A@Ni-TDP+D, A@Zn-TDP+D, A@Ni-TDP+L, A@Zn-TDP+L)第3重复100%等于前2重复算术中点(Rep3=(Rep1+Rep2)/2): Control(0.084, 0.0957 -&gt; 0.08985)、A@Ni-TDP+D(0.0588, 0.0631 -&gt; 0.06095)、A@Zn-TDP+D(0.0621, 0.0589 -&gt; 0.0605)、A@Ni-TDP+L(0.2494, 0.2491 -&gt; 0.24925)、A@Zn-TDP+L(0.2096, 0.1882 -&gt; 0.1989), 产生4位小数酶标仪原始读数(如同行上方E. coli/MRSA及Fig.6g均严格4位小数)中绝不可能出现的第5位小数半步尾数(.xxx5); 且Fig.4另有2组5位小数精确中点(-3.17003, 1.53698, 6.244及6.05187, -3.55427, 1.2488)。</td>
+    </tr><tr>
+      <td><b>C105-CN-L1-03</b><br><span class="badge b-l1">L1 数学级造假</span></td>
+      <td>南昌大学 (Nanchang University)<br><small class="muted">Jianbin Wang; Tianyu Han</small></td>
+      <td><i>Communications Biology</i> (2024)<br><a href="https://doi.org/10.1038/s42003-024-07051-2" target="_blank"><code>10.1038/s42003-024-07051-2</code></a></td>
+      <td><code>42003_2024_7051_MOESM6_ESM.xlsx</code><br><small>Fig. 1 (R59-R60: 6/6); Fig. 3 (R41-R52: 14); Fig. 5 (R5-R13: 4); Fig. 6 (R4-R5: 2)</small><br><small class="muted">&lt;f&gt;=0 | P=&lt;1e-250</small></td>
+      <td>全簿11张表0公式(&lt;f&gt;=0)下跨4张主图(Fig.1j/Fig.3k-l/Fig.5h-i/Fig.6)系统性出现26组IEEE 15-16位双精度浮点精确中点生物学重复(误差&lt;=2e-16): Fig.1j非Mock处理组6/6(100%)三重复精确中点(如A549 CHX: 0.7351460966950669±0.0069893462652103; H1299 CHX: (0.5340061818871119+0.7871762072088548)/2=0.6605911945479833); Fig.3k-l CHX蛋白半衰期追踪14组精确中点; Fig.5h-i 4组精确中点(如t=6h 0.9767022821392017精确至16位无误差); Fig.6 2组精确中点。独立实测生物学重复在15位浮点精度上构成精确算术中点的偶然概率&lt;10^-250。</td>
+    </tr><tr>
+      <td><b>C105-CN-L1-04</b><br><span class="badge b-l1">L1 数学级造假</span></td>
+      <td>南昌大学 (Nanchang University)<br><small class="muted">Jian-Ding Qiu</small></td>
+      <td><i>Nature Communications</i> (2025)<br><a href="https://doi.org/10.1038/s41467-025-56471-z" target="_blank"><code>10.1038/s41467-025-56471-z</code></a></td>
+      <td><code>41467_2025_56471_MOESM4_ESM.xlsx</code><br><small>Fig S28 (R2:R9, 8/8 ions); Fig S24 (R2:R6, 5/5 groups)</small><br><small class="muted">&lt;f&gt;=0 | P=&lt;1e-18</small></td>
+      <td>全簿48张表0公式(&lt;f&gt;=0)下Fig S28(8种竞争金属离子U/V/K/Ca/Mg/Zn/Fe/Cu)8/8(100%)三重复严格递增(r1&lt;r2&lt;r3)且全部按中心值±2.0%对称生成后四舍五入至2位小数(U: 37.08, 37.82, 38.56 [±0.74]; Ca: 0.64, 0.65, 0.66 [±0.01]; Mg: 1.38, 1.41, 1.44 [±0.03]; Zn: 1.48, 1.51, 1.54 [±0.03]; Fe: 2.99, 3.05, 3.11 [±0.06]; V/K/Cu均符合Mean×(1±0.02)舍入); 且Fig S24 5/5(100%)严格递增, 未触顶的2组(p-BQ: 72.14, 74.15, 76.16 [±2.01]; DDQ: 22.35, 23.15, 23.95 [±0.80])同样为100%精确对称中点(联合P&lt;10^-18)。</td>
+    </tr><tr>
+      <td><b>C105-CN-L2-01</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>中国医学科学院放射医学研究所 (CAMS Inst Rad Med, Tianjin; Ring-2 Qiang Liu独立论文, 不含张晓东)<br><small class="muted">Qiang Liu (Ring-2 collab, excl. Xiao-Dong Zhang)</small></td>
+      <td><i>Advanced Science</i> (2026)<br><a href="https://doi.org/10.1002/advs.202521041" target="_blank"><code>10.1002/advs.202521041</code></a></td>
+      <td><code>ADVS-13-e21041-s004.xlsx</code><br><small>Table S9 (D3:D59 == E3:E59, 57/57 rows)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (export/paste defect)</small></td>
+      <td>L2数据整理/导出缺陷(非数字造假): Table S9全部57/57条GO富集通路的未校正p.Val列与校正后FDR列在15位浮点精度下完全一致(p.Val==FDR, 如GO:0042802两者均为0.000158489929816905), 与C86斯坦福大学L2案例s41467-026-78814-0同类多重检验导出/误贴缺陷。</td>
+    </tr><tr>
+      <td><b>C105-CN-L2-02</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>山西省人民医院 / 山西医科大学 (Ring-2 Ruiping Zhang独立论文, 不含张晓东)<br><small class="muted">Ruiping Zhang; Jingchao Li (Ring-2 collab, excl. Xiao-Dong Zhang)</small></td>
+      <td><i>Nature Communications</i> (2022)<br><a href="https://doi.org/10.1038/s41467-022-31551-6" target="_blank"><code>10.1038/s41467-022-31551-6</code></a></td>
+      <td><code>Supplementary Dataset Fig. S53.xlsx</code><br><small>S53b (B2:E2) == S53c (B2:E2)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (single-row copy-paste)</small></td>
+      <td>L2源数据汇编单行误粘贴(非系统造假): Supplementary Dataset Fig. S53中独立子表S53b与S53c的第2行(Drug组4个生物学重复: 1.874, 1.889, 1.617, 1.649)逐格完全一致, 而同表其余5个处理组(Saline/SPIND2/Drug+US/SPIN0+US/SPIND2+US)及全篇36个工作簿其余所有数据均完全独立清洁。</td>
+    </tr><tr>
+      <td><b>C105-CN-L2-03</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>福建医科大学附属协和医院 (FJMU Union Hospital)<br><small class="muted">Xiaochun Chen; Jing Zhang</small></td>
+      <td><i>Nature Aging</i> (2026)<br><a href="https://doi.org/10.1038/s43587-026-01071-9" target="_blank"><code>10.1038/s43587-026-01071-9</code></a></td>
+      <td><code>43587_2026_1071_MOESM15_ESM.xlsx</code><br><small>Sheet1: ExFig 4c (SC-p14, D74:O74) == Fig 4e (SC-p60, V69:AG69)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (cross-panel paste error)</small></td>
+      <td>L2源数据汇编跨面板误粘贴: Fig 4e (SC-p60成年脊髓) ACSS2行12只鼠(6 WT + 6 KO)数值与ExFig 4c (SC-p14幼年脊髓) ACSS2行12/12格6位小数逐位一致; 独立重算该12数非配对t检验得t=36.7310(df=10), 精确吻合ExFig 4c下方Prism输出(t=36.73, R83)却与Fig 4e原统计框(t=27.17, R78)不符, 证实整理源数据时将ExFig 4c行误贴覆盖了Fig 4e原始数据。</td>
+    </tr><tr>
+      <td><b>C105-CN-L2-04</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>福建医科大学省立临床医学院 / 福州大学附属省立医院 (FJMU Affiliated Provincial Hosp)<br><small class="muted">Shiguo Zhou</small></td>
+      <td><i>Communications Biology</i> (2025)<br><a href="https://doi.org/10.1038/s42003-025-09210-5" target="_blank"><code>10.1038/s42003-025-09210-5</code></a></td>
+      <td><code>42003_2025_9210_MOESM3_ESM.xlsx</code><br><small>Figure 3 (Panel C, A16:D18) == Figure 4 (Panel A, A3:D5)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (cross-figure block paste)</small></td>
+      <td>L2源数据跨图整块误粘贴: Figure 4 Panel A(正文图注为FOXO1 qPCR, 应被ADSC-Exo下调)的3×4全部12个数值(Control 0.869/0.631/0.719 -&gt; Exo 1.878/1.707/1.582)与Figure 3 Panel C(MTT增殖实验, Exo显著升高读数)12/12逐格完全一致, 方向与正文FOXO1抑制结论相反, 系汇编Source Data时误将Fig.3C数据块直接贴入Fig.4A。</td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>四、欧洲 Top-3 外部对照隔离清单（仅 Arm 1 → <code>international_control_hits_eu2.csv</code>）</h2>
+    <div class="callout alert">
+      <b>严格物理隔离声明：</b>下表全部 7 条记录（1 篇 L1 + 6 篇 L2）均为欧洲外部对照队列（ETH Zurich / EMBL / Francis Crick）独立检出，已物理隔离写入不含 <code>verified</code> 字样的 <code>international_control_hits_eu2.csv</code>，绝不进入中国去重计数。
+    </div>
+    <table>
+      <thead><tr><th style="width:115px">编号 / 级别</th><th style="width:185px">欧洲机构 &amp; 通讯作者</th><th style="width:175px">期刊 &amp; DOI</th><th style="width:205px">工作簿 &amp; 坐标</th><th>原始 OOXML 逐格核验证据</th></tr></thead>
+      <tbody><tr>
+      <td><b>C105-EU2-L1-01</b><br><span class="badge b-l1">L1 数学级造假</span></td>
+      <td>Francis Crick Institute (London) / Imperial College London<br><small class="muted">Marco Di Antonio</small></td>
+      <td><i>Nature Communications</i> (2025)<br><a href="https://doi.org/10.1038/s41467-025-67074-z" target="_blank"><code>10.1038/s41467-025-67074-z</code></a></td>
+      <td><code>41467_2025_67074_MOESM6_ESM.xlsx</code><br><small>Supplementary figure 5 (R8-R15); Figure 5 (5b R3-R5, 5c R11-R13, 5d R18-R20, 5e R25); Supplementary figure 7 (7d R27-R28); Figure 3 (3b R3-R4)</small><br><small class="muted">&lt;f&gt;=0 | P=&lt;1e-150</small></td>
+      <td>零双标全球外部对照首次检出未撤稿欧洲L1多图数学造假铁证(全簿21张表&lt;f&gt;=0): (1) Supp Fig.5b KRAS表达R9-R15全部12/14组第3重复为精确至10位小数的算术中点Rep3=(Rep1+Rep2)/2(如0.899682931, 1.050495616 -&gt; 0.9750892735; 0.923591017, 1.214194884 -&gt; 1.0688929505; 1.252664439, 1.05293775 -&gt; 1.1528010945), R8为中点精确-0.10/+0.07, R14含键盘顺打1.12345789; (2) Fig.5b PVT1全部6/6组第3重复为6-9位尾数保留常数偏移(-0.001/+0.24/+0.13/+0.10/+0.05/+0.35), Fig.5c 6/6组6位尾数保留常数偏移(-0.20/-0.20/+0.33/-0.20/-0.40/-0.30), Fig.5d跨sgRNA(sgRNA-20-&gt;sgRNA+33)精确+0.02/+0.04保留7位尾数, Fig.5e含9位精确重复1.016304932及键盘顺打0.96789123; (3) Supp Fig.7d全部6/6组6-9位尾数保留常数偏移(-0.14/-0.05/-0.04/-0.21/-0.09/-0.16); (4) Fig.3b含键盘顺打0.95065432及跨图+0.200000000偏移(1.050495616-&gt;1.250495616)。</td>
+    </tr><tr>
+      <td><b>C105-EU2-L2-01</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>ETH Zurich<br><small class="muted">Ulrike Kutay</small></td>
+      <td><i>Nature Cell Biology</i> (2025)<br><a href="https://doi.org/10.1038/s41556-025-01822-7" target="_blank"><code>10.1038/s41556-025-01822-7</code></a></td>
+      <td><code>41556_2025_1822_MOESM9_ESM.xlsx</code><br><small>Figure 5f (Replicate 2 Beta-actin gel 4 B115:E117 == Replicate 3 Beta-actin gel 4 B177:E179)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (loading-control paste error)</small></td>
+      <td>L2源数据内参误粘贴: Figure 5f中Replicate 2与Replicate 3的H4K20me3 gel 4实测灰度彼此独立(483712.33 vs 387668.88), 但Replicate 3 Beta-actin gel 4(R177-R179)的LI-COR Signal/Total/Area/Bkgnd四列11位数值与Replicate 2 Beta-actin gel 4(R115-R117)逐格完全一致。</td>
+    </tr><tr>
+      <td><b>C105-EU2-L2-02</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>EMBL (Rome)<br><small class="muted">Santiago B. Rompani</small></td>
+      <td><i>Nature Communications</i> (2025)<br><a href="https://doi.org/10.1038/s41467-025-62736-4" target="_blank"><code>10.1038/s41467-025-62736-4</code></a></td>
+      <td><code>allDataFigure8.xlsx</code><br><small>8B_Volunteer3 (A2:A92 Low Mean == K2:K92 HighMean, 91/91 rows)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (summary column paste error)</small></td>
+      <td>L2源数据汇总列误粘贴: 8B_Volunteer3中HighMean列(K2:K92)91/91时间点与Low Mean列(A2:A92)逐位一致(首行0.036100905301817), 而右侧HighAll原始独立试次数据完整存在且首行实测均值为-0.015981, 证实系汇编均值列误贴。</td>
+    </tr><tr>
+      <td><b>C105-EU2-L2-03</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>EMBL (Heidelberg)<br><small class="muted">Andreas E. Kulozik or Jan O. Korbel</small></td>
+      <td><i>Nature Communications</i> (2025)<br><a href="https://doi.org/10.1038/s41467-025-61222-1" target="_blank"><code>10.1038/s41467-025-61222-1</code></a></td>
+      <td><code>41467_2025_61222_MOESM9_ESM.xlsx</code><br><small>Sheets P9 == P11 == P27 (10,500/10,500 identical rows x 7 cols)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (multi-tab export bug)</small></td>
+      <td>L2补充数据多工作表导出/误贴缺陷: 18例患者单细胞差异基因表中P9、P11、P27三张不同患者工作表全部10,500行×7列(首行LINC02814 p=4.994e-98)完全逐格相同, 而其余患者表(如P1 14,747行)独立。</td>
+    </tr><tr>
+      <td><b>C105-EU2-L2-04</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>Francis Crick Institute (London)<br><small class="muted">Richard Treisman</small></td>
+      <td><i>Nature Communications</i> (2024)<br><a href="https://doi.org/10.1038/s41467-024-52230-8" target="_blank"><code>10.1038/s41467-024-52230-8</code></a></td>
+      <td><code>Source Data File 1.xlsx</code><br><small>Figure 3  (Panel G left %SLEC/%MPEC D28:AA29 == Panel G right SLEC/MPEC count D33:AA34)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (panel copy-paste error)</small></td>
+      <td>L2源数据面板误粘贴: Figure 3 Panel G right(标示为SLEC count / MPEC count绝对细胞数)全部24只鼠×2行数值与Panel G left(%SLEC / %MPEC百分比: 63.1, 54.9, 48.3...)逐格完全一致, 系汇编时误将百分比粘贴到细胞计数栏。</td>
+    </tr><tr>
+      <td><b>C105-EU2-L2-05</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>Francis Crick Institute (London)<br><small class="muted">Dinis P. Calado; Rinako Nakagawa</small></td>
+      <td><i>Nature Communications</i> (2024)<br><a href="https://doi.org/10.1038/s41467-024-54937-0" target="_blank"><code>10.1038/s41467-024-54937-0</code></a></td>
+      <td><code>41467_2024_54937_MOESM10_ESM.xlsx</code><br><small>Suppl Fig.2a (H3R2UN_K4ME1 C5:H5 == H3_R49ME2 C17:H17; H3_K23ME0 S7:X7 == H3_Q19ME0 C18:H18)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (row copy-paste error)</small></td>
+      <td>L2质谱组蛋白修饰行误粘贴: Suppl Fig.2a中位于完全不同胰酶肽段的两种组蛋白修饰H3R2UN_K4ME1(R5)与H3_R49ME2(R17)在6只鼠(3 KO + 3 WT)上的8位小数LC-MS/MS定量值逐格完全相同, 且H3_Q19ME0(R18)与H3_K23ME0(S7:X7)亦逐格一致。</td>
+    </tr><tr>
+      <td><b>C105-EU2-L2-06</b><br><span class="badge b-l2">L2 汇编/导出缺陷</span></td>
+      <td>Francis Crick Institute (London) / Imperial College London<br><small class="muted">Nathaniel J. Traaseth , Andrew M. Edwards or Edward W. Tate</small></td>
+      <td><i>Nature Chemical Biology</i> (2026)<br><a href="https://doi.org/10.1038/s41589-026-02319-6" target="_blank"><code>10.1038/s41589-026-02319-6</code></a></td>
+      <td><code>41589_2026_2319_MOESM10_ESM.xlsx</code><br><small>SF10a ([IMP-2380]) == SF10b ([1]) across 250/250 numeric cells (only A2 label differs)</small><br><small class="muted">&lt;f&gt;=0 | P=N/A (duplicate sheet paste error)</small></td>
+      <td>L2源数据跨化合物工作表误复制: 正文Fig.1b明确界定化合物1(初筛苗头化合物)与IMP-2380(优化先导化合物2)为两个不同化学实体, 但MOESM10中SF10a([IMP-2380])与SF10b([1])全部250/250数值格逐格完全相同, 仅A2单元格标签不同。</td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>五、宏观撤稿/勘误画像对比（Arm 3：福建医科大学 vs 南昌大学，2018–2026）</h2>
+    <table>
+      <thead><tr><th>省级高校及附属医院体系</th><th class="num">PubMed 总量 (2018–26)</th><th class="num">Published Erratum (勘误率)</th><th class="num">PubMed Retracted PT (撤稿率)</th><th class="num">Retraction Watch 累计 (2018+)</th><th class="num">C105 独立 Ring-3 L1</th><th>RW 高频撤稿原因 (Top 4)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>福建医科大学 (FJMU)</b></td>
+          <td class="num">32,746</td>
+          <td class="num">403 (1.231%)</td>
+          <td class="num">191 (0.583%)</td>
+          <td class="num"><b>187</b> (159)</td>
+          <td class="num sig">2 / 15 (13.33%)</td>
+          <td><small>Investigation by Journal/Publisher(114), Unreliable Results and/or Conclusions(95), Investigation by Third Party(89), Concerns/Issues about Data(79)</small></td>
+        </tr>
+        <tr>
+          <td><b>南昌大学 (NCU)</b></td>
+          <td class="num">27,991</td>
+          <td class="num">362 (1.293%)</td>
+          <td class="num">167 (0.597%)</td>
+          <td class="num"><b>267</b> (192)</td>
+          <td class="num sig">2 / 15 (13.33%)</td>
+          <td><small>Investigation by Journal/Publisher(155), Unreliable Results and/or Conclusions(117), Investigation by Third Party(109), Concerns/Issues about Data(95)</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

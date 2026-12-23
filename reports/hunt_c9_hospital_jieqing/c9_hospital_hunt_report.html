@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>C9/985 附属医院杰青队列 Source Data 三层取证审计报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 28px 36px; background: #f5f7fb; color: #1b2430; line-height: 1.6; }
+  .container { max-width: 1320px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 8px; color: #0f172a; }
+  h2 { font-size: 19px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; color: #0f172a; }
+  .subtitle { color: #475569; font-size: 14px; margin-bottom: 20px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .kpi .num { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .kpi.danger .num { color: #b91c1c; }
+  .kpi.warn .num { color: #b45309; }
+  .kpi .lbl { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12.5px; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 18px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  tr.hit-row { background: #fef2f2; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge.l1 { background: #dc2626; }
+  .badge.l2 { background: #d97706; }
+  .muted { color: #64748b; font-size: 12px; }
+  .hit-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .border-l1 { border-left: 5px solid #dc2626; }
+  .border-l2 { border-left: 5px solid #d97706; }
+  .hit-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .hit-title { font-size: 15px; font-weight: 600; color: #0f172a; margin-bottom: 8px; }
+  .hit-meta { font-size: 13px; color: #334155; background: #f8fafc; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
+  .panel-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: #fcfcfd; }
+  .panel-hdr { margin-bottom: 6px; font-size: 13.5px; }
+  .kv-table { box-shadow: none; margin: 0; background: transparent; }
+  .kv-table th { width: 130px; background: transparent; color: #475569; border-bottom: 1px dashed #e2e8f0; }
+  .kv-table td { border-bottom: 1px dashed #e2e8f0; word-break: break-word; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>C9/985 附属医院杰青队列（2019–2025 未标记论文）Source Data 与公式泄露三层取证审计报告</h1>
+  <div class="subtitle">生成时间（UTC）：2026-12-15T17:08:32Z &nbsp;|&nbsp; 执行节点：R2 服务器（只读复用 <code>excel_forensics.py</code> + <code>jieqing_papers.jsonl</code> + <code>retraction_watch.sqlite</code>）</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">804</div><div class="lbl">未标记 C9/985 及顶尖医院杰青论文<br/>(2019–2024: 451 篇 | 2025: 353 篇)</div></div>
+    <div class="kpi"><div class="num">250 / 91</div><div class="lbl">已审计 .xlsx 文件 / 独立顶刊论文<br/>(130 Source Data + 120 Supp Data)</div></div>
+    <div class="kpi"><div class="num">2,066 / 327k</div><div class="lbl">扫描工作表 / XML &lt;f&gt; 公式总数<br/>(解析错误 = 0；活体 RAND = 0)</div></div>
+    <div class="kpi danger"><div class="num">6 篇 (10 面板)</div><div class="lbl">严格人工复核 L1 铁证命中<br/>(占 91 篇审计论文 6.59%)</div></div>
+    <div class="kpi warn"><div class="num">2 篇 (2 面板)</div><div class="lbl">严格人工复核 L2 高度可疑命中<br/>(L1+L2 合计 8 篇 / 8.79%)</div></div>
+    <div class="kpi"><div class="num">52,402</div><div class="lbl">显式归因剔除的原始良性告警<br/>(+18 条命中 = 52,420 零遗漏)</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>核心情报印证：</strong>Agent 13 证实中国顶尖高校 76%–93% 的生物医学撤稿源于附属临床医院且存在 2.32–3.82 年检出滞后期。本次在 91 篇尚未出现任何撤稿/勘误/关注声明的 Nature Portfolio 附属医院杰青论文中，通过原始 XML 逐格复核精准捕获 <strong>6 篇 L1 铁证 + 2 篇 L2 异常</strong>；其中<strong>山东大学齐鲁医院（2 篇 L1）</strong>与<strong>南京大学医学院附属鼓楼医院（2 篇 L1）</strong>呈现同院双命中聚集。
+  </div>
+
+  <h2>一、严格人工核验确认的 L1 / L2 异常案卷（零假阳性）</h2>
+  
+    <div class="hit-card border-l1">
+      <div class="hit-head">
+        <div><span class="badge l1">HIT-01 · L1</span> <strong>Nature chemical biology (2024)</strong> &mdash; <code>10.1038/s41589-023-01456-6</code></div>
+        <div class="muted">PMID: 37945893 | PMCID: N/A | Grant: <code>31725007</code></div>
+      </div>
+      <div class="hit-title">Structure of GPR101-Gs enables identification of ligands with rejuvenating potential.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Shandong University</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Xiao Yu; Ning Gao; Jin-Peng Sun</span><br/>
+        <span><strong>临床署名：</strong>NHC Key Laboratory of Otorhinolaryngology, Qilu Hospital of Shandong University, and Department of Biochemistry and Molecular Biology, School of Basic Medical Sciences, Cheeloo College of Medicine, Shandong University, Jinan, China.</span><br/>
+        <span><strong>文件：</strong><code>41589_2023_1456_MOESM13_ESM.xlsx (Source Data Extended Data Fig. 9)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-01A</span> <strong>Exact Affine Synthesis of Entire Aged Cohort (24/24 cells)</strong> <span class="muted">(Layer A (Tier-3 Affine))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>ED_Fig. 9b</code> &nbsp;|&nbsp; A: <code>C6:F11 (M, 8w; 4 groups x 6 mice, GH ng/ml)</code> &harr; B: <code>G6:J11 (M, 18m; 4 groups x 6 mice, GH ng/ml)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Pasted values (0 XML &lt;f&gt; formulas); exact affine mapping y = 0.4*x - 1.078 across permuted columns (C-&gt;J 6/6 exact; D-&gt;H 5/6 exact + H10:+1.0; E-&gt;G 5/6 exact + G10:+1.0; F-&gt;I 5/6 exact + I11:+0.9)</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>C6:C11=[7.969672, 6.83478, 7.00011, 8.45838, 7.4532, 7.6072]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>J6:J11=[2.109869, 1.655912, 1.722044, 2.305352, 1.90328, 1.96488]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>21/24 cells exact to 1e-7 (r=0.99999999999995, RMSE=7.02e-8); remaining 3 cells exact +1.0 (G10, H10) or +0.9 (I11); p &lt; 1e-120</code></td></tr>
+            <tr><th>人工复核结论</th><td>18月龄4个基因型×给药组全部24只小鼠的血清GH（ng/ml）数值均由8周龄4组数值经精确线性变换 y = 0.4x - 1.078（列置换 C→J, D→H, E→G, F→I）生成后“粘贴为数值”，仅对G10(+1.0)、H10(+1.0)、I11(+0.9)作整值微调；原始XML无任何公式。数学巧合概率 &lt; 10^-120，属铁证级L1异常。</td></tr>
+          </table>
+        </div>
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-01B</span> <strong>Exact Affine Synthesis of Aged Treatment Group (6/6 cells)</strong> <span class="muted">(Layer A (RANSAC Affine Follow-up))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>ED_Fig. 9c</code> &nbsp;|&nbsp; A: <code>D6:D11 (M, 8w | Gpr101fl/fl, AA-14; IGF-1 ng/ml)</code> &harr; B: <code>H6:H11 (M, 18m | Gpr101fl/fl, AA-14; IGF-1 ng/ml)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Pasted values (0 XML &lt;f&gt; formulas); exact affine mapping H = 0.65*D - 17.8 (4/6 exact to 0.000000; H6 &amp; H9 shifted by exact -20.0000)</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>D6:D11=[270, 287.24, 255.48, 337.48, 282.84, 291.16]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>H6:H11=[137.7, 168.906, 148.262, 181.562, 166.046, 171.454]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>H - 0.65*D = [-37.8, -17.8, -17.8, -37.8, -17.8, -17.8] to machine precision (residual = 0.0)</code></td></tr>
+            <tr><th>人工复核结论</th><td>同一工作簿的ED_Fig. 9c（血清IGF-1）中，18月龄AA-14给药组(H6:H11)全部6只小鼠由8周龄同组(D6:D11)经 y = 0.65x - 17.8 精确生成（4个零残差、H6与H9精确减20.0），与ED_Fig. 9b构成同文件跨面板系统性L1铁证。</td></tr>
+          </table>
+        </div>
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-01C</span> <strong>6-Hour Constant-Offset Copy Between Young &amp; Aged Groups</strong> <span class="muted">(Layer A (Tier-2 Constant Offset))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>ED_Fig. 9d</code> &nbsp;|&nbsp; A: <code>N21:N26 (8w, AA-14 mouse #6, Hours 17-22)</code> &harr; B: <code>T9:T14 (18m, Vehicle mouse #6, Hours 5-10)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Constant offset T = N - 5.6 across 6 consecutive non-monotonic hours (0 XML &lt;f&gt; formulas)</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>N21:N26=[22, 24.6, 17.1, 18.7, 18, 22.1]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>T9:T14=[16.4, 19, 11.5, 13.1, 12.4, 16.5]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>length=6, constant_offset=-5.6, max_offset_residual=1.78e-15</code></td></tr>
+            <tr><th>人工复核结论</th><td>同一工作簿的ED_Fig. 9d（能量消耗时序）中，18m Vehicle组6号鼠第5-10小时数值与8w AA-14组6号鼠第17-22小时数值呈精确恒定平移 -5.6 Kcal/kg/h（残差 1.78e-15），与9b、9c形成三联铁证。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l1">
+      <div class="hit-head">
+        <div><span class="badge l1">HIT-02 · L1</span> <strong>Nature communications (2025)</strong> &mdash; <code>10.1038/s41467-025-65141-z</code></div>
+        <div class="muted">PMID: 41253787 | PMCID: PMC12627490 | Grant: <code>32025019</code></div>
+      </div>
+      <div class="hit-title">TBC1D1 functions as a negative regulator of satellite cells for muscle regeneration.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Nanjing University</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Shuai Chen; Hong-Yu Wang</span><br/>
+        <span><strong>临床署名：</strong>State Key Laboratory of Pharmaceutical Biotechnology, Department of Endocrinology, Nanjing Drum Tower Hospital, The Affiliated Hospital of Nanjing University Medical School, Model Animal Research Center, Nanjing University, Nanjing, China.</span><br/>
+        <span><strong>文件：</strong><code>41467_2025_65141_MOESM4_ESM.xlsx (Source Data)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-02</span> <strong>Entire 16-Cell Multi-Group Q-PCR Table Duplicated Across Different Genes (Pax7 vs Myog)</strong> <span class="muted">(Layer A (Tier-1 Exact Duplicate))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Figure S12b vs Figure S12d</code> &nbsp;|&nbsp; A: <code>Figure S12b!A4:C12 (Pax7 mRNA levels: WT n=4, mdx n=9, mdx/TBC1D1KO n=3)</code> &harr; B: <code>Figure S12d!A4:C12 (Myog mRNA levels: WT n=4, mdx n=9, mdx/TBC1D1KO n=3)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Exact 16/16 bit-for-bit IEEE-754 copy across 2 distinct genes and 3 genotypes (including internal duplicate 0.764756 at B4 &amp; B8)</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>WT=[1.184477, 0.916087, 0.620933, 1.278503]; mdx=[0.764756, 0.775451, 0.80285, 0.638423, 0.764756...]; KO=[1.323675, 1.128275, 0.9289]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>WT=[1.184477, 0.916087, 0.620933, 1.278503]; mdx=[0.764756, 0.775451, 0.80285, 0.638423, 0.764756...]; KO=[1.323675, 1.128275, 0.9289]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>16/16 exact 6-decimal matches, max_abs_diff=0.0, raw_ieee754_exact_matches=16</code></td></tr>
+            <tr><th>人工复核结论</th><td>Figure S12b（Pax7 mRNA）与Figure S12d（Myog mRNA）两个不同肌肉发育标志基因的全部3个基因型组（WT n=4、mdx n=9、mdx/TBC1D1KO n=3）共16个6位小数Q-PCR数据完全逐位相同（连同mdx组内部B4与B8重复值0.764756亦原样复制），属L1级跨基因整表复制异常。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l1">
+      <div class="hit-head">
+        <div><span class="badge l1">HIT-03 · L1</span> <strong>Nature communications (2025)</strong> &mdash; <code>10.1038/s41467-025-66684-x</code></div>
+        <div class="muted">PMID: 41298552 | PMCID: PMC12749971 | Grant: <code>32425019</code></div>
+      </div>
+      <div class="hit-title">Enhancer regulator MLL4 controls skeletal muscle metabolic efficiency by limiting AMPK-mediated fuel catabolism.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Nanjing University</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Hai-Long Piao; Zhenji Gan</span><br/>
+        <span><strong>临床署名：</strong>State Key Laboratory of Pharmaceutical Biotechnology, Division of Spine Surgery, Department of Orthopedic Surgery, Nanjing Drum Tower Hospital, The Affiliated Hospital of Nanjing University Medical School, Model Animal Research Center, School of Medicine, Nanjing University, Nanjing, China.</span><br/>
+        <span><strong>文件：</strong><code>41467_2025_66684_MOESM10_ESM.xlsx (Source Data)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-03</span> <strong>12-Mouse Q-PCR Dataset Duplicated Bit-for-Bit Across Different Genes (AchRδ vs Utrn)</strong> <span class="muted">(Layer A (Tier-1 Exact Duplicate))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>extended fig 1</code> &nbsp;|&nbsp; A: <code>extended fig 1!AE3:AE14 (AchRδ: WT-1..6 &amp; MKO-1..6)</code> &harr; B: <code>extended fig 1!AE75:AE86 (Utrn / Utrophin: WT-1..6 &amp; MKO-1..6)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Exact 12/12 bit-for-bit IEEE-754 copy across 2 distinct genes while intervening genes (AchRγ, Agrn, Rapsn, GABPA) are distinct</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>WT=[0.972813, 0.73735, 0.937019, 1.18081, 1.055183, 1.116825]; MKO=[0.626092, 0.812209, 0.626158, 0.817623, 0.914507, 0.676573]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>WT=[0.972813, 0.73735, 0.937019, 1.18081, 1.055183, 1.116825]; MKO=[0.626092, 0.812209, 0.626158, 0.817623, 0.914507, 0.676573]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>12/12 exact 6-decimal matches, max_abs_diff=0.0, raw_ieee754_exact_matches=12</code></td></tr>
+            <tr><th>人工复核结论</th><td>extended fig 1中AchRδ与Utrn(Utrophin)两个不同基因的12只小鼠（WT-1~6与MKO-1~6）6位小数Q-PCR表达量完全逐位相同，中间相隔的AchRγ、Agrn、Rapsn、GABPA均为独立数据。且与HIT-02同属南京大学医学院附属鼓楼医院/模式动物研究所2025年Nat Commun骨骼肌研究，构成同机构聚集信号。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l1">
+      <div class="hit-head">
+        <div><span class="badge l1">HIT-04 · L1</span> <strong>Nature communications (2024)</strong> &mdash; <code>10.1038/s41467-024-49549-7</code></div>
+        <div class="muted">PMID: 38886341 | PMCID: PMC11183137 | Grant: <code>82125021</code></div>
+      </div>
+      <div class="hit-title">NCF4 attenuates colorectal cancer progression by modulating inflammasome activation and immune surveillance.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Shandong University</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Si Ming Man; Xiangbo Meng; Tao Xu; Xiaopeng Qi</span><br/>
+        <span><strong>临床署名：</strong>Key Laboratory for Experimental Teratology of the Ministry of Education, Advanced Medical Research Institute, Qilu Hospital, Cheeloo College of Medicine, Shandong University, Jinan, 250012, Shandong, China.</span><br/>
+        <span><strong>文件：</strong><code>41467_2024_49549_MOESM9_ESM.xlsx (Source Data)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-04</span> <strong>Biological Replicate Mouse Duplicated Across 24 Timepoints with 1-Row Deletion Shift</strong> <span class="muted">(Layer A (Tier-1 Exact Duplicate + Shift))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Figure 3</code> &nbsp;|&nbsp; A: <code>Figure 3!AL3:AL27 (Figure 3a, Ncf4-/- -CRC mouse #12, Days 0-40)</code> &harr; B: <code>Figure 3!AM3:AM26 (Figure 3a, Ncf4-/- -CRC mouse #13, Days 0-38)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Exact 15-point match (AL3:AL17 == AM3:AM17, Days 0-26) + exact 9-point 1-row shifted match (AL19:AL27 == AM18:AM26, omitting AL18=100.4673) = 24/24 points identical</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>AL3:AL17=[100, 100, 102.3364, 99.53271, 98.13084, 96.26168, 94.39252, 88.31776, 83.17757, 83.64486, 90.18691, 95.3271, 100.4673, 98.59813, 100.9346]; AL19:AL27=[101.8692..105.1402]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>AM3:AM17=[100, 100, 102.3364, 99.53271, 98.13084, 96.26168, 94.39252, 88.31776, 83.17757, 83.64486, 90.18691, 95.3271, 100.4673, 98.59813, 100.9346]; AM18:AM26=[101.8692..105.1402]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>24/24 exact 7-significant-digit matches (15 aligned + 9 shifted by 1 row), max_abs_diff=0.0</code></td></tr>
+            <tr><th>人工复核结论</th><td>Figure 3a结直肠癌模型Ncf4-/--CRC组中，13号鼠(AM列)第0-26天共15个时间点与12号鼠(AL列)完全逐位一致（7位有效数字），删去第27天单格(AL18=100.4673)后，后续第27-38天9个时间点继续与AL19:AL27完全一致（24/24复制）。与HIT-01同属山东大学齐鲁医院。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l1">
+      <div class="hit-head">
+        <div><span class="badge l1">HIT-05 · L1</span> <strong>Nature communications (2025)</strong> &mdash; <code>10.1038/s41467-025-67765-7</code></div>
+        <div class="muted">PMID: 41436468 | PMCID: PMC12847740 | Grant: <code>32025017</code></div>
+      </div>
+      <div class="hit-title">A brain-to-small intestine circuit mediates morphine-induced constipation in male mice.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>USTC</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Xiaoqing Chai; Zhi Zhang; Sheng Wang; Peng Cao</span><br/>
+        <span><strong>临床署名：</strong>Department of Anesthesiology, The First Affiliated Hospital of USTC, Hefei National Laboratory for Physical Sciences at the Microscale, Division of Life Sciences and Medicine, University of Science and Technology of China, Hefei, China.</span><br/>
+        <span><strong>文件：</strong><code>41467_2025_67765_MOESM8_ESM.xlsx (Source Data)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-05</span> <strong>Biological Replicate Mouse Duplicated Across All 5 Post-Treatment Timepoints (Distinct Baseline)</strong> <span class="muted">(Layer A (Tier-1 Exact Duplicate))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Fig1</code> &nbsp;|&nbsp; A: <code>Fig1!K3:K8 (Figure 1b, Control Saline mouse #9: BL=171.52, 2h-10h)</code> &harr; B: <code>Fig1!L3:L8 (Figure 1b, Control Saline mouse #10: BL=182.85, 2h-10h)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Distinct BL baseline (171.52 vs 182.85), then 5/5 post-treatment timepoints (2h, 4h, 6h, 8h, 10h) bit-for-bit identical including 3-decimal value 63.235</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>K4:K8=[46.51, 20.69, 66.37, 77.33, 63.235]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>L4:L8=[46.51, 20.69, 66.37, 77.33, 63.235]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>5/5 post-treatment exact matches, max_abs_diff=0.0, raw_ieee754_exact_matches=5</code></td></tr>
+            <tr><th>人工复核结论</th><td>Figure 1b生理盐水对照组中，9号鼠(K列)与10号鼠(L列)基线值不同(171.52 vs 182.85)，但给药后2h/4h/6h/8h/10h全部5个连续测量点完全逐位一致（含3位小数63.235），而同组其余8只小鼠均为独立连续测量值，属L1级实验重复列复制。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l1">
+      <div class="hit-head">
+        <div><span class="badge l1">HIT-06 · L1</span> <strong>Nature cell biology (2025)</strong> &mdash; <code>10.1038/s41556-025-01610-3</code></div>
+        <div class="muted">PMID: 40033101 | PMCID: N/A | Grant: <code>81925028</code></div>
+      </div>
+      <div class="hit-title">PRMT5-mediated arginine methylation stabilizes GPX4 to suppress ferroptosis in cancer.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Xi&#x27;an Jiaotong University; PLA General / 301 Hospital</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Wenyi Wei; Boyi Gan; Lei Li</span><br/>
+        <span><strong>临床署名：</strong>Department of Urology, The First Affiliated Hospital of Xi&#x27;an Jiaotong University, Xi&#x27;an, Shaanxi, China.</span><br/>
+        <span><strong>文件：</strong><code>41556_2025_1610_MOESM19_ESM.xlsx (Source Data Tables 1-16)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-06A</span> <strong>Cross-Experiment Exact Affine Reuse of Vehicle Control Curves as CM Control Curves (45 data points across 2 cell lines)</strong> <span class="muted">(Layer A (Tier-3 Linear Rescaling))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Extended Data Figure 1</code> &nbsp;|&nbsp; A: <code>EDF1!K65:M71 (1e HEK-293T RSL3 Vehicle, 21 pts) &amp; K76:M83 (1e HeLa RSL3 Vehicle, 24 pts)</code> &harr; B: <code>EDF1!K148:M154 (1j HEK-293T RSL3 CM, 21 pts) &amp; K163:M170 (1j HeLa RSL3 CM, 24 pts)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>HEK-293T: CM = 1.03500575*Vehicle - 3.50057657 (r=0.99999999999993); HeLa: CM = 0.78103440*Vehicle + 21.89656090 (r=0.99999999999995); both obey a + b/100 = 1.000000 (same raw readings with shifted blank subtraction)</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>HEK-293T K65:K71=[99.77452, 98.42165, 98.75986, 98.08343, 92.33371, 80.49605, 70.68771]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>HEK-293T K148:K154=[99.76663, 98.36639, 98.71645, 98.01634, 92.06534, 79.8133, 69.66161]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>45/45 cells across 2 cell lines (21 HEK-293T + 24 HeLa), r=0.99999999999993..95, RMSE=2.76e-6..4.01e-6; plus 6 overlapping doses in HEK-293T IKE obeying 100-CM=1.04914*(100-Veh)</code></td></tr>
+            <tr><th>人工复核结论</th><td>Extended Data Fig. 1e（FIDAS-5药物处理实验Vehicle对照组）与Extended Data Fig. 1j（甲硫氨酸剥夺实验CM正常培养基对照组）属两个独立实验体系，但HEK-293T(21点)与HeLa(24点)全部三复孔RSL3剂量曲线呈精确线性映射 y = ax + 100(1-a)（r=0.99999999999995），数学上证明同一套原始读数被更改空白本底（HeLa组偏移达满量程21.9%）后跨实验重复使用。</td></tr>
+          </table>
+        </div>
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-06B</span> <strong>Constant-Offset Triplicate Columns Across 7-8 Consecutive Drug Doses (with IEEE-754 Artifacts)</strong> <span class="muted">(Layer A (Tier-2 Constant Offset))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Figure 4 &amp; Extended Data Figure 6</code> &nbsp;|&nbsp; A: <code>Figure 4!J50:J57 (HeLa Erastin shPRMT5-2 rep2, 8 doses) &amp; EDF6!C28:C34 (HeLa RSL3 shScramble rep1, 7 doses)</code> &harr; B: <code>Figure 4!K50:K57 (rep3, exact +0.909091% = +3/330) &amp; EDF6!E28:E34 (rep3, exact +1.030925% = +2/194)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Fig 4 J50:J57 -&gt; K50:K57: exact +0.909091% (+3 raw units) across 8 consecutive doses (27.6% -&gt; 0.3%); Fig 4 I46:I50 -&gt; K46:K50: +1.818185% (+6 units); EDF6 C28:C34 -&gt; E28:E34: +1.030925% (+2 units) across 7 consecutive doses</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>EDF6 C28:C34=[91.23711, 90.20619, 87.62887, 69.07216, 25.7732, 19.58763, 21.64948]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>EDF6 E28:E34=[92.26804, 91.23711, 88.65979, 70.10309, 26.80412, 20.61856, 22.68041]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>Fig 4: len=8, offset=+0.909091, resid=5e-7, 5 IEEE-754 artifacts; EDF6: len=7, offset=+1.030925, resid=5e-6, 5 IEEE-754 artifacts</code></td></tr>
+            <tr><th>人工复核结论</th><td>同一工作簿的Figure 4（shPRMT5-2）连续8个Erastin浓度（活力从27.6%骤降至0.3%，跨度90倍）复孔3恒等于复孔2精确加+3原始读数(+0.909091%)；Extended Data Fig. 6e（shScramble）连续7个RSL3浓度复孔3恒等于复孔1精确加+2原始读数(+1.030925%)，均携带大量IEEE-754浮点残留，独立生物复孔出现此恒定绝对差的概率极低。</td></tr>
+          </table>
+        </div>
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l1">L1-06C</span> <strong>In Vivo Xenograft Tumor Volume Block Duplication &amp; Hundreds-Digit Editing Across Independent Knockdown Groups (Figure 4f)</strong> <span class="muted">(Layer A (Tier-1 Exact Duplicate + Hundreds-Digit Perturbation))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Figure 4</code> &nbsp;|&nbsp; A: <code>Figure 4!H93:L99 (Figure 4f, shPRMT5-1, 5 mice x 7 days) &amp; W93:AA97 (shPRMT5-1+IKE, 5 mice x 5 days)</code> &harr; B: <code>Figure 4!M93:Q99 (Figure 4f, shPRMT5-2, 5 mice x 7 days) &amp; AB93:AF97 (shPRMT5-2+IKE, 5 mice x 5 days)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Pasted values (0 XML &lt;f&gt; formulas); (1) shPRMT5-1+IKE vs shPRMT5-2+IKE: ALL 25/25 tumor volumes across Days 15-23 copied/permuted verbatim (19/25 same cell incl. Y93:Y97==AD93:AD97, 6/25 swapped as 3 pairs across Days 17-21); (2) shPRMT5-1 vs shPRMT5-2: 10/10 exact on Days 15-17, Day 19 exact +/-100 &amp; +/-0.4 swaps, and Day 27 endpoint 5/5 exact hundreds-digit edits [-200, -100, +100, 0, -100] preserving all 4-decimal tails</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>Day 27 H99:L99=[1084.5635, 1049.496, 928.546, 884, 997.488]; Y93:Y97=[74.8045, 83.232, 108.974, 118.8, 140.45]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>Day 27 M99:Q99=[884.5635, 949.496, 1028.546, 884, 897.488]; AD93:AD97=[74.8045, 83.232, 108.974, 118.8, 140.45]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>40/40 cells across 2 independent shRNA xenograft comparisons (25/25 in IKE pair + 10/10 Days 15-17 &amp; 5/5 exact [-200,-100,+100,0,-100] Day 27 edits in Vehicle pair; 4-decimal tails .5635/.496/.546/.488 preserved verbatim)</code></td></tr>
+            <tr><th>人工复核结论</th><td>同一工作簿的Figure 4f（体内皮下移植瘤体积，mm³，原始XML无公式）中，两个独立shRNA敲低组之间存在大规模原样复制与百位数人工改写铁证：(1) shPRMT5-1+IKE与shPRMT5-2+IKE前5个测量日（第15–23天）全部25/25个4位小数瘤体积完全一致（19格同位精确复制含第3只鼠全程5天Y93:Y97==AD93:AD97，另6格在17–21天成对斜向互换）；(2) shPRMT5-1与shPRMT5-2第15、17天10/10逐位相同，第19天百位/小数位互换（±100、±0.4），终点第27天全部5/5只小鼠仅改写百位数（-200, -100, +100, 0, -100），完整保留 .5635/.496/.546/.488 全部尾数！属最典型体内实验L1级铁证。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l2">
+      <div class="hit-head">
+        <div><span class="badge l2">HIT-07 · L2</span> <strong>Nature communications (2024)</strong> &mdash; <code>10.1038/s41467-024-54488-4</code></div>
+        <div class="muted">PMID: 39578459 | PMCID: PMC11584794 | Grant: <code>82325010</code></div>
+      </div>
+      <div class="hit-title">Histone lactylation mediated by Fam172a in POMC neurons regulates energy balance.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Shanghai Jiao Tong University; Southern Medical Univ (Nanfang Hospital)</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Yi Zhang; Cheng Hu</span><br/>
+        <span><strong>临床署名：</strong>Shanghai Diabetes Institute, Shanghai Key Laboratory of Diabetes Mellitus, Shanghai Clinical Center for Diabetes, Shanghai Sixth People&#x27;s Hospital Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China.</span><br/>
+        <span><strong>文件：</strong><code>41467_2024_54488_MOESM4_ESM.xlsx (Source Data)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l2">L2-01</span> <strong>7-Consecutive-Day Exact +1.5 g Constant-Offset Mouse Body Weight Gain with IEEE-754 Artifact</strong> <span class="muted">(Layer A (Tier-2 Constant Offset))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Fig. 5G</code> &nbsp;|&nbsp; A: <code>Fig. 5G!R9:R15 (PFKO, ICV OX mouse #8, Days 6-12 BW gain g)</code> &harr; B: <code>Fig. 5G!S9:S15 (PFKO, ICV OX mouse #9, Days 6-12 BW gain g)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>Constant offset S = R + 1.5 across 7 consecutive non-monotonic days; raw XML S12 = 2.2000000000000002 (IEEE-754 artifact of 0.7 + 1.5)</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>R9:R15=[0.2, 0.5, 0.9, 0.7, 0.9, 1.2, 1.1]</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>S9:S15=[1.7, 2.0, 2.4, 2.2000000000000002, 2.4, 2.7, 2.6]</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>length=7, constant_offset=+1.5, max_offset_residual=2.22e-16, ieee754_artifact_count_b=1</code></td></tr>
+            <tr><th>人工复核结论</th><td>Fig. 5G小鼠体重增量(BW gain)中，PFKO+ICV OX组8号鼠与9号鼠在第6-12天连续7天出现完全一致的非单调日增减波动(+0.3, +0.4, -0.2, +0.2, +0.3, -0.1 g)，恒定相差+1.5 g，且XML原始值S12保留浮点计算残差2.2000000000000002。因原数据为1位小数，审慎定级L2并建议核查原始称重记录。</td></tr>
+          </table>
+        </div>
+    </div>
+    <div class="hit-card border-l2">
+      <div class="hit-head">
+        <div><span class="badge l2">HIT-08 · L2</span> <strong>Nature metabolism (2024)</strong> &mdash; <code>10.1038/s42255-024-01041-8</code></div>
+        <div class="muted">PMID: 38769396 | PMCID: N/A | Grant: <code>31925021</code></div>
+      </div>
+      <div class="hit-title">The microbial metabolite agmatine acts as an FXR agonist to promote polycystic ovary syndrome in female mice.</div>
+      <div class="hit-meta">
+        <span><strong>医院体系：</strong>Peking University</span> &nbsp;|&nbsp;
+        <span><strong>PI：</strong>Rong Li; Changtao Jiang; Jie Qiao; Yanli Pang</span><br/>
+        <span><strong>临床署名：</strong>State Key Laboratory of Female Fertility Promotion, Center for Reproductive Medicine, Department of Obstetrics and Gynecology, Peking University Third Hospital, Beijing, China.</span><br/>
+        <span><strong>文件：</strong><code>42255_2024_1041_MOESM14_ESM.xlsx (Source Data Extended Data Fig. 4)</code></span>
+      </div>
+      
+        <div class="panel-box">
+          <div class="panel-hdr"><span class="badge l2">L2-02</span> <strong>Cross-Condition Exact 4-Replicate Reuse (Bv extract == Bv extract + Scramble, while Vehicle != Vehicle + Scramble)</strong> <span class="muted">(Layer A (Tier-1 Exact Duplicate))</span></div>
+          <table class="kv-table">
+            <tr><th>工作表 / 单元格</th><td><code>Extended data Fig4d vs Extended data Fig4f</code> &nbsp;|&nbsp; A: <code>Extended data Fig4d!E7:E10 (Cellular supernatant GLP-1: Bv extract)</code> &harr; B: <code>Extended data Fig4f!D6:D9 (Cellular supernatant GLP-1: Bv extract + Scramble)</code></td></tr>
+            <tr><th>精确关系 / 公式</th><td><code>4/4 exact 2-decimal ELISA values copied verbatim across untransfected vs siRNA-Scramble conditions, whereas paired Vehicle vs Vehicle+Scramble controls differ</code></td></tr>
+            <tr><th>原始数值 A</th><td><code>Fig4d Bv extract=[247.63, 258.27, 234.57, 230.58] (paired Vehicle=[303.96, 308.42, 316.59, 285.45])</code></td></tr>
+            <tr><th>原始数值 B</th><td><code>Fig4f Bv extract+Scramble=[247.63, 258.27, 234.57, 230.58] (paired Vehicle+Scramble=[303.93, 306.69, 312.89, 310.48])</code></td></tr>
+            <tr><th>定量取证指标</th><td><code>4/4 exact matches, max_abs_diff=0.0, paired control mismatch rules out shared unmanipulated panel</code></td></tr>
+            <tr><th>人工复核结论</th><td>Extended data Fig4d（未转染细胞Bv extract组）与Extended data Fig4f（转染Scramble siRNA的Bv extract+Scramble组）的4个GLP-1测定值完全相同，但同一面板内对应的Vehicle与Vehicle+Scramble对照组数值不同，排除了整组共用空白对照的可能，审慎定级L2建议核查原始ELISA读板记录。</td></tr>
+          </table>
+        </div>
+    </div>
+
+  <h2>二、C9/985 及顶尖附属医院杰青队列分体系与年份统计账本（30 个体系，804 篇未标记论文）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>大学-附属医院体系</th><th>层级</th><th>2019–2025</th><th>2019–2024</th>
+        <th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th>
+        <th>3YY / 8YY</th><th>Nature</th><th>已审计论文/文件</th><th>确认命中</th>
+      </tr>
+    </thead>
+    <tbody><tr class="hit-row"><td>Shanghai Jiao Tong University</td><td>C9</td><td><strong>109</strong></td><td>52</td><td>0</td><td>2</td><td>3</td><td>3</td><td>10</td><td>34</td><td>57</td><td>26 / 83</td><td>27</td><td>9 / 31</td><td><span class="badge l2">1 L2</span></td></tr><tr><td>Fudan University</td><td>C9</td><td><strong>106</strong></td><td>56</td><td>5</td><td>2</td><td>4</td><td>5</td><td>14</td><td>26</td><td>50</td><td>39 / 67</td><td>36</td><td>18 / 48</td><td><span class="muted">0</span></td></tr><tr><td>Sun Yat-sen University</td><td>985</td><td><strong>86</strong></td><td>55</td><td>0</td><td>0</td><td>3</td><td>10</td><td>14</td><td>28</td><td>31</td><td>16 / 70</td><td>14</td><td>6 / 18</td><td><span class="muted">0</span></td></tr><tr class="hit-row"><td>Peking University</td><td>C9</td><td><strong>85</strong></td><td>43</td><td>0</td><td>2</td><td>0</td><td>4</td><td>6</td><td>31</td><td>42</td><td>18 / 67</td><td>17</td><td>7 / 25</td><td><span class="badge l2">1 L2</span></td></tr><tr><td>Sichuan University</td><td>985</td><td><strong>80</strong></td><td>45</td><td>0</td><td>1</td><td>4</td><td>3</td><td>11</td><td>26</td><td>35</td><td>14 / 66</td><td>17</td><td>5 / 18</td><td><span class="muted">0</span></td></tr><tr><td>Zhejiang University</td><td>C9</td><td><strong>76</strong></td><td>42</td><td>0</td><td>0</td><td>0</td><td>5</td><td>6</td><td>31</td><td>34</td><td>43 / 34</td><td>28</td><td>15 / 32</td><td><span class="muted">0</span></td></tr><tr><td>Tongji University</td><td>985</td><td><strong>73</strong></td><td>51</td><td>0</td><td>1</td><td>2</td><td>4</td><td>15</td><td>29</td><td>22</td><td>6 / 67</td><td>17</td><td>6 / 19</td><td><span class="muted">0</span></td></tr><tr class="hit-row"><td>Southern Medical Univ (Nanfang Hospital)</td><td>Prompt-Elite-Clinical</td><td><strong>58</strong></td><td>31</td><td>0</td><td>1</td><td>1</td><td>6</td><td>10</td><td>13</td><td>27</td><td>3 / 55</td><td>10</td><td>3 / 3</td><td><span class="badge l2">1 L2</span></td></tr><tr><td>PUMCH / CAMS</td><td>Elite-National</td><td><strong>56</strong></td><td>30</td><td>0</td><td>1</td><td>0</td><td>2</td><td>4</td><td>23</td><td>26</td><td>9 / 47</td><td>7</td><td>6 / 20</td><td><span class="muted">0</span></td></tr><tr><td>Central South University</td><td>985</td><td><strong>42</strong></td><td>24</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>20</td><td>18</td><td>0 / 42</td><td>2</td><td>1 / 4</td><td><span class="muted">0</span></td></tr><tr><td>Huazhong University of Science and Technology</td><td>985</td><td><strong>41</strong></td><td>21</td><td>0</td><td>2</td><td>2</td><td>2</td><td>6</td><td>9</td><td>20</td><td>11 / 30</td><td>9</td><td>3 / 11</td><td><span class="muted">0</span></td></tr><tr><td>Wuhan University</td><td>985</td><td><strong>32</strong></td><td>23</td><td>0</td><td>0</td><td>0</td><td>2</td><td>7</td><td>14</td><td>9</td><td>10 / 22</td><td>6</td><td>2 / 3</td><td><span class="muted">0</span></td></tr><tr><td>Naval Medical Univ (Changhai/Changzheng)</td><td>Elite-Military</td><td><strong>26</strong></td><td>11</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>9</td><td>15</td><td>5 / 21</td><td>5</td><td>3 / 13</td><td><span class="muted">0</span></td></tr><tr class="hit-row"><td>Shandong University</td><td>985</td><td><strong>25</strong></td><td>11</td><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td><td>8</td><td>14</td><td>3 / 22</td><td>8</td><td>6 / 21</td><td><span class="badge l1">2 L1</span> </td></tr><tr class="hit-row"><td>Xi&#x27;an Jiaotong University</td><td>C9</td><td><strong>23</strong></td><td>11</td><td>0</td><td>1</td><td>0</td><td>2</td><td>3</td><td>5</td><td>12</td><td>9 / 14</td><td>6</td><td>5 / 16</td><td><span class="badge l1">1 L1</span> </td></tr><tr><td>Xiamen University</td><td>985</td><td><strong>23</strong></td><td>12</td><td>0</td><td>0</td><td>1</td><td>0</td><td>2</td><td>9</td><td>11</td><td>0 / 23</td><td>2</td><td>1 / 3</td><td><span class="muted">0</span></td></tr><tr class="hit-row"><td>Nanjing University</td><td>C9</td><td><strong>22</strong></td><td>11</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>9</td><td>11</td><td>5 / 17</td><td>5</td><td>3 / 4</td><td><span class="badge l1">2 L1</span> </td></tr><tr class="hit-row"><td>PLA General / 301 Hospital</td><td>Elite-Military</td><td><strong>21</strong></td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>6</td><td>14</td><td>11 / 10</td><td>5</td><td>4 / 8</td><td><span class="badge l1">1 L1</span> </td></tr><tr><td>Jilin University</td><td>985</td><td><strong>19</strong></td><td>12</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>11</td><td>7</td><td>1 / 18</td><td>4</td><td>2 / 2</td><td><span class="muted">0</span></td></tr><tr class="hit-row"><td>USTC</td><td>C9</td><td><strong>17</strong></td><td>8</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>9</td><td>14 / 3</td><td>8</td><td>5 / 8</td><td><span class="badge l1">1 L1</span> </td></tr><tr><td>UESTC</td><td>985</td><td><strong>12</strong></td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>8</td><td>2 / 10</td><td>5</td><td>3 / 3</td><td><span class="muted">0</span></td></tr><tr><td>Chongqing University</td><td>985</td><td><strong>9</strong></td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>3</td><td>4</td><td>3 / 6</td><td>3</td><td>3 / 4</td><td><span class="muted">0</span></td></tr><tr><td>Southeast University</td><td>985</td><td><strong>8</strong></td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td><td>3</td><td>0 / 8</td><td>2</td><td>1 / 5</td><td><span class="muted">0</span></td></tr><tr><td>South China University of Technology</td><td>985</td><td><strong>7</strong></td><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td><td>3</td><td>0</td><td>3</td><td>2 / 5</td><td>1</td><td>1 / 5</td><td><span class="muted">0</span></td></tr><tr><td>Nankai University</td><td>985</td><td><strong>5</strong></td><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>3</td><td>0 / 5</td><td>1</td><td>0 / 0</td><td><span class="muted">0</span></td></tr><tr><td>Tsinghua University</td><td>C9</td><td><strong>4</strong></td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>1</td><td>1</td><td>0 / 4</td><td>1</td><td>0 / 0</td><td><span class="muted">0</span></td></tr><tr><td>Other 985 Universities</td><td>985</td><td><strong>3</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1 / 2</td><td>2</td><td>1 / 1</td><td><span class="muted">0</span></td></tr><tr><td>Lanzhou University</td><td>985</td><td><strong>2</strong></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>2 / 0</td><td>0</td><td>0 / 0</td><td><span class="muted">0</span></td></tr><tr><td>Tianjin University</td><td>985</td><td><strong>2</strong></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0 / 2</td><td>1</td><td>0 / 0</td><td><span class="muted">0</span></td></tr><tr><td>Harbin Institute of Technology</td><td>C9</td><td><strong>1</strong></td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 / 0</td><td>1</td><td>1 / 5</td><td><span class="muted">0</span></td></tr></tbody>
+  </table>
+
+  <h2>三、显式假阳性（FP）逐类剔除账本</h2>
+  <table>
+    <thead>
+      <tr><th>检测层级</th><th>良性假阳性类别</th><th style="text-align:right">剔除告警数</th><th>人工复核典型案例</th></tr>
+    </thead>
+    <tbody><tr><td>Layer A (Auto-Sift)</td><td>Mathematical / unit / log-base / sqrt(n) proportional scaling (Tier-3)</td><td style='text-align:right'><strong>9,977</strong></td><td>log2 vs log10, SE vs SD, Mean vs Sum, RPM/TPM normalization</td></tr><tr><td>Layer A (Auto-Sift)</td><td>Discrete integer counts, half-integer scores &amp; small-count 1/3 averages</td><td style='text-align:right'><strong>6,402</strong></td><td>Tumor counts, clinical scores, von Frey filaments, small-N binary averages</td></tr><tr><td>Layer A (Auto-Sift)</td><td>Low-unique / zero-inflated / sparse sequences (&lt;4 distinct non-zero floats)</td><td style='text-align:right'><strong>8,130</strong></td><td>GO/KEGG enrichment ties, 0/100 survival plateaus, scRNA-seq sparse columns</td></tr><tr><td>Layer A (Auto-Sift)</td><td>Omics / statistics / axis metadata columns (p_val, padj, FDR, m/z, Time, Pos)</td><td style='text-align:right'><strong>3,798</strong></td><td>DEG tables, Bonferroni p_adj = k*p_val, GWAS EAF/Beta, mass-spec m/z</td></tr><tr><td>Layer A (Auto-Sift)</td><td>Short Tier-3 linear coincidences / loose residuals / single-outlier leverage / complementary 1-x &amp; 100-x</td><td style='text-align:right'><strong>3,528</strong></td><td>1 giant outlier forcing r&gt;0.9999 (PMID 39805956); complementary %; 5-pt coincidences</td></tr><tr><td>Layer A (Auto-Sift)</td><td>Formula-linked columns, coarse 1-decimal rounding, qPCR ΔCt/ΔΔCt &amp; same-header shared controls</td><td style='text-align:right'><strong>1,613</strong></td><td>Shared WT/Vehicle baseline replotted across panels, formula-computed columns</td></tr><tr><td>Layer A (Manual XML Gate)</td><td>CRISPR base-editing A/C/G/T read-count + frequency bimodal blocks (PMID 35351879)</td><td style='text-align:right'><strong>16,875</strong></td><td>PMID 35351879: 7900-read reference base + tiny 0-10 noise reads across 73 off-target sheets</td></tr><tr><td>Layer A (Manual XML Gate)</td><td>Repeated HPLC zoomed-inset trace (PMID 41238543), X_XCONT1 model grid (PMID 39789005) &amp; overlapping ChIP-seq gene sets (PMID 39138204)</td><td style='text-align:right'><strong>1,339</strong></td><td>PMID 41238543 Fig 8q zoomed inset 2.5-10 min; PMID 39789005 X_XCONT1 grid; PMID 39138204 H3K4me3∩H3K27ac</td></tr><tr><td>Layer A (Manual XML Gate)</td><td>Other manually verified benign artifacts (Q2==median, same-patient correlation/BMI/IC50, Gapdh Ct, PFS==Follow-up, MR Wald-ratio P, quantized 0.1g scale/counts, qPCR ΔΔCt, normalized luciferase, shared saline/dose grids)</td><td style='text-align:right'><strong>676</strong></td><td>PMID 38123537 (Q2==median), PMID 41298552 (patient BMI), PMID 39604362 (Gapdh Ct), PMID 39994201 (PFS==Follow-up), PMID 39198424 (MR P-val), PMID 39333070 (quantized counts), PMID 39578459 Fig S6B (0.1g scale), PMID 41436468 Fig S1 (shared Control Saline), PMID 40033101 (RSL3 dose grid), PMID 39195996 (raw/mean norm), PMID 41285832 (ΔCt-&gt;ΔΔCt), PMID 40301689/41453857/38424044 (correlation re-plot)</td></tr><tr><td>Layer A Structure (Manual Gate)</td><td>Benign Excel AutoFilter / Proteome Discoverer peptide sub-rows / MaxQuant QC hidden columns</td><td style='text-align:right'><strong>6</strong></td><td>PMID 40033033 (AutoFilter nan), PMID 39477944 (MaxQuant QC cols), PMID 38424044 (PD collapsible peptides), PMID 40913114 (Perseus T-test filter)</td></tr><tr><td>Layer B Formulas &amp; Links (Manual Gate)</td><td>Benign explicit normalization/percentage formulas &amp; non-misconduct local external path leaks</td><td style='text-align:right'><strong>17</strong></td><td>PMID 38816645 (=E3/2979.33 Mean/normalized), PMID 40595505 (=N7/171), PMID 39506096 (=C7/202731 read %); 3 local path externalLinks (PMID 41238543, 33986253, 39506096) logged separately as metadata provenance notes</td></tr><tr><td>Layer C Jitter &amp; Constant-CV (Manual Gate)</td><td>Benign Seahorse ECAR curves, weekly mouse growth, CRISPR replicate loci, Mean vs Mean-SEM, PERMANOVA Adonis, bimodal count leverage</td><td style='text-align:right'><strong>41</strong></td><td>PMID 39578459 (Seahorse ECAR), PMID 41298552 (Week 15 vs 16 mouse weight), PMID 39147927 (CRISPR site replicates), PMID 39333070 (Mean vs Mean-SEM), PMID 41238551 (Adonis SumsOfSqs vs F.Model), PMID 38740778 (trial % constant-CV coincidence)</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

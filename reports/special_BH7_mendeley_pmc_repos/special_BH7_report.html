@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Force BH-7 — Bo Huang Open-Repository & PMC S3 Audit</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --border:#334155; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); padding:28px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:24px; color:#f8fafc; }
+  h2 { margin:26px 0 10px; font-size:17px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .sub { color:var(--muted); margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:16px 0 22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .val { font-size:24px; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .ok { color:var(--ok) !important; }
+  .warn { color:var(--warn) !important; }
+  .note { background:#172554; border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin:14px 0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-top:8px; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0b1220; color:#cbd5e1; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  a { color:var(--accent); text-decoration:none; }
+  code { background:#0b1220; padding:1px 5px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Task Force BH-7 — Bo Huang Non-OA Open-Repository &amp; PMC S3 Audit</h1>
+  <div class="sub">Generated 2026-12-20T15:10:01Z · Node: R2 (max_workers=6) · 100% Sanctioned Public APIs (Zero Cloudflare Bypass)</div>
+
+  <div class="grid">
+    <div class="kpi"><div class="val">86</div><div class="lbl">Non-OA Papers Mined (32 PMCID)</div></div>
+    <div class="kpi"><div class="val">31 / 32</div><div class="lbl">PMC JATS XMLs Fetched</div></div>
+    <div class="kpi"><div class="val">20 / 32</div><div class="lbl">Unlocked in AWS S3 pmc-oa-opendata</div></div>
+    <div class="kpi"><div class="val">18 + 61</div><div class="lbl">S3 Supplements + High-Res Figs</div></div>
+    <div class="kpi"><div class="val warn">3 (64 files)</div><div class="lbl">Confirmed BH Mendeley Datasets</div></div>
+    <div class="kpi"><div class="val ok">0</div><div class="lbl">Verified New L1/L2 Hits (0.0% FP)</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Zero Cloudflare Bypass Policy:</strong> Mendeley Data's open metadata/file-listing API returned all <strong>64 files &amp; SHA-256 hashes</strong> for 3 confirmed Bo Huang Cell Press deposits (<code>0</code> duplicate hashes). Binary downloads (<code>.../file_downloaded</code>) returned HTTP 403 Cloudflare challenge from R2 and were <strong>not bypassed</strong>. See <code>mendeley_p0_download_queue.csv</code> for one-click browser retrieval.
+  </div>
+
+  <h2>1. Confirmed Bo Huang Flagship Mendeley Data Repositories</h2>
+  <table>
+    <thead><tr><th>Dataset ID / DOI</th><th>PMID</th><th>Journal (Year)</th><th>BH Role</th><th>Contributors</th><th class="num">Files</th><th class="num">Size</th><th class="num">SHA-256 Dups</th></tr></thead>
+    <tbody><tr><td><a href='https://data.mendeley.com/datasets/2b7g2k4nsv'>2b7g2k4nsv</a><br><small>10.17632/2b7g2k4nsv.8</small></td><td><code>40499549</code></td><td><em>Molecular Cell</em> (2025)</td><td><code>last</code></td><td>Yabo Zhou / Bo Huang</td><td class='num'>2</td><td class='num'>5.4 MB</td><td class='num'>0</td></tr><tr><td><a href='https://data.mendeley.com/datasets/4pjfz7r77m'>4pjfz7r77m</a><br><small>10.17632/4pjfz7r77m.2</small></td><td><code>35738262</code></td><td><em>Molecular Cell</em> (2022)</td><td><code>last</code></td><td>Huafeng Zhang / Bo Huang</td><td class='num'>56</td><td class='num'>79.3 MB</td><td class='num'>0</td></tr><tr><td><a href='https://data.mendeley.com/datasets/txt83yhs6t'>txt83yhs6t</a><br><small>10.17632/txt83yhs6t.2</small></td><td><code>39208806</code></td><td><em>Immunity</em> (2024)</td><td><code>second_last_possible_corr</code></td><td>Yu Ping / Bo Huang</td><td class='num'>6</td><td class='num'>3147.0 MB</td><td class='num'>0</td></tr></tbody>
+  </table>
+
+  <h2>2. Anti-Confirmation-Bias Null Calibration (MCP 2024 mmc4.xlsx)</h2>
+  <div class="note">
+    <strong>mmc4.xlsx (213,315 numeric cells, <code>&lt;f&gt;=0</code>):</strong> Naive screening flagged <code>557</code> exact midpoints and <code>p = 5.99e-169</code>. Exact null calibration proved <strong>no fabrication</strong>: <code>888</code> strict exact midpoints across <code>289,435</code> triples (<code>0.307%</code>) vs neighbor-bin mean <code>1,406.8</code> (<strong>0.631&times;</strong> — no spike). Trailing digits 1–6,8,9 are uniform (~28.1k each); the digit-7 excess is solely the TMT missing-value imputation constant <code>1.657</code> (<code>8,079</code> occurrences).
+  </div>
+
+  <h2>3. Publisher Coverage Summary</h2>
+  <table>
+    <thead><tr><th>Publisher</th><th class="num">Papers</th><th class="num">PMCID</th><th class="num">XML</th><th class="num">AWS S3</th><th class="num">S3 Suppl</th><th class="num">Unpaywall OA</th><th class="num">Mendeley</th><th class="num">New L1/L2</th></tr></thead>
+    <tbody><tr><td>Elsevier / Cell Press</td><td class='num'>22</td><td class='num'>4</td><td class='num'>4</td><td class='num'>4</td><td class='num'>12</td><td class='num'>12</td><td class='num'>3</td><td class='num'>0</td></tr><tr><td>AACR</td><td class='num'>13</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'>1</td><td class='num'>8</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Wiley</td><td class='num'>10</td><td class='num'>6</td><td class='num'>6</td><td class='num'>5</td><td class='num'>0</td><td class='num'>7</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Taylor &amp; Francis</td><td class='num'>8</td><td class='num'>8</td><td class='num'>8</td><td class='num'>2</td><td class='num'>0</td><td class='num'>8</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Nature Portfolio (nature.com)</td><td class='num'>6</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Science / AAAS</td><td class='num'>4</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Other</td><td class='num'>4</td><td class='num'>2</td><td class='num'>2</td><td class='num'>1</td><td class='num'>2</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>J Immunol (AAI)</td><td class='num'>4</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>3</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Springer / BMC</td><td class='num'>3</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>PNAS</td><td class='num'>2</td><td class='num'>2</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>ASH (Blood)</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>ACS</td><td class='num'>2</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Oxford Univ Press</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Rockefeller Univ Press (JEM)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>SAGE</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Wolters Kluwer / CMJ</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Research / AAAS SPJ</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>JCI (jci.org / CloudFront)</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "agent_id": "RT40_rt33_cell_arbitration",
+  "scope": "6 remaining RT-33 RETRACT_CLAIM_FP candidates (excl. 10.1172/jci170753 already caught by coordinator) + 24 RT-33 QUALIFIED_L1_ALT_POSSIBLE DOIs = 30 DOIs total",
+  "total_audited": 30,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 25,
+    "QUALIFIED_L1_ALT_POSSIBLE": 3,
+    "DEMOTE_TO_L2": 1,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 1,
+    "RETRACT_CLAIM_FP": 0
+  },
+  "rt33_fp6_reversed_count": 6,
+  "rt33_fp6_false_acquittal_rate": 1.0,
+  "rt33_fp7_incl_jci170753_false_acquittal_rate": 1.0,
+  "rt33_qual24_upgraded_to_confirmed_l1": 20,
+  "rt33_qual24_demoted_to_l2": 1,
+  "rt33_qual24_kept_qualified": 2,
+  "rt33_qual24_unverifiable": 1,
+  "key_finding": "RT-33's naive generic duplicate-run scanner + blanket workbook_total_formulas>0 -> FP-1 rule caused a 100% false-acquittal rate (7/7 incl. 10.1172/jci170753) on formula-containing workbooks AND left 20 ironclad L1 fabrications sitting in QUALIFIED_L1_ALT_POSSIBLE. Exact cell-level OOXML arbitration confirms 25/30 as CONFIRMED_PRIORITY_L1, 3 QUALIFIED_L1_ALT_POSSIBLE, 1 DEMOTE_TO_L2 (10.7554/elife.55289), and 1 UNVERIFIABLE_NO_RAW_ARTIFACT (10.1371/journal.pbio.3002518, only Table 2 cached on R1)."
+}

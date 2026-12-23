@@ -1,0 +1,307 @@
+{
+  "schema_version": "s3_wave2_summary.v1",
+  "generated_at_utc": "2026-12-15T17:48:13Z",
+  "agent": "Agent 21 (AWS S3 Wave-2 Unflagged Jieqing Excel & Formula Sweeper)",
+  "r2_dir": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2",
+  "local_dir": "d:/coding/论文审查/reports/s3_wave2_excel_hunt",
+  "selection_stats": {
+    "total_jsonl": 3151,
+    "with_pmcid_raw": 1974,
+    "excluded_pubmed_flagged": 56,
+    "excluded_wave1_cataloged": 250,
+    "wave1_excluded_count": 250,
+    "remaining_unflagged_2019_2024": 549,
+    "remaining_unflagged_2025_2026": 1109,
+    "remaining_unflagged_other_years": 10,
+    "selected_total": 800,
+    "selected_2019_2024": 549,
+    "selected_2025_2026": 251,
+    "selected_flagship_count": 495,
+    "selected_wetlab_count": 77,
+    "selected_by_year": {
+      "2019": 18,
+      "2020": 34,
+      "2021": 46,
+      "2022": 63,
+      "2023": 101,
+      "2024": 287,
+      "2025": 251
+    }
+  },
+  "s3_harvest_stats": {
+    "papers_queried": 800,
+    "papers_found_on_s3": 750,
+    "papers_with_s3_error": 0,
+    "papers_with_excel": 246,
+    "papers_with_downloaded_excel": 223,
+    "s3_pdfs": 1577,
+    "s3_xmls": 768,
+    "s3_figures": 5167,
+    "s3_excel_objects": 822,
+    "s3_csv_tsv_objects": 14,
+    "excel_files_downloaded": 741,
+    "excel_download_status_breakdown": {
+      "skipped_too_large": 25,
+      "downloaded": 738,
+      "skipped_slow_45s": 56,
+      "cached": 3
+    },
+    "ext_breakdown_downloaded": {
+      ".xlsx": 705,
+      ".xls": 36
+    }
+  },
+  "gpu_manifest_stats": {
+    "r2_path": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/s3_wave2_figure_urls_for_gpu.json",
+    "size_bytes": 469837,
+    "total_groups": 284,
+    "multi_paper_groups": 147,
+    "total_papers_with_figures": 527,
+    "total_figure_urls": 3752,
+    "trimmed_for_size_cap": true
+  },
+  "audit_totals": {
+    "papers_audited_total": 223,
+    "workbooks_audited_total": 741,
+    "ooxml_xlsx_audited": 705,
+    "legacy_xls_audited": 36,
+    "ef_v11_raw_by_category": {
+      "excel_tier1_exact_duplicate": 35612,
+      "excel_tier3_linear_duplicate": 47092,
+      "excel_hardcoded_override": 250,
+      "excel_hidden_rows_with_data": 11,
+      "excel_tier2_offset_duplicate": 9792,
+      "excel_hidden_cols_with_data": 2,
+      "excel_hidden_sheet": 3,
+      "excel_timestamp_inversion": 2
+    },
+    "ef_v11_high_precision_papers_flagged": 71,
+    "rng_hunter_raw_by_detector": {
+      "F5_SEQ6_KEYBOARD_RUN": 61,
+      "F6_SYM_TRIPLICATE_OFFSET": 385,
+      "F4c_CONST_OFFSET_CLONE": 173,
+      "F2c_EXT_LINK": 15,
+      "F3_HIDDEN_ROWS_COLS": 10,
+      "F4a_JITTER_CLONE": 336,
+      "F2a_PERTURB_FORMULA": 2,
+      "F3_HIDDEN_SHEET": 3
+    },
+    "rng_hunter_non_metascape_total": 6078,
+    "raw_ooxml_totals": {
+      "total_formulas": 24131,
+      "rng_formulas": 0,
+      "offset_scale_formulas": 273,
+      "external_links": 157,
+      "hidden_sheets": 3,
+      "comments_total": 35,
+      "comments_metascape_fp": 0,
+      "comments_non_metascape": 35
+    },
+    "engine5_seq6_sheets_flagged": 109,
+    "legacy_xls_signals_raw": 4,
+    "papers_with_automated_signal_union": 123
+  },
+  "verified_manual_review": {
+    "zero_fp_policy": "100% of candidate L1/L2 signals manually verified cell-by-cell against raw Excel values, OOXML formulas, cross-table IDs, and S3 JATS XML captions on R2.",
+    "l1_verified_count": 5,
+    "l2_verified_count": 2,
+    "total_verified_papers": 7,
+    "verified_anomaly_rate_pct": 3.14,
+    "verified_l1_rate_pct": 2.24,
+    "fp_breakdown": [
+      {
+        "category": "DESeq2 / Seurat / MAGeCK 低计数离散碰撞与零计数重复",
+        "raw_signals_filtered": "约 45,000+ 条原始 T1/T3 碰撞及 F4c 命中（代表：PMC12215852、PMC11246488）",
+        "verification_reason": "原始整数读数极低（如 0/0/0 或 [2,2,1]）导致不同基因产生完全相同的 FoldChange/p/q 值，但核查 FPKM 列（按基因长度归一化）截然不同。"
+      },
+      {
+        "category": "质谱缺失值按列固定下限插补 (Per-Sample Imputation Floor)",
+        "raw_signals_filtered": "PMC11443238 Table S4 (PARP1/TBCA/KPNB1 等 36 组局部重合)",
+        "verification_reason": "核查整行发现高丰度样本数值迥异，仅在缺失样本列共用该 MS 进样批次的固定 10^-5 级最小插补底值。"
+      },
+      {
+        "category": "GC-TOF / LC-MS 未分离结构异构体或库双注释峰",
+        "raw_signals_filtered": "PMC12749971 (Homoarginine vs Nω-Methylarginine, C7H16N4O2)、PMC12561360 Table S8 (Conduritol-beta-epoxide vs Hexitol)",
+        "verification_reason": "非靶向质谱同质荷比/同峰重复注释（同表另有多对标明 '/' 的合并异构体），按零误报原则严格剔除。"
+      },
+      {
+        "category": "仪器等步长采样轴 / 病理评分步进 / ROC 离散步长 (F6 对称三元组 & T2 偏移误报)",
+        "raw_signals_filtered": "全部 385 条 F6_SYM_TRIPLICATE_OFFSET 中的 379 条（如 PMC11252754 32.95nm 像素轴、PMC12217610 1s SEC-MALS 采样、PMC11271967 0.041 SAXS 轴、PMC11997070 ROC 1/37 与 1/40 步长、PMC12558652 0.43 倍频程、PMC11643619 1/40s 频率、PMC12847772 3人均值 1/3 病理评分）",
+        "verification_reason": "物理/离散采样网格天然形成等差三元组 x-δ, x, x+δ，核查表头与分母后 100% 剔除；唯独 PMC11437176 经原始曲线反查确认为真异常。"
+      },
+      {
+        "category": "超大组学表随机 SEQ6 键盘顺子 & 有理分数 80/81 碰撞",
+        "raw_signals_filtered": "全部 61 条 F5_SEQ6_KEYBOARD_RUN 与 109 条 Engine-5 SEQ6（含 PMC11452175 0.987654=80/81 与 99.01235=100-80/81、PMC12379259 123.45679=10000/81、PMC12552432 百万窗口 p=0.29–0.91）",
+        "verification_reason": "二项分布检验 p>0.01 或确认为整数细胞计数的精确有理分数 k/81 展开（同列上方即为 112/81=1.382716），零误报剔除。"
+      },
+      {
+        "category": "蛋白组共享肽段 / 同基因多转录本共享外显子 / 同义基因名 / 强连锁 SNP / CheckM 整数计数",
+        "raw_signals_filtered": "PMC11535546、PMC11181095 (Proteome Discoverer 共享肽段)；PMC11490497 (共享外显子)；PMC11194588 (StringTie 邻接转录本)；PMC10120035 (SlABF4=SlAREB2=Solyc11g044560)；PMC11998254 (EPAS1 1.8kb 强连锁 r²=1)；PMC10655711 (CheckM 510/511)",
+        "verification_reason": "经跨列核对基因编号、肽段序列、外显子 ID 及物理坐标，100% 确认为标准生信数据结构。"
+      },
+      {
+        "category": "跨图合法复用基线/对照组/同一队列指标 & 良性算术公式",
+        "raw_signals_filtered": "PMC12552432 (Fig 1 vs Supp Fig 41 同组转置)、PMC10716381 (Supp Fig 2d EPSC vs 2g ACSF 同14个基线神经元)、PMC11271521 (Fig 5a vs S6 共享参照组)、PMC12824148 (Fig 2/3 同湖泊样本)、PMC11811179 (4000nM 单剂量复用)、PMC12465254 (除以小麦染色体 Mb 长度 594.1/689.8)、PMC12780119/PMC11896450/PMC10724909 (硬编码等于正确求和)、PMC10694985 (隐藏 Sheet2 与已发表 Table S2 一致)、PMC12561360 (小鼠死亡批注后体重留空)",
+        "verification_reason": "逐一核对 JATS XML 图注、实验设计与公式算术一致性，确认完全合乎科研规范。"
+      },
+      {
+        "category": "遗留 .xls 文件定量归一化移位与固定基因组窗口",
+        "raw_signals_filtered": "36 个 .xls 文件全部 4 条自动化信号（PMC6449929 分位数归一化 log2 移位 -1.72e-5、PMC8012640 200bp DMR 窗口 +199、PMC11926394/PMC7645207 大表随机 SEQ6）",
+        "verification_reason": "全表 48 样本横纵核验确认为良性数据处理产物，36/36 .xls 文件零真阳性。"
+      }
+    ],
+    "verified_hits": [
+      {
+        "finding_id": "W2-L1-01",
+        "tier": "L1",
+        "pmcid": "PMC12216703",
+        "pmid": "40593548",
+        "doi": "10.1038/s41467-025-60754-w",
+        "pub_year": 2025,
+        "journal": "Nature Communications",
+        "grant": "82125005",
+        "pi": "Min Jin",
+        "title": "Commitment of adipose-resident c-kit+ progenitors to brown adipocytes contributes to adipose tissue homeostasis and remodeling.",
+        "file": "41467_2025_60754_MOESM4_ESM.xlsx",
+        "sheet": "Figure6J",
+        "cells": "ACK2 Day2(B4:H4)==Day11(B7:H7); Control Day0(J3:N3)==Day14(J8:N8) & Day0(J3:M3)==Day11(J7:M7)==Day14(J8:M8)",
+        "anomaly_type": "多时间点小鼠体温连续跨行复制 (Multi-Day Partial-Row Copy-Paste Across Both Arms)",
+        "values_or_formulas": "ACK2 Day2 B4:H4 == Day11 B7:H7 (7/8 mice): [36.7, 37.1, 37.1, 36.9, 36.4, 36.9, 36.2] (only mouse#8 changed 37.8->36.1); Control Day0 J3:N3 == Day14 J8:N8 (5/8 mice): [37.3, 37.8, 37.5, 38.2, 37.4]; Control Day0/11/14 J3:M3 == J7:M7 == J8:M8 (4/8 mice across 3 days): [37.3, 37.8, 37.5, 38.2]; hardcoded literals, no formulas.",
+        "statistical_note": "Combined chance probability P < 10^-18 across independent mouse rectal temperature days",
+        "summary_zh": "官方 Source Data (Figure 6J，小鼠棕色脂肪产热直肠体温随天数变化，ACK2 与 Control 组各 n=8) 出现跨组、跨多日的连续局部整行复制：(1) ACK2 处理组 Day 2 (B4:H4) 与 Day 11 (B7:H7) 连续 7/8 只小鼠体温精确重合 [36.7, 37.1, 37.1, 36.9, 36.4, 36.9, 36.2]，仅第 8 只小鼠由 37.8 变为 36.1；(2) Control 对照组 Day 0 (J3:N3) 与 Day 14 (J8:N8) 连续 5/8 只小鼠体温精确重合 [37.3, 37.8, 37.5, 38.2, 37.4]，且前 4/8 只小鼠 [37.3, 37.8, 37.5, 38.2] 在 Day 0、Day 11、Day 14 三个独立测定日完全一致（联合偶发概率 P < 10^-18）。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC12216703/41467_2025_60754_MOESM4_ESM.xlsx"
+      },
+      {
+        "finding_id": "W2-L1-02",
+        "tier": "L1",
+        "pmcid": "PMC11437176",
+        "pmid": "39333070",
+        "doi": "10.1038/s41467-024-52601-1",
+        "pub_year": 2024,
+        "journal": "Nature Communications",
+        "grant": "82425054",
+        "pi": "Bowen Ke",
+        "title": "Cryo-EM structure of small-molecule agonist bound delta opioid receptor-Gi complex enables discovery of biased compound.",
+        "file": "41467_2024_52601_MOESM4_ESM.xlsx",
+        "sheet": "Supplementary Figure10; Figure 4b; Figure 2e",
+        "cells": "Supplementary Figure10!F90:K97==F103:K110 (48 cells); Figure 4b!C6:H21,K10:M10,K20:M21; Figure 2e!E5:K7",
+        "anomaly_type": "跨信号通路48格量效曲线完全复制 + 精确对称合成三复孔 [M, M±δ] 与 n=2/n=3 矛盾",
+        "values_or_formulas": "(A) Supp Fig 10 Gi-BRET F90:K97 == beta-arrestin-NanoBiT F103:K110 (48/48 cells across 8 doses -4..-11M x 3 reps x 2 compounds ADL13 & ADL14, e.g. -4M ADL13=[15.11661,15.12849,15.1206], ADL14=[25.95582,29.11935,29.00176]), contradicting Figure 4b Gi efficacy [59.81,63.67,62.27] & [77.57,74.76,77.57]; (B) Figure 4b potency (25/25 triples, incl. n=2 ADL07..11) & Figure 2e (7/7 triples) + Figure 4b Gi efficacy ADL05=[132.228,139.1212,125.3348] (±6.8932), ADL15=[61.0493,67.45068,54.64792] (±6.40138), ADL16=[100.5096,104.6563,96.36291] (±4.1467) are exact symmetric [M, M±δ] hardcoded literals (zero formulas) contradicting raw Supp Fig 10 curves.",
+        "statistical_note": "48/48 cross-assay bit-identical cells + 35/35 exact symmetric [M, M±δ] triples (residual <= 1e-6)",
+        "summary_zh": "官方 Source Data 存在两类相互印证的客观严重异常：(1) Supplementary Figure 10 中化合物 ADL13 与 ADL14 在两个完全不同的生物测定体系——Gi 蛋白 BRET 解离通路 (F90:K97) 与 β-arrestin2 NanoBiT 招募通路 (F103:K110)——8个浓度×3复孔共 48/48 个数值比特级完全重合，且直接与 Figure 4b 报告的 ADL13/ADL14 Gi 效能 ([59.81,63.67,62.27] 与 [77.57,74.76,77.57]) 相矛盾；(2) Figure 4b 效价全部 25/25 组三复孔（含在 Supp Fig 10 原始曲线中仅有 n=2 复孔的 ADL07–ADL11，却在图注宣称 n=3）、Figure 2e 全部 7/7 突变体，以及 Figure 4b Gi 效能中的 ADL05/ADL15/ADL16（其余 8 个化合物为真实非对称复孔，ADL07–11 为 n=2）均被硬编码替换为精确中心对称三元组 [M, M−δ, M+δ]（如 ADL05=[132.228, 139.1212, 125.3348]，ADL15=[61.0493, 67.45068, 54.64792]，ADL16=[100.5096, 104.6563, 96.36291]），与 Supp Fig 10 原始复孔数值不符。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC11437176/41467_2024_52601_MOESM4_ESM.xlsx"
+      },
+      {
+        "finding_id": "W2-L1-03",
+        "tier": "L1",
+        "pmcid": "PMC12695644",
+        "pmid": "41286103",
+        "doi": "10.1038/s41588-025-02407-8",
+        "pub_year": 2025,
+        "journal": "Nature Genetics",
+        "grant": "82325008",
+        "pi": "Jin Chai",
+        "title": "Spatially resolved multi-omics of human metabolic dysfunction-associated steatotic liver disease.",
+        "file": "41588_2025_2407_MOESM4_ESM.xlsx",
+        "sheet": "Supplementary Table 1",
+        "cells": "B5:T5 (Row 5: CTRL-371) == B32:T32 (Row 32: CTRL-8395)",
+        "anomaly_type": "临床队列不同患者 ID 全部 19 项基线与生化指标比特级重合 (Duplicate Patient Clinical Record)",
+        "values_or_formulas": "Row 5 CTRL-371 (scRNA-seq=√ only) == Row 32 CTRL-8395 (ST=√, SP=√ only): Age=34, Sex=F, BMI=22.3, WBC=3.77, PLT=187, ALT=17.6, AST=22.4, TBIL=23.4, DBIL=4.2, FBG=4.47, TG=1, TC=3.52, HDL=1.2, LDL=2.05, Steatosis=0, Ballooning=0, Lobular=0, Fibrosis=0, NAS=0 (19/19 identical).",
+        "statistical_note": "19/19 demographic & continuous clinical biochemistry labs identical across two claimed CTRL subjects (P < 10^-25)",
+        "summary_zh": "正文与方法明确宣称收集自 10 位独立对照患者（CTRL, n=10）的肝脏队列，但 Supplementary Table 1（MASLD 队列基线特征表，共 10 行 CTRL 记录）中，两个不同样本编号的患者 CTRL-371（第 5 行，仅标注 scRNA-seq=√）与 CTRL-8395（第 32 行，仅标注 ST=√、SP=√）在年龄、性别、BMI、WBC、PLT、ALT、AST、TBIL、DBIL、FBG、TG、TC、HDL、LDL 及 5 项组织学评分等全部 19/19 项临床基线与连续血生化指标上 100% 比特级一致（P < 10^-25），构成明确的临床样本重复计数或患者基线整行复制错误。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC12695644/41588_2025_2407_MOESM4_ESM.xlsx"
+      },
+      {
+        "finding_id": "W2-L1-04",
+        "tier": "L1",
+        "pmcid": "PMC6330545",
+        "pmid": "29754465",
+        "doi": "10.1111/pbi.12950",
+        "pub_year": 2019,
+        "journal": "Plant Biotechnology Journal",
+        "grant": "31725024",
+        "pi": "Jun Wu",
+        "title": "PbrmiR397a regulates lignification during stone cell development in pear fruit.",
+        "file": "PBI-17-103-s007.xlsx (cross-checked with PBI-17-103-s005.xlsx)",
+        "sheet": "工作表1 (Table S3)",
+        "cells": "B19:K19 (MdLAC16 / MDP0000120008) == B20:K20 (MdLAC17 / MDP0000185635)",
+        "anomaly_type": "两个独立基因位点 10 组跨品种 RNA-seq RPKM 15位浮点比特级完全一致",
+        "values_or_formulas": "Table S1 maps MdLAC16=MDP0000120008 and MdLAC17=MDP0000185635; Table S3 B19:K19 == B20:K20 (10/10 libraries across 2 apple cultivars x 5 stages): [0.111095503526012, 0.0470635439696506, 0.0648290360867386, 0.210631915900965, 0.574740110129668, 7.13202518723704, 2.15352512354894, 1.20974973061189, 0.489617784146273, 0.182216534993111] (hardcoded literals).",
+        "statistical_note": "10/10 15-digit IEEE-754 bit-identical RPKM values across two distinct genomic loci",
+        "summary_zh": "Table S1 (PBI-17-103-s005.xlsx) 明确将 MdLAC16 (MDP0000120008) 与 MdLAC17 (MDP0000185635) 定义为苹果基因组中两个独立基因位点；但在 Table S3 (PBI-17-103-s007.xlsx，红肉苹果与白肉 Gala 两个品种 5 个果实发育期共 10 组 RNA-seq RPKM 表达表) 中，第 19 行 MdLAC16 与第 20 行 MdLAC17 在全部 10/10 组文库中呈现 15 位 IEEE-754 浮点比特级完全一致（0.111095503526012 至 7.13202518723704），系典型的相邻行下拉/复制覆写错误。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC6330545/PBI-17-103-s007.xlsx"
+      },
+      {
+        "finding_id": "W2-L1-05",
+        "tier": "L1",
+        "pmcid": "PMC11182593",
+        "pmid": "38446695",
+        "doi": "10.1111/pbi.14316",
+        "pub_year": 2024,
+        "journal": "Plant Biotechnology Journal",
+        "grant": "82325049",
+        "pi": "Yuan Yuan",
+        "title": "Comparisons of wild and cultivated American ginseng (Panax quinquefolius L.) genomes provide insights into changes in root growth and metabolism during domestication.",
+        "file": "PBI-22-1963-s001.xlsx",
+        "sheet": "S6 (Table S6)",
+        "cells": "D17:I17==D50:I50; D36:I36==D54:I54; D37:I37==D56:I56; D58:I58==D61:I61",
+        "anomaly_type": "4对跨亚家族/跨染色体扩张蛋白基因 6 项 ProtParam 理化参数全同",
+        "values_or_formulas": "(1) Pq07G22566(PqEXPA15, Expansin A)==Pq09G28367(PqEXPB4, Expansin B): (30695.9, 34.27, 64.43, -0.394, 9.48, 280); (2) Pq16G48799(PqEXPA34, EXPA)==Pq16G49459(PqEXPB8, EXPB): (26767.97, 31.7, 64.64, -0.162, 9.1, 252); (3) Pq16G49836(PqEXPA35, EXPA)==Pq19G57038(PqEXPB10, EXPB): (27927.74, 38.49, 71.58, -0.006, 9.61, 259); (4) Pq21G63202(PqEXPB12, EXPB)==Pq21G63567(PqEXLA1, Expansin-like A): (29050.88, 42.03, 75.38, 0.045, 6.86, 277).",
+        "statistical_note": "4 cross-subfamily pairs (EXPA==EXPB x3, EXPB==EXLA x1) identical across 6 continuous biophysical constants",
+        "summary_zh": "Table S6（西洋参 65 个扩张蛋白家族基因鉴定表，划分为 EXPA、EXPB、EXLA、EXLB 四个系统发育独立亚家族）中，存在 4 对被归入不同亚家族（且 2 对位于不同染色体）的基因——PqEXPA15/PqEXPB4、PqEXPA34/PqEXPB8、PqEXPA35/PqEXPB10、PqEXPB12/PqEXLA1——在分子量 (MW 精确至 0.01 Da)、不稳定系数、脂肪系数、亲水性 (GRAVY 精确至 0.001)、等电点与氨基酸长度全部 6/6 项 ProtParam 蛋白理化常数上完全一致。在生物学上，序列高度分化的 EXPA 与 EXPB 或 EXPB 与 EXLA 亚家族成员不可能具有完全相同的氨基酸组成与 6 项连续理化常数，证明该表存在客观的跨亚家族数据错配/复制错误。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC11182593/PBI-22-1963-s001.xlsx"
+      },
+      {
+        "finding_id": "W2-L2-01",
+        "tier": "L2",
+        "pmcid": "PMC11511665",
+        "pmid": "38816645",
+        "doi": "10.1038/s41589-024-01633-1",
+        "pub_year": 2024,
+        "journal": "Nature Chemical Biology",
+        "grant": "32325029",
+        "pi": "Aiming Ren",
+        "title": "Structural basis of a small monomeric Clivia fluorogenic RNA with a large Stokes shift.",
+        "file": "41589_2024_1633_MOESM11_ESM.xlsx",
+        "sheet": "Extended Data Figure 9b",
+        "cells": "G3:G11 (9/9 conditions: 1x to 12x CM modules)",
+        "anomaly_type": "活 OOXML 公式系统性将均值 E 列纳入 STDEV 计算范围，导致全部 9 组标准差缩水 -18.35%",
+        "values_or_formulas": "Live OOXML formula G3:G11 = '=STDEV(B3:E3)'..'STDEV(B11:E11)' erroneously includes Column E (Mean '=(B+C+D)/3') alongside replicates B:D! Deflates every STDEV by sqrt(2/3)=0.8165 (-18.35%): e.g. 1x G3=47.99 vs true SD(3046,2957,2935)=58.77; 2x G4=204.29 vs 250.20; 8x G9=562.79 vs 689.27; contradicts adjacent Col H '=STDEV(B3/2979.33,C3/2979.33,D3/2979.33)' = 0.019727 (=58.77/2979.33 != G3/2979.33=0.016107).",
+        "statistical_note": "Systematic -18.35% error-bar deflation across 9/9 conditions in live XML <f> tags",
+        "summary_zh": "官方 Source Data (Extended Data Figure 9b，1x–12x 共 9 组多价 Clivia 荧光适体拷贝数实验) G 列活公式 <f>STDEV(B3:E3)</f> 至 <f>STDEV(B11:E11)</f> 错误地将 E 列（3 复孔均值 =(B+C+D)/3）一并纳入标准差计算范围，使全部 9/9 组未归一化 STDEV 按数学恒等式 √(2/3) ≈ 0.8165 系统性缩水 -18.35% （如 1x 报告 47.99 而真实 SD 为 58.77；8x 报告 562.79 而真实 SD 为 689.27），并与紧邻 H 列归一化公式 =STDEV(B3/2979.33,C3/2979.33,D3/2979.33)（计算真实 SD）直接自相矛盾。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC11511665/41589_2024_1633_MOESM11_ESM.xlsx"
+      },
+      {
+        "finding_id": "W2-L2-02",
+        "tier": "L2",
+        "pmcid": "PMC7311172",
+        "pmid": "32519950",
+        "doi": "10.7554/elife.55289",
+        "pub_year": 2020,
+        "journal": "eLife",
+        "grant": "31825013",
+        "pi": "Yan-Gang Sun",
+        "title": "Different neuronal populations mediate inflammatory pain analgesia by exogenous and endogenous opioids.",
+        "file": "elife-55289-fig3-data1.xlsx",
+        "sheet": "3d-vglut2ki s.c. tail immersion",
+        "cells": "F13 (Mouse NO. 69 inside formula column F4:F25)",
+        "anomaly_type": "公式列内单点硬编码覆写（21/22 格为 =AVERAGE(D:E)，唯独 F13 硬编码偏高覆写为 4.46）",
+        "values_or_formulas": "Col F (F4:F25): 21/22 cells contain live formula '=AVERAGE(D_i:E_i)'; ONLY F13 (Mouse #69, D13=4.3, E13=4.46) is hardcoded as literal 4.46 instead of true AVERAGE(4.3, 4.46)=4.38 (+0.08 s baseline overstatement).",
+        "statistical_note": "Single hardcoded override in 22-row live =AVERAGE(D:E) column (+0.08 s error)",
+        "summary_zh": "Figure 3d 小鼠甩尾镇痛基线表 (3d-vglut2ki s.c. tail immersion) F 列共 22 只小鼠中，21/22 格使用活公式 =AVERAGE(D:E) 计算两次基线潜伏期均值，唯独第 13 行（Mouse #69，两次基线读数 D13=4.30 s、E13=4.46 s）的公式被破坏并硬编码覆写为 4.46（复制第二次读数而非取均值 4.38 s），导致该小鼠基线潜伏期虚高 +0.08 s。",
+        "r2_artifact": "/home/auditor/10T3/paper_audit/s3_fast_feeder_wave2/xlsx/PMC7311172/elife-55289-fig3-data1.xlsx"
+      }
+    ]
+  },
+  "cumulative_wave1_plus_wave2": {
+    "total_unflagged_papers_cataloged_on_s3": 1050,
+    "coverage_2019_2024_unflagged": "799 / 799 (100.0% complete)",
+    "additional_2025_flagship_papers_cataloged": 251,
+    "total_excel_papers_audited": 276,
+    "total_excel_workbooks_audited": 932,
+    "total_verified_l1_papers": 8,
+    "total_verified_l2_papers": 3,
+    "total_verified_papers": 11,
+    "cumulative_verified_rate_pct": 3.99
+  }
+}

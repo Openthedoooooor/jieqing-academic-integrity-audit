@@ -1,0 +1,193 @@
+{
+  "cluster": "C246",
+  "title": "Top-4 East/South China National Flagship Teaching Hospitals Atlas (Completing Top-10)",
+  "zero_pre_sub": true,
+  "total_papers": 80,
+  "unique_dois_within_c246": 79,
+  "internal_shared_dois": {
+    "10.1038/s41467-026-76075-5": 2
+  },
+  "total_workbooks_downloaded": 208,
+  "total_workbooks_scanned": 205,
+  "total_pmc_xml_screened": 80,
+  "total_excel_L1": 0,
+  "total_excel_L2": 0,
+  "total_excel_L1_rate": "0.00%",
+  "total_iclac_L1_FALSE_STR": 0,
+  "total_iclac_L2": 0,
+  "total_closed_form_hits": 0,
+  "total_retracted": 0,
+  "total_errata": 2,
+  "total_eoc": 0,
+  "total_posthoc_prior_overlap": 60,
+  "false_positive_adjudications": [
+    {
+      "case": "FAHSYSU PMC13683331",
+      "modality": "ICLAC_v14",
+      "raw_signal": "canonical='183' matched '183'",
+      "adjudication": "BENIGN_FP — Miltenyi catalog number 130-094-183 (Red Blood Cell Lysis Solution)"
+    },
+    {
+      "case": "FAHZU PMC13190734 Figure6D-MST",
+      "modality": "Excel EXACT_SCALAR_RATIO",
+      "raw_signal": "D(Err-Values)/M(Err-Values)=2.40201153 (n=15); L vs C linear slope=-0.41631774, max_resid=1.47e-13",
+      "adjudication": "BENIGN_FP — NanoTemper MST FractionBound normalization (amplitude=2.40201153‰)"
+    },
+    {
+      "case": "RJH PMC11685864 Fig.2g & Fig.2h",
+      "modality": "Excel EXACT_SCALAR_RATIO",
+      "raw_signal": "p.adjust vs qvalues constant ratio (1.4589 / 1.6625)",
+      "adjudication": "BENIGN_FP — standard clusterProfiler GSEA Storey q-value scaling of BH p.adjust"
+    },
+    {
+      "case": "RJH PMC13439568 Fig5A_ii_right",
+      "modality": "Excel EXACT_CONSTANT_SHIFT",
+      "raw_signal": "9 pairs shift ~ -1.1e-4 across 151 points",
+      "adjudication": "BENIGN_FP — near-zero electrophysiological LFP matrix (~1e-4 magnitude) FP trap"
+    },
+    {
+      "case": "FAHSYSU PMC12936121 Dataset S1b",
+      "modality": "Excel formula ARITH_CONST",
+      "raw_signal": "=(N4*F4)/22.5 (40 rows)",
+      "adjudication": "BENIGN_FP — textbook HOMA-IR formula (Fasting Insulin * FPG / 22.5)"
+    },
+    {
+      "case": "RJH PMC11686370, RJH PMC11685864, ZSH PMC13168446, FAHSYSU PMC12397237",
+      "modality": "Excel formula ARITH_CONST",
+      "raw_signal": "=\"ERVW-1\", =B6/B9*100, =AI3*1000000, =(G45/G48)*100",
+      "adjudication": "BENIGN_FP — Excel gene-name auto-date escape, percent calculation, unit conversion"
+    },
+    {
+      "case": "RJH PMC13408595, FAHZU PMC13710535, FAHZU PMC13771133",
+      "modality": "Excel EXACT_MIDPOINT (5 pairs)",
+      "raw_signal": "average=(WT1+WT2)/2, Estimate=(LCI+UCI)/2, Bin_mid=(bin_start+bin_end)/2, b=(lo_ci+up_ci)/2",
+      "adjudication": "BENIGN_FP — standard symmetric 95% CI, replicate mean, or histogram bin midpoint"
+    },
+    {
+      "case": "All remaining EXACT_CURVE_CLONE / EXACT_SCALAR_RATIO",
+      "modality": "Excel cross-sheet re-plots",
+      "raw_signal": "Main vs Supplementary figure data re-plots, OS/PFS time columns, H-scores, qvalue/p.adjust, SD/SEM=sqrt(n)",
+      "adjudication": "BENIGN_FP — standard source data duplication across related panels / summary statistics"
+    }
+  ],
+  "per_hub": [
+    {
+      "hub_id": "ZSH",
+      "institution_en": "Zhongshan Hospital, Fudan University",
+      "institution_cn": "上海复旦中山医院",
+      "year_range": "2026",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_authors": 20,
+      "excel_workbooks_downloaded": 41,
+      "excel_workbooks_scanned": 41,
+      "pmc_xml_screened": 20,
+      "raw_clean_rescan_hits": 53,
+      "raw_comp_audit_findings": 48,
+      "raw_susp_formulas": 36,
+      "raw_iclac_candidates": 0,
+      "excel_L1": 0,
+      "excel_L2": 0,
+      "excel_L1_rate": "0.00%",
+      "iclac_L1_FALSE_STR": 0,
+      "iclac_L2": 0,
+      "retracted": 0,
+      "errata": 0,
+      "eoc": 0,
+      "posthoc_prior_overlap": 18,
+      "journal_breakdown": {
+        "Nature Communications": 18,
+        "Communications Biology": 1,
+        "Signal Transduction and Targeted Therapy": 1
+      }
+    },
+    {
+      "hub_id": "RJH",
+      "institution_en": "Ruijin Hospital, Shanghai Jiao Tong University School of Medicine",
+      "institution_cn": "上海交大瑞金医院",
+      "year_range": "2024-2026",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_authors": 20,
+      "excel_workbooks_downloaded": 51,
+      "excel_workbooks_scanned": 51,
+      "pmc_xml_screened": 20,
+      "raw_clean_rescan_hits": 13,
+      "raw_comp_audit_findings": 18,
+      "raw_susp_formulas": 18,
+      "raw_iclac_candidates": 0,
+      "excel_L1": 0,
+      "excel_L2": 0,
+      "excel_L1_rate": "0.00%",
+      "iclac_L1_FALSE_STR": 0,
+      "iclac_L2": 0,
+      "retracted": 0,
+      "errata": 1,
+      "eoc": 0,
+      "posthoc_prior_overlap": 12,
+      "journal_breakdown": {
+        "Nature Communications": 15,
+        "Signal Transduction and Targeted Therapy": 3,
+        "Communications Biology": 2
+      }
+    },
+    {
+      "hub_id": "FAHZU",
+      "institution_en": "First Affiliated Hospital, Zhejiang University",
+      "institution_cn": "浙大一院 (FAHZU)",
+      "year_range": "2026",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_authors": 20,
+      "excel_workbooks_downloaded": 86,
+      "excel_workbooks_scanned": 83,
+      "pmc_xml_screened": 20,
+      "raw_clean_rescan_hits": 251,
+      "raw_comp_audit_findings": 37,
+      "raw_susp_formulas": 0,
+      "raw_iclac_candidates": 0,
+      "excel_L1": 0,
+      "excel_L2": 0,
+      "excel_L1_rate": "0.00%",
+      "iclac_L1_FALSE_STR": 0,
+      "iclac_L2": 0,
+      "retracted": 0,
+      "errata": 1,
+      "eoc": 0,
+      "posthoc_prior_overlap": 10,
+      "journal_breakdown": {
+        "Nature Communications": 16,
+        "Communications Biology": 4
+      }
+    },
+    {
+      "hub_id": "FAHSYSU",
+      "institution_en": "First Affiliated Hospital, Sun Yat-sen University",
+      "institution_cn": "中山一院 (FAH-SYSU)",
+      "year_range": "2025-2026",
+      "target_n": 20,
+      "scanned_clean": 20,
+      "distinct_last_authors": 20,
+      "excel_workbooks_downloaded": 30,
+      "excel_workbooks_scanned": 30,
+      "pmc_xml_screened": 20,
+      "raw_clean_rescan_hits": 84,
+      "raw_comp_audit_findings": 63,
+      "raw_susp_formulas": 49,
+      "raw_iclac_candidates": 1,
+      "excel_L1": 0,
+      "excel_L2": 0,
+      "excel_L1_rate": "0.00%",
+      "iclac_L1_FALSE_STR": 0,
+      "iclac_L2": 0,
+      "retracted": 0,
+      "errata": 0,
+      "eoc": 0,
+      "posthoc_prior_overlap": 20,
+      "journal_breakdown": {
+        "Nature Communications": 15,
+        "Communications Biology": 5
+      }
+    }
+  ]
+}

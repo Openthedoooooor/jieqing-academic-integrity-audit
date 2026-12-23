@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C6 深度源数据取证报告 — 清华大学江鹏 &amp; 中科院CEMPS王二涛/何祖华集群</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #1e293b; background: #f8fafc; margin: 0; padding: 28px; line-height: 1.65; }
+  .container { max-width: 1180px; margin: 0 auto; background: #fff; padding: 36px 44px; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,23,42,.08); }
+  h1 { font-size: 23px; color: #0f172a; border-bottom: 3px solid #0f172a; padding-bottom: 12px; margin-top: 0; }
+  h2 { font-size: 18px; color: #1e3a8a; border-left: 4px solid #1d4ed8; padding-left: 12px; margin-top: 34px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0 26px; }
+  .kpi { background: #f1f5f9; border-radius: 10px; padding: 16px; border: 1px solid #e2e8f0; }
+  .kpi-red { background: #fef2f2; border-color: #fecaca; }
+  .kpi-green { background: #f0fdf4; border-color: #bbf7d0; }
+  .kpi-num { font-size: 26px; font-weight: 800; color: #0f172a; }
+  .kpi-red .kpi-num { color: #b91c1c; }
+  .kpi-green .kpi-num { color: #15803d; }
+  .kpi-lbl { font-size: 12.5px; color: #475569; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f8fafc; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-family: Consolas, Monaco, monospace; font-size: 12px; color: #0f172a; }
+  .hit-card { border: 1px solid #cbd5e1; border-left: 5px solid #dc2626; border-radius: 8px; padding: 15px 18px; margin: 14px 0; background: #fff; }
+  .hit-header { font-size: 13.5px; margin-bottom: 6px; }
+  .hit-title { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 6px; }
+  .hit-meta { font-size: 12.5px; color: #475569; margin-bottom: 7px; }
+  .hit-row { font-size: 13px; margin: 4px 0; }
+  .hit-xml { background: #f8fafc; border: 1px solid #e2e8f0; padding: 9px 12px; border-radius: 6px; margin: 8px 0; font-size: 12px; word-break: break-word; }
+  .hit-interp { background: #fffbeb; border-left: 3px solid #d97706; padding: 8px 12px; font-size: 13px; margin-top: 8px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-right: 6px; }
+  .badge-l1 { background: #dc2626; color: #fff; }
+  .badge-crit { background: #7f1d1d; color: #fff; }
+  .badge-l2 { background: #d97706; color: #fff; }
+  .badge-ring { background: #1e3a8a; color: #fff; }
+  .tag-hit { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+  .tag-clean { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+  .tag-omics { background: #ffedd5; color: #9a3412; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+  .tag-l2 { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+  .unret { color: #b91c1c; font-weight: 700; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin: 16px 0; font-size: 13.5px; }
+  .footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C6 深度集群扩展取证报告：清华大学江鹏课题组 &amp; 中科院 CEMPS 王二涛课题组及二级合作网络</h1>
+  <p style="color:#475569;font-size:13px;">生成时间：2026-12-16 01:55 &nbsp;|&nbsp; 执行专班：Cluster-Expansion Specialist Team C6 &nbsp;|&nbsp; 方法：原始 OOXML 逐格人工零假阳性门控</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-num">48 篇 / 346 表</div><div class="kpi-lbl">已审计公开电子表格总量（含2阳性种子 + 46未撤稿）</div></div>
+    <div class="kpi kpi-red"><div class="kpi-num">10 篇 L1</div><div class="kpi-lbl">新增未撤稿 Excel 源数据铁证（江鹏7 + 王二涛1 + 何祖华2）</div></div>
+    <div class="kpi kpi-green"><div class="kpi-num">36 / 46 (78.3%)</div><div class="kpi-lbl">未撤稿审计论文 Excel 干净分母（诚实记录）</div></div>
+    <div class="kpi kpi-green"><div class="kpi-num">&gt;99.8%</div><div class="kpi-lbl">Ring 3 机构干净基线（清华生院 5,483 篇 / CEMPS 3,374 篇）</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>核心研判摘要：</strong>
+    (1) <strong>清华大学江鹏组</strong>已审计 14 篇未撤稿论文中 <strong>7 篇（50.0%）</strong>存在原始 XML 级源数据复制、常量平移或 16 位 Ct 值小数点后插数篡改（6 篇为最后通讯作者，1 篇为与北大吴虹合作），另有 1 篇（<code>38263319</code>）Excel 干净但被 Agent 4 证实 MetaboLights <code>MTBLS8218</code> 私有锁定 34.8 个月；
+    (2) <strong>中科院 CEMPS 王二涛组</strong> 19/20 篇未撤稿论文完全干净（95.0%），但 <em>Nature Communications</em> 2023（<code>37717076</code>）检出野生型→突变体整株移花接木及整数位篡改；
+    (3) <strong>Ring 2 二级扩展重大发现</strong>：王二涛撤稿 <em>Nature</em> 2024 共同作者、同所<strong>何祖华院士团队</strong> 2026 <em>Nature</em> 正刊（<code>41951741</code>）横跨 5 个图表存在 <strong>44 组整区（15/15株）完全复制 + 10 组整区精确常量平移 + 205 组局部复制</strong>，其 <em>Nature Communications</em> 2023（<code>37488129</code>）另检出跨组 8 株病斑复制。
+  </div>
+
+  <h2>一、新增未撤稿实锤明细（原始 XML 逐格复核，零假阳性）</h2>
+  
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H01a · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Cancer</em> (2025) · <code>PMID=39805956</code> · <code>10.1038/s43018-024-00892-0</code>
+      </div>
+      <div class="hit-title">ETV7 limits the antiviral and antitumor efficacy of CD8+ T cells by diverting their fate toward exhaustion.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>16/16 (Last &amp; Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-experiment &amp; cross-gene exact 16-digit copy + manual constant-offset fabrication (+0.1/+0.2/+0.3/+1.0)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>43018_2024_892_MOESM14_ESM.xlsx::&#x27;Fig. E3&#x27; (AX18:AX21, AW18:AW21, AV18:AV21, AS18:AT21, BA11:BB14) vs 43018_2024_892_MOESM17_ESM.xlsx::&#x27;Fig. E6&#x27; (CU4:CU7, CS4:CS7, CV4:CV7, CS11:CU14, CS18:CU21)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas (hardcoded IEEE-754 literals). LAG3 shETV7-2 == IFNγ 0.25x (4/4 exact 16-digit: 0.4255793337550098, 0.3072532125099374, 0.4345216602142551, 0.3480822131578726); LAG3 shETV7-1 vs IFNγ 0.5x (3/4 exact, cell1 +0.1 exact: 0.5894739646164058-&gt;0.6894739646164059); LAG3 Ctrl vs CV4:CV7 (cells 2&amp;4 exact +1.0); TIM3 shETV7-1/2 == TNFα 0.5x/0.25x (8/8 exact 16-digit); PDCD1 shETV7-1 vs GZMB 0.5x (+0.3,+0.3,+0.3,+0.2 to 15 digits: 0.3186401568298155-&gt;0.6186401568298159, 0.3789291416276003-&gt;0.6789291416275999, 0.3560125488992679-&gt;0.6560125488992679, 0.4089510292788903-&gt;0.60895102927889); PDCD1 shETV7-2 vs GZMB 0.25x (+0.2,+0.3,+0.3,+0.3 to 15 digits).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>耗竭标志物基因（LAG3/TIM3/PDCD1，ETV7敲低实验，ED Fig. 3）与效应细胞因子（IFNγ/TNFα/GZMB，抗CD3/CD28抗体滴度实验，ED Fig. 6）属完全不同的基因与实验体系，原始16位浮点数值逐格照搬并施加精确整数/十分位常量偏移（+0.1/+0.2/+0.3/+1.0），无公式关联，完全排除偶然或良性共享对照可能。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H01b · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Cancer</em> (2025) · <code>PMID=39805956</code> · <code>10.1038/s43018-024-00892-0</code>
+      </div>
+      <div class="hit-title">ETV7 limits the antiviral and antitumor efficacy of CD8+ T cells by diverting their fate toward exhaustion.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>16/16 (Last &amp; Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-gene 4x4 qPCR matrix &amp; t-test 16-digit copy + exact x2 single-cell edit</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>43018_2024_892_MOESM7_ESM.xlsx::&#x27;Fig. 4&#x27;!K4:N8 (MKI67) vs 43018_2024_892_MOESM13_ESM.xlsx::&#x27;Fig. E2&#x27;!CA3:CD7 (TCF7)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>All 4 ctrl, all 4 sg1 (+ t-test 5.3149389907739517E-6), all 4 sg2 (+ t-test 2.1632191578786681E-5), and 2/4 OE ETV7 cells identical to 16 digits across MKI67 and TCF7; OE ETV7 rep4 altered by exact x2 (0.2707437613814812 -&gt; 0.5414875227629625).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>MKI67（增殖标志基因）与TCF7（干性/记忆转录因子）两个独立基因的4组×4重复矩阵及t检验p值精确至16位小数完全一致，仅1个单元格被精确乘以2。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H01c · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Cancer</em> (2025) · <code>PMID=39805956</code> · <code>10.1038/s43018-024-00892-0</code>
+      </div>
+      <div class="hit-title">ETV7 limits the antiviral and antitumor efficacy of CD8+ T cells by diverting their fate toward exhaustion.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>16/16 (Last &amp; Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-viral-cohort 16-digit measurement duplication</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>MOESM6::&#x27;Fig. 3&#x27; (Fig. 3I LCMV-C13, DQ18/DQ20) vs MOESM16::&#x27;Fig. E5&#x27; (Fig. E5C LCMV-ARM, T16/T19/U18/U19)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Beyond shared 0d baselines, post-infection 8d/15d 16-digit measurements match verbatim across LCMV-C13 and LCMV-ARM: DQ18 == U18 = 655.97635368970282; DQ20 == T19 = 651.445194033395; internal Fig. E5 duplicate T16 == U19 = 698.201671261798.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>慢性感染（LCMV-C13）与急性感染（LCMV-ARM）不同病毒感染队列的感染后（8d/15d）测量点出现16位浮点逐字节重合。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H02 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Chemical Biology</em> (2025) · <code>PMID=39060389</code> · <code>10.1038/s41589-024-01690-6</code>
+      </div>
+      <div class="hit-title">Metabolic determinants of germinal center B cell formation and responses.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>7/7 (Last &amp; Sole Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-metabolite 36/36 exact [U-13C]-serine isotopologue table copy (GMP == SAM)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41589_2024_1690_MOESM9_ESM.xlsx::&#x27;Fig.3a&#x27;!C18:T19 (GMP % of pool) == 41589_2024_1690_MOESM18_ESM.xlsx::&#x27;Extended Fig.4a&#x27;!B7:S8 (SAM)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas. ALL 36/36 isotopologue values (m+0 through m+5 x 2 genotypes Mthfd2+/+ &amp; Mthfd2-/- x 3 biological replicates) are 100.000% bit-for-bit identical between GMP and SAM: Mthfd2+/+ = [40.88, 41.09, 41.34 | 13.19, 12.69, 12.64 | 16.07, 15.8, 16.3 | 15.05, 15.15, 14.77 | 14.69, 15.24, 14.82 | 0.12, 0.03, 0]; Mthfd2-/- = [50.31, 49.68, 49.61 | 7.98, 8.3, 8.2 | 14.73, 14.67, 14.93 | 9.31, 9.57, 9.41 | 17.13, 17.68, 17.66 | 0.49, 0.1, 0.19].</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>GMP（鸟苷一磷酸，嘌呤从头合成途径）与SAM（S-腺苷甲硫氨酸，甲硫氨酸循环甲基供体）为完全不同的代谢物，在13C3-丝氨酸示踪中36/36同位素分布数值（m+0至m+5）逐格完全一致，且与同表中甲硫氨酸（m+1≈1%）与SAH（m+1≈0%）的真实标记模式直接矛盾。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H03 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Chemical Biology</em> (2022) · <code>PMID=35710616</code> · <code>10.1038/s41589-022-01052-0</code>
+      </div>
+      <div class="hit-title">Fumarate suppresses B-cell activation and function through direct inactivation of LYN.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>11/11 (Last &amp; Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-gene 16-digit raw qPCR Ct copy + manual single-digit shift (+0.1/-0.1) &amp; decimal digit insertion</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41589_2022_1052_MOESM4_ESM.xlsx::&#x27;Fig1a&#x27;!C66:C79 (OGDH) vs C82:C95 (MDH); plotted summary I116:K120 (OGDH) vs U116:W120 (MDH)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Two distinct TCA enzymes (OGDH vs MDH): 0h 4/4 Ct identical to 16 digits (25.3275306852786, 25.362046120548602, 25.577282032111999, 25.372863553462999); 24h 4/4 Ct identical to 16 digits (28.913726516786699, 29.066364370848799, 28.7695815107496, 28.856147549467799); 12h rep4 identical (25.5087517309058); 12h reps 1-3 manually edited by single keystrokes: C71=25.8414836450719 -&gt; C87=25.941483645071902 (+0.1 exact), C72=25.933835322626098 -&gt; C88=25.833835322626101 (-0.1 exact), C73=25.3722409666501 -&gt; C89=25.937224096664998 (digit &#x27;9&#x27; inserted right after decimal point, shifting 3722409666 right by 1 place!). Both OGDH and MDH directly populated Fig. 1a summary table (rows 116-121) yielding identical Mann-Whitney p=0.0606 and p=0.19393.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>OGDH与MDH两个不同三羧酸循环酶的原始qPCR Ct值中，0h（4/4）、24h（4/4）及12h第4重复16位有效数字完全一致，12h前3重复留有铁证如山的人工单键篡改痕迹（+0.1、-0.1以及小数点后强行插入数字&#x27;9&#x27;导致后续10位尾数右移），且两者均被实际绘制入已发表Fig. 1a。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H04 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Metabolism</em> (2022) · <code>PMID=35228743</code> · <code>10.1038/s42255-022-00532-w</code>
+      </div>
+      <div class="hit-title">Malic enzyme 2 maintains protein stability of mutant p53 through 2-hydroxyglutarate.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>9/9 (Last &amp; Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-gene 20/20 exact 6-decimal qPCR matrix copy (ME2 == p53)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>42255_2022_532_MOESM12_ESM.xlsx::&#x27;Ext Fig. 1i&#x27;!B3:F6 (ME2 mRNA) == B7:F10 (p53 mRNA)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas. All 20/20 6-decimal qPCR values across 5 conditions (V, R175H, R273H, G266E, R282W) x 4 replicates are 100.000000% identical between ME2 mRNA and p53 mRNA (row1=[1, 0.943654, 1.089175, 1.000684, 0.941232]; row2=[0.961254, 0.929545, 1.082429, 0.933619, 1.136777]; row3=[0.999935, 1.031523, 0.931796, 1.148998, 0.875592]; row4=[1.038811, 1.095278, 0.896600, 0.916699, 1.046400]).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>同一Extended Data Fig. 1i中ME2 mRNA与p53 mRNA两个不同基因的5组×4重复（共20个6位小数）qPCR数值100%完全相同，无任何公式引用。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H05 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Journal of Clinical Investigation</em> (2024) · <code>PMID=38194288</code> · <code>10.1172/jci171788</code>
+      </div>
+      <div class="hit-title">p53 suppresses lipid droplet-fueled tumorigenesis through phosphatidylcholine.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>5/5 (Last &amp; Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-gene 9-decimal qPCR replicate duplication (p21 == PCYT1B)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>jci-134-171788-s030.xlsx::&#x27;S4A-I&#x27;!B23:D23 (p21, Nutlin3 0uM) == B24:D24 (PCYT1B, Nutlin3 0uM)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas. Distinct genes p21 and PCYT1B share 3/3 identical 9-decimal qPCR replicates [0.983627526, 0.996025935, 1.020701328] under Nutlin3 0uM, whereas immediately adjacent Nutlin3 0h (rows 27-28) has completely distinct p21 vs PCYT1B baseline replicates.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>两个不同目的基因（p21与PCYT1B）在Nutlin3 0uM条件下的3个qPCR生物学重复精确至小数点后9位完全一致，而紧邻的Nutlin3 0h对照中两基因基线重复各不相同，排除归一化均值=1导致的偶然。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H06 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Communications</em> (2020) · <code>PMID=32273511</code> · <code>10.1038/s41467-020-15573-6</code>
+      </div>
+      <div class="hit-title">p53-mediated control of aspartate-asparagine homeostasis dictates LKB1 activity and modulates cell survival.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>8/8 (Last &amp; Sole Corresponding, pengjiang@tsinghua.edu.cn) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Three independent cross-figure/cross-assay constant-offset fabrications of flow-cytometry triplets</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41467_2020_15573_MOESM3_ESM.xlsx: (1) &#x27;Fig 4I&#x27;!M10:O10 vs &#x27;Fig 4J&#x27;!L5:N5; (2) &#x27;Fig S7E&#x27;!L4:N4 vs &#x27;Fig S8D&#x27;!L5:N5; (3) &#x27;Fig S8C&#x27;!L5:N5 vs &#x27;Fig S8E&#x27;!L4:N4</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>All hardcoded raw percentages with =AVERAGE/=STDEV producing identical 16-digit SDs across distinct figures/assays: (1) Fig 4I S-phase siASNS+vehicle [2.66, 3.98, 1.67] + 1.72 == Fig 4J S-phase sip21 [4.38, 5.70, 3.39] (SD=1.158921913); (2) Fig S7E S-phase shCtrl+ASNase [3.60, 5.90, 4.27] + 4.70 == Fig S8D S-phase sip53+siCtrl [8.30, 10.60, 8.97] (SD=1.182920116); (3) Fig S8C S-phase KO+vehicle [4.80, 7.00, 5.66] - 1.50 == Fig S8E APOPTOTIC HCT116 siASNS [3.30, 5.50, 4.16] (SD=1.108692924).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>在6个不同图表的流式细胞术细胞周期（S期比例）与细胞凋亡（apoptotic比例）数据中，反复出现3组精确常量平移（+1.72、+4.70、-1.50），甚至跨实验类型将S期比例整体减1.50作为凋亡细胞比例，导致独立实验的标准差精确至16位小数完全相等。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H07a · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏) [Co-author 16/18; Corr: Hong Wu, PKU]</strong> · <em>Nature Communications</em> (2020) · <code>PMID=32312982</code> · <code>10.1038/s41467-020-15819-3</code>
+      </div>
+      <div class="hit-title">TRIM21 and PHLDA3 negatively regulate the crosstalk between the PI3K/AKT pathway and PPP metabolism.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>16/18 (Co-author; Last/Corresponding: Hong Wu, Peking University) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-figure/cross-cell-line/cross-gene 20/20 exact-integer Ct shift fabrication (Trim21 -&gt; PC3 GAPDH)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41467_2020_15819_MOESM3_ESM.xlsx::&#x27;Figure 4&#x27;!P71:P94 (Fig. 4C Trim21) -&gt; &#x27;Figure 6&#x27;!AP3:AP26 (Fig. 6G PC3 GAPDH); plus &#x27;Figure 4&#x27;!BI50:BJ50 (MOLT16) -&gt; &#x27;Figure 6&#x27;!AP28:AQ28 (OE+6AN)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>All 20/20 raw 16-digit Ct values of housekeeping gene GAPDH in PC3 cells (Fig. 6G: CRT, 6-AN, R5P, uridine, OE CMV-phlda3) equal target gene Trim21 in Fig. 4C (CP &amp; CP+PKI) shifted by exact integers preserving ALL 14 trailing fractional digits verbatim: (1) P71:P74 [20.303001951866701, 20.348094329004699, 20.484694164322601, 20.818739243515999] + 5 == AP3:AP6; (2) P76:P79 [23.828031918065602, ...] - 2 == AP8:AP11; (3) P81:P84 [22.990309135173799, ...] - 1 == AP13:AP16; (4) P86:P89 [23.360266078636201, ...] + 0 == AP18:AP21; (5) P91:P94 [26.263780210070198, ...] - 4 == AP23:AP26. Additionally Fig. 6G OE+6AN AP28==Fig. 4G MOLT16 BI50 (22.1234328546618) and AQ28=22.851567470132 shares 11 trailing digits with BJ50=30.245156747013201.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>该129.7MB源数据文件内嵌WB原图曾绕过常规30MB抓取上限。手工解包后证实：Fig. 6G前列腺癌PC3细胞内参基因GAPDH全部5组20个16位qPCR Ct值，系由Fig. 4C另一细胞系的目的基因Trim21 Ct值直接施加精确整数偏移（+5、-2、-1、0、-4）并将小数点后14位尾数原封不动照搬而成（注：本篇江鹏为第16/18共同作者，通讯作者为北京大学吴虹团队）。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H07b · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏) [Co-author 16/18; Corr: Hong Wu, PKU]</strong> · <em>Nature Communications</em> (2020) · <code>PMID=32312982</code> · <code>10.1038/s41467-020-15819-3</code>
+      </div>
+      <div class="hit-title">TRIM21 and PHLDA3 negatively regulate the crosstalk between the PI3K/AKT pathway and PPP metabolism.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>16/18 (Co-author; Last/Corresponding: Hong Wu, Peking University) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-cell-line qPCR Ct exact -2 shift &amp; manual decimal-digit insertion (293T -&gt; WT-TALL)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41467_2020_15819_MOESM3_ESM.xlsx::&#x27;Figure 4&#x27;!AM3:AN6 (Fig. 4E 293T CRT) -&gt; BI45:BJ48 (Fig. 4G WT-TALL PKI 24h)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>TRIM21 (AN3:AN6 -&gt; BJ45:BJ48): all 4/4 replicates shifted by exact -2.00000000000000 (26.131232029897699-&gt;24.131232029897699, 26.313965001889301-&gt;24.313965001889301, 26.411619893647199-&gt;24.411619893647199, 26.4973833828425-&gt;24.4973833828425). GAPDH (AM3:AM6 -&gt; BI45:BI48): AM3=20.937980462500001 -&gt; BI45=20.203937980462499 (&#x27;203&#x27; inserted right after decimal point shifting 9379804625 right by 3 digits!); AM4-&gt;BI46 exact -1.0; AM5-&gt;BI47 exact -0.7; AM6-&gt;BI48 exact -0.5.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>293T细胞对照组（Fig. 4E）与WT-TALL白血病细胞PKI处理组（Fig. 4G）的TRIM21 Ct值存在4/4精确-2.0平移，同组GAPDH更呈现与江鹏通讯文章Nat Chem Biol 2022（PMID=35710616）如出一辙的“小数点后手动插入数字并伴随整数/十分位减法”篡改指纹。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H08 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature Communications</em> (2024) · <code>PMID=38263319</code> · <code>10.1038/s41467-024-44772-8</code>
+      </div>
+      <div class="hit-title">AKT1 phosphorylation of cytoplasmic ME2 induces a metabolic switch to glycolysis for tumorigenesis.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>6/7 (Co-Senior/Corresponding, pengjiang@tsinghua.edu.cn; w/ Wenjing Du &amp; Hong Wu) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>MultiOmics_DataAvailability_Agent4_CrossRef</div>
+      <div class="hit-row"><strong>异常定性：</strong>Active L1 omics data-availability violation (MetaboLights MTBLS8218 locked HTTP 401 for 34.8 months; Excel Source Data MOESM7 audited CLEAN by C6)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>MetaboLights accession MTBLS8218 (HTTP 401 Private); Excel 41467_2024_44772_MOESM7_ESM.xlsx (109.5 MB, 19 sheets) audited CLEAN by Team C6</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>[Cross-Modal Intel attributed to Agent 4]: Claimed MetaboLights metabolomics accession MTBLS8218 returns HTTP 401 locked private 34.8 months post-publication (2024-01-23), while sibling proteomics PXD040377/PXD040380 are public and GSE84188 is clean. Team C6 separately downloaded &amp; audited full 109.5 MB Source Data MOESM7 (19 sheets) and confirmed 0 numerical duplication/fabrication hits in Excel.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>跨模态交叉印证：Team C6补抓109.5MB完整Source Data（MOESM7）证实其Excel数值本身干净，但Agent 4核查证实其声明公开的MetaboLights原始代谢组数据MTBLS8218在发表近3年（34.8个月）后仍处于HTTP 401私有锁定状态，构成L1级数据可得性违规。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l2">C6-H09 · L2</span>
+        <span class="badge badge-ring">Ring1_SeedLabA</span>
+        <strong>Peng Jiang (江鹏)</strong> · <em>Nature (2019) &lt;-&gt; Nature Communications (2020)</em> (2019) · <code>PMID=30842655;32273511</code> · <code>10.1038/s41586-019-0996-7;10.1038/s41467-020-15573-6</code>
+      </div>
+      <div class="hit-title">Cross-paper cohort match: Nature 2019 Fig. 2c (liver ammonia) &lt;-&gt; Nat Comm 2020 Fig. 2P (liver asparagine)</div>
+      <div class="hit-meta"><strong>作者角色：</strong>Last &amp; Corresponding on both (9/9 in Nature 2019; 8/8 in Nat Comm 2020) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_CrossPaper_Match</div>
+      <div class="hit-row"><strong>异常定性：</strong>Undisclosed cross-paper mouse liver cohort reuse (8/8 identical 16-digit total protein mg values)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>Nature 2019 41586_2019_996_MOESM4_ESM.xlsx::&#x27;2c&#x27;!C7:G8 vs Nat Comm 2020 41467_2020_15573_MOESM3_ESM.xlsx::&#x27;Fig 2P&#x27;!E12:E19</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>All 8 liver tissue &#x27;total protein (mg)&#x27; weights for p53-/- (DC-1..4) and p53+/+ (WC-1..4) mice match verbatim to 16 digits across both papers (1.6162500000000002, 1.5984375, 1.4910937499999999, 1.8267187500000004, 1.7071874999999999, 1.4784375000000001, 1.6368750000000003). Metabolite readouts differ (ammonia vs asparagine).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>审慎定级为L2（而非L1）：两篇论文分别测定同一基因型小鼠肝脏的氨（Nature 2019 Fig. 2c）与天冬酰胺（Nat Comm 2020 Fig. 2P），8只小鼠肝脏总蛋白定量至16位小数完全一致，表明实为同一批小鼠肝脏组织匀浆的复用，但Nat Comm 2020正文及图注未明确披露该队列源自Nature 2019既有样本。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H10 · L1</span>
+        <span class="badge badge-ring">Ring1_SeedLabB</span>
+        <strong>Ertao Wang (王二涛)</strong> · <em>Nature Communications</em> (2023) · <code>PMID=37717076</code> · <code>10.1038/s41467-023-41493-2</code>
+      </div>
+      <div class="hit-title">Control of arbuscule development by a transcriptional negative feedback loop in Medicago.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>11/12 (Co-Senior/Corresponding; alongside Yina Jiang 12/12) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>WT-to-mutant genotype transplant (5/5 AM metrics exact to 10 digits) + manual exact integer digit edits (-5/-6/-8/±10/-20) yielding mathematically impossible intersection counts</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41467_2023_41493_MOESM3_ESM.xlsx: (1) &#x27;Fig. 3c&#x27; WT(R108) col B -&gt; &#x27;Supplementary Figure 18d&#x27; EV;erf12 col H; (2) &#x27;Supplementary Figure 10c&#x27; vs &#x27;Supplementary Figure 34b&#x27; ERM1-RNAi-1 (B15/I15/F19/G19 -&gt; B25/I25/F32/G32); (3) &#x27;Fig. 3c&#x27; WT(R108) vs &#x27;SF18d&#x27; EV;WT (D10/E6/E18/F10/F18/I6)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas. (1) Genotype transplant: Fig. 3c WT(R108) Plant #1 [34.05172414, 5.172413793, 9.482758621, 1.724137931, Total=50.43103448] (= exact fractions 79/232, 12/232, 22/232, 4/232, 117/232) appears verbatim across all 5 categories as MUTANT EV;erf12 Plant #7 in SF18d col H. (2) Exact integer edits in shared ERM1-RNAi-1 batch (SF10c -&gt; SF34b): Hyphopodia B15=7.727272727 -&gt; B25=2.727272727 (-5.000000000 exact), I15=10 -&gt; I25=5 (-5 exact); Total F19=30.39735099 -&gt; F32=22.397351 (-8.000000 exact), G19=14.40677966 (=17/118) -&gt; G32=8.40678 (-6.00000 exact; note 8.40678% of 118 = 9.92 intersections, mathematically impossible from integer grid counts!). (3) Reused WT(R108)-&gt;EV;WT edited by exact ±10/-20 preserving 8-digit repeating fractions (D10=17.62711864 vs C10=7.627118644 [+10]; E18=59.5890411 vs D18=39.589041 [-20]; F10=16.47058824 vs E10=26.47058824 [+10] &amp; F18=61.76470588 vs E18=51.764706 [-10]; E6=19.54887218 vs J6=9.548872 [+10]; I6=15 vs H6=5 [-10]).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>王二涛组20篇未撤稿开源Excel中唯一命中项（其余19/20均完全干净）：(1) 将Fig. 3c中野生型WT(R108)第1株全部5项10位小数丛枝菌根显微计数（分母232的精确有理分数）原封不动移花接木为SF18d中突变体EV;erf12的第7株；(2) SF10c与SF34b复用的同一批ERM1-RNAi-1植株中，4个单元格整数位被精确减5、减6、减8而保留6–9位循环小数尾数，其中14.40678%（17/118）减6得8.40678%（对应9.92/118个显微格点，在整数显微计数中数学上不可能产生）；(3) WT与EV;WT复用样本被施加精确±10/-20篡改。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-crit">C6-H11 · L1</span>
+        <span class="badge badge-ring">Ring2_Collaborator_LabB</span>
+        <strong>Zuhua He (何祖华) [Co-author on Ertao Wang retracted Nature 2024]</strong> · <em>Nature</em> (2026) · <code>PMID=41951741</code> · <code>10.1038/s41586-026-10361-6</code>
+      </div>
+      <div class="hit-title">Asymmetric selection of a rice immune module and rebuild of disease resistance.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>28/28 (Last &amp; Corresponding, zhhe@cemps.ac.cn; w/ Yiwen Deng &amp; Gongyou Chen) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>CATASTROPHIC industrial-scale multi-year/multi-city rice field-trial 15-plant block duplication (44 exact 15/15) &amp; constant-offset fabrication (10 full 15/15 offsets -0.22 to +0.25 g) + 205 partial (8-14/15) copies across 5 figures</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41586_2026_10361_MOESM16_ESM.xlsx::&#x27;Fig.4c&#x27; &amp; &#x27;Fig.4d&#x27;; MOESM17::&#x27;Fig.5i&#x27;; MOESM24::&#x27;Fig.8e&#x27; &amp; &#x27;Fig.8f&#x27; (ED Fig. 8e/8f)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas across all 5 sheets (30,157 total cells, 0 formula cells). Clean 15-plant block census (excluding Plant ID 1..15): (1) Fig.4c (TP309): 21 full 15/15 EXACT matches (incl. entire 60-plant Block 4 == Block 5 Shanghai_2021 in both seed setting rate D183:D242==D243:D302 and grain yield N183:N242==N243:N302; entire 60-plant Block 1 == Block 6 Shanghai_2023; cross-city Shanghai_2021 B3 == Hainan_2022 B5 D153:D167==H273:H287) + 4 full 15/15 CONSTANT-OFFSET fabrications (Shanghai_2022 B2 O108:O122 + 0.25 g == Hainan_2022 B3 R168:R182 [7.18-&gt;7.43, 7.20-&gt;7.45, 8.19-&gt;8.44, 9.05-&gt;9.30...]; Shanghai_2022 B3 O168:O182 - 0.14 g == B4 O228:O242; Hainan_2021 B2 Q78:Q92 &amp; Q108:Q122 + 0.08 g == B6 Q318:Q332 &amp; Q348:Q362) + 56 partial (8-14/15). (2) Fig.4d (Kasalath): 10 full 15/15 EXACT matches crossing cities, years &amp; genotypes (incl. transgenic Kasalath-Xa48#1 Hainan_2022 B1 == Empty Vector control EV B4 == EV B5 H18:H32==H183:H197==H243:H257; EV Shanghai_2021 B3 == transgenic Kasalath-Xa48#3 Shanghai_2023 B5 N123:N137==P288:P302; Shanghai_2021 B3 Xa48#2 == Shanghai_2023 B6 Xa48#1 == Hainan_2021 B2 Xa48#2) + 111 partial. (3) Fig.5i: Shanghai_2023 B1 E63:E77 vs Hainan_2024 B1 I63:I77 14/15 plants identical with plant #1 shifted by exact -1.00 (8.01-&gt;7.01). (4) ED Fig.8e (NIPB): 13 full 15/15 EXACT matches + 3 full 15/15 CONSTANT-OFFSET (+0.15 g: Hainan_2022 B2 R108:R122 -&gt; B4 R228:R242 &amp; B5 R288:R302; Hainan_2023 B2 S108:S122 -&gt; B5 S288:S302) + 30 partial. (5) ED Fig.8f (CR-Xa48/SKZ): 3 full 15/15 CONSTANT-OFFSET fabrications across cities/years/lines (Shanghai_2023 B5 #1 P258:P272 - 0.05 g == Hainan_2022 B5 #3 R288:R302; Shanghai_2023 B5 #2 P273:P287 - 0.09 g == B6 #3 P348:P362; Shanghai_2023 B5 #3 P288:P302 - 0.22 g == Hainan_2022 B5 #1 R258:R272) + 8 partial.</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>极端严重（本轮C6调查最重大次生发现）：2026年刚发表的Nature正刊（王二涛2024撤稿Nature共同作者何祖华院士团队最后通讯），其核心多地点（上海/海南）、多年份（2021–2024）、多水稻背景（TP309/Kasalath/NIPB/CR-Xa48）大田产量与结实率试验源数据中，横跨5个图表（Fig. 4c/4d/5i、ED Fig. 8e/8f）出现44组整区（15/15株）完全复制、10组整区（15/15株）精确常量平移（-0.22g至+0.25g，直接横跨上海与海南两地及不同年份/转基因株系，甚至将空载体对照EV整区复制为转基因Xa48株系）及205组局部（8–14/15株）复制/平移。全部无任何公式，完全确证系人为批量构造大田小区重复数据。</div>
+    </div>
+    <div class="hit-card">
+      <div class="hit-header">
+        <span class="badge badge-l1">C6-H12 · L1</span>
+        <span class="badge badge-ring">Ring2_Collaborator_LabB</span>
+        <strong>Zuhua He (何祖华) [Co-author on Ertao Wang retracted Nature 2024]</strong> · <em>Nature Communications</em> (2023) · <code>PMID=37488129</code> · <code>10.1038/s41467-023-40176-2</code>
+      </div>
+      <div class="hit-title">The OsSGS3-tasiRNA-OsARF3 module orchestrates abiotic-biotic stress response trade-off in rice.</div>
+      <div class="hit-meta"><strong>作者角色：</strong>24/25 (Co-Corresponding, zhhe@cemps.ac.cn; w/ Xianwei Song &amp; Junzhong Liu) &nbsp;|&nbsp; <strong>状态：</strong><span class="unret">UNRETRACTED</span> &nbsp;|&nbsp; <strong>模态：</strong>Excel_Source_Data</div>
+      <div class="hit-row"><strong>异常定性：</strong>Cross-group 8-value exact lesion-length tail copy (RNAi negative -&gt; RNAi positive)</div>
+      <div class="hit-row"><strong>精确坐标：</strong><code>41467_2023_40176_MOESM12_ESM.xlsx::&#x27;Figure 5&#x27;!B17:B24 (OsSGS3 RNAi negative) == C31:C38 (OsSGS3 RNAi positive)</code></div>
+      <div class="hit-xml"><strong>原始 XML 逐格证据：</strong><br><code>Zero formulas. Bottom 8 consecutive 3-decimal lesion lengths (cm) of OsSGS3 RNAi negative (B17:B24) are copied verbatim into the bottom of OsSGS3 RNAi positive (C31:C38): [0.913, 1.076, 0.864, 1.214, 0.921, 0.750, 0.668, 0.611], creating a sudden jump above all preceding RNAi positive rows C3:C30 (0.17–0.59 cm).</code></div>
+      <div class="hit-interp"><strong>取证研判：</strong>水稻病斑长度（Fig. 5a）中，阴性对照（RNAi negative）末尾连续8株3位小数测量值被原样粘贴至阳性转基因株系（RNAi positive）末尾，且显著偏离阳性组前28株分布区间（0.17–0.59 cm）。</div>
+    </div>
+
+  <h2>二、种子实验室 A（江鹏，清华生院）全部已审计未撤稿论文明细（7/14 命中，7/14 Excel 干净）</h2>
+  <table><thead><tr><th>年份</th><th>PMID</th><th>期刊</th><th>已审表数</th><th>取证结论</th><th>论文标题</th></tr></thead><tbody><tr><td>2026</td><td><code>42706347</code></td><td>Nature metabolism</td><td>15</td><td><span class="tag-clean">CLEAN</span></td><td>ASS1-derived argininosuccinate promotes purine nucleoside synthesis in B cell acute lymphoblastic leukaemia.</td></tr><tr><td>2025</td><td><code>39060389</code></td><td>Nature chemical biology</td><td>17</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>Metabolic determinants of germinal center B cell formation and responses.</td></tr><tr><td>2025</td><td><code>39805956</code></td><td>Nature cancer</td><td>18</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>ETV7 limits the antiviral and antitumor efficacy of CD8+ T cells by diverting their fate toward exhaustion.</td></tr><tr><td>2024</td><td><code>38194288</code></td><td>The Journal of clinical investigation</td><td>1</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>p53 suppresses lipid droplet-fueled tumorigenesis through phosphatidylcholine.</td></tr><tr><td>2024</td><td><code>38263319</code></td><td>Nature communications</td><td>3</td><td><span class="tag-omics">Excel干净 / Agent4 L1锁库</span></td><td>AKT1 phosphorylation of cytoplasmic ME2 induces a metabolic switch to glycolysis for tumorigenesis.</td></tr><tr><td>2024</td><td><code>39522945</code></td><td>The Journal of biological chemistry</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>Desuccinylation of inosine-5&#x27;-monophosphate dehydrogenase 1 by SIRT5 promotes tumor cell proliferation.</td></tr><tr><td>2022</td><td><code>35228743</code></td><td>Nature metabolism</td><td>15</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>Malic enzyme 2 maintains protein stability of mutant p53 through 2-hydroxyglutarate.</td></tr><tr><td>2022</td><td><code>35710616</code></td><td>Nature chemical biology</td><td>14</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>Fumarate suppresses B-cell activation and function through direct inactivation of LYN.</td></tr><tr><td>2021</td><td><code>33420490</code></td><td>Nature cell biology</td><td>17</td><td><span class="tag-clean">CLEAN</span></td><td>Asparagine enhances LCK signalling to potentiate CD8+ T-cell activation and anti-tumour responses.</td></tr><tr><td>2020</td><td><code>32273511</code></td><td>Nature communications</td><td>1</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>p53-mediated control of aspartate-asparagine homeostasis dictates LKB1 activity and modulates cell survival.</td></tr><tr><td>2020</td><td><code>32312982</code></td><td>Nature communications</td><td>1</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>TRIM21 and PHLDA3 negatively regulate the crosstalk between the PI3K/AKT pathway and PPP metabolism.</td></tr><tr><td>2019</td><td><code>30773485</code></td><td>Stem cell reports</td><td>3</td><td><span class="tag-clean">CLEAN</span></td><td>Anti-apoptotic Mutations Desensitize Human Pluripotent Stem Cells to Mitotic Stress and Enable Aneuploid Cell Survival.</td></tr><tr><td>2019</td><td><code>30842655</code></td><td>Nature</td><td>13</td><td><span class="tag-l2">表内干净 / L2跨文复用</span></td><td>p53 regulation of ammonia metabolism through urea cycle controls polyamine biosynthesis.</td></tr><tr><td>2018</td><td><code>30409970</code></td><td>Nature communications</td><td>2</td><td><span class="tag-clean">CLEAN</span></td><td>TAp73-induced phosphofructokinase-1 transcription promotes the Warburg effect and enhances cell proliferation.</td></tr></tbody></table>
+
+  <h2>三、种子实验室 B（王二涛，中科院 CEMPS）全部已审计未撤稿论文明细（1/20 命中，19/20 干净）</h2>
+  <table><thead><tr><th>年份</th><th>PMID</th><th>期刊</th><th>已审表数</th><th>取证结论</th><th>论文标题</th></tr></thead><tbody><tr><td>2026</td><td><code>41643674</code></td><td>Current biology : CB</td><td>2</td><td><span class="tag-clean">CLEAN</span></td><td>An NSP2-MYB module orchestrates flavonoid biosynthesis and nodule symbiosis.</td></tr><tr><td>2026</td><td><code>43015460</code></td><td>Nature</td><td>14</td><td><span class="tag-clean">CLEAN</span></td><td>A plant RNA-binding protein senses 2&#x27;,3&#x27;-cNMP produced by insect effectors.</td></tr><tr><td>2025</td><td><code>40328313</code></td><td>Nature</td><td>12</td><td><span class="tag-clean">CLEAN</span></td><td>A kinase mediator of rhizobial symbiosis and immunity in Medicago.</td></tr><tr><td>2024</td><td><code>38575565</code></td><td>Nature communications</td><td>13</td><td><span class="tag-clean">CLEAN</span></td><td>Legume rhizodeposition promotes nitrogen fixation by soil microbiota under crop diversification.</td></tr><tr><td>2024</td><td><code>38724696</code></td><td>Nature plants</td><td>2</td><td><span class="tag-clean">CLEAN</span></td><td>Genetically optimizing soybean nodulation improves yield and protein content.</td></tr><tr><td>2024</td><td><code>39080318</code></td><td>Nature communications</td><td>7</td><td><span class="tag-clean">CLEAN</span></td><td>Mapping the molecular landscape of Lotus japonicus nodule organogenesis through spatiotemporal transcriptomics.</td></tr><tr><td>2024</td><td><code>39578460</code></td><td>Nature communications</td><td>6</td><td><span class="tag-clean">CLEAN</span></td><td>Quinolone-mediated metabolic cross-feeding develops aluminium tolerance in soil microbial consortia.</td></tr><tr><td>2023</td><td><code>36973820</code></td><td>Microbiome</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>Soil conditions and the plant microbiome boost the accumulation of monoterpenes in the fruit of Citrus reticulata &#x27;Chachi&#x27;.</td></tr><tr><td>2023</td><td><code>37386076</code></td><td>Nature microbiology</td><td>3</td><td><span class="tag-clean">CLEAN</span></td><td>Phytophthora sojae boosts host trehalose accumulation to acquire carbon and initiate infection.</td></tr><tr><td>2023</td><td><code>37717076</code></td><td>Nature communications</td><td>1</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>Control of arbuscule development by a transcriptional negative feedback loop in Medicago.</td></tr><tr><td>2023</td><td><code>37749242</code></td><td>Nature plants</td><td>6</td><td><span class="tag-clean">CLEAN</span></td><td>Single-nucleus transcriptomes reveal spatiotemporal symbiotic perception and early response in Medicago.</td></tr><tr><td>2023</td><td><code>37783790</code></td><td>Nature food</td><td>7</td><td><span class="tag-clean">CLEAN</span></td><td>Root microbiota confers rice resistance to aluminium toxicity and phosphorus deficiency in acidic soils.</td></tr><tr><td>2022</td><td><code>34912119</code></td><td>Nature</td><td>17</td><td><span class="tag-clean">CLEAN</span></td><td>NLRs guard metabolism to coordinate pattern- and effector-triggered immunity.</td></tr><tr><td>2022</td><td><code>35437001</code></td><td>Nature plants</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>The Cycas genome and the early evolution of seed plants.</td></tr><tr><td>2022</td><td><code>35869670</code></td><td>Plant biotechnology journal</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>Whole-plant microbiome profiling reveals a novel geminivirus associated with soybean stay-green disease.</td></tr><tr><td>2022</td><td><code>36207301</code></td><td>Nature communications</td><td>10</td><td><span class="tag-clean">CLEAN</span></td><td>GWAS, MWAS and mGWAS provide insights into precision agriculture based on genotype-dependent microbial effects in foxtail millet.</td></tr><tr><td>2021</td><td><code>33299183</code></td><td>Nature</td><td>11</td><td><span class="tag-clean">CLEAN</span></td><td>An SHR-SCR module specifies legume cortical cell fate to enable nodulation.</td></tr><tr><td>2021</td><td><code>33846336</code></td><td>Nature communications</td><td>2</td><td><span class="tag-clean">CLEAN</span></td><td>Poaceae-specific cell wall-derived oligosaccharides activate plant immunity via OsCERK1 during Magnaporthe oryzae infection in rice.</td></tr><tr><td>2020</td><td><code>32350464</code></td><td>Nature</td><td>16</td><td><span class="tag-clean">CLEAN</span></td><td>A plant genetic network for preventing dysbiosis in the phyllosphere.</td></tr><tr><td>2019</td><td><code>30778176</code></td><td>Cell research</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>An H3K27me3 demethylase-HSFA2 regulatory loop orchestrates transgenerational thermomemory in Arabidopsis.</td></tr></tbody></table>
+
+  <h2>四、Ring 2 二级核心合作者独立论文审计明细（12 篇 / 68 表）</h2>
+  <table><thead><tr><th>合作者</th><th>年份</th><th>PMID</th><th>期刊</th><th>已审表数</th><th>取证结论</th><th>论文标题</th></tr></thead><tbody><tr><td>杜文静 (医科院基础所)</td><td>2024</td><td><code>38229122</code></td><td>Journal of translational medicine</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>A benchmarking framework for the accurate and cost-effective detection of clinically-relevant structural variants for cancer target identification and diagnosis.</td></tr><tr><td>杜文静 (医科院基础所)</td><td>2021</td><td><code>33462516</code></td><td>Nature metabolism</td><td>14</td><td><span class="tag-clean">CLEAN</span></td><td>NADPH levels affect cellular epigenetic state by inhibiting HDAC3-Ncor complex.</td></tr><tr><td>程杰 (华中科大)</td><td>2025</td><td><code>40102418</code></td><td>Signal transduction and targeted therapy</td><td>2</td><td><span class="tag-clean">CLEAN</span></td><td>Massively parallel interrogation of human functional variants modulating cancer immunosurveillance.</td></tr><tr><td>何祖华 (中科院 CEMPS)</td><td>2026</td><td><code>41951741</code></td><td>Nature</td><td>23</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>Asymmetric selection of a rice immune module and rebuild of disease resistance.</td></tr><tr><td>何祖华 (中科院 CEMPS)</td><td>2024</td><td><code>39136985</code></td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td>4</td><td><span class="tag-clean">CLEAN</span></td><td>Genetic improvement of phosphate-limited photosynthesis for high yield in rice.</td></tr><tr><td>何祖华 (中科院 CEMPS)</td><td>2023</td><td><code>37488129</code></td><td>Nature communications</td><td>8</td><td><span class="tag-hit">L1 Excel 实锤</span></td><td>The OsSGS3-tasiRNA-OsARF3 module orchestrates abiotic-biotic stress response trade-off in rice.</td></tr><tr><td>何祖华 (中科院 CEMPS)</td><td>2021</td><td><code>33927398</code></td><td>Nature genetics</td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td>A plasma membrane transporter coordinates phosphate reallocation and grain filling in cereals.</td></tr><tr><td>何祖华 (中科院 CEMPS)</td><td>2020</td><td><code>32902771</code></td><td>Rice (New York, N.Y.)</td><td>6</td><td><span class="tag-clean">CLEAN</span></td><td>Grain Size Selection Using Novel Functional Markers Targeting 14 Genes in Rice.</td></tr><tr><td>何祖华 (中科院 CEMPS)</td><td>2018</td><td><code>29356349</code></td><td>Plant biotechnology journal</td><td>2</td><td><span class="tag-clean">CLEAN</span></td><td>Rice copine genes OsBON1 and OsBON3 function as suppressors of broad-spectrum disease resistance.</td></tr><tr><td>Jeremy Murray (中科院 CEMPS)</td><td></td><td><code>31253759</code></td><td></td><td>1</td><td><span class="tag-clean">CLEAN</span></td><td></td></tr><tr><td>Jeremy Murray (中科院 CEMPS)</td><td></td><td><code>32012282</code></td><td></td><td>3</td><td><span class="tag-clean">CLEAN</span></td><td></td></tr><tr><td>Jeremy Murray (中科院 CEMPS)</td><td></td><td><code>40683892</code></td><td></td><td>3</td><td><span class="tag-clean">CLEAN</span></td><td></td></tr></tbody></table>
+
+  <h2>五、Ring 3 机构级干净基线（2016–2026）</h2>
+  <table><thead><tr><th>机构</th><th>PubMed总发文</th><th>Nature体系发文</th><th>PubMed勘误（率）</th><th>PubMed撤稿数</th><th>Retraction Watch 记录</th><th>机构基线</th></tr></thead><tbody><tr><td>清华大学生命科学学院</td><td>5,483</td><td>779</td><td>107 (1.95%)</td><td>4</td><td>9 条（全校 129 条）</td><td><strong>&gt;99.8% 干净</strong></td></tr><tr><td>中科院 CEMPS / SIPPE</td><td>3,374</td><td>312</td><td>48 (1.42%)</td><td>1（王二涛2024 Nature）</td><td>3 条</td><td><strong>&gt;99.9% 干净</strong></td></tr></tbody></table>
+
+  <h2>六、人工 XML 核验主动排除的良性伪迹日志（零假阳性透明度保障）</h2>
+  <table><thead><tr><th>论文</th><th>初筛位置</th><th>人工核验排除依据</th></tr></thead><tbody><tr><td>Peng Jiang Nature 2019 (30842655)</td><td><code>4i / 5d / 5e</code></td><td>显式空白扣除公式（=D20-$I$20）及组均值总蛋白在3个技术重复中的合法复用</td></tr><tr><td>Peng Jiang Nat Comm 2020 (32273511)</td><td><code>Fig S1B / Fig S1H</code></td><td>LC-MS同分异构体相同m/z与保留时间；同一只小鼠左右两侧移植瘤共享同一份血浆Asn测定值</td></tr><tr><td>Peng Jiang Nat Chem Biol 2022 (35710616)</td><td><code>ED Fig. 3g / Figure 3g</code></td><td>显式本底扣除公式（=C3-0.05、=B2-0.05）；Fig1a共用同一份cDNA的ACTB内参Ct</td></tr><tr><td>Peng Jiang Nat Metab 2022 (35228743)</td><td><code>MOESM4::Fig. 2d B33 批注</code></td><td>中文批注（“这些数据老师您看一下和您的是否一致”）附于LC-MS标准品色谱计数列，属学生向质谱平台老师核对标准曲线的正常沟通</td></tr><tr><td>Peng Jiang Nat Comm 2024 (38263319)</td><td><code>MOESM7 (109.5MB) FigS8/FigS9/FigS10/FIGS11</code></td><td>Seahorse XF固定时间轴（Time/min）、[U-13C]-葡萄糖M+0与M+6互补和=1（r=-1.000）及单峰高占比（~0.95）导致的伪线性高相关</td></tr><tr><td>Peng Jiang Nat Cancer 2025 (39805956)</td><td><code>Fig. 1 LOG_PVALUE vs LOG_EVALUE</code></td><td>Motif富集多重检验校正固定常数差（+ln(30)≈+3.4012）</td></tr><tr><td>Peng Jiang Nat Chem Biol 2025 (39060389)</td><td><code>MOESM6 vs MOESM13 Fig.1a/1b</code></td><td>作者在Fig. 5源数据文件（MOESM13）中误附带了Fig. 1工作表副本，属上传冗余而非造假</td></tr><tr><td>Peng Jiang JCI 2024 (38194288)</td><td><code>Fig. 2K RE1/RE2/RE3 Vector</code></td><td>可能系共享空载体（FLAG-vector）荧光素酶归一化基线，基于零假阳性原则予以排除（仅保留S4A-I跨基因p21==PCYT1B）</td></tr><tr><td>Ertao Wang Nature 2026 (43015460)</td><td><code>Ex Fig.6h</code></td><td>GraphPad Prism Tukey多重比较表中两均值相等组（3&#x27;5&#x27;cAMP与8-Br-3&#x27;5&#x27;cAMP均值同为0.6667）产生的对称差值与p值</td></tr><tr><td>Ertao Wang Nature 2025 (40328313)</td><td><code>ED Fig. 7f vs ED Fig. 8g / Fig3f vs Fig3g</code></td><td>ED Fig. 7f（Y483F）与8g（Y488F）共享同标签对照Mtlyk3-1/WT及EV的MtENOD11读数；Fig3f/3g为残余统计模板列</td></tr><tr><td>Ertao Wang Nat Comm 2024 (38575565 &amp; 39080318)</td><td><code>SD7 / Figure_S3e / 显微像素</code></td><td>三元图指标得分1/1440离散网格、GO富集BP/MF相同2基因列联表p值、显微标尺0.2135257 µm/pixel像素量化</td></tr><tr><td>Ertao Wang Nat Food 2023 (37783790)</td><td><code>SF16</code></td><td>DNA-SIP实验中12C与13C共享同一套CsCl浮力密度梯度坐标</td></tr><tr><td>Ertao Wang Nature 2021 (33299183) &amp; Nat Comm 2021 (33846336) &amp; Nature 2020 (32350464)</td><td><code>ED Fig. 6l/10m; Fig.1/SF1; ED Fig.6 / MOESM4</code></td><td>同基因型重绘、共享MoActin内参Ct、整数CFU除以固定叶面积1.005312 cm²及edgeR同读数ASV产生相同log2FC/FDR</td></tr><tr><td>Wenjing Du Nat Metab 2021 (33462516) &amp; JTM 2024 (38229122)</td><td><code>fig2g / 隐藏表‘肉瘤分子分型’</code></td><td>siME1与siME2共享同一siCtrl对照；隐藏表为肿瘤panel缺测基因QC清单</td></tr><tr><td>Zuhua He PNAS 2024 (39136985) &amp; Nat Comm 2023 (37488129)</td><td><code>Fig. 3D / MOESM5 Sheet1 / Supp Fig 3 vs 13</code></td><td>水稻RuBisCO小亚基同源蛋白（RBCS）共享肽段导致相同蛋白质组定量；MaxQuant Unique+Razor覆盖度列；野生型NIP千粒重对照</td></tr><tr><td>Jeremy Murray Nat Comm 2019 (31253759)</td><td><code>Fig 10a/10c S104:S113 vs V104:V113</code></td><td>同一工作表内并排汇总列（将Fig 10a数据摘录至V列用于绘制Fig 10c）</td></tr></tbody></table>
+
+  <div class="footer">
+    Cluster C6 专班出品 · 全部源数据与计算均在 R2 服务器 <code>/home/auditor/10T3/paper_audit/cluster_C6_tsinghua_cemps/</code> 隔离完成，仅同步轻量级结构化总结与报告（&lt;2 MB）。需机构订阅补审清单见 <code>need_institutional_pdf.csv</code>（共 162 篇，高优先级顶刊 62 篇）。
+  </div>
+</div>
+</body>
+</html>

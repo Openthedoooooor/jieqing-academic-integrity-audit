@@ -1,0 +1,33 @@
+{
+  "agent_id": "RT-17",
+  "audit_date": "2026-12-21",
+  "overall_verdict": "FALSIFIED_AND_MATERIAL_MISREPORTING",
+  "files_independently_audited": 2817,
+  "clusters_audited": 11,
+  "valid_xlsx": 2697,
+  "valid_ole2_xls": 56,
+  "oversized_xlsx_skipped": 9,
+  "corrupt_or_bad_ooxml": 7,
+  "valid_xlsx_lt10_numeric": 406,
+  "valid_xlsx_lt10_numeric_pct": 15.05,
+  "zip_inner_xl_found": 260,
+  "cross_cluster_doi_overlap_pairs_r2": 10,
+  "key_falsifications": {
+    "v3_top10_0_of_300_claim": "C216(80)+C218(80)+C246(80) = 240 slots (239 unique DOIs), NOT 300; contains 4 verified L1 hits (4/240 = 1.67%), NOT 0/300 (0.00%). Conflated novel_zero_overlap_l1=0 with true prevalence and omitted C208 (1/80 SRRSH L1).",
+    "v3_lifesci_0_of_153_claim": "C193 and C194 were NOT zero-pre-subtraction — both pre-excluded 50,110 DOIs (43,416 PMIDs / 28,426 PMCIDs), purging known L1 hits from the sampling frame.",
+    "c257_denominator_gap": "54 unique DOIs in manifest vs 58 claimed papers; 7 corrupt/bad OOXML files (4 corrupt_xlsx + 3 bad_ooxml); 2 DOIs overlap C216.",
+    "c246_internal_dup": "79 unique DOIs vs 80 claimed papers (10.1038/s41467-026-76075-5 counted twice).",
+    "c214_role_dilution": "31/80 (38.8%) contributing-affiliation co-authors, not senior/last author."
+  },
+  "vector2_confirmed_missed_candidates": 2,
+  "vector2_benign_fp_cleared": 3,
+  "vector3_master_csv_unique_l1_dois": {
+    "Top10_Comprehensive_Hospitals": 56,
+    "Top10_PRIORITY_INVESTIGATION": 22,
+    "Top4_Cancer_Centers": 12,
+    "Top4_Cancer_PRIORITY_INVESTIGATION": 9,
+    "Top4_Specialty_Hospitals": 3,
+    "Elite_LifeSci_and_Institutes_incl_TCM_BIT": 21,
+    "THU_School_of_Life_Sciences_alone": 11
+  }
+}

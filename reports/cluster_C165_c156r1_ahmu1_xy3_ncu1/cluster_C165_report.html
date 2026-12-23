@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C165 Forensic Integrity Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 28px 36px; background: #0f172a; color: #e2e8f0; line-height: 1.5; }
+  h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; }
+  h2 { margin: 28px 0 10px; font-size: 18px; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; }
+  .card .k { color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .card .v { font-size: 24px; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+  .card.alert .v { color: #fb7185; }
+  .card.ok .v { color: #34d399; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 22px; font-size: 12.5px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #0b1220; color: #cbd5e1; font-weight: 600; }
+  tr.agg td { background: #172554; font-weight: 600; }
+  td.l1 { color: #fda4af; }
+  td.clean { color: #6ee7b7; }
+  .ci { color: #94a3b8; font-size: 11px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+  .l1b { background: #be123c; color: #fff; }
+  .l2b { background: #d97706; color: #fff; }
+  .spb { background: #7c3aed; color: #fff; margin-left: 4px; }
+  .gun { background: #2c101b; border: 1px solid #be123c; border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  code { background: #0b1220; padding: 1px 5px; border-radius: 4px; color: #7dd3fc; font-size: 11.5px; }
+  ul { margin: 6px 0 12px 20px; }
+</style>
+</head>
+<body>
+<h1>Cluster C165 Forensic Integrity Audit Report</h1>
+<div class="sub">C156 Ring-1 Escalation (Fudan Xiangdong Yang* + XZHMU Cheng Xiao*) + 3 Unaudited Regional Flagship Teaching Hospitals Ring-3 (AHMU1, Third Xiangya, NCU1) &bull; R2 (max 6 threads) &bull; 0% Overlap (39,264 DOIs excluded) &bull; 0.0% FP Gate</div>
+
+<div class="cards">
+  <div class="card"><div class="k">OA XMLs Audited</div><div class="v">219</div></div>
+  <div class="card"><div class="k">Open-Excel Papers</div><div class="v">54</div></div>
+  <div class="card alert"><div class="k">Hard Verified L1</div><div class="v">1 (Ring-1)</div></div>
+  <div class="card ok"><div class="k">Arm 2 Ring-3 Excel L1</div><div class="v">0 / 48 (0.0%)</div></div>
+  <div class="card"><div class="k">Verified L2 (Stat + ICLAC)</div><div class="v">1 + 10</div></div>
+  <div class="card ok"><div class="k">Overlap / FP Rate</div><div class="v">0 / 0.0%</div></div>
+</div>
+
+<h2>Hard Verified L1 Smoking Gun (Arm 1 — C156 Ring-1 Escalation)</h2>
+<div class="gun">
+  <b>PMC12084612</b> (PMID <code>40379709</code>, <i>Nature Communications</i> 2025, <code>10.1038/s41467-025-59857-1</code>) &mdash; <b>Cheng Xiao*</b> (corresponding/last, Xuzhou Medical University) &bull; <code>UNRETRACTED_0_ERRATA</code><br>
+  <ul>
+    <li><b>Workbook</b>: <code>41467_2025_59857_MOESM4_ESM.xlsx</code>, sheet <b><code>Fig 4</code></b>. <code>core.xml</code>: <code>creator='Xiangying Xu'</code>, <b><code>lastModifiedBy='Cheng Xiao'</code></b>, <code>modified='2025-04-19T02:47:36Z'</code>.</li>
+    <li><b>Signature</b>: All <b>15/15 consecutive 5-decimal values</b> (<code>M3:M17</code>, raw <code>&lt;f&gt; == None</code>, labeled <b>GCaMP6 / NOR</b>) are bit-identically cloned into independent behavioral assay <b>Fig.4t GCaMP6 / Social</b> (<code>AA3:AA17</code>, raw <code>&lt;f&gt; == None</code>): <code>5.16366, 6.83139, 5.21296, 4.48102, 4.15216, 6.19226, 8.70452, 4.46718, 7.91169, 4.50729, 4.96710, 9.74956, 5.11082, 3.44168, 3.22165</code>.</li>
+    <li>Both feed live <code>AVERAGE()</code> summary cells (<code>M19 = AA19 = 5.6076626666...</code>), while all other 6 columns (<code>Rearing</code>, <code>NOR</code>, <code>Airpuff</code>, <code>eYFP</code> controls) differ completely.</li>
+    <li><b>2nd independent unretracted hard L1</b> for Cheng Xiao* (identical <code>lastModifiedBy='Cheng Xiao'</code> &amp; multi-decimal cross-condition clone pattern as C156 seed <code>PMC13432146</code> <i>PLOS Biology</i> 2026).</li>
+  </ul>
+</div>
+
+<h2>Per-Hub Exact Clean Denominators</h2>
+<table>
+<thead><tr><th>Hub</th><th>Arm</th><th>Distinct PIs</th><th>OA XML</th><th>Open-Excel</th><th>Workbooks</th><th>Numeric Cells</th><th>Formulas</th><th>Excel L1 (%) [95% CI]</th><th>Stat L2</th><th>Excel Clean (%)</th><th>ICLAC T1 L2 / XML (%)</th></tr></thead>
+<tbody><tr><td>Fudan / Shanghai Inst Cardio — Xiangdong Yang* (杨向东)</td><td>Arm 1: C156 Ring-1</td><td>1</td><td>16</td><td>2</td><td>5</td><td>954</td><td>0</td><td class='clean'><b>0/2 (0.00%)</b> <span class='ci'>[0.00–65.76]</span></td><td>0</td><td>2/2 (100.00%)</td><td>0/16 (0.00%)</td></tr><tr><td>Xuzhou Medical Univ — Cheng Xiao* (肖诚)</td><td>Arm 1: C156 Ring-1</td><td>1</td><td>23</td><td>4</td><td>4</td><td>31,455</td><td>699</td><td class='l1'><b>1/4 (25.00%)</b> <span class='ci'>[4.56–69.94]</span></td><td>0</td><td>3/4 (75.00%)</td><td>0/23 (0.00%)</td></tr><tr><td>First Affil Hosp of Anhui Medical Univ (安医大一附院)</td><td>Arm 2: Regional Hospital Ring-3</td><td>20</td><td>68</td><td>20</td><td>28</td><td>328,068</td><td>2</td><td class='clean'><b>0/20 (0.00%)</b> <span class='ci'>[0.00–16.11]</span></td><td>1</td><td>19/20 (95.00%)</td><td>3/68 (4.41%)</td></tr><tr><td>Third Xiangya Hospital of CSU (中南大学湘雅三医院)</td><td>Arm 2: Regional Hospital Ring-3</td><td>16</td><td>66</td><td>16</td><td>32</td><td>1,310,433</td><td>2,782</td><td class='clean'><b>0/16 (0.00%)</b> <span class='ci'>[0.00–19.36]</span></td><td>0</td><td>16/16 (100.00%)</td><td>1/66 (1.52%)</td></tr><tr><td>First Affil Hosp of Nanchang Univ (南昌大学一附院)</td><td>Arm 2: Regional Hospital Ring-3</td><td>12</td><td>46</td><td>12</td><td>26</td><td>1,162,837</td><td>0</td><td class='clean'><b>0/12 (0.00%)</b> <span class='ci'>[0.00–24.25]</span></td><td>0</td><td>12/12 (100.00%)</td><td>6/46 (13.04%)</td></tr><tr class='agg'><td>Arm 1 Subtotal (C156 Ring-1: Fudan X. Yang + XZHMU C. Xiao)</td><td>Aggregate Arm 1</td><td>2</td><td>39</td><td>6</td><td>9</td><td>32,409</td><td>699</td><td class='l1'><b>1/6 (16.67%)</b> <span class='ci'>[3.01–56.35]</span></td><td>0</td><td>5/6 (83.33%)</td><td>0/39 (0.00%)</td></tr><tr class='agg'><td>Arm 2 Subtotal (3 Regional Flagship Hospitals Ring-3)</td><td>Aggregate Arm 2</td><td>48</td><td>180</td><td>48</td><td>86</td><td>2,801,338</td><td>2,784</td><td class='clean'><b>0/48 (0.00%)</b> <span class='ci'>[0.00–7.41]</span></td><td>1</td><td>47/48 (97.92%)</td><td>10/180 (5.56%)</td></tr><tr class='agg'><td>Cluster C165 Grand Total (0% Overlap)</td><td>Grand Total</td><td>50</td><td>219</td><td>54</td><td>95</td><td>2,833,747</td><td>3,483</td><td class='l1'><b>1/54 (1.85%)</b> <span class='ci'>[0.33–9.77]</span></td><td>1</td><td>52/54 (96.30%)</td><td>10/219 (4.57%)</td></tr></tbody>
+</table>
+
+<h2>Verified New Hits (1 L1 + 11 L2, Strictly 0% FP)</h2>
+<table>
+<thead><tr><th>Tier</th><th>Modality</th><th>IDs</th><th>Publication</th><th>PI &amp; Institution</th><th>Verified Evidence</th></tr></thead>
+<tbody><tr><td><span class='badge l1b'>L1</span></td><td><code>excel</code></td><td>PMC12084612<br><small>PMID 40379709</small></td><td>2025 <i>Nature Communications</i></td><td><b>Cheng Xiao</b><br><small>Xuzhou Medical University</small></td><td>Hard L1 (2nd independent L1 for Cheng Xiao* after C156 PLOS Biol 2026 PMC13432146): In Fig 4, all 15/15 consecutive 5-decimal values (M3:M17, GCaMP6 NOR) are bit-identically cloned into independent behavioral assay Fig.4t GCaMP6 Social (AA3:AA17; 5.16366, 6.83139, 5.21296, ..., 3.22165), yielding identical AVERAGE() means (5.6076626666...) while all other 6 columns differ completely. core.xml creator=&#x27;Xiangying Xu&#x27;, lastModifiedBy=&#x27;Cheng Xiao&#x27;, modified=&#x27;2025-04-19T02:47:36Z&#x27;.</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>excel_stat</code></td><td>PMC11294352<br><small>PMID 39090256</small></td><td>2024 <i>Scientific Reports</i></td><td><b>Mingzhen Yang</b><br><small>First Affiliated Hospital of Anhui Medical University</small></td><td>Conservative L2 statistical reporting defect: adj.P.Val (col F) is 100.00% bit-identical to unadjusted P.Value (col E) across all 3 DEG sheets: Table S3 (4,279/4,279 rows), Table S4 (2,889/2,889 rows), and Table S5 (2,195/2,195 rows; total 9,363/9,363). core.xml creator=&#x27;ROG&#x27;, lastModifiedBy=&#x27;小蒲同学&#x27;.</td></tr><tr><td><span class='badge l2b'>L2</span> <span class='badge spb'>STR PARADOX</span></td><td><code>iclac_v14</code></td><td>PMC12917288<br><small>PMID 41622291</small></td><td>2026 <i>Scientific Reports</i></td><td><b>Minzhi Sun</b><br><small>First Affiliated Hospital of Anhui Medical University</small></td><td>ICLAC v14 Table-1 misidentified cell lines (MGC-803 &amp; SGC-7901 -&gt; HeLa; MKN-28 -&gt; MKN-74) with STR Authentication Paradox: claims &#x27;obtained from ATCC, authenticated by STR profiling&#x27;.</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC12572136<br><small>PMID 41162582</small></td><td>2025 <i>Scientific Reports</i></td><td><b>Wenbin Wang</b><br><small>First Affiliated Hospital of Anhui Medical University</small></td><td>ICLAC v14 Table-1 misidentified gastric cancer cell lines MGC-803 &amp; SGC-7901 (HeLa contaminant).</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC12325994<br><small>PMID 40764649</small></td><td>2025 <i>Scientific Reports</i></td><td><b>Zhiwei Peng</b><br><small>First Affiliated Hospital of Anhui Medical University</small></td><td>ICLAC v14 Table-1 misidentified gastric cancer cell lines BGC-823 &amp; MGC-803 (HeLa contaminant).</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC12612043<br><small>PMID 41224952</small></td><td>2025 <i>Scientific Reports</i></td><td><b>Fen Wang</b><br><small>Third Xiangya Hospital of Central South University</small></td><td>ICLAC v14 Table-1 misidentified gastric cancer cell line SGC-7901 (HeLa contaminant).</td></tr><tr><td><span class='badge l2b'>L2</span> <span class='badge spb'>STR PARADOX</span></td><td><code>iclac_v14</code></td><td>PMC12869945<br><small>PMID 41495799</small></td><td>2026 <i>Journal of Translational Medicine</i></td><td><b>Bentong Yu</b><br><small>First Affiliated Hospital of Nanchang University</small></td><td>ICLAC v14 Table-1 misidentified cell line ECA-109 (HeLa contaminant) with STR Authentication Paradox: claims &#x27;All cell lines were authenticated by STR profiling&#x27;.</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC10863176<br><small>PMID 38351014</small></td><td>2024 <i>Journal of Translational Medicine</i></td><td><b>Xu Shu</b><br><small>First Affiliated Hospital of Nanchang University</small></td><td>ICLAC v14 Table-1 misidentified gastric cancer cell lines BGC-823 &amp; SGC-7901 (HeLa contaminant).</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC9792463<br><small>PMID 36572736</small></td><td>2022 <i>Scientific Reports</i></td><td><b>Xuan Zhu</b><br><small>First Affiliated Hospital of Nanchang University</small></td><td>ICLAC v14 Table-1 misidentified hepatocyte cell line LO2 / HL-7702 (HeLa contaminant).</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC10944813<br><small>PMID 38493426</small></td><td>2024 <i>Cellular and Molecular Life Sciences</i></td><td><b>Jun Deng</b><br><small>First Affiliated Hospital of Nanchang University</small></td><td>ICLAC v14 Table-1 misidentified cell lines BGC-823 (HeLa) &amp; MKN-28 (MKN-74).</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC9887891<br><small>PMID 36717783</small></td><td>2023 <i>BMC Cancer</i></td><td><b>Jiangnan Zhang</b><br><small>First Affiliated Hospital of Nanchang University</small></td><td>ICLAC v14 Table-1 misidentified gastric cancer cell lines BGC-823, MGC-803, &amp; SGC-7901 (HeLa contaminant).</td></tr><tr><td><span class='badge l2b'>L2</span></td><td><code>iclac_v14</code></td><td>PMC8939149<br><small>PMID 35313850</small></td><td>2022 <i>BMC Cancer</i></td><td><b>Hui Xiong</b><br><small>First Affiliated Hospital of Nanchang University</small></td><td>ICLAC v14 Table-1 misidentified HCC cell line BEL-7404 (HeLa contaminant).</td></tr></tbody>
+</table>
+
+<h2>Xiangya 1st / 2nd / 3rd + CSU Basic 4-Arm Comparison</h2>
+<table>
+<thead><tr><th>Arm</th><th>Open-Excel Papers</th><th>Verified Excel L1</th><th>L1 Rate</th><th>ICLAC T1 L2</th></tr></thead>
+<tbody>
+  <tr><td>Xiangya 1st Hospital (C95-B2 Ring-3)</td><td>20</td><td>2</td><td>10.00%</td><td>2/20 (10.00%)</td></tr>
+  <tr><td>Xiangya 2nd Hospital (C76-A1 + C95-A4)</td><td>8</td><td>1</td><td>12.50%</td><td>0/86 XML</td></tr>
+  <tr class="agg"><td>Xiangya 3rd Hospital (C165 Ring-3 &mdash; NEW)</td><td>16</td><td><b>0</b></td><td><b>0.00%</b></td><td>1/66 (1.52%)</td></tr>
+  <tr><td>CSU / Xiangya mixed hub (C54-C)</td><td>25</td><td>2</td><td>8.00%</td><td>0/14 XML</td></tr>
+</tbody>
+</table>
+</body>
+</html>

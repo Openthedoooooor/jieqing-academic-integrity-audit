@@ -1,0 +1,210 @@
+{
+  "tests": [
+    {
+      "test": "POS_F1_F2_F3_Excel_Formulas_Hidden_Comments_Cache",
+      "passed": true,
+      "details": {
+        "detected_counts": {
+          "F3_COMMENT": 1,
+          "F3_HIDDEN_SHEET": 1,
+          "F1_RNG_FORMULA": 4,
+          "F2a_PERTURB_FORMULA": 4,
+          "F2b_STAT_TWEAK": 2,
+          "F2c_EXT_LINK": 1,
+          "F2d_CACHE_MISMATCH": 1
+        },
+        "l1_detectors": [
+          "F1_RNG_FORMULA",
+          "F2a_PERTURB_FORMULA",
+          "F2b_STAT_TWEAK",
+          "F2d_CACHE_MISMATCH"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "test": "POS_F4_F5_F6_Jitter_Grid_CV_RowOffset_SEQ6_SymTrip",
+      "passed": true,
+      "details": {
+        "detected_counts": {
+          "F6_SYM_TRIPLICATE_OFFSET": 2,
+          "F5_SEQ6_KEYBOARD_RUN": 1,
+          "F4a_JITTER_CLONE": 4,
+          "F4b_CONSTANT_CV": 1,
+          "F4c_CONST_OFFSET_CLONE": 1
+        },
+        "l1_jitter_hits": 2,
+        "l1_cv_hits": 1,
+        "l1_const_offset_hits": 1,
+        "l1_seq6_hits": 1,
+        "l1_sym_triplicate_hits": 2,
+        "summaries": [
+          "Exact symmetric continuous-float triplicates (col_triplicate): |Rep_hi - Rep_mid - (Rep_mid - Rep_lo)| <= 1e-4 across 15/15 conditions",
+          "Cyclic 6+ digit keyboard-run decimals detected in 6 cell(s) (6 distinct values, 4 7-digit runs): B2=1.2345678 [234567]; B3=2.8765432 [765432]; B4=3.0123456 [012345]; B5=4.5432109 [432109]; B6=5.1987654 [987654]",
+          "Symmetric constant-offset triplicate fabrication (col_triplicate): Rep2≈Rep1+δ, Rep3≈Rep1-δ with constant δ=0.03250 (tol=0.0002) across 6 conditions",
+          "Post-paste multiplicative box-uniform jitter clone (col): ratio=1.0015±0.0186 (CV=0.0186, r=0.9996, CV_r/CV_A=0.027), kurtosis=-1.207, range/std=3.16, ac1=0.27, n=30",
+          "Discrete RANDBETWEEN grid jitter on high-precision floats: D(Fake_Grid_RandBetween) - B(Ctrl_Raw) lies on exact integer grid (n=30, rel_std=0.1276)",
+          "Suspected additive jitter clone (col, n=15): std(diff)/std(A)=0.0507, r=1.0000, kurtosis=-1.271, range/std=3.06, ac1=0.27",
+          "Suspected additive jitter clone (col, n=15): std(diff)/std(A)=0.0483, r=1.0000, kurtosis=-1.270, range/std=3.06, ac1=0.27",
+          "Unnaturally constant replicate CV% across 15 groups (rows_as_groups, n_rep=3): mean_CV=4.94%, CV-of-CVs=0.030 vs Normal-minimum 0.523",
+          "Exact constant-offset clone (row-oriented): Row_3(Fake_Offset_Minus38) = Row_2(Ctrl) -38 across 12 consecutive varied points"
+        ]
+      }
+    },
+    {
+      "test": "NEG_Clean_Biological_Excel_Zero_FP",
+      "passed": true,
+      "details": {
+        "benign_formulas_whitelisted": 105,
+        "false_positives": []
+      }
+    },
+    {
+      "test": "POS_RNAseq_JitterClone_ExactClone_Poisson_DateGenes",
+      "passed": true,
+      "details": {
+        "detected_counts": {
+          "S2b_EXCEL_DATE_GENE": 1,
+          "S1b_JITTER_CLONE": 1,
+          "S1c_POISSON_VIOLATION": 1,
+          "S1a_EXACT_CLONE": 1
+        },
+        "clean_pair_false_positives": [],
+        "summaries": [
+          "Detected 3 Excel date-mangled gene symbol(s) (e.g. 1-Mar, 2-Sep, 4-Oct) — proves manual Excel editing/saving",
+          "Box-bounded uniform jitter-cloned omics sample pair (log2FC_counts_ge_200, n=567): interval=[-0.0596, 0.0568], kurtosis=-1.163, q98/std=3.38 (Normal=4.65), outer10%_density=21.3%, ac1=0.08",
+          "RNA-seq Poisson/NB mean-variance physics violation: low-count genes (15..50, n=290) have SD(log2FC)=0.035 < Poisson shot-noise floor 0.374 (high-count SD=0.033, ratio=1.04)",
+          "Exact or constant-multiplier sample clone (1321 expressed genes): SD(log2FC)=0.00e+00, median(log2FC)=0.0000, exact_equal=100.0%"
+        ]
+      }
+    },
+    {
+      "test": "POS_RNAseq_Synthetic_Uniform_CountTable",
+      "passed": true,
+      "details": {
+        "detected_counts": {
+          "S2a_SYNTHETIC_DIST": 1
+        },
+        "summaries": [
+          "Synthetic/random expression distribution detected (raw_counts, n_genes=1000): median skewness=0.01, kurtosis=-1.17, p99/p50=1.79, zero_frac=0.000 (lacks biological Zipfian dynamic range)"
+        ]
+      }
+    },
+    {
+      "test": "NEG_Clean_RNAseq_NB_Matrix_Zero_FP",
+      "passed": true,
+      "details": {
+        "false_positives": [],
+        "tables": [
+          {
+            "file": "/tmp/formula_rng_selftest_36ssvgzj/neg_clean_rnaseq_counts.tsv",
+            "scope": "(matrix)",
+            "n_genes": 2000,
+            "n_samples": 6,
+            "scale": "raw_counts",
+            "excel_date_genes": [],
+            "pairs_checked": 15
+          }
+        ]
+      }
+    },
+    {
+      "test": "POS_Synthetic_RNG_FASTQ",
+      "passed": true,
+      "details": {
+        "detected_counts": {
+          "S3a_FLAT_PHRED": 1,
+          "S3b_UNIFORM_SEQ": 1
+        },
+        "metrics": {
+          "n_reads": 500,
+          "analyzed_len": 100,
+          "phred_offset": 33,
+          "mean_q_5p": 31.986,
+          "mean_q_3p": 32.036,
+          "q_decay_5p_to_3p": -0.05,
+          "pos_q_std_across_cycles": 0.1851,
+          "all_q_std": 4.3212,
+          "all_q_kurtosis": -1.2155,
+          "unique_q_values": 15,
+          "global_ACGT": [
+            0.2482,
+            0.2522,
+            0.2521,
+            0.2475
+          ],
+          "max_global_dev_from_25pct": 0.0025,
+          "mean_pos_dev_from_25pct": 0.0152,
+          "first10_cycle_base_std": 0.0161,
+          "kmer4_norm_entropy": 0.99959,
+          "cpg_oe": 1.0118
+        }
+      }
+    },
+    {
+      "test": "NEG_Clean_Illumina_FASTQ_Zero_FP",
+      "passed": true,
+      "details": {
+        "false_positives": [],
+        "metrics": {
+          "n_reads": 500,
+          "analyzed_len": 100,
+          "phred_offset": 33,
+          "mean_q_5p": 34.487,
+          "mean_q_3p": 26.929,
+          "q_decay_5p_to_3p": 7.558,
+          "pos_q_std_across_cycles": 3.0091,
+          "all_q_std": 3.5115,
+          "all_q_kurtosis": -0.0643,
+          "unique_q_values": 25,
+          "global_ACGT": [
+            0.2963,
+            0.2212,
+            0.182,
+            0.3005
+          ],
+          "max_global_dev_from_25pct": 0.068,
+          "mean_pos_dev_from_25pct": 0.052,
+          "first10_cycle_base_std": 0.0528,
+          "kmer4_norm_entropy": 0.9792,
+          "cpg_oe": 0.4951
+        }
+      }
+    },
+    {
+      "test": "NEG_Real_SRA_FASTQ_Zero_FP",
+      "passed": true,
+      "details": {
+        "file": "/home/auditor/10T3/paper_audit/omics_r2/test_outputs/live_sra_sample/SRR1734988_sample_500.fastq.gz",
+        "false_positives": [],
+        "metrics": {
+          "n_reads": 500,
+          "analyzed_len": 101,
+          "phred_offset": 33,
+          "mean_q_5p": 36.297,
+          "mean_q_3p": 19.685,
+          "q_decay_5p_to_3p": 16.612,
+          "pos_q_std_across_cycles": 6.8673,
+          "all_q_std": 13.9018,
+          "all_q_kurtosis": -0.3054,
+          "unique_q_values": 38,
+          "global_ACGT": [
+            0.203,
+            0.2898,
+            0.3008,
+            0.2064
+          ],
+          "max_global_dev_from_25pct": 0.0508,
+          "mean_pos_dev_from_25pct": 0.0499,
+          "first10_cycle_base_std": 0.0729,
+          "kmer4_norm_entropy": 0.98111,
+          "cpg_oe": 1.0736
+        }
+      }
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "fp_count": 0,
+  "all_passed": true
+}

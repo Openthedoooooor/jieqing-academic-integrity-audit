@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C69 审计报告 — 尹芝南 / 郑凌 + 南大主校区 vs 鼓楼医院成对基准</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f6f8fb; color:#1e293b; margin:0; padding:24px; line-height:1.6; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; padding:28px 34px; border-radius:12px; box-shadow:0 4px 20px rgba(15,23,42,.08); }
+  h1 { margin-top:0; font-size:24px; color:#0f172a; border-bottom:3px solid #2563eb; padding-bottom:10px; }
+  h2 { margin-top:28px; font-size:18px; color:#1e3a8a; border-left:4px solid #2563eb; padding-left:10px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:18px 0; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; text-align:center; }
+  .kpi .v { font-size:26px; font-weight:700; color:#0f172a; }
+  .kpi .v.red { color:#b91c1c; }
+  .kpi .v.green { color:#15803d; }
+  .kpi .v.blue { color:#1d4ed8; }
+  .kpi .l { font-size:12px; color:#475569; margin-top:4px; }
+  .banner { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:12px 16px; font-size:13.5px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:13px; }
+  th, td { border:1px solid #e2e8f0; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; color:#0f172a; font-weight:600; }
+  .num-l1 { color:#b91c1c; }
+  .num-clean { color:#15803d; }
+  .card { border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; margin-bottom:14px; background:#fff; }
+  .card-l1 { border-left:5px solid #dc2626; }
+  .card-l2 { border-left:5px solid #d97706; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px; font-size:15px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; color:#fff; }
+  .b-l1 { background:#dc2626; }
+  .b-l2 { background:#d97706; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:#e2e8f0; color:#334155; }
+  .meta { font-size:12.5px; color:#475569; margin:4px 0; }
+  .coords { background:#f8fafc; border:1px dashed #cbd5e1; padding:6px 10px; border-radius:6px; font-size:12px; margin:6px 0; word-break:break-all; }
+  .desc { margin:8px 0 0; font-size:13.5px; color:#0f172a; }
+  code { background:#f1f5f9; padding:1px 4px; border-radius:4px; font-size:12px; }
+  .sig { background:#fef2f2; font-weight:700; color:#991b1b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>聚类 C69 专项法证审计报告：尹芝南 / 郑凌 + 南京大学主校区 vs 南京鼓楼医院成对基准</h1>
+  <div class="banner">
+    <b>零重叠严格校验通过：</b>对照 C1–C68 全部 16,259 PMIDs / 15,477 DOIs，<code>pmid_overlap = 0</code>、<code>doi_overlap = 0</code>；Pool B1 (20 PI) vs Pool B2 (20 PI) <code>pi_overlap = 0</code>、<code>b1_drum_tower_leakage = 0/20</code>、<code>b2_drum_tower_verified = 20/20</code>。<br>
+    <b>零误报门控（0% FP）：</b>全部 13 篇 L1 + 1 篇 L2 均经 OpenPyXL 逐格裸值核验、<code>&lt;f&gt;=0</code> 公式审查、<code>docProps/core.xml</code> 提取、OA 正文图注核对、PubMed &amp; Crossref 实时勘误/撤稿验证（全部 0 勘误、0 撤稿）。生成时间：2026-12-15T21:04:18Z
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v blue">69 / 350</div><div class="l">Excel 审计论文 / 工作簿</div></div>
+    <div class="kpi"><div class="v red">13 (18.8%)</div><div class="l">新增未撤稿 L1 论文</div></div>
+    <div class="kpi"><div class="v" style="color:#d97706">1 (1.4%)</div><div class="l">新增 ICLAC v14 L2 论文</div></div>
+    <div class="kpi"><div class="v green">55 (79.7%)</div><div class="l">诚实 CLEAN 论文</div></div>
+    <div class="kpi"><div class="v red">30% vs 5%</div><div class="l">鼓楼医院 vs 南大主校区 L1 (6×)</div></div>
+    <div class="kpi"><div class="v red">p = 0.0436*</div><div class="l">L1+L2 双侧 Fisher (35% vs 5%)</div></div>
+  </div>
+
+  <h2>一、各审计池定量汇总与诚实 CLEAN 分母</h2>
+  <table>
+    <thead>
+      <tr><th>审计池</th><th>零重叠目录</th><th>OA全文</th><th>Excel审计</th><th>工作簿</th><th>新增L1</th><th>新增L2</th><th>CLEAN</th><th>L1率</th><th>CLEAN率</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Pool_A1_Zhinan_Yin</code><br><small>Zhinan Yin (尹芝南, Jinan Univ)</small></td><td>137</td><td>76</td><td><b>16</b></td><td>80</td><td class='num-l1'><b>3</b></td><td>0</td><td class='num-clean'><b>13</b></td><td><b>18.8%</b></td><td><b>81.2%</b></td></tr><tr><td><code>Pool_A2_Ling_Zheng</code><br><small>Ling Zheng (郑凌, WHU CLS)</small></td><td>48</td><td>20</td><td><b>5</b></td><td>8</td><td class='num-l1'><b>2</b></td><td>0</td><td class='num-clean'><b>3</b></td><td><b>40.0%</b></td><td><b>60.0%</b></td></tr><tr><td><code>Pool_B0a_Lijun_Ding</code><br><small>Lijun Ding (丁利军, NJU Drum Tower)</small></td><td>52</td><td>26</td><td><b>5</b></td><td>38</td><td class='num-l1'><b>1</b></td><td>0</td><td class='num-clean'><b>4</b></td><td><b>20.0%</b></td><td><b>80.0%</b></td></tr><tr><td><code>Pool_B0b_MinSheng_Zhu</code><br><small>Min-Sheng Zhu (朱敏生, NJU MARC)</small></td><td>34</td><td>18</td><td><b>3</b></td><td>22</td><td class='num-l1'><b>0</b></td><td>0</td><td class='num-clean'><b>3</b></td><td><b>0.0%</b></td><td><b>100.0%</b></td></tr><tr><td><code>Pool_B1_NJU_MainCampus</code><br><small>Ring-3 NJU Main Campus (20 distinct PIs)</small></td><td>65</td><td>16</td><td><b>20</b></td><td>77</td><td class='num-l1'><b>1</b></td><td>0</td><td class='num-clean'><b>19</b></td><td><b>5.0%</b></td><td><b>95.0%</b></td></tr><tr><td><code>Pool_B2_NJU_DrumTower</code><br><small>Ring-3 Nanjing Drum Tower Hosp (20 distinct PIs)</small></td><td>60</td><td>13</td><td><b>20</b></td><td>125</td><td class='num-l1'><b>6</b></td><td>1</td><td class='num-clean'><b>13</b></td><td><b>30.0%</b></td><td><b>65.0%</b></td></tr>
+      <tr style="background:#f8fafc;font-weight:700"><td>合计 (Cluster C69)</td><td>396</td><td>169</td><td>69</td><td>350</td><td class="num-l1">13</td><td>1</td><td class="num-clean">55</td><td>18.8%</td><td>79.7%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、南京鼓楼医院 (Pool B2) vs 南京大学主校区 (Pool B1) 精确双侧 Fisher 检验</h2>
+  <table>
+    <thead>
+      <tr><th>检验维度</th><th>南京鼓楼医院</th><th>南京大学主校区 (生医)</th><th>RR</th><th>OR</th><th>双侧 Fisher p</th><th>单侧 Fisher p</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>前瞻性开放 Excel L1（20 vs 20 独立 PI）</b></td><td><b>6 / 20 (30.0%)</b></td><td><b>1 / 20 (5.0%)</b></td><td><b>6.00×</b></td><td><b>8.1429</b></td><td><b>0.0915</b></td><td>0.0457</td></tr>
+      <tr class="sig"><td><b>前瞻性开放 Excel L1 + L2（20 vs 20 独立 PI）</b></td><td><b>7 / 20 (35.0%)</b></td><td><b>1 / 20 (5.0%)</b></td><td><b>7.00×</b></td><td><b>10.2308</b></td><td><b>0.0436*</b></td><td>0.0218</td></tr>
+      <tr><td>PubMed 2018–2026 公开撤稿率</td><td>47 / 13,045 (3.60‰)</td><td>5 / 1,957 (2.56‰)</td><td>1.4102×</td><td>1.4117</td><td>0.6782</td><td>0.3118</td></tr>
+      <tr><td>PubMed 全时段公开撤稿率</td><td>57 / 15,857 (3.60‰)</td><td>7 / 3,992 (1.75‰)</td><td>2.05×</td><td>2.0538</td><td>0.0839</td><td>0.0399</td></tr>
+      <tr><td>PubMed 2018–2026 勘误/更正率</td><td>224 / 13,045 (17.17‰)</td><td>34 / 1,957 (17.37‰)</td><td>0.9884×</td><td>0.9882</td><td>0.9258</td><td>0.5710</td></tr>
+      <tr><td>Retraction Watch SQLite 2018–2026 (生医)</td><td>40 / 13,045 (3.07‰)</td><td>7 / 1,957 (3.58‰)</td><td>0.8573×</td><td>0.8568</td><td>0.6645</td><td>0.7350</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、13 篇新增未撤稿 L1 + 1 篇 L2 逐格法证证据卡片</h2>
+  
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#1 PMID 35140229</b> (PMC8828817) &middot; <i>Nature Communications</i> (2022)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_A1_Zhinan_Yin</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-022-28469-4</code></span> |
+        <span><b>一作 / 末作:</b> Qin-Li Wan / Qinghua Zhou</span> |
+        <span><b>目标 PI 角色:</b> Zhinan Yin (尹芝南) (Co-author (middle))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Jinan University (BIIT) / Nankai collab &nbsp;|&nbsp; <b>工作簿:</b> <code>zip_source_data-V2.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;&#x27;, modBy=&#x27;&#x27;, mod=2022-01-12T08:03:14Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Fig 1d (S4:S15==B4:B15-5.00000 [12/12]; C14:C23==C4:C13+1.00000 [10/10]; D14:D22==D4:D13+3.00000 [9/9]; T4:T21==F4:F21 [18/18]); Fig 1f (D6:D13==B6:B13+2.00000 [8/8]; M4:M15==B4:B15 [12/12]); Fig 2f (K4:K20==E4:E20+13.00 [17/17]; L4:L22==F4:F22+13.00 [19/19]); Fig 3b (H4:H35==F4:F35-0.38 [32/32]); Fig S6c (M6:M33==E6:E33-0.32 [28/28])</code></div>
+      <p class="desc"><b>[Multi-Sheet Constant-Offset &amp; Verbatim Clone Fabrication]</b> 跨5张工作表的工业级常数平移造假（&lt;f&gt;=0）：Fig 1d中EXP.3 P0处理组12/12条5位小数线虫数据精确等于EXP.1减5.00000，对照组与F1处理组分别出现+1.00000(10/10)、+3.00000(9/9)平移及整列克隆；Fig 1f出现+2.00000(8/8)与原样复制(12/12)；Fig 2f中EXP.2两列分别精确等于EXP.1加13.00(17/17与19/19)；Fig 3b(32/32精确减0.38)与Fig S6c(28/28精确减0.32)。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#2 PMID 39179539</b> (PMC11344132) &middot; <i>Nature Communications</i> (2024)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_A1_Zhinan_Yin</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-024-50970-1</code></span> |
+        <span><b>一作 / 末作:</b> Yiya Zhang / Ji Li</span> |
+        <span><b>目标 PI 角色:</b> Zhinan Yin (尹芝南) (Co-author (middle))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Xiangya Hospital CSU / Jinan Univ collab &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41467_2024_50970_MOESM6_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;yiya zhang&#x27;, modBy=&#x27;yiya zhang&#x27;, mod=2024-07-05T10:24:41Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>fig S1d (B13:I14 [CAMP] == B18:I19 [TNF], 16/16 7-dec qPCR exact); fig S7 (D3:D10 == MEAN(B3:C3..B10:C10) [8/8 genes PBS] &amp; J14:J21 == MEAN(H14:I14..H21:I21) [8/8 genes QX314+Capsaicin+LL37], 16/16 exact midpoints)</code></div>
+      <p class="desc"><b>[Cross-Gene Exact Clone + Synthetic Midpoint 3rd-Replicate Inflation]</b> 双重L1铁证（&lt;f&gt;=0）：(1) fig S1d中CAMP与TNF两个不同基因的16/16个7位小数qPCR数值逐位完全一致；(2) fig S7中PBS组与QX314+Capsaicin+LL37组共8个神经肽基因的16/16个第3生物学重复全部精确等于(Rep1+Rep2)/2均值（无公式硬编码），人为将n=2虚增为n=3。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#3 PMID 38565558</b> (PMC10987486) &middot; <i>Nature Communications</i> (2024)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_A1_Zhinan_Yin</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-024-47075-0</code></span> |
+        <span><b>一作 / 末作:</b> Huan Yang / Bing Gu</span> |
+        <span><b>目标 PI 角色:</b> Zhinan Yin (尹芝南) (Co-author (middle))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Guangdong Provincial People&#x27;s Hosp / Jinan Univ collab &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41467_2024_47075_MOESM6_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;yanghuan&#x27;, modBy=&#x27;杨欢&#x27;, mod=2024-02-19T07:57:07Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Figure 6 :: Fig 6Q (IFN-g pg/g, Row 93 [CDI] vs Row 95 [CDI+Arginine]: 5/6 exact 4-dec values [164.7059, 401.6807, 256.8266, 238.4187, 100.3745] duplicated in permuted order)</code></div>
+      <p class="desc"><b>[Cross-Treatment Reordered Exact Mouse Data Reuse]</b> Figure 6Q（IFN-γ pg/g ELISA）中，精氨酸治疗组（CDI+Arginine，第95行）6只小鼠中有5只的4位小数个体测定值（164.7059, 401.6807, 256.8266, 238.4187, 100.3745）与未治疗对照组（CDI，第93行）逐位完全一致且仅做了顺序重排。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#4 PMID 40126377</b> (PMC12097128) &middot; <i>Advanced Science</i> (2025)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_A2_Ling_Zheng</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1002/advs.202416401</code></span> |
+        <span><b>一作 / 末作:</b> Xinran Liu / Ling Zheng</span> |
+        <span><b>目标 PI 角色:</b> Ling Zheng (郑凌) (Last &amp; Corresponding Author)</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Wuhan University College of Life Sciences &nbsp;|&nbsp; <b>工作簿:</b> <code>s3_ADVS-12-2416401-s001.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;欣然 刘&#x27;, modBy=&#x27;欣然 刘&#x27;, mod=2025-02-08T09:43:24Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Figure 4 :: Fig 4H (Row 114 [KO 1# PA] vs Row 122 [KO 2# PA]: 6/6 exact thousandths preserved, diffs -0.210/-0.110/-0.110/-0.110/-0.110/-0.310, p&lt;1e-12; + 4/6 Ctrl cells R113 vs R121); Figure S5 (Rows 45-46 E45:J45==E46:J46: 6/6 ISG15-KO mice identical across Weeks 27 &amp; 28)</code></div>
+      <p class="desc"><b>[Tail-Digit-Preserving Clone Fabrication + Consecutive-Week Mouse Body-Weight Duplication]</b> 郑凌通讯/末位作者论文双重铁证（&lt;f&gt;=0）：(1) Fig 4H中独立CRISPR克隆KO 2#（第122行）PA处理组全部6/6个3位小数重复完美保留KO 1#（第114行）的千分位尾数（3,8,2,7,1,3），差值呈高度整齐的-0.210/-0.110×4/-0.310（p&lt;10⁻¹²），对照组另有4/6单元格同样保留千分位；(2) Fig S5中ISG15-KO组6/6只小鼠第27与第28周体重[33.2,28.8,29.3,35.4,30.1,28.9]逐位完全不变，同期WT小鼠正常变化。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#5 PMID 37460623</b> (PMC10352345) &middot; <i>Nature Communications</i> (2023)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_A2_Ling_Zheng</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-023-40036-z</code></span> |
+        <span><b>一作 / 末作:</b> Chen Yang / Ling Zheng</span> |
+        <span><b>目标 PI 角色:</b> Ling Zheng (郑凌) (Last &amp; Corresponding Author)</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Wuhan University College of Life Sciences &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41467_2023_40036_MOESM4_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;杨晨&#x27;, modBy=&#x27;陈红&#x27;, mod=2023-06-30T06:54:48Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Figure5 :: Fig 5g (I446:I451 [Cas9+Cis] == L446:L451 [KIM1 KO+Cis], 6/6 15-dec timepoints exact); Figure5 :: Fig 5d (Col G vs Col F: R20:R29 G=0.792032*F-22.3034 [10/10, r=1.00000000, max_resid&lt;=0.00005] &amp; R60:R69 G=1.128193*F-28.3287 [10/10, r=1.00000000, max_resid&lt;=0.00005])</code></div>
+      <p class="desc"><b>[Cross-Genotype 15-Decimal FRET Clone + Zero-Formula Piecewise Affine Spectrum Cloning]</b> 郑凌通讯/末位作者论文双重铁证（&lt;f&gt;=0；连同C35种子PMC10325996构成郑凌3篇未撤稿末位通讯L1）：(1) Fig 5g中Cas9+Cis与KIM1 KO+Cis两组FRET动力学曲线前6/6个15位小数时间点（0.108s–9.45s）逐位完全一致后才分叉；(2) Fig 5d荧光发射光谱中OE KIM1+Cis组（G列）在500–504.5 nm与520–524.5 nm两段各连续10个波长点均为对照组（F列）的零公式精确线性仿射克隆（r=1.00000000，最大残差≤0.00005），连随机光子涨落噪声亦被完全等比拷贝。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#6 PMID 37519221</b> (PMC10493587) &middot; <i>EMBO Molecular Medicine</i> (2023)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B0a_Lijun_Ding</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.15252/emmm.202317601</code></span> |
+        <span><b>一作 / 末作:</b> Haining Lv / Yali Hu</span> |
+        <span><b>目标 PI 角色:</b> Lijun Ding (丁利军) (Co-author (Drum Tower Ob/Gyn team))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Nanjing Drum Tower Hospital (Ob/Gyn &amp; Reproductive Med) &nbsp;|&nbsp; <b>工作簿:</b> <code>zip_3F_quantif.xlsx &amp; zip_3G_quantif.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;haining&#x27;, modBy=&#x27;haining&#x27;, mod=2023-04-15T01:19:42Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>zip_3F_quantif.xlsx (Fig 3F, p-AXL, 3 reps x 6 GAS6 doses = 18/18 6-dec) == zip_3G_quantif.xlsx (Fig 3G, Collagen 1, 18/18 6-dec exact)</code></div>
+      <p class="desc"><b>[Cross-Protein Full-Table Western-Blot Densitometry Clone]</b> 跨蛋白整表蛋白定量克隆（&lt;f&gt;=0）：正文明确Fig 3F为GAS6梯度刺激下的p-AXL Western blot定量、Fig 3G为Collagen 1定量，但两份独立Source Data文件（zip_3F_quantif.xlsx与zip_3G_quantif.xlsx）全部3重复×6剂量=18/18个6位小数灰度定量值（1.042361..3.051831等）逐位完全一致。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#7 PMID 39934129</b> (PMC11814306) &middot; <i>Nature Communications</i> (2025)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B1_NJU_MainCampus</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-025-56615-1</code></span> |
+        <span><b>一作 / 末作:</b> Yajie Qian / Deyan Chen</span> |
+        <span><b>目标 PI 角色:</b> Deyan Chen (陈德燕) [Ring-3 Main Campus] (Last &amp; Corresponding Author)</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Medical School of Nanjing University (0% Drum Tower) &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41467_2025_56615_MOESM4_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;Fiona Gillespie&#x27;, modBy=&#x27;陈&#x27;, mod=2025-01-15T03:20:50Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Figure 2 :: Fig 2i (D59:F61 [Oligomycin] == D56:F58 [Glucose] + exact integers {+7..+12}, 9/9 preserve all 6 decimals, p&lt;1e-54); Fig 2i (D54:D58) x 1.7771607675 == Fig 3k (C66:C70 [OC+Vehicle], 5/5 6-dec exact)</code></div>
+      <p class="desc"><b>[6-Decimal Tail-Preserving Integer-Only Edits + Zero-Formula Constant-Multiplier Scaling]</b> 双重L1铁证（&lt;f&gt;=0）：(1) Fig 2i BMDM ECAR中Oligomycin阶段9/9个6位小数测定值（D59:F61）精确等于Glucose阶段（D56:F58）仅修改整数位（+7至+12），6位小数尾数100%完全不变（p&lt;10⁻⁵⁴）；(2) Fig 2i D54:D58整列乘以常数1.7771607675后，5/5个6位小数时间点零公式精确生成Fig 3k OC+Vehicle列（C66:C70）。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#8 PMID 40148319</b> (PMC11950650) &middot; <i>Nature Communications</i> (2025)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-025-56703-2</code></span> |
+        <span><b>一作 / 末作:</b> Haiting Chen / Jun Xie</span> |
+        <span><b>目标 PI 角色:</b> Jun Xie (谢峻) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Pure Clinical Hospital))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Dept of Cardiology, Nanjing Drum Tower Hospital (+ 1st Affil Hosp AHMU) &nbsp;|&nbsp; <b>工作簿:</b> <code>zip_Figure_7c.xlsx, zip_Figure_5d.xlsx, zip_Figure_5h.xlsx, zip_Figure_5f.xlsx, zip_Figure_S6i.xlsx, zip_Figure_S6k.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;cht14&#x27;, modBy=&#x27;cht141230004@163.com&#x27;, mod=2024-12-31T09:54:19Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>zip_Figure_7c.xlsx (Col E [MI+BF+BBIR-T] == Col D [MI+BBIR-T] -100.000 [R3:R8, 6/6], -300.000 [R9:R12, 4/4], -200/-300 [R19:R22, 4/4]; Col C R17:R20==R11:R14-35.770 [4/4]; Col F==Col D±100 [4]); zip_Figure_5d==zip_Figure_5h (10/10 5-dec); Fig 5f==Fig S6i (20/20); Fig 5h==Fig S6k (14/15)</code></div>
+      <p class="desc"><b>[Nuclear Multi-File Constant-Offset (-100/-200/-300/-35.770) + Cross-Condition Verbatim Cloning]</b> 核弹级跨文件批量平移与克隆造假（&lt;f&gt;=0）：zip_Figure_7c.xlsx（BNP pg/ml）中治疗组E列通过将对照组D列精确减100.000(6/6)、减300.000(4/4)、减200/300(4/4)生成，C列内部另有4/4精确减35.770；另发现zip_Figure_5d（Control/Cd248 OE）与zip_Figure_5h（不同CAR-T组）10/10个5位小数原样克隆，且Fig 5f==S6i(20/20)、Fig 5h==S6k(14/15)。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#9 PMID 42092182</b> (PMC13357836) &middot; <i>Communications Biology</i> (2026)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s42003-026-10178-z</code></span> |
+        <span><b>一作 / 末作:</b> Chen Sun / Chang Liu</span> |
+        <span><b>目标 PI 角色:</b> Chang Liu (刘畅) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Drum Tower + CPU dual))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Dept of Endocrinology, Nanjing Drum Tower Hospital / China Pharmaceutical Univ &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_42003_2026_10178_MOESM3_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;Microsoft Office User&#x27;, modBy=&#x27;Microsoft Office User&#x27;, mod=2026-04-05T19:09:38Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Fig S4C GTT (shRNA==Scramble+1.0 [30/30 at 15/60/120 min] &amp; +2.0 [8/10 at 30 min]); Fig S4D ITT (120==60+1.1 [9/10] &amp; +1.0 [8/8], M30:U30==C33:K33-0.7 [9/9]); Fig S4 Calorimetry (Col I==Col H+215 [8/8] + 14x 4-digit keyboard runs 3456/4345/4234/3567/3789/3678/4789/4567/4123/4456/3345/2567/3321/3123); Fig S7 (C32:K32 [Ehhadh] == C34:K34 [Hadha], 9/9 8-dec exact)</code></div>
+      <p class="desc"><b>[Four-Panel Industrial Fabrication (Exact +1.0/+2.0/+1.1/+215 Offsets + 14 Keyboard Runs + Cross-Gene qPCR Clone)]</b> 四面板工业级综合造假（&lt;f&gt;=0）：(1) Fig S4C GTT中shRNA组在15/60/120 min全部30/30个小鼠血糖值精确等于Scramble+1.0，30 min另有8/10精确+2.0；(2) Fig S4D ITT出现精确+1.1/+1.0/-0.7时间点平移；(3) Fig S4小时能量代谢中I列连续8/8小时精确等于H列+215，且C–G列塞入14个4位手敲键盘顺子（3456,4345,4234,3567,3789,3678,4789,4567,4123,4456,3345,2567,3321,3123）；(4) Fig S7中Ehhadh与Hadha两个不同基因9/9个8位小数qPCR值逐位完全一致。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#10 PMID 41639191</b> (PMC12979839) &middot; <i>Communications Biology</i> (2026)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s42003-026-09602-1</code></span> |
+        <span><b>一作 / 末作:</b> Kai Chen / Song Liu</span> |
+        <span><b>目标 PI 角色:</b> Song Liu (刘颂) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Pure Clinical Hospital))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Division of Gastric Surgery, Dept of General Surgery, Nanjing Drum Tower Hospital &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_42003_2026_9602_MOESM2_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;Microsoft Office User&#x27;, modBy=&#x27;自然醒_&#x27;, mod=2025-12-03T01:51:53Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Fig4 :: Fig.4D (B24:D29, anti-H4K8la vs IgG at Hk2 PR1-PR3) == Fig5 :: Fig.5D (B13:D18, anti-IRF3 vs IgG at Hk2 PR1-PR3), 18/18 9-dec values bit-for-bit identical</code></div>
+      <p class="desc"><b>[Cross-Antibody Full-Table ChIP/CUT-PCR Clone (H4K8la == IRF3)]</b> 跨抗体整表CUT-PCR克隆（&lt;f&gt;=0）：正文图注证实Fig 4D为抗H4K8la组蛋白乳酸化抗体CUT-PCR、Fig 5D为抗pIRF3转录因子抗体CUT-PCR，但工作簿中Fig4::Fig.4D（B24:D29）与Fig5::Fig.5D（B13:D18）全部18/18个9位小数数值逐位完全一致。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#11 PMID 42259813</b> (PMC13402603) &middot; <i>Nature Communications</i> (2026)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-026-74032-w</code></span> |
+        <span><b>一作 / 末作:</b> Wenyuan Pu / Zhiqiang Huang</span> |
+        <span><b>目标 PI 角色:</b> Zhiqiang Huang (黄志强) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Drum Tower Derm + NJU SKLPB))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Dept of Dermatology, Affiliated Nanjing Drum Tower Hospital / NJU Medical School &amp; SKLPB &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41467_2026_74032_MOESM4_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;Wenyuan Pu&#x27;, modBy=&#x27;Wenyuan Pu&#x27;, mod=2026-06-04T04:52:45Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Figure. S1 :: Fig S1m (PPARa WB, Rows 49-54, 4 groups): Row 52==Row 49 (4/4 verbatim); Row 53==Row 50 + [-0.05,-0.03,-0.06,-0.03] (4/4 preserve trailing 4 decimals 9668/5407/5319/5460); Row 54==Row 51 + [+0.03,-0.05,+0.02,-0.02] (4/4 preserve trailing 4 decimals 0602/3381/8692/1431, p&lt;1e-48)</code></div>
+      <p class="desc"><b>[Tail-Preserving Hundredths-Digit Fabrication Doubling n=3 to n=6]</b> n=3倍增为n=6的保留四位尾数篡改（&lt;f&gt;=0）：Figure S1m（PPARα蛋白定量）第52–54行共12/12个6位小数完全由第49–51行篡改派生——第52行4/4原样克隆第49行，第53行（-0.05/-0.03/-0.06/-0.03）与第54行（+0.03/-0.05/+0.02/-0.02）仅修改百分位，8/8个单元格的后4位小数（9668,5407,5319,5460; 0602,3381,8692,1431）分毫不差（p&lt;10⁻⁴⁸）。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#12 PMID 39179603</b> (PMC11343878) &middot; <i>Nature Communications</i> (2024)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41467-024-51736-5</code></span> |
+        <span><b>一作 / 末作:</b> Shiman Zuo / Pingping Shen</span> |
+        <span><b>目标 PI 角色:</b> Pingping Shen (沈萍萍) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Drum Tower Urology + NJU SLS))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Dept of Urology, Nanjing Drum Tower Hospital / NJU SKLPB &amp; SLS &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41467_2024_51736_MOESM6_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;ZsM976&#x27;, modBy=&#x27;王于昕&#x27;, mod=2024-07-31T11:02:20Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Figure S2b (Row 5 Arg1, WT BMDM ctrl vs +IL10: Mean=1, SEM=0.02335, N=3 | Mean=1.62801, SEM=0.03831, N=3) == Figure S11d (Row 6 Arg1, PPARg +/+ vs A/A knock-in BMDM: identical to 5 decimals) while all other genes differ</code></div>
+      <p class="desc"><b>[Cross-Experiment / Cross-Genotype Exact Summary-Stat Reuse (Arg1)]</b> 跨实验与跨基因型精确数据复贴（&lt;f&gt;=0）：正文明确Fig S2b为野生型BMDM加IL-10刺激实验、Fig S11d为PPARγ +/+与A/A点突变基因敲入BMDM相位转换实验，但两表中Arg1整行5位小数统计量（Mean=1, SEM=0.02335, N=3; Mean=1.62801, SEM=0.03831, N=3）逐位完全一致，而同表其余基因（Cd163, Tgfb1, Vegfb等）完全不同。</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><b>#13 PMID 41663713</b> (PMC13190349) &middot; <i>Molecular Psychiatry</i> (2026)</div>
+        <div><span class="badge b-l1">L1 铁证</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41380-026-03454-1</code></span> |
+        <span><b>一作 / 末作:</b> Jun Yin / Jing-Ning Zhu</span> |
+        <span><b>目标 PI 角色:</b> Jing-Ning Zhu (朱景宁) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Drum Tower Anesth + NJU SLS))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Dept of Anesthesiology, Nanjing Drum Tower Hospital / NJU SKLPB &amp; SLS &nbsp;|&nbsp; <b>工作簿:</b> <code>esm_41380_2026_3454_MOESM2_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator=&#x27;Shi Ying&#x27;, modBy=&#x27;殷 俊&#x27;, mod=2025-10-23T23:33:10Z</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>Fig. 3g (WT Vehicle B33:B37=[15.07,13.95,13.69,17.42,12.34]) == Fig. S1e (Fmr1-KO C20:C24, 5/5 exact!) + Fig. 3g #6 Veh(14.50) &amp; IL-17A(14.06) == Fig. S1e WT B24:B25; SIMULTANEOUSLY Fig. 3h (WT Vehicle B41,B42,B43,B45=[2.1,2.5,2.9,3.7]) == Fig. S1f (WT B28,B29,B30,B32) while Fig. 3h (WT+IL-17A C41:C43=[2.2,1.88,3.62]) == Fig. S1f (Fmr1-KO C28:C30)!</code></div>
+      <p class="desc"><b>[Double-Contrasting Cross-Genotype Patch-Clamp Data Misrepresentation (WT Vehicle == Fmr1-KO in Fig 3g vs WT in Fig 3h)]</b> 跨基因型双重矛盾膜片钳电生理数据拼贴（&lt;f&gt;=0）：Fig 3为WT小鼠小脑切片孵育Vehicle与IL-17A实验，Fig S1为WT与Fmr1-KO自闭症敲除鼠对照。然而sEPSC振幅Fig 3g的WT Vehicle前5个细胞（15.07,13.95,13.69,17.42,12.34）与Fig S1e的Fmr1-KO全部5/5细胞逐位完全一致（且Fig 3g第6个Veh 14.50与IL-17A 14.06同时出现在Fig S1e WT第5–6行）；而同一批细胞的sEPSC频率Fig 3h中，WT Vehicle（2.1,2.5,2.9,3.7）反而对应Fig S1f WT，WT+IL-17A（2.2,1.88,3.62）对应Fig S1f Fmr1-KO——构成逻辑与生物学均不可能的双重跨基因型错配。</p>
+    </div>
+    <div class="card card-l2">
+      <div class="card-head">
+        <div><b>#14 PMID 41981252</b> (PMC13167451) &middot; <i>Oncogene</i> (2026)</div>
+        <div><span class="badge b-l2">L2 ICLAC</span> <span class="pill">Pool_B2_NJU_DrumTower</span></div>
+      </div>
+      <div class="meta">
+        <span><b>DOI:</b> <code>10.1038/s41388-026-03769-x</code></span> |
+        <span><b>一作 / 末作:</b> Weiwei Zong / Decai Yu</span> |
+        <span><b>目标 PI 角色:</b> Decai Yu (余德才) [Ring-3 Drum Tower] (Last &amp; Corresponding Author (Pure Clinical Hospital))</span> |
+        <span><b>状态:</b> Unretracted, 0 PubMed/Crossref errata</span>
+      </div>
+      <div class="meta"><b>机构:</b> Dept of Hepatobiliary Surgery, Nanjing Drum Tower Hospital &nbsp;|&nbsp; <b>工作簿:</b> <code>OA Full Text PMC13167451 (Excel Source Data itself CLEAN)</code> (<code>&lt;f&gt;=0</code>, <code>N/A (OA Full Text ICLAC v14 detection)</code>)</div>
+      <div class="coords"><b>精确坐标:</b> <code>PMC13167451 Results Fig. 2A &amp; Methods (Servicebio authentication claim without disclosing LO2 [L-02] and SMCC-7721 [SMMC-7721] are HeLa-contaminated)</code></div>
+      <p class="desc"><b>[ICLAC v14 Table 1 Undisclosed HeLa-Contaminated Cell Lines (LO2 &amp; SMCC-7721)]</b> ICLAC v14表1未披露HeLa污染细胞系（L2；注：该论文Excel原始数据本身核验干净）：Fig 2A肝癌GOT1基线表达筛查同时使用已知HeLa污染细胞系LO2与SMCC-7721（SMMC-7721拼写变体），方法部分仅称经供应商鉴定合格而未披露其HeLa污染属性。</p>
+    </div>
+
+  <h2>四、0% FP 门控剔除的 25 篇假阳性候选清单（均计入 CLEAN）</h2>
+  <table>
+    <thead><tr><th>PMID</th><th>审计池</th><th>人工核验剔除依据</th></tr></thead>
+    <tbody><tr><td><code>41946701</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Benign cross-panel re-plot of identical 1/2/5 mM photothermal curves cited together (Fig 2e thermal images + Supp Fig 4a quantification) with minor clerical time-tick label mismatch (0/0.5/1/2/3 min vs 0/60/120/180/240 s).</td></tr>
+<tr><td><code>41423453</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>ImageJ Area vs %Area (=Area/1e6) &amp; Normalization (=Area/2529) mathematical proportionality.</td></tr>
+<tr><td><code>38982043</code></td><td><code>Pool_A1_Zhinan_Yin</code></td><td>MS1 lipidomics constitutional isomers/isobars PE(16:1/18:1) == PC(31:2) (identical formula C39H74NO8P) &amp; overlapping KEGG PC pathways.</td></tr>
+<tr><td><code>31455769</code></td><td><code>Pool_A1_Zhinan_Yin</code></td><td>Legitimate shared WT control cohort across Fig 5c (WT vs Tbx21-/-) and Fig 7c (WT vs Ifngr1-/-).</td></tr>
+<tr><td><code>39054361</code></td><td><code>Pool_A1_Zhinan_Yin</code></td><td>Legitimate re-plot of Fig 2f BAT/WAT alongside Muscle in Extended Data Fig 1d.</td></tr>
+<tr><td><code>35788583</code></td><td><code>Pool_A2_Ling_Zheng</code></td><td>Legitimate reuse of the same 98-patient clinical cohort across Fig 5 / S6 / S7 / Table S5.</td></tr>
+<tr><td><code>38092825</code></td><td><code>Pool_B0a_Lijun_Ding</code></td><td>LC-MS mz.max = exact neutral mass + 1.00728 Da (H+ proton mass).</td></tr>
+<tr><td><code>36623453</code></td><td><code>Pool_B0a_Lijun_Ding</code></td><td>ProteinPilot Unused ProtScore == Total ProtScore when no shared peptides exist.</td></tr>
+<tr><td><code>32970669</code></td><td><code>Pool_B0b_MinSheng_Zhu</code></td><td>2-decimal DPOAE/ABR acoustic threshold quantization (0.01 dB).</td></tr>
+<tr><td><code>37691516</code></td><td><code>Pool_B0b_MinSheng_Zhu</code></td><td>2-decimal DPOAE/ABR acoustic threshold quantization &amp; 5-pt FPKM coincidence.</td></tr>
+<tr><td><code>39223307</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>Extended Data Fig 4c exact sum=2.0 pairs are integer ratios (186/181, 176/181) from pair-mean normalization.</td></tr>
+<tr><td><code>42297933</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>Fig S20 (siNtpdase2) and Fig S21 (siNt5e) legitimately share the negative-control siNC cohort.</td></tr>
+<tr><td><code>43040071</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>10 Hz Biacore SPR baseline sensorgram ADC quantization.</td></tr>
+<tr><td><code>42604929</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>Proteomics Num Unique / Peptide Count small integer counts.</td></tr>
+<tr><td><code>40341376</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>scRNA UMI-to-TPM integer quantization (multiples of 29.274).</td></tr>
+<tr><td><code>41254310</code></td><td><code>Pool_B2_NJU_DrumTower</code></td><td>MD simulation 3-frame H-bond averages (k/3 = 3.333, 3.667).</td></tr>
+<tr><td><code>41634000</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Gaze tracking Yaw error = Yaw - true_angle.</td></tr>
+<tr><td><code>42343122</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Raman shift cm^-1 spectrometer axis grid.</td></tr>
+<tr><td><code>42431919</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Shared WT control cohort across Fig 3e/f/g.</td></tr>
+<tr><td><code>39138183</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Legitimate Ibalizumab-resistant subset re-plot (Fig 3b-&gt;3c) &amp; individual re-plot (Fig 6b).</td></tr>
+<tr><td><code>39604436</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Legitimate cross-figure reference curve re-plot.</td></tr>
+<tr><td><code>39738008</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Legitimate cross-figure reference curve re-plot.</td></tr>
+<tr><td><code>39821112</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>Plant NLR gene count identity CNL = NLR - 1.</td></tr>
+<tr><td><code>40890132</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>DFT XYZ symmetric molecular coordinates.</td></tr>
+<tr><td><code>41366205</code></td><td><code>Pool_B1_NJU_MainCampus</code></td><td>DFT XYZ symmetric molecular coordinates.</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

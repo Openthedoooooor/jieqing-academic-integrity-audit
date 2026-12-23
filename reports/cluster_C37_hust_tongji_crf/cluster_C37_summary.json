@@ -1,0 +1,828 @@
+{
+  "generated_utc": "2026-12-15T19:25:48Z",
+  "cluster_id": "C37_HUST_TONGJI_CLST_ESCALATION",
+  "strict_non_overlap_rule": "Excluded all 55 PMIDs already audited in Cluster C13 from C37 new denominators.",
+  "seed_42722888_full_clinical_reconciliation": {
+    "pmid": "42722888",
+    "doi": "10.1038/s41591-026-04572-7",
+    "journal": "Nat Med",
+    "year": 2026,
+    "scope": "Complete P0 Clinical Cross-Table Reconciliation of ALL Supplementary Tables (MOESM4 ST1-ST17 vs MOESM5/6/8/10)",
+    "consistent_tables": [
+      "MOESM4::ST2-PK === MOESM8::a PK (100% verbatim match)",
+      "MOESM4::ST4-CBC === MOESM10::b CBC (100% verbatim match)",
+      "MOESM4::ST5-Ig === MOESM10::a Immunoglobulins (100% verbatim match)",
+      "MOESM4::ST12-Autoantibodies === MOESM6::d Anti-dsDNA (100% verbatim match)",
+      "MOESM4::ST14-Kidney Biopsies === MOESM6::g-i Kidney biopsy (100% verbatim match)"
+    ],
+    "contradicted_table": "MOESM6::f Proteinuria (Figure 4f Source Data, created via openpyxl 2026-06-18, lastModifiedBy 'Jason Xu') vs MOESM4::ST13-Kidney Biomarkers: ONLY Patient P1 matches ST13 verbatim; ALL 11 other patients (P2-P12) are overwritten with synthetic round-integer progressions reversing real clinical deterioration (P12 24h protein: real 192->925 mg/24h vs plotted 600->120; P4 24h protein: real 6585->2524 vs plotted 2800->700; P2 eGFR: real 50.82->49.04 vs plotted 95->107; 9/9 follow-up patients lockstep M6->M9 = -1, M9->M12 = +2/+3)."
+  },
+  "corpus_totals": {
+    "total_new_enumerated_2016_2026": 337,
+    "total_new_non_review": 294,
+    "new_papers_audited_xlsx": 26,
+    "new_xlsx_workbooks_audited": 144,
+    "geo_expression_tables_audited": 7,
+    "geo_expression_hits": 0,
+    "pmc_fulltext_xml_statcheck_scanned": 45,
+    "verified_new_l1_hits": 4,
+    "verified_clean_papers": 22,
+    "overall_new_l1_rate_pct": 15.38,
+    "need_institutional_pdf_count": 268
+  },
+  "per_lab_stats": [
+    {
+      "lab_id": "Lab1_QiubaiLi_AnbinHuang",
+      "lab_name": "Lab 1 [P0 Clinical]: Qiubai Li & Anbin Huang (Union Hospital, Tongji Med. Coll., HUST)",
+      "c13_seed_excluded": "PMID 42722888 (Nat Med 2026)",
+      "pubmed_2016_2026_new_total": 70,
+      "non_review_new": 58,
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 2,
+      "new_papers_audited_xlsx": 2,
+      "new_xlsx_workbooks_audited": 4,
+      "verified_l1_hits": 1,
+      "verified_clean_papers": 1,
+      "l1_hit_rate_pct": 50.0,
+      "hit_pmids": "41083534",
+      "clean_pmids": "40968270"
+    },
+    {
+      "lab_id": "Lab2_PingLiu",
+      "lab_name": "Lab 2: Ping Liu (Dept. Pathophysiology, Tongji Med. Coll., HUST)",
+      "c13_seed_excluded": "PMID 41735301 (Nat Commun 2026)",
+      "pubmed_2016_2026_new_total": 11,
+      "non_review_new": 11,
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 0,
+      "new_papers_audited_xlsx": 1,
+      "new_xlsx_workbooks_audited": 8,
+      "verified_l1_hits": 1,
+      "verified_clean_papers": 0,
+      "l1_hit_rate_pct": 100.0,
+      "hit_pmids": "32314960",
+      "clean_pmids": ""
+    },
+    {
+      "lab_id": "Lab3_NingWu",
+      "lab_name": "Lab 3: Ning Wu (Dept. Immunology, School of Basic Med., Tongji Med. Coll., HUST)",
+      "c13_seed_excluded": "PMID 41781710 (Nat Immunol 2026)",
+      "pubmed_2016_2026_new_total": 18,
+      "non_review_new": 15,
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 2,
+      "new_papers_audited_xlsx": 2,
+      "new_xlsx_workbooks_audited": 17,
+      "verified_l1_hits": 1,
+      "verified_clean_papers": 1,
+      "l1_hit_rate_pct": 50.0,
+      "hit_pmids": "34413521",
+      "clean_pmids": "37925509"
+    },
+    {
+      "lab_id": "Lab4_BiFengLiu_PengChen_YuXue",
+      "lab_name": "Lab 4: Bi-Feng Liu / Peng Chen & Yu Xue (HUST CLST)",
+      "c13_seed_excluded": "PMID 42971974 & 39134903",
+      "pubmed_2016_2026_new_total": 238,
+      "non_review_new": 210,
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 5,
+      "new_papers_audited_xlsx": 21,
+      "new_xlsx_workbooks_audited": 115,
+      "verified_l1_hits": 1,
+      "verified_clean_papers": 20,
+      "l1_hit_rate_pct": 4.76,
+      "hit_pmids": "42067625",
+      "clean_pmids": "26561303; 27306108; 27910954; 28004786; 28512345; 31501430; 32472030; 32483184; 33208927; 34059679; 34315882; 36068222; 36289218; 37198164; 38499848; 39749667; 41507229; 41507521; 42552442; 42773147"
+    },
+    {
+      "lab_id": "Lab4A_BiFengLiu_PengChen",
+      "lab_name": "  └─ Lab 4A: Bi-Feng Liu / Peng Chen (HUST CLST)",
+      "c13_seed_excluded": "PMID 42971974",
+      "pubmed_2016_2026_new_total": "",
+      "non_review_new": "",
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 2,
+      "new_papers_audited_xlsx": 5,
+      "new_xlsx_workbooks_audited": 14,
+      "verified_l1_hits": 1,
+      "verified_clean_papers": 4,
+      "l1_hit_rate_pct": 20.0,
+      "hit_pmids": "42067625",
+      "clean_pmids": "31501430; 38499848; 41507229; 42773147"
+    },
+    {
+      "lab_id": "Lab4B_YuXue",
+      "lab_name": "  └─ Lab 4B: Yu Xue (HUST CLST, NSFC Jieqing)",
+      "c13_seed_excluded": "PMID 39134903",
+      "pubmed_2016_2026_new_total": "",
+      "non_review_new": "",
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 3,
+      "new_papers_audited_xlsx": 16,
+      "new_xlsx_workbooks_audited": 101,
+      "verified_l1_hits": 0,
+      "verified_clean_papers": 16,
+      "l1_hit_rate_pct": 0.0,
+      "hit_pmids": "",
+      "clean_pmids": "26561303; 27306108; 27910954; 28004786; 28512345; 32472030; 32483184; 33208927; 34059679; 34315882; 36068222; 36289218; 37198164; 39749667; 41507521; 42552442"
+    },
+    {
+      "lab_id": "TOTAL_C37_NEW",
+      "lab_name": "TOTAL NEW C37 (Strict Zero-Overlap with C13's 55 Papers)",
+      "c13_seed_excluded": "All 55 C13 PMIDs excluded",
+      "pubmed_2016_2026_new_total": 337,
+      "non_review_new": 294,
+      "rw_retractions": 0,
+      "pubmed_errata_papers": 9,
+      "new_papers_audited_xlsx": 26,
+      "new_xlsx_workbooks_audited": 144,
+      "verified_l1_hits": 4,
+      "verified_clean_papers": 22,
+      "l1_hit_rate_pct": 15.38,
+      "hit_pmids": "41083534; 32314960; 34413521; 42067625",
+      "clean_pmids": "22 CLEAN papers (see roster)"
+    }
+  ],
+  "errata_by_lab": {
+    "Lab1_QiubaiLi_AnbinHuang": [
+      {
+        "pmid": "27863383",
+        "year": "2016",
+        "journal": "Oncotarget",
+        "doi": "10.18632/oncotarget.13342",
+        "matched_pi": [
+          "Qiubai Li"
+        ],
+        "errata_in": [
+          {
+            "pmid": "37737661",
+            "source": "Oncotarget. 2023 Sep 22;14:821-823. doi: 10.18632/oncotarget.28236."
+          }
+        ]
+      },
+      {
+        "pmid": "32838309",
+        "year": "2020",
+        "journal": "Lancet Rheumatol",
+        "doi": "10.1016/S2665-9913(20)30227-7",
+        "matched_pi": [
+          "Anbin Huang"
+        ],
+        "errata_in": [
+          {
+            "pmid": "36570415",
+            "source": "Lancet Rheumatol. 2021 Jun;3(6):e408. doi: 10.1016/S2665-9913(21)00137-5."
+          }
+        ]
+      }
+    ],
+    "Lab2_PingLiu": [],
+    "Lab3_NingWu": [
+      {
+        "pmid": "34413521",
+        "year": "2021",
+        "journal": "Nat Immunol",
+        "doi": "10.1038/s41590-021-00996-0",
+        "matched_pi": [
+          "Ning Wu"
+        ],
+        "errata_in": [
+          {
+            "pmid": "34608307",
+            "source": "Nat Immunol. 2021 Dec;22(12):1599. doi: 10.1038/s41590-021-01063-4."
+          },
+          {
+            "pmid": "39117868",
+            "source": "Nat Immunol. 2024 Sep;25(9):1764. doi: 10.1038/s41590-024-01949-z."
+          }
+        ]
+      },
+      {
+        "pmid": "37925509",
+        "year": "2023",
+        "journal": "Nat Commun",
+        "doi": "10.1038/s41467-023-42817-y",
+        "matched_pi": [
+          "Ning Wu"
+        ],
+        "errata_in": [
+          {
+            "pmid": "38182584",
+            "source": "Nat Commun. 2024 Jan 5;15(1):309. doi: 10.1038/s41467-023-44400-x."
+          }
+        ]
+      }
+    ],
+    "Lab4_BiFengLiu_PengChen_YuXue": [
+      {
+        "pmid": "27281120",
+        "year": "2016",
+        "journal": "Int J Cancer",
+        "doi": "10.1002/ijc.30227",
+        "matched_pi": [
+          "Yu Xue"
+        ],
+        "errata_in": [
+          {
+            "pmid": "28542813",
+            "source": "Int J Cancer. 2017 Jul 15;141(2):E5. doi: 10.1002/ijc.30640."
+          }
+        ]
+      },
+      {
+        "pmid": "27503607",
+        "year": "2016",
+        "journal": "Anal Chem",
+        "doi": "10.1021/acs.analchem.6b02833",
+        "matched_pi": [
+          "Bi-Feng Liu"
+        ],
+        "errata_in": [
+          {
+            "pmid": "27723292",
+            "source": "Anal Chem. 2016 Nov 1;88(21):10773. doi: 10.1021/acs.analchem.6b03815."
+          }
+        ]
+      },
+      {
+        "pmid": "30952982",
+        "year": "2019",
+        "journal": "Nat Biomed Eng",
+        "doi": "10.1038/s41551-019-0375-6",
+        "matched_pi": [
+          "Yu Xue"
+        ],
+        "errata_in": [
+          {
+            "pmid": "30976071",
+            "source": "Nat Biomed Eng. 2019 May;3(5):414. doi: 10.1038/s41551-019-0402-7."
+          }
+        ]
+      },
+      {
+        "pmid": "34291435",
+        "year": "2021",
+        "journal": "Protein Cell",
+        "doi": "10.1007/s13238-021-00858-3",
+        "matched_pi": [
+          "Yu Xue"
+        ],
+        "errata_in": [
+          {
+            "pmid": "34725788",
+            "source": "Protein Cell. 2022 Mar;13(3):227-229. doi: 10.1007/s13238-021-00873-4."
+          }
+        ]
+      },
+      {
+        "pmid": "36907560",
+        "year": "2023",
+        "journal": "J Hepatol",
+        "doi": "10.1016/j.jhep.2023.02.036",
+        "matched_pi": [
+          "Bi-Feng Liu"
+        ],
+        "errata_in": [
+          {
+            "pmid": "42716826",
+            "source": "J Hepatol. 2026 Nov;85(5):1056-1057. doi: 10.1016/j.jhep.2026.09.002."
+          }
+        ]
+      }
+    ]
+  },
+  "geo_audit_summary": [
+    {
+      "file": "Lab1_QiubaiLi_AnbinHuang_40968270_GSE262498/GSE262498_HeLaWT32vs40_SE.MATS.JCEC.txt.gz",
+      "size_kb": 4920.6,
+      "findings_count": 0
+    },
+    {
+      "file": "Lab1_QiubaiLi_AnbinHuang_40968270_GSE262498/GSE262498_HeLaWT37vs40_SE.MATS.JCEC.txt.gz",
+      "size_kb": 4156.1,
+      "findings_count": 0
+    },
+    {
+      "file": "Lab1_QiubaiLi_AnbinHuang_40968270_GSE262498/GSE262498_HeLaWt32vs37_SE.MATS.JCEC.txt.gz",
+      "size_kb": 4673.9,
+      "findings_count": 0
+    },
+    {
+      "file": "Lab2_PingLiu_32314960_GSE141316/GSE141316_Readcount_adr-1_zw96_-1vswildtype-1.txt.gz",
+      "size_kb": 384.5,
+      "findings_count": 0
+    },
+    {
+      "file": "Lab2_PingLiu_32314960_GSE141316/GSE141316_Readcount_adr-1_zw96_-2vswildtype-2.txt.gz",
+      "size_kb": 399.1,
+      "findings_count": 0
+    },
+    {
+      "file": "Lab2_PingLiu_32314960_GSE141316/GSE141316_Readcount_adr-1_zw96_-3vswildtype-3.txt.gz",
+      "size_kb": 398.3,
+      "findings_count": 0
+    },
+    {
+      "file": "Lab4_BiFengLiu_PengChen_YuXue_36068222_GSE56066/GSE56066_BEexp_Greenlief.xlsx.gz",
+      "size_kb": 5966.8,
+      "findings_count": 0
+    }
+  ],
+  "verified_new_hits": [
+    {
+      "hit_id": "C37-L1-01",
+      "lab": "Lab1_QiubaiLi_AnbinHuang",
+      "severity": "L1",
+      "pmid": "41083534",
+      "pmcid": "PMC12518414",
+      "doi": "10.1038/s41467-025-64149-9",
+      "journal": "Nat Commun",
+      "year": "2025",
+      "status": "Unretracted",
+      "title": "Munc13-4 mediates tumor immune evasion by regulating the sorting and secretion of PD-L1 via exosomes.",
+      "seed_pi_role": "Qiubai Li (Author #8/11, Dept. Rheumatology & Immunology, Union Hospital, Tongji Medical College, HUST)",
+      "first_and_corr_authors": "1st: Chuqi Liu (HUST CLST); Corr.: Cong Ma (cong.ma@hust.edu.cn, HUST CLST) & Jun He (GIBH-CAS)",
+      "workbook": "41467_2025_64149_MOESM4_ESM.xlsx",
+      "sheet_and_cells": "Figure 7F!P6:S6 == P7:S7 (Day 11 vs Day 13, Mice #6-#9); N5==P5 (Day 9), N6==P6 (Day 11), N9==P9 (Day 17)",
+      "anomaly_type": "In Vivo Xenograft Tumor Volume Multi-Mouse Cross-Day & Cross-Animal Exact 5-Decimal Duplication",
+      "raw_evidence": "In key in vivo therapeutic efficacy panel Figure 7F ('Tumor volume (mm3)', P-pep group, n=9 mice): (1) ALL 4 consecutive mice #6-#9 on Day 13 (P7:S7) are 100.000% verbatim identical to Day 11 (P6:S6) to 4-5 decimal places ([59.63949, 138.6646, 184.0364, 136.9662] — 0.00000 mm3 growth over 48h, then jumping to [179.8735, 185.0796, 265.3228, 178.2675] on Day 15); (2) Mouse #4 (Col N) and Mouse #6 (Col P) share bit-for-bit identical 5-decimal tumor volumes on THREE separate days: Day 9 (N5=P5=52.54268), Day 11 (N6=P6=59.63949), and Day 17 (N9=P9=96.64266), while differing on Days 13/15/19/21.",
+      "docprops_trace": "creator='郑翔'; lastModifiedBy='楚琦 刘'; modified='2025-09-10T08:54:31Z' (0 formulas in Figure 7F)"
+    },
+    {
+      "hit_id": "C37-L2-01",
+      "lab": "Lab2_PingLiu",
+      "severity": "L1",
+      "pmid": "32314960",
+      "pmcid": "PMC7162664",
+      "doi": "10.7554/eLife.53986",
+      "journal": "Elife",
+      "year": "2020",
+      "status": "Unretracted",
+      "title": "Slo2 potassium channel function depends on RNA editing-regulated expression of a SCYL1 protein.",
+      "seed_pi_role": "Ping Liu (Author #2/4, prior Dept. Neuroscience, Univ. of Connecticut Health Center; later HUST Dept. Pathophysiology)",
+      "first_and_corr_authors": "1st: Long-Gang Niu; 2nd: Ping Liu; 3rd: Zhao-Wen Wang; Corr.: Bojun Chen (UConn Health Center)",
+      "workbook": "elife-53986-fig8-data1.xlsx",
+      "sheet_and_cells": "Panel_ABC_bar graph!E4:I17 (wild type, n=14) & V4:Z18 (scyl-1(zw99), n=15)",
+      "anomaly_type": "Quadruple Exact Machine-Precision Multiplier Synthesis (amp = k * tau across 29/29 Neurons) + Keyboard-Run Decimals",
+      "raw_evidence": "In single-channel bi-exponential dwell-time fit summary 'Panel_ABC_bar graph' (0 live formulas, static values): (1) wild type (n=14/14 cells): amp1 === 2.600000 * tau1 EXACT (max_err=0.000000; e.g. 0.8632->2.24432, 0.7856->2.04256, 0.9562->2.48612) AND amp2 === 3.100000 * tau2 EXACT (max_err=0.000004; e.g. 5.623->17.4313, 4.365->13.5315, 7.326->22.7106); (2) scyl-1(zw99) mutant (n=15/15 cells): amp1 === 6.000000 * tau1 EXACT (max_err=0.000009; e.g. 1.023->6.138, 1.2321->7.3926, 1.352->8.112) AND amp2 === 8.000000 * tau2 EXACT (max_err=0.000000; e.g. 3.756->30.048, 3.689->29.512, 3.762->30.096). (Whereas Conductance=Amplitude/0.03 is benign Ohm's Law, exponential fit amplitude and tau are independent physical parameters!) (3) Pervasive keyboard-typed digits in tau/area columns (0.123, 0.3456, 1.234, 3.456, 4.2345, 6.234, 12.34, 34.56) plus duplicate tau/amp pairs (WT R4==R13 0.8632/2.24432; MUT R7==R9 1.235/7.41; MUT R14==R17 3.862/30.896).",
+      "docprops_trace": "creator='Niu,Longgang'; lastModifiedBy='chen'; modified='2020-04-13T17:04:37Z' (0 live formulas)"
+    },
+    {
+      "hit_id": "C37-L3-01",
+      "lab": "Lab3_NingWu",
+      "severity": "L1",
+      "pmid": "34413521",
+      "pmcid": "",
+      "doi": "10.1038/s41590-021-00996-0",
+      "journal": "Nat Immunol",
+      "year": "2021",
+      "status": "Unretracted (2 Prior Author Corrections in 2021 & 2024; ED Fig. 10d STILL UNCORRECTED)",
+      "title": "Selenium-GPX4 axis protects follicular helper T cells from ferroptosis.",
+      "seed_pi_role": "Ning Wu (Author #34/39, Dept. of Immunology, School of Basic Medicine, Tongji Medical College, HUST)",
+      "first_and_corr_authors": "1st: Yin Yao (Tongji Hospital HUST), Zhian Chen (UQ); Corr.: Zheng Liu (Tongji Hospital HUST) & Di Yu (UQ)",
+      "workbook": "41590_2021_996_MOESM19_ESM.xlsx",
+      "sheet_and_cells": "ED_Fig10!CJ5:CK33 (Fig S10,d CD4+ T cells Day 0) == CN5:CO33 (Day 30)",
+      "anomaly_type": "57/57 Human Clinical Vaccination Trial Longitudinal Timepoint Verbatim Copy-Paste (Day 0 === Day 30)",
+      "raw_evidence": "In human selenium-supplementation influenza vaccination trial Source Data 'ED_Fig10' (panel Fig S10,d, 'CD4+ T cells'): (1) Day 30 Control (CN5:CN33, n=29 subjects) is 100.000% verbatim identical to Day 0 Control (CJ5:CJ33, n=29: 0.85, 1.04, 0.9, 0.97, 1.02, 0.95, 1.01, ..., 1.16, 1.03, 1.02); (2) Day 30 Se-Met (CO5:CO32, n=28 subjects) is 100.000% verbatim identical to Day 0 Se-Met (CK5:CK32, n=28: 0.78, 0.77, 0.9, 0.85, 0.91, 0.9, 1.15, ..., 1.11, 0.77, 1.02); whereas Day 7 (CL5:CM33) differs and adjacent 'CXCR5+ cells' (CQ5:CV33) in the exact same sheet has completely distinct Day 0, Day 7, and Day 30 values across all 57 subjects. Neither the Dec 2021 Author Correction (10.1038/s41590-021-01063-4) nor the Sep 2024 Author Correction (10.1038/s41590-024-01949-z) fixed MOESM19 (last modified 2021-06-21).",
+      "docprops_trace": "creator='邓军'; lastModifiedBy='Administrators'; modified='2021-06-21T09:19:21Z'"
+    },
+    {
+      "hit_id": "C37-L4-01",
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "severity": "L1",
+      "pmid": "42067625",
+      "pmcid": "",
+      "doi": "10.1038/s41564-026-02351-1",
+      "journal": "Nat Microbiol",
+      "year": "2026",
+      "status": "Unretracted",
+      "title": "Sulfated bile acid produced by a human gut commensal alleviates paediatric sepsis in mice.",
+      "seed_pi_role": "Bifeng Liu (Author #11/15, College of Life Science and Technology, HUST)",
+      "first_and_corr_authors": "1st: Xiang Liu, Haobo Zhang (HUST CLST); Corr.: Kang Ning (ningkang@hust.edu.cn) & Xin Liu (xliu@mail.hust.edu.cn, HUST CLST) & Quan-Fei Zhu",
+      "workbook": "41564_2026_2351_MOESM7_ESM.xlsx",
+      "sheet_and_cells": "Fig. 4e!C10:D15 (repeat2) == C16:D21 (repeat3); plus hidden Control Row 14 in Fig. 5o-p",
+      "anomaly_type": "Bit-for-Bit 16-Digit IEEE-754 Float Biological Replicate Duplication (repeat2 === repeat3, incl. Reversed Time Order)",
+      "raw_evidence": "In 'Fig. 4e' ('DCA-3S relative level', Enterococcus raffinosus time course): repeat1 (R4:R9, Time 0,1,3,6,12,24 h) is distinct, whereas repeat3 (R16:R21) is 100.000% bit-for-bit identical to repeat2 (R10:R15) across ALL 6 timepoints to 16 significant digits — even duplicating the identical reversed time order (0, 24, 12, 6, 3, 1 h): [0, 0.0219440071793212, 0.0201901561695027, 0.0311635833977609, 0.0266774433064882, 0.0257226548264049]. Additionally, sheet 'Fig. 5o-p' contains 1 hidden non-empty Control row (Row 14: Shannon=4.3995386, Pielou=0.7433042).",
+      "docprops_trace": "creator='HAP'; lastModifiedBy='浩博 张'; modified='2026-03-05T01:34:44Z' (0 formulas)"
+    }
+  ],
+  "complete_audited_roster": [
+    {
+      "lab": "Lab1_QiubaiLi_AnbinHuang",
+      "sublab": "Lab1_QiubaiLi_AnbinHuang",
+      "matched_pi": "Qiubai Li",
+      "pmid": "40968270",
+      "pmcid": "PMC12446472",
+      "doi": "10.1038/s41467-025-63911-3",
+      "year": "2025",
+      "journal": "Nat Commun",
+      "last_author": "Florian Heyd",
+      "title": "Stabilizing a mammalian RNA thermometer confers neuroprotection in subarachnoid hemorrhage.",
+      "xlsx_count": 3,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (CD wavelength spectrum 350–200 nm + 3 GEO GSE262498 rMATS tables CLEAN)"
+    },
+    {
+      "lab": "Lab1_QiubaiLi_AnbinHuang",
+      "sublab": "Lab1_QiubaiLi_AnbinHuang",
+      "matched_pi": "Qiubai Li",
+      "pmid": "41083534",
+      "pmcid": "PMC12518824",
+      "doi": "10.1038/s41467-025-64149-9",
+      "year": "2025",
+      "journal": "Nat Commun",
+      "last_author": "Cong Ma",
+      "title": "Munc13-4 mediates tumor immune evasion by regulating the sorting and secretion of PD-L1 via exosomes.",
+      "xlsx_count": 1,
+      "verdict": "L1",
+      "hit_id": "C37-L1-01",
+      "verification_note": "In Vivo Xenograft Tumor Volume Multi-Mouse Cross-Day & Cross-Animal Exact 5-Decimal Duplication"
+    },
+    {
+      "lab": "Lab2_PingLiu",
+      "sublab": "Lab2_PingLiu",
+      "matched_pi": "Ping Liu",
+      "pmid": "32314960",
+      "pmcid": "PMC7195191",
+      "doi": "10.7554/eLife.53986",
+      "year": "2020",
+      "journal": "Elife",
+      "last_author": "Bojun Chen",
+      "title": "Slo2 potassium channel function depends on RNA editing-regulated expression of a SCYL1 protein.",
+      "xlsx_count": 8,
+      "verdict": "L1",
+      "hit_id": "C37-L2-01",
+      "verification_note": "Quadruple Exact Machine-Precision Multiplier Synthesis (amp = k * tau across 29/29 Neurons) + Keyboard-Run Decimals"
+    },
+    {
+      "lab": "Lab3_NingWu",
+      "sublab": "Lab3_NingWu",
+      "matched_pi": "Ning Wu",
+      "pmid": "34413521",
+      "pmcid": "",
+      "doi": "10.1038/s41590-021-00996-0",
+      "year": "2021",
+      "journal": "Nat Immunol",
+      "last_author": "Di Yu",
+      "title": "Selenium-GPX4 axis protects follicular helper T cells from ferroptosis.",
+      "xlsx_count": 16,
+      "verdict": "L1",
+      "hit_id": "C37-L3-01",
+      "verification_note": "57/57 Human Clinical Vaccination Trial Longitudinal Timepoint Verbatim Copy-Paste (Day 0 === Day 30)"
+    },
+    {
+      "lab": "Lab3_NingWu",
+      "sublab": "Lab3_NingWu",
+      "matched_pi": "Ning Wu",
+      "pmid": "37925509",
+      "pmcid": "PMC10625614",
+      "doi": "10.1038/s41467-023-42817-y",
+      "year": "2023",
+      "journal": "Nat Commun",
+      "last_author": "Ning Wu",
+      "title": "Cell volume controlled by LRRC8A-formed volume-regulated anion channels fine-tunes T cell activation and function.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Fig. 4b shared TPM vs FSC/SSC scatter; Fig. 2 shared peptide dose axis 0.1..1000 pM)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "26561303",
+      "pmcid": "",
+      "doi": "10.1007/s00438-015-1140-5",
+      "year": "2016",
+      "journal": "Mol Genet Genomics",
+      "last_author": "Shunping He",
+      "title": "Correlated expression of retrocopies and parental genes in zebrafish.",
+      "xlsx_count": 10,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; 0 signals across 10 xlsx)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "27306108",
+      "pmcid": "PMC4910163",
+      "doi": "10.1038/srep28249",
+      "year": "2016",
+      "journal": "Sci Rep",
+      "last_author": "Jian Ren",
+      "title": "GPS-Lipid: a robust tool for the prediction of multiple lipid modification sites.",
+      "xlsx_count": 2,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; 0 signals across 2 xlsx)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "27910954",
+      "pmcid": "PMC5133563",
+      "doi": "10.1038/srep38318",
+      "year": "2016",
+      "journal": "Sci Rep",
+      "last_author": "Yu Xue",
+      "title": "Mal-Lys: prediction of lysine malonylation sites in proteins integrated sequence-based features with mRMR feature selection.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; 0 signals)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "28004786",
+      "pmcid": "PMC5177928",
+      "doi": "10.1038/srep39787",
+      "year": "2016",
+      "journal": "Sci Rep",
+      "last_author": "Yu Xue",
+      "title": "GPS-PAIL: prediction of lysine acetyltransferase-specific modification sites from protein sequences.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; 0 signals)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "28512345",
+      "pmcid": "PMC5434016",
+      "doi": "10.1038/s41598-017-02192-3",
+      "year": "2017",
+      "journal": "Sci Rep",
+      "last_author": "Jianke Li",
+      "title": "Phosphoproteome Analysis Reveals Phosphorylation Underpinnings in the Brains of Nurse and Forager Honeybees (Apis mellifera).",
+      "xlsx_count": 10,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; 0 signals across 10 xlsx)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4A_BiFengLiu_PengChen",
+      "matched_pi": "Bi-Feng Liu; Peng Chen",
+      "pmid": "31501430",
+      "pmcid": "PMC6733902",
+      "doi": "10.1038/s41467-019-12044-5",
+      "year": "2019",
+      "journal": "Nat Commun",
+      "last_author": "Bi-Feng Liu",
+      "title": "Multi-stimuli-responsive programmable biomimetic actuator.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Bi-Feng Liu/Peng Chen; XPS/XRD/Raman/FT-IR continuous spectroscopy sweeps)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "32472030",
+      "pmcid": "PMC7260176",
+      "doi": "10.1038/s41597-020-0506-7",
+      "year": "2020",
+      "journal": "Sci Data",
+      "last_author": "Yu Xue",
+      "title": "dbPSP 2.0, an updated database of protein phosphorylation sites in prokaryotes.",
+      "xlsx_count": 3,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; dbPSP 2.0 prokaryote phosphorylation database entries)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "32483184",
+      "pmcid": "PMC7264355",
+      "doi": "10.1038/s41467-020-16514-z",
+      "year": "2020",
+      "journal": "Nat Commun",
+      "last_author": "Luoying Zhang",
+      "title": "Integrated omics in Drosophila uncover a circadian kinome.",
+      "xlsx_count": 9,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; Drosophila Cufflinks overlapping/nested gene loci e.g. Obp8a/CG15368/CG15369)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "33208927",
+      "pmcid": "PMC7723858",
+      "doi": "10.1038/s41551-020-00633-5",
+      "year": "2020",
+      "journal": "Nat Biomed Eng",
+      "last_author": "Zheng Wang",
+      "title": "Open resource of clinical data from patients with pneumonia for the prediction of COVID-19 outcomes via deep learning.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; COVID-19 open clinical benchmark table)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "34059679",
+      "pmcid": "PMC8166871",
+      "doi": "10.1038/s41467-021-23539-5",
+      "year": "2021",
+      "journal": "Nat Commun",
+      "last_author": "Da Jia",
+      "title": "Model-based analysis uncovers mutations altering autophagy selectivity in human cancer.",
+      "xlsx_count": 10,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; LC-MS co-eluting constitutional isomers 3,4-DOPAC & Homogentisic acid C8H8O4)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "34315882",
+      "pmcid": "PMC8316574",
+      "doi": "10.1038/s41467-021-24816-z",
+      "year": "2021",
+      "journal": "Nat Commun",
+      "last_author": "Meng-Qiu Dong",
+      "title": "Insulin signaling regulates longevity through protein phosphorylation in Caenorhabditis elegans.",
+      "xlsx_count": 6,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; C. elegans longevity screen; 1 benign external link to Supplementary Data 2.xlsx)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "36068222",
+      "pmcid": "PMC9448736",
+      "doi": "10.1038/s41467-022-32976-9",
+      "year": "2022",
+      "journal": "Nat Commun",
+      "last_author": "Pengyu Huang",
+      "title": "PIM1 promotes hepatic conversion by suppressing reprogramming-induced ferroptosis and cell cycle arrest.",
+      "xlsx_count": 8,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; shared HDF+FHH+DMSO vehicle control for Fer1 & Lip1 + GEO GSE56066 CLEAN)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "36289218",
+      "pmcid": "PMC9606020",
+      "doi": "10.1038/s41467-022-33946-x",
+      "year": "2022",
+      "journal": "Nat Commun",
+      "last_author": "Leng Han",
+      "title": "Multi-omics characterization of autophagy-related molecular features for therapeutic targeting of autophagy.",
+      "xlsx_count": 8,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; large-N TCGA pan-cancer autophagy atlas; random 6-digit substrings within expectation)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "37198164",
+      "pmcid": "PMC10192394",
+      "doi": "10.1038/s41467-023-38414-8",
+      "year": "2023",
+      "journal": "Nat Commun",
+      "last_author": "Yu Xue",
+      "title": "Small-sample learning reveals propionylation in determining global protein homeostasis.",
+      "xlsx_count": 9,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; verified Data 3a Cufflinks overlapping Drosophila loci fabp/sea, CG14683/pug, CG9279/l(3)76BDr; shared ZT axis)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4A_BiFengLiu_PengChen",
+      "matched_pi": "Bi-Feng Liu; Peng Chen",
+      "pmid": "38499848",
+      "pmcid": "",
+      "doi": "10.1038/s41557-024-01485-1",
+      "year": "2024",
+      "journal": "Nat Chem",
+      "last_author": "Yiwei Li",
+      "title": "High-throughput and proteome-wide discovery of endogenous biomolecular condensates.",
+      "xlsx_count": 8,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Bi-Feng Liu/Peng Chen; Fig. 2c New == Fig. 2d Uncategoried counts; FRAP time axis)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "39749667",
+      "pmcid": "PMC11695897",
+      "doi": "10.1093/bib/bbae694",
+      "year": "2024",
+      "journal": "Brief Bioinform",
+      "last_author": "Yu Xue",
+      "title": "GPSD: a hybrid learning framework for the prediction of phosphatase-specific dephosphorylation sites.",
+      "xlsx_count": 6,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; GPSD ML benchmark tables)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4A_BiFengLiu_PengChen",
+      "matched_pi": "Bi-Feng Liu; Peng Chen",
+      "pmid": "41507229",
+      "pmcid": "PMC12886824",
+      "doi": "10.1038/s41467-025-68209-y",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "last_author": "Yiwei Li",
+      "title": "Volumetric compression regulates the phase separation of AXIN and acts as an operational amplifier to bidirectionally modulate Wnt signaling in organoids.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Bi-Feng Liu/Peng Chen; WT-ctl replot + FRAP Time axis + Distance X-axis)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "41507521",
+      "pmcid": "",
+      "doi": "10.1038/s41551-025-01576-5",
+      "year": "2026",
+      "journal": "Nat Biomed Eng",
+      "last_author": "Yu Xue",
+      "title": "A deep learning and large language hybrid workflow for omics interpretation.",
+      "xlsx_count": 2,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; Fig. S5o documented subset of Fig. S5 genes; NC control replot)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4A_BiFengLiu_PengChen",
+      "matched_pi": "Bi-Feng Liu",
+      "pmid": "42067625",
+      "pmcid": "",
+      "doi": "10.1038/s41564-026-02351-1",
+      "year": "2026",
+      "journal": "Nat Microbiol",
+      "last_author": "Kang Ning",
+      "title": "Sulfated bile acid produced by a human gut commensal alleviates paediatric sepsis in mice.",
+      "xlsx_count": 3,
+      "verdict": "L1",
+      "hit_id": "C37-L4-01",
+      "verification_note": "Bit-for-Bit 16-Digit IEEE-754 Float Biological Replicate Duplication (repeat2 === repeat3, incl. Reversed Time Order)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4B_YuXue",
+      "matched_pi": "Yu Xue",
+      "pmid": "42552442",
+      "pmcid": "",
+      "doi": "10.1038/s41551-026-01769-6",
+      "year": "2026",
+      "journal": "Nat Biomed Eng",
+      "last_author": "Da Jia",
+      "title": "XunZi, an AI biologist, reveals disease-modifying targets.",
+      "xlsx_count": 15,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Yu Xue; CPTAC cohort metadata counts + large-N AI benchmark table)"
+    },
+    {
+      "lab": "Lab4_BiFengLiu_PengChen_YuXue",
+      "sublab": "Lab4A_BiFengLiu_PengChen",
+      "matched_pi": "Bi-Feng Liu; Peng Chen",
+      "pmid": "42773147",
+      "pmcid": "PMC13598092",
+      "doi": "10.1038/s41467-026-77038-6",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "last_author": "Bi-Feng Liu",
+      "title": "iEVIP: a dual-inspired intelligent platform for smart response extracellular vesicle isolation and single-vesicle profiling.",
+      "xlsx_count": 1,
+      "verdict": "CLEAN",
+      "hit_id": "",
+      "verification_note": "CLEAN (Bi-Feng Liu/Peng Chen; single-EV fluorescence marker ratio table in MCF 7)"
+    }
+  ]
+}

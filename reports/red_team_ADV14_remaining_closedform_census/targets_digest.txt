@@ -1,0 +1,168 @@
+ 1. [M6   ] 10.1186/s12885-026-16508-y         PMC13721340  | method_M6_meta_mr_epidemiology | rule=repeated_stat_collision | all=
+    TITLE: Overexpression of small nucleolar RNA host gene family members predicts poor bladder cancer prognosis: based on a systematic revie
+    CLAIM: Table 3 (Subgroup analysis of SNHG expression and bladder cancer prognosis): 4 distinct subgroup dichotomies (NOS 9 vs <9, N>=100 vs <100, Multivariate vs Univariate, Source of HR: paper vs survival curve) all share the identical 2-vs-11 study partition (395 vs 648 patients) and repeat the exact same multi-decimal HR/95%CI/I2/P blocks — AND the 'paper' (n=2,
+ 2. [M1   ] 10.1186/s12877-026-07560-1         PMC13217956  | method_M1_closedform_clinical_cn_vs_useu | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: Diagnostic accuracy of glycated hemoglobin and glycated albumin for detecting dysglycemia among community-dwelling older adults in
+    CLAIM: Table 1 exhibits systematic denominator mismatch across 24 explicit k/N (p%) cells (e.g., Smoking Status: 94/350 (21.2%) vs exact 26.86%; 56/345 (14.0%) vs 16.23%; 61/256 (19.2%) vs 23.83%; 211/951 (18.2%) vs 22.19%) because percentages were divided by total column N instead of the printed non-missing N.
+ 3. [other] 10.1186/s12880-026-02833-y         PMC13879278  | method_M7_global_stratified_denominator | rule=accuracy_outside_sens_spec | all=
+    TITLE: 
+    CLAIM: [L1:accuracy_outside_sens_spec] Mathematically impossible Accuracy=0.61 outside [min(Sens=0.67;  Spec=0.81);  max]
+ 4. [M9   ] 10.1177/20552076261418844          PMC12905076  | method_M9_provincial_hosp_closedform | rule=effect_outside_ci | all=effect_outside_ci
+    TITLE: 
+    CLAIM: Table 2 single-factor logistic regression has 2 OR estimates wildly outside their own 95% CIs (NLR q1: OR=1.15 [0.06-0.21], gap=0.94, p<0.001; ESR q2: OR=1.03 [0.02-0.04], gap=0.99, p<0.001).
+ 5. [M29  ] 10.3389/ebm.2025.10815             PMC12834830  | method_M29_gbd_nhanes_faers | rule=CLONE_WITHIN_TABLE_ROW | all=CLONE_WITHIN_TABLE_ROW
+    TITLE: Inflammatory indicators derived from complete blood counts in relation to osteoarthritis prevalence: findings from the NHANES 2007
+    CLAIM: TABLE 4 (Weighted multivariable logistic regression for OA): Distinct biomarkers NLR (neutrophil/lymphocyte ratio) and SIRI (systemic inflammation response index) share 24/24 IDENTICAL 3-decimal OR & 95% CI values across all 4 models in both Tertile 2 and Tertile 3 (only Model 1 P changed from 0.001** to <0.001***).
+ 6. [M9   ] 10.3389/fmolb.2026.1811738         PMC13193851  | method_M9_provincial_hosp_closedform | rule=regression_exp_beta | all=regression_exp_beta;youden_mismatch
+    TITLE: 
+    CLAIM: TABLE 5 reports 2 sign-flipped exp(B)!=HR contradictions (APACHE II: B=0.061, HR=0.941 vs exp=1.063; GDF-15: B=1.021, HR=0.360 vs exp=2.776, 7.7x opposite direction!) plus TABLE 3 GDF-15 Youden mismatch (Sens=80.75%, Spec=81.82%, reported 0.569 vs exact 0.626).
+ 7. [M29  ] 10.3164/jcbn.25-251                PMC13412478  | method_M29_gbd_nhanes_faers | rule=C4_CI_P_FLIP | all=C1_EST_OUTSIDE_CI;C4_CI_P_FLIP
+    TITLE: Impact of nine dietary minerals on the risk of chronic kidney disease: a multi-model analysis in US adults using NHANES data
+    CLAIM: Table 1 (Double contradiction): Continuous Model 1 prints OR=0.66 (0.70-3.62), P<0.001* (point estimate outside CI AND CI spans 1.0); Q3 Model 2 prints OR=0.68 (0.53-0.88), P=0.121* (asterisked <0.05; true Wald P~0.003).
+ 8. [M6   ] 10.2196/95903                      PMC13645338  | method_M6_meta_mr_epidemiology | rule=repeated_stat_collision | all=
+    TITLE: Effects of Digital Health Interventions in Chronic Musculoskeletal Pain: Systematic Review and Bayesian Network Meta-Analysis of R
+    CLAIM: Table 3 (Univariable Bayesian network meta-regression analyses for functional disability): two distinct covariates — R00 'RoB 2 high risk' and R03 'Control type' — report 100% bit-for-bit identical posterior estimates across ALL 4 numerical columns: B=0.008 (-0.186 to 0.206), delta-DIC=-0.02, Dbar=101.05, Between-study SD=0.30 (0.17 to 0.43).
+ 9. [M6   ] 10.2147/jpr.s555970                PMC12927725  | method_M6_meta_mr_epidemiology | rule=effect_outside_ci | all=
+    TITLE: Patterns of Comorbidity Between Chronic Pain and Chronic Diseases in US Adults: A Cross-Sectional Analysis of NHANES Data
+    CLAIM: Systemic 10x decimal/formatting corruption across 4+ separate subgroup tables (Tables 5, 7, 9, 10) plus percentage column: Table 5 reports 'All patients: 7135 (1000.00%)', 'PIR >3: 2640 (370.00%)', 'Other Hispanic: OR = 40.00 (2.55-6.28)', and 'No (R32): OR = 4.62 (40.00-5.33)'; Table 7 reports 20.00 (0.86-4.63); Table 9 reports 140.00 (1.70-115.53); Table 1
+10. [M6   ] 10.1097/md.0000000000047086        PMC12826240  | method_M6_meta_mr_epidemiology | rule=regression_exp_beta | all=
+    TITLE: Dissecting the relationship between hypertensive disorders of pregnancy and branched-chain amino acids: An integrated investigatio
+    CLAIM: Table 3 (MR analysis of HDP on BCAAs): systematic multi-row directional contradiction across 9 of 20 rows (R00, R01, R02, R05, R10, R11, R13, R14, R17), where beta is reported positive while OR = exp(-beta) < 1 (e.g., R05 Leucine MR Egger beta=+0.063 vs OR=0.939; R10 Isoleucine MR Egger beta=+0.047 vs OR=0.954; R00 Total BCAAs MR Egger beta=+0.013 vs OR=0.98
+11. [M18  ] 10.1038/s41746-026-02863-4         PMC13612427  | method_M18_elite_aimed_firewall | rule=f1_exceeds_harmonic_bound | all=
+    TITLE: 
+    CLAIM: [Table 5/Single-task Learning Models] Violates AM-HM theorem: F1=0.5416 > AM(P,R)=0.375 and > max(P,R)=0.5 (HM=0.33333, diff=+0.2083).
+12. [M6   ] 10.1016/j.virusres.2026.199756     PMC13292545  | method_M6_meta_mr_epidemiology | rule=regression_exp_beta | all=
+    TITLE: Biological Aging, Immune Phenotypes, and Susceptibility to COVID-19 and Sepsis: A Mendelian Randomization Study
+    CLAIM: Structural multi-row contradictions in MR mediation Table 3: (1) R04 (Smoking Initiation -> MV-Age -> COVID-19) duplicates Total effect (C) OR=2.289 (1.342-3.900), beta=0.828 verbatim as Direct effect (B) OR=2.289 (1.343-3.900), beta=0.828, and reports Mediation beta=-0.100 alongside OR=0.940 (true exp(-0.100)=0.905); (2) R05 reports A*B=(-0.084)*(0.096)=-0.
+13. [M1   ] 10.1007/s00277-025-06299-w         PMC12031877  | method_M1_closedform_clinical_cn_vs_useu | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: A predictive diagnostic model for refractory diffuse large B-cell lymphoma: a single-center retrospective cohort study
+    CLAIM: Table 1 contains 17 mismatched count-percentage cells (e.g., Validation Refractory n=28: No 18 [82.60%] vs exact 64.29%, Yes 10 [17.40%] vs exact 35.71%; Training Refractory n=70: No 38 [70.40%] vs exact 54.29%).
+14. [other] 10.1186/s12871-025-02936-z         PMC11806823  | method_M12_5specialties_rct | rule= | all=
+    TITLE: 
+    CLAIM: Logistic regression Tables 2 & 3 contain 4 sign-flipped/reciprocal beta-to-OR rows (e.g., smoking beta=-0.293 vs OR=1.341 [exp=-0.293=0.746]; PONV beta=0.780 vs OR=0.458 [exp=2.181]) PLUS 1 non-reciprocal impossibility in Table 3 (beta=2.061, OR=9.515 vs exact exp(2.061)=7.854).
+15. [M29  ] 10.1186/s12889-025-24541-y         PMC12486567  | method_M29_gbd_nhanes_faers | rule=CLONE_WITHIN_TABLE_ROW | all=CLONE_WITHIN_TABLE_ROW;C1_EST_OUTSIDE_CI
+    TITLE: Global burden, socioeconomic disparities, and spatiotemporal dynamics of opioid use disorder mortality and disability: a comprehen
+    CLAIM: Table 2 (Opioid use disorder): Pakistan === the Philippines across ALL 7 columns (14/14 identical numbers: 735.1 (561.9-962.2), 0.34 (0.26-0.45), +13.2%, 116,750.3 (86,203.1-149,273.5), 54.4 (40.2-69.5), -3.1%); AND North Africa and the Middle East === France (14/14 identical numbers); PLUS Argentina DALYs 8,463.6 (57,775.1-112,375.8) is 7x below its own low
+16. [M9   ] 10.14740/cr2006                    PMC11882235  | method_M9_provincial_hosp_closedform | rule=regression_exp_beta | all=regression_exp_beta;effect_outside_ci
+    TITLE: 
+    CLAIM: Table 3 multivariate logistic regression FPG row simultaneously violates exp(beta)=OR (beta=0.89, exp=2.435 vs reported OR=1.12) AND places OR strictly outside its own 95% CI (1.12 [1.61-3.67], p=0.015*).
+17. [M1   ] 10.3390/diseases13110351           PMC12651263  | method_M1_closedform_clinical_cn_vs_useu | rule=regression_exp_beta | all=regression_exp_beta
+    TITLE: Risk Factors for Recurrent Hip Fractures Following Surgical Treatment of Primary Osteoporotic Hip Fractures in Chinese Older Adult
+    CLAIM: Two separate logistic regression tables violate exp(B)=OR: Table 2 reports B=-0.682 with OR=0.564 (expected exp(-0.682)=0.506, 10.3% off); Table 4 reports B=-0.150 with OR=0.561 (expected exp(-0.150)=0.861, 53.4% off).
+18. [M29  ] 10.3389/fped.2025.1629229          PMC12678264  | method_M29_gbd_nhanes_faers | rule=C1_EST_OUTSIDE_CI | all=C1_EST_OUTSIDE_CI;C2_INVERTED_CI
+    TITLE: Global burden of Hodgkin lymphoma among children and adolescents: a population-based study using GBD 2021
+    CLAIM: Table 2 (5 rows): point estimate outside CI via sign flip, e.g., Female AAPC 1.1271 (-1.1590, -1.1018); Table 3: High-middle SDI inverted AAPC -0.5768 (-0.0683, -0.4575).
+19. [M29  ] 10.3389/fpubh.2024.1504481         PMC11826808  | method_M29_gbd_nhanes_faers | rule=C1_EST_OUTSIDE_CI | all=C1_EST_OUTSIDE_CI;C2_INVERTED_CI
+    TITLE: Trends in incidence, mortality, and DALYs of cystic echinococcosis in Central Asia from 1992 to 2021: an age-period-cohort analysi
+    CLAIM: Table 1: 4 rows with point estimate outside 95% UI (e.g., Global 60.85 (57.02, 60.46)) plus 8 rows with inverted 95% UI (e.g., Male DALYs % change -14.88 (-11.84, -13.55)).
+20. [M29  ] 10.3389/ijph.2025.1608392          PMC12454160  | method_M29_gbd_nhanes_faers | rule=CLONE_WITHIN_TABLE_ROW | all=CLONE_WITHIN_TABLE_ROW
+    TITLE: PM2.5-Related Burden of Tracheal, Bronchial, and Lung Cancer in China, the United States, Japan, and South Korea (1990–2021)
+    CLAIM: Table 1 (1990-2021 AAPC): Distinct risk factors HAP (Household Air Pollution) and APM (Ambient PM) share 45/45 identical 4-decimal AAPC & 95% CI numbers across all 3 sex rows (Both/Female/Male) and all 5 countries (China/Japan/Korea/USA/Global), e.g., Both: 3.3234 (2.9647-3.6833), -0.6328 (-0.8848 to -0.3802), -0.2804 (-0.537 to -0.023), -4.9982 (-5.5215 to 
+21. [M29  ] 10.1097/md.0000000000046578        PMC12708145  | method_M29_gbd_nhanes_faers | rule=C4_CI_P_FLIP | all=C4_CI_P_FLIP
+    TITLE: Association of DNA methylation-predicted growth differentiation factor 15 with all-cause mortality among older adults in the Unite
+    CLAIM: Table 2: T2 Model 3 prints HR=1.2 (0.97, 1.49), P<.001 — true two-sided Wald P=0.096 (non-significant; flips NS to highly significant).
+22. [other] 10.1038/s41467-025-59664-8                      | method_M16_natcommun_3era_temporal | rule= | all=
+    TITLE: 
+    CLAIM: Overlap (audit.science only, master=False, non-Excel modality): Supplementary Figure 5 p16 reports precision=0.7103, recall=0.987, F1=0.9392 (violates harmonic mean bound).
+23. [M29  ] 10.1038/s41387-025-00370-1         PMC12084323  | method_M29_gbd_nhanes_faers | rule=C4_CI_P_FLIP | all=C4_CI_P_FLIP
+    TITLE: Association between Apolipoprotein B and diabetic nephropathy: insights from the National Health and Nutrition Examination Survey 
+    CLAIM: Table 2: >1.2 g/L Model 1 prints OR=1.35 (0.55-1.82), P=0.013 — strongly asymmetric CI spanning 1.0 contradicts P=0.013.
+24. [M9   ] 10.3892/ol.2024.14814              PMC11605276  | method_M9_provincial_hosp_closedform | rule=statcheck_p | all=statcheck_p
+    TITLE: 
+    CLAIM: Main text reports Kep AUC comparison Z=1.340, P<0.05 (exact two-tailed p=0.180, one-tailed p=0.090 — decision-flipping statcheck error).
+25. [M29  ] 10.1016/j.ocarto.2024.100453       PMC11720436  | method_M29_gbd_nhanes_faers | rule=C4_CI_P_FLIP | all=C4_CI_P_FLIP
+    TITLE: Association between the immune-inflammation indicators and osteoarthritis - NHANES 1999–2018
+    CLAIM: Table 2: SIRI Q2 Unadjusted Model prints OR=1.20 (1.05, 1.37), P=0.1 — true two-sided Wald P=0.007 (likely dropped zero vs 0.01).
+26. [M29  ] 10.18332/tid/204742                PMC12207875  | method_M29_gbd_nhanes_faers | rule=C2_INVERTED_CI | all=C2_INVERTED_CI;R2_EAPC_SIGN_CONTRADICTION
+    TITLE: Global, regional, and national temporal trends in mortality and disease burden of nasopharyngeal carcinoma attributable to smoking
+    CLAIM: Table 1: 459 systematically inverted 95% UI bounds (e.g., Global: 11942 (15073-8939), 0.29 (0.36-0.22)) PLUS 4 regions (South-East Asia, Central Asia, Central Europe, Caribbean) where ASDR fell 11%-26% yet entire EAPC 95% CI is strictly positive (+0.61 to +1.29).
+27. [M1   ] 10.4240/wjgs.v17.i11.112729        PMC12679024  | method_M1_closedform_clinical_cn_vs_useu | rule=statcheck_p | all=statcheck_p
+    TITLE: Risk factors for esophageal pain after peroral endoscopic myotomy under general anesthesia: A retrospective study
+    CLAIM: Main text reports preoperative Eckardt score Z = 0.643, P = 0.008; exact two-tailed p = 0.520 (one-tailed p = 0.260) — decision-flipping statcheck error (delta = 0.512; possibly missing leading digit '2' in Z=2.643).
+28. [M9   ] 10.1007/s12672-024-01463-6         PMC11549067  | method_M9_provincial_hosp_closedform | rule=youden_mismatch | all=youden_mismatch
+    TITLE: 
+    CLAIM: Table 2 reports 3 Youden Index contradictions in the Healthy-Benign panel (MAR-AA: Sens=0.697, Spec=0.580, reported 0.301 vs exact 0.277; AAR-AA: 0.287 vs 0.232; MAR-ADP: 0.206 vs 0.139).
+29. [M9   ] 10.3389/fcvm.2024.1425621          PMC11335481  | method_M9_provincial_hosp_closedform | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: 
+    CLAIM: Table 1 POD (n=32) abruptly switches percentage denominator mid-table across 4 comorbidity rows (Hypertension: 24 [24.7%] vs exact 75.0%, 50.3 pp off; Hyperlipidemia: 9 [6.9%] vs 28.1%; Diabetes: 11 [8.5%] vs 34.4%; Cerebrovascular disease: 19 [14.6%] vs 59.4%).
+30. [other] 10.3389/fmed.2024.1418967          PMC11288905  | method_M11_tcm_clinical_netpharm | rule=statcheck_p | all=
+    TITLE: 
+    CLAIM: Main text claims 'no significant difference' despite two severe decision-flipping statcheck contradictions: expiratory CO Z=7.015, p=0.071 (exact two-tailed p=2.30e-12) and FTND score Z=3.558, p=0.313 (exact two-tailed p=0.00037).
+31. [M1   ] 10.1016/j.heliyon.2024.e29670      PMC11036044  | method_M1_closedform_clinical_cn_vs_useu | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: Automated detection of otosclerosis with interpretable deep learning using temporal bone computed tomography images
+    CLAIM: Table 1 Healthy control group (n=157) reports Male 52 (49%) and Female 102 (51%) — sum is 154 != 157 and percentages contradict counts (exact 52/157=33.1% and 102/157=65.0%, ~14-16 pp off).
+32. [M9   ] 10.2147/idr.s479580                PMC11416771  | method_M9_provincial_hosp_closedform | rule=youden_mismatch | all=youden_mismatch
+    TITLE: 
+    CLAIM: Table 4 miscomputes Youden Index as Sens - Spec (instead of Sens + Spec - 1) across ALL 8 biomarker rows (e.g., Lactate: Sens=64.70%, Spec=0.00%, reported Youden=0.647 vs exact -0.353; Procalcitonin: Sens=100.00%, Spec=5.90%, reported 0.941 vs exact 0.059).
+33. [M9   ] 10.1186/s13244-024-01687-8         PMC11169322  | method_M9_provincial_hosp_closedform | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: 
+    CLAIM: Table 1 contains 17 explicit k/N (p%) contradictions in clinical baseline distributions (e.g., Female: 14/29 [42.3%] vs exact 48.28%; age >=30: 14/29 [42.3%] vs 48.28%; tumor size 5-10 cm: 9/29 [38.1%] vs 31.03%; >=10 cm: 8/29 [19.0%] vs 27.59%).
+34. [M18  ] 10.1186/s13244-024-01689-6         PMC11089023  | method_M18_elite_aimed_firewall | rule=accuracy_outside_sens_spec | all=
+    TITLE: 
+    CLAIM: [Table 5/12 months] Binary mathematical impossibility: Accuracy=0.944 strictly outside [Sens,Spec]=[0.333, 0.836] by 0.1080.
+35. [M18  ] 10.1186/s13244-024-01733-5         PMC11183032  | method_M18_elite_aimed_firewall | rule=accuracy_outside_sens_spec | all=
+    TITLE: 
+    CLAIM: [Table 3/ResNet50] Binary mathematical impossibility: Accuracy=0.667 strictly outside [Sens,Spec]=[0.538, 0.538] by 0.1290.
+36. [M9   ] 10.2147/jmdh.s462297               PMC11106916  | method_M9_provincial_hosp_closedform | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: 
+    CLAIM: Table 2 (Total n=75, ICU-AW n=35, Non-ICU-AW n=40) has 12 count-percentage contradictions (e.g., Male: 22+30=52 != 49, 30 [67.5%] vs exact 75.0%; Sepsis: 27 [84.3%] vs 77.1%, 7 [16.2%] vs 17.5%; Operation history: 20 [62.5%] vs 57.1%).
+37. [M9   ] 10.1097/md.0000000000039736        PMC11441861  | method_M9_provincial_hosp_closedform | rule=youden_mismatch | all=youden_mismatch
+    TITLE: 
+    CLAIM: Table 4 contains 4 severe Youden Index violations across both sexes (e.g., Males MCHC: Sens=1.00, Spec=0.86, reported Youden=0.09 vs exact 0.86; Males RDW-CV: Sens=0.57, Spec=1.00, reported 0.06 vs exact 0.57; Females RET#: 0.42+0.58-1=0.00 vs reported 0.49).
+38. [other] 10.1186/s12916-023-02928-1         PMC10318682  | method_M17_elite_clinical_firewall | rule= | all=
+    TITLE: 
+    CLAIM: [Table 3] SBP in resting state: OR/HR=0.644 strictly outside 95% CI [0.807, 0.955] ; [Table 3] BA diameter, mm: OR/HR=11.042 strictly outside 95% CI [0.0, 0.586]
+39. [other] 10.1186/s12903-023-02998-w         PMC10251555  | method_M12_5specialties_rct | rule= | all=
+    TITLE: 
+    CLAIM: Multiple logistic regression Tables 5 & 7 violate OR=exp(B) AND Wald CIs across 11 rows (e.g., Occasional brushing: B=0.54, SE=0.14, OR=1.87 [1.54-2.60] vs true exp(0.54)=1.716 [1.30-2.26]; CS delivery: B=0.38, SE=0.03, OR=1.43 [1.10-2.83] vs true exp(0.38)=1.462 [1.38-1.55]).
+40. [M9   ] 10.2147/bctt.s402109               PMC10149777  | method_M9_provincial_hosp_closedform | rule=regression_exp_beta | all=regression_exp_beta
+    TITLE: 
+    CLAIM: Table 2 Cox regression contains 2 exp(beta)!=OR contradictions consistent with factor-of-10 decimal shifts in beta (Age: beta=-0.13, OR=0.987 vs exp=0.878; MRM: beta=-0.26, OR=0.974 vs exp=0.771).
+41. [M1   ] 10.3390/cancers15184584            PMC10526312  | method_M1_closedform_clinical_cn_vs_useu | rule=effect_outside_ci | all=effect_outside_ci
+    TITLE: Development and Validation of Pretreatment Serum Total Bilirubin as a Biomarker to Predict the Clinical Outcomes in Primary Centra
+    CLAIM: Table 4 OS row (Gamma-GT) reports HR=0.148 (95% CI 0.995-1.030) — strictly outside CI by 0.847 — alongside an impossible p-value of 1.030 (likely column-shift/structural corruption in published table).
+42. [M1   ] 10.2174/1570159x21666221118164612  PMC10190139  | method_M1_closedform_clinical_cn_vs_useu | rule=youden_mismatch | all=youden_mismatch
+    TITLE: Early Efficacy of Antipsychotic Medications at Week 2 Predicts Subsequent Responses at Week 6 in a Large-scale Randomized Controll
+    CLAIM: Table 2 reports Youden Index = Sens + Spec (omitting '-1') across ALL 6 rows (e.g., 74.16% + 69.17% = 143.33% reported as Youden 1.43 instead of 0.433; 89.58% + 64.03% reported as 1.54 instead of 0.536).
+43. [M1   ] 10.12659/msm.940251                PMC10281065  | method_M1_closedform_clinical_cn_vs_useu | rule=youden_mismatch | all=youden_mismatch
+    TITLE: Risk Prediction for Rapidly Progressive Interstitial Lung Disease in Anti-MDA5-Positive Dermatomyositis: The CRAFT Model
+    CLAIM: Table 3 miscomputes Youden Index as Sens - Spec (instead of Sens + Spec - 1) across ALL 13 biomarker rows (e.g., Age: Sens=0.857, Spec=0.438, Youden reported 0.419 vs exact 0.295; CAR: Sens=0.714, Spec=0.219, Youden reported 0.495 vs exact -0.067).
+44. [M9   ] 10.1007/s10072-023-07276-9         PMC11081976  | method_M9_provincial_hosp_closedform | rule=regression_exp_beta | all=regression_exp_beta;effect_outside_ci
+    TITLE: 
+    CLAIM: Table 4 multivariate logistic regression is mathematically broken across ALL 5 rows: 4 exp(beta)!=OR contradictions AND 4 ORs strictly outside their own 95% CIs (Stent diameter: beta=0.061, OR=2.067 [0.032-1.102]; Stent length: beta=0.067, OR=1.899 [1.116-2.237], p=0.000; LDL: OR=0.768 [1.228-3.337]; TG: beta=0.051, OR=0.882 [0.147-0.450]; ET-1: beta=0.007, 
+45. [M9   ] 10.1080/0886022x.2023.2290179      PMC11001318  | method_M9_provincial_hosp_closedform | rule=accuracy_outside_sens_spec | all=accuracy_outside_sens_spec
+    TITLE: 
+    CLAIM: Table 2 CXR diagnostic table contains 2 rows where Accuracy lies far outside [Sensitivity, Specificity] (Position 2: Sens=83.72%, Spec=83.72%, Acc=71.25%, gap=12.47 pp; Position 3: Sens=38.18%, Spec=72.38%, Acc=88.18%, gap=15.80 pp).
+46. [M1   ] 10.3390/diagnostics12092074        PMC9497473   | method_M1_closedform_clinical_cn_vs_useu | rule=youden_mismatch | all=youden_mismatch
+    TITLE: Can Ultrasound and Contrast-Enhanced Ultrasound Help Differentiate between Subpleural Focal Organizing Pneumonia and Primary Lung 
+    CLAIM: Table 4 omits '-1' in Youden Index (reporting Sens+Spec > 1.0) across all 3 rows (e.g., Homogeneous enhancement: Sens=0.840, Spec=0.826, Youden reported 1.666 vs exact 0.666; Air bronchial sign: 1.502 vs 0.502; Acute angle: 1.289 vs 0.289).
+47. [other] 10.1016/j.iliver.2022.10.004       PMC12212652  | method_M7_global_stratified_denominator | rule=arm_sum_exceeds_total | all=
+    TITLE: 
+    CLAIM: [L1:arm_sum_exceeds_total] Table 1 stage IV count sum 42+24=66 exceeds Total N=52 by 14 patients
+48. [M9   ] 10.2147/jir.s383903                PMC9739063   | method_M9_provincial_hosp_closedform | rule=effect_outside_ci | all=effect_outside_ci
+    TITLE: 
+    CLAIM: Table 5 logistic regression uric acid row reports OR=0.338 (95% CI 0.999-1.003) strictly outside its CI alongside an impossible p-value of 1.001 (>1.0, structural table-shift corruption).
+49. [M9   ] 10.1186/s12885-021-08178-9         PMC8077841   | method_M9_provincial_hosp_closedform | rule=regression_exp_beta | all=regression_exp_beta
+    TITLE: 
+    CLAIM: Table 2 reports 3 exp(beta)!=OR contradictions across Models 1 and 2 (No. of positive SLN M1: beta=1.342, OR=2.740 vs exp=3.827; M2: beta=1.376, OR=2.786 vs exp=3.959; CEA M2: beta=0.898, OR=2.128 vs exp=2.455).
+50. [other] 10.3389/fnagi.2021.698988          PMC8414891   | method_M11_tcm_clinical_netpharm | rule=effect_outside_ci | all=
+    TITLE: 
+    CLAIM: Table 3 contains 2 adjusted HRs strictly outside their own 95% CIs (Age >=80: HR=0.18 [0.23-0.36], p=0.000; Cerebral hemisphere: HR=1.10 [0.12-1.01], p=0.905) alongside structural column/unit corruption (Yes Total Person-Years=1,512 vs component sum 151,281; Mental disorder Yes Crude HR=0.14 [0.14-0.42]).
+51. [M9   ] 10.7150/jca.62090                  PMC8408113   | method_M9_provincial_hosp_closedform | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: 
+    CLAIM: Table 2 has 12 count-percentage contradictions across both groups (Early BMI>=24: 46/85 [65.1%] vs exact 54.1%, sum=111.0%; Advanced G1: 123/140 [54.7%] vs exact 87.9%; G2/G3: 17/140 [45.3%] vs exact 12.1%).
+52. [M9   ] 10.1038/s41598-021-90811-5         PMC8166888   | method_M9_provincial_hosp_closedform | rule=effect_outside_ci | all=effect_outside_ci
+    TITLE: 
+    CLAIM: Table 2 d-Dimer row reports OR strictly outside its own 95% CI in BOTH Univariate (1.941 [1.23-1.892], p<0.000) and Multivariate (1.276 [1.034-1.133], p=0.005) models.
+53. [M9   ] 10.1155/2020/2576563               PMC7315287   | method_M9_provincial_hosp_closedform | rule=statcheck_p | all=statcheck_p
+    TITLE: 
+    CLAIM: Main text contains 2 severe statcheck contradictions: Z=0.841, P=0.037 (exact two-tailed p=0.400, decision flip!) and Z=5.133, P=0.029 (exact two-tailed p=2.85e-7, 5 orders of magnitude off).
+54. [M9   ] 10.2147/cmar.s267731               PMC7524199   | method_M9_provincial_hosp_closedform | rule=effect_outside_ci | all=effect_outside_ci
+    TITLE: 
+    CLAIM: Table 4 Univariate Cox regression has 4 separate HR estimates strictly outside their own 95% CIs (TNM stage: 3.343 [2.009-2.163]; Invasion depth: 0.001 [2.321-4.125]; Distant metastasis: 3.877 [1.491-3.462]; miR-210: 2.879 [1.340-2.714]).
+55. [M1   ] 10.1186/s12944-020-01398-1         PMC7547505   | method_M1_closedform_clinical_cn_vs_useu | rule=regression_exp_beta;effect_outside_ci | all=regression_exp_beta;effect_outside_ci
+    TITLE: Early postpartum dyslipidemia and its potential predictors during pregnancy in women with a history of gestational diabetes mellit
+    CLAIM: Table 2 contains both exp(beta)!=OR contradictions (HDL-C: beta=0.434, OR=1.716 vs exp=1.543; LDL-C: beta=0.986, OR=2.551 vs exp=2.680) AND an effect strictly outside its own 95% CI (TG/HDL-C: OR=1.40 [1.085-1.087], gap=0.313).
+56. [M1   ] 10.5114/wiitm.2020.94270           PMC7991940   | method_M1_closedform_clinical_cn_vs_useu | rule=fraction_pct_mismatch | all=fraction_pct_mismatch
+    TITLE: Preoperative imaging evaluation of the absolute indication criteria for endoscopic submucosal dissection in early gastric cancer p
+    CLAIM: Table I prints 3 explicit k/N (p%) contradictions in subgroup metastasis rates: Male 86/518 (22.1%) vs exact 16.60%; Yes 68/296 (17.2%) vs exact 22.97%; Mucosa 29/375 (8.73%) vs exact 7.73%.

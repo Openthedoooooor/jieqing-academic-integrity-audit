@@ -1,0 +1,6 @@
+﻿材料说明　2026-12-21
+请从复核报告第 1 页开始。表中编号沿用原包，文件名里的 09_21 等表示第 09 篇的 MOESM21。
+manifest 为原包相对路径、大小和 SHA-256。verified 以 DOI 为查询键，records 以旧 PMID 查询并附 Crossref DOI；两个文件不能互换。
+workbooks 包含 OOXML 节点数与 BIFF 工作表公式记录数。groups 为机械分组全候选，非定案清单。differences 的 comparison 从 1 编号，value 减 reference 得 difference。JCI 的 delta 为 S7M 减 S7L，数值保持源表单位。
+registration 使用第二张图的有效覆盖率。21 的 1e 行为失败对照，请勿引用其变换或相关系数。图片名由篇号及配对号构成，correct21 是正确图对，p21 是原图版的标签，LM 是 S7L、M。图版仅用于核查。
+复算可在原包同级目录中新建文件夹，把 scripts 下的 .py 放在该文件夹运行。环境 Python 3.11，依赖 openpyxl、xlrd、pymupdf、numpy、scipy、opencv-python、requests、Pillow、beautifulsoup4。先运行 scan.py，再运行 audit.py、compare.py、confirm.py、count.py、extra.py。图像使用 plates.py、fix21.py、focus.py。后者依赖 contextual.py 及 legends.py 生成的辅助文本。base.py 与 lookup.py 直接执行会在线查询，结果可能更新。仅加载自己生成的 cache.bin。报告人工综合部分不会随脚本自动更新。

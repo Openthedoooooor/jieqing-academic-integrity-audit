@@ -1,0 +1,396 @@
+
+==========================================================================================
+ArmA_China | L1 (9 papers)
+==========================================================================================
+
+[PMC10318682] PMID=37400817 | DOI=10.1186/s12916-023-02928-1 | BMC_Med (Elite_IF10_90) | yr=2023 | Beihang University
+  REASON=2_broken_rows | rows=2 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Dobutamine-induced alternations in cerebral blood flow of healthy adults: a 3D pseudocontinuous arterial spin labeling study
+    [Table 3 / Block] var='SBP in resting state' raw={'OR': '0.644', 'CI': '0.807 ~ 0.955', 'P': '0.014'}
+       HDR=Variable(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1)
+       -> C3_effect_outside_ci: OR/HR=0.644 strictly outside 95% CI [0.807, 0.955]
+    [Table 3 / Block] var='BA diameter, mm' raw={'OR': '11.042', 'CI': '0.000 ~ 0.586', 'P': '0.046'}
+       HDR=Variable(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1)
+       -> C3_effect_outside_ci: OR/HR=11.042 strictly outside 95% CI [0.0, 0.586]
+
+[PMC8873940] PMID=35243459 | DOI=10.1016/j.lanwpc.2022.100406 | Lancet_Reg_Health (Elite_IF10_90) | yr=2022 | Drum Tower Hospital
+  REASON=3_broken_rows | rows=3 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Rates of intravenous thrombolysis and endovascular therapy for acute ischaemic stroke in China between 2019 and 2020
+    [Table 5 / tertiary vs. secondary hospitals] var='Other vs. urokinase' raw={'OR_CI': '0.10 (0.90-1.10)', 'P': '<0.001'}
+       HDR=Items(cs=1,rs=1) | Tertiary vs. secondary hospitals(cs=2,rs=1) | (cs=1,rs=1) | OR (95%CI) or β ± SE(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C3_effect_outside_ci: OR/HR=0.1 strictly outside 95% CI [0.9, 1.1]
+    [Table 5 / tertiary vs. secondary hospitals] var='Stent implantation alone' raw={'OR_CI': '0.65 (0.49-0.86)', 'P': '0.111'}
+       HDR=Items(cs=1,rs=1) | Tertiary vs. secondary hospitals(cs=2,rs=1) | (cs=1,rs=1) | OR (95%CI) or β ± SE(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.49, 0.86] excludes 1.0 cleanly yet P=0.111
+    [Table 5 / tertiary vs. secondary hospitals] var='Other combinations' raw={'OR_CI': '0.79 (0.70-0.89)', 'P': '0.550'}
+       HDR=Items(cs=1,rs=1) | Tertiary vs. secondary hospitals(cs=2,rs=1) | (cs=1,rs=1) | OR (95%CI) or β ± SE(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.7, 0.89] excludes 1.0 cleanly yet P=0.550
+
+[PMC10083747] PMID=37015792 | DOI=10.1136/bmjopen-2022-067951 | BMJ_Open (BMJ_Open_Control) | yr=2023 | First Affiliated Hospital
+  REASON=7_broken_rows+extreme_999.0x | rows=7 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Rate pressure product as a novel predictor of long-term adverse outcomes in patients after percutaneous coronary intervention: a retrospective cohort 
+    [Table 5 / total] var='Alcohol drinking' raw={'B': '-0.048', 'SE': '0.096', 'Wald': '0.250', 'OR_CI': '0.953 (0.790-0.151)', 'P': '0.617'}
+       HDR=Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [0.79, 0.151]
+       -> C3_ci_exp_mismatch: B=-0.048, SE=0.096 => exp(B±1.96SE)=[0.790, 1.150] vs printed [0.79, 0.151] (max_ratio=7.62x)
+    [Table 6 / total] var='Age' raw={'B': '-0.004', 'SE': '0.004', 'Wald': '1.34', 'OR_CI': '0.996 (0.989 to -1.003)', 'P': '0.247'}
+       HDR=Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [0.989, -1.003]
+    [Table 6 / total] var='Male' raw={'B': '-0.115', 'SE': '0.097', 'Wald': '1.391', 'OR_CI': '0.892 (0.737 to -1.079)', 'P': '0.238'}
+       HDR=Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [0.737, -1.079]
+    [Table 6 / total] var='Smoking' raw={'B': '-0.156', 'SE': '0.095', 'Wald': '2.721', 'OR_CI': '0.855 (0.710 to -1.030)', 'P': '0.099'}
+       HDR=Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [0.71, -1.03]
+    [Table 6 / total] var='Hypertension' raw={'B': '0.313', 'SE': '0.077', 'Wald': '16.525', 'OR_CI': '1.368 (1.176 to -1.591)', 'P': '<0.001'}
+       HDR=Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [1.176, -1.591]
+    [Table 6 / total] var='GLU' raw={'B': '-0.004', 'SE': '0.013', 'Wald': '0.091', 'OR_CI': '0.996 (0.972 to -1.021)', 'P': '0.763'}
+       HDR=Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [0.972, -1.021]
+
+[PMC9310166] PMID=35863837 | DOI=10.1136/bmjopen-2021-057102 | BMJ_Open (BMJ_Open_Control) | yr=2022 | Xinjiang Medical University
+  REASON=18_broken_rows+extreme_46.8x | rows=18 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Development and validation of a nomogram for predicting the risk of mental health problems of factory workers and miners
+    [Table 2 / Block] var='Junior school and below versus high scho' raw={'B': '0.34', 'SE': '0.13', 'Wald': '2.727', 'OR_CI': '1.41 (1.10 to 1.81)', 'P': '0.006**'}
+       HDR=Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)
+       -> C2_wald_mismatch: B=0.34, SE=0.13 => (B/SE)^2=6.84 vs printed Wald=2.727 (rel_err=60.1%, ratio=2.51x)
+       -> C4_wald_p_flip: Wald=2.727 => p=0.09866 vs printed P=0.006**
+    [Table 2 / Block] var='Junior school and below versus junior co' raw={'B': '0.44', 'SE': '0.11', 'Wald': '3.850', 'OR_CI': '1.56 (1.24 to 1.95)', 'P': '<0.001***'}
+       HDR=Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)
+       -> C2_wald_mismatch: B=0.44, SE=0.11 => (B/SE)^2=16.00 vs printed Wald=3.850 (rel_err=75.9%, ratio=4.16x)
+    [Table 2 / Block] var='Junior school and below vs bachelor’s de' raw={'B': '0.38', 'SE': '0.13', 'Wald': '2.953', 'OR_CI': '1.46 (1.13 to 1.87)', 'P': '0.003**'}
+       HDR=Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)
+       -> C2_wald_mismatch: B=0.38, SE=0.13 => (B/SE)^2=8.54 vs printed Wald=2.953 (rel_err=65.4%, ratio=2.89x)
+       -> C4_wald_p_flip: Wald=2.953 => p=0.08572 vs printed P=0.003**
+    [Table 2 / Block] var='None versus primary' raw={'B': '0.15', 'SE': '0.09', 'Wald': '1.582', 'OR_CI': '1.16 (0.97 to 1.39)', 'P': '0.114'}
+       HDR=Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)
+       -> C2_wald_mismatch: B=0.15, SE=0.09 => (B/SE)^2=2.78 vs printed Wald=1.582 (rel_err=43.0%, ratio=1.76x)
+    [Table 2 / Block] var='None versus senior' raw={'B': '0.27', 'SE': '0.11', 'Wald': '2.458', 'OR_CI': '1.30 (1.06 to 1.61)', 'P': '0.014*'}
+       HDR=Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)
+       -> C2_wald_mismatch: B=0.27, SE=0.11 => (B/SE)^2=6.02 vs printed Wald=2.458 (rel_err=59.2%, ratio=2.45x)
+    [Table 2 / Block] var='Unmarried versus divorced' raw={'B': '0.55', 'SE': '0.19', 'Wald': '2.918', 'OR_CI': '1.73 (1.20 to 2.51)', 'P': '0.004**'}
+       HDR=Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)
+       -> C2_wald_mismatch: B=0.55, SE=0.19 => (B/SE)^2=8.38 vs printed Wald=2.918 (rel_err=65.2%, ratio=2.87x)
+       -> C4_wald_p_flip: Wald=2.918 => p=0.0876 vs printed P=0.004**
+
+[PMC10335442] PMID=37429680 | DOI=10.1136/bmjopen-2022-067101 | BMJ_Open (BMJ_Open_Control) | yr=2023 | The Chinese University
+  REASON=2_broken_rows | rows=2 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Comparison of COVID-19 with influenza A in the ICU: a territory-wide, retrospective, propensity matched cohort on mortality and length of stay
+    [Table 3 / univariable analysis] var='45-64' raw={'OR_CI': '2.91 (0.39 to 21.85)', 'P': '<0.001'}
+       HDR=(cs=1,rs=2) | Univariable analysis(cs=2,rs=1) | Multivariable analysis(cs=2,rs=1) | Relative risk (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Relative risk (95% 
+       -> C4_ci_p_flip: 95% CI [0.39, 21.85] widely spans 1.0 yet P=<0.001
+    [Table 3 / multivariable analysis] var='45-64' raw={'OR_CI': '1.96 (0.47 to 7.91)', 'P': '0.005'}
+       HDR=(cs=1,rs=2) | Univariable analysis(cs=2,rs=1) | Multivariable analysis(cs=2,rs=1) | Relative risk (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Relative risk (95% 
+       -> C4_ci_p_flip: 95% CI [0.47, 7.91] widely spans 1.0 yet P=0.005
+
+[PMC8718410] PMID=35044323 | DOI=10.1136/bmjopen-2021-052462 | BMJ_Open (BMJ_Open_Control) | yr=2021 | The Chinese University
+  REASON=4_broken_rows | rows=4 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Survival of mechanically ventilated ward patients and association with organisational factors: a multicentre prospective study
+    [Table 3 / Block] var='SCCM priority 4a (9)' raw={'OR_CI': '0.33 (0.05 to 2.19)', 'P': '<0.001'}
+       HDR=Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.05, 2.19] widely spans 1.0 yet P=<0.001
+    [Table 3 / Block] var='SCCM priority 4a (9)' raw={'OR_CI': '0.41 (0.07 to 2.33)', 'P': '<0.001'}
+       HDR=Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.07, 2.33] widely spans 1.0 yet P=<0.001
+    [Table 4 / Block] var='SCCM priority 1 or 2 (5)' raw={'OR_CI': '0.92 (0.60 to 1.41)', 'P': '<0.001'}
+       HDR=Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.6, 1.41] widely spans 1.0 yet P=<0.001
+    [Table 4 / Block] var='SCCM priority 1 or 2 (5)' raw={'OR_CI': '0.88 (0.57 to 1.36)', 'P': '<0.001'}
+       HDR=Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.57, 1.36] widely spans 1.0 yet P=<0.001
+
+[PMC9046105] PMID=35497066 | DOI=10.1016/j.eclinm.2022.101336 | eClinicalMedicine (Elite_IF10_90) | yr=2022 | Hainan Hospital
+  REASON=2_broken_rows+impossible_P>1 | rows=2 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Malnutrition is positively associated with cognitive decline in centenarians and oldest-old adults: A cross-sectional study
+    [Table 3 / cognitive declinea] var='Neutrophils' raw={'OR': '0.09', 'CI': '0.21-4.66', 'P': '0.987'}
+       HDR=Characteristics(cs=1,rs=1) | Cognitive declinea(cs=3,rs=1) | MMSEb(cs=3,rs=1) | (cs=1,rs=1) | Odds ratio(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1) | B(cs=1,
+       -> C3_effect_outside_ci: OR/HR=0.09 strictly outside 95% CI [0.21, 4.66]
+    [Table 4 / cognitive declinea] var='BMI ≥24 kg/m2/ 18.5 kg/m2 to 24 kg/m2' raw={'OR': '1.30', 'CI': '0.77-2.21', 'P': '1.302'}
+       HDR=Characteristics(cs=1,rs=1) | Cognitive declinea(cs=3,rs=1) | MMSEb(cs=3,rs=1) | (cs=1,rs=1) | Odds ratio(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1) | B(cs=1,
+       -> C3_p_gt_1: Impossible P=1.302 (> 1.000)
+
+[PMC9486453] PMID=36121654 | DOI=10.1001/jamanetworkopen.2022.31956 | JAMA_Netw_Open (Elite_IF10_90) | yr=2022 | Fudan University
+  REASON=9_broken_rows | rows=9 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Association of Simultaneous vs Delayed Resection of Liver Metastasis With Complications and Survival Among Adults With Colorectal Cancer
+    [Table 2. / overall survival after psm multivariate] var='N1' raw={'OR_CI': '1.02 (0.74-1.31)', 'P': '<.001'}
+       HDR=Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | Before PSM(cs=4,rs=1) | After PSM(cs=4,rs=1) | Before PSM(cs=4,r
+       -> C4_ci_p_flip: 95% CI [0.74, 1.31] widely spans 1.0 yet P=<.001
+    [Table 2. / cancer-specific survival before psm univariate] var='Right' raw={'OR_CI': '0.67 (0.43-0.92)', 'P': '.84'}
+       HDR=Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | Before PSM(cs=4,rs=1) | After PSM(cs=4,rs=1) | Before PSM(cs=4,r
+       -> C4_ci_p_flip: 95% CI [0.43, 0.92] excludes 1.0 cleanly yet P=.84
+    [Table 3. / overall survival kras wild-type (n = 300) multivariate] var='N2' raw={'OR_CI': '1.27 (1.09-1.67)', 'P': '.18'}
+       HDR=Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n
+       -> C4_ci_p_flip: 95% CI [1.09, 1.67] excludes 1.0 cleanly yet P=.18
+    [Table 3. / overall survival kras sequence variation (n = 278) univariate] var='Right' raw={'OR_CI': '0.58 (0.32-0.84)', 'P': '.92'}
+       HDR=Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n
+       -> C4_ci_p_flip: 95% CI [0.32, 0.84] excludes 1.0 cleanly yet P=.92
+    [Table 3. / overall survival kras sequence variation (n = 278) univariate] var='>10' raw={'OR_CI': '1.37 (1.08-1.69)', 'P': '.13'}
+       HDR=Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n
+       -> C4_ci_p_flip: 95% CI [1.08, 1.69] excludes 1.0 cleanly yet P=.13
+    [Table 3. / overall survival kras sequence variation (n = 278) univariate] var='Major' raw={'OR_CI': '1.45 (1.16-1.77)', 'P': '.23'}
+       HDR=Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n
+       -> C4_ci_p_flip: 95% CI [1.16, 1.77] excludes 1.0 cleanly yet P=.23
+
+[PMC11077877] PMID=38715068 | DOI=10.1186/s12916-024-03412-0 | BMC_Med (Elite_IF10_90) | yr=2024 | Monash University
+  REASON=6_broken_rows | rows=6 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Floods and cause-specific mortality in the UK: a nested case-control study
+    [Table 3 / neurodegenerative] var='Yes' raw={'OR_CI': '1.082 (1.051 to 1.113)', 'P': '0.24'}
+       HDR=Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) |
+       -> C4_ci_p_flip: 95% CI [1.051, 1.113] excludes 1.0 cleanly yet P=0.24
+    [Table 3 / neoplasm] var='25~29.9' raw={'OR_CI': '1.060 (1.053 to 1.068)', 'P': '0.371'}
+       HDR=Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) |
+       -> C4_ci_p_flip: 95% CI [1.053, 1.068] excludes 1.0 cleanly yet P=0.371
+    [Table 3 / neoplasm] var='Moderate' raw={'OR_CI': '1.063 (1.058 to 1.069)', 'P': '0.689'}
+       HDR=Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) |
+       -> C4_ci_p_flip: 95% CI [1.058, 1.069] excludes 1.0 cleanly yet P=0.689
+    [Table 3 / neoplasm] var='Yes' raw={'OR_CI': '1.060 (1.052 to 1.067)', 'P': '0.179'}
+       HDR=Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) |
+       -> C4_ci_p_flip: 95% CI [1.052, 1.067] excludes 1.0 cleanly yet P=0.179
+    [Table 3 / neoplasm] var='High' raw={'OR_CI': '1.062 (1.055 to 1.069)', 'P': '0.783'}
+       HDR=Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) |
+       -> C4_ci_p_flip: 95% CI [1.055, 1.069] excludes 1.0 cleanly yet P=0.783
+    [Table 3 / suicide] var='25~29.9' raw={'OR_CI': '1.119 (1.051 to 1.192)', 'P': '0.384'}
+       HDR=Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) |
+       -> C4_ci_p_flip: 95% CI [1.051, 1.192] excludes 1.0 cleanly yet P=0.384
+
+==========================================================================================
+ArmB_USEU | L1 (4 papers)
+==========================================================================================
+
+[PMC11929024] PMID=40116828 | DOI=10.1001/jamanetworkopen.2025.1333 | JAMA_Netw_Open (Elite_IF10_90) | yr=2025 | Department of Infectious Diseases and Hospital
+  REASON=2_broken_rows+impossible_P>1 | rows=2 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Surgical Site Infections, Risk Factors, and Outcomes After Liver Transplant
+    [Table 3. / multivariable] var='Basiliximab' raw={'OR_CI': '1 [Reference]', 'P': '07'}
+       HDR=Characteristic(cs=1,rs=2) | Univariable(cs=2,rs=1) | Multivariable(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(c
+       -> C3_p_gt_1: Impossible P=07 (> 1.000)
+    [Table 3. / multivariable] var='Antithymocyte globulin or other inductio' raw={'OR_CI': '1.45 (0.98-2.16)', 'P': '07'}
+       HDR=Characteristic(cs=1,rs=2) | Univariable(cs=2,rs=1) | Multivariable(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(c
+       -> C3_p_gt_1: Impossible P=07 (> 1.000)
+
+[PMC12882703] PMID=41659929 | DOI=10.1016/j.lanepe.2026.101603 | Lancet_Reg_Health (Elite_IF10_90) | yr=2026 | Sapienza University
+  REASON=impossible_P>1 | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Prevalence of vaccine hesitancy in Italy: a cross-sectional study
+    [Table 1 / univariable regression] var='Asian' raw={'OR_CI': '1.27 (0.93-1.75)', 'P': '13'}
+       HDR=(cs=1,rs=2) | Overall sample n = 52,094(cs=1,rs=1) | Prevalence of vaccine hesitancya(cs=1,rs=1) | Univariable regression(cs=2,rs=1) | Multivariable regressionb
+       -> C3_p_gt_1: Impossible P=13 (> 1.000)
+
+[PMC9980372] PMID=36854593 | DOI=10.1136/bmjopen-2022-068351 | BMJ_Open (BMJ_Open_Control) | yr=2023 | Department of Medical and Clinic
+  REASON=3_broken_rows+impossible_P>1+extreme_115.7x | rows=3 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Determinants of information needs in patients with coronary artery disease receiving cardiac rehabilitation: a prospective observational study
+    [Table 5 / Block] var='Psychological well-being' raw={'B': '-0.3', 'SE': '0.01', 'Wald': '7.78', 'OR': '0.97', 'CI': '0.95 to 0.99', 'P': '0.005'}
+       HDR=Topic(cs=1,rs=1) | Variable(cs=1,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald stat(cs=1,rs=1) | P value(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI ratio(cs=1,rs=1)
+       -> C2_wald_mismatch: B=-0.3, SE=0.01 => (B/SE)^2=900.00 vs printed Wald=7.78 (rel_err=99.1%, ratio=115.68x)
+       -> C3_ci_exp_mismatch: B=-0.3, SE=0.01 => exp(B±1.96SE)=[0.726, 0.755] vs printed [0.95, 0.99] (max_ratio=1.31x)
+    [Table 5 / Block] var='Medication' raw={'B': '', 'SE': '', 'Wald': '', 'OR': '0.29', 'CI': '', 'P': '7.07'}
+       HDR=Topic(cs=1,rs=1) | Variable(cs=1,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald stat(cs=1,rs=1) | P value(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI ratio(cs=1,rs=1)
+       -> C3_p_gt_1: Impossible P=7.07 (> 1.000)
+    [Table 5 / Block] var='Medication' raw={'B': '', 'SE': '-0.86', 'Wald': '0.24', 'OR': '0.000', 'CI': '0.43', 'P': '12.41'}
+       HDR=Topic(cs=1,rs=1) | Variable(cs=1,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald stat(cs=1,rs=1) | P value(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI ratio(cs=1,rs=1)
+       -> C3_p_gt_1: Impossible P=12.41 (> 1.000)
+
+[PMC11835739] PMID=39753969 | DOI=10.1038/s41591-024-03381-0 | Nat_Med (Elite_IF10_90) | yr=2025 | Federal University
+  REASON=19_broken_rows | rows=19 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Effects of conditional cash transfers on tuberculosis incidence and mortality according to race, ethnicity and socioeconomic factors in the 100 Millio
+    [Table 3 / incidence] var='Obs' raw={'OR': '312,084', 'CI': '312,084'}
+       HDR=Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) |
+       -> C3_ci_inverted: Inverted 95% CI: [312.0, 84.0]
+    [Table 3 / mortality] var='Obs' raw={'OR': '312,146', 'CI': '312,146'}
+       HDR=Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) |
+       -> C3_ci_inverted: Inverted 95% CI: [312.0, 146.0]
+    [Table 3 / case-fatality rate] var='Obs' raw={'OR': '20,752', 'CI': '20,752'}
+       HDR=Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) |
+       -> C3_effect_outside_ci: OR/HR=20752.0 strictly outside 95% CI [20.0, 752.0]
+    [Table 3 / case-fatality rate] var='Obs' raw={'OR': '16,74', 'CI': '16,74'}
+       HDR=Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) |
+       -> C3_effect_outside_ci: OR/HR=1674.0 strictly outside 95% CI [16.0, 74.0]
+    [Table 3 / case-fatality rate] var='Obs' raw={'OR': '8,979', 'CI': '8,979'}
+       HDR=Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) |
+       -> C3_effect_outside_ci: OR/HR=8979.0 strictly outside 95% CI [8.0, 979.0]
+    [Table 3 / case-fatality rate] var='Obs' raw={'OR': '12,288', 'CI': '12,288'}
+       HDR=Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) |
+       -> C3_effect_outside_ci: OR/HR=12288.0 strictly outside 95% CI [12.0, 288.0]
+
+==========================================================================================
+ArmA_China | L2 (11 papers)
+==========================================================================================
+
+[PMC8427204] PMID=34522874 | DOI=10.1016/j.eclinm.2021.101128 | eClinicalMedicine (Elite_IF10_90) | yr=2021 | Sun Yat-sen University
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=The predictive value of high-sensitive troponin I for perioperative risk in patients undergoing gastrointestinal tumor surgery
+    [Table 4 / Block] var='Atrial fibrillation' raw={'OR': '13.007', 'CI': '4.208 - 4.206'}
+       HDR=(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P - value(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [4.208, 4.206]
+
+[PMC9304912] PMID=35875816 | DOI=10.1016/j.eclinm.2022.101567 | eClinicalMedicine (Elite_IF10_90) | yr=2022 | Hunan Cancer Hospital
+  REASON=Single-row isolated error (C3_effect_outside_ci) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Subtyping of metastatic breast cancer based on plasma circulating tumor DNA alterations: An observational, multicentre platform study
+    [Table 1 / patients with ctdna alterations (n = 190)] var='Age (years)' raw={'OR': '1.09', 'CI': '(0.99, 1.03)', 'P': '0.38'}
+       HDR=(cs=1,rs=1) | (cs=1,rs=1) | All patients (n = 223)(cs=3,rs=1) | Patients with ctDNA alterations (n = 190)(cs=3,rs=1) | Variables(cs=1,rs=1) | Levels(cs=1,rs=1) 
+       -> C3_effect_outside_ci: OR/HR=1.09 strictly outside 95% CI [0.99, 1.03]
+
+[PMC8144738] PMID=34041460 | DOI=10.1016/j.eclinm.2021.100894 | eClinicalMedicine (Elite_IF10_90) | yr=2021 | The First Medical Center
+  REASON=Single-row isolated error (C3_effect_outside_ci) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Prevalence and intervention of preoperative anemia in Chinese adults: A retrospective cross-sectional study based on national preoperative anemia data
+    [Table 2 / preoperative rbc transfusion] var='Not married' raw={'OR_CI': '1.32 (1.44-1.60)', 'P': '<0.001'}
+       HDR=(cs=1,rs=1) | Any anemia–related treatment(cs=2,rs=1) | Preoperative RBC transfusion(cs=2,rs=1) | Medication use(cs=2,rs=1) | (cs=1,rs=1) | Odds Ratio (95% CI)(
+       -> C3_effect_outside_ci: OR/HR=1.32 strictly outside 95% CI [1.44, 1.6]
+
+[PMC9052486] PMID=35484537 | DOI=10.1186/s12916-022-02341-0 | BMC_Med (Elite_IF10_90) | yr=2022 | Tianjin Medical University
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Healthy lifestyle counteracts the risk effect of genetic factors on incident gout: a large population-based longitudinal study
+    [Table 3 / without cmd (n=228,494)] var='Unfavorable' raw={'OR_CI': '2.36 (1.82--3.06)', 'CI': '0.66 (0.58-0.83)'}
+       HDR=Joint effect(cs=2,rs=1) | Without CMD (n=228,494)(cs=3,rs=1) | With CMD (n=187,987)(cs=3,rs=1) | Lifestyle(cs=1,rs=1) | Genetic risk(cs=1,rs=1) | IR (95% CI)a(c
+       -> C3_ci_inverted: Inverted 95% CI: [1.82, -3.06]
+
+[PMC11927879] PMID=40117288 | DOI=10.1371/journal.pmed.1004539 | PLOS_Med (Elite_IF10_90) | yr=2025 | The First Medical Center
+  REASON=Single-row isolated error (C4_ci_p_flip) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Risk factor analysis and creation of an externally-validated prediction model for perioperative stroke following non-cardiac surgery: A multi-center r
+    [Table 2 / Block] var='General surgery' raw={'OR_CI': '0 (0,0)', 'P': '0.953'}
+       HDR=Variables(cs=1,rs=1) | Missing, n (% of 223415)(cs=1,rs=1) | β coefficient(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | P-value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.0, 0.0] excludes 1.0 cleanly yet P=0.953
+
+[PMC8031018] PMID=33827830 | DOI=10.1136/bmjopen-2020-042006 | BMJ_Open (BMJ_Open_Control) | yr=2021 | People's Hospital
+  REASON=Single-row isolated error (C4_ci_p_flip,C4_wald_p_flip) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Prevalence and coprevalence of modifiable risk factors for upper digestive tract cancer among residents aged 40–69 years in Yangzhong city, China: a c
+    [Table 5 / Block] var='4-5' raw={'B': '-0.334', 'SE': '0.037', 'Wald': '82.359', 'OR': '0.716', 'CI': '0.666 to 0.770', 'P': '0.429'}
+       HDR=Category(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.666, 0.77] excludes 1.0 cleanly yet P=0.429
+       -> C4_wald_p_flip: Wald=82.359 => p=1.135e-19 vs printed P=0.429
+
+[PMC12416832] PMID=40892900 | DOI=10.1371/journal.pmed.1004687 | PLOS_Med (Elite_IF10_90) | yr=2025 | The Second Affiliated Hospital
+  REASON=Single-row isolated error (C4_ci_p_flip) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Fecal immunochemical test surveillance in colorectal cancer following adenoma resection: A longitudinal, population-based linked cohort study in China
+    [Table 2 / Block] var='Males' raw={'OR_CI': '1.13 (0.81, 1.58)', 'P': '<0.001'}
+       HDR=Variable(cs=1,rs=1) | Nonadenoma(N = 864)(cs=1,rs=1) | Adenoma(N = 397)(cs=1,rs=1) | P value(cs=1,rs=1) | OR (95%CI)(cs=1,rs=1) | P value(cs=1,rs=1) | aOR (95%C
+       -> C4_ci_p_flip: 95% CI [0.81, 1.58] widely spans 1.0 yet P=<0.001
+
+[PMC10865049] PMID=38357399 | DOI=10.1016/j.lanwpc.2023.100937 | Lancet_Reg_Health (Elite_IF10_90) | yr=2023 | National Clinic
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Sociodemographic correlates with prevalence of comorbidities in patients with chronic obstructive pulmonary disease: a study from a Chinese National S
+    [Table 3 / with/without comorbiditiesa] var='Has' raw={'OR_CI': '0.02 (0.47-0.24)', 'P': '0.02'}
+       HDR=(cs=1,rs=2) | With/without comorbiditiesa(cs=4,rs=1) | Comorbidity clustersb(cs=2,rs=1) | Model 1 (OR, [95% CI])(cs=1,rs=1) | p-value(cs=1,rs=1) | Model 2 (OR, 
+       -> C3_ci_inverted: Inverted 95% CI: [0.47, 0.24]
+
+[PMC13292246] PMID=42358801 | DOI=10.1016/j.eclinm.2026.104020 | eClinicalMedicine (Elite_IF10_90) | yr=2026 | The Affiliated People's Hospital
+  REASON=Single-row isolated error (C4_ci_p_flip) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Utility of bronchial blocker placement in the lateral versus supine position for thoracoscopic surgery: a randomised controlled trial in China
+    [Table 3 / Block] var='Lung Collapse Score' raw={'OR_CI': '0.00 (-1.00 to 0.00)', 'CI': '', 'P': '0.119'}
+       HDR=Outcome(cs=1,rs=1) | Lateral group (n = 59)(cs=1,rs=1) | Supine group (n = 59)(cs=1,rs=1) | MD (95% CI)/OR (95% CI)(cs=1,rs=1) | RD (95% CI)(cs=1,rs=1) | p valu
+       -> C4_ci_p_flip: 95% CI [-1.0, 0.0] excludes 1.0 cleanly yet P=0.119
+
+[PMC9465270] PMID=36105873 | DOI=10.1016/j.eclinm.2022.101639 | eClinicalMedicine (Elite_IF10_90) | yr=2022 | Beijing Tiantan Hospital
+  REASON=Single-row isolated error (C3_effect_outside_ci) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Data-driven clustering approach to identify novel phenotypes using multiple biomarkers in acute ischaemic stroke: A retrospective, multicentre cohort 
+    [Table 1 / validation cohort] var='Stroke recurrence' raw={'OR_CI': '1.22 (0.78-1.19)', 'P': '0.385'}
+       HDR=(cs=1,rs=1) | (cs=1,rs=1) | Phenotype(cs=1,rs=1) | Derivation cohort(cs=5,rs=1) | (cs=1,rs=1) | Validation cohort(cs=6,rs=1) | (cs=1,rs=1) | (cs=1,rs=1) | (cs=1
+       -> C3_effect_outside_ci: OR/HR=1.22 strictly outside 95% CI [0.78, 1.19]
+
+[PMC12751522] PMID=41310683 | DOI=10.1186/s12916-025-04534-9 | BMC_Med (Elite_IF10_90) | yr=2025 | The Chinese University
+  REASON=Single-row isolated error (C4_ci_p_flip) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Evidence-based brief cessation advice plus active referral for emergency department patients who smoke: a single-arm, real-world clinical trial
+    [Table 2 / matched cases/n (%)] var='12 m' raw={'OR_CI': '0.38 (0.18, 0.93)', 'P': '0.188'}
+       HDR=(cs=1,rs=1) | Unmatched cases/N (%)(cs=5,rs=1) | Matched cases/N (%)(cs=5,rs=1) | (cs=2,rs=1) | Variable(cs=1,rs=1) | All(n = 1601)(cs=1,rs=1) | Referred (n = 4
+       -> C4_ci_p_flip: 95% CI [0.18, 0.93] excludes 1.0 cleanly yet P=0.188
+
+==========================================================================================
+ArmB_USEU | L2 (9 papers)
+==========================================================================================
+
+[PMC12152702] PMID=40493369 | DOI=10.1001/jamanetworkopen.2025.13520 | JAMA_Netw_Open (Elite_IF10_90) | yr=2025 | Leiden University
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Social Network Exposure to Commercial Sexual Exploitation and Risk of Harm to Youths
+    [Table 2. / model 1a] var='Mental health concerns' raw={'SE': '0.19 (0.20)', 'OR_CI': '1.21 (1.82-1.79)'}
+       HDR=Variable(cs=1,rs=2) | Model 1a(cs=2,rs=1) | Model 2b(cs=2,rs=1) | β (SE)(cs=1,rs=1) | AOR (95% CI)(cs=1,rs=1) | β (SE)(cs=1,rs=1) | AOR (95% CI)(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [1.82, 1.79]
+
+[PMC11152896] PMID=38841707 | DOI=10.1016/j.eclinm.2024.102658 | eClinicalMedicine (Elite_IF10_90) | yr=2024 | Sorbonne University
+  REASON=Single-row isolated error (C4_ci_p_flip) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Long-term outcome and prognosis of mixed histiocytosis (Erdheim-Chester disease and Langerhans Cell Histiocytosis)
+    [Table 2 / univariable] var='Female sex' raw={'OR_CI': '0.685 (0.364-0.685)', 'P': '0.364'}
+       HDR=(cs=1,rs=2) | Univariable(cs=2,rs=1) | Multivariable(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | p-value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | p-value(cs=1,rs=1)
+       -> C4_ci_p_flip: 95% CI [0.364, 0.685] excludes 1.0 cleanly yet P=0.364
+
+[PMC9706528] PMID=36457646 | DOI=10.1016/j.eclinm.2022.101745 | eClinicalMedicine (Elite_IF10_90) | yr=2022 | Department of Clinic
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=A machine-learning model for reducing misdiagnosis in heparin-induced thrombocytopenia: A prospective, multicenter, observational study
+    [Table 2 / Block] var='DOAC' raw={'B': '0.19', 'OR': '1.21', 'CI': '071, 1.97', 'P': '0.46'}
+       HDR=Variables(cs=1,rs=1) | β(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | p-value(cs=1,rs=1)
+       -> C3_ci_inverted: Inverted 95% CI: [71.0, 1.97]
+
+[PMC12143092] PMID=40481510 | DOI=10.1186/s12916-025-04186-9 | BMC_Med (Elite_IF10_90) | yr=2025 | Hospital del Mar Medical Research Institute
+  REASON=Single-row isolated error (C3_effect_outside_ci) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Circulating short-chain fatty acids and Mediterranean food patterns. A potential role for the prediction of type 2 diabetes risk: The Di@bet.es Study
+    [Table 3 / adjusted] var='Isobutyrate' raw={'OR_CI': '1.02 (1.18-3.12)', 'P': '0.009'}
+       HDR=(cs=1,rs=1) | Unadjusted(cs=2,rs=1) | Adjusted(cs=2,rs=1) | Incident T2D(cs=1,rs=1) | OR (CI 95%)(cs=1,rs=1) | p(cs=1,rs=1) | OR (CI 95%)(cs=1,rs=1) | p(cs=1,rs
+       -> C3_effect_outside_ci: OR/HR=1.02 strictly outside 95% CI [1.18, 3.12]
+
+[PMC7962372] PMID=33722232 | DOI=10.1186/s12916-021-01918-5 | BMC_Med (Elite_IF10_90) | yr=2021 | Chakri Naruebodindra Medical Institute
+  REASON=Single-row isolated error (C3_effect_outside_ci) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Relationship between diet quality scores and the risk of frailty and mortality in adults across a wide age spectrum
+    [Table 3 / 3-year mortalitydeceased, n (%) = 509 (2.4)] var='MDS (per 1 point)' raw={'OR_CI': '0.95 (0.98,1.01)', 'P': '0.093'}
+       HDR=Dietary scores(cs=1,rs=2) | 3-year mortalityDeceased, N (%) = 509 (2.4)(cs=2,rs=1) | 8-year mortalityDeceased, N (%) = 1171 (5.3)(cs=2,rs=1) | Hazard ratio (95%
+       -> C3_effect_outside_ci: OR/HR=0.95 strictly outside 95% CI [0.98, 1.01]
+
+[PMC8478246] PMID=34582462 | DOI=10.1371/journal.pmed.1003617 | PLOS_Med (Elite_IF10_90) | yr=2021 | Haydom Lutheran Hospital
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Effect of scheduled antimicrobial and nicotinamide treatment on linear growth in children in rural Tanzania: A factorial randomized, double-blind, pla
+    [Table 3 / adjusted analysis**] var='Fever' raw={'OR_CI': '1.00 (0.73, 0.14)', 'P': '0.99'}
+       HDR=(cs=1,rs=1) | (cs=1,rs=1) | (cs=1,rs=1) | Unadjusted analysis(cs=2,rs=1) | Adjusted analysis**(cs=2,rs=1) | (cs=1,rs=1) | Placebo(cs=1,rs=1) | Nicotinamide(cs=1
+       -> C3_ci_inverted: Inverted 95% CI: [0.73, 0.14]
+
+[PMC10406332] PMID=37486938 | DOI=10.1371/journal.pmed.1004236 | PLOS_Med (Elite_IF10_90) | yr=2023 | Harvard University
+  REASON=Single-row isolated error (C3_ci_inverted) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Risk factors for inadequate and excessive gestational weight gain in 25 low- and middle-income countries: An individual-level participant meta-analysi
+    [Table 3 / Block] var='≥12' raw={'OR_CI': '0.83 (0.80, 0.60)', 'CI': '0.90 (0.86, 0.93)'}
+       HDR=(cs=1,rs=1) | Number of participants(cs=1,rs=1) | Number of studies(cs=1,rs=1) | Crude RR (95% CI)(cs=1,rs=1) | I2(%)(cs=1,rs=1) | Multivariable-adjusted RR1 (9
+       -> C3_ci_inverted: Inverted 95% CI: [0.8, 0.6]
+
+[PMC8261599] PMID=34167765 | DOI=10.1016/s2589-7500(21)00082-0 | Lancet_Spec_OA (Elite_IF10_90) | yr=2021 | Case Western Reserve University
+  REASON=Single-row isolated error (C3_or_negative) | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=An integrated nomogram combining deep learning, Prostate Imaging–Reporting and Data System (PI-RADS) scoring, and clinical variables for identificatio
+    [Table 1: / Block] var='Prostate volume, mm3' raw={'OR': '-0.06', 'P': '<0.0001'}
+       HDR=(cs=1,rs=1) | AUC (95% CI)(cs=1,rs=1) | Log odds ratio(cs=1,rs=1) | p value(cs=1,rs=1)
+       -> C3_or_negative: Negative OR/HR=-0.06
+
+[PMC9660622] PMID=36368743 | DOI=10.1136/bmjopen-2022-063359 | BMJ_Open (BMJ_Open_Control) | yr=2022 | Univeristy Medical Center
+  REASON=SPSS quasi-complete separation (0.000 [0.000-0.000], P=0.999) — modeling artifact | rows=1 | status=LIVE_UNRETRACTED | errata=0
+  TITLE=Assessment of sex-related differences and outcome in patients who underwent cryoballoon pulmonary vein isolation for atrial fibrillation: an observati
+    [Table 4 / univariate] var='Peripheral vascular disease' raw={'OR_CI': '0.00 (0.00 to 0.00)', 'P': '0.999'}
+       HDR=Baseline characteristics(cs=1,rs=2) | Univariate(cs=1,rs=1) | (cs=1,rs=1) | Multivariate(cs=1,rs=1) | (cs=1,rs=1) | Unadjusted odds ratio (95% CI)(cs=1,rs=1) | 
+       -> L2_spss_complete_separation: SPSS quasi-complete separation: 0.00 (0.00 to 0.00), P=0.999
+
+==========================================================================================
+ArmA_China | SEGREGATED_HAS_ERRATUM_OR_UPDATE (1 papers)
+==========================================================================================
+
+[PMC13032148] PMID=41893840 | DOI=10.1001/jamanetworkopen.2026.3688 | JAMA_Netw_Open (Elite_IF10_90) | yr=2026 | Freeman Hospital
+  REASON=2_broken_rows | rows=2 | status=HAS_ERRATUM_OR_UPDATE | errata=1
+  TITLE=Contemporary Adjuvant Chemotherapy for Intraductal Papillary Mucinous Neoplasms
+    [Table. / multivariate] var='37-200' raw={'OR_CI': '1.9 (0.9-1.6)', 'P': '.27'}
+       HDR=Variable(cs=1,rs=2) | Patients, No. (%) (N = 1321)(cs=1,rs=2) | Univariate(cs=2,rs=1) | Multivariate(cs=2,rs=1) | Multivariate most parsimonious(cs=2,rs=1) | HR
+       -> C3_effect_outside_ci: OR/HR=1.9 strictly outside 95% CI [0.9, 1.6]
+    [Table. / multivariate most parsimonious] var='TP' raw={'OR_CI': '1.5 (1.8-1.9)', 'P': '.001'}
+       HDR=Variable(cs=1,rs=2) | Patients, No. (%) (N = 1321)(cs=1,rs=2) | Univariate(cs=2,rs=1) | Multivariate(cs=2,rs=1) | Multivariate most parsimonious(cs=2,rs=1) | HR
+       -> C3_effect_outside_ci: OR/HR=1.5 strictly outside 95% CI [1.8, 1.9]
+
+==========================================================================================
+ArmB_USEU | SEGREGATED_HAS_ERRATUM_OR_UPDATE (2 papers)
+==========================================================================================
+
+[PMC8575307] PMID=34695123 | DOI=10.1371/journal.pmed.1003842 | PLOS_Med (Elite_IF10_90) | yr=2021 | Brody School of Medicine
+  REASON=2_broken_rows | rows=2 | status=HAS_ERRATUM_OR_UPDATE | errata=1
+  TITLE=Association of race and health insurance in treatment disparities of colon cancer: A retrospective analysis utilizing a national population database i
+    [Table 3 / surgical resection, stage i to iii (n = 353,998)] var='Medicare' raw={'OR': '0.42', 'CI': '0.51 to 0.57', 'P': '<0.001'}
+       HDR=Surgical resection, stage I to III (N = 353,998)(cs=4,rs=1) | Factor(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | p-Value(cs=1,rs=1)
+       -> C3_effect_outside_ci: OR/HR=0.42 strictly outside 95% CI [0.51, 0.57]
+    [Table 3 / surgical resection, stage i to iii (n = 353,998)] var='Other government' raw={'OR': '0.54', 'CI': '0.34 to 0.51', 'P': '<0.001'}
+       HDR=Surgical resection, stage I to III (N = 353,998)(cs=4,rs=1) | Factor(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | p-Value(cs=1,rs=1)
+       -> C3_effect_outside_ci: OR/HR=0.54 strictly outside 95% CI [0.34, 0.51]
+
+[PMC11501007] PMID=38183998 | DOI=10.1016/s2666-7568(23)00232-5 | Lancet_Spec_OA (Elite_IF10_90) | yr=2024 | Johns Hopkins University
+  REASON=Single-row isolated error (C4_ci_p_flip) | rows=1 | status=HAS_ERRATUM_OR_UPDATE | errata=1
+  TITLE=Association between hearing aid use and mortality in adults with hearing loss in the USA: a mortality follow-up study of a cross-sectional cohort
+    [Table 3: / multivariable models] var='Stroke' raw={'OR_CI': '1.37 (0.33-2.09)', 'P': '<0.0001'}
+       HDR=(cs=1,rs=1) | Unadjusted(cs=2,rs=1) | Multivariable models(cs=6,rs=1) | (cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | p value(cs=1,rs=1) | Model 1* HR(95% CI)(cs=1,rs=
+       -> C4_ci_p_flip: 95% CI [0.33, 2.09] widely spans 1.0 yet P=<0.0001

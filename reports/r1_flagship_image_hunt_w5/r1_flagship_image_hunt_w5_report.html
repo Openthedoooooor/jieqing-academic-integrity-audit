@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R1 Flagship Image Hunt — Wave-5 Report</title>
+<style>
+  :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #e2e8f0; --muted: #94a3b8; --l1: #ef4444; --l2: #f59e0b; --ok: #10b981; --accent: #38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 28px 20px 60px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 1.85rem; color: #f8fafc; }
+  h2 { margin: 30px 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0 26px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .stat .num { font-size: 1.65rem; font-weight: 700; }
+  .stat .lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .num.l1 { color: var(--l1); } .num.l2 { color: var(--l2); } .num.ok { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; margin: 12px 0 22px; font-size: 0.88rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #0b1220; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+  .b-l1 { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+  .b-l2 { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+  .b-ok { background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,.4); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+  .card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px; background: #000; }
+  code { background: #0b1220; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; color: #bae6fd; }
+  .note { background: rgba(56,189,248,.1); border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 6px; font-size: 0.9rem; margin: 14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>R1 Flagship Image Hunt — Wave-5 Report</h1>
+  <div class="sub">Audit Date: 2026-12-20 &middot; Server: R1 (<code><REMOTE_HOST>:<R1_PORT></code>) &middot; Zero-Overlap Verified (7,361 prior papers + 114,572 RW DOIs / 63,935 RW PMIDs excluded)</div>
+
+  <div class="grid">
+    <div class="stat"><div class="num">195</div><div class="lbl">New Papers Audited</div></div>
+    <div class="stat"><div class="num">1,465</div><div class="lbl">Figures Scanned</div></div>
+    <div class="stat"><div class="num l1">3</div><div class="lbl">New Verified L1</div></div>
+    <div class="stat"><div class="num l2">2</div><div class="lbl">New Verified L2</div></div>
+    <div class="stat"><div class="num ok">97.4%</div><div class="lbl">Clean (190/195)</div></div>
+    <div class="stat"><div class="num ok">0.0%</div><div class="lbl">False Positive Rate</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Zero-Overlap &amp; Master Ledger Note:</strong> Zero image-hit overlap with <code>live_unique_l1_papers_master.csv</code>.
+    <code>PMC11409972</code> (<code>PMID 39292786</code>, Subpool B) is already in the master ledger under <em>Source Data Excel</em> (<code>exact_block_copy</code>); its low-resolution WB alert (<code>W5_194</code>, 111&times;42 HTML) was rejected/held and NOT counted as an image hit.
+  </div>
+
+  <h2>1. Clean Denominators by Subpool &amp; Hub</h2>
+  <table>
+    <thead><tr><th>Subpool / Hub</th><th>Papers</th><th>Figures</th><th>New L1</th><th>New L2</th><th>Recalls</th><th>Clean (No New L1/L2)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Subpool A</strong> — PKU HSC (<code>Xian Wang*</code>) &amp; homonyms*</td><td>50</td><td>400</td><td>1</td><td>1</td><td>0</td><td>48/50 (96.0%)</td></tr>
+      <tr><td><strong>Subpool B</strong> — 8 C87–C105 Labs (10 papers each)</td><td>80</td><td>594</td><td>0</td><td>0</td><td>0</td><td>80/80 (100.0%)</td></tr>
+      <tr><td><strong>Subpool C</strong> — Half-Patched Erratum (<em>Nat Commun</em> 22, <em>Mol Cancer</em> 20, <em>Theranostics</em> 16, <em>STTT</em> 7)</td><td>65</td><td>471</td><td>2</td><td>1</td><td>3</td><td>62/65 (95.4%)</td></tr>
+      <tr><td><strong>TOTAL (Wave-5 New)</strong></td><td><strong>195</strong></td><td><strong>1,465</strong></td><td><strong>3</strong></td><td><strong>2</strong></td><td><strong>3</strong></td><td><strong>190/195 (97.4%)</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="sub">*Excludes 1 Subpool A anchor paper from new denominator. Total pairs checked: 3,255,147 (Subpool A 1,023,069 + Main B+C 2,232,078).</div>
+
+  <h2>2. Verified NEW L1 Findings (3 Unretracted &amp; Uncorrected)</h2>
+
+  <div class="card">
+    <h3><span class="badge b-l1">W5-L1-01</span> <code>PMC13264288</code> &middot; Redox Biology (2026)</h3>
+    <div class="meta">PMID <code>42251786</code> &middot; DOI <code>10.1016/j.redox.2026.104250</code> &middot; PKU HSC Physiology (Juan Feng*, Xian Wang*; NSFC 82070462 — same PI pair as W4 STTT PMC10008839) &middot; 0 Retractions / 0 Errata</div>
+    <p><strong>Fig. 4G <code>Fenofibrate 0 &mu;M</code> vs <code>Fenofibrate 5 &mu;M</code>:</strong> Lossless PDF verified exact <strong>transpose (90&deg; rot + flip)</strong> duplication of the same fluorescent platelet field (<code>inl=164/172 = 95.3%</code>, <code>err=0.48 px</code>, <code>Green-NCC=0.9573</code>, <code>overlap=91.2%</code>), paired with quantitative plot claiming a distinct shift in platelet area.</p>
+    <img src="evidence/L1_01_PMC13264288_RedoxBiol2026_JuanFeng_XianWang_Fig4G_0uM_vs_5uM_AntiTranspose.jpg" alt="W5-L1-01 PMC13264288 Fig 4G">
+  </div>
+
+  <div class="card">
+    <h3><span class="badge b-l1">W5-L1-02</span> <code>PMC10564720</code> &middot; Signal Transduction and Targeted Therapy (2023) &middot; Half-Patched Erratum</h3>
+    <div class="meta">PMID <code>37816708</code> &middot; DOI <code>10.1038/s41392-023-01634-x</code> &middot; Capital Medical University (Ke Huang*, Zhihua Chen*, Chen Wang*) &middot; Erratum <code>PMC10682371</code> (Nov 2023) fixed Fig. 5f &amp; Fig. 7e frame ONLY</div>
+    <p><strong>Fig. 1b <code>Control</code> (VB) vs Fig. 5a <code>Anti-IL5</code> (VB):</strong> Exact same lung alveolar histological field reused across PBS healthy control and PPE + anti-IL-5 treated mice (<code>inl=198/200 = 99.0%</code>, <code>HP-NCC=0.932</code>, <code>OV-NCC=0.988</code>). Completely missed by the Nov 2023 erratum.</p>
+    <img src="evidence/L1_02_PMC10564720_STTT2023_HalfPatched_Fig1bControl_vs_Fig5aAntiIL5.jpg" alt="W5-L1-02 PMC10564720 Fig 1b vs Fig 5a">
+  </div>
+
+  <div class="card">
+    <h3><span class="badge b-l1">W5-L1-03</span> <code>PMC6531301</code> &middot; Theranostics (2019) &middot; Half-Patched Erratum</h3>
+    <div class="meta">PMID <code>31149039</code> &middot; DOI <code>10.7150/thno.30726</code> &middot; Shanghai Tongji Hospital (Dong Li*, Zujun Sun*) &middot; Erratum <code>PMC10334840</code> (2023) disclosed &amp; fixed Ki-67 row ONLY</div>
+    <p><strong>Fig. 6A <code>PCNA</code> row: <code>XAV939</code> vs <code>5 &mu;g LL-37 + XAV939</code>:</strong> Right above the disclosed Ki-67 row, two distinct treatment groups in the PCNA row share an exact overlapping IHC region (<code>inl=46/47 = 97.9%</code>, <code>HP-NCC=0.925</code>, <code>OV-NCC=0.956</code>). Not disclosed in the erratum text.</p>
+    <img src="evidence/L1_03_PMC6531301_Theranostics2019_HalfPatched_Fig6A_PCNA_XAV939_vs_LL37_XAV939.jpg" alt="W5-L1-03 PMC6531301 Fig 6A PCNA">
+  </div>
+
+  <h2>3. Verified NEW L2 Findings (2 Conservative Same-Condition Overlaps)</h2>
+
+  <div class="card">
+    <h3><span class="badge b-l2">W5-L2-01</span> <code>PMC10847917</code> &middot; Heliyon (2024)</h3>
+    <div class="meta">PMID <code>38327434</code> &middot; DOI <code>10.1016/j.heliyon.2024.e25458</code> &middot; Guizhou Medical University (Liming Gui*; co-author Xian Wang = <strong>HOMONYM, NOT PKU HSC</strong>) &middot; 0 Retractions / 0 Errata</div>
+    <p><strong>Fig. 2C <code>Control</code> vs Fig. 6H <code>Control</code>:</strong> Undisclosed shifted/zoomed (1.09&times;) overlap of the same Oil Red O slide across the same nominal condition (<code>inl=477/487 = 97.9%</code>, <code>overlap=26.6%</code>, <code>RGB-NCC=0.9822</code>).</p>
+    <img src="evidence/L2_01_PMC10847917_Heliyon2024_GuizhouHomonym_Fig2C_vs_Fig6H_Control_ORO_Overlap.jpg" alt="W5-L2-01 PMC10847917 ORO overlap">
+  </div>
+
+  <div class="card">
+    <h3><span class="badge b-l2">W5-L2-02</span> <code>PMC7738876</code> &middot; Theranostics (2021) &middot; Half-Patched Erratum</h3>
+    <div class="meta">PMID <code>33391521</code> &middot; DOI <code>10.7150/thno.44364</code> &middot; Sun Yat-sen University (Li-Jun Zhou*) &middot; Erratum <code>PMC10750265</code> (2023) fixed Fig. 7E GFAP ONLY</div>
+    <p><strong>Fig. 2C <code>Sh</code> (magenta PECAM-1) vs Fig. 6I <code>Sh</code> (green PECAM-1):</strong> Undisclosed cross-figure reuse of the exact same Sham (<code>Sh</code>) hippocampal endothelial field, recolored and cropped (<code>inl=35/37 = 94.6%</code>, <code>det=1.936</code>, <code>OV-NCC=0.8927</code>). Same nominal condition &rarr; conservative L2.</p>
+    <img src="evidence/L2_02_PMC7738876_Theranostics2021_HalfPatched_Fig2C_vs_Fig6I_Sh_PECAM1.jpg" alt="W5-L2-02 PMC7738876 PECAM1 overlap">
+  </div>
+
+  <h2>4. Segregated Recalls &amp; Cleanly Rejected CV Alerts</h2>
+  <table>
+    <thead><tr><th>PMCID</th><th>Alert</th><th>Classification</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td><code>PMC8638185</code></td><td><code>W5_123/127</code></td><td><span class="badge b-ok">ground_truth_recall</span></td><td>Fig. 6B DAPI+merge fixed by Erratum <code>PMC12924337</code> (Feb 2026).</td></tr>
+      <tr><td><code>PMC6531301</code></td><td><code>W5_160</code></td><td><span class="badge b-ok">ground_truth_recall</span></td><td>Fig. 6A Ki-67 row fixed by Erratum <code>PMC10334840</code> (2023). Separate PCNA row is <code>W5-L1-03</code>.</td></tr>
+      <tr><td><code>PMC9434883</code></td><td><code>W5_063</code></td><td><span class="badge b-ok">erratum_patched_partial_recall</span></td><td>Fig. 4J C4-2 sh-nc Invasion vs Fig. 5M Migration; erratum <code>PMC10591373</code> replaced Fig. 4J C4-2 images.</td></tr>
+      <tr><td><code>PMC7265647</code></td><td><code>W5_094</code></td><td>Rejected (Benign FP)</td><td>FlowJo quadrant overlay artifact (5.23%/92.56% vs 6.20%/91.50%).</td></tr>
+      <tr><td><code>PMC11409972</code></td><td><code>W5_194</code></td><td>Held / Rejected (Res)</td><td>111&times;42 HTML WB strip insufficient for image cloning claim; already master L1 via Excel.</td></tr>
+      <tr><td><code>PMC8568048</code></td><td><code>W5_234</code></td><td>Rejected (Benign FP)</td><td>Gapdh loading control text-header match with visibly shifted lane heights.</td></tr>
+      <tr><td><code>PMC12678686</code></td><td><code>W5_075</code></td><td>Rejected (Benign FP)</td><td>Captionless <code>JIPB-67-3167-g006.jpg</code> duplicate export of Fig. 3.</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

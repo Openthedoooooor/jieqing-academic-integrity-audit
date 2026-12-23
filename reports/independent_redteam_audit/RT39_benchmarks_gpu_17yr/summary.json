@@ -1,0 +1,63 @@
+{
+  "agent_id": "RT39_benchmarks_gpu_17yr",
+  "audit_date": "2026-12-21",
+  "benchmark_totals": {
+    "benchmark_manifest_v1_papers": 16,
+    "real_benchmark_case1_excel": {"fraud_papers": 1, "fraud_workbooks": 21, "clean_papers": 1, "clean_workbooks": 4, "blind_holdout": false},
+    "real_benchmark_case2_image": {"retracted_papers": 5, "clean_papers": 5, "phase3_combined_retracted_recall_pct": 80.0, "retracted_caught": 8, "retracted_tested": 10},
+    "real_benchmark_case3_seq_reagent": {"retracted_papers": 4, "clean_papers": 3, "in_sample_tuned": true, "blind_holdout": false},
+    "real_benchmark_case4_vector_pdf": {"real_vector_fraud_papers": 1, "clean_papers": 2, "pre_tune_fpr_pct": 100.0, "in_sample_post_tune_fpr_pct": 0.0, "blind_holdout": false}
+  },
+  "live_detector_raw_precision": {
+    "seq_reagent_wave2": {"raw_l1_seqs": 430, "verified": 26, "precision_pct": 6.05, "raw_fp_rate_pct": 93.95},
+    "seq_reagent_wave3": {"raw_l1_seqs": 1690, "verified": 50, "precision_pct": 2.96, "raw_fp_rate_pct": 97.04},
+    "seq_reagent_wave4": {"raw_l1_seqs": 2404, "verified": 41, "precision_pct": 1.71, "raw_fp_rate_pct": 98.29},
+    "gpu_w2_to_w6_combined": {
+      "papers_audited": 728,
+      "raw_l1_candidates": 2228,
+      "verified_new_l1": 14,
+      "precision_pct": 0.63,
+      "raw_fp_rate_pct": 99.37
+    }
+  },
+  "gpu_master_reconciliation": {
+    "w2_to_w6_verified_hits": 14,
+    "matched_in_master_csv": 14,
+    "dropped_from_master": 0,
+    "in_exclusions_json": 0,
+    "cross_wave_pmcid_overlaps_w4_w6": 0
+  },
+  "jieqing_17yr_audit": {
+    "papers_scanned": 1184,
+    "papers_with_sequences": 512,
+    "iclac_t1_papers": 36,
+    "iclac_t1_instances": 58,
+    "l1_hard_papers": 47,
+    "l1_hard_rate_seq_pct": 9.18,
+    "pre_2020_iclac_pct": 8.14,
+    "post_2020_iclac_pct": 1.62,
+    "pre_2020_l1_hard_pct": 8.88,
+    "post_2020_l1_hard_pct": 9.33,
+    "arithmetic_all_8_columns_exact_match": true,
+    "cross_wave_l1_duplicates_w1_w6": 0,
+    "cross_wave_iclac_duplicates_w1_w6": 0,
+    "confirmed_non_mainland_leaks": 0,
+    "min_annual_n": 2,
+    "max_annual_n": 315
+  },
+  "verdict_counts": {
+    "IN_SAMPLE_OVERFIT_OR_TINY_BENCHMARK": 4,
+    "VERY_LOW_RAW_DETECTOR_PRECISION": 1,
+    "RECALL_BELOW_100_PCT": 1,
+    "CONFIRMED_EXACT_RECONCILIATION": 3,
+    "QUALIFIED_HETEROGENEOUS_SAMPLING": 1,
+    "SYNTHETIC_UNIT_TESTS": 1
+  },
+  "top_critical_findings": [
+    "ALL '0.0% FPR' benchmark claims (Excel Case 1, Vector PDF Case 4, seq_reagent Case 3) were tuned IN-SAMPLE on N=1 to N=3 clean controls with ZERO held-out blind test sets.",
+    "Pre-tuning Case 4 PDF vector FPR was 100.0% (2/2 clean Nat Comm PDFs produced 64 and 147 FPs); Phase 3 image retracted recall was 80.0% (8/10), NOT 100%.",
+    "In LIVE screening, raw automated detector precision is 0.63% for GPU image waves (14/2,228 raw L1 candidates) and 1.71%-6.05% for seq_reagent v1.1 (W2-W4). The project's low final FP rate is achieved by DOWNSTREAM MANUAL/LLM TRIAGE, NOT by the raw detectors.",
+    "GPU Waves 2-6 reconciliation is clean: 14/14 verified new L1 hits exist in live_unique_l1_papers_master.csv with 0 dropped, 0 excluded, and 0 cross-wave PMCID overlaps across W4-W6.",
+    "Jieqing 17-year BLAST/ICLAC timeseries v2 has exact arithmetic across all 8 columns (1,184 scanned / 512 seq / 47 L1 hard / 36 ICLAC), 0 cross-wave duplicates in waves 1-6, and 0 confirmed non-Mainland leaks — but annual sample sizes vary 157x (2010 N=2 vs 2026 N=315)."
+  ]
+}

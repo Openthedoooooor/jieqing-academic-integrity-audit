@@ -1,0 +1,38 @@
+{
+  "agent_id": "RT-05",
+  "shard": "unflagged_excel_shard_5.json",
+  "total_papers": 90,
+  "raw_artifacts_verified": 90,
+  "raw_artifact_coverage_pct": 100.0,
+  "mainland_china_verified": 90,
+  "non_mainland_leaks": 0,
+  "already_retracted": 0,
+  "live_author_corrections_found": 4,
+  "corrections_fixing_flagged_data": 0,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 87,
+    "DEMOTE_TO_L2": 1,
+    "QUALIFIED_L1_ALT_POSSIBLE": 2
+  },
+  "confirmed_priority_l1_rate_pct": 96.67,
+  "false_positive_rate_pct": 0.0,
+  "demoted_to_l2_count": 1,
+  "taxonomy_metadata_defect_notes": {
+    "formula_comment_leak_has_zero_comments_xml": [
+      "10.1038/s41467-024-55445-x",
+      "10.1038/s41467-025-55973-0",
+      "10.1038/s41467-025-60529-3"
+    ],
+    "r2_cache_filename_collision": "10.1038/s41467-024-54488-4 matched 41467_2024_54513_MOESM5_ESM.xlsx inside shared cache dir.",
+    "zip_archive_needed_beyond_30_files": "10.1038/s41467-025-56703-2 (Figure 7c.xlsx was in 63-file MOESM6 zip)."
+  },
+  "top_smoking_guns": [
+    "10.1038/s41467-025-62433-2: Exact NumPy RandomState(42) match (r=1.00000000) across 151/151 cells in figure 8 H3:H86 & I3:I69.",
+    "10.1038/s41467-024-55445-x: Live Excel extrapolation formulas =ROUND(AI3-(AH3-AI3)*0.9,4) & =ROUND(AJ3-(AH3-AI3)*0.3,4) in sheet57.xml (total <f>=2,784).",
+    "10.1038/s41467-025-62077-2: 361/361 bit-identical XPS spectra (Fig2D!B3:B363 == H3:H363); Author Correction explicitly leaves Source Data unchanged.",
+    "10.1038/s41467-025-56615-1: 9/9 six-decimal mantissas 100% preserved across Fig 2i D56:F58 vs D59:F61 with only integer parts edited (+7 to +12).",
+    "10.1038/s41467-025-56703-2: Figure 7c.xlsx exact -100.0 (R3:R8) and -300.0 (R9:R11) integer subtractions preserving all decimal digits.",
+    "10.1038/s41467-025-62248-1: 13/1,559 exact 5-dp floats end in '9283' (83x enrichment, exact binomial p=4.25e-21).",
+    "10.1038/s41467-024-53528-3: Author Correction (10.1038/s41467-024-55702-z) fixes Fig. 2H image only, claims Source Data accurate — misses Fig. 3K & Fig. S7B clones."
+  ]
+}

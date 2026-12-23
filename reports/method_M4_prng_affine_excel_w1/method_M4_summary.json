@@ -1,0 +1,66 @@
+{
+  "wave": "M4",
+  "title": "Method Wave M4: Seeded PRNG/Affine + Fractional-Tail Null-Scored + Any-Position Midpoint Excel Sweep",
+  "date_utc": "2026-12-20",
+  "compute_host": "R2 (auditor@remote-host, 8 threads cap)",
+  "exclusion_set": {
+    "source": "live_unique_l1_papers_master.csv + 292 local report CSVs",
+    "dois_excluded": 30457,
+    "pmids_excluded": 30456,
+    "pmcids_excluded": 12152,
+    "doi_overlap": 0,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "denominators": {
+    "manifest_harvested": 219,
+    "paper_dirs_scanned": 215,
+    "manifest_scanned_exact": 191,
+    "extra_scanned_dirs": 24,
+    "workbooks_scanned": 648,
+    "formulas_total": 49540,
+    "workbooks_with_hidden_sheets": 1,
+    "workbooks_with_comments": 3,
+    "workbooks_openpyxl_creator": 26,
+    "workbooks_openai_creator": 0,
+    "year_breakdown_manifest_scanned": {
+      "2026": 187,
+      "2025": 4
+    }
+  },
+  "raw_detector_alerts_v2": {
+    "fractional_tail_null_scored": 800,
+    "double_upload_diff": 10,
+    "block_clone": 351,
+    "keyboard_walk_adj": 74,
+    "constant_offset": 6,
+    "seeded_stream_affine": 239,
+    "any_position_midpoint_and_sd_mean": 196,
+    "live_formula_fab": 40,
+    "xml_comments": 12
+  },
+  "verified_hits": {
+    "L1_total": 3,
+    "L2_total": 1,
+    "L1_by_detector": {
+      "fractional_tail_null_scored": 1,
+      "constant_offset": 1,
+      "seeded_stream_affine": 1
+    },
+    "L2_by_detector": {
+      "live_formula_fab": 1
+    },
+    "false_positive_rate_verified": 0.0,
+    "clean_papers": 211,
+    "clean_pct": 98.14
+  },
+  "zero_fp_rejections_documented": [
+    {"pmcid": "PMC13068348", "journal": "PLOS Biology 2026", "detector": "fractional_tail_null_scored", "reason": "Live =LOG10(Y2) standard-curve formula shift (-4.0)"},
+    {"pmcid": "PMC13881824", "journal": "Nature Communications 2026", "detector": "seeded_stream_affine", "reason": "Evenly spaced AFM histogram bin x-axis (not y-value data)"},
+    {"pmcid": "PMC13482399", "journal": "Cell Discovery 2026", "detector": "seeded_stream_affine", "reason": "Proteome Discoverer 2-channel scaled abundance (sum=200)"},
+    {"pmcid": "PMC13855918", "journal": "Nature Communications 2026", "detector": "fractional_tail_null_scored", "reason": "Proteome Discoverer TMT/LFQ scaled abundance (sum~200)"},
+    {"pmcid": "PMC13870284", "journal": "Nature Communications 2026", "detector": "fractional_tail_null_scored", "reason": "PXRD counts/24s integration quantization (.3334/.1666) + plot offset"},
+    {"pmcid": "PMC13879144", "journal": "Molecular Cancer 2026", "detector": "any_position_midpoint_and_sd_mean", "reason": "Shared beta-actin housekeeping Cq across 5 target genes in same cDNA"},
+    {"pmcid": "PMC13170872", "journal": "PLOS Biology 2026", "detector": "any_position_midpoint_and_sd_mean", "reason": "1-dp thermocouple quantization (only 3/11 rows)"}
+  ]
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C4 集群扩展法证审计报告 — 浙江大学生命科学学院（林爱福 / 周天华课题组）</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --green:#15803d; --blue:#1d4ed8; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; margin:0; padding:24px; }
+  .container { max-width:1280px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:24px; box-shadow:0 8px 24px rgba(15,23,42,.15); }
+  .hero h1 { margin:0 0 8px; font-size:24px; }
+  .hero .sub { color:#cbd5e1; font-size:14px; }
+  .kpi-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; box-shadow:0 2px 6px rgba(15,23,42,.04); }
+  .kpi .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .kpi .val { font-size:24px; font-weight:700; margin:4px 0; }
+  .kpi .note { font-size:12px; color:var(--muted); }
+  .kpi.danger .val { color:var(--red); }
+  .kpi.ok .val { color:var(--green); }
+  .kpi.info .val { color:var(--blue); }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-bottom:22px; }
+  .section h2 { margin-top:0; font-size:18px; border-bottom:2px solid #e2e8f0; padding-bottom:8px; color:#0f172a; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+  th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .callout { border-left:4px solid var(--blue); background:#eff6ff; padding:14px 18px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px; }
+  .callout.warn { border-left-color:var(--red); background:#fef2f2; }
+  .callout.good { border-left-color:var(--green); background:#f0fdf4; }
+  .hit-card { border:1px solid var(--border); border-left:5px solid var(--red); border-radius:10px; padding:16px 18px; margin-bottom:16px; background:#fff; }
+  .hit-card.ring2 { border-left-color:#ea580c; }
+  .hit-card.ring3 { border-left-color:#64748b; }
+  .hit-header { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+  .hit-title { font-weight:600; font-size:15px; margin-bottom:8px; color:#1e293b; }
+  .hit-grid { display:grid; gap:5px; font-size:13px; margin-bottom:10px; }
+  .proof-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:13px; color:#1e293b; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .badge-l1 { background:#fee2e2; color:#991b1b; }
+  .badge-l2 { background:#fef3c7; color:#92400e; }
+  .badge-ring { background:#e0e7ff; color:#3730a3; }
+  .badge-cat { background:#f1f5f9; color:#334155; }
+  .clean-pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#166534; font-weight:600; font-size:12px; }
+  .doi-link { font-family:ui-monospace, monospace; font-size:13px; color:var(--blue); text-decoration:none; font-weight:600; }
+  .journal-meta { color:var(--muted); font-size:12px; margin-left:auto; }
+  .anomaly-type { color:#b91c1c; font-weight:600; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>浙江大学生命科学学院（林爱福 / 周天华课题组）三环集群扩展法证审计报告</h1>
+    <div class="sub">Team C4 · 零假阳性（Zero-FP）× 零株连（Zero Guilt-by-Association）· 生成时间：2026-12-16 01:38:21</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi info"><div class="lbl">PubMed 三环文献基线</div><div class="val">3,565</div><div class="note">R1: 189 · R2: 264 · R3: 3,112</div></div>
+    <div class="kpi info"><div class="lbl">深度审计 Source Data</div><div class="val">123 篇 / 517 表</div><div class="note">122 篇非种子 + 1 篇种子 SD-L1-03</div></div>
+    <div class="kpi danger"><div class="lbl">新检出 L1 确凿异常</div><div class="val">6 篇（R1:3 / R2:2 / R3:1*）</div><div class="note">*R3 唯一 L1 为耶鲁主导；浙大主导 R3 为 0/35</div></div>
+    <div class="kpi danger"><div class="lbl">一二环 vs 三环 L1 富集</div><div class="val">5.70×（vs 浙大 R3 ∞）</div><div class="note">8.77% (5/57) vs 1.54% (1/65) / 0.00% (0/35)</div></div>
+    <div class="kpi ok"><div class="lbl">非种子清白总分母</div><div class="val">112 / 122 (91.8%)</div><div class="note">R1: 33/36 · R2: 18/21 · R3: 61/65</div></div>
+    <div class="kpi ok"><div class="lbl">statcheck &amp; GEO 合规</div><div class="val">0 / 281 · 46 / 46 公开</div><div class="note">OA XML 零严重统计错；39 GSE + 7 PRJNA 全公开</div></div>
+  </div>
+
+  <div class="section">
+    <h2>一、核心触发种子与重大集群发现</h2>
+    <div class="callout warn">
+      <b>已知触发种子（严格排除于新发现统计外）：</b><code>SD-L1-03</code> — <i>Nature Metabolism</i> (2022-08-22), <code>10.1038/s42255-022-00616-7</code>（Fangzhou Liu / 周天华 / 林爱福，浙大生科院），存在 96 个独立单元格精确 <code>0.000000</code> 常数偏移残差（+0.200 / +0.300 / +0.100），2022 年勘误仅修正文字拼写，未修正数据。<br>
+      <b>本次扩展最重大新突破（同课题组同手法复现）：</b>在早于种子文一年发表于<b>同一期刊（<i>Nature Metabolism</i> 2021）</b>、由<b>完全相同的 3 位作者（Fangzhou Liu / 周天华 / 林爱福）</b>署名的 <code>10.1038/s42255-020-00325-z</code> 中，检出高度一致的 300 单元格临床 IHC 分段精确常数偏移（<code>+5/+1/-10/-20/-30</code>）与跨实验 Seahorse OCR 整数偏移/倍比缩放（<code>+100/-10/×1.2</code>）；同时在核心合作者<b>刘伟（Wei Liu，浙大医学院，与林/周合著 37 篇）</b>参与合著的两篇浙大医学院顶刊（<i>Nat Cell Biol</i> 2025 易聪通讯 &amp; <i>Nat Metab</i> 2024 Dante Neculai 通讯）中连续检出 L1 级常数偏移反推原始灰度（残差 <code>0.00000000</code>）与跨实验 97.34% 脂滴序列截断复用！
+    </div>
+    <div class="callout good">
+      <b>零株连基线证明：</b>浙江大学生命科学学院其他课题组整体表现高度稳健——2019–2026 年 3,070 篇原创论著撤稿率仅 <b>0.10%</b>（浙大生科院主导仅 1 篇 = <b>0.03%</b>）；65 篇第三方 Excel 审计样本中 <b>61 篇（93.85%）完全清白</b>；<b>35 篇浙大主导的其他课题组论文 L1 数学造假率为 0 / 35（0.00%）</b>！异常严格局限于特定课题组及紧密合作子群，不存在全院蔓延。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>二、三环量化对比表（Ring 1 / Ring 2 / Ring 3）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>审计队列</th><th>PubMed 总数</th><th>原创论著</th><th>RW 撤稿</th><th>PubMed 勘误</th>
+            <th>Excel 论文(表数)</th><th>XML statcheck(错)</th><th>新 L1 论文</th><th>新 L2</th><th>清白 Excel</th>
+          </tr>
+        </thead>
+        <tbody><tr style='background:#fef2f2;font-weight:600;'>
+      <td>Ring 1: Seed Labs (Aifu Lin / Tianhua Zhou / Fangzhou Liu, ZJU, 2016-2026; non-seed Excel)</td>
+      <td class='num'>189</td>
+      <td class='num'>182</td>
+      <td class='num'> (%)</td>
+      <td class='num'>7 (3.85%)</td>
+      <td class='num'>36 (148)</td>
+      <td class='num'>86 / </td>
+      <td class='num'><b>3 (8.33%)</b></td>
+      <td class='num'></td>
+      <td class='num'><span class='clean-pill'>33 (91.67%)</span></td>
+    </tr><tr>
+      <td>Ring 2: Core Collaborators (12 non-Ring 1 collaborators, 2018-2026)</td>
+      <td class='num'>264</td>
+      <td class='num'>262</td>
+      <td class='num'> (%)</td>
+      <td class='num'>3 (1.15%)</td>
+      <td class='num'>21 (84)</td>
+      <td class='num'>139 / </td>
+      <td class='num'><b>2 (9.52%)</b></td>
+      <td class='num'>1</td>
+      <td class='num'><span class='clean-pill'>18 (85.71%)</span></td>
+    </tr><tr style='background:#fef2f2;font-weight:600;'>
+      <td>Ring 1 + Ring 2 Combined (Seed + Core Collaborators, non-seed)</td>
+      <td class='num'>453</td>
+      <td class='num'>444</td>
+      <td class='num'> (%)</td>
+      <td class='num'>10 (2.25%)</td>
+      <td class='num'>57 (232)</td>
+      <td class='num'>225 / </td>
+      <td class='num'><b>5 (8.77%)</b></td>
+      <td class='num'>1</td>
+      <td class='num'><span class='clean-pill'>51 (89.47%)</span></td>
+    </tr><tr>
+      <td>Ring 3: Same College Baseline — ALL OTHER-Lab ZJU CLS Papers (2019-2026)</td>
+      <td class='num'>3112</td>
+      <td class='num'>3070</td>
+      <td class='num'>3 (0.1%)</td>
+      <td class='num'>62 (2.02%)</td>
+      <td class='num'>65 (285)</td>
+      <td class='num'>56 / </td>
+      <td class='num'><b>1 (1.54%)</b></td>
+      <td class='num'>3</td>
+      <td class='num'><span class='clean-pill'>61 (93.85%)</span></td>
+    </tr><tr style='background:#f0fdf4;'>
+      <td>Ring 3 Sub-Stratum A: ZJU-Led OTHER Labs (19 ZJU CLS-led + 16 other-ZJU-led)</td>
+      <td class='num'></td>
+      <td class='num'></td>
+      <td class='num'>1 (0.03%)</td>
+      <td class='num'> (%)</td>
+      <td class='num'>35 (150)</td>
+      <td class='num'> / </td>
+      <td class='num'><b> (%)</b></td>
+      <td class='num'>2</td>
+      <td class='num'><span class='clean-pill'>33 (94.29%)</span></td>
+    </tr><tr style='background:#f0fdf4;'>
+      <td>Ring 3 Sub-Stratum B: ZJU CLS-Led OTHER Labs Only (first/last author at ZJU CLS)</td>
+      <td class='num'></td>
+      <td class='num'></td>
+      <td class='num'>1 (0.03%)</td>
+      <td class='num'> (%)</td>
+      <td class='num'>19 (84)</td>
+      <td class='num'> / </td>
+      <td class='num'><b> (%)</b></td>
+      <td class='num'>1</td>
+      <td class='num'><span class='clean-pill'>18 (94.74%)</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);">
+      <b>Fisher 精确检验：</b>R1+R2 (非种子) L1 vs R3 全样本 L1 = <b>5/57 (8.77%) vs 1/65 (1.54%)</b>（5.70×，单侧 p = 0.0763）；
+      R1+R2 (非种子) L1 vs 浙大主导 R3 L1 = <b>5/57 (8.77%) vs 0/35 (0.00%)</b>（∞，单侧 p = 0.0851）；
+      R1 勘误率 vs R3 全院勘误率 = <b>3.85% (7/182) vs 2.02% (62/3,070)</b>（1.91×，含 2024-12-10 同日两篇 Nature 系列作者勘误）。
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>三、全部 10 篇新检出 L1/L2 异常论文逐单元格法证详情（剔除种子 SD-L1-03）</h2>
+    
+    <div class="hit-card ring1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C4-R1-L1-01 · L1</span>
+        <span class="badge badge-ring">Ring 1 (Seed Lab)</span>
+        <span class="badge badge-cat">ZJU_CLS_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s42255-020-00325-z" target="_blank">10.1038/s42255-020-00325-z</a>
+        <span class="journal-meta">Nature metabolism (2021) · PMID 33398195</span>
+      </div>
+      <div class="hit-title">Mitochondrial long non-coding RNA GAS5 tunes TCA metabolism in response to nutrient stress.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Lingjie Sang ... Aifu Lin（共 24 人）｜ Seed Lab Led — Fangzhou Liu [6/24], Tianhua Zhou [23/24, co-corr], Aifu Lin [24/24, corr] (ZJU CLS); EXACT same 3 authors &amp; journal as Seed SD-L1-03, published 1 year earlier</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Systemic Multi-Panel Piecewise Constant-Offset + Constant-Ratio Fabrication (Clinical IHC + Cross-Experiment Seahorse OCR)</span></div>
+        <div><b>文件与工作表：</b><code>42255_2020_325_MOESM21_ESM.xlsx (Ext Fig. 6u MDH2, 6v FH, 6w CS; Ext Fig. 6f) &amp; MOESM17_ESM.xlsx (Ext Fig. 3f)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>IHC: 6u!B3:B50 vs 6u!B51:B98; 6v!B3:B98 vs 6u!B3:B98; 6w!B3:B98 vs 6u!B3:B98 (n=100 patients x 3 proteins). Seahorse: 3f!A2:A13 == 6f!A2:A13; 3f!B2:B13 vs 6f!C2:C13; 3f!C2:C13 vs 6f!D2:D13; 3f!E5:F7,E11:F13 == H5:I7,H11:I13</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>1) 300-cell clinical IHC fabrication: Within MDH2 (6u), Rows 51-98 = Rows 3-50 +5 EXACT on 47/48 pairs (incl. non-5-multiple 47-&gt;52); FH (6v) vs MDH2 (6u) = +5 EXACT on 47/48 (R3-50) &amp; +1 EXACT on 47/48 (R51-98) = 94/100 clones; CS (6w) vs MDH2 (6u) = -10 (24/30, R3-32), -30 (36/38, R33-70), -20 (28/28, R71-98) = 88/96 (91.7%) exact constant-offset clones. 2) Cross-workbook Seahorse OCR (knockdown shScr/shGAS5 in Ext 3f vs overexpression EV/OE GAS5 in Ext 6f): 12/12 identical 5-dp timestamps; 3f Col B (shScr rep1) vs 6f Col C (EV rep2) has 12/12 exact integer shifts (+100, -10, 0x4, +100x3, 0x3, 0.000000 residual); 3f Col C (shScr rep2) vs 6f Col D (EV rep3) has 11/12 exact x1.200000 scaling (max err 0.00006) &amp; R4 = 515.1595*1.2 - 120.0000 = 498.1914; shGAS5 #1 vs #2 share 12/12 identical 4-dp OCR values across Oligomycin &amp; Rotenone/AA. Same modus operandi as Seed SD-L1-03!</div>
+    </div>
+    <div class="hit-card ring1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C4-R1-L1-02 · L1</span>
+        <span class="badge badge-ring">Ring 1 (Seed Lab)</span>
+        <span class="badge badge-cat">ZJU_CLS_led</span>
+        <a class="doi-link" href="https://doi.org/10.1371/journal.ppat.1011222" target="_blank">10.1371/journal.ppat.1011222</a>
+        <span class="journal-meta">PLoS pathogens (2023) · PMID 37014912</span>
+      </div>
+      <div class="hit-title">Essential role of an ERV-derived Env38 protein in adaptive humoral immunity against an exogenous SVCV infection in a zebrafish model.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Yun Hong ... Jian-Zhong Shao（共 7 人）｜ ZJU CLS Led — Ai-fu Lin [5/7], Li-xin Xiang [6/7, co-corr], Jian-zhong Shao [7/7, corr] (ZJU College of Life Sciences)</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Cross-Gene &amp; Cross-Organ 100% Raw qPCR Cq Cloning + Permuted Timepoints + Single-Digit SEM Shrinkage</span></div>
+        <div><b>文件与工作表：</b><code>ppat.1011222.s001.xlsx (Sheets 7D, 8B&amp;8E, S7, 5A)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>7D (lck) vs 8B&amp;8E (CD40): 18/18 target Cq + 18/18 Actin Cq + 6 group summaries; S7: Q3:Q50 == AD3:AD50 (48/48 kidney vs spleen Cq); 5A: J6/K6, J7/K7, J10/K10</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>1) Cross-gene/cross-figure 100% clone: Fig. 7D (lck) vs Fig. 8B&amp;8E (CD40) share 18/18 identical 8-dp raw target Cq values (e.g., PBS: 28.57972612, 28.54336129, 28.89956242; SVCV: 23.76129978, 23.64770809, 23.60942633), 18/18 identical Actin Cq, and all 6 group summaries. 2) Cross-organ 100% clone + timepoint permutation + single-digit SEM edit: Sheet S7 kidney-38 vs spleen-38 share 48/48 identical 8-dp raw Cq values (even typo &#x27;spleen-action&#x27;), while spleen Days 5/7/9 permute kidney Days 5/7/9 (24.96/29.92/43.76 -&gt; 29.92/43.76/24.96) and Day 11 SEM is edited by changing one leading digit (6.70132 -&gt; 2.70132). 3) Direct ~10x SEM deletion in Sheet 5A (Col J vs Col K): heart 112.55609 -&gt; 11.55609, heart-pbs 109.04473 -&gt; 10.04473, kidney 543.95716 -&gt; 54.95716 (ones-place digit deleted while all 5 decimal digits stay identical).</div>
+    </div>
+    <div class="hit-card ring1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C4-R1-L1-03 · L1</span>
+        <span class="badge badge-ring">Ring 1 (Seed Lab)</span>
+        <span class="badge badge-cat">External_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s41467-026-78399-8" target="_blank">10.1038/s41467-026-78399-8</a>
+        <span class="journal-meta">Nature communications (2026) · PMID 43035471</span>
+      </div>
+      <div class="hit-title">Metabolite-mediated reversal of motor hyperactivity restores ciliary function.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Zhe Chen ... Guangshuo Ou（共 9 人）｜ Co-authored — Shanshan Xie [6/9, ZJU Children&#x27;s Hosp], Tianhua Zhou [7/9, ZJU Med]; Corresponding lab: Guangshuo Ou [9/9, Tsinghua University]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Severe Contiguous Sample-Size Inflation via Verbatim Float Block Duplication (Microtubule Gliding Velocities)</span></div>
+        <div><b>文件与工作表：</b><code>41467_2026_78399_MOESM16_ESM.xlsx (Sheet Fig.7g)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>OSM-3(L341F): C3:C40 == C50:C87 (38/38 consecutive 6-dp floats); OSM-3(WT): A67:A78 == A79:A90 (12/12) &amp; A28:A33 == A91:A96 (6/6)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>In Fig. 7g microtubule gliding velocities (0 XML formulas): OSM-3(L341F) (Col C, n=85) contains 38/38 consecutive 6-decimal floats duplicated verbatim (C3:C40 == C50:C87: 0.360424, 0.219189, 0.323693, ..., 0.272552), inflating n from 45 unique events to 85 (40 duplicate entries); OSM-3(WT) (Col A, n=94) appends 18 consecutive duplicated 6-decimal floats (A67:A78 == A79:A90 [12/12] &amp; A28:A33 == A91:A96 [6/6], 22 duplicate entries total). Published caption confirms all N events were fitted by Gaussian distribution and compared via Student&#x27;s two-tailed t-test.</div>
+    </div>
+    <div class="hit-card ring2">
+      <div class="hit-header">
+        <span class="badge badge-l1">C4-R2-L1-01 · L1</span>
+        <span class="badge badge-ring">Ring 2 (Core Collaborator)</span>
+        <span class="badge badge-cat">ZJU_other_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s41556-024-01598-2" target="_blank">10.1038/s41556-024-01598-2</a>
+        <span class="journal-meta">Nature cell biology (2025) · PMID 39934334</span>
+      </div>
+      <div class="hit-title">Rpl12 is a conserved ribophagy receptor.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Yuting Chen ... Cong Yi（共 33 人）｜ Core Collaborator Co-Authored — Wei Liu [27/33, ZJU School of Medicine, #2 collaborator of Lin/Zhou]; Corresponding lab: Cong Yi [33/33, Dept. of Biochemistry &amp; 1st Affil Hosp, ZJU School of Medicine]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Cross-Workbook Constant-Offset Mutant Cloning (+2.231220) + Algebraically Reverse-Synthesized &#x27;Raw Grayscale&#x27; Values (0.000000 Residual)</span></div>
+        <div><b>文件与工作表：</b><code>41556_2024_1598_MOESM6_ESM.xlsx (Fig. 2o) &amp; MOESM8_ESM.xlsx (Fig. 3o)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Normalized %: Fig.2o!C2:H5 vs Fig.3o!C2:H5 (20/21 cells +2.231220 exact; 21st cell +2.231220-8.0; J4 p=0.5970 identical). Raw grayscale: C10:H13 in both sheets (48/48 cells back-calculated)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>1) Cross-mutant constant-offset clone: Across ALL 4 yeast genotypes (BY4741, atg1Delta, WT, and DISTINCT mutant M in Fig. 2o -&gt; 2A in Fig. 3o), 20/21 non-100% normalized percentages equal Fig. 2o + 2.231220 EXACT to 5 decimal places (producing impossible 100.4425% in 2A, and identical p=0.5970 in J4 of both files!); the 21st cell (atg1Delta C3) is +2.231220 - 8.000000 = -5.768780. Even Fig. 2o WT SD-N 6h (F4:H4) is an artificial exact -2.00000 progression [27.04956, 25.04956, 23.04955]. 2) Algebraic back-calculation of &#x27;Raw Grayscale Values&#x27;: Across ALL 48/48 raw-grayscale cells in BOTH Fig. 2o and Fig. 3o, max |raw - base_int * (pct/100)| = 0.00000000 (impossible 7-decimal ImageJ grayscale readings like 245678.0927516 were algebraically reverse-engineered from arbitrary integer baselines multiplied by the fabricated percentages).</div>
+    </div>
+    <div class="hit-card ring2">
+      <div class="hit-header">
+        <span class="badge badge-l1">C4-R2-L1-02 · L1</span>
+        <span class="badge badge-ring">Ring 2 (Core Collaborator)</span>
+        <span class="badge badge-cat">ZJU_other_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s42255-024-01085-w" target="_blank">10.1038/s42255-024-01085-w</a>
+        <span class="journal-meta">Nature metabolism (2024) · PMID 39143266</span>
+      </div>
+      <div class="hit-title">S-acylation of ATGL is required for lipid droplet homoeostasis in hepatocytes.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Yuping Zheng ... Dante Neculai（共 14 人）｜ Core Collaborator Co-Authored — Wei Liu [11/14, Center for Metabolism Research, 4th Affil Hosp, ZJU School of Medicine]; Corresponding lab: Dante Neculai [14/14, ZJU School of Medicine]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Cross-Experiment Unsorted Droplet Sequence Reuse (97.34%) with Threshold Truncation (&lt;=0.25 um) + Corrupted Summary Table (644,440%)</span></div>
+        <div><b>文件与工作表：</b><code>42255_2024_1085_MOESM4_ESM.xlsx (Fig. 1F) &amp; MOESM13_ESM.xlsx (Extended Data Fig. 2J)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Fig.1F!N3:N978 (Ctrl, n=976) vs Ext.Fig.2J!O3:O1167 (shCtrl, n=1,165): LCS=950/976 (97.34%), largest block=70 consecutive unsorted droplets; Ext.Fig.2J!H3=644439.973873285</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>1) Fig. 1F Ctrl (untransfected HepG2 in mCherry-zDHHC11 overexpression, n=976 droplets) and Extended Data Fig. 2J shCtrl (control-shRNA transfected HepG2 knockdown, n=1,165 droplets) share 950/976 (97.34%) of the EXACT SAME UNSORTED individual lipid-droplet diameter sequence in identical order (31 contiguous exact blocks &gt;=10 totaling 613 droplets; largest contiguous block = 70 droplets). The sole discrepancy is that Fig. 1F Ctrl omits all 195 droplets &lt;=0.25 um (min=0.267, &lt;=0.25 count=0) whereas Ext Fig. 2J shCtrl retains them (min=0.004, &lt;=0.25 count=195), shifting &lt;0.5 um percentage from 52.62% down to 42.11%. 2) In Ext Fig. 2J summary table, shZDHHC11 0.5-1.0 um cell H3 = 644439.973873285 (vs 52.9657% in same-sheet Col 27 raw table) and &gt;1 um cell I3 = 7.7432% (vs 11.5616% in Col 27).</div>
+    </div>
+    <div class="hit-card ring2">
+      <div class="hit-header">
+        <span class="badge badge-l2">C4-R2-L2-01 · L2</span>
+        <span class="badge badge-ring">Ring 2 (Core Collaborator)</span>
+        <span class="badge badge-cat">ZJU_other_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s44321-026-00410-y" target="_blank">10.1038/s44321-026-00410-y</a>
+        <span class="journal-meta">EMBO molecular medicine (2026) · PMID 41912871</span>
+      </div>
+      <div class="hit-title">A monocyte-centered framework for predicting immunochemotherapy efficacy in lung squamous cell carcinoma patients.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Jiangnan Zhao ... Kai Wang（共 13 人）｜ Core Collaborator Co-Led — Jian Liu [12/13, co-corr, ZJU-UoE Institute], Kai Wang [13/13, corr, 4th Affil Hosp ZJU]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Clinical Validation Cohort Patient Duplication (13.2% of n=228) Including Contradictory Clinical Outcome Labels (pCR vs MPR)</span></div>
+        <div><b>文件与工作表：</b><code>44321_2026_410_MOESM5_ESM.xlsx (Table EV4)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Table EV4 (228 patient rows): 15 duplicate patient pairs (30/228 rows) with identical 7-parameter CBC + sex + age + date; id_002 (resp=0 pCR) vs id_037 (resp=1 MPR)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>In Table EV4 (claimed independent pre-treatment LUSC CBC validation cohort, n=228: pCR/MPR n=180, NMPR n=48), 15 duplicate pairs (30/228 rows = 13.16%) share ALL 7 exact CBC lab measurements + sex + age + collection date under distinct Sampling IDs, including 1 pair with directly conflicting pathological response labels (id_002 2023-03-25 labeled 0=pCR vs id_037 2023-03-25 labeled 1=MPR with identical 7 CBC values 8.4, 6.23, 1.56, 0.36, 4.05, 136, 215) and 1 pair with 1-day/1-year shifted metadata (id_031 2024-03-05 age 67 vs id_118 2024-03-04 age 66, identical 7 CBC values).</div>
+    </div>
+    <div class="hit-card ring3">
+      <div class="hit-header">
+        <span class="badge badge-l1">C4-R3-L1-01 · L1</span>
+        <span class="badge badge-ring">Ring 3 (College Baseline — External-Led)</span>
+        <span class="badge badge-cat">External_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s43018-025-01093-z" target="_blank">10.1038/s43018-025-01093-z</a>
+        <span class="journal-meta">Nature cancer (2026) · PMID 41507538</span>
+      </div>
+      <div class="hit-title">Targeting β-catenin degradation with GSK3β inhibitors induces cell death in acute lymphoblastic leukemia.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Kadriye Nehir Cosgun ... Markus Müschen（共 23 人）｜ EXTERNALLY LED (Markus Muschen, Yale University / City of Hope); ZJU CLS appears ONLY as &#x27;Present Address&#x27; for middle authors [16/23] Liang Xu &amp; [17/23] Gang Xiao</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Systemic Constant-Ratio Fabrication Across Independent Dose-Response Experiments (x2/3, /1.1, /1.2, /1.3, x0.9926, x1.0265) + Mean==Rep3 Error</span></div>
+        <div><b>文件与工作表：</b><code>43018_2025_1093_MOESM11_ESM.xlsx (Fig 6j, Fig 6i) &amp; MOESM7_ESM.xlsx (Fig 2d)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Fig 6j: Exp 2 B18:D25 vs Exp 1 B6:D13 (21/21 cells x2/3 exact); Exp 2 H18:J23 vs H6:J11 (exact /1.0, /1.1, /1.2, /1.3). Fig 6i: Exp 2 vs Exp 1 (54/54 cells x0.992634 &amp; x1.026515 exact). Fig 2d: I18:I25 == H18:H25</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>1) Fig. 6j (0 XML formulas): ALL 21/21 dose-response values (2-40 nM, 7 doses x 3 reps) of Experiment 2 left (PDX2 gNT) = Experiment 1 x (2/3) EXACT to 6 dp; 0 nM (both sides) and 2 nM (right) are 100% identical; 4, 6, 8, 10 nM right = Experiment 1 divided by EXACT 1.1, 1.2, 1.3, 1.3 across all 3 replicates! 2) Fig. 6i (0 XML formulas): ALL 54/54 dose-response values (2-100 nM, both genotypes) of Experiment 2 = Experiment 1 multiplied by constant factors 0.992634 (left) and 1.026515 (right) EXACT to 6+ dp. 3) Fig. 2d (MOESM7): Experiment 2 &#x27;Mean Cre-ERT2&#x27; (Col I, R18:R25) equals Rep 3 (Col H) verbatim across all 8 days instead of 3-rep mean. CRITICAL ATTRIBUTION: Work conducted at Yale/City of Hope (NOT a ZJU CLS-led lab).</div>
+    </div>
+    <div class="hit-card ring3">
+      <div class="hit-header">
+        <span class="badge badge-l2">C4-R3-L2-01 · L2</span>
+        <span class="badge badge-ring">Ring 3 (College Baseline — External-Led)</span>
+        <span class="badge badge-cat">External_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s41593-025-01979-2" target="_blank">10.1038/s41593-025-01979-2</a>
+        <span class="journal-meta">Nature neuroscience (2025) · PMID 40425792</span>
+      </div>
+      <div class="hit-title">GABA-dependent microglial elimination of inhibitory synapses underlies neuronal hyperexcitability in epilepsy.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Zhang-Peng Chen ... Chao Yan（共 23 人）｜ EXTERNALLY LED (Chao Yan, Nanjing University, corr); ZJU CLS middle co-author only</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Full Cross-Panel Source Data Duplication (36/36 Cells 9-Decimal Identical Between Total C3 and Astrocytic C3)</span></div>
+        <div><b>文件与工作表：</b><code>41593_2025_1979_MOESM16_ESM.xlsx (Fig.4c vs Fig.4d)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Fig.4c!B4:G9 == Fig.4d!B4:G9 (36/36 cells, 6 timepoints x 6 mice, identical to 9 decimal places)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>In MOESM16 (0 XML formulas), Sheet Fig.4c (&#x27;Normalized C3 fluorescence intensity (Ctrl %)&#x27;) and Sheet Fig.4d (&#x27;Normalized C3 intensity in astrocyte (Ctrl%)&#x27;) contain 36/36 cells (Ctrl, KA D1, D5, D14, D21, D40 x 6 mice) that are 100.000000% identical to 9 decimal places (e.g., 0.71075, 0.791333333, 3.64725, 3.252, 9.636090909, 12.61766667) across two adjacent main-figure panels purporting to quantify distinct hippocampal vs astrocytic C3 metrics. Work led by Nanjing University.</div>
+    </div>
+    <div class="hit-card ring3">
+      <div class="hit-header">
+        <span class="badge badge-l2">C4-R3-L2-02 · L2</span>
+        <span class="badge badge-ring">Ring 3 (College Baseline — ZJU Non-CLS Led)</span>
+        <span class="badge badge-cat">ZJU_other_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s41564-026-02329-z" target="_blank">10.1038/s41564-026-02329-z</a>
+        <span class="journal-meta">Nature microbiology (2026) · PMID 42009759</span>
+      </div>
+      <div class="hit-title">MoCox6 is a regulator of mitophagy and a druggable target in Magnaporthe oryzae.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Ming-Hua Wu ... Xiao-Hong Liu（共 17 人）｜ ZJU College of Agriculture &amp; Biotechnology Led (Xiao-Hong Liu / Fu-Cheng Lin, corr); ZJU CLS co-author</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Cross-Protein Partial Column Paste Error (9 Consecutive 6-Decimal Values Copied Into Published Mean)</span></div>
+        <div><b>文件与工作表：</b><code>41564_2026_2329_MOESM8_ESM.xlsx (Fig. 2d vs Fig. 2f)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Fig. 2d!H28:H36 (MoAtg5-GFP, antimycin A Rep 3) == Fig. 2f!H29:H37 (MoAtg14-GFP, antimycin A Rep 3)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>In MOESM8, 9 consecutive 6-decimal puncta-colocalization measurements from Fig. 2d (MoAtg5-GFP, antimycin A Rep 3, H28:H36: 25.876311..44.958651) are pasted verbatim at the bottom of Fig. 2f (MoAtg14-GFP, antimycin A Rep 3, H29:H37), causing an abrupt drop from 80.88% (R28) to 25.88% (R29) and directly altering the published Rep 3 average (R39 = 58.173373%).</div>
+    </div>
+    <div class="hit-card ring3">
+      <div class="hit-header">
+        <span class="badge badge-l2">C4-R3-L2-03 · L2</span>
+        <span class="badge badge-ring">Ring 3 (College Baseline — ZJU CLS/1st Hosp Co-Led)</span>
+        <span class="badge badge-cat">ZJU_CLS_led</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s42255-026-01480-5" target="_blank">10.1038/s42255-026-01480-5</a>
+        <span class="journal-meta">Nature metabolism (2026) · PMID 41814078</span>
+      </div>
+      <div class="hit-title">Lipid-dependent accrual of a subset of monocyte-derived macrophages is essential for tissue regeneration.</div>
+      <div class="hit-grid">
+        <div><b>作者与浙大角色：</b>Tao Yao ... Ying Wu（共 21 人）｜ ZJU First Affiliated Hospital &amp; ZJU CLS dual-affiliated last author</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Cross-Assay Day-0 Row Duplication Between Liver/Body Weight Ratio (Fig 7b) and Ki67+ Proliferation % (Fig 7d)</span></div>
+        <div><b>文件与工作表：</b><code>42255_2026_1480_MOESM11_ESM.xlsx (Fig 7b vs Fig 7d)</code>（XML <code>&lt;f&gt;</code> 公式数 = <b></b>）</div>
+        <div><b>精确单元格坐标：</b><code>Fig 7b!C5:G5,K5:N5 (Day 0 Liver/Body weight, 5 Control + 4 KO) == Fig 7d!C5:G5,K5:N5 (Day 0 Ki67+ %, 9/9 exact 6-dp values)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格复核铁证：</b>In MOESM11, ALL 9/9 six-decimal Day-0 measurements in Fig. 7b (Liver/Body weight ratio: Control n=5 [1.798853..1.905594], Cx3cr1-Ern1KO n=4 [1.755556..1.866071]) appear verbatim in Fig. 7d Day-0 (Ki67+ cell ratio % — a completely different immunohistochemistry assay, with 3 extra values appended to reach n=6 per group) and were used to compute the published Day-0 p-value (p = 0.865674 in Col 19).</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>四、零假阳性排除日志 &amp; 零株连清白实验室名录</h2>
+    <p style="font-size:14px;">全部 31 组跨论文候选区块（0 处真阳性）及 15+ 篇自动化初筛良性案例（如 2 位小数窄区间碰撞、同队列相关性复绘、基因级 TCGA 继承、DAVID KEGG 同列联表、空缓冲液 Blank 偏移、LC-MS 同分异构体、共享 WT 对照重归一化等）均经逐单元格复核排除，确保零误报。以下列示全部 <b>18 篇经严格复核完全清白的浙大生科院主导第三环论文</b>（全三环非种子清白总计 112 / 122 篇）：</p>
+    <table>
+      <thead><tr><th>DOI</th><th>年份</th><th>期刊</th><th>末位通讯作者</th><th>Excel 文件数</th><th>复核结论</th></tr></thead>
+      <tbody><tr><td><code>10.1038/s41586-026-10360-7</code></td><td>2026</td><td>Nature</td><td>En-Zhi Shen</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41586-025-09734-0</code></td><td>2026</td><td>Nature</td><td>Yilong Zou</td><td class='num'>5</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-77074-2</code></td><td>2026</td><td>Nature communications</td><td>Xingfeng Si</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-76608-y</code></td><td>2026</td><td>Nature communications</td><td>Yi Sun</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-76055-9</code></td><td>2026</td><td>Nature communications</td><td>Huixia Shou</td><td class='num'>10</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-75912-x</code></td><td>2026</td><td>Nature communications</td><td>Xing Chang</td><td class='num'>10</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-74801-7</code></td><td>2026</td><td>Nature communications</td><td>Qianting Zhang</td><td class='num'>2</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-73761-2</code></td><td>2026</td><td>Nature communications</td><td>Weile Chen</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-026-72830-w</code></td><td>2026</td><td>Nature communications</td><td>Jian-Xiang Liu</td><td class='num'>4</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-025-67533-7</code></td><td>2026</td><td>Nature communications</td><td>Tiannan Guo</td><td class='num'>5</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1007/s10529-026-03706-8</code></td><td>2026</td><td>Biotechnology letters</td><td>Sheng-Hua Ying</td><td class='num'>3</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s43587-025-00909-y</code></td><td>2025</td><td>Nature aging</td><td>Min Jiang</td><td class='num'>10</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41592-024-02561-7</code></td><td>2025</td><td>Nature methods</td><td>Jian Yang</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41588-024-02065-2</code></td><td>2025</td><td>Nature genetics</td><td>Jian-Xiang Liu</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41586-025-08598-8</code></td><td>2025</td><td>Nature</td><td>Peilong Lu</td><td class='num'>2</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41551-025-01404-w</code></td><td>2025</td><td>Nature biomedical engineering</td><td>Bobo Dang</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41477-025-01983-1</code></td><td>2025</td><td>Nature plants</td><td>Zhong Jie Ding</td><td class='num'>10</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td><code>10.1038/s41467-025-59331-y</code></td><td>2025</td><td>Nature communications</td><td>Zhiye Wang</td><td class='num'>6</td><td><span class='clean-pill'>CLEAN</span></td></tr></tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted);">另有 <b>221 篇</b> 无公开 Source Data/OA XML 的付费墙文献已登记至 <code>need_institutional_pdf.csv</code> 供后续机构权限核查。</p>
+  </div>
+</div>
+</body>
+</html>

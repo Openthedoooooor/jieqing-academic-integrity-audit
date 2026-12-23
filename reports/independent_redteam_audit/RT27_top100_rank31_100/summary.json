@@ -1,0 +1,84 @@
+{
+  "agent_id": "RT-27",
+  "audit_date": "2026-12-21",
+  "scope": "Top-100 Ranks 31-100 (70 papers) + 7 M11/M12 HTML/XML table-clone papers mislabeled as Excel (+ 4 non-M11/M12 rows clarifying RT-24's 11-row regex count)",
+  "api_coverage": {
+    "total_papers": 77,
+    "pubmed_ok": 77,
+    "crossref_ok": 76,
+    "live_retracted": 0,
+    "live_eoc": 1,
+    "live_errata": 13,
+    "hallucinated_dois": 0
+  },
+  "raw_artifact_checks": {
+    "r2_dirs_inventoried": 70,
+    "raw_ooxml_targeted_spot_checks": 33,
+    "raw_ooxml_spot_checks_reproduced": 31,
+    "raw_pmc_xml_clones_verified": 7
+  },
+  "ranks_31_100_verdicts": {
+    "CONFIRMED_PRIORITY_L1": 42,
+    "NON_MAINLAND_LEAK": 5,
+    "QUALIFIED_L1_ALT_POSSIBLE": 17,
+    "ALREADY_CORRECTED_OR_EOC": 3,
+    "RETRACT_CLAIM_FP": 2,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 1
+  },
+  "ranks_31_60_verdicts": {
+    "CONFIRMED_PRIORITY_L1": 19,
+    "NON_MAINLAND_LEAK": 1,
+    "QUALIFIED_L1_ALT_POSSIBLE": 8,
+    "ALREADY_CORRECTED_OR_EOC": 1,
+    "RETRACT_CLAIM_FP": 1
+  },
+  "ranks_61_100_verdicts": {
+    "NON_MAINLAND_LEAK": 4,
+    "QUALIFIED_L1_ALT_POSSIBLE": 9,
+    "CONFIRMED_PRIORITY_L1": 23,
+    "ALREADY_CORRECTED_OR_EOC": 2,
+    "RETRACT_CLAIM_FP": 1,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 1
+  },
+  "xml_clones_m11_m12_verdicts": {
+    "CONFIRMED_PRIORITY_L1": 6,
+    "QUALIFIED_L1_ALT_POSSIBLE": 1
+  },
+  "key_new_catches": {
+    "new_fp_caught_rank_87": "10.1038/s42255-025-01379-7 (FP-4 discrete integer cell-count/mm^2 quantization * 12.91407249424106 misread as exact IEEE-754 midpoints)",
+    "confirmed_fp_rank_54": "10.1038/s41467-024-45101-9 (FP-2 shared 0 min UV-vis baseline, 597/597 vs 0/597 at 5 min)",
+    "non_mainland_leaks_caught": [
+      34,
+      61,
+      62,
+      63,
+      99
+    ],
+    "already_corrected_or_eoc": [
+      36,
+      73,
+      82
+    ],
+    "pending_rank_100_resolved": "10.1038/s41421-022-00409-y -> UNVERIFIABLE_NO_RAW_ARTIFACT (MOESM3 225 formulas are benign 50x dilution; Fig.1f vs Fig.4i IF plates not cached)",
+    "xml_clone_downgrade": "10.1155/prm/3949302 -> QUALIFIED_L1_ALT_POSSIBLE (Table 2 shows real Left Baseline 26.10±6.51; Table 1 copied Right row Mean±SD)"
+  },
+  "clarification_of_rt24_11_rows": {
+    "true_m11_m12_xml_clones_mislabeled_as_excel": 7,
+    "other_cluster_supp_table_rows_hit_by_rt24_regex": [
+      "10.1038/s41418-026-01927-y (cluster_C3_xjtu_li)",
+      "10.1186/s13059-026-04058-2 (cluster_C112_cas_simm_nwafu_scau_r1)",
+      "10.1038/s41588-025-02407-8 (s3_wave2_excel_hunt, also Top-100 Rank #67)",
+      "10.1038/s41467-021-23787-5 (cluster_C87_yuan_guo_fmmu)"
+    ]
+  },
+  "ranks_31_100_metrics": {
+    "total": 70,
+    "strict_confirmed_priority_l1_rate": 0.6,
+    "reproducible_l1_plus_qualified_mainland_unaddressed_rate": 0.8429,
+    "pure_data_fp_rate": 0.0286,
+    "non_mainland_leak_rate": 0.0714,
+    "already_corrected_or_eoc_rate": 0.0429,
+    "unverifiable_rate": 0.0143
+  },
+  "v3_badge_impact_note": "The v3 marquee claim 'Top-100 真异常精度: 99.0% (98/99)' drops in Ranks 31-100 alone due to: (1) #87 NEW FP-4 cell-count quantization (-1 genuine anomaly, joining #54 FP-2); (2) 5 NON_MAINLAND_LEAK papers (#34 UC Berkeley, #61 HKU, #62 CUHK, #63 Weill Cornell, #99 Mayo/HKUST); (3) 3 ALREADY_CORRECTED_OR_EOC papers (#36 EOC 2025, #73 corrected 2026-12-03, #82 corrected 2026-11-30); and (4) #100 unresolved -> UNVERIFIABLE_NO_RAW_ARTIFACT. Pure unaddressed Mainland-China CONFIRMED_PRIORITY_L1 in Ranks 31-100 is 42/70 (60.0%), or 59/70 (84.3%) including QUALIFIED_L1_ALT_POSSIBLE."
+}

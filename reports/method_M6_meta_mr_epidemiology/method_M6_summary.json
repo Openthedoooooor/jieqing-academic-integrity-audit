@@ -1,0 +1,371 @@
+{
+  "wave": "M6_closed_form_meta_mr_epidemiology",
+  "period": "2022-2026",
+  "source": "PMC OA JATS XML (NCBI E-utilities)",
+  "dedup_assertions": {
+    "doi_overlap": 0,
+    "pmcid_overlap": 0,
+    "pmid_overlap": 0
+  },
+  "quarantine_assertion_passed": true,
+  "live_pubmed_retraction_erratum_check": {
+    "checked_pmids": 26,
+    "alerts": 0
+  },
+  "denominators": {
+    "ArmA_China": 1200,
+    "ArmB_US_EU_Control": 300,
+    "total_audited": 1500,
+    "ArmA_raw_flagged_papers": 98,
+    "ArmB_raw_flagged_papers": 30
+  },
+  "verified_counts": {
+    "ArmA_China": {
+      "L1": 5,
+      "L2": 19,
+      "L1_plus_L2": 24,
+      "clean": 1176,
+      "clean_pct": 98.0
+    },
+    "ArmB_US_EU_Control": {
+      "L1": 0,
+      "L2": 2,
+      "L1_plus_L2": 2,
+      "clean": 298,
+      "clean_pct": 99.33
+    }
+  },
+  "fisher_tests_china_vs_useu": {
+    "L1_only": {
+      "odds_ratio": null,
+      "p_two_sided": 0.5897
+    },
+    "L2_only": {
+      "odds_ratio": 2.397,
+      "p_two_sided": 0.2837
+    },
+    "L1_plus_L2": {
+      "odds_ratio": 3.041,
+      "p_two_sided": 0.1398
+    }
+  },
+  "fisher_tests_china_subtypes_l1_plus_l2": {
+    "MR_vs_Meta": 0.2629,
+    "MR_vs_NHANES_SEER_UKB": 0.8216,
+    "Meta_vs_NHANES_SEER_UKB": 0.115
+  },
+  "check_breakdown_china": {
+    "L1_effect_outside_ci": 1,
+    "L1_regression_exp_beta": 2,
+    "L1_repeated_stat_collision": 2,
+    "L2_arm_sum_mismatch": 1,
+    "L2_effect_outside_ci": 10,
+    "L2_fraction_pct_mismatch": 3,
+    "L2_regression_exp_beta": 5
+  },
+  "check_breakdown_useu": {
+    "L2_effect_outside_ci": 2
+  },
+  "year_distribution": {
+    "ArmA": {
+      "2022": 1,
+      "2023": 1,
+      "2024": 9,
+      "2025": 179,
+      "2026": 1010
+    },
+    "ArmB": {
+      "2022": 36,
+      "2023": 37,
+      "2024": 52,
+      "2025": 42,
+      "2026": 133
+    }
+  },
+  "per_hub_stats": [
+    {
+      "arm": "China",
+      "subtype": "MR",
+      "n_audited": 400,
+      "l1_hits": 2,
+      "l2_hits": 7,
+      "total_l1_l2": 9,
+      "n_clean": 391,
+      "clean_pct": 97.75,
+      "l1_pct": 0.5,
+      "l2_pct": 1.75,
+      "l1_l2_pct": 2.25,
+      "wilson_95ci_low": 1.19,
+      "wilson_95ci_high": 4.22
+    },
+    {
+      "arm": "China",
+      "subtype": "Meta",
+      "n_audited": 400,
+      "l1_hits": 2,
+      "l2_hits": 2,
+      "total_l1_l2": 4,
+      "n_clean": 396,
+      "clean_pct": 99.0,
+      "l1_pct": 0.5,
+      "l2_pct": 0.5,
+      "l1_l2_pct": 1.0,
+      "wilson_95ci_low": 0.39,
+      "wilson_95ci_high": 2.54
+    },
+    {
+      "arm": "China",
+      "subtype": "NHANES_SEER_UKB",
+      "n_audited": 400,
+      "l1_hits": 1,
+      "l2_hits": 10,
+      "total_l1_l2": 11,
+      "n_clean": 389,
+      "clean_pct": 97.25,
+      "l1_pct": 0.25,
+      "l2_pct": 2.5,
+      "l1_l2_pct": 2.75,
+      "wilson_95ci_low": 1.54,
+      "wilson_95ci_high": 4.86
+    },
+    {
+      "arm": "China",
+      "subtype": "ALL_SUBTYPES",
+      "n_audited": 1200,
+      "l1_hits": 5,
+      "l2_hits": 19,
+      "total_l1_l2": 24,
+      "n_clean": 1176,
+      "clean_pct": 98.0,
+      "l1_pct": 0.42,
+      "l2_pct": 1.58,
+      "l1_l2_pct": 2.0,
+      "wilson_95ci_low": 1.35,
+      "wilson_95ci_high": 2.96
+    },
+    {
+      "arm": "US/EU_Control",
+      "subtype": "MR",
+      "n_audited": 100,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "total_l1_l2": 0,
+      "n_clean": 100,
+      "clean_pct": 100.0,
+      "l1_pct": 0.0,
+      "l2_pct": 0.0,
+      "l1_l2_pct": 0.0,
+      "wilson_95ci_low": 0.0,
+      "wilson_95ci_high": 3.7
+    },
+    {
+      "arm": "US/EU_Control",
+      "subtype": "Meta",
+      "n_audited": 100,
+      "l1_hits": 0,
+      "l2_hits": 0,
+      "total_l1_l2": 0,
+      "n_clean": 100,
+      "clean_pct": 100.0,
+      "l1_pct": 0.0,
+      "l2_pct": 0.0,
+      "l1_l2_pct": 0.0,
+      "wilson_95ci_low": 0.0,
+      "wilson_95ci_high": 3.7
+    },
+    {
+      "arm": "US/EU_Control",
+      "subtype": "NHANES_SEER_UKB",
+      "n_audited": 100,
+      "l1_hits": 0,
+      "l2_hits": 2,
+      "total_l1_l2": 2,
+      "n_clean": 98,
+      "clean_pct": 98.0,
+      "l1_pct": 0.0,
+      "l2_pct": 2.0,
+      "l1_l2_pct": 2.0,
+      "wilson_95ci_low": 0.55,
+      "wilson_95ci_high": 7.0
+    },
+    {
+      "arm": "US/EU_Control",
+      "subtype": "ALL_SUBTYPES",
+      "n_audited": 300,
+      "l1_hits": 0,
+      "l2_hits": 2,
+      "total_l1_l2": 2,
+      "n_clean": 298,
+      "clean_pct": 99.33,
+      "l1_pct": 0.0,
+      "l2_pct": 0.67,
+      "l1_l2_pct": 0.67,
+      "wilson_95ci_low": 0.18,
+      "wilson_95ci_high": 2.4
+    }
+  ],
+  "harvest_stats": {
+    "ArmA_MR": {
+      "target": 400,
+      "searched": 1800,
+      "fetched": 529,
+      "excl_dedup": 0,
+      "excl_duplicate_cohort": 0,
+      "excl_retracted_or_nonresearch": 3,
+      "excl_year": 0,
+      "excl_no_table": 119,
+      "excl_aff": 7,
+      "included": 400
+    },
+    "ArmA_Meta": {
+      "target": 400,
+      "searched": 1800,
+      "fetched": 453,
+      "excl_dedup": 0,
+      "excl_duplicate_cohort": 0,
+      "excl_retracted_or_nonresearch": 0,
+      "excl_year": 0,
+      "excl_no_table": 39,
+      "excl_aff": 14,
+      "included": 400
+    },
+    "ArmA_NHANES_SEER_UKB": {
+      "target": 400,
+      "searched": 1800,
+      "fetched": 418,
+      "excl_dedup": 0,
+      "excl_duplicate_cohort": 0,
+      "excl_retracted_or_nonresearch": 2,
+      "excl_year": 0,
+      "excl_no_table": 12,
+      "excl_aff": 4,
+      "included": 400
+    },
+    "ArmB_MR": {
+      "target": 100,
+      "searched": 445,
+      "fetched": 174,
+      "excl_dedup": 0,
+      "excl_duplicate_cohort": 0,
+      "excl_retracted_or_nonresearch": 5,
+      "excl_year": 5,
+      "excl_no_table": 53,
+      "excl_aff": 11,
+      "included": 100
+    },
+    "ArmB_Meta": {
+      "target": 100,
+      "searched": 800,
+      "fetched": 143,
+      "excl_dedup": 0,
+      "excl_duplicate_cohort": 0,
+      "excl_retracted_or_nonresearch": 0,
+      "excl_year": 0,
+      "excl_no_table": 15,
+      "excl_aff": 28,
+      "included": 100
+    },
+    "ArmB_NHANES_SEER_UKB": {
+      "target": 100,
+      "searched": 783,
+      "fetched": 129,
+      "excl_dedup": 0,
+      "excl_duplicate_cohort": 0,
+      "excl_retracted_or_nonresearch": 3,
+      "excl_year": 0,
+      "excl_no_table": 22,
+      "excl_aff": 4,
+      "included": 100
+    }
+  },
+  "scan_summary": {
+    "armA_papers_scanned": 1200,
+    "armB_papers_scanned": 300,
+    "armA_raw_alerts": 352,
+    "armB_raw_alerts": 125,
+    "by_check_raw_alerts": {
+      "ArmA": {
+        "regression_exp_beta": 71,
+        "arm_sum_mismatch": 11,
+        "repeated_stat_collision": 47,
+        "effect_outside_ci": 89,
+        "fraction_pct_mismatch": 134
+      },
+      "ArmB": {
+        "arm_sum_mismatch": 8,
+        "effect_outside_ci": 21,
+        "repeated_stat_collision": 8,
+        "fraction_pct_mismatch": 73,
+        "pooled_outside_subgroups": 1,
+        "regression_exp_beta": 14
+      }
+    },
+    "by_check_unique_papers": {
+      "ArmA": {
+        "regression_exp_beta": 10,
+        "arm_sum_mismatch": 11,
+        "repeated_stat_collision": 25,
+        "effect_outside_ci": 31,
+        "fraction_pct_mismatch": 27
+      },
+      "ArmB": {
+        "arm_sum_mismatch": 8,
+        "effect_outside_ci": 6,
+        "repeated_stat_collision": 3,
+        "fraction_pct_mismatch": 11,
+        "pooled_outside_subgroups": 1,
+        "regression_exp_beta": 1
+      }
+    },
+    "by_subtype": {
+      "ArmA_MR": {
+        "papers": 400,
+        "raw_regression_exp_beta": 71,
+        "flagged_papers": 34,
+        "raw_arm_sum_mismatch": 1,
+        "raw_repeated_stat_collision": 30,
+        "raw_effect_outside_ci": 22,
+        "raw_fraction_pct_mismatch": 21
+      },
+      "ArmA_Meta": {
+        "papers": 400,
+        "raw_repeated_stat_collision": 10,
+        "flagged_papers": 15,
+        "raw_effect_outside_ci": 21,
+        "raw_fraction_pct_mismatch": 10
+      },
+      "ArmA_NHANES_SEER_UKB": {
+        "papers": 400,
+        "raw_effect_outside_ci": 46,
+        "flagged_papers": 49,
+        "raw_repeated_stat_collision": 7,
+        "raw_fraction_pct_mismatch": 103,
+        "raw_arm_sum_mismatch": 10
+      },
+      "ArmB_MR": {
+        "papers": 100,
+        "raw_arm_sum_mismatch": 3,
+        "flagged_papers": 12,
+        "raw_effect_outside_ci": 14,
+        "raw_repeated_stat_collision": 2,
+        "raw_fraction_pct_mismatch": 35
+      },
+      "ArmB_Meta": {
+        "papers": 100,
+        "raw_effect_outside_ci": 5,
+        "flagged_papers": 3,
+        "raw_fraction_pct_mismatch": 6,
+        "raw_pooled_outside_subgroups": 1
+      },
+      "ArmB_NHANES_SEER_UKB": {
+        "papers": 100,
+        "raw_arm_sum_mismatch": 5,
+        "flagged_papers": 15,
+        "raw_repeated_stat_collision": 6,
+        "raw_fraction_pct_mismatch": 32,
+        "raw_effect_outside_ci": 2,
+        "raw_regression_exp_beta": 14
+      }
+    }
+  }
+}

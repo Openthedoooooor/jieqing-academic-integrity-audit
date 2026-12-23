@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C1 法医审计报告：武汉大学公共卫生学院 缪小平 & 田剑波 课题组三圈层聚类扩展</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --txt:#e2e8f0; --muted:#94a3b8; --red:#ef4444; --amber:#f59e0b; --green:#10b981; --blue:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; }
+  .wrap { max-width:1280px; margin:0 auto; padding:28px 20px 60px; }
+  header { background:linear-gradient(135deg,#1e1b4b,#0f172a 60%,#1e293b); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:24px; }
+  header h1 { margin:0 0 8px; font-size:24px; color:#fff; }
+  header p { margin:4px 0; color:var(--muted); font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:20px 0 26px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .kpi .val { font-size:28px; font-weight:800; margin-bottom:4px; }
+  .kpi .lbl { font-size:12px; color:var(--muted); }
+  .val.red { color:#f87171; } .val.green { color:#34d399; } .val.blue { color:#38bdf8; } .val.amber { color:#fbbf24; }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:22px; }
+  .section h2 { margin:0 0 14px; font-size:18px; color:#f8fafc; border-left:4px solid var(--blue); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:#cbd5e1; font-weight:600; }
+  tr.row-hl { background:rgba(239,68,68,0.08); }
+  .num-l1 { color:#f87171; font-weight:800; font-size:15px; }
+  .num-clean { color:#34d399; font-weight:700; }
+  .bar-wrap { display:grid; gap:12px; margin-top:14px; }
+  .bar-row { display:grid; grid-template-columns:280px 1fr 90px; align-items:center; gap:12px; font-size:13px; }
+  .bar-track { background:#0f172a; height:22px; border-radius:11px; overflow:hidden; border:1px solid var(--border); }
+  .bar-fill { height:100%; border-radius:11px; transition:width 0.4s; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .fbtn { background:#0f172a; color:var(--txt); border:1px solid var(--border); padding:6px 14px; border-radius:999px; cursor:pointer; font-size:13px; }
+  .fbtn.active, .fbtn:hover { background:var(--blue); color:#0f172a; font-weight:700; border-color:var(--blue); }
+  .card.hit-card { background:#0f172a; border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .hit-id { font-family:monospace; color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; margin-right:5px; }
+  .b-l1 { background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid #ef4444; }
+  .b-l2 { background:rgba(245,158,11,0.2); color:#fcd34d; border:1px solid #f59e0b; }
+  .b-r1 { background:rgba(56,189,248,0.2); color:#7dd3fc; border:1px solid #38bdf8; }
+  .b-r3 { background:rgba(148,163,184,0.2); color:#cbd5e1; border:1px solid #64748b; }
+  .b-yr { background:#1e293b; color:#e2e8f0; border:1px solid #475569; }
+  .b-st { background:rgba(239,68,68,0.12); color:#fda4af; }
+  .b-clean { background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid #10b981; }
+  .hit-card h3 { margin:4px 0 4px; font-size:16px; }
+  .hit-card a, table a { color:var(--blue); text-decoration:none; }
+  .hit-card a:hover, table a:hover { text-decoration:underline; }
+  .title-txt { margin:0 0 10px; color:#cbd5e1; font-size:13.5px; }
+  .meta-grid { display:grid; gap:5px; font-size:13px; margin-bottom:10px; }
+  .anom { color:#fca5a5; font-weight:700; }
+  .ev-box { background:#1e293b; border-left:3px solid var(--red); padding:11px 14px; border-radius:6px; font-size:13px; margin-bottom:10px; }
+  code { background:#1e293b; padding:1px 5px; border-radius:4px; color:#7dd3fc; font-size:12px; }
+  details summary { cursor:pointer; color:var(--blue); font-size:12.5px; user-select:none; }
+  pre { background:#020617; border:1px solid var(--border); padding:12px; border-radius:8px; overflow-x:auto; font-size:11.5px; color:#a7f3d0; }
+  .note-box { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:10px; padding:14px 16px; font-size:13px; margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>三圈层聚类扩展法医审计报告（Cluster C1）</h1>
+    <p><b>目标集群：</b>武汉大学公共卫生学院 — 缪小平（Xiaoping Miao）& 田剑波（Jianbo Tian）课题组（Ring 1）＋ 核心合作者/校友（Ring 2）＋ 同学院其他课题组基线（Ring 3）</p>
+    <p><b>种子触发：</b>SD-L1-02（<i>Nature Communications</i> 2026 <code>10.1038/s41467-026-70222-8</code>，未撤稿）＋ SD-L1-PC01（<i>Nature Cancer</i> 2025 <code>10.1038/s43018-025-01031-z</code>，2026-12-08 已撤稿） ｜ <b>生成时间：</b>2026-12-16 01:16</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val red">6 篇新 L1</div><div class="lbl">Ring 1 未撤稿新发现（5 篇缪/田通讯 + 1 篇缪合著；含种子共 8 篇）</div></div>
+    <div class="kpi"><div class="val red">87.5% (7/8)</div><div class="lbl">2023–2026 缪/田主导 Nature + Genome Med 开放数据 L1 命中率</div></div>
+    <div class="kpi"><div class="val green">0 / 15 (0.0%)</div><div class="lbl">Ring 2 核心合作者/校友独立论文 Excel L1 率（100% 清洁）</div></div>
+    <div class="kpi"><div class="val green">0 / 23 (0.0%)</div><div class="lbl">Ring 3 武大公卫学院其他 23 个课题组基线 L1 率（零连坐）</div></div>
+    <div class="kpi"><div class="val blue">p = 0.00636</div><div class="lbl">Fisher 精确检验（Ring 1 新发 6/20 vs Ring 3 基线 0/23）</div></div>
+    <div class="kpi"><div class="val amber">302 工作簿</div><div class="lbl">跨 3 圈层实测 Excel 工作簿（137 R1 + 59 R2 + 106 R3）</div></div>
+  </div>
+
+  <div class="section">
+    <h2>一、三圈层聚类聚集度对比与统计学检验（零连坐原则）</h2>
+    <div class="bar-wrap">
+      <div class="bar-row"><span>Ring 1 缪/田主导 2023–2026 Nature+GM (7/8)</span><div class="bar-track"><div class="bar-fill" style="width:87.5%;background:linear-gradient(90deg,#ef4444,#dc2626)"></div></div><b>87.5%</b></div>
+      <div class="bar-row"><span>Ring 1 含种子全集 (8/22)</span><div class="bar-track"><div class="bar-fill" style="width:36.4%;background:linear-gradient(90deg,#f97316,#ef4444)"></div></div><b>36.4%</b></div>
+      <div class="bar-row"><span>Ring 1 非种子新发全集 (6/20)</span><div class="bar-track"><div class="bar-fill" style="width:30.0%;background:linear-gradient(90deg,#fb923c,#ef4444)"></div></div><b>30.0%</b></div>
+      <div class="bar-row"><span>Ring 2 合作者/校友独立论文 (0/15)</span><div class="bar-track"><div class="bar-fill" style="width:1%;background:#10b981"></div></div><b style="color:#34d399">0.0%</b></div>
+      <div class="bar-row"><span>Ring 3 武大公卫其他 23 课题组基线 (0/23)</span><div class="bar-track"><div class="bar-fill" style="width:1%;background:#10b981"></div></div><b style="color:#34d399">0.0%</b></div>
+    </div>
+    <table>
+      <thead><tr><th>圈层</th><th>研究论文</th><th>撤稿</th><th>勘误</th><th>审计 Excel（工作簿）</th><th>核实 L1</th><th>核实 L2</th><th>清洁分母</th><th>Excel L1 率</th></tr></thead>
+      <tbody><tr class='row-hl'><td><b>Ring1_SeedPI_NonSeed</b><br><small>Xiaoping Miao &amp; Jianbo Tian (2016-2026, excl. 2 known seeds &amp; 1 homonym)</small></td><td>192</td><td>0</td><td>6</td><td>20 (120)</td><td class='num-l1'>6</td><td>0</td><td class='num-clean'>14 / 20</td><td><b>30.0%</b></td></tr><tr class='row-hl'><td><b>Ring1_SeedPI_Full_InclSeeds</b><br><small>Xiaoping Miao &amp; Jianbo Tian Full Portfolio (2016-2026, incl. 2 proven seeds)</small></td><td>194</td><td>1</td><td>6</td><td>22 (137)</td><td class='num-l1'>8</td><td>0</td><td class='num-clean'>14 / 22</td><td><b>36.36%</b></td></tr><tr><td><b>Ring2_CoreCollaborators</b><br><small>8 Disambiguated Core Collaborators/Alumni (2018-2026, excl. Miao/Tian &amp; homonyms)</small></td><td>503</td><td>0</td><td>6</td><td>15 (59)</td><td class='num-l1'>0</td><td>0</td><td class='num-clean'>15 / 15</td><td><b>0.0%</b></td></tr><tr><td><b>Ring3_SameSchool_OtherLabs</b><br><small>TRUE Wuhan University School of Public Health Other Labs (2019-2026, excl. Ring1, Ring2 &amp; 557 WUST)</small></td><td>1865</td><td>2</td><td>34</td><td>23 (106)</td><td class='num-l1'>0</td><td>1</td><td class='num-clean'>22 / 23</td><td><b>0.0%</b></td></tr></tbody>
+    </table>
+    <div class="note-box">
+      <b>核心法医判断：</b> Fisher 精确检验显示，Ring 1 非种子新发 L1 率（6/20 = 30.0%，仅计缪/田通讯主导为 5/19 = 26.3%）显著高于同学院其他 23 个课题组基线（0/23 = 0.0%，双侧 <i>p</i> = 0.00636）及 Ring 2+3 合并基线（0/38 = 0.0%，<i>p</i> = 0.00096）。且在 <b>4 篇不同年份的顶刊</b>（<i>Nature Communications</i> 2023、<i>Nature Immunology</i> 2024、<i>Nature Cancer</i> 2025、<i>Nature Communications</i> 2026）中反复出现同一套“保留精确尾数、人工叠加整数/0.1 倍平移量”的独特作案指纹。与此同时，武汉大学公共卫生学院其他 23 个独立课题组与 8 位外部合作团队独立论文 L1 异常率均为 <b>0.0%</b>，严格杜绝连坐推论。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>二、逐单元格核实的新发 L1/L2 异常证据卡片（共 7 项：6 项新 L1 + 1 项 Ring 3 L2 误传）</h2>
+    <div class="filters">
+      <button class="fbtn active" onclick="filterHits('ALL', this)">全部 (7)</button>
+      <button class="fbtn" onclick="filterHits('L1', this)">仅 L1 铁证 (6)</button>
+      <button class="fbtn" onclick="filterHits('Ring1', this)">Ring 1 缪/田 (6)</button>
+      <button class="fbtn" onclick="filterHits('Ring3', this)">Ring 3 基线 (1 项 L2)</button>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring1" data-tier="L1">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l1">L1 核实</span>
+          <span class="badge b-r1">Ring1</span>
+          <span class="badge b-yr">2024</span>
+          <span class="badge b-st">UNRETRACTED (Author Correction 2026-07</span>
+        </div>
+        <div class="hit-id">C1-NEW-L1-01</div>
+      </div>
+      <h3>Nature Immunology — <a href="https://doi.org/10.1038/s41590-024-01945-3" target="_blank">10.1038/s41590-024-01945-3</a></h3>
+      <p class="title-txt">An atlas of genetic effects on cellular composition of the tumor microenvironment</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Yimin Cai ... Jianbo Tian*, Xiaoping Miao*（Miao &amp; Tian Corresponding Authors (WHU + HUST)）</div>
+        <div><b>涉事文件：</b><code>41590_2024_1945_MOESM5_ESM.xlsx</code> ｜ <b>工作表：</b><code>Fig.7h; Fig.7l; Fig.7m; Fig.7o</code></div>
+        <div><b>异常定性：</b><span class="anom">Cross-Day/Cross-Group Tumor Volume Duplication + Exact Round-Integer Offset Fabrication (-200/+20/+300/-500/-3/+2/+10) Surviving July 2026 Correction</span></div>
+        <div><b>单元格坐标：</b><code>Fig.7h!C4:F19 vs Fig.7m!B3:P10 &amp; Fig.7l!B6:O10; Fig.7o!L3:M3 vs V3:W3 &amp; R5,U5 vs AB5,AE5</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>Even in the 2026-06-29 patched workbook: (1) 23 exact cross-panel tumor volume matches across DIFFERENT treatments &amp; DIFFERENT days: Fig.7h Control Day 7 (85.425,90.3375,99.54,100.62,120.4) == Fig.7m Control+IgG Day 7 permuted; Fig.7h Control Day 14 (449.616,516.375,577.269,908.685) == Fig.7m Control+IgG Day 13; Fig.7h shControl Day 28 F16 (2765.38) == Fig.7l shControl+IgG Day 21 B10 (2765.38); Fig.7h Control Day 28 F6 (2784.301) == Fig.7h shControl Day 28 F17 (2784.301). (2) Exact manual round-integer offsets preserving 2-3 decimal tails on Day 21: Fig.7h!E4 (1460.672) -&gt; Fig.7m!E10 (1260.672, exact -200); Fig.7h!E6 (1773.78) -&gt; Fig.7m!F10 (1793.78, exact +20); Fig.7h!E8 (1974.048) -&gt; Fig.7m!B10 (2274.048, exact +300); Fig.7h!E9 (2285.276) -&gt; Fig.7m!P10 &amp; T10 (1785.276, exact -500, and P10==T10 across CCL2+IgG vs CCL2+anti-PD-L1!); Fig.7h!E19 (573.362) -&gt; Fig.7l!O10 (773.362, exact +200). (3) Unpatched offsets inside Fig.7o: L3 (18.91812) -&gt; V3 (15.91812, exact -3.00000); M3 (8.501376) -&gt; W3 (10.501376, exact +2.000000); R5 (79.365) -&gt; AB5 (89.365, exact +10.000); U5 (149.058) == AE5 (149.058).</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;Fig.7h&quot;: {
+    &quot;C4&quot;: 85.425,
+    &quot;C5&quot;: 90.3375,
+    &quot;C6&quot;: 99.54,
+    &quot;C7&quot;: 100.62,
+    &quot;C8&quot;: 120.4,
+    &quot;D4&quot;: 449.616,
+    &quot;D5&quot;: 516.375,
+    &quot;D6&quot;: 577.269,
+    &quot;D8&quot;: 908.685,
+    &quot;E4&quot;: 1460.672,
+    &quot;E5&quot;: 1529.28,
+    &quot;E6&quot;: 1773.78,
+    &quot;E7&quot;: 2031.12,
+    &quot;E8&quot;: 1974.048,
+    &quot;E9&quot;: 2285.276,
+    &quot;E11&quot;: 2341.242,
+    &quot;D18&quot;: 723.168,
+    &quot;E15&quot;: 1614.048,
+    &quot;E18&quot;: 2093.679,
+    &quot;F16&quot;: 2765.38,
+    &quot;E19&quot;: 573.362,
+    &quot;F6&quot;: 2784.301,
+    &quot;F17&quot;: 2784.301
+  },
+  &quot;Fig.7m&quot;: {
+    &quot;B3&quot;: 99.54,
+    &quot;C3&quot;: 120.4,
+    &quot;D3&quot;: 90.3375,
+    &quot;E3&quot;: 85.425,
+    &quot;F3&quot;: 100.62,
+    &quot;B6&quot;: 908.685,
+    &quot;C6&quot;: 577.269,
+    &quot;D6&quot;: 516.375,
+    &quot;E6&quot;: 449.616,
+    &quot;B10&quot;: 2274.048,
+    &quot;C10&quot;: 2031.120054,
+    &quot;D10&quot;: 1529.28,
+    &quot;E10&quot;: 1260.672,
+    &quot;F10&quot;: 1793.78,
+    &quot;O10&quot;: 2341.242024,
+    &quot;P10&quot;: 1785.276,
+    &quot;T10&quot;: 1785.276
+  },
+  &quot;Fig.7l&quot;: {
+    &quot;C6&quot;: 723.168,
+    &quot;B10&quot;: 2765.38,
+    &quot;D10&quot;: 2093.679,
+    &quot;F10&quot;: 1614.048,
+    &quot;O10&quot;: 773.362
+  },
+  &quot;Fig.7o&quot;: {
+    &quot;L3&quot;: 18.91812,
+    &quot;M3&quot;: 8.501376,
+    &quot;V3&quot;: 15.91812,
+    &quot;W3&quot;: 10.501376,
+    &quot;R5&quot;: 79.365,
+    &quot;U5&quot;: 149.058,
+    &quot;AB5&quot;: 89.365,
+    &quot;AE5&quot;: 149.058
+  }
+}</pre>
+      </details>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring1" data-tier="L1">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l1">L1 核实</span>
+          <span class="badge b-r1">Ring1</span>
+          <span class="badge b-yr">2023</span>
+          <span class="badge b-st">UNRETRACTED</span>
+        </div>
+        <div class="hit-id">C1-NEW-L1-02</div>
+      </div>
+      <h3>Nature Communications — <a href="https://doi.org/10.1038/s41467-023-41690-z" target="_blank">10.1038/s41467-023-41690-z</a></h3>
+      <p class="title-txt">Genome-wide enhancer-gene regulatory maps link causal variants to target genes underlying human cancer risk</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Pingting Ying ... Jianbo Tian*, Xiaoping Miao*（Miao &amp; Tian Corresponding Authors (WHU + HUST)）</div>
+        <div><b>涉事文件：</b><code>41467_2023_41690_MOESM11_ESM.xlsx</code> ｜ <b>工作表：</b><code>Fig.S10e; Fig.5e; Fig.3h &amp; Fig.3j</code></div>
+        <div><b>异常定性：</b><span class="anom">Raw Luminometer +100,000/+200,000 Digit-Offset Fabrication + Cross-Plasmid Exact Duplication + qPCR GAPDH-in-CSE1L Ct Overwrite + Duplicated Fig.3h/3j Sheet</span></div>
+        <div><b>单元格坐标：</b><code>Fig.S10e!H38:H40 vs L38:L40, D25:D27 vs L25:L27, I25:K27 vs M25:O27, I38:K40 vs M38:O40, I12:K14 vs M12:O14; Fig.5e!AB21:AB29 vs AN21:AN29; Fig.3h!C6:G12 vs Fig.3j!C6:G12</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>(1) Fig.S10e Exp 3 Renilla raw counts: [T] forward NC H38:H40 (440773, 405826, 420212) -&gt; [C] reverse NC L38:L40 (540773, 605826, 520212): exact +100,000, +200,000, +100,000 preserving all 5 trailing digits! Plus ALL 9 Firefly counts I25:K27 == M25:O27 (193123,150616,126113...), ALL 3 Firefly NC counts D25:D27 == L25:L27 (212945,221452,205816), ALL 9 Renilla counts I38:K40 == M38:O40, and ALL 9 normalized ratios I12:K14 == M12:O14 (1.2263133925873042,1.2264794081774857,1.341248109919366...). (2) Fig.5e HCT116 qPCR raw Ct: CSE1L|NC|TT AB21:AB29 (16.527929306030273, 16.35238265991211, 16.666128158569336...) == GAPDH|NC|TT AN21:AN29 across all 9 replicates (15-digit IEEE match), contradicting normalized col I21:I29 (0.2010777488680364, 0.1545078239943492, 0.22946235955626437...). (3) Fig.3j!C6:G12 (28 fifteen-digit enrichment stats) is 100% verbatim copy of Fig.3h!C6:G12.</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;Fig.S10e&quot;: {
+    &quot;D25&quot;: 212945,
+    &quot;D26&quot;: 221452,
+    &quot;D27&quot;: 205816,
+    &quot;L25&quot;: 212945,
+    &quot;L26&quot;: 221452,
+    &quot;L27&quot;: 205816,
+    &quot;I25&quot;: 193123,
+    &quot;J25&quot;: 150616,
+    &quot;K25&quot;: 126113,
+    &quot;M25&quot;: 193123,
+    &quot;N25&quot;: 150616,
+    &quot;O25&quot;: 126113,
+    &quot;H38&quot;: 440773,
+    &quot;H39&quot;: 405826,
+    &quot;H40&quot;: 420212,
+    &quot;L38&quot;: 540773,
+    &quot;L39&quot;: 605826,
+    &quot;L40&quot;: 520212,
+    &quot;I12&quot;: 1.2263133925873042,
+    &quot;I13&quot;: 1.2264794081774857,
+    &quot;I14&quot;: 1.341248109919366,
+    &quot;M12&quot;: 1.2263133925873042,
+    &quot;M13&quot;: 1.2264794081774857,
+    &quot;M14&quot;: 1.341248109919366
+  },
+  &quot;Fig.5e&quot;: {
+    &quot;AB21&quot;: 16.527929306030273,
+    &quot;AB22&quot;: 16.35238265991211,
+    &quot;AB23&quot;: 16.666128158569336,
+    &quot;AN21&quot;: 16.527929306030273,
+    &quot;AN22&quot;: 16.35238265991211,
+    &quot;AN23&quot;: 16.666128158569336,
+    &quot;I21&quot;: 0.2010777488680364,
+    &quot;I22&quot;: 0.1545078239943492,
+    &quot;I23&quot;: 0.22946235955626437
+  }
+}</pre>
+      </details>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring1" data-tier="L1">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l1">L1 核实</span>
+          <span class="badge b-r1">Ring1</span>
+          <span class="badge b-yr">2025</span>
+          <span class="badge b-st">UNRETRACTED</span>
+        </div>
+        <div class="hit-id">C1-NEW-L1-03</div>
+      </div>
+      <h3>Genome Medicine — <a href="https://doi.org/10.1186/s13073-025-01578-7" target="_blank">10.1186/s13073-025-01578-7</a></h3>
+      <p class="title-txt">Genetic atlas of plasma metabolome across 40 human common diseases: mapping causal metabolites to disease risk</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Yanmin Li ... Jianbo Tian*, Xiaoping Miao*（Miao &amp; Tian Corresponding Authors (WHU + HUST)）</div>
+        <div><b>涉事文件：</b><code>13073_2025_1578_MOESM2_ESM.xlsx</code> ｜ <b>工作表：</b><code>Table S20; Table S23 &amp; Table S24</code></div>
+        <div><b>异常定性：</b><span class="anom">20 Cross-Disease/Cross-Metabolite Exact 9-to-16-Digit Row Duplications + Mathematically Impossible SE/P-Value Invariance + 24/28 Identical Full-Model vs 10-Fold CV AUCs</span></div>
+        <div><b>单元格坐标：</b><code>Table S20!C5:I5 vs C168:I168 (and 19 other pairs across R3:R322); Table S23!G3:I30 vs Table S24!B3:D30</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>(1) Table S20 (MRlap, 320 rows): 20 distinct pairs (40 rows) of completely unrelated diseases &amp; metabolites share identical 9-to-16-digit MRlap statistics (e.g. R5 AAA|Omega-6-by-Omega-6 [obs=-0.029251653, se=0.010068257, cor=-0.042955574] == R168 Liver_cancer|M-VLDL-P [obs=-0.0292516529202549, se=0.0100682567004922, cor=-0.0429555739668481]; R257 Renal_disease|M-VLDL-CE == R264 Renal_disease|XS-VLDL-CE-pct; plus AAA/Kidney_cancer, Asthma/Dementia, Breast_cancer/Stomach_cancer, Cervix_cancer/Thyroid_cancer, etc.), with systematic 9-digit vs 16-digit copy asymmetry. Furthermore, 210/320 rows have corrected_p == observed_p &amp; corrected_se == observed_se despite large shifts in beta (e.g. R257 beta 0.8423 -&gt; 7.3015) and 168/320 rows have p_difference=0.999. (2) Table S23 (Full PRS) vs Table S24 (10-Fold CV): 24/28 diseases have 15-digit identical AUC &amp; 95% CI (e.g. AAA 0.500273428165183 == 0.500273428165183; Asthma 0.605630057849331 == 0.605630057849331).</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;Table S20&quot;: {
+    &quot;A5&quot;: &quot;AAA&quot;,
+    &quot;B5&quot;: &quot;Omega-6-by-Omega-6&quot;,
+    &quot;C5&quot;: -0.029251653,
+    &quot;D5&quot;: 0.010068257,
+    &quot;E5&quot;: 0.003668609,
+    &quot;F5&quot;: -0.042955574,
+    &quot;G5&quot;: 0.010068257,
+    &quot;H5&quot;: 0.003668609,
+    &quot;I5&quot;: 0.999,
+    &quot;A168&quot;: &quot;Liver_cancer&quot;,
+    &quot;B168&quot;: &quot;M-VLDL-P&quot;,
+    &quot;C168&quot;: -0.0292516529202549,
+    &quot;D168&quot;: 0.0100682567004922,
+    &quot;E168&quot;: 0.00366860876883817,
+    &quot;F168&quot;: -0.0429555739668481,
+    &quot;G168&quot;: 0.0100682567004922,
+    &quot;H168&quot;: 0.00366860876883817,
+    &quot;I168&quot;: 0.999,
+    &quot;A257&quot;: &quot;Renal_disease&quot;,
+    &quot;B257&quot;: &quot;M-VLDL-CE&quot;,
+    &quot;C257&quot;: 0.842277158,
+    &quot;D257&quot;: 0.340684615,
+    &quot;F257&quot;: 7.301537203,
+    &quot;A264&quot;: &quot;Renal_disease&quot;,
+    &quot;B264&quot;: &quot;XS-VLDL-CE-pct&quot;,
+    &quot;C264&quot;: 0.842277158124257,
+    &quot;D264&quot;: 0.340684614625413,
+    &quot;F264&quot;: 7.30153720283606
+  },
+  &quot;Table S23&quot;: {
+    &quot;A3&quot;: &quot;AAA&quot;,
+    &quot;G3&quot;: 0.500273428165183,
+    &quot;H3&quot;: 0.493638203463159,
+    &quot;I3&quot;: 0.506908652867208,
+    &quot;A4&quot;: &quot;Asthma&quot;,
+    &quot;G4&quot;: 0.605630057849331,
+    &quot;A5&quot;: &quot;Atrial fibrillation&quot;,
+    &quot;G5&quot;: 0.706344891124211
+  },
+  &quot;Table S24&quot;: {
+    &quot;A3&quot;: &quot;AAA&quot;,
+    &quot;B3&quot;: 0.500273428165183,
+    &quot;C3&quot;: 0.493638203463159,
+    &quot;D3&quot;: 0.506908652867208,
+    &quot;A4&quot;: &quot;Asthma&quot;,
+    &quot;B4&quot;: 0.605630057849331,
+    &quot;A5&quot;: &quot;Atrial fibrillation&quot;,
+    &quot;B5&quot;: 0.706344891124211
+  }
+}</pre>
+      </details>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring1" data-tier="L1">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l1">L1 核实</span>
+          <span class="badge b-r1">Ring1</span>
+          <span class="badge b-yr">2025</span>
+          <span class="badge b-st">UNRETRACTED</span>
+        </div>
+        <div class="hit-id">C1-NEW-L1-04</div>
+      </div>
+      <h3>Nature Communications — <a href="https://doi.org/10.1038/s41467-025-67238-x" target="_blank">10.1038/s41467-025-67238-x</a></h3>
+      <p class="title-txt">Genetic profiling of the circulating proteome in common diseases suggests causal proteins and improves risk prediction</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Qianying Ma ... Jianbo Tian*, Xiaoping Miao*（Miao &amp; Tian Corresponding Authors (WHU + HUST)）</div>
+        <div><b>涉事文件：</b><code>41467_2025_67238_MOESM16_ESM.xlsx</code> ｜ <b>工作表：</b><code>Supplementary Data 14</code></div>
+        <div><b>异常定性：</b><span class="anom">Wholesale 46/46-Row (100%) Bit-for-Bit Duplication of Ulcerative Colitis MR Results into Crohn&#x27;s Disease</span></div>
+        <div><b>单元格坐标：</b><code>Supplementary Data 14!C362:K407 (UC) == C413:K458 (Crohn)</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>All 46 rows of Crohn&#x27;s disease (R413:R458) are 100% bit-for-bit identical across all 9 columns (Protein, UniProt, Method, Nsnp, 15-digit Beta, Se, OR, 95%CI, FDR) to all 46 rows of Ulcerative Colitis (UC, R362:R407): First row R362 (UC|ADAM15|Beta=0.130078363933509|FDR=2.26618502428965e-06) == R413 (Crohn|ADAM15|Beta=0.130078363933509|FDR=2.26618502428965e-06); Last row R407 (UC|TNFSF11|Beta=-0.796072726000339|FDR=0.000123739376263139) == R458 (Crohn|TNFSF11|Beta=-0.796072726000339|FDR=0.000123739376263139).</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;Supplementary Data 14&quot;: {
+    &quot;A362&quot;: &quot;UC&quot;,
+    &quot;C362&quot;: &quot;ADAM15&quot;,
+    &quot;G362&quot;: &quot;0.130078363933509&quot;,
+    &quot;H362&quot;: &quot;0.0229071672029837&quot;,
+    &quot;K362&quot;: &quot;2.26618502428965e-06&quot;,
+    &quot;A413&quot;: &quot;Crohn&quot;,
+    &quot;C413&quot;: &quot;ADAM15&quot;,
+    &quot;G413&quot;: &quot;0.130078363933509&quot;,
+    &quot;H413&quot;: &quot;0.0229071672029837&quot;,
+    &quot;K413&quot;: &quot;2.26618502428965e-06&quot;,
+    &quot;A407&quot;: &quot;UC&quot;,
+    &quot;C407&quot;: &quot;TNFSF11&quot;,
+    &quot;G407&quot;: -0.796072726000339,
+    &quot;K407&quot;: &quot;0.000123739376263139&quot;,
+    &quot;A458&quot;: &quot;Crohn&quot;,
+    &quot;C458&quot;: &quot;TNFSF11&quot;,
+    &quot;G458&quot;: -0.796072726000339,
+    &quot;K458&quot;: &quot;0.000123739376263139&quot;
+  }
+}</pre>
+      </details>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring1" data-tier="L1">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l1">L1 核实</span>
+          <span class="badge b-r1">Ring1</span>
+          <span class="badge b-yr">2025</span>
+          <span class="badge b-st">UNRETRACTED</span>
+        </div>
+        <div class="hit-id">C1-NEW-L1-05</div>
+      </div>
+      <h3>Nature Communications — <a href="https://doi.org/10.1038/s41467-025-62826-3" target="_blank">10.1038/s41467-025-62826-3</a></h3>
+      <p class="title-txt">Genetic architecture of bone marrow fat fraction implies its involvement in osteoporosis risk</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Zuyou Wu ... Jianbo Tian*, Xiaoping Miao*（Miao &amp; Tian Corresponding Authors (WHU + HUST)）</div>
+        <div><b>涉事文件：</b><code>41467_2025_62826_MOESM17_ESM.xlsx</code> ｜ <b>工作表：</b><code>Sheet 1 (Supplementary Data 15)</code></div>
+        <div><b>异常定性：</b><span class="anom">Systematic 15/15-Region Verbatim Trait Duplication (LDL_C == BMI &amp; WBC == Hb; 60/215 Rows = 27.9%)</span></div>
+        <div><b>单元格坐标：</b><code>Sheet 1!C5:F5 vs C11:F11 (Th8 BMI==LDL_C), C12:F12 vs C14:F14 (Th8 Hb==WBC), repeating across all 15 BMFF regions (30 pairs / 60 rows)</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>Across ALL 15/15 skeletal BMFF phenotypes (Th8..Th12, Th, L1..L5, L, etc.), LDL_C is 100% 15-digit identical to BMI (15/15 pairs) and WBC is 100% 15-digit identical to Hb (15/15 pairs) — 30 exact pairs (60/215 rows = 27.9%): e.g. Th8 R5 (Th8|BMI|P=2.94670913732396e-243|OR=4.81329301580049) == R11 (Th8|LDL_C|P=2.94670913732396e-243|OR=4.81329301580049); Th8 R12 (Hb|OR=5.79960932190014) == R14 (WBC|OR=5.79960932190014); L1 R89 (BMI|OR=6.30812810406542) == R95 (LDL_C|OR=6.30812810406542).</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;Sheet 1&quot;: {
+    &quot;A5&quot;: &quot;Th8&quot;,
+    &quot;B5&quot;: &quot;BMI&quot;,
+    &quot;C5&quot;: 2.94670913732396e-243,
+    &quot;D5&quot;: 4.81329301580049,
+    &quot;E5&quot;: 4.35401525056886,
+    &quot;F5&quot;: 5.32530061027953,
+    &quot;A11&quot;: &quot;Th8&quot;,
+    &quot;B11&quot;: &quot;LDL_C&quot;,
+    &quot;C11&quot;: 2.94670913732396e-243,
+    &quot;D11&quot;: 4.81329301580049,
+    &quot;E11&quot;: 4.35401525056886,
+    &quot;F11&quot;: 5.32530061027953,
+    &quot;A12&quot;: &quot;Th8&quot;,
+    &quot;B12&quot;: &quot;Hb&quot;,
+    &quot;D12&quot;: 5.79960932190014,
+    &quot;A14&quot;: &quot;Th8&quot;,
+    &quot;B14&quot;: &quot;WBC&quot;,
+    &quot;D14&quot;: 5.79960932190014,
+    &quot;A89&quot;: &quot;L1&quot;,
+    &quot;B89&quot;: &quot;BMI&quot;,
+    &quot;D89&quot;: 6.30812810406542,
+    &quot;A95&quot;: &quot;L1&quot;,
+    &quot;B95&quot;: &quot;LDL_C&quot;,
+    &quot;D95&quot;: 6.30812810406542
+  }
+}</pre>
+      </details>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring1" data-tier="L1">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l1">L1 核实</span>
+          <span class="badge b-r1">Ring1</span>
+          <span class="badge b-yr">2026</span>
+          <span class="badge b-st">UNRETRACTED</span>
+        </div>
+        <div class="hit-id">C1-NEW-L1-06</div>
+      </div>
+      <h3>Cell Death and Differentiation — <a href="https://doi.org/10.1038/s41418-026-01838-y" target="_blank">10.1038/s41418-026-01838-y</a></h3>
+      <p class="title-txt">The RAB32-USP13 axis facilitates TOM40 mitochondrial localization to promote non-small cell lung cancer progression</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Hong-Xu Li ... Xiaoping Miao, Bo Zhong*, Dandan Lin*（Xiaoping Miao Middle Co-Author (Non-Corresponding; Corr: Bo Zhong &amp; Dandan Lin, WHU)）</div>
+        <div><b>涉事文件：</b><code>41418_2026_1838_MOESM6_ESM.xlsx</code> ｜ <b>工作表：</b><code>Figs.S2; Figs.S7; Figs.S8; Figs.7; Figs.3; Figs.1; Figs.5</code></div>
+        <div><b>异常定性：</b><span class="anom">49 Staggered Hardcoded Constant-Step Linear Progressions (up to 70 Consecutive Hours, Zero Variance) in xCELLigence RTCA Proliferation Curves + Cross-Figure Control Reuse</span></div>
+        <div><b>单元格坐标：</b><code>Figs.S2!AW9:AW78 (70h step=+0.0234), AO24:AO77 (54h step=+0.0077), AJ29:AJ77 (49h step=+0.0047); Figs.S7!V13:V53 (41h step=+0.0314); Figs.S8!I10:I45 (36h step=+0.0390), B6:B10 (step=+0.0931), C6:C10 (step=+0.1180); Figs.7!B49:B67 (19h step=+0.0150)</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>Hardcoded literal numbers (zero formulas) in xCELLigence RTCA curves show 49 staggered exact constant-step linear progressions starting/ending at DIFFERENT hours across replicate wells on the same plate: Figs.S2!AW9:AW78 increases by EXACTLY +0.0234 every single hour for 70 straight hours (0.0612, 0.0846, 0.108, 0.1314 ... 1.629, 1.6524, 1.6758), while neighboring wells AX9:AX11 == AY9:AY11 (0.0714, 0.0957, 0.1199) then diverge into different linear steps at different rows; Figs.S8!B6:B10 exact +0.0931 (0.3252, 0.4183, 0.5114, 0.6045, 0.6976) &amp; C6:C10 exact +0.1180 (0.3086, 0.4266, 0.5446, 0.6626, 0.7806). Note: Xiaoping Miao is middle co-author (not corresponding; core.xml creator=&#x27;李洪旭&#x27;). Also exact Seahorse/RTCA/JC-1 control reuse between Figs.5/7 and Figs.S7/S8.</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;Figs.S2&quot;: {
+    &quot;AW9&quot;: 0.0612,
+    &quot;AW10&quot;: 0.0846,
+    &quot;AW11&quot;: 0.108,
+    &quot;AW12&quot;: 0.1314,
+    &quot;AW13&quot;: 0.1548,
+    &quot;AW76&quot;: 1.629,
+    &quot;AW77&quot;: 1.6524,
+    &quot;AW78&quot;: 1.6758,
+    &quot;AX9&quot;: 0.0714,
+    &quot;AX10&quot;: 0.0957,
+    &quot;AX11&quot;: 0.1199,
+    &quot;AY9&quot;: 0.0714,
+    &quot;AY10&quot;: 0.0957,
+    &quot;AY11&quot;: 0.1199
+  },
+  &quot;Figs.S8&quot;: {
+    &quot;B6&quot;: 0.3252,
+    &quot;B7&quot;: 0.4183,
+    &quot;B8&quot;: 0.5114,
+    &quot;B9&quot;: 0.6045,
+    &quot;B10&quot;: 0.6976,
+    &quot;C6&quot;: 0.3086,
+    &quot;C7&quot;: 0.4266,
+    &quot;C8&quot;: 0.5446,
+    &quot;C9&quot;: 0.6626,
+    &quot;C10&quot;: 0.7806
+  }
+}</pre>
+      </details>
+    </div>
+    
+    <div class="card hit-card" data-ring="Ring3" data-tier="L2">
+      <div class="card-head">
+        <div>
+          <span class="badge b-l2">L2 核实</span>
+          <span class="badge b-r3">Ring3</span>
+          <span class="badge b-yr">2021</span>
+          <span class="badge b-st">UNRETRACTED</span>
+        </div>
+        <div class="hit-id">C1-R3-L2-01</div>
+      </div>
+      <h3>Scientific Reports — <a href="https://doi.org/10.1038/s41598-021-01850-x" target="_blank">10.1038/s41598-021-01850-x</a></h3>
+      <p class="title-txt">An age stratified analysis of the biomarkers in patients with colorectal cancer</p>
+      <div class="meta-grid">
+        <div><b>作者与归属：</b>Hui Yao, Chengjie Li, Xiaodong Tan*（Other Lab in WHU School of Public Health (Xiaodong Tan; Unrelated to Miao/Tian)）</div>
+        <div><b>涉事文件：</b><code>41598_2021_1850_MOESM{1,3,5,6,8}_ESM.xls</code> ｜ <b>工作表：</b><code>Sheet1 (across 5 separate ESM files)</code></div>
+        <div><b>异常定性：</b><span class="anom">L2 Editorial/Upload Packaging Defect: 5 Distinct Supplementary .xls Files Contain Identical 125-Row GO Enrichment Table Under Different Legend Headers</span></div>
+        <div><b>单元格坐标：</b><code>MOESM1, MOESM3, MOESM5, MOESM6, MOESM8 :: Sheet1!A2:J125 (body MD5=7449101485a6)</code></div>
+      </div>
+      <div class="ev-box"><b>逐单元格原始核验证据：</b>Five separate supplementary Excel files labeled in Row 1 as completely different analyses (MOESM1: &#x27;Patients in the old and yong group&#x27;; MOESM3: &#x27;DEGs between young and old groups&#x27;; MOESM5: &#x27;PPI network among age-related DEGs&#x27;; MOESM6: &#x27;GO enrichment analysis results&#x27;; MOESM8: &#x27;GSEA of all genes between high- and low-risk groups&#x27;) contain the exact same 125-row GO enrichment table (identical body MD5 7449101485a6). Classified as L2 supplementary packaging/upload error (not L1 numeric fabrication).</div>
+      <details>
+        <summary>展开原始单元格直读 JSON（程序直接从 R2 磁盘 .xlsx 提取，零人工篡改）</summary>
+        <pre>{
+  &quot;duplicate_files&quot;: [
+    &quot;MOESM1&quot;,
+    &quot;MOESM3&quot;,
+    &quot;MOESM5&quot;,
+    &quot;MOESM6&quot;,
+    &quot;MOESM8&quot;
+  ],
+  &quot;body_md5&quot;: &quot;7449101485a6&quot;
+}</pre>
+      </details>
+    </div>
+    
+  </div>
+
+  <div class="section">
+    <h2>三、如实记录的清洁分母明细（Clean Denominators）</h2>
+    <details open>
+      <summary><b>Ring 1 非种子清洁 Excel 论文（14 / 20 篇 CLEAN）</b></summary>
+      <table><thead><tr><th>年份</th><th>DOI</th><th>期刊</th><th>工作簿</th><th>核验</th></tr></thead><tbody><tr><td>2025</td><td><a href='https://doi.org/10.1158/0008-5472.can-24-5018' target='_blank'>10.1158/0008-5472.can-24-5018</a></td><td>Cancer research</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2025</td><td><a href='https://doi.org/10.1002/advs.202502008' target='_blank'>10.1002/advs.202502008</a></td><td>Advanced science (Weinheim, Baden-Wurttemberg, Germany)</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.7554/elife.98238' target='_blank'>10.7554/elife.98238</a></td><td>eLife</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1097/cm9.0000000000002845' target='_blank'>10.1097/cm9.0000000000002845</a></td><td>Chinese medical journal</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1016/s2666-5247(23)00396-8' target='_blank'>10.1016/s2666-5247(23)00396-8</a></td><td>The Lancet. Microbe</td><td>2</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1186/s12916-024-03682-8' target='_blank'>10.1186/s12916-024-03682-8</a></td><td>BMC medicine</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1186/s40779-024-00539-2' target='_blank'>10.1186/s40779-024-00539-2</a></td><td>Military Medical Research</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2023</td><td><a href='https://doi.org/10.3389/fpubh.2023.1163965' target='_blank'>10.3389/fpubh.2023.1163965</a></td><td>Frontiers in public health</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2023</td><td><a href='https://doi.org/10.1038/s41467-023-43771-5' target='_blank'>10.1038/s41467-023-43771-5</a></td><td>Nature communications</td><td>24</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2022</td><td><a href='https://doi.org/10.1093/nar/gkab851' target='_blank'>10.1093/nar/gkab851</a></td><td>Nucleic acids research</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2022</td><td><a href='https://doi.org/10.1097/cm9.0000000000002180' target='_blank'>10.1097/cm9.0000000000002180</a></td><td>Chinese medical journal</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2019</td><td><a href='https://doi.org/10.1093/nar/gky821' target='_blank'>10.1093/nar/gky821</a></td><td>Nucleic acids research</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2017</td><td><a href='https://doi.org/10.1038/bjc.2016.457' target='_blank'>10.1038/bjc.2016.457</a></td><td>British journal of cancer</td><td>4</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2016</td><td><a href='https://doi.org/10.1038/ng.3568' target='_blank'>10.1038/ng.3568</a></td><td>Nature genetics</td><td>3</td><td><span class='badge b-clean'>CLEAN</span></td></tr></tbody></table>
+    </details>
+    <br>
+    <details>
+      <summary><b>Ring 2 核心合作者/校友独立清洁 Excel 论文（15 / 15 篇，100% CLEAN）</b></summary>
+      <table><thead><tr><th>年份</th><th>DOI</th><th>期刊</th><th>合作者</th><th>末位作者</th><th>工作簿</th><th>核验</th></tr></thead><tbody><tr><td>2026</td><td><a href='https://doi.org/10.1038/s41467-026-72578-3' target='_blank'>10.1038/s41467-026-72578-3</a></td><td>Nature communications</td><td>Tangchun Wu</td><td>Haotian Wu</td><td>6</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2025</td><td><a href='https://doi.org/10.1186/s13287-025-04385-4' target='_blank'>10.1186/s13287-025-04385-4</a></td><td>Stem cell research &amp; therapy</td><td>Rong Zhong</td><td>Lijian Shao</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2025</td><td><a href='https://doi.org/10.1007/s10522-025-10372-2' target='_blank'>10.1007/s10522-025-10372-2</a></td><td>Biogerontology</td><td>Ying Zhu</td><td>Bo Li</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1038/s41388-024-02988-4' target='_blank'>10.1038/s41388-024-02988-4</a></td><td>Oncogene</td><td>Rong Zhong</td><td>Xia Sheng</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1038/s41467-024-51751-6' target='_blank'>10.1038/s41467-024-51751-6</a></td><td>Nature communications</td><td>Meian He, Tangchun Wu</td><td>Tangchun Wu</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2023</td><td><a href='https://doi.org/10.1038/s41467-023-38196-z' target='_blank'>10.1038/s41467-023-38196-z</a></td><td>Nature communications</td><td>Tangchun Wu</td><td>Qing Lan</td><td>10</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2022</td><td><a href='https://doi.org/10.1038/s41597-022-01679-7' target='_blank'>10.1038/s41597-022-01679-7</a></td><td>Scientific data</td><td>Ying Zhu</td><td>Wei Liu</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s10038-020-0821-z' target='_blank'>10.1038/s10038-020-0821-z</a></td><td>Journal of human genetics</td><td>Meian He</td><td>Wen-Hua Wei</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41380-020-0719-3' target='_blank'>10.1038/s41380-020-0719-3</a></td><td>Molecular psychiatry</td><td>Meian He, Tangchun Wu</td><td>Myriam Fornage</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41467-021-24482-1' target='_blank'>10.1038/s41467-021-24482-1</a></td><td>Nature communications</td><td>Tangchun Wu</td><td>Gang Chen</td><td>10</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2020</td><td><a href='https://doi.org/10.1007/s10654-020-00638-z' target='_blank'>10.1007/s10654-020-00638-z</a></td><td>European journal of epidemiology</td><td>Meian He, Tangchun Wu</td><td>Lu Qi</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2019</td><td><a href='https://doi.org/10.1038/s41598-019-44469-9' target='_blank'>10.1038/s41598-019-44469-9</a></td><td>Scientific reports</td><td>Ying Zhu</td><td>Juxiang Yuan</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2019</td><td><a href='https://doi.org/10.1038/s41467-018-08008-w' target='_blank'>10.1038/s41467-018-08008-w</a></td><td>Nature communications</td><td>Meian He, Tangchun Wu</td><td>Ruth J F Loos</td><td>10</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2019</td><td><a href='https://doi.org/10.1038/s41467-019-12958-0' target='_blank'>10.1038/s41467-019-12958-0</a></td><td>Nature communications</td><td>Meian He, Tangchun Wu</td><td>Susan Redline</td><td>12</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2019</td><td><a href='https://doi.org/10.1038/s41588-019-0378-y' target='_blank'>10.1038/s41588-019-0378-y</a></td><td>Nature genetics</td><td>Meian He, Tangchun Wu</td><td>L Adrienne Cupples</td><td>2</td><td><span class='badge b-clean'>CLEAN</span></td></tr></tbody></table>
+    </details>
+    <br>
+    <details>
+      <summary><b>Ring 3 武汉大学公共卫生学院其他 23 个独立课题组 Excel 论文（0 L1, 1 L2, 22 CLEAN）</b></summary>
+      <table><thead><tr><th>年份</th><th>DOI</th><th>期刊</th><th>末位作者</th><th>工作簿</th><th>核验</th></tr></thead><tbody><tr><td>2026</td><td><a href='https://doi.org/10.1038/s41591-025-04042-6' target='_blank'>10.1038/s41591-025-04042-6</a></td><td>Nature medicine</td><td>Chuansheng Zheng</td><td>3</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s41598-026-39299-5' target='_blank'>10.1038/s41598-026-39299-5</a></td><td>Scientific reports</td><td>Jian Xu</td><td>2</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s41565-026-02266-2' target='_blank'>10.1038/s41565-026-02266-2</a></td><td>Nature nanotechnology</td><td>Xue Zhou</td><td>5</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s41467-026-73577-0' target='_blank'>10.1038/s41467-026-73577-0</a></td><td>Nature communications</td><td>Qian Gao</td><td>3</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s41421-026-00930-4' target='_blank'>10.1038/s41421-026-00930-4</a></td><td>Cell discovery</td><td>Xiaocheng Weng</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s41467-026-76551-y' target='_blank'>10.1038/s41467-026-76551-y</a></td><td>Nature communications</td><td>Ding-Sheng Jiang</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s42003-026-10711-0' target='_blank'>10.1038/s42003-026-10711-0</a></td><td>Communications biology</td><td>Liang-Jun Chen</td><td>7</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s41380-026-03853-4' target='_blank'>10.1038/s41380-026-03853-4</a></td><td>Molecular psychiatry</td><td>Ming Li</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2026</td><td><a href='https://doi.org/10.1038/s44161-026-00865-9' target='_blank'>10.1038/s44161-026-00865-9</a></td><td>Nature cardiovascular research</td><td>Minxian Wang</td><td>10</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2025</td><td><a href='https://doi.org/10.1038/s41467-024-55579-y' target='_blank'>10.1038/s41467-024-55579-y</a></td><td>Nature communications</td><td>Lan Ye</td><td>16</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2025</td><td><a href='https://doi.org/10.1038/s41467-025-59421-x' target='_blank'>10.1038/s41467-025-59421-x</a></td><td>Nature communications</td><td>Caoqi Lei</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2025</td><td><a href='https://doi.org/10.1038/s41467-025-58782-7' target='_blank'>10.1038/s41467-025-58782-7</a></td><td>Nature communications</td><td>Xingjie Hao</td><td>10</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2024</td><td><a href='https://doi.org/10.1038/s41564-024-01801-y' target='_blank'>10.1038/s41564-024-01801-y</a></td><td>Nature microbiology</td><td>Wei Liu</td><td>10</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2023</td><td><a href='https://doi.org/10.1038/s41589-023-01267-9' target='_blank'>10.1038/s41589-023-01267-9</a></td><td>Nature chemical biology</td><td>Yugang Wang</td><td>4</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2023</td><td><a href='https://doi.org/10.1038/s41467-023-38617-z' target='_blank'>10.1038/s41467-023-38617-z</a></td><td>Nature communications</td><td>Xuefeng Chen</td><td>2</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2023</td><td><a href='https://doi.org/10.1038/s41467-023-35947-w' target='_blank'>10.1038/s41467-023-35947-w</a></td><td>Nature communications</td><td>Jin Liu</td><td>8</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2022</td><td><a href='https://doi.org/10.1038/s41598-022-16682-6' target='_blank'>10.1038/s41598-022-16682-6</a></td><td>Scientific reports</td><td>Yi Guo</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41467-021-25120-6' target='_blank'>10.1038/s41467-021-25120-6</a></td><td>Nature communications</td><td>Chinese Centers for Disease Control and Prevention (CDC) Etiology of Respiratory Infection Surveillance Study Team</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41598-021-92702-1' target='_blank'>10.1038/s41598-021-92702-1</a></td><td>Scientific reports</td><td>Bo Hang</td><td>2</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41467-021-22551-z' target='_blank'>10.1038/s41467-021-22551-z</a></td><td>Nature communications</td><td>Chinese Centers for Disease Control and Prevention (CDC) Etiology of Diarrhea Surveillance Study Team</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41598-021-01850-x' target='_blank'>10.1038/s41598-021-01850-x</a></td><td>Scientific reports</td><td>Xiaodong Tan</td><td>9</td><td><span class='badge b-l2'>L2_editorial_packaging</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41388-021-01976-2' target='_blank'>10.1038/s41388-021-01976-2</a></td><td>Oncogene</td><td>Jiafu Ji</td><td>1</td><td><span class='badge b-clean'>CLEAN</span></td></tr>
+<tr><td>2021</td><td><a href='https://doi.org/10.1038/s41598-020-79538-x' target='_blank'>10.1038/s41598-020-79538-x</a></td><td>Scientific reports</td><td>H Chang</td><td>7</td><td><span class='badge b-clean'>CLEAN</span></td></tr></tbody></table>
+    </details>
+  </div>
+</div>
+<script>
+function filterHits(mode, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.hit-card').forEach(c => {
+    if (mode === 'ALL') c.style.display = 'block';
+    else if (mode === 'L1') c.style.display = c.dataset.tier === 'L1' ? 'block' : 'none';
+    else c.style.display = c.dataset.ring === mode ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>

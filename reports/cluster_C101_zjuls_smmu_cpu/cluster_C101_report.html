@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>集群 C101 专项核查报告 — 浙大生研院/浙大二院升级 + 海军军医大学(SMMU) & 中国药科大学(CPU)双基线</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; color: #1e293b; max-width: 1240px; margin: 0 auto; padding: 28px; background: #f8fafc; }
+  h1 { color: #0f172a; border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; font-size: 1.55rem; }
+  h2 { color: #1e3a8a; margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 10px; font-size: 1.22rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 18px 0; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .kpi .val { font-size: 1.48rem; font-weight: 700; color: #0f172a; }
+  .kpi .val.red { color: #b91c1c; } .kpi .val.green { color: #15803d; }
+  .kpi .lbl { font-size: 0.84rem; color: #64748b; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin: 14px 0; font-size: 0.89rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; } td.num { text-align: right; white-space: nowrap; }
+  td.hit { background: #fef2f2; color: #991b1b; } td.clean { background: #f0fdf4; color: #166534; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #dc2626; border-radius: 8px; padding: 15px; margin: 14px 0; }
+  .card h3 { margin: 0 0 8px 0; font-size: 1.04rem; } .card p { margin: 4px 0; font-size: 0.91rem; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: #fff; background: #dc2626; }
+  .hl { color: #b91c1c; font-weight: 600; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 0.92rem; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.86em; }
+</style></head><body>
+<h1>集群 C101 专项核查报告：浙大生研院/浙大二院追踪升级 + 海军军医大学（SMMU）与中国药科大学（CPU）双独立 Ring-3 基线</h1>
+<p><b>生成时间 (UTC)：</b>2026-12-16T02:32:49Z ｜ <b>C1–C100 零重叠断言：</b><code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>intra_c101_overlap=0</code>（对照 54,543 DOI / 45,663 PMID）</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">72 <small>(338表)</small></div><div class="lbl">新发零重叠开放 Excel 论文</div></div>
+  <div class="kpi"><div class="val red">11 (15.28%)</div><div class="lbl">新发未撤稿硬 L1 (含 Nature 2025 主刊!)</div></div>
+  <div class="kpi"><div class="val green">61 (84.72%)</div><div class="lbl">诚实 L1-CLEAN 干净分母</div></div>
+  <div class="kpi"><div class="val">65 → 73</div><div class="lbl">.zip/.rar 解包抢救嵌套工作簿</div></div>
+  <div class="kpi"><div class="val">88</div><div class="lbl">OA XML 审计 (0 ICLAC / 0 锁定 / 0 Stat)</div></div>
+  <div class="kpi"><div class="val">193</div><div class="lbl">已登记 Hub-A 付费墙目标文献</div></div>
+</div>
+<div class="note">
+<b>三大战略结论：</b>
+(1) <b>中国药科大学（CPU 南京，剔除孔明/刘畅，19 位独立 PI）高达 <code>6/20 = 30.00%</code> 硬 L1</b>（对比海医大 <code>1/20 = 5.00%</code> 单侧 <code>p = 0.0458</code>, OR=8.14），含 <b><i>Nature</i> 2025 主刊（<code>40108452</code>，364 点紫外光谱常数偏移伪造）</b>、<i>Nat Commun</i> 2025（<code>39890804</code>，三联实验伪造链 <code>-2.523656</code>）、<i>eLife</i> 2024（<code>39589393</code>，22 行 <code>1.1x-1800</code> 线性递推）、<i>Nat Metab</i> 2025 两篇及 <i>Oncogene</i> 2025（其中 2 篇在 2025/2026 勘误后仍未修正），强力验证药学/化学跨界高风险规律；
+(2) <b>海军军医大学（SMMU，20 位独立 PI）稳健低位 <code>1/20 = 5.00%</code>（<code>19/20 = 95.00%</code> L1-CLEAN）</b>，补齐中国四大军医体系基准，唯一实锤（<code>41559078</code> L929==TDSC 72/72）由强制 <code>.zip</code> 解包捕获；
+(3) <b>冯新华公平分层</b>：WITHOUT 张龙/周芳芳 <code>1/12 = 8.33%</code>（仅徐平龙末位通讯 <i>NCB</i> 2017 <code>28346439</code> 7 面板 <code>×1.23</code> 合成重复；冯新华独立末位通讯 0 L1），对比 C71 WITH 层 <code>1/3 = 33.33%</code>；<b>林世贤（0/7）、胡晋川（0/2）、王本/徐峰非重叠（0/2）</b>新发全部清白。
+</div>
+<h2>一、五大互斥样本池全景统计</h2>
+<table><thead><tr><th>样本池</th><th>核查对象 / 机构</th><th>消歧 RW</th><th>抓取</th><th>开放 XLSX (表)</th><th>压缩包→嵌套</th><th>OA XML</th><th>新发 Excel L1</th><th>L1-CLEAN</th></tr></thead>
+<tbody><tr><td><code>C101_A1_FengXu_BenWang</code></td><td>SAHZU 徐峰 (Feng Xu*) &amp; 王本 (Ben Wang*) — 非重叠剩余文献</td><td class='num'>0</td><td class='num'>57</td><td class='num'><b>2</b> (4)</td><td class='num'>0→0</td><td class='num'>9</td><td class='num clean'><b>0</b> (0.00%)</td><td class='num clean'><b>2</b> (100.00%)</td></tr>
+<tr><td><code>C101_A2_HuasongLu_JinchuanHu_CunqiYe_ShixianLin</code></td><td>ZJU 生研院/复旦旗舰四人组 (陆华松/胡晋川/叶存奇/林世贤)</td><td class='num'>0</td><td class='num'>93</td><td class='num'><b>18</b> (133)</td><td class='num'>16→42</td><td class='num'>27</td><td class='num hit'><b>3</b> (16.67%)</td><td class='num clean'><b>15</b> (83.33%)</td></tr>
+<tr><td><code>C101_A3_XinHuaFeng_Stratified</code></td><td>ZJU 生研院院长冯新华 (Xin-Hua Feng*) 分层核查 [C101 新发: WITHOUT 张龙/周芳芳]</td><td class='num'>1</td><td class='num'>75</td><td class='num'><b>12</b> (46)</td><td class='num'>4→4</td><td class='num'>25</td><td class='num hit'><b>1</b> (8.33%)</td><td class='num clean'><b>11</b> (91.67%)</td></tr>
+<tr><td><code>C101_B1_SMMU_NavalMed_Baseline</code></td><td>海军军医大学 (SMMU / 长海 / 长征 / 东方肝胆) 独立 Ring-3 基线</td><td class='num'>158</td><td class='num'>134</td><td class='num'><b>20</b> (85)</td><td class='num'>13→13</td><td class='num'>11</td><td class='num hit'><b>1</b> (5.00%)</td><td class='num clean'><b>19</b> (95.00%)</td></tr>
+<tr><td><code>C101_B2_CPU_Nanjing_Baseline</code></td><td>中国药科大学 (CPU, 南京) 独立 Ring-3 基线 (剔除孔明 C76 &amp; 刘畅 C69/C99)</td><td class='num'>38</td><td class='num'>150</td><td class='num'><b>20</b> (70)</td><td class='num'>32→14</td><td class='num'>16</td><td class='num hit'><b>6</b> (30.00%)</td><td class='num clean'><b>14</b> (70.00%)</td></tr>
+<tr style="font-weight:700;background:#f8fafc;"><td>合计 (C101)</td><td>5 个严格互斥零重叠池</td><td class="num">197</td><td class="num">509</td><td class="num">72 (338)</td><td class="num">65→73</td><td class="num">88</td><td class="num hit">11 (15.28%)</td><td class="num clean">61 (84.72%)</td></tr>
+</tbody></table>
+<h2>二、Fisher 精确检验矩阵</h2>
+<table><thead><tr><th>对比检验项</th><th>组 A</th><th>组 B</th><th>Odds Ratio</th><th>双侧 p</th><th>单侧 p (A&gt;B)</th></tr></thead><tbody><tr><td>C101-B2 CPU Nanjing (6/20) vs C101-B1 SMMU Naval Med (1/20)</td><td>6/20 (30.00%)</td><td>1/20 (5.00%)</td><td class='num'>8.143</td><td class='num'><code>0.09148</code></td><td class='num'><code>0.04574</code></td></tr>
+<tr><td>C101-B2 CPU Nanjing (6/20) vs C29 SAHZU Ring-3 Baseline (4/45)</td><td>6/20 (30.00%)</td><td>4/45 (8.89%)</td><td class='num'>4.393</td><td class='num'><code>0.05697</code></td><td class='num'><code>0.03915</code></td></tr>
+<tr><td>C101-B2 CPU Nanjing (6/20) vs C71 ZJU LSI Independent Baseline (2/21)</td><td>6/20 (30.00%)</td><td>2/21 (9.52%)</td><td class='num'>4.071</td><td class='num'><code>0.13001</code></td><td class='num'><code>0.10354</code></td></tr>
+<tr><td>C101-B1 SMMU Naval Med (1/20) vs C61 AMU Southwest Military Med Baseline (2/23)</td><td>1/20 (5.00%)</td><td>2/23 (8.70%)</td><td class='num'>0.553</td><td class='num'><code>1.00000</code></td><td class='num'><code>0.85649</code></td></tr>
+<tr><td>C101-B1 SMMU Naval Med (1/20) vs C29 SAHZU Ring-3 Baseline (4/45)</td><td>1/20 (5.00%)</td><td>4/45 (8.89%)</td><td class='num'>0.539</td><td class='num'><code>1.00000</code></td><td class='num'><code>0.85209</code></td></tr>
+<tr><td>Xin-Hua Feng WITH LongZhang/FangfangZhou (C71 cross-ref 1/3) vs WITHOUT (C101-A3 1/12)</td><td>1/3 (33.33%)</td><td>1/12 (8.33%)</td><td class='num'>5.500</td><td class='num'><code>0.37143</code></td><td class='num'><code>0.37143</code></td></tr>
+<tr><td>C101-A2 ZJU LSI/Fudan Quartet (3/18) vs C71 ZJU LSI Independent Peers (2/21)</td><td>3/18 (16.67%)</td><td>2/21 (9.52%)</td><td class='num'>1.900</td><td class='num'><code>0.64657</code></td><td class='num'><code>0.42412</code></td></tr></tbody></table>
+<h2>三、全部 11 篇新发未撤稿 Excel 硬实锤 L1 逐格取证档案</h2>
+<div class="card">
+      <h3><span class="badge">C101-L1-01</span> PMID <code>40108452</code> — <i>Nature</i> (2025) · <code>10.1038/s41586-025-08678-9</code></h3>
+      <p><b>样本池：</b><code>C101_B2_CPU_Nanjing_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Qisen Deng, Yinchuan Li ... Zhuo Shang, Zongqiang Wang* (CPU Nanjing)（Last/Corresponding (Zongqiang Wang, CPU)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>41586_2025_8678_MOESM11_ESM.xlsx (ED_Fig.7)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=DQS; lastModifiedBy=DQS; created=2024-12-23T14:30:00Z; modified=2025-01-09T05:47:35Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Main-Journal Nature 4-Spectrum (364-Point) Constant-Offset UV-Vis Fabrication (PC -&gt; SM)</span></p>
+      <p><b>精确坐标：</b><code>ED_Fig.7: L2:O92 (Mand B:PC 1:1, 1:2, 1:3, 1:5) -&gt; T96:W186 (Mand B:SM 1:1, 1:2, 1:3, 1:5)</code></p>
+      <p><b>逐格取证结论：</b>ALL 4 titration ratios x 91 wavelengths (364/364 data points) of Mandimycin B + Sphingomyelin (SM) UV-Vis spectra equal Mandimycin B + Phosphatidylcholine (PC) minus exact constants (-0.008, -0.007, -0.008, -0.003) with ZERO noise (max_err = 0.000000, &lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-02</span> PMID <code>39890804</code> — <i>Nature Communications</i> (2025) · <code>10.1038/s41467-024-54826-6</code></h3>
+      <p><b>样本池：</b><code>C101_B2_CPU_Nanjing_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Wanfeng Xu, Yun Wang ... Haiping Hao*, Lijuan Cao* (CPU Nanjing)（Co-Corresponding (Lijuan Cao &amp; Haiping Hao, CPU)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>41467_2024_54826_MOESM4_ESM.xlsx (Fig.2 &amp; Fig.3)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=XWF; lastModifiedBy=Wanfeng Xu; created=2015-06-05T18:19:34Z; modified=2024-11-21T02:29:45Z</code></p>
+      <p><b>异常类型：</b><span class="hl">3-Assay Fabrication Chain: Verbatim Clone + Tens-Digit Hand-Deletion + Exact -2.523656 Shift (81/81 Cells)</span></p>
+      <p><b>精确坐标：</b><code>Fig.2!J2:R8 (casp-3+GSDME 0-60m) -&gt; Fig.3!J2:R10 (DCA 0-80m) -&gt; Fig.3!J36:R44 (PFR+Gzmb 0-8m)</code></p>
+      <p><b>逐格取证结论：</b>(1) Fig.3c Control (21/21) verbatim cloned from Fig.2c GSDME; (2) Fig.3c DCA hand-edited from Fig.2c casp-3+GSDME by deleting tens digits (-10,-20,-40,-50) while preserving 4-5dp tails (17.08416-&gt;7.08416, 59.01634-&gt;9.01634); (3) ALL 81/81 cells (9 timepoints x 9 cols) of Fig.3i (PFR+Gzmb 0-8 min) equal Fig.3c (DCA 0-80 min) minus exact constant 2.523656 (&lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-03</span> PMID <code>39589393</code> — <i>eLife</i> (2024) · <code>10.7554/eLife.99162</code></h3>
+      <p><b>样本池：</b><code>C101_B2_CPU_Nanjing_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Yue Yang, Bin Huang ... Liang Jin*, Fangfang Zhang* (CPU Nanjing)（Co-Corresponding (Fangfang Zhang &amp; Liang Jin, CPU)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>elife-99162-data2.xls (Figure 5 :: Panel H)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=legacy_xls; lastModifiedBy=; created=; modified=</code></p>
+      <p><b>异常类型：</b><span class="hl">Exact Linear-Recurrence Synthetic WB Replicates (Rep2=1.1*Rep1-1800 / 1.05*Rep1-5)</span></p>
+      <p><b>精确坐标：</b><code>Figure 5: C44:E55 (β-Actin 12/12 rows) &amp; H47:J55 (TRAF3 9+/12 rows)</code></p>
+      <p><b>逐格取证结论：</b>12/12 β-Actin Western blot densitometry rows have Rep2 = 1.1*Rep1 - 1800 and Rep3 = 1.1*Rep2 - 1800 to 12dp (max_err=0.0); 9+ TRAF3 rows have Rep2 = 1.05*Rep1 - 5 and Rep3 = 1.05*Rep2 - 5 (max_err=0.0); pasted static floats.</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-04</span> PMID <code>40329008</code> — <i>Nature Metabolism</i> (2025) · <code>10.1038/s42255-025-01281-2</code></h3>
+      <p><b>样本池：</b><code>C101_B2_CPU_Nanjing_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Kaijun Pan, Yanan Gao ... Yi Zang*, Jia Li* (CPU / SIMM)（Senior/Corresponding (Jia Li, CPU/SIMM)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>42255_2025_1281_MOESM5_ESM.xlsx (Fig 3 :: Fig 3g &amp; Fig 3h)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=潘凯俊; lastModifiedBy=凯俊 潘; created=2015-06-05T18:19:34Z; modified=2025-03-07T01:59:50Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Cross-Gene Verbatim Clone (P65 == NFKBIA) Across Both Brain Regions (20/20 Mice)</span></p>
+      <p><b>精确坐标：</b><code>Fig 3!B45:K45 (Fig 3g mPFC P65) == B48:K48 (NFKBIA); Fig 3!B62:K62 (Fig 3h vHPC P65) == B65:K65 (NFKBIA)</code></p>
+      <p><b>逐格取证结论：</b>Two distinct genes (P65/RELA vs NFKBIA/IκBα) have 100% bit-for-bit identical 6dp RT-qPCR values across ALL 10/10 CON+STZ mice in mPFC (Fig. 3g) AND ALL 10/10 CON+STZ mice in vHPC (Fig. 3h) (&lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-05</span> PMID <code>39775529</code> — <i>Nature Metabolism</i> (2025) · <code>10.1038/s42255-024-01184-8</code></h3>
+      <p><b>样本池：</b><code>C101_B2_CPU_Nanjing_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Linyuan Peng, Siliang Xiang ... Zhongyuan Wang*, Minxian Qian* (CPU Nanjing)（Last/Corresponding (Minxian Qian, CPU)）</p>
+      <p><b>状态：</b>UNRETRACTED (2026 Author Correction s42255-026-01686-7 ONLY fixed Fig. 4c; ED Fig. 5b UNFIXED!)</p>
+      <p><b>工作簿：</b><code>42255_2024_1184_MOESM16_ESM.xlsx (ED Fig. 5b)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=linyuan Peng; lastModifiedBy=linyuan Peng; created=2015-06-05T18:19:34Z; modified=2024-06-23T07:48:15Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Cross-Metabolite Full 48-Cell Verbatim Clone (dGMP == Uridine) Surviving 2026 Correction</span></p>
+      <p><b>精确坐标：</b><code>ED Fig. 5b!A16:L19 (dGMP, 4 reps x 12 timepoints) == N25:Y28 (Uridine, 4 reps x 12 timepoints)</code></p>
+      <p><b>逐格取证结论：</b>ALL 48/48 4dp LC-MS/MS metabolome values (WT &amp; BKO, 0-20h, n=4) of Uridine (pyrimidine nucleoside) are verbatim clones of dGMP (purine deoxynucleotide), surviving uncorrected past the 2026 Author Correction (&lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-06</span> PMID <code>39496940</code> — <i>Oncogene</i> (2025) · <code>10.1038/s41388-024-03213-y</code></h3>
+      <p><b>样本池：</b><code>C101_B2_CPU_Nanjing_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Wentao Ning, Jingyan Yang ... Liang Jin*, Yi Pan* (CPU Nanjing)（Co-Corresponding (Yi Pan &amp; Liang Jin, CPU)）</p>
+      <p><b>状态：</b>UNRETRACTED (2025 Corrigendum s41388-025-03422-z ONLY fixed Fig. 3G; Fig. 2I UNFIXED!)</p>
+      <p><b>工作簿：</b><code>41388_2024_3213_MOESM3_ESM.xlsx (Figure-2 :: Fig. 2I)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=宁涛; lastModifiedBy=涛 宁; created=2015-06-05T18:19:34Z; modified=2024-10-01T01:48:12Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Clinical Breast-Cancer Cohort Patient-Value Duplication Padding (Invasive +6, Metastasis Yes +4)</span></p>
+      <p><b>精确坐标：</b><code>Figure-2!O36:O41 == O50:O55 (6 consec 5dp Invasive pts); Figure-2!R36:R39 == R44:R47 (4 consec 5dp Metastasis Yes pts)</code></p>
+      <p><b>逐格取证结论：</b>Stage panels total 82 unique patients (27+31+24), whereas Invasive (n=47, 41 unique) pads 6 consecutive verbatim 5dp values (88.85029..151.4638) to force 35+47=82, and Yes (n=38, 34 unique) pads 4 consecutive values (97.88854..151.4638); uncorrected in 2025 Corrigendum (&lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-07</span> PMID <code>41559078</code> — <i>Nature Communications</i> (2026) · <code>10.1038/s41467-026-68514-0</code></h3>
+      <p><b>样本池：</b><code>C101_B1_SMMU_NavalMed_Baseline</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Last/Corr: Shuo Fang* (SMMU Naval Medical University, Shanghai)（Last/Corresponding (Shuo Fang, SMMU)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>Data Availability.xlsx (Figure6 :: Fig. 6J vs Fig. 6K)</code> <b>[解包自 41467_2026_68514_MOESM6_ESM.zip]</b> ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=梓硕 王; lastModifiedBy=心里话; created=2025-07-27T02:29:00Z; modified=2025-12-01T05:01:30Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Cross-Cell-Type Full 72-Cell Verbatim Viability Clone (L929 Fibroblasts == TDSC Stem Cells) [Unpacked .zip]</span></p>
+      <p><b>精确坐标：</b><code>Figure6!J4:AG6 (Fig. 6J Cell Viability of L929 %) == Figure6!J11:AG13 (Fig. 6K Cell Viability of TDSC %)</code></p>
+      <p><b>逐格取证结论：</b>ALL 72/72 numeric cells (3 timepoints 12h/24h/48h x 4 treatments Control/HAPP/HAPP@EXO/HAPP@H-EXO x 6 replicates to 10 sig figs) are 100% bit-for-bit identical across two completely different cell types (L929 fibroblasts vs primary tendon-derived stem cells TDSCs), rescued via mandatory .zip unpacking.</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-08</span> PMID <code>28346439</code> — <i>Nature Cell Biology</i> (2017) · <code>10.1038/ncb3496</code></h3>
+      <p><b>样本池：</b><code>C101_A3_XinHuaFeng_Stratified</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Qian Zhang, Fansen Meng ... Bin Zhao, Xin-Hua Feng, Kun-Liang Guan, Pinglong Xu* (ZJU LSI)（3rd-from-Last Co-Author (Xin-Hua Feng, WITHOUT Long Zhang/Fangfang Zhou); Last/Corr: Pinglong Xu* (ZJU LSI)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>41556_2017_BFncb3496_MOESM83_ESM.xlsx (Fig 2, Fig 3, Fig 6, Supp Fig 2, Supp Fig 4)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=; lastModifiedBy=; created=2006-09-13T11:21:51Z; modified=2017-03-04T08:16:12Z</code></p>
+      <p><b>异常类型：</b><span class="hl">7-Panel Synthetic Constant-Ratio Replicate-3 Fabrication (n=2 -&gt; n=3, Exact x1.2300000000 etc.)</span></p>
+      <p><b>精确坐标：</b><code>Fig 2C (C3-&gt;C5 R13:R19 x1.23 exact), Fig 2A (x1.1353796), Fig 2B (x0.9481962), Fig 3 (x0.9036689), Fig 6D (x1.0684902), Supp Fig 2E (x1.0918080), Supp Fig 4B (x1.3547076)</code></p>
+      <p><b>逐格取证结论：</b>Across 7 distinct luciferase panels in 5 figures claiming &#x27;n = 3 independent experiments&#x27;, Rep1 &amp; Rep2 are 4dp measurements while Rep3 is a 15dp IEEE-754 float equal to exact scalar multiples of Rep1/Rep2 (incl. literal exact x1.2300000000 in Fig 2C, &lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-09</span> PMID <code>41387436</code> — <i>Nature Communications</i> (2025) · <code>10.1038/s41467-025-65982-8</code></h3>
+      <p><b>样本池：</b><code>C101_A2_HuasongLu_JinchuanHu_CunqiYe_ShixianLin</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Mengjie Li, Qian Ou ... Pinglong Xu, Cunqi Ye, Xiaojian Wang* (ZJU)（2nd-from-Last Co-Author (Cunqi Ye); Last/Corr: Xiaojian Wang* (ZJU)）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>41467_2025_65982_MOESM11_ESM.xlsx (F1 :: Fig. 1h left vs Fig. 1i left)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=木子木木夕水士口; lastModifiedBy=木木夕水士口 木子; created=2015-06-05T18:19:34Z; modified=2025-11-05T06:47:32Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Cross-Treatment Full 9-Cell 6dp RT-qPCR Verbatim Clone (Palmitic Acid PA == Oleic Acid OA)</span></p>
+      <p><b>精确坐标：</b><code>F1!D68:L68 (Fig. 1h left PA 0/6/12h RKIP mRNA) == F1!D82:L82 (Fig. 1i left OA 0/6/12h RKIP mRNA)</code></p>
+      <p><b>逐格取证结论：</b>ALL 9/9 6dp RKIP qRT-PCR replicates across 0h, 6h, 12h are 100% bit-for-bit identical between two distinct fatty-acid treatments (0.5 mM Palmitic Acid in Fig. 1h vs 0.5 mM Oleic Acid in Fig. 1i, &lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-10</span> PMID <code>35145325</code> — <i>Nature Metabolism</i> (2022) · <code>10.1038/s42255-021-00524-2</code></h3>
+      <p><b>样本池：</b><code>C101_A2_HuasongLu_JinchuanHu_CunqiYe_ShixianLin</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Jiang-Sha Zhao, Shuo Shi ... Cunqi Ye ... Tingbo Liang*, Zhimin Lu*, Yu-Xiong Feng* (ZJU)（Middle Co-Author (Cunqi Ye); Senior Corr: Yu-Xiong Feng*, Zhimin Lu*, Tingbo Liang*）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>42255_2021_524_MOESM8_ESM.xlsx (1I :: Fig. 1i)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=; lastModifiedBy=; created=2006-09-16T00:00:00Z; modified=2021-11-29T12:47:58Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Intra-Cohort Full 7-Timepoint Mouse Tumor-Curve Verbatim Clone (shGS Mouse #3 == Mouse #6)</span></p>
+      <p><b>精确坐标：</b><code>1I!N2:N8 (shGS Mouse #3, Days 6-38) == 1I!Q2:Q8 (shGS Mouse #6, Days 6-38)</code></p>
+      <p><b>逐格取证结论：</b>Two supposedly independent tumor-bearing mice in shGS cohort (n=9) share 7/7 verbatim longitudinal measurements across Days 6-38 [0.0871, 0.405, 0.691, 1.17, 1.26, 0.0187, 1.78] (&lt;f&gt;=0).</p>
+    </div>
+<div class="card">
+      <h3><span class="badge">C101-L1-11</span> PMID <code>32203417</code> — <i>Nature Cell Biology</i> (2020) · <code>10.1038/s41556-020-0485-0</code></h3>
+      <p><b>样本池：</b><code>C101_A2_HuasongLu_JinchuanHu_CunqiYe_ShixianLin</code> ｜ <b>分级/模态：</b><code>L1 / Source Data Excel</code></p>
+      <p><b>作者与角色：</b>Yi Lu, Tiantian Wu ... Huasong Lu, Qiang Zhou*, Yoav I Henis, Kunxin Luo* (UC Berkeley)（Co-Author (Huasong Lu, UC Berkeley postdoc); Senior Corr: Kunxin Luo* &amp; Qiang Zhou*）</p>
+      <p><b>状态：</b>UNRETRACTED (0 corrections)</p>
+      <p><b>工作簿：</b><code>41556_2020_485_MOESM2_ESM.xlsx (Fig. 1b :: TAZ 40 µM)</code>  ｜ <code>&lt;f&gt;=0</code> ｜ <code>creator=Microsoft Office User; lastModifiedBy=Microsoft Office User; created=2020-01-20T18:21:43Z; modified=2020-01-20T19:43:19Z</code></p>
+      <p><b>异常类型：</b><span class="hl">Microscopy Field Full 18-Droplet Verbatim Clone (TAZ 40 µM Fields #1 == Fields #3)</span></p>
+      <p><b>精确坐标：</b><code>Fig. 1b!G30:X30 (TAZ 40 µM Fields #1, 18 droplets) == Fig. 1b!G32:X32 (TAZ 40 µM Fields #3, 18 droplets)</code></p>
+      <p><b>逐格取证结论：</b>ALL 18/18 droplet area measurements of independent microscopy field #3 are 100% bit-for-bit identical to field #1 [3.359, 8.121, 0.241, 1.502, ..., 22.988] (&lt;f&gt;=0).</p>
+    </div>
+<h2>四、零假阳性（0% FP）审慎排除记录</h2>
+<table><thead><tr><th>PMID</th><th>样本池</th><th>期刊 (年份)</th><th>初筛信号</th><th>人工核验排除依据</th></tr></thead><tbody><tr><td><code>42436309</code></td><td>C101_A2 (Huasong Lu)</td><td>EMBO Rep 2026</td><td>EV5A (600/600) &amp; 5A (323/323) midpoints + 5C WB dups</td><td>核验表头证实第 3 列明确标注 &#x27;average&#x27;（2孔技术重复+均值列），5C 下方明确标注 &#x27;Combined&#x27; 汇总上方数据；100% 良性。</td></tr>
+<tr><td><code>41461651</code></td><td>C101_B1 (SMMU Wenwen Ren)</td><td>Nat Commun 2025</td><td>Fig S3d Passage 2 Young / Fig S3c Day 7 Young = 0.07340237 (43/43)</td><td>核验同表 R88 均值证实 100/1362.3539 = 0.07340237，即生长效率公式 Area(Day7)/mean(Day3)*100%；审慎排除为良性派生指标。</td></tr>
+<tr><td><code>42034608</code></td><td>C101_B1 (SMMU Wei-Dong Zhang)</td><td>Nat Commun 2026</td><td>Fig 8b/8c 内列重复 + 0-mod-3</td><td>表内 R18:R23 原始96孔板读数在 R29:R34 按 min-&gt;max 排序复列用于画图；0-mod-3 实为浓度梯度 [0.1, 1, 10]；100% 良性。</td></tr>
+<tr><td><code>41388020</code></td><td>C101_B2 (CPU Hequan Yao)</td><td>Nat Commun 2025</td><td>Fig.6A (102/121) &amp; Fig.6B (15/17) midpoints</td><td>第 3 列明确标注 &#x27;Mean (%)&#x27; 且含合法 &#x27;=AVERAGE(B4:C4)&#x27; 公式；100% 良性。</td></tr>
+<tr><td><code>40966286</code></td><td>C101_B2 (CPU Bin Dong)</td><td>PNAS 2025</td><td>sd02 公式 &#x27;=E3*0.1296&#x27; + sd06 Safety Factor -2x</td><td>列头明确为 Price(CNY) 转 Price(EUR) 汇率换算及安全系数参数扫描；100% 良性。</td></tr>
+<tr><td><code>39375367</code></td><td>C101_A1 (SAHZU Ben Wang)</td><td>Nat Commun 2024</td><td>Fig 2 KEGG/CellChat + Fig S4a PBC/Control 同 p 值</td><td>clusterProfiler qvalue/p.adjust 比例及 CellChat rankNet 双组同一检验 p 值输出；100% 良性。</td></tr>
+<tr><td><code>38418535</code></td><td>C101_A2 (Shixian Lin)</td><td>Nat Chem 2024</td><td>Fig 4E slope=-1 intercept=1.005 + ED7D==ED7F</td><td>列头明确为 &#x27;A520blank-A520&#x27; 补数换算；ED7F Mock 基线对照复用 ED7D；100% 良性。</td></tr>
+<tr><td><code>28440748</code></td><td>C101_A3 (Xin-Hua Feng)</td><td>eLife 2017</td><td>Sheet1 R54:R55 (D16/D18) == R56:R57 (D16/D18)</td><td>重复行仍原样标注相同标签 &#x27;D16/D18&#x27;（非伪造新时间点 D20/D22），属无害整理重复粘贴，不计 L1。</td></tr>
+<tr><td><code>41259504</code></td><td>C101_B2 (CPU Xinuo Li)</td><td>Sci Adv 2025</td><td>Data S7 R3:R150 == R151:R298 (148 行)</td><td>对称蛋白互作对 (GeneA-p300 与 p300-GeneA) 预测打分表；100% 良性。</td></tr>
+<tr><td><code>40592840</code></td><td>C101_B2 (CPU Lei Jiang)</td><td>Nat Commun 2025</td><td>ProteomeXchange PXD059903 初筛锁定</td><td>核验接口实际返回完整公开 JSON 联系人与元数据，系公开数据集（0/84 组学锁定）。</td></tr></tbody></table>
+</body></html>

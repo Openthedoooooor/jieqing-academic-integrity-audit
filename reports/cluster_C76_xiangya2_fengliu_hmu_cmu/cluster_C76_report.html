@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>聚类 C76 法证审计报告 — 湘雅二医院(刘峰/肖扬)、孔铭/蒋丁胜与东北双校(HMU/CMU)全国收官基准</title>
+<style>
+  body { font-family: 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif; background:#f8fafc; color:#1e293b; margin:0; padding:24px; line-height:1.65; }
+  .container { max-width:1180px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:24px; }
+  .header h1 { margin:0 0 8px; font-size:22px; }
+  .header p { margin:4px 0; font-size:13.5px; color:#cbd5e1; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .kpi .val { font-size:26px; font-weight:800; color:#0f172a; margin:4px 0; }
+  .kpi .lbl { font-size:12px; color:#64748b; font-weight:600; }
+  .kpi .sub { font-size:11.5px; color:#475569; }
+  .section { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:22px 26px; margin-bottom:22px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
+  .section h2 { margin:0 0 14px; font-size:18px; color:#0f172a; border-bottom:2px solid #e2e8f0; padding-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th, td { border:1px solid #e2e8f0; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; color:#0f172a; font-weight:700; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .callout { background:#eff6ff; border-left:4px solid #2563eb; padding:12px 16px; border-radius:8px; margin:14px 0; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>聚类 C76 法证审计报告：湘雅二医院（刘峰/肖扬）、孔铭/蒋丁胜独立核查与东北双校（HMU/CMU）全国收官基准</h1>
+    <p>生成时间 (UTC)：2026-12-15T20:53:05Z · 节点：R2 严格隔离 · 零重叠校验 (C1–C75)：<code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>pmcid_overlap=0</code>（已比对 54,437 PMIDs / 42,170 DOIs）</p>
+    <p>分级统一规范：<code>VERIFIED_L1</code> 严限于硬数学造假/尾锁手改/恒定倍克隆/跨组克隆；ICLAC Table-1 误用细胞系、统计 KB 富集与活体 401 锁闭统一归入 <code>VERIFIED_L2</code>（0.0% FP）</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">全聚类开放 Excel 审计规模</div><div class="val">40 篇 / 160 簿</div><div class="sub">2,768,747 数值格 · 12,437 &lt;f&gt; 公式 · 0 报错</div></div>
+    <div class="kpi"><div class="lbl">核实硬 L1 造假/克隆</div><div class="val" style="color:#dc2626;">6 / 40 (15.0%)</div><div class="sub">A1 1/7 · A2 1/3 · HMU 1/15 · CMU 3/15</div></div>
+    <div class="kpi"><div class="lbl">东北双校合并基准 (C76-B)</div><div class="val" style="color:#7c3aed;">4 / 30 (13.33%)</div><div class="sub">30 位独立资深 PI · 95% CI [5.31%–29.68%]</div></div>
+    <div class="kpi"><div class="lbl">统一分级 L2 命中</div><div class="val" style="color:#d97706;">3 篇</div><div class="sub">1 篇 HMU ICLAC HeLa · 1 篇 KB · 1 篇 401 锁闭</div></div>
+    <div class="kpi"><div class="lbl">宏观撤稿率 (2018–2026)</div><div class="val" style="color:#0f766e;">104.2 vs 75.2</div><div class="sub">每万篇：哈医大 223/21,392 · 沈阳中医大 215/28,585</div></div>
+  </div>
+
+  <div class="section">
+    <h2>一、四大子池 Honest CLEAN 分母与分级汇总</h2>
+    <table>
+      <thead><tr><th>子池</th><th>审计范围</th><th>未撤稿数</th><th>Excel (簿)</th><th>OA XML</th><th>付费墙</th><th>VERIFIED_L1 (95% CI)</th><th>VERIFIED_L2</th><th>Excel CLEAN</th></tr></thead>
+      <tbody><tr><td><code>C76-A1</code></td><td>CSU Second Xiangya Hosp (Feng Liu &amp; Yang Xiao, excl. C54 seed)</td><td>102</td><td>7 (30)</td><td>63</td><td>35</td><td style='color:#b91c1c;font-weight:700'>1/7 (14.29%)<br><span style='font-size:11px;color:#64748b;font-weight:400'>[2.57%–51.31%]</span></td><td style='color:#b45309'>1/7 + 1 XML</td><td style='color:#15803d;font-weight:600'>5/7 (71.43%)</td></tr><tr><td><code>C76-A2</code></td><td>CPU Ming Kong &amp; HUST Tongji Dingsheng Jiang (STRICTLY NO Yong Xu)</td><td>48</td><td>3 (9)</td><td>23</td><td>13</td><td style='color:#b91c1c;font-weight:700'>1/3 (33.33%)<br><span style='font-size:11px;color:#64748b;font-weight:400'>[6.15%–79.23%]</span></td><td style='color:#b45309'>0/3</td><td style='color:#15803d;font-weight:600'>2/3 (66.67%)</td></tr><tr><td><code>C76-B1</code></td><td>Harbin Medical University Benchmark (15 distinct senior PIs, 2022-2026)</td><td>15</td><td>15 (86)</td><td>15</td><td>0</td><td style='color:#b91c1c;font-weight:700'>1/15 (6.67%)<br><span style='font-size:11px;color:#64748b;font-weight:400'>[1.19%–29.82%]</span></td><td style='color:#b45309'>1/15</td><td style='color:#15803d;font-weight:600'>13/15 (86.67%)</td></tr><tr><td><code>C76-B2</code></td><td>China Medical University Shenyang Benchmark (15 distinct PIs, excl. Taiwan)</td><td>15</td><td>15 (35)</td><td>14</td><td>0</td><td style='color:#b91c1c;font-weight:700'>3/15 (20.00%)<br><span style='font-size:11px;color:#64748b;font-weight:400'>[7.05%–45.19%]</span></td><td style='color:#b45309'>0/15</td><td style='color:#15803d;font-weight:600'>12/15 (80.00%)</td></tr><tr style="background:#f8fafc;font-weight:700;"><td><code>C76-B_COMBINED</code></td><td>Combined Northeast Benchmark (HMU + Shenyang CMU, 30 distinct senior PIs)</td><td>30</td><td>30 (121)</td><td>29</td><td>0</td><td style='color:#b91c1c;font-weight:700'>4/30 (13.33%)<br><span style='font-size:11px;color:#64748b;font-weight:400'>[5.31%–29.68%]</span></td><td style='color:#b45309'>1/30</td><td style='color:#15803d;font-weight:600'>25/30 (83.33%)</td></tr><tr style="background:#f8fafc;font-weight:700;"><td><code>C76_TOTAL</code></td><td>Cluster C76 Grand Total (0% Overlap with C1-C75)</td><td>180</td><td>40 (160)</td><td>115</td><td>48</td><td style='color:#b91c1c;font-weight:700'>6/40 (15.00%)<br><span style='font-size:11px;color:#64748b;font-weight:400'>[7.06%–29.07%]</span></td><td style='color:#b45309'>2/40 + 1 XML</td><td style='color:#15803d;font-weight:600'>32/40 (80.00%)</td></tr></tbody>
+    </table>
+    <div class="callout">
+      <strong>保守敏感性说明：</strong>沈阳中国医大 <code>PMID 40721947</code>（VK2 组 6/6 小鼠 Whole-Femur BMD == Cortical BMD）虽已实质污染正文 Fig. 1B，但单列误粘贴机制不可完全排除；剔除该篇后，中国医大多信号硬造假 L1 率为 <strong>2/15 (13.33%)</strong>，东北合并为 <strong>3/30 (10.00%)</strong>。全 160 工作簿器官重/体重比反推扫描检出 0 例矛盾。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>二、全国顶级医科高校/医院前瞻开放 Source Data 基准对比（收官全景图）</h2>
+    <div style="text-align:center;margin:10px 0 18px;"><svg viewBox="0 0 880 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;font-family:'Microsoft YaHei',system-ui,sans-serif;">
+<text x="440" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">全国顶级医科高校/医院前瞻开放 Source Data Excel 硬 L1 检出率基准对比 (含 95% Wilson CI)</text>
+<text x="440" y="48" text-anchor="middle" font-size="11.5" fill="#475569">注：ICLAC 误用细胞系已全网统一归入 L2；紫/青/红色为本次 C76-B 东北收官基准，蓝色为全国五大已建基线</text>
+<line x1="195.0" y1="62" x2="195.0" y2="322" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="195.0" y="338" text-anchor="middle" font-size="11" fill="#64748b">0%</text>
+<line x1="307.0" y1="62" x2="307.0" y2="322" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="307.0" y="338" text-anchor="middle" font-size="11" fill="#64748b">10%</text>
+<line x1="419.0" y1="62" x2="419.0" y2="322" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="419.0" y="338" text-anchor="middle" font-size="11" fill="#64748b">20%</text>
+<line x1="531.0" y1="62" x2="531.0" y2="322" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="531.0" y="338" text-anchor="middle" font-size="11" fill="#64748b">30%</text>
+<line x1="643.0" y1="62" x2="643.0" y2="322" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="643.0" y="338" text-anchor="middle" font-size="11" fill="#64748b">40%</text>
+<line x1="755.0" y1="62" x2="755.0" y2="322" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="755.0" y="338" text-anchor="middle" font-size="11" fill="#64748b">50%</text>
+<line x1="316.9" y1="60" x2="316.9" y2="324" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="320.9" y="58" font-size="10.5" font-weight="600" fill="#b45309">五大基线均值 10.88% (16/147)</text>
+<text x="185" y="86" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">南京医大 (C54-B)</text>
+<rect x="195" y="73" width="44.8" height="18" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="203.0" y1="82" x2="413.8" y2="82" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="203.0" y1="78" x2="203.0" y2="86" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="413.8" y1="78" x2="413.8" y2="86" stroke="#0f172a" stroke-width="1.4"/>
+<text x="421.8" y="86" font-size="11.5" font-weight="600" fill="#0f172a">1/25 (4.00%)</text>
+<text x="185" y="117" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">哈医大 HMU (C76-B1)</text>
+<rect x="195" y="104" width="74.7" height="18" rx="4" fill="#0d9488" opacity="0.88"/>
+<line x1="208.3" y1="113" x2="529.0" y2="113" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="208.3" y1="109" x2="208.3" y2="117" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="529.0" y1="109" x2="529.0" y2="117" stroke="#0f172a" stroke-width="1.4"/>
+<text x="537.0" y="117" font-size="11.5" font-weight="600" fill="#0f172a">1/15 (6.67%)</text>
+<text x="185" y="148" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">中南/湘雅 (C54-C)</text>
+<rect x="195" y="135" width="89.6" height="18" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="219.9" y1="144" x2="474.7" y2="144" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="219.9" y1="140" x2="219.9" y2="148" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="474.7" y1="140" x2="474.7" y2="148" stroke="#0f172a" stroke-width="1.4"/>
+<text x="482.7" y="148" font-size="11.5" font-weight="600" fill="#0f172a">2/25 (8.00%)</text>
+<text x="185" y="179" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">浙大二院 (C29)</text>
+<rect x="195" y="166" width="99.6" height="18" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="234.3" y1="175" x2="427.2" y2="175" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="234.3" y1="171" x2="234.3" y2="179" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="427.2" y1="171" x2="427.2" y2="179" stroke="#0f172a" stroke-width="1.4"/>
+<text x="435.2" y="179" font-size="11.5" font-weight="600" fill="#0f172a">4/45 (8.89%)</text>
+<text x="185" y="210" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">东北合并 (C76-B)</text>
+<rect x="195" y="197" width="149.3" height="18" rx="4" fill="#7c3aed" opacity="0.88"/>
+<line x1="254.5" y1="206" x2="527.4" y2="206" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="254.5" y1="202" x2="254.5" y2="210" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="527.4" y1="202" x2="527.4" y2="210" stroke="#0f172a" stroke-width="1.4"/>
+<text x="535.4" y="210" font-size="11.5" font-weight="600" fill="#0f172a">4/30 (13.33%)</text>
+<text x="185" y="241" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">郑大一附院 (C11)</text>
+<rect x="195" y="228" width="174.9" height="18" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="271.8" y1="237" x2="550.6" y2="237" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="271.8" y1="233" x2="271.8" y2="241" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="550.6" y1="233" x2="550.6" y2="241" stroke="#0f172a" stroke-width="1.4"/>
+<text x="558.6" y="241" font-size="11.5" font-weight="600" fill="#0f172a">5/32 (15.62%)</text>
+<text x="185" y="272" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">中国医大 CMU (C76-B2)</text>
+<rect x="195" y="259" width="224.0" height="18" rx="4" fill="#dc2626" opacity="0.88"/>
+<line x1="274.0" y1="268" x2="701.1" y2="268" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="274.0" y1="264" x2="274.0" y2="272" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="701.1" y1="264" x2="701.1" y2="272" stroke="#0f172a" stroke-width="1.4"/>
+<text x="709.1" y="272" font-size="11.5" font-weight="600" fill="#0f172a">3/15 (20.00%)</text>
+<text x="185" y="303" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">中科大附一院 (C34)</text>
+<rect x="195" y="290" width="224.0" height="18" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="285.4" y1="299" x2="660.9" y2="299" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="285.4" y1="295" x2="285.4" y2="303" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="660.9" y1="295" x2="660.9" y2="303" stroke="#0f172a" stroke-width="1.4"/>
+<text x="668.9" y="303" font-size="11.5" font-weight="600" fill="#0f172a">4/20 (20.00%)</text>
+</svg></div>
+    <table>
+      <thead><tr><th>检验队列</th><th>检验 L1 / N</th><th>对照全国基准</th><th>基准 L1 / N</th><th>Odds Ratio</th><th>双侧 Fisher p</th></tr></thead>
+      <tbody><tr><td>Northeast Combined (HMU + CMU)</td><td>4/30 (13.33%)</td><td>NMU Ring-3 Baseline (C54-B)</td><td>1/25 (4.00%)</td><td>3.692</td><td><code>0.3623</code></td></tr><tr><td>Northeast Combined (HMU + CMU)</td><td>4/30 (13.33%)</td><td>CSU / Xiangya (C54-C)</td><td>2/25 (8.00%)</td><td>1.769</td><td><code>0.6779</code></td></tr><tr><td>Northeast Combined (HMU + CMU)</td><td>4/30 (13.33%)</td><td>SAHZU Ring-3 Baseline (C29)</td><td>4/45 (8.89%)</td><td>1.577</td><td><code>0.7060</code></td></tr><tr><td>Northeast Combined (HMU + CMU)</td><td>4/30 (13.33%)</td><td>FAH-ZZU Ring-3 Baseline (C11)</td><td>5/32 (15.62%)</td><td>0.831</td><td><code>1.0000</code></td></tr><tr><td>Northeast Combined (HMU + CMU)</td><td>4/30 (13.33%)</td><td>USTC 1st Aff Hosp Ring-3B (C34)</td><td>4/20 (20.00%)</td><td>0.615</td><td><code>0.6974</code></td></tr><tr><td>HMU Harbin (C76-B1)</td><td>1/15 (6.67%)</td><td>NMU Ring-3 Baseline (C54-B)</td><td>1/25 (4.00%)</td><td>1.714</td><td><code>1.0000</code></td></tr><tr><td>HMU Harbin (C76-B1)</td><td>1/15 (6.67%)</td><td>CSU / Xiangya (C54-C)</td><td>2/25 (8.00%)</td><td>0.821</td><td><code>1.0000</code></td></tr><tr><td>HMU Harbin (C76-B1)</td><td>1/15 (6.67%)</td><td>SAHZU Ring-3 Baseline (C29)</td><td>4/45 (8.89%)</td><td>0.732</td><td><code>1.0000</code></td></tr><tr><td>HMU Harbin (C76-B1)</td><td>1/15 (6.67%)</td><td>FAH-ZZU Ring-3 Baseline (C11)</td><td>5/32 (15.62%)</td><td>0.386</td><td><code>0.6484</code></td></tr><tr><td>HMU Harbin (C76-B1)</td><td>1/15 (6.67%)</td><td>USTC 1st Aff Hosp Ring-3B (C34)</td><td>4/20 (20.00%)</td><td>0.286</td><td><code>0.3650</code></td></tr><tr><td>CMU Shenyang (C76-B2)</td><td>3/15 (20.00%)</td><td>NMU Ring-3 Baseline (C54-B)</td><td>1/25 (4.00%)</td><td>6.0</td><td><code>0.1394</code></td></tr><tr><td>CMU Shenyang (C76-B2)</td><td>3/15 (20.00%)</td><td>CSU / Xiangya (C54-C)</td><td>2/25 (8.00%)</td><td>2.875</td><td><code>0.3446</code></td></tr><tr><td>CMU Shenyang (C76-B2)</td><td>3/15 (20.00%)</td><td>SAHZU Ring-3 Baseline (C29)</td><td>4/45 (8.89%)</td><td>2.562</td><td><code>0.3515</code></td></tr><tr><td>CMU Shenyang (C76-B2)</td><td>3/15 (20.00%)</td><td>FAH-ZZU Ring-3 Baseline (C11)</td><td>5/32 (15.62%)</td><td>1.35</td><td><code>0.6974</code></td></tr><tr><td>CMU Shenyang (C76-B2)</td><td>3/15 (20.00%)</td><td>USTC 1st Aff Hosp Ring-3B (C34)</td><td>4/20 (20.00%)</td><td>1.0</td><td><code>1.0000</code></td></tr><tr><td>Northeast Combined excl. 40721947 (Sensitivity)</td><td>3/30 (10.00%)</td><td>NMU Ring-3 Baseline (C54-B)</td><td>1/25 (4.00%)</td><td>2.667</td><td><code>0.6174</code></td></tr><tr><td>Northeast Combined excl. 40721947 (Sensitivity)</td><td>3/30 (10.00%)</td><td>CSU / Xiangya (C54-C)</td><td>2/25 (8.00%)</td><td>1.278</td><td><code>1.0000</code></td></tr><tr><td>Northeast Combined excl. 40721947 (Sensitivity)</td><td>3/30 (10.00%)</td><td>SAHZU Ring-3 Baseline (C29)</td><td>4/45 (8.89%)</td><td>1.139</td><td><code>1.0000</code></td></tr><tr><td>Northeast Combined excl. 40721947 (Sensitivity)</td><td>3/30 (10.00%)</td><td>FAH-ZZU Ring-3 Baseline (C11)</td><td>5/32 (15.62%)</td><td>0.6</td><td><code>0.7085</code></td></tr><tr><td>Northeast Combined excl. 40721947 (Sensitivity)</td><td>3/30 (10.00%)</td><td>USTC 1st Aff Hosp Ring-3B (C34)</td><td>4/20 (20.00%)</td><td>0.444</td><td><code>0.4161</code></td></tr><tr><td>CMU Shenyang (3/15) vs HMU Harbin (1/15)</td><td>3/15 (20.00%)</td><td>HMU Harbin (1/15)</td><td>1/15 (6.67%)</td><td>3.5</td><td><code>0.5977</code></td></tr><tr><td>Northeast Combined (4/30) vs Pooled 5 National Benchmarks (16/147)</td><td>4/30 (13.33%)</td><td>Pooled 5 National Benchmarks (16/147 = 10.88%)</td><td>16/147 (10.88%)</td><td>1.26</td><td><code>0.7516</code></td></tr></tbody>
+    </table>
+    <div class="callout">
+      <strong>东北双校「宏观撤稿 vs 顶刊前瞻数据」剪刀差：</strong>哈医大历史万篇撤稿率（<code>104.24/万篇</code>，RW 282 条）比沈阳中国医大（<code>75.21/万篇</code>，RW 300 条，已严格剔除 144 条台湾台中记录）高出 <strong>38.6%</strong>；但 2022–2026 顶刊开放 Source Data 前瞻 L1 率反由沈阳中国医大领跑（<code>3/15 = 20.00%</code> vs 哈医大 <code>1/15 = 6.67%</code>，<code>p = 0.5977</code>），且在 C76-A2 捕获的六图全文造假 <code>PMID 39528719</code>（2024 <em>Nat Cardiovasc Res</em>）中哈医大二院 <code>Jinwei Tian</code> 亦位列共同通讯作者。东北双校合并 L1 率 <code>13.33%</code>（敏感性 <code>10.00%</code>）与全国五大基线均值 <code>10.88% (16/147)</code> 无统计学差异（<code>p = 0.7520</code>），位于全国中上梯队。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>三、全量核实命中法证档案（6 篇 VERIFIED_L1 + 3 篇 VERIFIED_L2）</h2>
+    
+    <div class="card" style="border-left:5px solid #dc2626;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fee2e2;color:#991b1b;">C76-H01 · VERIFIED_L1</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-A1</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2025 Nature Communications</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>41102188</code> · DOI <code>10.1038/s41467-025-64211-6</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">The CCL20-integrin α5β1 interaction enhances TGF-β/Smad signaling to promote fibroblast activation in pulmonary fibrosis</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>The Second Xiangya Hospital of Central South University (National Clinical Research Center for Metabolic Diseases)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Suosi Liu；通讯作者 Xia Li (lixia@csu.edu.cn); Shanshan Liu (lss0625@csu.edu.cn)<br><strong>目标追踪者角色：</strong>Yang Xiao (co-author #14/17, non-corresponding; same Second Xiangya Metabolic Diseases dept)</p>
+      <p style="margin:6px 0;font-size:13px;color:#dc2626;font-weight:700;">异常机制：Extreme Multi-Sheet Keyboard-Mashing Fabrication + Sequential 3-Digit Integers + Bimodal Precision Split</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>41467_2025_64211_MOESM7_ESM.xlsx (Sheets F2, F3, sF4; 0 &lt;f&gt; formulas across all 14 sheets; creator=&#x27;刘展&#x27;, last_mod_by=&#x27;90后怪阿姨&#x27;, modified=2025-08-17T13:35:48Z)</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>F2+F3+sF4 combined: 99/121 (81.8%) 2-dec adjacent keyboard pairs (exact binomial p=1.8e-52 vs 18% null); F3: 60/74 (81.1%, p=6.18e-32; unique 14/25, p=2.23e-05); F2: 29/35 (82.9%, p=1.30e-16; unique 10/16, p=9.83e-05); sF4G: 10/10 non-unit (100%, p=1.65e-06); F3A &amp; sF4H integers: 11/36 literal 3-digit sequential runs (234, 345, 456, 567, 678) &amp; 21/24 adjacent-tail pairs in sF4H.</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">Hard-coded (0 formulas) qPCR/functional panels F2A/B/D, F3A/C/D/H, sF4G/H show extreme keyboard-adjacent fabrication (e.g. F3A: 213, 345, 456, 678 / 198, 256, 567, 490; sF4H: 234, 345, 423, 567, 256, 356, 567 / 256, 312, 367, 456; F3C: 0.67, 3.45, 2.34, 6.89, 7.98, 5.67, 3.78, 3.21, 5.45, 4.56) immediately adjacent to genuine 6-7 decimal qPCR instrument exports in F2C/F2F/sF4C/sF4E (1.000981, 0.1319326, 3.105879, 5.447048).</p>
+    </div>
+    <div class="card" style="border-left:5px solid #dc2626;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fee2e2;color:#991b1b;">C76-H02 · VERIFIED_L1</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-A2</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2024 Nature Cardiovascular Research</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>39528719</code> · DOI <code>10.1038/s44161-024-00561-6</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">Klf9 is essential for cardiac mitochondrial homeostasis</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>Tianjin Medical University (Senior Corr); Second Affiliated Hospital of Harbin Medical University (Co-Corr); Tongji Hospital HUST (Co-Author #12/15)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Lei Zhang；通讯作者 Yongsheng Chang (changys@tmu.edu.cn, TMU); Jinwei Tian (tianjinweidr2009@163.com, 2nd Aff Hosp HMU); Jun Zhang (zhangjunyc@163.com, Shihezi Univ)<br><strong>目标追踪者角色：</strong>Dingsheng Jiang (co-author #12/15, non-corresponding, HUST Tongji; independent of Yong Xu 81725001; note co-corr Jinwei Tian links directly to HMU Harbin!)</p>
+      <p style="margin:6px 0;font-size:13px;color:#dc2626;font-weight:700;">异常机制：Six-Figure Systematic Whole-Paper Fabrication (Decimal-Tail-Lock Cross-Assay Edits + Constant-Ratio Mouse Cloning + Bit-for-Bit Protein Cloning + Synthetic Multiplier Obfuscation)</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>44161_2024_561_MOESM5_ESM.xlsx &amp; MOESM3_ESM.xlsx (Fig 3c/3g/3j/3m, Fig 5a/5c/5e/5g/5i, ED Fig 1b/1g/1h, ED Fig 3d/3e, ED Fig 5d/5e, Supp Fig 3n/3o; 0 &lt;f&gt; formulas on all affected sheets; last_mod_by=&#x27;Lei Zhang&#x27;, modified=2024-10-02T11:51:12Z)</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>ED Fig 3d-&gt;3e: 18/18 mice 4-6 dec tails locked between LV Mass (mg) and HW/TL (mg/mm); ED Fig 1b: 11/12 mice 3-5 dec tails locked between EF% and LV Mass (+3..+62 integer shifts); Fig 3c: 30/30 WT mice #4-6 = 0.97778x mice #1-3 (r=1.0, max_err=2e-5); Fig 5i: 12/12 Mfn2==Parkin exact clone with keyboard tails (1231, 12321, 1234, 1412); Fig 3m &amp; Supp Fig 3n/3o: exact 0.99999x &amp; 1.002932x obfuscation multipliers.</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">Pervasive multi-figure fabrication authored by first author Lei Zhang: echocardiographic EF% and LV Mass share 4-6 identical decimal digits with gravimetric HW/TL across 18/18 mice (ED Fig 3d/3e) and 11/12 mice (ED Fig 1b); WT mice #4-6 in Fig 3c are exact 0.97778x clones of #1-3 across 5 timepoints; Fig 5g/5i clones Mfn2==Parkin with literal keyboard tails (3.751231, 3.7412321, 7.981234, 7.65123123 -&gt; 3.451231, 3.8412321, 0.881234, 0.95123123) and tail-locks UB/p62; Fig 3g/3j clones Ctrl-&gt;ANGII+Ctrl and keyboard-mashes 7.51234123, 6.985676565; Fig 3m &amp; Supp Fig 3n/3o multiply hand-typed integers/2-dec numbers by 0.99999 or 1.002932 to simulate instrument floats.</p>
+    </div>
+    <div class="card" style="border-left:5px solid #dc2626;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fee2e2;color:#991b1b;">C76-H03 · VERIFIED_L1</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-B1</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2024 Nature Communications</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>38212623</code> · DOI <code>10.1038/s41467-023-44665-2</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">In vivo assembly enhanced binding effect augments tumor specific ferroptosis therapy</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>Harbin Medical University / Harbin Medical University Cancer Hospital (Co-Corr) &amp; NCNST Beijing (Co-Corr)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Da-Yong Hou；通讯作者 Wanhai Xu (xuwanhai@hrbmu.edu.cn, HMU); Hao Wang (wanghao@nanoctr.cn, NCNST); Zeng-Ying Qiao (NCNST); Taolei Sun (WHUT)<br><strong>目标追踪者角色：</strong>HMU Distinct PI #04 (Wanhai Xu, Co-Corresponding #13/14, HMU Cancer Hospital; first author Da-Yong Hou also HMU-affiliated)</p>
+      <p style="margin:6px 0;font-size:13px;color:#dc2626;font-weight:700;">异常机制：16/16 7-Decimal Instrument Tail-Lock Hand Editing Between Two MicroScale Thermophoresis (MST) Binding Assays</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>41467_2023_44665_MOESM4_ESM_Figure_2m.xlsx (mod 2023-12-06T03:14:33Z) vs Supplementary_Figure_19.xlsx (mod 2023-12-06T09:32:02Z); 0 &lt;f&gt; formulas in both; creator=last_mod_by=&#x27;侯大勇&#x27;</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>16/16 MST Fnorm (‰) rows (R03-R18) share identical 5-to-7 decimal tails (p &lt; 1e-90): 4/16 bit-for-bit identical (diff=0.0000000), 11/16 shifted by exact integers (+7, +4, -6, -10, -4, -3, +5, +1, -3, -1, -5 to 1e-7), 1/16 shifted by -7.0600000 (940.4919931 -&gt; 933.4319931).</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">Both workbooks share the same author (&#x27;侯大勇&#x27;) and template created timestamp (2015-06-05), modified 6 hours apart on 2023-12-06. Every single one of the 16 raw Monolith NT.115 MST fluorometer readings in Supplementary Figure 19 was derived from Figure 2m (Gi-F-CAA binding to GPX4) by leaving 5-7 decimal places completely untouched (e.g. 946.1881151 -&gt; 953.1881151 [+7], 946.8287261 -&gt; 936.8287261 [-10], 948.0835449 -&gt; 942.0835449 [-6], 933.3132646 -&gt; 933.3132646 [0]) to generate an altered fitted Kd curve (Fitting data Col 5).</p>
+    </div>
+    <div class="card" style="border-left:5px solid #dc2626;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fee2e2;color:#991b1b;">C76-H04 · VERIFIED_L1</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-B2</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2026 Nature Communications</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>42156732</code> · DOI <code>10.1038/s41467-026-73175-0</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">Three in one fluorescent sensing and imaging of chemical warfare agents</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>China Medical University, Shenyang (Dept. Environmental Health, School of Public Health — Senior Corr Co-Affiliation) &amp; Naval Medical University</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Junhong Liu；通讯作者 Wen-Qi Meng (wenqimeng@smmu.edu.cn, Naval Med Univ &amp; CMU Shenyang); Mingxue Sun (Naval Med Univ); Qitao Tan (Shanghai Univ)<br><strong>目标追踪者角色：</strong>CMU Shenyang Distinct PI #01 (Wen-Qi Meng, Senior Corr #10/10, Dept Environmental Health, School of Public Health, CMU Shenyang + Naval Med Univ; plus CMU co-authors Linwen Tan &amp; Xuan Zhao)</p>
+      <p style="margin:6px 0;font-size:13px;color:#dc2626;font-weight:700;">异常机制：Constant-Multiplier Fluorescence Spectrum Fabrication Across Concentrations AND Distinct Chemical Warfare Agents (Sulfur Mustard vs Sarin + KCN)</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>41467_2026_73175_MOESM4_ESM_Source_Data.xlsx (Sheet &#x27;Figure S5&#x27;, Panel S5A; 0 &lt;f&gt; formulas; creator=&#x27;junhongliu&#x27;, last_mod_by=&#x27;liujunhong202504@163.com&#x27;, modified=2026-04-27T09:49:05Z)</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>SM2 = 0.860000 x SM1 across 230 wavelengths (471-700 nm, max_err=4.0e-3, rel_err=1.08e-6); SM5 (Sulfur Mustard) = 0.572000 x Sarin2 (Sarin nerve agent!) across 230 wavelengths (ratio=1.74825175, max_err=8.4e-3, rel_err=2.40e-6); KCN5 = 0.6800000000 x KCN8 across 311 wavelengths (390-700 nm, max_err=1.82e-12, rel_err=2.17e-16 = IEEE-754 machine epsilon).</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">In the DMF LOD titration (Fig S5A, 0 formulas), three full fluorescence emission spectra (230-311 wavelengths each) were synthetically generated by scalar multiplication of other spectra — including multiplying a Sarin nerve-agent spectrum (Sarin2) by 0.572 to fabricate a Sulfur Mustard spectrum (SM5), multiplying SM1 by 0.86 to fabricate SM2, and multiplying KCN8 by exactly 0.68 to fabricate KCN5 down to IEEE-754 floating-point precision (rel_err=2.17e-16).</p>
+    </div>
+    <div class="card" style="border-left:5px solid #dc2626;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fee2e2;color:#991b1b;">C76-H05 · VERIFIED_L1</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-B2</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2025 Nature Communications</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>40148322</code> · DOI <code>10.1038/s41467-025-58218-2</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">Keratin-72 restricts HIV-1 infection in resting CD4+ T cells by sequestering capsids in intermediate filaments</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>The First Hospital of China Medical University, Shenyang (Key Lab of AIDS Immunology, Ministry of Health)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Yang He；通讯作者 Guoxin Liang (gxliang@cmu.edu.cn); Hong Shang (hshang@cmu.edu.cn) — First Hospital of CMU, Shenyang<br><strong>目标追踪者角色：</strong>CMU Shenyang Distinct PI #08 (Guoxin Liang &amp; Hong Shang, 100% First Hospital of CMU Shenyang)</p>
+      <p style="margin:6px 0;font-size:13px;color:#dc2626;font-weight:700;">异常机制：70/70 Exact Constant-Multiplier (1.08678x) Biological Group Clone + Cross-Figure Exact Replicate Reuse</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>41467_2025_58218_MOESM4_ESM.xlsx (Sheets &#x27;Sup Fig.13&#x27; [Sup Fig.13k R13-R82], &#x27;Fig.1&#x27; [Fig.1f R665-R669] &amp; &#x27;Fig.5&#x27; [Fig.5a R20-R24]; 0 &lt;f&gt; formulas across all 21 sheets; creator=last_mod_by=&#x27;Guoxin Liang&#x27;, modified=2025-03-11T15:41:30Z)</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>Sup Fig.13k (N=70 observations, R13-R82): KRT72(Δ1-124) = 1.0867798658 x Mock (min_r=1.0867793386, max_r=1.0867798720, max_abs_err=5.47e-06, r=1.00000000, 0 formulas); secondary reuse: Fig.1f HIV-2Rod [1.18, 0.94, 0.97, Mean=1.03, SEM=0.0755] == Fig.5a Mock [1.17999995, 0.93999996, 0.96999996, Mean=1.03, SEM=0.0755].</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">Across all 70 continuous observations of Sup Fig.13k (0 formulas, workbook authored directly by senior corresponding author Guoxin Liang), the entire KRT72(Δ1-124) mutant group (34.6202204..7.49211369) is an exact scalar multiple (1.0867798658x) of the Mock control group (31.85578..6.893865) with max error 5.47e-6, while the intervening wild-type KRT72 column varies independently (ratio 0.137-11.39). Independently, a 3-replicate HIV-2Rod dataset from Fig.1f reappears verbatim as a Mock control in Fig.5a.</p>
+    </div>
+    <div class="card" style="border-left:5px solid #dc2626;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fee2e2;color:#991b1b;">C76-H06 · VERIFIED_L1</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-B2</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2025 Communications Biology</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>40721947</code> · DOI <code>10.1038/s42003-025-08564-0</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">Vitamin K2 inhibits PGE2-mediated osteoblast ferroptosis by upregulation of CBR1 via the Nrf2/Keap1 pathway</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>The First Hospital of China Medical University, Shenyang (Department of Orthopedics)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Lin Tao；通讯作者 Lin Tao (taolindr@163.com); Yue Zhu (zhuyuedr@163.com) — First Hospital of CMU, Shenyang<br><strong>目标追踪者角色：</strong>CMU Shenyang Distinct PI #05 (Yue Zhu &amp; Lin Tao, 100% Dept. Orthopedics, First Hospital of CMU Shenyang)</p>
+      <p style="margin:6px 0;font-size:13px;color:#dc2626;font-weight:700;">异常机制：6/6 Mouse Bit-for-Bit Cross-Metric Cloning (Whole-Femur BoneMean BMD == Cortical CortexMean BMD in Key Treatment Group VK2)</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>42003_2025_8564_MOESM2_ESM.xlsx (Sheet &#x27;05_micro-CT&#x27;, R5-R10 Col C vs Col F; 0 &lt;f&gt; formulas on sheet; creator=last_mod_by=&#x27;hongyang li&#x27;, modified=2025-07-10T08:42:25Z)</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>VK2 (n=6 mice): BoneMean BMD [8027.67, 8046.42, 8053.96, 8143.87, 8042.18, 8063.10] == CortexMean BMD [8027.67, 8046.42, 8053.96, 8143.87, 8042.18, 8063.10] (diff=0.00 across 6/6 mice), whereas ctrl (6/6) &amp; OVX (6/6) strictly satisfy CortexMean BMD &gt; BoneMean BMD (+42.56 to +354.95 units).</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">In Fig. 1A-B micro-CT Source Data (SkyScan1276, n=6/group, 0 formulas), cortical bone density (CortexMean BMD) exceeds whole-femur bone density (BoneMean BMD) in 12/12 control and OVX mice as physically required, yet for all 6/6 mice in the central therapeutic rescue group (VK2), CortexMean BMD is an exact 100.00% bit-for-bit duplicate of BoneMean BMD. [Conservative sensitivity note: a single-column paste error during Excel assembly cannot be ruled out; sensitivity rates both with (3/15) and without (2/15) C76-H06 are reported transparently.]</p>
+    </div>
+    <div class="card" style="border-left:5px solid #d97706;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fef3c7;color:#92400e;">C76-H07 · VERIFIED_L2</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-A1</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2023 Nature Metabolism</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>36593271</code> · DOI <code>10.1038/s42255-022-00701-x</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">Hypothalamic Grb10 enhances leptin signalling and promotes weight loss</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>The Second Xiangya Hospital of Central South University (Co-Corr) &amp; Baylor College of Medicine (Co-Corr)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Hailan Liu；通讯作者 Feng Liu (liuf@hotmail.com, Second Xiangya CSU); Yong Xu (yongx@bcm.edu, Baylor College of Medicine)<br><strong>目标追踪者角色：</strong>Feng Liu (Co-Corresponding #22/23, liuf@hotmail.com, Second Xiangya Hosp CSU); co-corr Yong Xu is Baylor College of Medicine (distinct from NMU Yong Xu 81725001)</p>
+      <p style="margin:6px 0;font-size:13px;color:#d97706;font-weight:700;">异常机制：Statistical Adjacent-Keyboard 2-Decimal Enrichment in Raw Western Blot Densitometry (No Hard Cloning / No Organ-Weight Contradiction -&gt; Harmonized L2)</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>42255_2022_701_MOESM9_ESM.xlsx (Sheets &#x27;1d&#x27; &amp; &#x27;1e&#x27;; 0 &lt;f&gt; formulas; modified=2022-09-28T20:49:51Z); 22 total workbooks scanned with 0 organ-weight ratio contradictions.</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>Sheet 1d: 22/47 (46.8%, exact binomial p=5.60e-06); Sheet 1e: 19/47 (40.4%, p=2.71e-04); combined 1d+1e: 41/94 (43.6%, p=4.6e-09 vs 18% null).</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">Raw 2-decimal Western blot densitometry on Fig 1d-1e displays strong adjacent-keyboard enrichment (245.65, 74.56, 267.43, 67.43, 58.45, 246.76, 255.67, 276.34, 261.98, 56.23, 65.89, 63.45, 71.23, 98.45, 56.76, 52.87, 65.45, 73.76). Because no hard cross-group clone or implied-BW contradiction was detected across all 22 workbooks, strictly harmonized as VERIFIED_L2.</p>
+    </div>
+    <div class="card" style="border-left:5px solid #d97706;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fef3c7;color:#92400e;">C76-H08 · VERIFIED_L2</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-A1</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2024 MedComm</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>38887468</code> · DOI <code>10.1002/mco2.617</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">Metabolic shifts during coffee consumption refresh the immune response: insight from comprehensive multiomics analysis</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>The Second Xiangya Hospital of Central South University (Dept. Dermatology &amp; National Clinical Research Center for Metabolic Diseases)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Pinglang Ruan；通讯作者 Qianjin Lu (Dept. Dermatology, Second Xiangya Hosp CSU / CAMS Nanjing)<br><strong>目标追踪者角色：</strong>Yang Xiao (co-author #9/12, non-corresponding, Second Xiangya CSU)</p>
+      <p style="margin:6px 0;font-size:13px;color:#d97706;font-weight:700;">异常机制：Live Omics Data Lockout (HTTP 401 Private MetaboLights Accession &gt;2 Years Post-Publication -&gt; Harmonized L2)</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>PMC11181901.xml -&gt; MetaboLights accession MTBLS10148</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>Live EBI MetaboLights API query returned HTTP 401 (MetabolightsAuthenticationException: User has no permission to execute) &gt;24 months after 2024 publication.</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">The published Data Availability statement directs readers to MetaboLights accession MTBLS10148, which remains private/locked (HTTP 401) in live API verification. Harmonized as VERIFIED_L2 (OA XML modality; excluded from Open-Excel denominator).</p>
+    </div>
+    <div class="card" style="border-left:5px solid #d97706;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><span class="badge" style="background:#fef3c7;color:#92400e;">C76-H09 · VERIFIED_L2</span>
+        <span class="badge" style="background:#e0e7ff;color:#3730a3;">C76-B1</span>
+        <span class="badge" style="background:#f1f5f9;color:#334155;">2023 Nature Communications</span></div>
+        <div style="font-size:12px;color:#475569;">PMID <code>37741817</code> · DOI <code>10.1038/s41467-023-41649-0</code></div>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:16px;color:#0f172a;">TAGET: a toolkit for analyzing full-length transcripts from long-read sequencing</h3>
+      <p style="margin:4px 0;font-size:13px;"><strong>归属机构：</strong>Harbin Medical University Cancer Hospital (Co-Corr) &amp; Peking University (Co-Corr)</p>
+      <p style="margin:4px 0;font-size:13px;"><strong>作者与通讯：</strong>第一作者 Yuchao Xia；通讯作者 Susheng Miao (HMU Cancer Hospital); Ruibin Xi (Peking University)<br><strong>目标追踪者角色：</strong>HMU Distinct PI #11 (Susheng Miao, Co-Corr #10/11, drmiaosusheng@126.com, Dept. Head &amp; Neck Surgery, HMU Cancer Hospital)</p>
+      <p style="margin:6px 0;font-size:13px;color:#d97706;font-weight:700;">异常机制：ICLAC v14 Table-1 Undisclosed Misidentified Cell Lines (5-8F &amp; 6-10B = HeLa Contaminants -&gt; Strictly Harmonized L2)</p>
+      <p style="margin:4px 0;font-size:12.5px;color:#334155;"><strong>定位与元数据：</strong><code>PMC10518008.xml (5-8F x5 mentions, 6-10B x10 mentions; Excel Source Data CLEAN; no false STR authentication claim)</code></p>
+      <p style="margin:4px 0;font-size:12.5px;background:#f8fafc;padding:8px 10px;border-radius:6px;border:1px solid #e2e8f0;"><strong>核心定量指标：</strong>2 distinct ICLAC Table-1 misidentified nasopharyngeal carcinoma lines (5-8F &amp; 6-10B, both proven HeLa contaminants) actively used in CCK-8 proliferation and Transwell migration/invasion validation assays without disclosure.</p>
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.6;">Experimental wet-lab validation of ECM1a/ECM1b isoforms relied on 5-8F and 6-10B cell lines described as nasopharyngeal carcinoma, though both are ICLAC v14 Table-1 HeLa contaminants. Source Data Excel workbooks for this paper passed clean; ICLAC Table-1 cell lines are strictly harmonized as VERIFIED_L2 across all clusters.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>四、零误报闸门审计轨迹（17 项已核验剔除之良性预警）</h2>
+    <table>
+      <thead><tr><th>子池</th><th>PMID</th><th>期刊</th><th>自动预警信号</th><th>人工闭环剔除理由</th></tr></thead>
+      <tbody><tr><td><code>C76-A1</code></td><td><code>32444826</code></td><td>Communications Biology</td><td>Decimal lattice / constant ratios</td><td>Benign 1/81 rational lattice (.987654321, .12345679012) &amp; expected group normalization ratios (0.423, 1.934, 0.953). -&gt; CLEAN</td></tr><tr><td><code>C76-A1</code></td><td><code>33298911</code></td><td>Nature Communications</td><td>Pooled KB dec2 = 22.1%</td><td>Unique 2-dec pair enrichment in Fig 7&amp;8.data is 17/89 (19.1% vs 18.0% null, p=0.45) — driven solely by repeated discrete values, NOT hand-typing. -&gt; CLEAN</td></tr><tr><td><code>C76-A1</code></td><td><code>33436607</code></td><td>Nature Communications</td><td>Fig 6e pair sum = 2.0</td><td>Each 2-replicate control pair is intentionally normalized to its own mean x/((x+y)/2), mathematically forcing x&#x27;+y&#x27;=2.0. -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>35851063</code></td><td>Cell Death &amp; Disease</td><td>ICLAC regex match (L-02, Chang liver)</td><td>Negative mention: authors explicitly stated they AVOIDED LO2 and Chang liver specifically because they are reported HeLa contaminants! -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>36357424</code></td><td>Nature Communications</td><td>Fig 4d/4f constant ratio</td><td>Standard clusterProfiler GO enrichment output (p.adjust / qvalue constant Storey pi0 ratio). -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>39971912</code></td><td>Nature Communications</td><td>Fig 1F/1G &amp; 6C overlap + GO ratio</td><td>Fig 1F (Axin1 vs ALT) &amp; Fig 1G (Axin1 vs AST) legitimately share X-axis Axin1; Fig 6C shares Tnfrsf18 across overlapping pathways; GO p.adjust/qvalue pi0 ratio. -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>40410146</code></td><td>Nature Communications</td><td>Supp Data 13 R98-103 == R106-111</td><td>GWAS FUMA Lead SNVs table (R98-103) followed immediately by its matching IndSigSNVs table (R106-111) listing the same 6 T2D-bacon SNPs with different nSNVs columns. -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>40603622</code></td><td>Communications Biology</td><td>Fig 2C/2E &amp; 7E/7G repeats</td><td>Fig 2C/2E and 2D/2F share mouse interaction time X-axis against two readouts; Fig 7E/7G 1/14 &amp; 1/13 steps reflect group sizes N=14 and N=13. -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>40925909</code></td><td>Signal Transduction and Targeted Therapy</td><td>Constant ratio / ties</td><td>Standard GO/KEGG p.adjust/qvalue Storey pi0 scaling and scRNA-seq DEG pct ties. -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>41577987</code></td><td>Communications Biology</td><td>3D1/3D3 &amp; 4G Col P == Col X</td><td>Live OOXML formulas verified: 3D3 computes Total (3D1) minus Free (3D2) = Esterified cholesterol (48 &lt;f&gt;); 4G uses shared total cholesterol denominator for two derived metrics (96 &lt;f&gt;). -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>41771848</code></td><td>Cell Death &amp; Disease</td><td>Constant ratios / ties</td><td>KEGG hypergeometric pathway ties (RichFactor/FoldEnrichment and p.adjust/qvalue pi0). -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>41922343</code></td><td>Nature Communications</td><td>Fig 1B/1C &amp; Fig 5/S11 overlap</td><td>Fig 1B/1C legitimately share Asprosin X-axis; Fig S11B/C/D intentionally redisplay Fig 5A/B/C Western blot quantifications alongside mRNA/blots (minor Prism stats-table copy typo in MOESM4 S11H 6H t=2.742 vs true 2.735, raw data distinct -&gt; CLEAN).</td></tr><tr><td><code>C76-B2</code></td><td><code>36788228</code></td><td>Nature Communications</td><td>Fig 5b vs Fig S5a/b overlap</td><td>Intentionally displays the same Myeloid/T-NK signature scores across main and supplementary panels. -&gt; CLEAN</td></tr><tr><td><code>C76-B2</code></td><td><code>38858361</code></td><td>Nature Communications</td><td>Repeated SEs &amp; collinear matrix</td><td>Large-cohort UK Biobank environmental regression SEs rounded to 3 decimals (0.005-0.006) + collinear noise metrics in Fig 2A correlation matrix. -&gt; CLEAN</td></tr><tr><td><code>C76-B2</code></td><td><code>41629390</code></td><td>Communications Biology</td><td>Fig 5A vs Fig 5B overlap</td><td>Fig 5A (bile acid levels) and Fig 5B (correlation of the exact same bile acids) explicitly share the same underlying table. -&gt; CLEAN</td></tr><tr><td><code>C76-B2</code></td><td><code>41786727</code></td><td>Nature Communications</td><td>Repeating decimals</td><td>Discrete rational sample proportions k/9, k/11, k/16. -&gt; CLEAN</td></tr><tr><td><code>C76-B1</code></td><td><code>38212623 (NMR files)</code></td><td>Nature Communications</td><td>Within-paper clones in Supp Fig 2/3/5/7/21a</td><td>NMR ppm chemical shift X-axes naturally overlap across spectra; ONLY Figure_2m vs Supplementary_Figure_19 (16/16 MST 7-dec tail-lock) is promoted to VERIFIED_L1!</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

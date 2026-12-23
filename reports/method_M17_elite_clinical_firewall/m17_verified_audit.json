@@ -1,0 +1,3246 @@
+{
+  "fp_filtered": {
+    "shifted_or_summary_row_fp": 9,
+    "ci_of_log_odds_B_fp": 2,
+    "fdr_bonferroni_adjusted_p_fp": 1
+  },
+  "bucket_counts": {
+    "ArmA_China|L1": 9,
+    "ArmA_China|L2": 11,
+    "ArmA_China|SEGREGATED_HAS_ERRATUM_OR_UPDATE": 1,
+    "ArmB_USEU|L1": 4,
+    "ArmB_USEU|L2": 9,
+    "ArmB_USEU|SEGREGATED_HAS_ERRATUM_OR_UPDATE": 2
+  },
+  "fisher_tests": [
+    {
+      "metric": "Overall L1 (per reg-block paper)",
+      "cn_hits": 9,
+      "cn_denom": 301,
+      "cn_pct": 2.99,
+      "useu_hits": 4,
+      "useu_denom": 252,
+      "useu_pct": 1.59,
+      "odds_ratio": 1.911,
+      "fisher_p": 0.3998705744628571
+    },
+    {
+      "metric": "Overall L1+L2 (per reg-block paper)",
+      "cn_hits": 20,
+      "cn_denom": 301,
+      "cn_pct": 6.64,
+      "useu_hits": 13,
+      "useu_denom": 252,
+      "useu_pct": 5.16,
+      "odds_ratio": 1.309,
+      "fisher_p": 0.4783908354659998
+    },
+    {
+      "metric": "Overall L1 (per total audited)",
+      "cn_hits": 9,
+      "cn_denom": 600,
+      "cn_pct": 1.5,
+      "useu_hits": 4,
+      "useu_denom": 600,
+      "useu_pct": 0.67,
+      "odds_ratio": 2.269,
+      "fisher_p": 0.26421524100630106
+    },
+    {
+      "metric": "Overall L1+L2 (per total audited)",
+      "cn_hits": 20,
+      "cn_denom": 600,
+      "cn_pct": 3.33,
+      "useu_hits": 13,
+      "useu_denom": 600,
+      "useu_pct": 2.17,
+      "odds_ratio": 1.557,
+      "fisher_p": 0.28944653552404864
+    },
+    {
+      "metric": "C1 OR!=exp(B)/sign-flip (L1+L2, per B+OR)",
+      "cn_hits": 0,
+      "cn_denom": 19,
+      "cn_pct": 0.0,
+      "useu_hits": 0,
+      "useu_denom": 5,
+      "useu_pct": 0.0,
+      "odds_ratio": null,
+      "fisher_p": 1.0
+    },
+    {
+      "metric": "C2 Wald/z!=B/SE (L1+L2, per B+SE+W/z)",
+      "cn_hits": 1,
+      "cn_denom": 13,
+      "cn_pct": 7.69,
+      "useu_hits": 1,
+      "useu_denom": 1,
+      "useu_pct": 100.0,
+      "odds_ratio": 0.0,
+      "fisher_p": 0.14285714285714285
+    },
+    {
+      "metric": "C3 OR!=CI / inv / P>1 (L1+L2, per OR+CI)",
+      "cn_hits": 10,
+      "cn_denom": 296,
+      "cn_pct": 3.38,
+      "useu_hits": 11,
+      "useu_denom": 244,
+      "useu_pct": 4.51,
+      "odds_ratio": 0.741,
+      "fisher_p": 0.5116239997663428
+    },
+    {
+      "metric": "C4 P-value flip vs CI/Wald/z (L1+L2, per CI+P)",
+      "cn_hits": 11,
+      "cn_denom": 271,
+      "cn_pct": 4.06,
+      "useu_hits": 1,
+      "useu_denom": 199,
+      "useu_pct": 0.5,
+      "odds_ratio": 8.377,
+      "fisher_p": 0.016581411147188394
+    }
+  ],
+  "firewall_tests": [
+    {
+      "metric": "Elite IF10-90 ONLY L1 (CN vs US/EU)",
+      "a_hits": 5,
+      "a_denom": 239,
+      "a_pct": 2.09,
+      "b_hits": 3,
+      "b_denom": 217,
+      "b_pct": 1.38,
+      "odds_ratio": 1.524,
+      "fisher_p": 0.7267281860514161
+    },
+    {
+      "metric": "Elite IF10-90 ONLY L1+L2 (CN vs US/EU)",
+      "a_hits": 15,
+      "a_denom": 239,
+      "a_pct": 6.28,
+      "b_hits": 11,
+      "b_denom": 217,
+      "b_pct": 5.07,
+      "odds_ratio": 1.254,
+      "fisher_p": 0.6872000321676073
+    },
+    {
+      "metric": "BMJ Open Control L1 (CN vs US/EU)",
+      "a_hits": 4,
+      "a_denom": 62,
+      "a_pct": 6.45,
+      "b_hits": 1,
+      "b_denom": 35,
+      "b_pct": 2.86,
+      "odds_ratio": 2.345,
+      "fisher_p": 0.650825627349796
+    },
+    {
+      "metric": "BMJ Open Control L1+L2 (CN vs US/EU)",
+      "a_hits": 5,
+      "a_denom": 62,
+      "a_pct": 8.06,
+      "b_hits": 2,
+      "b_denom": 35,
+      "b_pct": 5.71,
+      "odds_ratio": 1.447,
+      "fisher_p": 1.0
+    },
+    {
+      "metric": "FIREWALL CN L1: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 5,
+      "a_denom": 239,
+      "a_pct": 2.09,
+      "b_hits": 128,
+      "b_denom": 1806,
+      "b_pct": 7.09,
+      "odds_ratio": 0.28,
+      "fisher_p": 0.0018532177191180076
+    },
+    {
+      "metric": "FIREWALL CN L1+L2: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 15,
+      "a_denom": 239,
+      "a_pct": 6.28,
+      "b_hits": 214,
+      "b_denom": 1806,
+      "b_pct": 11.85,
+      "odds_ratio": 0.498,
+      "fisher_p": 0.008586577242247637
+    },
+    {
+      "metric": "FIREWALL CN L1: M17 All vs M13 Mid-Tier",
+      "a_hits": 9,
+      "a_denom": 301,
+      "a_pct": 2.99,
+      "b_hits": 128,
+      "b_denom": 1806,
+      "b_pct": 7.09,
+      "odds_ratio": 0.404,
+      "fisher_p": 0.005298672931549966
+    },
+    {
+      "metric": "FIREWALL CN L1+L2: M17 All vs M13 Mid-Tier",
+      "a_hits": 20,
+      "a_denom": 301,
+      "a_pct": 6.64,
+      "b_hits": 214,
+      "b_denom": 1806,
+      "b_pct": 11.85,
+      "odds_ratio": 0.529,
+      "fisher_p": 0.007211192137776967
+    },
+    {
+      "metric": "FIREWALL US/EU L1: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 3,
+      "a_denom": 217,
+      "a_pct": 1.38,
+      "b_hits": 7,
+      "b_denom": 324,
+      "b_pct": 2.16,
+      "odds_ratio": 0.635,
+      "fisher_p": 0.7468376668627074
+    },
+    {
+      "metric": "FIREWALL US/EU L1+L2: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 11,
+      "a_denom": 217,
+      "a_pct": 5.07,
+      "b_hits": 22,
+      "b_denom": 324,
+      "b_pct": 6.79,
+      "odds_ratio": 0.733,
+      "fisher_p": 0.4672255529921875
+    },
+    {
+      "metric": "FIREWALL Combined L1: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 8,
+      "a_denom": 456,
+      "a_pct": 1.75,
+      "b_hits": 135,
+      "b_denom": 2130,
+      "b_pct": 6.34,
+      "odds_ratio": 0.264,
+      "fisher_p": 2.25958210651759e-05
+    },
+    {
+      "metric": "FIREWALL Combined L1+L2: Elite IF10-90 vs M13 Mid-Tier",
+      "a_hits": 26,
+      "a_denom": 456,
+      "a_pct": 5.7,
+      "b_hits": 236,
+      "b_denom": 2130,
+      "b_pct": 11.08,
+      "odds_ratio": 0.485,
+      "fisher_p": 0.00031309753377897347
+    }
+  ],
+  "records": [
+    {
+      "pmcid": "PMC13032148",
+      "pmid": "41893840",
+      "doi": "10.1001/jamanetworkopen.2026.3688",
+      "arm": "ArmA_China",
+      "year": 2026,
+      "journal_key": "JAMA_Netw_Open",
+      "journal_display": "JAMA Network Open",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Freeman Hospital",
+      "title": "Contemporary Adjuvant Chemotherapy for Intraductal Papillary Mucinous Neoplasms",
+      "live_status": "HAS_ERRATUM_OR_UPDATE",
+      "errata": [
+        {
+          "reftype": "Erratum in",
+          "refsource": "JAMA Netw Open. 2026 Oct 1;9(10):e2644280. doi: 10.1001/jamanetworkopen.2026.44280."
+        }
+      ],
+      "tier": "L1",
+      "bucket": "SEGREGATED_HAS_ERRATUM_OR_UPDATE",
+      "reason": "2_broken_rows",
+      "n_broken_rows": 2,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table.",
+          "block_name": "multivariate",
+          "variable": "37-200",
+          "raw_cells": {
+            "OR_CI": "1.9 (0.9-1.6)",
+            "P": ".27"
+          },
+          "hdr": "Variable(cs=1,rs=2) | Patients, No. (%) (N = 1321)(cs=1,rs=2) | Univariate(cs=2,rs=1) | Multivariate(cs=2,rs=1) | Multivariate most parsimonious(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1",
+          "caption": "Cohort Characteristics and Variables Associated With Overall Survival",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1.9 strictly outside 95% CI [0.9, 1.6]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table.",
+          "block_name": "multivariate most parsimonious",
+          "variable": "TP",
+          "raw_cells": {
+            "OR_CI": "1.5 (1.8-1.9)",
+            "P": ".001"
+          },
+          "hdr": "Variable(cs=1,rs=2) | Patients, No. (%) (N = 1321)(cs=1,rs=2) | Univariate(cs=2,rs=1) | Multivariate(cs=2,rs=1) | Multivariate most parsimonious(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1",
+          "caption": "Cohort Characteristics and Variables Associated With Overall Survival",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1.5 strictly outside 95% CI [1.8, 1.9]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8427204",
+      "pmid": "34522874",
+      "doi": "10.1016/j.eclinm.2021.101128",
+      "arm": "ArmA_China",
+      "year": 2021,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Sun Yat-sen University",
+      "title": "The predictive value of high-sensitive troponin I for perioperative risk in patients undergoing gastrointestinal tumor surgery",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 4",
+          "block_name": "Block",
+          "variable": "Atrial fibrillation",
+          "raw_cells": {
+            "OR": "13.007",
+            "CI": "4.208 - 4.206"
+          },
+          "hdr": "(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P - value(cs=1,rs=1)",
+          "caption": "Univariate logistic regression.",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [4.208, 4.206]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9304912",
+      "pmid": "35875816",
+      "doi": "10.1016/j.eclinm.2022.101567",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Hunan Cancer Hospital",
+      "title": "Subtyping of metastatic breast cancer based on plasma circulating tumor DNA alterations: An observational, multicentre platform study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_effect_outside_ci)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 1",
+          "block_name": "patients with ctdna alterations (n = 190)",
+          "variable": "Age (years)",
+          "raw_cells": {
+            "OR": "1.09",
+            "CI": "(0.99, 1.03)",
+            "P": "0.38"
+          },
+          "hdr": "(cs=1,rs=1) | (cs=1,rs=1) | All patients (n = 223)(cs=3,rs=1) | Patients with ctDNA alterations (n = 190)(cs=3,rs=1) | Variables(cs=1,rs=1) | Levels(cs=1,rs=1) | HR(cs=1,rs=1) | (95% CI)(cs=1,rs=1) | P-value(cs=1,rs=1) |",
+          "caption": "Multivariate COX regression analysis for all patients (n = 223) and patients with ctDNA alterations (n = 190).",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1.09 strictly outside 95% CI [0.99, 1.03]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8144738",
+      "pmid": "34041460",
+      "doi": "10.1016/j.eclinm.2021.100894",
+      "arm": "ArmA_China",
+      "year": 2021,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "The First Medical Center",
+      "title": "Prevalence and intervention of preoperative anemia in Chinese adults: A retrospective cross-sectional study based on national preoperative anemia database",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_effect_outside_ci)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "preoperative rbc transfusion",
+          "variable": "Not married",
+          "raw_cells": {
+            "OR_CI": "1.32 (1.44-1.60)",
+            "P": "<0.001"
+          },
+          "hdr": "(cs=1,rs=1) | Any anemia–related treatment(cs=2,rs=1) | Preoperative RBC transfusion(cs=2,rs=1) | Medication use(cs=2,rs=1) | (cs=1,rs=1) | Odds Ratio (95% CI)(cs=1,rs=1) | p value(cs=1,rs=1) | Odds Ratio (95% CI)(cs=1,r",
+          "caption": "Characteristics associated with the rates of overall treatment, RBC transfusions, and medication use preoperatively.",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1.32 strictly outside 95% CI [1.44, 1.6]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9052486",
+      "pmid": "35484537",
+      "doi": "10.1186/s12916-022-02341-0",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "BMC_Med",
+      "journal_display": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Tianjin Medical University",
+      "title": "Healthy lifestyle counteracts the risk effect of genetic factors on incident gout: a large population-based longitudinal study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "without cmd (n=228,494)",
+          "variable": "Unfavorable",
+          "raw_cells": {
+            "OR_CI": "2.36 (1.82--3.06)",
+            "CI": "0.66 (0.58-0.83)"
+          },
+          "hdr": "Joint effect(cs=2,rs=1) | Without CMD (n=228,494)(cs=3,rs=1) | With CMD (n=187,987)(cs=3,rs=1) | Lifestyle(cs=1,rs=1) | Genetic risk(cs=1,rs=1) | IR (95% CI)a(cs=1,rs=1) | Basic-adjusted HR (95% CI)b(cs=1,rs=1) | Multi-a",
+          "caption": "Basic- and multi-adjusted hazards ratios (HRs) and 95% confidence interval (CIs) of gout by joint exposures of lifestyle and genetic risks stratified by cardiometabolic diseases (CMD): results from Cox regression models",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [1.82, -3.06]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10318682",
+      "pmid": "37400817",
+      "doi": "10.1186/s12916-023-02928-1",
+      "arm": "ArmA_China",
+      "year": 2023,
+      "journal_key": "BMC_Med",
+      "journal_display": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Beihang University",
+      "title": "Dobutamine-induced alternations in cerebral blood flow of healthy adults: a 3D pseudocontinuous arterial spin labeling study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "2_broken_rows",
+      "n_broken_rows": 2,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "Block",
+          "variable": "SBP in resting state",
+          "raw_cells": {
+            "OR": "0.644",
+            "CI": "0.807 ~ 0.955",
+            "P": "0.014"
+          },
+          "hdr": "Variable(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1)",
+          "caption": "Multivariate logistic regression analysis results for predicting the impact of dobutamine on brain perfusion",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=0.644 strictly outside 95% CI [0.807, 0.955]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "Block",
+          "variable": "BA diameter, mm",
+          "raw_cells": {
+            "OR": "11.042",
+            "CI": "0.000 ~ 0.586",
+            "P": "0.046"
+          },
+          "hdr": "Variable(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1)",
+          "caption": "Multivariate logistic regression analysis results for predicting the impact of dobutamine on brain perfusion",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=11.042 strictly outside 95% CI [0.0, 0.586]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11927879",
+      "pmid": "40117288",
+      "doi": "10.1371/journal.pmed.1004539",
+      "arm": "ArmA_China",
+      "year": 2025,
+      "journal_key": "PLOS_Med",
+      "journal_display": "PLOS Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "The First Medical Center",
+      "title": "Risk factor analysis and creation of an externally-validated prediction model for perioperative stroke following non-cardiac surgery: A multi-center retrospective and modeling study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C4_ci_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 19.06,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "General surgery",
+          "raw_cells": {
+            "OR_CI": "0 (0,0)",
+            "P": "0.953"
+          },
+          "hdr": "Variables(cs=1,rs=1) | Missing, n (% of 223415)(cs=1,rs=1) | β coefficient(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | P-value(cs=1,rs=1)",
+          "caption": "Variables for perioperative stroke in final multi-variable logistic regression model.",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.0, 0.0] excludes 1.0 cleanly yet P=0.953",
+              "ratio": 19.06,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8873940",
+      "pmid": "35243459",
+      "doi": "10.1016/j.lanwpc.2022.100406",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "Lancet_Reg_Health",
+      "journal_display": "Lancet Regional Health",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Drum Tower Hospital",
+      "title": "Rates of intravenous thrombolysis and endovascular therapy for acute ischaemic stroke in China between 2019 and 2020",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "3_broken_rows",
+      "n_broken_rows": 3,
+      "checks": [
+        "C3_effect_outside_ci",
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 5",
+          "block_name": "tertiary vs. secondary hospitals",
+          "variable": "Other vs. urokinase",
+          "raw_cells": {
+            "OR_CI": "0.10 (0.90-1.10)",
+            "P": "<0.001"
+          },
+          "hdr": "Items(cs=1,rs=1) | Tertiary vs. secondary hospitals(cs=2,rs=1) | (cs=1,rs=1) | OR (95%CI) or β ± SE(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Multivariable regression models to compare characteristics of patients from different grades of hospitals.",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=0.1 strictly outside 95% CI [0.9, 1.1]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 5",
+          "block_name": "tertiary vs. secondary hospitals",
+          "variable": "Stent implantation alone",
+          "raw_cells": {
+            "OR_CI": "0.65 (0.49-0.86)",
+            "P": "0.111"
+          },
+          "hdr": "Items(cs=1,rs=1) | Tertiary vs. secondary hospitals(cs=2,rs=1) | (cs=1,rs=1) | OR (95%CI) or β ± SE(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Multivariable regression models to compare characteristics of patients from different grades of hospitals.",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.49, 0.86] excludes 1.0 cleanly yet P=0.111",
+              "ratio": 2.22,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 5",
+          "block_name": "tertiary vs. secondary hospitals",
+          "variable": "Other combinations",
+          "raw_cells": {
+            "OR_CI": "0.79 (0.70-0.89)",
+            "P": "0.550"
+          },
+          "hdr": "Items(cs=1,rs=1) | Tertiary vs. secondary hospitals(cs=2,rs=1) | (cs=1,rs=1) | OR (95%CI) or β ± SE(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Multivariable regression models to compare characteristics of patients from different grades of hospitals.",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.7, 0.89] excludes 1.0 cleanly yet P=0.550",
+              "ratio": 11.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8031018",
+      "pmid": "33827830",
+      "doi": "10.1136/bmjopen-2020-042006",
+      "arm": "ArmA_China",
+      "year": 2021,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "People's Hospital",
+      "title": "Prevalence and coprevalence of modifiable risk factors for upper digestive tract cancer among residents aged 40–69 years in Yangzhong city, China: a cross-sectional study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C4_ci_p_flip,C4_wald_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip",
+        "C4_wald_p_flip"
+      ],
+      "max_ratio": 429000000.0,
+      "rows": [
+        {
+          "table_label": "Table 5",
+          "block_name": "Block",
+          "variable": "4-5",
+          "raw_cells": {
+            "B": "-0.334",
+            "SE": "0.037",
+            "Wald": "82.359",
+            "OR": "0.716",
+            "CI": "0.666 to 0.770",
+            "P": "0.429"
+          },
+          "hdr": "Category(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "The multivariable logistic regression analysis of modifiable UDTC risk factors coprevalence",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.666, 0.77] excludes 1.0 cleanly yet P=0.429",
+              "ratio": 8.58,
+              "rel_err": 1.0
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=82.359 => p=1.135e-19 vs printed P=0.429",
+              "ratio": 429000000.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10083747",
+      "pmid": "37015792",
+      "doi": "10.1136/bmjopen-2022-067951",
+      "arm": "ArmA_China",
+      "year": 2023,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "First Affiliated Hospital",
+      "title": "Rate pressure product as a novel predictor of long-term adverse outcomes in patients after percutaneous coronary intervention: a retrospective cohort study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "7_broken_rows+extreme_999.0x",
+      "n_broken_rows": 7,
+      "checks": [
+        "C3_ci_exp_mismatch",
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 5",
+          "block_name": "total",
+          "variable": "Alcohol drinking",
+          "raw_cells": {
+            "B": "-0.048",
+            "SE": "0.096",
+            "Wald": "0.250",
+            "OR_CI": "0.953 (0.790-0.151)",
+            "P": "0.617"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACCEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.79, 0.151]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            },
+            {
+              "check": "C3_ci_exp_mismatch",
+              "detail": "B=-0.048, SE=0.096 => exp(B±1.96SE)=[0.790, 1.150] vs printed [0.79, 0.151] (max_ratio=7.62x)",
+              "ratio": 7.619,
+              "rel_err": 0.869
+            }
+          ]
+        },
+        {
+          "table_label": "Table 6",
+          "block_name": "total",
+          "variable": "Age",
+          "raw_cells": {
+            "B": "-0.004",
+            "SE": "0.004",
+            "Wald": "1.34",
+            "OR_CI": "0.996 (0.989 to -1.003)",
+            "P": "0.247"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.989, -1.003]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 6",
+          "block_name": "total",
+          "variable": "Male",
+          "raw_cells": {
+            "B": "-0.115",
+            "SE": "0.097",
+            "Wald": "1.391",
+            "OR_CI": "0.892 (0.737 to -1.079)",
+            "P": "0.238"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.737, -1.079]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 6",
+          "block_name": "total",
+          "variable": "Smoking",
+          "raw_cells": {
+            "B": "-0.156",
+            "SE": "0.095",
+            "Wald": "2.721",
+            "OR_CI": "0.855 (0.710 to -1.030)",
+            "P": "0.099"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.71, -1.03]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 6",
+          "block_name": "total",
+          "variable": "Hypertension",
+          "raw_cells": {
+            "B": "0.313",
+            "SE": "0.077",
+            "Wald": "16.525",
+            "OR_CI": "1.368 (1.176 to -1.591)",
+            "P": "<0.001"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [1.176, -1.591]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 6",
+          "block_name": "total",
+          "variable": "GLU",
+          "raw_cells": {
+            "B": "-0.004",
+            "SE": "0.013",
+            "Wald": "0.091",
+            "OR_CI": "0.996 (0.972 to -1.021)",
+            "P": "0.763"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.972, -1.021]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 6",
+          "block_name": "total",
+          "variable": "TC",
+          "raw_cells": {
+            "B": "0.020",
+            "SE": "0.057",
+            "Wald": "0.130",
+            "OR_CI": "1.021 (0.913 to -1.141)",
+            "P": "0.719"
+          },
+          "hdr": "Variables(cs=1,rs=2) | Total(cs=5,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1)",
+          "caption": "Multivariable Cox regression analysis for MACEs",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.913, -1.141]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9310166",
+      "pmid": "35863837",
+      "doi": "10.1136/bmjopen-2021-057102",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "Xinjiang Medical University",
+      "title": "Development and validation of a nomogram for predicting the risk of mental health problems of factory workers and miners",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "18_broken_rows+extreme_46.8x",
+      "n_broken_rows": 18,
+      "checks": [
+        "C2_wald_mismatch",
+        "C4_wald_p_flip"
+      ],
+      "max_ratio": 46.76,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "Junior school and below versus high school",
+          "raw_cells": {
+            "B": "0.34",
+            "SE": "0.13",
+            "Wald": "2.727",
+            "OR_CI": "1.41 (1.10 to 1.81)",
+            "P": "0.006**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.34, SE=0.13 => (B/SE)^2=6.84 vs printed Wald=2.727 (rel_err=60.1%, ratio=2.51x)",
+              "ratio": 2.508,
+              "rel_err": 0.601
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=2.727 => p=0.09866 vs printed P=0.006**",
+              "ratio": 16.44,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "Junior school and below versus junior college",
+          "raw_cells": {
+            "B": "0.44",
+            "SE": "0.11",
+            "Wald": "3.850",
+            "OR_CI": "1.56 (1.24 to 1.95)",
+            "P": "<0.001***"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.44, SE=0.11 => (B/SE)^2=16.00 vs printed Wald=3.850 (rel_err=75.9%, ratio=4.16x)",
+              "ratio": 4.156,
+              "rel_err": 0.759
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "Junior school and below vs bachelor’s degree or above",
+          "raw_cells": {
+            "B": "0.38",
+            "SE": "0.13",
+            "Wald": "2.953",
+            "OR_CI": "1.46 (1.13 to 1.87)",
+            "P": "0.003**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.38, SE=0.13 => (B/SE)^2=8.54 vs printed Wald=2.953 (rel_err=65.4%, ratio=2.89x)",
+              "ratio": 2.893,
+              "rel_err": 0.654
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=2.953 => p=0.08572 vs printed P=0.003**",
+              "ratio": 28.57,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "None versus primary",
+          "raw_cells": {
+            "B": "0.15",
+            "SE": "0.09",
+            "Wald": "1.582",
+            "OR_CI": "1.16 (0.97 to 1.39)",
+            "P": "0.114"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.15, SE=0.09 => (B/SE)^2=2.78 vs printed Wald=1.582 (rel_err=43.0%, ratio=1.76x)",
+              "ratio": 1.756,
+              "rel_err": 0.43
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "None versus senior",
+          "raw_cells": {
+            "B": "0.27",
+            "SE": "0.11",
+            "Wald": "2.458",
+            "OR_CI": "1.30 (1.06 to 1.61)",
+            "P": "0.014*"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.27, SE=0.11 => (B/SE)^2=6.02 vs printed Wald=2.458 (rel_err=59.2%, ratio=2.45x)",
+              "ratio": 2.451,
+              "rel_err": 0.592
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "Unmarried versus divorced",
+          "raw_cells": {
+            "B": "0.55",
+            "SE": "0.19",
+            "Wald": "2.918",
+            "OR_CI": "1.73 (1.20 to 2.51)",
+            "P": "0.004**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.55, SE=0.19 => (B/SE)^2=8.38 vs printed Wald=2.918 (rel_err=65.2%, ratio=2.87x)",
+              "ratio": 2.872,
+              "rel_err": 0.652
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=2.918 => p=0.0876 vs printed P=0.004**",
+              "ratio": 21.9,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "Unmarried versus widowed",
+          "raw_cells": {
+            "B": "0.69",
+            "SE": "0.43",
+            "Wald": "1.586",
+            "OR_CI": "1.99 (0.85 to 4.64)",
+            "P": "0.113"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.69, SE=0.43 => (B/SE)^2=2.57 vs printed Wald=1.586 (rel_err=38.4%, ratio=1.62x)",
+              "ratio": 1.624,
+              "rel_err": 0.384
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "25 vs 35",
+          "raw_cells": {
+            "B": "0.56",
+            "SE": "0.23",
+            "Wald": "2.503",
+            "OR_CI": "1.76 (1.13 to 2.74)",
+            "P": "0.012*"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.56, SE=0.23 => (B/SE)^2=5.93 vs printed Wald=2.503 (rel_err=57.8%, ratio=2.37x)",
+              "ratio": 2.368,
+              "rel_err": 0.578
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "5 vs 5",
+          "raw_cells": {
+            "B": "0.44",
+            "SE": "0.14",
+            "Wald": "3.114",
+            "OR_CI": "1.55 (1.18 to 2.05)",
+            "P": "0.002**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.44, SE=0.14 => (B/SE)^2=9.88 vs printed Wald=3.114 (rel_err=68.5%, ratio=3.17x)",
+              "ratio": 3.172,
+              "rel_err": 0.685
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=3.114 => p=0.07762 vs printed P=0.002**",
+              "ratio": 38.81,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "5 vs 20",
+          "raw_cells": {
+            "B": "0.29",
+            "SE": "0.18",
+            "Wald": "1.641",
+            "OR_CI": "1.33 (0.95 to 1.88)",
+            "P": "0.101"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.29, SE=0.18 => (B/SE)^2=2.60 vs printed Wald=1.641 (rel_err=36.8%, ratio=1.58x)",
+              "ratio": 1.582,
+              "rel_err": 0.368
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "5 vs 25",
+          "raw_cells": {
+            "B": "0.48",
+            "SE": "0.17",
+            "Wald": "2.782",
+            "OR_CI": "1.61 (1.15 to 2.25)",
+            "P": "0.005**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.48, SE=0.17 => (B/SE)^2=7.97 vs printed Wald=2.782 (rel_err=65.1%, ratio=2.87x)",
+              "ratio": 2.866,
+              "rel_err": 0.651
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=2.782 => p=0.09533 vs printed P=0.005**",
+              "ratio": 19.07,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus Yes",
+          "raw_cells": {
+            "B": "0.43",
+            "SE": "0.14",
+            "Wald": "2.974",
+            "OR_CI": "1.53 (1.16 to 2.03)",
+            "P": "0.003**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.43, SE=0.14 => (B/SE)^2=9.43 vs printed Wald=2.974 (rel_err=68.5%, ratio=3.17x)",
+              "ratio": 3.172,
+              "rel_err": 0.685
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=2.974 => p=0.08461 vs printed P=0.003**",
+              "ratio": 28.2,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus Yes",
+          "raw_cells": {
+            "B": "0.52",
+            "SE": "0.09",
+            "Wald": "5.885",
+            "OR_CI": "1.69 (1.42 to 2.00)",
+            "P": "<0.001***"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.52, SE=0.09 => (B/SE)^2=33.38 vs printed Wald=5.885 (rel_err=82.4%, ratio=5.67x)",
+              "ratio": 5.673,
+              "rel_err": 0.824
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus yes",
+          "raw_cells": {
+            "B": "0.44",
+            "SE": "0.10",
+            "Wald": "4.474",
+            "OR_CI": "1.55 (1.28 to 1.87)",
+            "P": "<0.001***"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.44, SE=0.10 => (B/SE)^2=19.36 vs printed Wald=4.474 (rel_err=76.9%, ratio=4.33x)",
+              "ratio": 4.327,
+              "rel_err": 0.769
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus yes",
+          "raw_cells": {
+            "B": "0.89",
+            "SE": "0.07",
+            "Wald": "12.786",
+            "OR_CI": "2.43 (2.12 to 2.79)",
+            "P": "<0.001***"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.89, SE=0.07 => (B/SE)^2=161.65 vs printed Wald=12.786 (rel_err=92.1%, ratio=12.64x)",
+              "ratio": 12.643,
+              "rel_err": 0.921
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus mild",
+          "raw_cells": {
+            "B": "0.26",
+            "SE": "0.12",
+            "Wald": "2.175",
+            "OR_CI": "1.30 (1.03 to 1.64)",
+            "P": "0.003**"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=0.26, SE=0.12 => (B/SE)^2=4.69 vs printed Wald=2.175 (rel_err=53.7%, ratio=2.16x)",
+              "ratio": 2.158,
+              "rel_err": 0.537
+            },
+            {
+              "check": "C4_wald_p_flip",
+              "detail": "Wald=2.175 => p=0.1403 vs printed P=0.003**",
+              "ratio": 46.76,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus moderate",
+          "raw_cells": {
+            "B": "1.30",
+            "SE": "0.11",
+            "Wald": "11.361",
+            "OR_CI": "3.67 (2.93 to 4.59)",
+            "P": "<0.001***"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=1.30, SE=0.11 => (B/SE)^2=139.67 vs printed Wald=11.361 (rel_err=91.9%, ratio=12.29x)",
+              "ratio": 12.294,
+              "rel_err": 0.919
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "No versus severe",
+          "raw_cells": {
+            "B": "2.99",
+            "SE": "0.18",
+            "Wald": "16.41",
+            "OR_CI": "19.84 (13.88 to 28.34)",
+            "P": "<0.001***"
+          },
+          "hdr": "Variable(cs=1,rs=1) | β(cs=1,rs=1) | SE(cs=1,rs=1) | OR (95% CI)(cs=1,rs=1) | Wald(cs=1,rs=1) | P value(cs=1,rs=1) | VIF(cs=1,rs=1)",
+          "caption": "Predictive factors of risk for mental health problems among factory workers and miners",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=2.99, SE=0.18 => (B/SE)^2=275.93 vs printed Wald=16.41 (rel_err=94.1%, ratio=16.81x)",
+              "ratio": 16.815,
+              "rel_err": 0.941
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12416832",
+      "pmid": "40892900",
+      "doi": "10.1371/journal.pmed.1004687",
+      "arm": "ArmA_China",
+      "year": 2025,
+      "journal_key": "PLOS_Med",
+      "journal_display": "PLOS Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "The Second Affiliated Hospital",
+      "title": "Fecal immunochemical test surveillance in colorectal cancer following adenoma resection: A longitudinal, population-based linked cohort study in China",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C4_ci_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 50.0,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "Males",
+          "raw_cells": {
+            "OR_CI": "1.13 (0.81, 1.58)",
+            "P": "<0.001"
+          },
+          "hdr": "Variable(cs=1,rs=1) | Nonadenoma(N = 864)(cs=1,rs=1) | Adenoma(N = 397)(cs=1,rs=1) | P value(cs=1,rs=1) | OR (95%CI)(cs=1,rs=1) | P value(cs=1,rs=1) | aOR (95%CI)a(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "The risk factors associated with adenoma recurrence among the population following the removal of adenomas after the first-round colonoscopy.",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.81, 1.58] widely spans 1.0 yet P=<0.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10865049",
+      "pmid": "38357399",
+      "doi": "10.1016/j.lanwpc.2023.100937",
+      "arm": "ArmA_China",
+      "year": 2023,
+      "journal_key": "Lancet_Reg_Health",
+      "journal_display": "Lancet Regional Health",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "National Clinic",
+      "title": "Sociodemographic correlates with prevalence of comorbidities in patients with chronic obstructive pulmonary disease: a study from a Chinese National Survey",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "with/without comorbiditiesa",
+          "variable": "Has",
+          "raw_cells": {
+            "OR_CI": "0.02 (0.47-0.24)",
+            "P": "0.02"
+          },
+          "hdr": "(cs=1,rs=2) | With/without comorbiditiesa(cs=4,rs=1) | Comorbidity clustersb(cs=2,rs=1) | Model 1 (OR, [95% CI])(cs=1,rs=1) | p-value(cs=1,rs=1) | Model 2 (OR, [95% CI])(cs=1,rs=1) | p-value(cs=1,rs=1) | Model 2 (OR, [95",
+          "caption": "Adjusted OR for varying clusters of comorbidities in patients with COPD.",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.47, 0.24]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10335442",
+      "pmid": "37429680",
+      "doi": "10.1136/bmjopen-2022-067101",
+      "arm": "ArmA_China",
+      "year": 2023,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "The Chinese University",
+      "title": "Comparison of COVID-19 with influenza A in the ICU: a territory-wide, retrospective, propensity matched cohort on mortality and length of stay",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "2_broken_rows",
+      "n_broken_rows": 2,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 50.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "univariable analysis",
+          "variable": "45-64",
+          "raw_cells": {
+            "OR_CI": "2.91 (0.39 to 21.85)",
+            "P": "<0.001"
+          },
+          "hdr": "(cs=1,rs=2) | Univariable analysis(cs=2,rs=1) | Multivariable analysis(cs=2,rs=1) | Relative risk (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Relative risk (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Univariate and multivariate analysis of factors associated with hospital mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.39, 21.85] widely spans 1.0 yet P=<0.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "multivariable analysis",
+          "variable": "45-64",
+          "raw_cells": {
+            "OR_CI": "1.96 (0.47 to 7.91)",
+            "P": "0.005"
+          },
+          "hdr": "(cs=1,rs=2) | Univariable analysis(cs=2,rs=1) | Multivariable analysis(cs=2,rs=1) | Relative risk (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Relative risk (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Univariate and multivariate analysis of factors associated with hospital mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.47, 7.91] widely spans 1.0 yet P=0.005",
+              "ratio": 10.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8718410",
+      "pmid": "35044323",
+      "doi": "10.1136/bmjopen-2021-052462",
+      "arm": "ArmA_China",
+      "year": 2021,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "The Chinese University",
+      "title": "Survival of mechanically ventilated ward patients and association with organisational factors: a multicentre prospective study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "4_broken_rows",
+      "n_broken_rows": 4,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 50.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "Block",
+          "variable": "SCCM priority 4a (9)",
+          "raw_cells": {
+            "OR_CI": "0.33 (0.05 to 2.19)",
+            "P": "<0.001"
+          },
+          "hdr": "Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Association between various factors and risk of mortality within 90 days in 300 patients (unadjusted and adjusted RR)",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.05, 2.19] widely spans 1.0 yet P=<0.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "Block",
+          "variable": "SCCM priority 4a (9)",
+          "raw_cells": {
+            "OR_CI": "0.41 (0.07 to 2.33)",
+            "P": "<0.001"
+          },
+          "hdr": "Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Association between various factors and risk of mortality within 90 days in 300 patients (unadjusted and adjusted RR)",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.07, 2.33] widely spans 1.0 yet P=<0.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 4",
+          "block_name": "Block",
+          "variable": "SCCM priority 1 or 2 (5)",
+          "raw_cells": {
+            "OR_CI": "0.92 (0.60 to 1.41)",
+            "P": "<0.001"
+          },
+          "hdr": "Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Association between various factors and risk of mortality within 90 days in 115 pneumonia with or without acute respiratory distress syndrome patients (unadjusted and adjusted RR)",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.6, 1.41] widely spans 1.0 yet P=<0.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 4",
+          "block_name": "Block",
+          "variable": "SCCM priority 1 or 2 (5)",
+          "raw_cells": {
+            "OR_CI": "0.88 (0.57 to 1.36)",
+            "P": "<0.001"
+          },
+          "hdr": "Factor (n)(cs=1,rs=1) | Mortality (n, %)(cs=1,rs=1) | RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted RR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Association between various factors and risk of mortality within 90 days in 115 pneumonia with or without acute respiratory distress syndrome patients (unadjusted and adjusted RR)",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.57, 1.36] widely spans 1.0 yet P=<0.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9046105",
+      "pmid": "35497066",
+      "doi": "10.1016/j.eclinm.2022.101336",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Hainan Hospital",
+      "title": "Malnutrition is positively associated with cognitive decline in centenarians and oldest-old adults: A cross-sectional study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "2_broken_rows+impossible_P>1",
+      "n_broken_rows": 2,
+      "checks": [
+        "C3_effect_outside_ci",
+        "C3_p_gt_1"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "cognitive declinea",
+          "variable": "Neutrophils",
+          "raw_cells": {
+            "OR": "0.09",
+            "CI": "0.21-4.66",
+            "P": "0.987"
+          },
+          "hdr": "Characteristics(cs=1,rs=1) | Cognitive declinea(cs=3,rs=1) | MMSEb(cs=3,rs=1) | (cs=1,rs=1) | Odds ratio(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1) | B(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1)",
+          "caption": "Multivariate analysis of PNI with cognitive decline or MMSE in centenarians.",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=0.09 strictly outside 95% CI [0.21, 4.66]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 4",
+          "block_name": "cognitive declinea",
+          "variable": "BMI ≥24 kg/m2/ 18.5 kg/m2 to 24 kg/m2",
+          "raw_cells": {
+            "OR": "1.30",
+            "CI": "0.77-2.21",
+            "P": "1.302"
+          },
+          "hdr": "Characteristics(cs=1,rs=1) | Cognitive declinea(cs=3,rs=1) | MMSEb(cs=3,rs=1) | (cs=1,rs=1) | Odds ratio(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1) | B(cs=1,rs=1) | 95% CI(cs=1,rs=1) | P(cs=1,rs=1)",
+          "caption": "Multivariate analysis of PNI with cognitive decline or MMSE in oldest-old adults.",
+          "issues": [
+            {
+              "check": "C3_p_gt_1",
+              "detail": "Impossible P=1.302 (> 1.000)",
+              "ratio": 1.302,
+              "rel_err": 0.302
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9486453",
+      "pmid": "36121654",
+      "doi": "10.1001/jamanetworkopen.2022.31956",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "JAMA_Netw_Open",
+      "journal_display": "JAMA Network Open",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Fudan University",
+      "title": "Association of Simultaneous vs Delayed Resection of Liver Metastasis With Complications and Survival Among Adults With Colorectal Cancer",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "9_broken_rows",
+      "n_broken_rows": 9,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 50.0,
+      "rows": [
+        {
+          "table_label": "Table 2.",
+          "block_name": "overall survival after psm multivariate",
+          "variable": "N1",
+          "raw_cells": {
+            "OR_CI": "1.02 (0.74-1.31)",
+            "P": "<.001"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | Before PSM(cs=4,rs=1) | After PSM(cs=4,rs=1) | Before PSM(cs=4,rs=1) | After PSM(cs=4,rs=1) | Univariate(cs=2,rs=1) | Multiv",
+          "caption": "Univariate and Multivariate Analyses of Factors Associated With Overall Survival and Cancer-Specific Survival Before and After PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.74, 1.31] widely spans 1.0 yet P=<.001",
+              "ratio": 50.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 2.",
+          "block_name": "cancer-specific survival before psm univariate",
+          "variable": "Right",
+          "raw_cells": {
+            "OR_CI": "0.67 (0.43-0.92)",
+            "P": ".84"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | Before PSM(cs=4,rs=1) | After PSM(cs=4,rs=1) | Before PSM(cs=4,rs=1) | After PSM(cs=4,rs=1) | Univariate(cs=2,rs=1) | Multiv",
+          "caption": "Univariate and Multivariate Analyses of Factors Associated With Overall Survival and Cancer-Specific Survival Before and After PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.43, 0.92] excludes 1.0 cleanly yet P=.84",
+              "ratio": 16.8,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "overall survival kras wild-type (n = 300) multivariate",
+          "variable": "N2",
+          "raw_cells": {
+            "OR_CI": "1.27 (1.09-1.67)",
+            "P": ".18"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.09, 1.67] excludes 1.0 cleanly yet P=.18",
+              "ratio": 3.6,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "overall survival kras sequence variation (n = 278) univariate",
+          "variable": "Right",
+          "raw_cells": {
+            "OR_CI": "0.58 (0.32-0.84)",
+            "P": ".92"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.32, 0.84] excludes 1.0 cleanly yet P=.92",
+              "ratio": 18.4,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "overall survival kras sequence variation (n = 278) univariate",
+          "variable": ">10",
+          "raw_cells": {
+            "OR_CI": "1.37 (1.08-1.69)",
+            "P": ".13"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.08, 1.69] excludes 1.0 cleanly yet P=.13",
+              "ratio": 2.6,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "overall survival kras sequence variation (n = 278) univariate",
+          "variable": "Major",
+          "raw_cells": {
+            "OR_CI": "1.45 (1.16-1.77)",
+            "P": ".23"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.16, 1.77] excludes 1.0 cleanly yet P=.23",
+              "ratio": 4.6,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "overall survival kras sequence variation (n = 278) multivariate",
+          "variable": "N1",
+          "raw_cells": {
+            "OR_CI": "1.36 (1.06-1.67)",
+            "P": ".12"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.06, 1.67] excludes 1.0 cleanly yet P=.12",
+              "ratio": 2.4,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "cancer-specific survival kras wild-type (n = 278) univariate",
+          "variable": "T3-4",
+          "raw_cells": {
+            "OR_CI": "0.55 (0.33-0.83)",
+            "P": ".90"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.33, 0.83] excludes 1.0 cleanly yet P=.90",
+              "ratio": 18.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "cancer-specific survival kras sequence variation (n = 220) multivariate",
+          "variable": "N2",
+          "raw_cells": {
+            "OR_CI": "1.40 (1.14-1.73)",
+            "P": ".18"
+          },
+          "hdr": "Characteristic(cs=1,rs=4) | Overall survival(cs=8,rs=1) | Cancer-specific survival(cs=8,rs=1) | KRAS wild-type (n = 300)(cs=4,rs=1) | KRAS sequence variation (n = 278)(cs=4,rs=1) | KRAS wild-type (n = 278)(cs=4,rs=1) | K",
+          "caption": "Univariate and Multivariate Analyses of Overall Survival and Cancer-Specific Survival by KRAS Sequence Variation Status With PSM",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.14, 1.73] excludes 1.0 cleanly yet P=.18",
+              "ratio": 3.6,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13292246",
+      "pmid": "42358801",
+      "doi": "10.1016/j.eclinm.2026.104020",
+      "arm": "ArmA_China",
+      "year": 2026,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "The Affiliated People's Hospital",
+      "title": "Utility of bronchial blocker placement in the lateral versus supine position for thoracoscopic surgery: a randomised controlled trial in China",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C4_ci_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 2.38,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "Block",
+          "variable": "Lung Collapse Score",
+          "raw_cells": {
+            "OR_CI": "0.00 (-1.00 to 0.00)",
+            "CI": "",
+            "P": "0.119"
+          },
+          "hdr": "Outcome(cs=1,rs=1) | Lateral group (n = 59)(cs=1,rs=1) | Supine group (n = 59)(cs=1,rs=1) | MD (95% CI)/OR (95% CI)(cs=1,rs=1) | RD (95% CI)(cs=1,rs=1) | p value(cs=1,rs=1)",
+          "caption": "Secondary outcomes.",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [-1.0, 0.0] excludes 1.0 cleanly yet P=0.119",
+              "ratio": 2.38,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9465270",
+      "pmid": "36105873",
+      "doi": "10.1016/j.eclinm.2022.101639",
+      "arm": "ArmA_China",
+      "year": 2022,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Beijing Tiantan Hospital",
+      "title": "Data-driven clustering approach to identify novel phenotypes using multiple biomarkers in acute ischaemic stroke: A retrospective, multicentre cohort study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_effect_outside_ci)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 1",
+          "block_name": "validation cohort",
+          "variable": "Stroke recurrence",
+          "raw_cells": {
+            "OR_CI": "1.22 (0.78-1.19)",
+            "P": "0.385"
+          },
+          "hdr": "(cs=1,rs=1) | (cs=1,rs=1) | Phenotype(cs=1,rs=1) | Derivation cohort(cs=5,rs=1) | (cs=1,rs=1) | Validation cohort(cs=6,rs=1) | (cs=1,rs=1) | (cs=1,rs=1) | (cs=1,rs=1) | Total(cs=1,rs=1) | Events, n (%)(cs=1,rs=1) | HR (9",
+          "caption": "Clinical outcomes in the derivation cohort and validation cohort by phenotypes.",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1.22 strictly outside 95% CI [0.78, 1.19]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12751522",
+      "pmid": "41310683",
+      "doi": "10.1186/s12916-025-04534-9",
+      "arm": "ArmA_China",
+      "year": 2025,
+      "journal_key": "BMC_Med",
+      "journal_display": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "The Chinese University",
+      "title": "Evidence-based brief cessation advice plus active referral for emergency department patients who smoke: a single-arm, real-world clinical trial",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C4_ci_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 3.76,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "matched cases/n (%)",
+          "variable": "12 m",
+          "raw_cells": {
+            "OR_CI": "0.38 (0.18, 0.93)",
+            "P": "0.188"
+          },
+          "hdr": "(cs=1,rs=1) | Unmatched cases/N (%)(cs=5,rs=1) | Matched cases/N (%)(cs=5,rs=1) | (cs=2,rs=1) | Variable(cs=1,rs=1) | All(n = 1601)(cs=1,rs=1) | Referred (n = 455)(cs=1,rs=1) | Unreferred (n = 1146)(cs=1,rs=1) | P value(",
+          "caption": "Outcomes before and after using two-way PSM between referred and unreferred groups",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.18, 0.93] excludes 1.0 cleanly yet P=0.188",
+              "ratio": 3.76,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11077877",
+      "pmid": "38715068",
+      "doi": "10.1186/s12916-024-03412-0",
+      "arm": "ArmA_China",
+      "year": 2024,
+      "journal_key": "BMC_Med",
+      "journal_display": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Monash University",
+      "title": "Floods and cause-specific mortality in the UK: a nested case-control study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "6_broken_rows",
+      "n_broken_rows": 6,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 15.66,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "neurodegenerative",
+          "variable": "Yes",
+          "raw_cells": {
+            "OR_CI": "1.082 (1.051 to 1.113)",
+            "P": "0.24"
+          },
+          "hdr": "Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) | Neoplasm(cs=2,rs=1) | Suicide(cs=2,rs=1) | Odds ratio (95% ",
+          "caption": "Subgroup analyses for the associations of flooding exposure with all-cause and cause-specific mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.051, 1.113] excludes 1.0 cleanly yet P=0.24",
+              "ratio": 4.8,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "neoplasm",
+          "variable": "25~29.9",
+          "raw_cells": {
+            "OR_CI": "1.060 (1.053 to 1.068)",
+            "P": "0.371"
+          },
+          "hdr": "Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) | Neoplasm(cs=2,rs=1) | Suicide(cs=2,rs=1) | Odds ratio (95% ",
+          "caption": "Subgroup analyses for the associations of flooding exposure with all-cause and cause-specific mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.053, 1.068] excludes 1.0 cleanly yet P=0.371",
+              "ratio": 7.42,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "neoplasm",
+          "variable": "Moderate",
+          "raw_cells": {
+            "OR_CI": "1.063 (1.058 to 1.069)",
+            "P": "0.689"
+          },
+          "hdr": "Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) | Neoplasm(cs=2,rs=1) | Suicide(cs=2,rs=1) | Odds ratio (95% ",
+          "caption": "Subgroup analyses for the associations of flooding exposure with all-cause and cause-specific mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.058, 1.069] excludes 1.0 cleanly yet P=0.689",
+              "ratio": 13.78,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "neoplasm",
+          "variable": "Yes",
+          "raw_cells": {
+            "OR_CI": "1.060 (1.052 to 1.067)",
+            "P": "0.179"
+          },
+          "hdr": "Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) | Neoplasm(cs=2,rs=1) | Suicide(cs=2,rs=1) | Odds ratio (95% ",
+          "caption": "Subgroup analyses for the associations of flooding exposure with all-cause and cause-specific mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.052, 1.067] excludes 1.0 cleanly yet P=0.179",
+              "ratio": 3.58,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "neoplasm",
+          "variable": "High",
+          "raw_cells": {
+            "OR_CI": "1.062 (1.055 to 1.069)",
+            "P": "0.783"
+          },
+          "hdr": "Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) | Neoplasm(cs=2,rs=1) | Suicide(cs=2,rs=1) | Odds ratio (95% ",
+          "caption": "Subgroup analyses for the associations of flooding exposure with all-cause and cause-specific mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.055, 1.069] excludes 1.0 cleanly yet P=0.783",
+              "ratio": 15.66,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "suicide",
+          "variable": "25~29.9",
+          "raw_cells": {
+            "OR_CI": "1.119 (1.051 to 1.192)",
+            "P": "0.384"
+          },
+          "hdr": "Subgroup(cs=1,rs=2) | All-cause(cs=2,rs=1) | CVD(cs=2,rs=1) | Respiratory(cs=2,rs=1) | Digestive(cs=2,rs=1) | Neurodegenerative(cs=2,rs=1) | Mental(cs=2,rs=1) | Neoplasm(cs=2,rs=1) | Suicide(cs=2,rs=1) | Odds ratio (95% ",
+          "caption": "Subgroup analyses for the associations of flooding exposure with all-cause and cause-specific mortality",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [1.051, 1.192] excludes 1.0 cleanly yet P=0.384",
+              "ratio": 7.68,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11929024",
+      "pmid": "40116828",
+      "doi": "10.1001/jamanetworkopen.2025.1333",
+      "arm": "ArmB_USEU",
+      "year": 2025,
+      "journal_key": "JAMA_Netw_Open",
+      "journal_display": "JAMA Network Open",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Department of Infectious Diseases and Hospital",
+      "title": "Surgical Site Infections, Risk Factors, and Outcomes After Liver Transplant",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "2_broken_rows+impossible_P>1",
+      "n_broken_rows": 2,
+      "checks": [
+        "C3_p_gt_1"
+      ],
+      "max_ratio": 7.0,
+      "rows": [
+        {
+          "table_label": "Table 3.",
+          "block_name": "multivariable",
+          "variable": "Basiliximab",
+          "raw_cells": {
+            "OR_CI": "1 [Reference]",
+            "P": "07"
+          },
+          "hdr": "Characteristic(cs=1,rs=2) | Univariable(cs=2,rs=1) | Multivariable(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Cause-Specific Cox Proportional Hazards Model for Risk of Death and/or Graft Loss in the First Year After Liver Transplantation Treating Surgical Site Infection as Time Dependent",
+          "issues": [
+            {
+              "check": "C3_p_gt_1",
+              "detail": "Impossible P=07 (> 1.000)",
+              "ratio": 7.0,
+              "rel_err": 6.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3.",
+          "block_name": "multivariable",
+          "variable": "Antithymocyte globulin or other induction therapy",
+          "raw_cells": {
+            "OR_CI": "1.45 (0.98-2.16)",
+            "P": "07"
+          },
+          "hdr": "Characteristic(cs=1,rs=2) | Univariable(cs=2,rs=1) | Multivariable(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1)",
+          "caption": "Cause-Specific Cox Proportional Hazards Model for Risk of Death and/or Graft Loss in the First Year After Liver Transplantation Treating Surgical Site Infection as Time Dependent",
+          "issues": [
+            {
+              "check": "C3_p_gt_1",
+              "detail": "Impossible P=07 (> 1.000)",
+              "ratio": 7.0,
+              "rel_err": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12152702",
+      "pmid": "40493369",
+      "doi": "10.1001/jamanetworkopen.2025.13520",
+      "arm": "ArmB_USEU",
+      "year": 2025,
+      "journal_key": "JAMA_Netw_Open",
+      "journal_display": "JAMA Network Open",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Leiden University",
+      "title": "Social Network Exposure to Commercial Sexual Exploitation and Risk of Harm to Youths",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 2.",
+          "block_name": "model 1a",
+          "variable": "Mental health concerns",
+          "raw_cells": {
+            "SE": "0.19 (0.20)",
+            "OR_CI": "1.21 (1.82-1.79)"
+          },
+          "hdr": "Variable(cs=1,rs=2) | Model 1a(cs=2,rs=1) | Model 2b(cs=2,rs=1) | β (SE)(cs=1,rs=1) | AOR (95% CI)(cs=1,rs=1) | β (SE)(cs=1,rs=1) | AOR (95% CI)(cs=1,rs=1)",
+          "caption": "Results From Logistic Regression Analyses",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [1.82, 1.79]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11152896",
+      "pmid": "38841707",
+      "doi": "10.1016/j.eclinm.2024.102658",
+      "arm": "ArmB_USEU",
+      "year": 2024,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Sorbonne University",
+      "title": "Long-term outcome and prognosis of mixed histiocytosis (Erdheim-Chester disease and Langerhans Cell Histiocytosis)",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C4_ci_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 7.28,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "univariable",
+          "variable": "Female sex",
+          "raw_cells": {
+            "OR_CI": "0.685 (0.364-0.685)",
+            "P": "0.364"
+          },
+          "hdr": "(cs=1,rs=2) | Univariable(cs=2,rs=1) | Multivariable(cs=2,rs=1) | HR (95% CI)(cs=1,rs=1) | p-value(cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | p-value(cs=1,rs=1)",
+          "caption": "Univariable and multivariable Cox regression models investigating predictors of death in patients with mixed ECD-LCH.",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.364, 0.685] excludes 1.0 cleanly yet P=0.364",
+              "ratio": 7.28,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9706528",
+      "pmid": "36457646",
+      "doi": "10.1016/j.eclinm.2022.101745",
+      "arm": "ArmB_USEU",
+      "year": 2022,
+      "journal_key": "eClinicalMedicine",
+      "journal_display": "eClinicalMedicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Department of Clinic",
+      "title": "A machine-learning model for reducing misdiagnosis in heparin-induced thrombocytopenia: A prospective, multicenter, observational study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 2",
+          "block_name": "Block",
+          "variable": "DOAC",
+          "raw_cells": {
+            "B": "0.19",
+            "OR": "1.21",
+            "CI": "071, 1.97",
+            "P": "0.46"
+          },
+          "hdr": "Variables(cs=1,rs=1) | β(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | p-value(cs=1,rs=1)",
+          "caption": "Association between various potential predictor variables and HIPA status: results of the univariate logistic regression analysis.",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [71.0, 1.97]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12143092",
+      "pmid": "40481510",
+      "doi": "10.1186/s12916-025-04186-9",
+      "arm": "ArmB_USEU",
+      "year": 2025,
+      "journal_key": "BMC_Med",
+      "journal_display": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Hospital del Mar Medical Research Institute",
+      "title": "Circulating short-chain fatty acids and Mediterranean food patterns. A potential role for the prediction of type 2 diabetes risk: The Di@bet.es Study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_effect_outside_ci)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "adjusted",
+          "variable": "Isobutyrate",
+          "raw_cells": {
+            "OR_CI": "1.02 (1.18-3.12)",
+            "P": "0.009"
+          },
+          "hdr": "(cs=1,rs=1) | Unadjusted(cs=2,rs=1) | Adjusted(cs=2,rs=1) | Incident T2D(cs=1,rs=1) | OR (CI 95%)(cs=1,rs=1) | p(cs=1,rs=1) | OR (CI 95%)(cs=1,rs=1) | p(cs=1,rs=1)",
+          "caption": "Association between baseline circulating concentrations of SCFA and incident T2D",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1.02 strictly outside 95% CI [1.18, 3.12]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC7962372",
+      "pmid": "33722232",
+      "doi": "10.1186/s12916-021-01918-5",
+      "arm": "ArmB_USEU",
+      "year": 2021,
+      "journal_key": "BMC_Med",
+      "journal_display": "BMC Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Chakri Naruebodindra Medical Institute",
+      "title": "Relationship between diet quality scores and the risk of frailty and mortality in adults across a wide age spectrum",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_effect_outside_ci)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "3-year mortalitydeceased, n (%) = 509 (2.4)",
+          "variable": "MDS (per 1 point)",
+          "raw_cells": {
+            "OR_CI": "0.95 (0.98,1.01)",
+            "P": "0.093"
+          },
+          "hdr": "Dietary scores(cs=1,rs=2) | 3-year mortalityDeceased, N (%) = 509 (2.4)(cs=2,rs=1) | 8-year mortalityDeceased, N (%) = 1171 (5.3)(cs=2,rs=1) | Hazard ratio (95%CI)(cs=1,rs=1) | p value(cs=1,rs=1) | Hazard ratio (95%CI)(c",
+          "caption": "Relationship between dietary scores and mortality, using multivariable-adjusted Cox regression analysis",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=0.95 strictly outside 95% CI [0.98, 1.01]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8575307",
+      "pmid": "34695123",
+      "doi": "10.1371/journal.pmed.1003842",
+      "arm": "ArmB_USEU",
+      "year": 2021,
+      "journal_key": "PLOS_Med",
+      "journal_display": "PLOS Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Brody School of Medicine",
+      "title": "Association of race and health insurance in treatment disparities of colon cancer: A retrospective analysis utilizing a national population database in the United States",
+      "live_status": "HAS_ERRATUM_OR_UPDATE",
+      "errata": [
+        {
+          "reftype": "Erratum in",
+          "refsource": "PLoS Med. 2022 Feb 23;19(2):e1003937. doi: 10.1371/journal.pmed.1003937."
+        }
+      ],
+      "tier": "L1",
+      "bucket": "SEGREGATED_HAS_ERRATUM_OR_UPDATE",
+      "reason": "2_broken_rows",
+      "n_broken_rows": 2,
+      "checks": [
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "surgical resection, stage i to iii (n = 353,998)",
+          "variable": "Medicare",
+          "raw_cells": {
+            "OR": "0.42",
+            "CI": "0.51 to 0.57",
+            "P": "<0.001"
+          },
+          "hdr": "Surgical resection, stage I to III (N = 353,998)(cs=4,rs=1) | Factor(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | p-Value(cs=1,rs=1)",
+          "caption": "Unadjusted odds of undergoing surgical resection or receiving adjuvant chemotherapy.",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=0.42 strictly outside 95% CI [0.51, 0.57]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "surgical resection, stage i to iii (n = 353,998)",
+          "variable": "Other government",
+          "raw_cells": {
+            "OR": "0.54",
+            "CI": "0.34 to 0.51",
+            "P": "<0.001"
+          },
+          "hdr": "Surgical resection, stage I to III (N = 353,998)(cs=4,rs=1) | Factor(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | p-Value(cs=1,rs=1)",
+          "caption": "Unadjusted odds of undergoing surgical resection or receiving adjuvant chemotherapy.",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=0.54 strictly outside 95% CI [0.34, 0.51]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8478246",
+      "pmid": "34582462",
+      "doi": "10.1371/journal.pmed.1003617",
+      "arm": "ArmB_USEU",
+      "year": 2021,
+      "journal_key": "PLOS_Med",
+      "journal_display": "PLOS Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Haydom Lutheran Hospital",
+      "title": "Effect of scheduled antimicrobial and nicotinamide treatment on linear growth in children in rural Tanzania: A factorial randomized, double-blind, placebo-controlled trial",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "adjusted analysis**",
+          "variable": "Fever",
+          "raw_cells": {
+            "OR_CI": "1.00 (0.73, 0.14)",
+            "P": "0.99"
+          },
+          "hdr": "(cs=1,rs=1) | (cs=1,rs=1) | (cs=1,rs=1) | Unadjusted analysis(cs=2,rs=1) | Adjusted analysis**(cs=2,rs=1) | (cs=1,rs=1) | Placebo(cs=1,rs=1) | Nicotinamide(cs=1,rs=1) | IRR (CI), Nicotinamide versus placebo(cs=1,rs=1) | ",
+          "caption": "AEs and SAEs by intervention group (beginning at time of first nicotinamide dose at enrollment and first antimicrobial dose at 6 months).",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.73, 0.14]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10406332",
+      "pmid": "37486938",
+      "doi": "10.1371/journal.pmed.1004236",
+      "arm": "ArmB_USEU",
+      "year": 2023,
+      "journal_key": "PLOS_Med",
+      "journal_display": "PLOS Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Harvard University",
+      "title": "Risk factors for inadequate and excessive gestational weight gain in 25 low- and middle-income countries: An individual-level participant meta-analysis",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_ci_inverted)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_ci_inverted"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "Block",
+          "variable": "≥12",
+          "raw_cells": {
+            "OR_CI": "0.83 (0.80, 0.60)",
+            "CI": "0.90 (0.86, 0.93)"
+          },
+          "hdr": "(cs=1,rs=1) | Number of participants(cs=1,rs=1) | Number of studies(cs=1,rs=1) | Crude RR (95% CI)(cs=1,rs=1) | I2(%)(cs=1,rs=1) | Multivariable-adjusted RR1 (95% CI)(cs=1,rs=1) | I2(%)(cs=1,rs=1)",
+          "caption": "Two-stage pooled multivariable1 associations between participant characteristics and inadequate weight gain (n = 138,286)2.",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [0.8, 0.6]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12882703",
+      "pmid": "41659929",
+      "doi": "10.1016/j.lanepe.2026.101603",
+      "arm": "ArmB_USEU",
+      "year": 2026,
+      "journal_key": "Lancet_Reg_Health",
+      "journal_display": "Lancet Regional Health",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Sapienza University",
+      "title": "Prevalence of vaccine hesitancy in Italy: a cross-sectional study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "impossible_P>1",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_p_gt_1"
+      ],
+      "max_ratio": 13.0,
+      "rows": [
+        {
+          "table_label": "Table 1",
+          "block_name": "univariable regression",
+          "variable": "Asian",
+          "raw_cells": {
+            "OR_CI": "1.27 (0.93-1.75)",
+            "P": "13"
+          },
+          "hdr": "(cs=1,rs=2) | Overall sample n = 52,094(cs=1,rs=1) | Prevalence of vaccine hesitancya(cs=1,rs=1) | Univariable regression(cs=2,rs=1) | Multivariable regressionb(cs=2,rs=1) | (%)(cs=1,rs=1) | % (95% CI)(cs=1,rs=1) | OR (9",
+          "caption": "Sociodemographic, socioeconomic, health-related characteristics and personal experience: analyses with vaccine hesitancy as outcome.",
+          "issues": [
+            {
+              "check": "C3_p_gt_1",
+              "detail": "Impossible P=13 (> 1.000)",
+              "ratio": 13.0,
+              "rel_err": 12.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9980372",
+      "pmid": "36854593",
+      "doi": "10.1136/bmjopen-2022-068351",
+      "arm": "ArmB_USEU",
+      "year": 2023,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "Department of Medical and Clinic",
+      "title": "Determinants of information needs in patients with coronary artery disease receiving cardiac rehabilitation: a prospective observational study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "3_broken_rows+impossible_P>1+extreme_115.7x",
+      "n_broken_rows": 3,
+      "checks": [
+        "C2_wald_mismatch",
+        "C3_ci_exp_mismatch",
+        "C3_p_gt_1"
+      ],
+      "max_ratio": 115.68,
+      "rows": [
+        {
+          "table_label": "Table 5",
+          "block_name": "Block",
+          "variable": "Psychological well-being",
+          "raw_cells": {
+            "B": "-0.3",
+            "SE": "0.01",
+            "Wald": "7.78",
+            "OR": "0.97",
+            "CI": "0.95 to 0.99",
+            "P": "0.005"
+          },
+          "hdr": "Topic(cs=1,rs=1) | Variable(cs=1,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald stat(cs=1,rs=1) | P value(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI ratio(cs=1,rs=1)",
+          "caption": "Predictors for information need in the multivariable logistic model after backward elimination",
+          "issues": [
+            {
+              "check": "C2_wald_mismatch",
+              "detail": "B=-0.3, SE=0.01 => (B/SE)^2=900.00 vs printed Wald=7.78 (rel_err=99.1%, ratio=115.68x)",
+              "ratio": 115.681,
+              "rel_err": 0.991
+            },
+            {
+              "check": "C3_ci_exp_mismatch",
+              "detail": "B=-0.3, SE=0.01 => exp(B±1.96SE)=[0.726, 0.755] vs printed [0.95, 0.99] (max_ratio=1.31x)",
+              "ratio": 1.31,
+              "rel_err": 0.31
+            }
+          ]
+        },
+        {
+          "table_label": "Table 5",
+          "block_name": "Block",
+          "variable": "Medication",
+          "raw_cells": {
+            "B": "",
+            "SE": "",
+            "Wald": "",
+            "OR": "0.29",
+            "CI": "",
+            "P": "7.07"
+          },
+          "hdr": "Topic(cs=1,rs=1) | Variable(cs=1,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald stat(cs=1,rs=1) | P value(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI ratio(cs=1,rs=1)",
+          "caption": "Predictors for information need in the multivariable logistic model after backward elimination",
+          "issues": [
+            {
+              "check": "C3_p_gt_1",
+              "detail": "Impossible P=7.07 (> 1.000)",
+              "ratio": 7.07,
+              "rel_err": 6.07
+            }
+          ]
+        },
+        {
+          "table_label": "Table 5",
+          "block_name": "Block",
+          "variable": "Medication",
+          "raw_cells": {
+            "B": "",
+            "SE": "-0.86",
+            "Wald": "0.24",
+            "OR": "0.000",
+            "CI": "0.43",
+            "P": "12.41"
+          },
+          "hdr": "Topic(cs=1,rs=1) | Variable(cs=1,rs=1) | B(cs=1,rs=1) | SE(cs=1,rs=1) | Wald stat(cs=1,rs=1) | P value(cs=1,rs=1) | OR(cs=1,rs=1) | 95% CI ratio(cs=1,rs=1)",
+          "caption": "Predictors for information need in the multivariable logistic model after backward elimination",
+          "issues": [
+            {
+              "check": "C3_p_gt_1",
+              "detail": "Impossible P=12.41 (> 1.000)",
+              "ratio": 12.41,
+              "rel_err": 11.41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC8261599",
+      "pmid": "34167765",
+      "doi": "10.1016/s2589-7500(21)00082-0",
+      "arm": "ArmB_USEU",
+      "year": 2021,
+      "journal_key": "Lancet_Spec_OA",
+      "journal_display": "Lancet Specialty/Flagship OA",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Case Western Reserve University",
+      "title": "An integrated nomogram combining deep learning, Prostate Imaging–Reporting and Data System (PI-RADS) scoring, and clinical variables for identification of clinically significant prostate cancer on biparametric MRI: a retrospective multicentre study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "Single-row isolated error (C3_or_negative)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C3_or_negative"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 1:",
+          "block_name": "Block",
+          "variable": "Prostate volume, mm3",
+          "raw_cells": {
+            "OR": "-0.06",
+            "P": "<0.0001"
+          },
+          "hdr": "(cs=1,rs=1) | AUC (95% CI)(cs=1,rs=1) | Log odds ratio(cs=1,rs=1) | p value(cs=1,rs=1)",
+          "caption": "Univariate analysis",
+          "issues": [
+            {
+              "check": "C3_or_negative",
+              "detail": "Negative OR/HR=-0.06",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11835739",
+      "pmid": "39753969",
+      "doi": "10.1038/s41591-024-03381-0",
+      "arm": "ArmB_USEU",
+      "year": 2025,
+      "journal_key": "Nat_Med",
+      "journal_display": "Nature Medicine",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Federal University",
+      "title": "Effects of conditional cash transfers on tuberculosis incidence and mortality according to race, ethnicity and socioeconomic factors in the 100 Million Brazilian Cohort",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L1",
+      "bucket": "L1",
+      "reason": "19_broken_rows",
+      "n_broken_rows": 19,
+      "checks": [
+        "C3_ci_inverted",
+        "C3_effect_outside_ci"
+      ],
+      "max_ratio": 999.0,
+      "rows": [
+        {
+          "table_label": "Table 3",
+          "block_name": "incidence",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "312,084",
+            "CI": "312,084"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [312.0, 84.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "mortality",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "312,146",
+            "CI": "312,146"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_ci_inverted",
+              "detail": "Inverted 95% CI: [312.0, 146.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "20,752",
+            "CI": "20,752"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=20752.0 strictly outside 95% CI [20.0, 752.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "16,74",
+            "CI": "16,74"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=1674.0 strictly outside 95% CI [16.0, 74.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "8,979",
+            "CI": "8,979"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=8979.0 strictly outside 95% CI [8.0, 979.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "12,288",
+            "CI": "12,288"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=12288.0 strictly outside 95% CI [12.0, 288.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "33,328",
+            "CI": "33,328"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=33328.0 strictly outside 95% CI [33.0, 328.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "7,741",
+            "CI": "7,741"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=7741.0 strictly outside 95% CI [7.0, 741.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "17,185",
+            "CI": "17,185"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=17185.0 strictly outside 95% CI [17.0, 185.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "25,267",
+            "CI": "25,267"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=25267.0 strictly outside 95% CI [25.0, 267.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "25,681",
+            "CI": "25,681"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=25681.0 strictly outside 95% CI [25.0, 681.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "20,663",
+            "CI": "20,663"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=20663.0 strictly outside 95% CI [20.0, 663.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "26,777",
+            "CI": "26,777"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=26777.0 strictly outside 95% CI [26.0, 777.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "19,567",
+            "CI": "19,567"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=19567.0 strictly outside 95% CI [19.0, 567.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "5,859",
+            "CI": "5,859"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=5859.0 strictly outside 95% CI [5.0, 859.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "14,703",
+            "CI": "14,703"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=14703.0 strictly outside 95% CI [14.0, 703.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "17,926",
+            "CI": "17,926"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=17926.0 strictly outside 95% CI [17.0, 926.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "5,775",
+            "CI": "5,775"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=5775.0 strictly outside 95% CI [5.0, 775.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        },
+        {
+          "table_label": "Table 3",
+          "block_name": "case-fatality rate",
+          "variable": "Obs",
+          "raw_cells": {
+            "OR": "2,081",
+            "CI": "2,081"
+          },
+          "hdr": "Adjusted models(cs=1,rs=2) | Incidence(cs=2,rs=1) | Mortality(cs=2,rs=1) | Case-fatality rate(cs=2,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1) | aRR(cs=1,rs=1) | 95% CI(cs=1,rs=1)",
+          "caption": "Estimates of the association between the BFP and TB incidence, mortality and case-fatality rate in Brazil in adjusted Poisson models (with robust standard errors), 2004–2015",
+          "issues": [
+            {
+              "check": "C3_effect_outside_ci",
+              "detail": "OR/HR=2081.0 strictly outside 95% CI [2.0, 81.0]",
+              "ratio": 999.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11501007",
+      "pmid": "38183998",
+      "doi": "10.1016/s2666-7568(23)00232-5",
+      "arm": "ArmB_USEU",
+      "year": 2024,
+      "journal_key": "Lancet_Spec_OA",
+      "journal_display": "Lancet Specialty/Flagship OA",
+      "venue_tier": "Elite_IF10_90",
+      "institution": "Johns Hopkins University",
+      "title": "Association between hearing aid use and mortality in adults with hearing loss in the USA: a mortality follow-up study of a cross-sectional cohort",
+      "live_status": "HAS_ERRATUM_OR_UPDATE",
+      "errata": [
+        {
+          "reftype": "Erratum in",
+          "refsource": "Lancet Healthy Longev. 2024 Feb;5(2):e96. doi: 10.1016/S2666-7568(24)00004-7."
+        }
+      ],
+      "tier": "L2",
+      "bucket": "SEGREGATED_HAS_ERRATUM_OR_UPDATE",
+      "reason": "Single-row isolated error (C4_ci_p_flip)",
+      "n_broken_rows": 1,
+      "checks": [
+        "C4_ci_p_flip"
+      ],
+      "max_ratio": 500.0,
+      "rows": [
+        {
+          "table_label": "Table 3:",
+          "block_name": "multivariable models",
+          "variable": "Stroke",
+          "raw_cells": {
+            "OR_CI": "1.37 (0.33-2.09)",
+            "P": "<0.0001"
+          },
+          "hdr": "(cs=1,rs=1) | Unadjusted(cs=2,rs=1) | Multivariable models(cs=6,rs=1) | (cs=1,rs=1) | HR (95% CI)(cs=1,rs=1) | p value(cs=1,rs=1) | Model 1* HR(95% CI)(cs=1,rs=1) | p value(cs=1,rs=1) | Model 2† HR(95% CI)(cs=1,rs=1) | p",
+          "caption": "Cox proportional hazard regression analysis examining the association between hearing aid use and mortality among adults with audiometry-measured hearing loss",
+          "issues": [
+            {
+              "check": "C4_ci_p_flip",
+              "detail": "95% CI [0.33, 2.09] widely spans 1.0 yet P=<0.0001",
+              "ratio": 500.0,
+              "rel_err": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9660622",
+      "pmid": "36368743",
+      "doi": "10.1136/bmjopen-2022-063359",
+      "arm": "ArmB_USEU",
+      "year": 2022,
+      "journal_key": "BMJ_Open",
+      "journal_display": "BMJ Open",
+      "venue_tier": "BMJ_Open_Control",
+      "institution": "Univeristy Medical Center",
+      "title": "Assessment of sex-related differences and outcome in patients who underwent cryoballoon pulmonary vein isolation for atrial fibrillation: an observational cohort study",
+      "live_status": "LIVE_UNRETRACTED",
+      "errata": [],
+      "tier": "L2",
+      "bucket": "L2",
+      "reason": "SPSS quasi-complete separation (0.000 [0.000-0.000], P=0.999) — modeling artifact",
+      "n_broken_rows": 1,
+      "checks": [
+        "L2_spss_complete_separation"
+      ],
+      "max_ratio": 1.0,
+      "rows": [
+        {
+          "table_label": "Table 4",
+          "block_name": "univariate",
+          "variable": "Peripheral vascular disease",
+          "raw_cells": {
+            "OR_CI": "0.00 (0.00 to 0.00)",
+            "P": "0.999"
+          },
+          "hdr": "Baseline characteristics(cs=1,rs=2) | Univariate(cs=1,rs=1) | (cs=1,rs=1) | Multivariate(cs=1,rs=1) | (cs=1,rs=1) | Unadjusted odds ratio (95% CI)(cs=1,rs=1) | P value(cs=1,rs=1) | Adjusted odds ratio (95% CI)(cs=1,rs=1)",
+          "caption": "Univariate and multivariate logistic regression analysis of periprocedural complications associated with cryoablation in women",
+          "issues": [
+            {
+              "check": "L2_spss_complete_separation",
+              "detail": "SPSS quasi-complete separation: 0.00 (0.00 to 0.00), P=0.999",
+              "ratio": 1.0,
+              "rel_err": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

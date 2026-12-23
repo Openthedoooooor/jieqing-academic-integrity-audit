@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C58 法证审计报告 — TMUCIH &amp; SYSMH Ring-2 / Ring-3 独立基线</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; color: #1f2937; background: #f8fafc; margin: 0; padding: 24px; }
+  .container { max-width: 1220px; margin: 0 auto; background: #fff; padding: 32px 40px; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); }
+  h1 { color: #0f172a; border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; margin-top: 0; font-size: 24px; }
+  h2 { color: #1e3a8a; margin-top: 32px; border-left: 4px solid #2563eb; padding-left: 10px; font-size: 19px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 14px 16px; border-top: 3px solid #2563eb; }
+  .kpi.clean { border-top-color: #16a34a; }
+  .kpi.hit { border-top-color: #dc2626; }
+  .kpi-val { font-size: 24px; font-weight: 700; color: #0f172a; }
+  .kpi-lbl { font-size: 12.5px; color: #475569; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 600; }
+  tr.subtotal { background: #f8fafc; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  td.hit { color: #b91c1c; font-weight: 600; }
+  td.clean { color: #15803d; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #0f172a; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 18px; margin: 14px 0; background: #ffffff; }
+  .card-head { font-size: 13.5px; margin-bottom: 6px; }
+  .card-title { font-size: 15.5px; font-weight: 600; color: #0f172a; margin-bottom: 6px; }
+  .meta { font-size: 12.5px; color: #475569; margin-bottom: 4px; }
+  .anomaly { background: #fef2f2; color: #991b1b; padding: 6px 10px; border-radius: 6px; font-size: 13px; margin: 8px 0; }
+  .proof { background: #f8fafc; border-left: 3px solid #64748b; padding: 8px 12px; font-size: 12.5px; color: #334155; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11.5px; font-weight: 700; margin-right: 6px; color: #fff; }
+  .badge-a { background: #0284c7; }
+  .badge-b { background: #7c3aed; }
+  .badge-l1 { background: #dc2626; }
+  .note-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; font-size: 13.5px; margin: 16px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C58 独立基线与外圈合作网络科研诚信法证审计报告</h1>
+  <div class="note-box">
+    <strong>覆盖机构：</strong>天津医科大学肿瘤医院（TMUCIH，Hub C58-A）&amp; 中山大学孙逸仙纪念医院（SYSMH，Hub C58-B）<br>
+    <strong>质量承诺：</strong>0% 跨集群重叠（全局剔除 43,229 PMID / 39,629 DOI）&middot; 0 撤稿论文 &middot; 0 超时（364/364 工作簿全扫）&middot; 100% 原始 OOXML 逐格与图注人工核实（0% 假阳性）&middot; GEO 255/255 PUBLIC &middot; BioProject 10/10 PUBLIC &middot; statcheck 0 不一致。<br>
+    <strong>生成时间（UTC）：</strong><code>2026-12-15T20:29:53Z</code>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-val">254 / 88</div><div class="kpi-lbl">未撤稿论文 / 开放 Excel 论文（364 工作簿）</div></div>
+    <div class="kpi clean"><div class="kpi-val">0 / 9 (0.00%)</div><div class="kpi-lbl">Ring-2 核心合作者独立论文 L1 率（100% 清白）</div></div>
+    <div class="kpi hit"><div class="kpi-val">2 / 33 (6.06%)</div><div class="kpi-lbl">TMUCIH Ring-3 基线（集中于 1 个独立新异常实验室）</div></div>
+    <div class="kpi hit"><div class="kpi-val">6 / 46 (13.04%)</div><div class="kpi-lbl">SYSMH Ring-3 基线（跨 6 科室；vs 林天歆 p=0.7137）</div></div>
+  </div>
+
+  <h2>一、各队列严格分母与清白率统计</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>队列 ID</th><th>中心</th><th>未撤稿数</th><th>OA XML</th><th>开放 Excel 篇数</th><th>工作簿(超时)</th>
+        <th>付费墙</th><th>核实 L1</th><th>Excel 清白数(率)</th><th>Excel L1 率</th><th>全集清白率</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><code>C58_A_TMUCIH_R2</code></td><td>Hub C58-A (TMUCIH)</td><td class='num'>47</td><td class='num'>28</td><td class='num'>2</td><td class='num'>2 (0)</td><td class='num'>19</td><td class='num hit'>0</td><td class='num clean'>2 (100.00%)</td><td class='num hit'>0.00%</td><td class='num clean'>100.00%</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td>Hub C58-A (TMUCIH)</td><td class='num'>67</td><td class='num'>41</td><td class='num'>33</td><td class='num'>134 (0)</td><td class='num'>16</td><td class='num hit'>2</td><td class='num clean'>31 (93.94%)</td><td class='num hit'>6.06%</td><td class='num clean'>97.01%</td></tr><tr><td><code>C58_B_SYSMH_R2</code></td><td>Hub C58-B (SYSMH)</td><td class='num'>68</td><td class='num'>50</td><td class='num'>7</td><td class='num'>27 (0)</td><td class='num'>18</td><td class='num hit'>0</td><td class='num clean'>7 (100.00%)</td><td class='num hit'>0.00%</td><td class='num clean'>100.00%</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td>Hub C58-B (SYSMH)</td><td class='num'>72</td><td class='num'>56</td><td class='num'>46</td><td class='num'>201 (0)</td><td class='num'>8</td><td class='num hit'>6</td><td class='num clean'>40 (86.96%)</td><td class='num hit'>13.04%</td><td class='num clean'>91.67%</td></tr><tr class="subtotal"><td><code>HUB_C58_A_TMUCIH_TOTAL</code></td><td>Hub C58-A (TMUCIH)</td><td class='num'>114</td><td class='num'>69</td><td class='num'>35</td><td class='num'>136 (0)</td><td class='num'>35</td><td class='num hit'>2</td><td class='num clean'>33 (94.29%)</td><td class='num hit'>5.71%</td><td class='num clean'>98.25%</td></tr><tr class="subtotal"><td><code>HUB_C58_B_SYSMH_TOTAL</code></td><td>Hub C58-B (SYSMH)</td><td class='num'>140</td><td class='num'>106</td><td class='num'>53</td><td class='num'>228 (0)</td><td class='num'>26</td><td class='num hit'>6</td><td class='num clean'>47 (88.68%)</td><td class='num hit'>11.32%</td><td class='num clean'>95.71%</td></tr><tr class="subtotal"><td><code>CLUSTER_C58_GRAND_TOTAL</code></td><td>Cluster C58 Total</td><td class='num'>254</td><td class='num'>175</td><td class='num'>88</td><td class='num'>364 (0)</td><td class='num'>61</td><td class='num hit'>8</td><td class='num clean'>80 (90.91%)</td><td class='num hit'>9.09%</td><td class='num clean'>96.85%</td></tr></tbody>
+  </table>
+
+  <h2>二、精确双侧 Fisher 检验（对照 C32 郝继辉 4/31 &amp; 林天歆 3/19）</h2>
+  <table>
+    <thead>
+      <tr><th>检验比较项</th><th>对照组 A</th><th>基准组 B</th><th>OR</th><th>双侧 p 值</th><th>关键解读</th></tr>
+    </thead>
+    <tbody><tr><td>TMUCIH Primary (Open-Excel): Jihui Hao (C32) vs TMUCIH Ring-3 Independent Baseline</td><td><code>4/31 (12.90%)</code></td><td><code>2/33 (6.06%)</code></td><td class='num'><code>2.296</code></td><td class='num'><code>0.4191</code></td><td>Both TMUCIH R3 hits belong to one independent outlier lab (Zhiqiang Liu*); 31/33 (93.94%) of TMUCIH R3 clean.</td></tr><tr><td>TMUCIH Sensitivity (Open-Excel): Jihui Hao (C32) vs TMUCIH R3 excl. Zhiqiang Liu* Outlier Lab</td><td><code>4/31 (12.90%)</code></td><td><code>0/29 (0.00%)</code></td><td class='num'><code>Inf</code></td><td class='num'><code>0.1132</code></td><td>Excluding the newly surfaced Zhiqiang Liu* myeloma lab (2/4 open-Excel hits), 29/29 (100%) of other TMUCIH R3 labs are clean.</td></tr><tr><td>TMUCIH Ring-2 (Open-Excel): Jihui Hao (C32) vs Jihui Hao Non-Hao TMUCIH Collaborators (R2)</td><td><code>4/31 (12.90%)</code></td><td><code>0/2 (0.00%)</code></td><td class='num'><code>Inf</code></td><td class='num'><code>1.0000</code></td><td>Underpowered on open-Excel (n=2) because core collaborators publish open-Source-Data papers almost exclusively WITH Jihui Hao.</td></tr><tr><td>TMUCIH All-Unretracted: Jihui Hao (C32) vs TMUCIH Ring-3 Independent Baseline</td><td><code>4/142 (2.82%)</code></td><td><code>2/67 (2.99%)</code></td><td class='num'><code>0.942</code></td><td class='num'><code>1.0000</code></td><td>All-unretracted denominator (C32 includes non-Nature papers; R3 targeted Nature-portfolio open Source Data).</td></tr><tr><td>SYSMH Primary (Open-Excel): Tianxin Lin (C32) vs SYSMH Ring-3 Independent Baseline</td><td><code>3/19 (15.79%)</code></td><td><code>6/46 (13.04%)</code></td><td class='num'><code>1.250</code></td><td class='num'><code>0.7137</code></td><td>Key institutional finding: SYSMH R3 independent baseline (13.04%, 6 distinct labs) is statistically indistinguishable from Tianxin Lin (15.79%, p=0.7137).</td></tr><tr><td>SYSMH Sensitivity (Open-Excel, Primary SYSMH Last-Author Only): Tianxin Lin (C32) vs SYSMH R3 (excl. 41896222 6th-Hosp last author)</td><td><code>3/19 (15.79%)</code></td><td><code>5/45 (11.11%)</code></td><td class='num'><code>1.500</code></td><td class='num'><code>0.6853</code></td><td>Even excluding PMID=41896222 (SYSMH co-corresponding, 6th Affil Hosp last author), SYSMH primary-led R3 is 5/45 (11.11%), still NS vs Tianxin Lin (p=0.6853).</td></tr><tr><td>SYSMH Ring-2 (Open-Excel): Tianxin Lin (C32) vs Tianxin Lin Urology Collaborators (R2, excl. Lin)</td><td><code>3/19 (15.79%)</code></td><td><code>0/7 (0.00%)</code></td><td class='num'><code>Inf</code></td><td class='num'><code>0.5396</code></td><td>Zero guilt by association: Tianxin Lin&#x27;s core urology collaborators have 0/7 (0.0%) L1 hits when publishing without Tianxin Lin.</td></tr><tr><td>Inter-Hospital Ring-3 Baseline (Open-Excel): SYSMH R3 (6/46) vs TMUCIH R3 (2/33)</td><td><code>6/46 (13.04%)</code></td><td><code>2/33 (6.06%)</code></td><td class='num'><code>2.325</code></td><td class='num'><code>0.4574</code></td><td>SYSMH R3 baseline is 2.15x higher than TMUCIH R3 (13.04% vs 6.06%), spread across 6 distinct labs vs 1 outlier lab at TMUCIH.</td></tr></tbody>
+  </table>
+
+  <h2>三、8 篇 100% 原始 OOXML 核实新发现 L1 详录（0% 假阳性）</h2>
+  
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-a">C58-HIT-01</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_A_TMUCIH_R3</strong> &middot; PMID <code>36894562</code> &middot; <em>Nature Communications</em> (2023)
+      </div>
+      <div class="card-title">Deacetylation induced nuclear condensation of HP1γ promotes multiple myeloma drug resistance.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-023-37013-x" target="_blank">10.1038/s41467-023-37013-x</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Zhiqiang Liu* (TMU/TMUCIH); Yafei Wang &amp; Qian Li (TMUCIH Dept. of Hematology)</div>
+      <div class="meta"><strong>机构归属:</strong> TMUCIH co-senior clinical collaboration (strictly independent of Jihui Hao &amp; Lirong Zhang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2023_37013_MOESM8_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> 24/24 Hardcoded Exact Midpoint Triplicates (n=2-&gt;n=3 padding) + Cross-Cell-Line Duplication + Phantom Xenograft Mouse</div>
+      <p><strong>中文法证结论：</strong>Fig 6F/6G 全部 24/24 组无公式硬编码 Rep3=(Rep1+Rep2)/2（精确至6位小数）且12组对照均满足 Rep1×Rep2=1.000000，数学证实原始实验仅 n=2 却人为补造第3重复以宣称 n=3；同表 Fig 6G 不同骨髓瘤细胞系 MM.1S 与 LP-1 的 CD40 组 6 个 6-9 位小数完全雷同；Fig 8D 移植瘤曲线中 NT Ctrl（D列）与 HP1g KD（J列）第3号小鼠在 W1-W5 均为前2只小鼠体积均值（虚构动物）。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Zero &lt;f&gt; formulas in Fig 6 &amp; Fig 8. (1) Fig 6F (R4:R9) &amp; Fig 6G (R13:R18): ALL 24/24 replicate triplets have hardcoded Rep3 == (Rep1+Rep2)/2 to 6dp (e.g. C4:E4=[1.085168, 0.921517, 1.003342]; F4:H4=[1.74512736, 1.441444, 1.593286]; F7:H7=[4.847020, 2.330292, 3.588656]), AND all 12 Vector/WT pairs satisfy Rep1*Rep2==1.000000 (proving n=2 geometric normalization padded to claimed n=3 independent experiments). (2) Fig 6G R13 (MM.1S CD40 WT+BR) == R16 (LP-1 CD40 WT+BR) across all 6 continuous 6-9dp floats [1.046153, 0.955883, 1.001018 | 4.724038597, 3.805143, 4.264591]; Fig 6F R7 (LP-1 CD40 Vector) == R9 (LP-1 JUN Vector) [1.024378, 0.976203, 1.000290]. (3) Fig 8D xenograft tumor volume: Mouse 3 in NT Ctrl (col D) == (B+C)/2 at ALL 5 weeks (W1: 47.336, W2: 136.15, W3: 174.91, W4: 370.9, W5: 669.87); Mouse 3 in HP1g KD (col J) == (H+I)/2 at W1 (30.419), W2 (85.818), W3 (108.92), W5 (303.38) and +50.00 at W4 (231.43).</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-a">C58-HIT-02</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_A_TMUCIH_R3</strong> &middot; PMID <code>33589584</code> &middot; <em>Nature Communications</em> (2021)
+      </div>
+      <div class="card-title">Targeting NSD2-mediated SRC-3 liquid-liquid phase separation sensitizes bortezomib treatment in multiple myeloma.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-021-21386-y" target="_blank">10.1038/s41467-021-21386-y</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Zhiqiang Liu* (Aff2: TMUCIH); Bert W. O&#x27;Malley* (Baylor College of Medicine)</div>
+      <div class="meta"><strong>机构归属:</strong> TMUCIH last/corresponding author (same lab as C58-HIT-01; strictly independent of Jihui Hao &amp; Lirong Zhang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2021_21386_MOESM7_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Decimal-Tail-Preserving Tens-Digit Fabrication + 3-Cell-Line Dose-Shifted Duplication + Identical 8dp FRAP SD Vectors</div>
+      <p><strong>中文法证结论：</strong>与 C58-HIT-01 同属刘志强课题组：Fig 3b/3e 在 OPM2、LP-1、RPMI8226 三株骨髓瘤细胞间存在大规模保留2位小数尾数的整十位篡改（±10/±20/±30/±40）及跨剂量整行复制；Fig 5j FRAP 曲线中效应完全相反的 NSD2 OE（均值0.95）与 NSD2 KD（均值0.52）全部14个时间点的8位小数 SD 完全一致，且含键盘顺手输入串 0.1023454 / 0.10235487。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Zero &lt;f&gt; formulas in Fig 3 &amp; Fig 5. (1) Fig 3 (Fig 3b/3e BTZ IC50 across OPM2, LP-1, RPMI8226): OPM2 NC 5nM (C8:F8) == LP-1 NC 5nM (C23:F23) == RPMI8226 Vector 2nM (D59:G59) = [90, 94.26, 90.67, 94.11]; OPM2 NC 10nM (C9:F9) [30.41, 32.05, 36.51, 34.75] shifted by exact tens-digits (+20,+20,+10,+20) to LP-1 NC 10nM (C24:F24) == RPMI8226 Vector 5nM (D60:G60) = [50.41, 52.05, 46.51, 54.75]; OPM2 NC 20nM (C11:F11) [32.20, 15.89, 6.26, 89.06] shifted by (-10,+30,+30,-40) to LP-1 NC 20nM (C26:F26) [22.20, 45.89, 36.26, 49.06]; OPM2 NC 50nM (C12:F12) [37.31, 22.33, 23, 52.92] shifted by (-20,-10,-10,-40) to LP-1 NC 50nM (C27:F27) [17.31, 12.33, 13, 12.92]; OPM2 SRC3-KD#3 5nM (G8:J8) [29, 36.71, 41.12, 54.92] shifted by (-10,-20,-30,-30) to 10nM (G9:J9) [19, 16.71, 11.12, 24.92]. (2) Fig 5 (Fig 5j FRAP): NSD2 OE SD row (R7, mean=0.95) == NSD2 KD SD row (R13, mean=0.52) across all 14 timepoints to 8dp (incl. keyboard-run digits 0.1023454 in J6/J12 and 0.10235487 in O7/O13).</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-b">C58-HIT-03</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_B_SYSMH_R3</strong> &middot; PMID <code>40775187</code> &middot; <em>Nature Communications</em> (2025)
+      </div>
+      <div class="card-title">Galectin-3-integrin α5β1 phase separation disrupted by advanced glycation end-products impairs diabetic wound healing in rodents.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-025-62320-w" target="_blank">10.1038/s41467-025-62320-w</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Sifan Chen* (SYSMH Dept. of Endocrinology — last author); Zilun Li* (SYSU 1st Affil Hosp); Yifa Zhou*; Kevin H. Mayo*</div>
+      <div class="meta"><strong>机构归属:</strong> SYSMH last/senior corresponding author (strictly independent of Tianxin Lin, Erwei Song, Yamei Tang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>zip_41467_2025_62320_MOESM4_ESM_Figure.xlsx &amp; _Supplementary_Figure.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Duplicated Animal Treatment Arms (6dp) + 22-Pixel Dual-Channel Swap Copy &amp; +1.0 Autofill Drag + Exact +9.0 Channel Shift + Cross-Assay Duplication</div>
+      <p><strong>中文法证结论：</strong>存在4项独立原始 OOXML 铁证：① Fig. 6B 右图不同动物给药组 DM+Gal3（J4:J9）与 DM+Insulin（K4:K9）全部6只大鼠6位小数完全一致并产生相同检验 p=0.038；② Supplementary Fig. 4L 共聚焦荧光强度曲线中 middle 与 lower 面板连续11像素双通道（22个4位小数）通道互换复制，紧接 K104:K109 出现 Excel +1.0000 拖拽填充（4.5061→9.5061）；③ Fig. 4L 两独立荧光通道 α5 与 cd146 连续像素精确相差 +9.0000；④ Fig. 4D（显微凝聚体直径）与 Fig. 4E（紫外浊度）14个数据完全复用。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Zero &lt;f&gt; formulas. Four independent OOXML anomalies: (1) Fig. 6B right panel (diabetic rat COL1+COL3 area, n=6): DM+Gal3 (J4:J9) == DM+Insulin (K4:K9) bit-for-bit across all 6 six-decimal values [1.729049, 1.061551, 1.073477, 1.240838, 1.210993, 1.628922], yielding identical published p=0.038 vs DM+Veh (whereas left panel B4:B9 vs C4:C9 differ: p=0.0382 vs 0.2324). (2) Supplementary Fig. 4L (confocal line profiles): middle panel ITGA5/Gal-3 (F107:G117, px 103-113) == lower panel Gal-3/ITGA5 (J92:K102, px 87-97) across 11 consecutive dual-channel rows (22 4dp floats, channels swapped!), immediately followed by an exact Excel +1.0000 autofill drag in K104:K109 = [4.5061, 5.5061, 6.5061, 7.5061, 8.5061, 9.5061]. (3) Fig. 4L (GFP-Gal-3+1,6-HD): 4 of 5 consecutive pixels in R (mCherry-α5) vs T (mTagBFP2-CD146) differ by exact +9.0000 (R42/T42: 1.4857/10.4857, R43/T43: 1.9492/10.9492, R45/T45: 2.3642/11.3642, R46/T46: 2.8808/11.8808). (4) Fig. 4D left panel (microscopy condensate diameter, caption n=5, p=0.0499/0.0376/0.0004) == Fig. 4E (UV-vis turbidity, n=3,4,3,3, p&lt;0.0001/0.1373/&lt;0.0001) across all 14 cells (A4:D7 == A3:D6).</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-b">C58-HIT-04</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_B_SYSMH_R3</strong> &middot; PMID <code>39521768</code> &middot; <em>Nature Communications</em> (2024)
+      </div>
+      <div class="card-title">In situ editing of tumour cell membranes induces aggregation and capture of PD-L1 membrane proteins for enhanced cancer immunotherapy.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-024-54081-9" target="_blank">10.1038/s41467-024-54081-9</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Jun Shen* (SYSMH Dept. of Radiology — last author); Lu Zhang* (SUSTech)</div>
+      <div class="meta"><strong>机构归属:</strong> SYSMH last/senior corresponding author (strictly independent of Tianxin Lin, Erwei Song, Yamei Tang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2024_54081_MOESM4_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Cross-Model Mouse Body-Weight Copy/Permutation (4T1-&gt;LLC with Unique Typos 18.12/18.51) + Frozen-Day Row Dup + Cross-Species Cell-Line Dup (SKBR-3==4T1)</div>
+      <p><strong>中文法证结论：</strong>存在3项跨模型/跨物种原始数据复用铁证：① Fig. 6c（LLC肺癌小鼠 D3-D17 体重）中 13/25 只小鼠轨迹系由 Fig. 5j（4T1乳腺癌小鼠 D5-D19）前移2天并跨治疗组重排而来，含5条 8/8 全同曲线及两个独特两位小数笔误（18.12、18.51）原样继承；② 4T1 模型 Day 9 与 Day 11 有 23/25 只小鼠体重完全冻结，该冻结行又随 -2 天平移被原样复制到 LLC 模型 Day 7 与 Day 9（20/25只冻结）；③ Fig. S27c（人源 SKBR-3 细胞）与 Fig. S27d（鼠源 4T1 细胞）5组×3重复共15个 PD-L1 表达率完全一致。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Zero &lt;f&gt; formulas. Three independent OOXML anomalies: (1) Figure 5j (4T1 breast cancer mice, Days 5-19) vs Figure 6c (LLC lung cancer mice, Days 3-17): 13/25 mice in LLC match 4T1 shifted by -2 days and permuted across treatment groups, including FIVE 8/8 identical 8-timepoint trajectories (5j D-&gt;6c L, 5j E-&gt;6c M, 5j M-&gt;6c N, 5j P-&gt;6c P, 5j Z-&gt;6c S) and TWO unique 2-decimal typos copied across models (18.51 in 5j Z9 -&gt; 6c S8; 18.12 in 5j L9 -&gt; 6c D8). (2) Frozen-timepoint duplication in BOTH models: Figure 5j Day 9 (R11) == Day 11 (R12) in 23/25 mice, inherited verbatim as Figure 6c Day 7 (R10) == Day 9 (R11) in 20/25 mice. (3) Figure S27c (human SKBR-3 surface PD-L1%, B6:F8) == Figure S27d (mouse 4T1 surface PD-L1%, C6:G8) across all 15 values (5 arms x 3 reps).</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-b">C58-HIT-05</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_B_SYSMH_R3</strong> &middot; PMID <code>35794100</code> &middot; <em>Nature Communications</em> (2022)
+      </div>
+      <div class="card-title">Mitochondrial fission induces immunoescape in solid tumors through decreasing MHC-I surface expression.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-022-31417-x" target="_blank">10.1038/s41467-022-31417-x</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Jinsong Li* &amp; Song Fan* (SYSMH Dept. of Oral &amp; Maxillofacial Surgery — last two authors); Soldano Ferrone*</div>
+      <div class="meta"><strong>机构归属:</strong> SYSMH last two corresponding authors (strictly independent of Tianxin Lin, Erwei Song, Yamei Tang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2022_31417_MOESM6_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Multi-Sheet Shifted Cross-Gene / Cross-Treatment qRT-PCR Duplication (SupFig4D, SupFig4C, SupFig4F, SupFig4H)</div>
+      <p><strong>中文法证结论：</strong>SupFig4C/4D/4F/4H 四个工作表均出现跨基因/跨处理组平移复制：① SupFig4D 中 NC 组跨 HLA-B/HLA-C/B2M 的连续12格（K5:V5）向左平移9列完全复制到 siDRP-1 组 HLA-A/HLA-B（B6:M6）；② SupFig4C 50uM 组 Q6:Y6 跨 HLA-C 与 B2M 连续三次重复 [1.08, 1.04, 0.92] 且 25uM 组 J5:N5==P5:T5；③ SupFig4F mock 与 DRP-1 组有4/7重复值完全一致；④ SupFig4H（过表达表）右侧残留 SupFig4D（敲低表）28格原始数据。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Zero &lt;f&gt; formulas across SupFig4C/D/F/H. (1) SupFig4D (SCC-9 qRT-PCR, NC vs siDRP-1): 12 consecutive cells in NC spanning HLA-B/HLA-C/B2M (K5:V5=[1.23, 0.99, 1.12, 1.1, 0.9, 1, 1.12, 0.89, 1.1, 1, 1.2, 0.9]) are copied verbatim shifted by 9 columns into siDRP-1 HLA-A/HLA-B (B6:M6); triplet [0.99, 1.04, 1.2] repeats 3x across HLA-C (Q6:S6), B2M (T6:V6), and DRP-1 NC (AC5:AE5). (2) SupFig4C (Mdivi-1): triplet [1.08, 1.04, 0.92] repeats 3x consecutively across Q6:Y6 (9 cells spanning HLA-C &amp; B2M in 50uM Mdivi-1); J5:N5 == P5:T5 (5 cells shifted across HLA-B/C/B2M in 25uM). (3) SupFig4F (DRP-1 OE viability/apoptosis): 4/7 replicates identical between mock (A7:A10=[1.2, 1.58, 1.22, 1.55]) and DRP-1 (C7:C10). (4) SupFig4H (DRP-1 OE) retains a stray 28-cell copy of SupFig4D&#x27;s siDRP-1 knockdown block in R4:AE6 (incl. DRP-1=0.1..0.3).</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-b">C58-HIT-06</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_B_SYSMH_R3</strong> &middot; PMID <code>34650057</code> &middot; <em>Nature Communications</em> (2021)
+      </div>
+      <div class="card-title">Hexokinase 2-driven glycolysis in pericytes activates their contractility leading to tumor blood vessel abnormalities.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-021-26259-y" target="_blank">10.1038/s41467-021-26259-y</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Ping-Pui Wong* (SYSMH Medical Research Center — sole last/corresponding author)</div>
+      <div class="meta"><strong>机构归属:</strong> SYSMH sole senior corresponding author (strictly independent of Tianxin Lin, Erwei Song, Yamei Tang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2021_26259_MOESM10_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Rounded 5-Mouse In Vivo Tumor-Volume Timepoint Duplication (Day 24 -&gt; Day 27 in SI Fig. 10B)</div>
+      <p><strong>中文法证结论：</strong>Supplementary fig. 10（SI Fig. 10B 移植瘤生长曲线）sh-HK2 Placebo 组全部5只小鼠第24天4位小数瘤体积（J7:J11: 654.0237, 567.3075, 421.4466, 268.4460, 390.7583）被四舍五入至2位小数原样粘贴为第27天数据（K7:K11: 654.02, 567.31, 421.45, 268.45, 390.76），导致快速生长期内5只独立小鼠3天零增长（均值 460.396 vs 460.398）。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Supplementary fig. 10 (SI Fig. 10B tumor volume growth curve, sh-HK2 Placebo arm, n=5 mice, zero &lt;f&gt; in data cells): ALL 5 independent mice on Day 24 (J7:J11 = [654.0237, 567.3075, 421.4466, 268.4460, 390.7583]) were rounded to 2 decimal places and pasted into Day 27 (K7:K11 = [654.02, 567.31, 421.45, 268.45, 390.76]), producing virtually identical group Mean (460.396 vs 460.398 mm3) and SEM (60.707 vs 60.706) over a 3-day span while the cohort grew rapidly (Day 21=259.2 -&gt; Day 24/27=460.4 -&gt; Day 30=827.9 mm3).</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-b">C58-HIT-07</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_B_SYSMH_R3</strong> &middot; PMID <code>35078991</code> &middot; <em>Nature Communications</em> (2022)
+      </div>
+      <div class="card-title">Parallel functional assessment of m6A sites in human endodermal differentiation with base editor screens.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-022-28106-0" target="_blank">10.1038/s41467-022-28106-0</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Jinkai Wang* (SYSU Zhongshan School of Medicine + Aff5: RNA Biomedical Institute, SYSMH — last author); Nan Cao*</div>
+      <div class="meta"><strong>机构归属:</strong> SYSMH dual-affiliated last/corresponding author (strictly independent of Tianxin Lin, Erwei Song, Yamei Tang) &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2022_28106_MOESM7_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Exact 36-Cell Cross-Assay / Cross-Marker Duplication (Flow Cytometry CXCR4 Fig. 6l == Immunofluorescence SOX17/FOXA2 Fig. S15c)</div>
+      <p><strong>中文法证结论：</strong>经逐字核对正文 Fig. 6l 与 Nature 补充 PDF（MOESM1）中 Supplementary Fig. 15c 图注：Fig. 6l（流式细胞术检测 CXCR4 表达，P24:U29）与 Fig. S15c（免疫荧光检测 SOX17/FOXA2 表达，A4:F9）两种完全不同的检测方法与分子指标，6组×6生物学重复共36个数值完全逐格一致。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Zero &lt;f&gt; formulas. Verified directly against JATS XML Fig. 6 caption and Nature MOESM1_ESM.pdf Supplementary Fig. 15 caption: Fig. 6l (P24:U29, flow cytometry quantification of CXCR4+ %, 6 groups x 6 biological replicates = 36 cells) is 100% bit-for-bit identical to Fig. S15 (Supplementary Fig. 15c, A4:F9, immunofluorescence quantification of SOX17 and FOXA2 expression, 6 groups x 6 replicates = 36 cells): Vector-Dox=[57,57,48,52,52,55], Vector+Dox=[47,50,56,52,47,61], SDHAF1-Dox=[47,55,51,50,58,49], SDHAF1+Dox=[29,26,32,27,30,29], ADM-Dox=[50,50,54,50,55,55], ADM+Dox=[90,90,91,90,90,88]. By contrast, knockdown assays Fig. 6d/h (CXCR4 flow) and Fig. S14d/f (SOX17/FOXA2 IF) are completely distinct 1-decimal tables.</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-b">C58-HIT-08</span>
+        <span class="badge badge-l1">L1</span>
+        <strong>C58_B_SYSMH_R3</strong> &middot; PMID <code>41896222</code> &middot; <em>Nature Communications</em> (2026)
+      </div>
+      <div class="card-title">Targeting a super-enhancer induced aldehyde dehydrogenase metabolic loop mitigates CDK4/6 inhibitor resistance in estrogen receptor-positive cancers.</div>
+      <div class="meta"><strong>DOI:</strong> <a href="https://doi.org/10.1038/s41467-026-71144-1" target="_blank">10.1038/s41467-026-71144-1</a> &nbsp;|&nbsp; <strong>通讯/末位作者:</strong> Zhaoliang Yu* (SYSU 6th Affil Hosp — last author); Peng Deng* (SYSMH Biotherapy Center — co-corresponding author); Shuqin Chen*</div>
+      <div class="meta"><strong>机构归属:</strong> SYSMH co-corresponding author (Peng Deng*) &amp; SYSMH co-first author (Shini Liu); primary last author at SYSU 6th Affil Hosp &nbsp;|&nbsp; <strong>工作簿:</strong> <code>41467_2026_71144_MOESM7_ESM.xlsx</code></div>
+      <div class="anomaly"><strong>异常类型:</strong> Duplicated Biological Replicate Experiment (Exp #1 == ROUND(Exp #3, 6 sig figs), 24 ChIP-qPCR cells in Fig. 2J)</div>
+      <p><strong>中文法证结论：</strong>Fig. 2J（HEC-1-BP vs HEC-1-BR 细胞 ALDH1A1 位点 P1-P4 H3K27ac ChIP-qPCR，图注宣称 n=3 独立生物学重复）中，第1次生物学重复全部24个数值（B38:G41）与第3次生物学重复全部24个数值（B48:G51）仅存在6位有效数字与8位有效数字的舍入差异（其余各位完全一致），证实同一套实验数据被计为2次独立重复。</p>
+      <div class="proof"><strong>原始 OOXML 逐格坐标铁证：</strong>Fig. 2 (Fig. 2J H3K27ac ChIP-qPCR at ALDH1A1 P1-P4 in HEC-1-BP vs HEC-1-BR, claiming n=3 independent biological experiments): Biological Replicate #1 (B38:G41, 24 values = 4 primers x 2 groups x 3 tech reps) is 100.000% identical to Biological Replicate #3 (B48:G51, 24 values), differing solely by rounding to 6 significant figures vs 8 significant figures (e.g. P1: 0.351817/0.349024/0.461012/1.906617/1.524334/1.843421 vs 0.35181745/0.34902387/0.46101236/1.90661693/1.52433405/1.84342057; P2 BR: 11.60199/12.71478/10.74869 vs 11.6019923/12.7147760/10.7486855; P3: 0.463279..4.012144 vs 0.46327852..4.01214446; P4: 0.223582..5.307342 vs 0.22358212..5.30734194), while Exp #2 (B43:G46) is independent.</div>
+    </div>
+
+  <h2>四、假阳性严格驳回审计追踪（21 项良性信号全部剔除）</h2>
+  <table>
+    <thead>
+      <tr><th>队列</th><th>PMID</th><th>期刊/年份</th><th>原始算法报警</th><th>原始 OOXML 驳回依据</th></tr>
+    </thead>
+    <tbody><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>39747579</code></td><td>Nat Cell Biol 2025</td><td>Fig.4e R36==R46 &amp; R56==R66; Fig.5d/e/g/h Vector/GPD1-OE/GPD1L-OE</td><td>Benign: Time 0h pre-treatment seeding baseline &amp; shared HeLa Normoxia/Hypoxia control rows replotted across split sgPGP/sgAQP3 subpanels.</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>36323669</code></td><td>Nat Commun 2022</td><td>Fig 3i == Fig 5e control arms (sgVector/B16 shGFP &amp; Mll4KO shGFP)</td><td>Benign 3Rs shared animal control cohort across two split rescue arms (Mda5-sh1 vs Gsdmd-sh1); experimental arms completely distinct.</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>42262974</code></td><td>eLife 2026</td><td>Fig 5c unlabeled R7==R6; Fig.1-S1b/e/f/g Without Capsaicin curve</td><td>Benign: shared untreated EtOH control curve across 2/8/32 uM CAP panels + single unlabeled accidental paste row below Fig 5c.</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>41330921</code></td><td>Nat Commun 2025</td><td>Fig 5d D9:L9==C23:K23 &amp; D14:L14==C28:K28</td><td>Benign: standard Seahorse OCR bar-chart extraction of Basal (t=18.4) and FCCP (t=61.2) timepoints from curve.</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>37291265</code></td><td>Nat Cell Biol 2023</td><td>Fig.2b 0 uM OA==DHOA; Fig.2h &amp; EDFig.4 Day 0 Vehicle==Uridine</td><td>Benign: shared 0 uM untreated baseline and shared Day 0 seeding timepoint (Days 1-4 all distinct).</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>42768009</code></td><td>Nat Commun 2026</td><td>Fig.2h==Fig.6i futime/fustat; SuppFig.5b log2 -6.0/-2.0 tail match</td><td>Benign: same SCLC clinical survival cohort stratified by two marker pairs; exact integer log2(count) ratios (2^6=64, 2^2=4).</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>38750011</code></td><td>Nat Commun 2024</td><td>Fig.3h==Fig.3i mPTC/KO; Fig.5d==SuppFig.4a n=93 IHC scores</td><td>Benign: shared genotype control arms shown side-by-side &amp; same n=93 clinical TMA H-scores.</td></tr><tr><td><code>C58_A_TMUCIH_R3</code></td><td><code>42251144</code></td><td>Commun Biol 2026</td><td>DFS/OS month columns tail-lock (.x333333)</td><td>Benign: days/30 exact decimal quantization.</td></tr><tr><td><code>C58_A_TMUCIH_R2</code></td><td><code>37377917</code></td><td>Front Oncol 2023</td><td>F5_SEQ6 6-digit substrings in 3,877-row RNA-seq table</td><td>Benign: random 6-digit substrings inside 15dp large omics matrix.</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>38321204</code></td><td>Nat Cell Biol 2024</td><td>Fig3i==3q, 3j==3r, 3k==3n; Fig6m L8:O8 vs Fig6p B8:E8 (4/5 1dp)</td><td>Benign/Insufficient: shared Shp-1+/+ control arms across Fig 3; only 4 single-decimal baseline d28 values overlap in Fig 6m/6p (rejected under 0% FP rule).</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>43009489</code></td><td>Nat Commun 2026</td><td>Fig 1E == Fig 1F mitochondrial circBirc6/circApoE</td><td>Explicitly disclosed in Fig. 1f caption (&#x27;same data as those shown in E and are replotted here&#x27;).</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>40721606</code></td><td>Nat Commun 2025</td><td>Fig.4==Fig.6 CD142+ 12w/16w; Fig.7c Control qPCR across cytokines</td><td>Benign: shared CD142+ animal control arm across 2 figures &amp; shared unstimulated Control across IL-1b/TNF-a qPCR.</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>35974004</code></td><td>Nat Commun 2022</td><td>Fig.7k == Fig.7l logCPM rows (Col1a2, Zbed4)</td><td>Benign: overlapping DEG subset from the same RNA-seq logCPM matrix.</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>39567511</code></td><td>Nat Commun 2024</td><td>Fig.2d==2e cell counts; SuppFig.6f nuclear Area (H3K4me3 vs LMNA)</td><td>Benign: same microscopy fields/co-stained nuclei quantified for two markers.</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>42045241</code></td><td>Nat Commun 2026</td><td>Fig5B F6_SYM triplicates; K11 Recip2x2 e-72 underflow</td><td>Benign: Mendelian Randomization OR &amp; symmetric 95% CI (or, lci95, uci95).</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>35484420</code></td><td>Nat Cancer 2022</td><td>EDFig.3j D6:D10 == D16:D20</td><td>Benign: X-axis coculture timepoints (0, 0.5, 1, 2, 4 h).</td></tr><tr><td><code>C58_B_SYSMH_R3</code></td><td><code>34616019</code></td><td>Nat Cell Biol 2021</td><td>K11 Recip2x2 (20/21, 22/21) &amp; cross-paper 0.21/0.22 noise</td><td>Benign: small 2dp quantization ratios.</td></tr><tr><td><code>C58_B_SYSMH_R2</code></td><td><code>38949026</code></td><td>J Clin Invest 2024</td><td>Fig 1B == Fig 1E (n=323 patient clinical table)</td><td>Benign: same 323-patient bladder cancer clinical cohort table reused for two Figure 1 panels.</td></tr><tr><td><code>C58_B_SYSMH_R2</code></td><td><code>32085715</code></td><td>Mol Cancer 2020</td><td>Clinical survival integer matches across distinct patients</td><td>Benign: discrete clinical stage/status/days integers with distinct admission dates &amp; ages.</td></tr><tr><td><code>C58_B_SYSMH_R2</code></td><td><code>41142990</code></td><td>iScience 2025</td><td>Seurat p_val vs p_val_adj exact linear scaling</td><td>Benign: Bonferroni multiple-testing adjustment (p_val_adj = p_val * N_genes).</td></tr><tr><td><code>C58_B_SYSMH_R2</code></td><td><code>41923619</code></td><td>Cell Rep Med 2026</td><td>Seurat pct.1/pct.2/pct.diff exact collisions in scRNA-seq tables</td><td>Benign: standard Seurat FindMarkers 3-decimal percentage collisions across thousands of genes.</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

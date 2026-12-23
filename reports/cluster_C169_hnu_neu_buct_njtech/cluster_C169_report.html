@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C169 Report — HNU, NEU, BUCT &amp; NJTech</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 1120px; line-height: 1.5; color: #1e293b; padding: 0 1rem; }
+  h1 { color: #0f172a; border-bottom: 2px solid #0ea5e9; padding-bottom: 0.4rem; }
+  h2 { color: #0f172a; margin-top: 2rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.2rem 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.9rem; }
+  .kpi .val { font-size: 1.6rem; font-weight: 700; color: #0284c7; }
+  .kpi .lbl { font-size: 0.85rem; color: #475569; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+  th { background: #e2e8f0; color: #0f172a; }
+  tr:nth-child(even) { background: #f8fafc; }
+  code { background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+  .clean { background: #dcfce7; color: #166534; font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 4px; }
+  .note { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>Cluster C169 Audit Report — HNU, NEU, BUCT &amp; NJTech</h1>
+<p><b>Design:</b> Ring-3 Unbiased Institutional Baselines (1 paper per distinct primary-last/corresponding PI, 2022–2026 OA Source Data via NCBI E-utilities) &bull; <b>Server:</b> R2 (max 6 threads) &bull; <b>Exclusion Set:</b> 37,959 DOIs / 28,586 PMIDs / 13,153 PMCIDs (0 overlap)</p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">80 / 80</div><div class="lbl">Papers / Distinct PIs</div></div>
+  <div class="kpi"><div class="val">236</div><div class="lbl">Spreadsheets Scanned</div></div>
+  <div class="kpi"><div class="val">0 L1 / 0 L2</div><div class="lbl">Verified Hits (0% FP)</div></div>
+  <div class="kpi"><div class="val">100.0%</div><div class="lbl">Clean Rate (80/80)</div></div>
+</div>
+
+<h2>Exact Per-University Clean Denominators</h2>
+<table>
+<thead><tr><th>Hub</th><th>University</th><th>PMC Screened</th><th>Audited</th><th>Distinct PIs</th><th>Spreadsheets</th><th>XML Tables</th><th>L1</th><th>L2</th><th>CLEAN Denominator</th><th>PubMed Flags</th></tr></thead>
+<tbody><tr><td><b>HNU</b></td><td>Hunan University (湖南大学, 985)</td><td>450</td><td>20</td><td>20</td><td>22</td><td>3</td><td>0</td><td>0</td><td><span class='clean'>20/20 (100.0%)</span></td><td>0</td></tr>
+<tr><td><b>NEU</b></td><td>Northeastern University (东北大学, 985)</td><td>317</td><td>20</td><td>20</td><td>86</td><td>16</td><td>0</td><td>0</td><td><span class='clean'>20/20 (100.0%)</span></td><td>2</td></tr>
+<tr><td><b>BUCT</b></td><td>Beijing University of Chemical Technology (北京化工大学)</td><td>367</td><td>20</td><td>20</td><td>86</td><td>3</td><td>0</td><td>0</td><td><span class='clean'>20/20 (100.0%)</span></td><td>1</td></tr>
+<tr><td><b>NJTech</b></td><td>Nanjing Tech University (南京工业大学)</td><td>341</td><td>20</td><td>20</td><td>42</td><td>7</td><td>0</td><td>0</td><td><span class='clean'>20/20 (100.0%)</span></td><td>0</td></tr></tbody>
+</table>
+
+<div class="note">
+<b>Zero-FP Gate Outcome:</b> ICLAC v14 Table-1 (guarded against <code>WISH</code> whole-mount in situ hybridization collisions) = <b>0/80</b>; Closed-form 8-filter XML table consistency = <b>0/29</b>; Verified Excel L1/L2 = <b>0/80</b>. Live PubMed retraction/errata flags = <b>3</b>.
+</div>
+
+<h2>Key Raw-Evidence Clean Exonerations</h2>
+<table>
+<thead><tr><th>Hub</th><th>PMCID</th><th>DOI</th><th>PI</th><th>Detector</th><th>Raw-Evidence Exoneration</th></tr></thead>
+<tbody><tr><td>NJTech</td><td><code>PMC13136414</code></td><td><code>10.1038/s41467-026-70738-z</code></td><td>Wei Zhou</td><td><code>live_formula_constant</code></td><td>Benign live Excel averages (`=E2/112`, `=J2/124`, `=P2/59`) computing mean Co-O bond lengths over exact bond counts (112, 124, 59).</td></tr>
+<tr><td>NJTech</td><td><code>PMC13129103</code></td><td><code>10.1038/s41467-026-70549-2</code></td><td>Xuehong Gu</td><td><code>decimal_tail_lock</code></td><td>Benign 7-scan integer-averaged Raman counts (`k/7`: `.571, .286, .714, .429, .143, .857`), yielding integer deltas whenever residues match mod 7.</td></tr>
+<tr><td>NJTech</td><td><code>PMC13328721</code></td><td><code>10.1038/s41467-026-72523-4</code></td><td>Hong Xu</td><td><code>any_position_midpoint</code></td><td>Benign instrument/dilution quantization step (`0.000625 = 1/1600`) in Supplementary Fig. 8c ABA content (`0.28, 0.2725, 0.233125, 0.19375, 0.206875`).</td></tr>
+<tr><td>NJTech</td><td><code>PMC13381932</code></td><td><code>10.1038/s41467-026-73466-6</code></td><td>Wanqin Jin</td><td><code>exact_const_offset</code></td><td>Benign GC retention-time axis offset (`+0.0005 min`) between Feed and Permeate chromatograms in Figure 6a.</td></tr>
+<tr><td>BUCT</td><td><code>PMC12855986</code></td><td><code>10.1038/s41467-025-67878-z</code></td><td>Zhenyu Sun</td><td><code>any_position_midpoint</code></td><td>Benign UV-Vis Beer-Lambert concentration series (`0.1, 0.2, 0.3... mM` Fe-DTPA) with `n=2` duplicate averaging (`.00005` half-step).</td></tr>
+<tr><td>BUCT</td><td><code>PMC12905375</code></td><td><code>10.1038/s41467-026-68326-2</code></td><td>Xue Duan</td><td><code>exact_const_offset</code></td><td>Benign stacked-curve plotting offset (`-0.5` vertical shift) adjacent to raw `LDO+As/Cd` spectrum in Fig. 4c.</td></tr>
+<tr><td>BUCT</td><td><code>PMC13454444</code></td><td><code>10.1038/s41467-026-74878-0</code></td><td>Xiaoming Sun</td><td><code>exact_const_offset</code></td><td>Benign 2D symmetric simulation/potential grid (`c1=1..73`, `R1=1..73`, exact `+36.0` degree/angle step) in Sheet S5.</td></tr>
+<tr><td>NEU</td><td><code>PMC13522509</code></td><td><code>10.1038/s41467-026-76023-3</code></td><td>Hong-bin Sun</td><td><code>exact_const_offset</code></td><td>Benign XRD `2Theta` horizontal display offset (`+2.0°`) for visual separation of `DCNQ` vs `DMF-DCNQ` in Figure 1c.</td></tr>
+<tr><td>NEU</td><td><code>PMC13424325</code></td><td><code>10.1038/s41467-026-75746-7</code></td><td>Zhangrun Xu</td><td><code>any_position_midpoint</code></td><td>Benign live summary formula `=AVERAGE(B27:E27)` producing `0.0945` in Fig. 3 row 27.</td></tr>
+<tr><td>NEU</td><td><code>PMC13714256</code></td><td><code>10.1038/s41467-026-77648-0</code></td><td>Peng Zhang</td><td><code>seeded_stream_affine</code></td><td>Benign uniform cyclic-voltammetry voltage sweep step axis in Figure 2.</td></tr>
+<tr><td>HNU</td><td><code>PMC13458526</code></td><td><code>10.1038/s41467-026-75018-4</code></td><td>Xidong Duan</td><td><code>exact_block_clone</code></td><td>Benign shared `Wavelength (nm)` x-axis (`990.45612, 990.42108...`) for `Br-PL` vs `I-PL`; intensity columns are completely distinct.</td></tr>
+<tr><td>HNU</td><td><code>PMC13194868</code></td><td><code>10.1038/s41467-026-71149-w</code></td><td>Libo Gao</td><td><code>seeded_stream_affine</code></td><td>Benign Arrhenius linear `Fitting line` column in Fig 3b and cross-column AFM scan coincidence in Fig 2b.</td></tr></tbody>
+</table>
+
+</body>
+</html>

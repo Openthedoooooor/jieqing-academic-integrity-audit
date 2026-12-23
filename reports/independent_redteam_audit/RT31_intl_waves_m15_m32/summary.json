@@ -1,0 +1,54 @@
+{
+  "agent_id": "RT-31",
+  "waves_audited": 10,
+  "wave_list": ["M15", "M15b", "M19", "M22", "M23", "M24", "M27", "M28", "M30", "M32"],
+  "quarantine_audit": {
+    "unique_intl_dois_checked": 385,
+    "leaks_into_master_csv": 0,
+    "cross_wave_duplicate_intl_dois": 0,
+    "status": "PASS_ZERO_LEAKS"
+  },
+  "fisher_recomputation": {
+    "all_reported_p_values_matched": true,
+    "discrepancies_found": 0
+  },
+  "r2_xml_fp6_audit": {
+    "unique_pmcids_targeted": 132,
+    "xmls_fetched_live": 99,
+    "xml_fetch_failed": 33,
+    "strong_fp6_flags_total": 6,
+    "m22_strong_fp6": 2,
+    "m24_strong_fp6": 1,
+    "m23_strong_fp6": 3,
+    "m23_xml_related_notices": 3,
+    "any_headline_p_value_flipped": false
+  },
+  "headline_sensitivity_post_purge_and_symmetric_rt13_discount": {
+    "M22_Dev6_vs_CN": {
+      "unpurged": "19/1188 vs 128/1806, OR=4.69, p=5.682e-13",
+      "aggr_purged_vs_cn_minus_13_8pct": "15/1188 vs 110/1806, OR=5.07, p=4.463e-12",
+      "exposure_matched_c3c4_only": "17/1188 vs 107/1806, OR=4.34, p=2.080e-10"
+    },
+    "M23_US_EU_UK_vs_CN": {
+      "unpurged": "20/786 vs 102/1378, OR=3.06, p=8.949e-07",
+      "aggr_purged_vs_cn_minus_13_8pct": "16/786 vs 88/1378, OR=3.28, p=1.834e-06"
+    },
+    "M23_ALL_NON_CN_vs_CN": {
+      "unpurged": "64/1372 vs 102/1378, OR=1.63, p=2.961e-03",
+      "aggr_purged_vs_cn_minus_13_8pct": "47/1372 vs 88/1378, OR=1.92, p=3.815e-04"
+    },
+    "M24_HK_TW_vs_CN": {
+      "unpurged": "3/401 vs 128/1806, OR=10.12, p=1.502e-08",
+      "strong_fp6_purged": "2/401 vs 128/1806, OR=15.22, p=1.415e-09",
+      "exposure_matched_c3c4_only": "3/401 vs 107/1806, OR=8.36, p=7.472e-07"
+    },
+    "M24_GlobalSouth_vs_CN": {
+      "unpurged": "27/782 vs 128/1806, OR=2.13, p=2.787e-04",
+      "exposure_matched_c3c4_only": "26/782 vs 107/1806, OR=1.83, p=6.390e-03"
+    }
+  },
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 4,
+    "QUALIFIED_L1_ALT_POSSIBLE": 6
+  }
+}

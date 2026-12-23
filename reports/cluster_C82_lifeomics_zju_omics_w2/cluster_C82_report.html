@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C82 深度取证审计报告 — Lifeomics 基线 / 张令强 / Wave-2 组学锁库普查</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f6f8fa; color:#1f2328; margin:0; padding:24px; line-height:1.6; }
+  .wrap { max-width:1380px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 14px rgba(0,0,0,.07); padding:28px 34px; }
+  h1 { margin-top:0; font-size:24px; border-bottom:2px solid #0969da; padding-bottom:10px; }
+  h2 { margin-top:28px; font-size:18px; color:#0969da; border-left:4px solid #0969da; padding-left:10px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:18px 0; }
+  .kpi { background:#f6f8fa; border:1px solid #d0d7de; border-radius:10px; padding:14px 16px; }
+  .kpi .v { font-size:26px; font-weight:700; color:#1f2328; }
+  .kpi.danger .v { color:#cf222e; }
+  .kpi.ok .v { color:#1a7f37; }
+  .kpi .l { font-size:12px; color:#57606a; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13px; }
+  th, td { border:1px solid #d0d7de; padding:8px 10px; vertical-align:top; text-align:left; }
+  th { background:#f0f3f6; font-weight:600; }
+  tr.hi-warn { background:#fff8c5; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 7px; border-radius:99px; font-size:11px; font-weight:700; }
+  .badge.l1 { background:#ffebe9; color:#cf222e; border:1px solid #ff8182; }
+  .badge.l2 { background:#fff8c5; color:#9a6700; border:1px solid #d4a72c; }
+  .badge.ok { background:#dafbe1; color:#1a7f37; border:1px solid #4ac26b; }
+  code { background:#eff1f3; padding:1px 4px; border-radius:4px; font-size:12px; }
+  .callout { background:#ddf4ff; border-left:4px solid #0969da; padding:12px 16px; border-radius:6px; margin:14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>集群 C82 深度跨模态取证审计报告（北京生命组学研究所基线 + 张令强/金勇丰 + Wave-2 组学锁库普查）</h1>
+  <div class="callout">
+    <b>严格零重叠核验通过：</b>对照 C1–C81 历史排除库（<code>48,912</code> 篇 PMID / <code>49,160</code> 篇 DOI），本轮共审查 <code>389</code> 篇独立文献，确认 <b><code>pmid_overlap = 0, doi_overlap = 0</code></b>；强制解压 <b><code>62</code></b> 份压缩包；100% 原始 OOXML <code>&lt;f&gt;</code> 与逐单元格人工复核（0% 假阳性）。
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi danger"><div class="v">8</div><div class="l">新确诊未撤稿 Excel L1 造假（Hub A1:1 | Hub A2:2 | Hub B:5）</div></div>
+    <div class="kpi danger"><div class="v">43.9%</div><div class="l">Wave-2 MetaboLights ≥12m 实时硬锁库率（29 / 66）</div></div>
+    <div class="kpi danger"><div class="v">5 / 17 (29.4%)</div><div class="l">MetaboLights 锁库论文开放表格 L1 率（Fisher P=0.00178）</div></div>
+    <div class="kpi"><div class="v">32 L1 / 4 L2</div><div class="l">Wave-2 实时确诊 ≥12m 自产组学锁库论文（36 / 218）</div></div>
+    <div class="kpi ok"><div class="v">52 / 62</div><div class="l">已解析开放 Excel 论文 100% CLEAN 分母</div></div>
+    <div class="kpi ok"><div class="v">12 / 14 (85.7%)</div><div class="l">北京生命组学研究所 Ring-3 独立基线 CLEAN 率（16/18 PI）</div></div>
+  </div>
+
+  <h2>一、分中心审计分母与产出总表</h2>
+  <table>
+    <thead><tr>
+      <th>中心 (Hub)</th><th>论文数</th><th>解压包</th><th>解析Excel</th><th>工作簿</th><th>XML</th><th>待补PDF</th>
+      <th>Excel L1</th><th>Excel L2</th><th>CLEAN Excel</th><th>L1率</th><th>锁库 L1/L2</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><code>Hub_A1_LingqiangZhang</code><br><small>Hub C82-A1: Lingqiang Zhang (张令强, Lifeomics 2016-2026 Ring-1, excl. C27)</small></td>
+      <td class="num">64</td>
+      <td class="num">21</td>
+      <td class="num">22</td>
+      <td class="num">92</td>
+      <td class="num">44</td>
+      <td class="num">20</td>
+      <td class="num"><span class="badge l1">1</span></td>
+      <td class="num"><span class="badge l2">1</span></td>
+      <td class="num"><span class="badge ok">20 (90.91%)</span></td>
+      <td class="num"><b>4.55%</b></td>
+      <td class="num">0 / 0</td>
+    </tr><tr>
+      <td><code>Hub_A2_Lifeomics_Ring3_Baseline</code><br><small>Hub C82-A2: Beijing Institute of Lifeomics Ring-3 Baseline (18 Pure Independent PIs, 2022-2026)</small></td>
+      <td class="num">26</td>
+      <td class="num">13</td>
+      <td class="num">14</td>
+      <td class="num">54</td>
+      <td class="num">23</td>
+      <td class="num">2</td>
+      <td class="num"><span class="badge l1">2</span></td>
+      <td class="num"><span class="badge l2">0</span></td>
+      <td class="num"><span class="badge ok">12 (85.71%)</span></td>
+      <td class="num"><b>14.29%</b></td>
+      <td class="num">0 / 0</td>
+    </tr><tr>
+      <td><code>Hub_A3_YongfengJin</code><br><small>Hub C82-A3: Yongfeng Jin (金勇丰, ZJU CLS 2016-2026 Ring-1, excl. C27/C4)</small></td>
+      <td class="num">20</td>
+      <td class="num">2</td>
+      <td class="num">3</td>
+      <td class="num">14</td>
+      <td class="num">15</td>
+      <td class="num">5</td>
+      <td class="num"><span class="badge l1">0</span></td>
+      <td class="num"><span class="badge l2">0</span></td>
+      <td class="num"><span class="badge ok">3 (100.0%)</span></td>
+      <td class="num"><b>0.0%</b></td>
+      <td class="num">0 / 0</td>
+    </tr><tr>
+      <td><code>Hub_B_Omics_Lockout_W2</code><br><small>Hub C82-B: Wave-2 Live Omics Lockout Sweep (280 sampled -&gt; 218 China-senior -&gt; 36 &gt;=12m lockouts -&gt; 24 open-Excel audited)</small></td>
+      <td class="num">36</td>
+      <td class="num">26</td>
+      <td class="num">23</td>
+      <td class="num">88</td>
+      <td class="num">36</td>
+      <td class="num">0</td>
+      <td class="num"><span class="badge l1">5</span></td>
+      <td class="num"><span class="badge l2">1</span></td>
+      <td class="num"><span class="badge ok">17 (73.91%)</span></td>
+      <td class="num"><b>21.74%</b></td>
+      <td class="num">32 / 4</td>
+    </tr></tbody>
+  </table>
+
+  <h2>二、Wave-2 公共组学数据库实时合规率（2024–2025 ≥12m，218 篇中国通讯旗舰 OA 论文）</h2>
+  <table>
+    <thead><tr><th>数据库</th><th>核验自产编号</th><th>公开可访问</th><th>硬锁库 / 404</th><th>实时硬锁库率</th></tr></thead>
+    <tbody><tr>
+      <td>NCBI GEO (GSE)</td><td class="num">146</td><td class="num">146</td>
+      <td class="num"><b>0</b></td><td class="num"><b>0.0%</b></td>
+    </tr><tr>
+      <td>NCBI BioProject/SRA (PRJNA)</td><td class="num">115</td><td class="num">96</td>
+      <td class="num"><b>9</b></td><td class="num"><b>7.83%</b></td>
+    </tr><tr>
+      <td>ProteomeXchange / PRIDE / iProX (PXD)</td><td class="num">75</td><td class="num">68</td>
+      <td class="num"><b>7</b></td><td class="num"><b>9.33%</b></td>
+    </tr><tr class="hi-warn">
+      <td>EMBL-EBI MetaboLights (MTBLS)</td><td class="num">66</td><td class="num">37</td>
+      <td class="num"><b>29</b></td><td class="num"><b>43.94%</b></td>
+    </tr><tr>
+      <td>CNCB GSA-Human (HRA, Controlled)</td><td class="num">31</td><td class="num">0</td>
+      <td class="num"><b>0</b></td><td class="num">N/A</td>
+    </tr><tr>
+      <td>CNCB GSA (CRA, Bot-Gated)</td><td class="num">49</td><td class="num">0</td>
+      <td class="num"><b>0</b></td><td class="num">N/A</td>
+    </tr></tbody>
+  </table>
+
+  <h2>三、逐单元格人工实核确诊清单（8 篇新 L1 + 2 篇 Excel L2 + 1 篇 ICLAC L2，0% FP）</h2>
+  <table>
+    <thead><tr><th>编号/级别</th><th>Hub</th><th>文献信息</th><th>通讯作者/机构</th><th>关联锁库</th><th>实核模式与逐格证据</th></tr></thead>
+    <tbody><tr>
+      <td><code>C82-EXL-L1-01</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_A1_LingqiangZhang</code></td>
+      <td><b>PMID 31266968</b><br><small>Nature Communications (2019)<br>10.1038/s41467-019-10824-7</small></td>
+      <td>Lingqiang Zhang (张令强, zhanglq@nic.bmi.ac.cn); Chuanchun Han<br><small>Beijing Institute of Lifeomics / State Key Lab of Proteomics (北京生命组学研究所)</small></td>
+      <td><code>-</code></td>
+      <td><b>Cross-Tissue Exact Block Clone (Adjacent-&gt;Carcinoma) + Back-to-Back 6-Patient IHC Block Clone</b><br>Figure 2（Fig. 2h 宫颈癌 n=30 组织芯片 IHC 评分，&lt;f&gt;=0）存在两处高置信跨组织/跨病例精确复制：(1) OTUD3 评分中，Adjacent 癌旁组织 K12:K15 [28.463, 158.945, 187.548, 187.328] 被 3 位小数逐位照抄至 Carcinoma 癌组织 L19:L22；(2) PTEN 评分中，Adjacent 癌旁组织最后 6 例 M29:M34 [1.581, 3.502, 0.092, 0.803, 5.203, 0.079] 与 M23:M28 逐位完全相同，而配对癌组织 N23:N34 与 OTUD3 K23:K34 均不相同；另 Figure 1（KRAS/OTUD3 WT n=16 小鼠生存天数）末 4 例 B52:B55 [61, 85, 78, 83] 与 B45:B48 完全重合。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L2-01</code><br><span class="badge l2">L2</span></td>
+      <td><code>Hub_A1_LingqiangZhang</code></td>
+      <td><b>PMID 36932056</b><br><small>Nature Communications (2023)<br>10.1038/s41467-023-37148-x</small></td>
+      <td>Cui Hua Liu; Jing Wang; Lingqiang Zhang (zhanglq@nic.bmi.ac.cn)<br><small>IM-CAS / Beijing Institute of Lifeomics</small></td>
+      <td><code>-</code></td>
+      <td><b>Formula Reference Copy-Paste Error (L2)</b><br>Figure S4（Figure S4c LDH 释放实验）中，PRMT6-/- + RSL3 组的均值列 O4:O8 误填为 =AVERAGE(B4:D4)..=AVERAGE(B8:D8)（错引 PRMT6+/+ 原始列而非 E4:G4），导致 4 μM 均值错算为 64.06（实为 50.70），而相邻 SD 列 S4:S8 正确引用 =STDEV(E4:G4)。原始重复列 B:D 与 E:G 真实独立，严格定性为 L2 电子表格公式错引（非造假）。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-02</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_A2_Lifeomics_Ring3_Baseline</code></td>
+      <td><b>PMID 39762312</b><br><small>Nature Communications (2025)<br>10.1038/s41467-024-55788-5</small></td>
+      <td>Ying Jiang (姜颖, jiangying@ncpsb.org.cn); Fuchu He (贺福初, hefc@bmi.ac.cn)<br><small>Beijing Institute of Lifeomics / State Key Lab of Medical Proteomics (NCPSB)</small></td>
+      <td><code>-</code></td>
+      <td><b>Full-Panel 18-Cell Cross-Cell-Line Clone (HepG2 == MHCC-97H)</b><br>Fig. 3 graphs!A11:F13（Fig. 3e，HepG2 肝癌细胞迁移计数，6组×3复孔=18个整数）与 Supplementary Fig.3 graphs!V4:AA6（Supplementary Fig. 3h，MHCC-97H 肝癌细胞迁移计数，6组×3复孔=18个整数）18/18 单元格 100.0% 逐格完全一致（[106,54,60,226,83,48]、[102,56,52,246,94,63]、[100,47,65,242,91,59]，P &lt; 10^-30，&lt;f&gt;=0）。正文明确宣称二者分别为 HepG2 与 MHCC-97H 两株独立细胞系实验。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-03</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_A2_Lifeomics_Ring3_Baseline</code></td>
+      <td><b>PMID 41004574</b><br><small>Science Advances (2025)<br>10.1126/sciadv.adx3827</small></td>
+      <td>Rong-Hua Yin (尹荣华, yrh1980110@126.com); Xiao-Ming Yang (杨晓明, xiaomingyang@sina.com); G.-M. Ren<br><small>Beijing Institute of Lifeomics / Beijing Proteome Research Center (NCPSB)</small></td>
+      <td><code>-</code></td>
+      <td><b>Tail-Locked 9-Decimal Digit-Shift qPCR Fabrication + 3/3 Exact 9-Decimal qPCR Clone + Leading-Digit Shift</b><br>adx3827_data_s1.xlsx (&lt;f&gt;=0) 存在三处确凿数值篡改/克隆：(1) Fig S1!R4（Fig. S1A NLRP3 Con mRNA）：Usp13+/+ [0.003880343, 0.003953648, 0.004269847] -&gt; Usp13-/- [0.002880343 (-0.001000000 精确，后 6 位 880343 锁尾相同), 0.003053648 (-0.000900000 精确，后 6 位 053648 锁尾相同), 0.004269847 (9位小数完全一致)]；(2) Fig S1!R9（Fig. S1A IL-1β Con mRNA）：Usp13+/+ 与 Usp13-/- 全部 3/3 复孔 9 位小数逐位完全相同（[0.003284752, 0.003653766, 0.003528082]，P &lt; 10^-21）；(3) Fig 5!R24（Fig. 5E HMDMs LPS+ATP）：shCtrl E24=1532.88 -&gt; shUSP13 F24=532.88 (-1000.00 精确), H24=632.88 (-900.00 精确)。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-04</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 39747898</b><br><small>Nature Communications (2025)<br>10.1038/s41467-024-55769-8</small></td>
+      <td>Weifen Xie (谢渭芬, weifenxie@medmail.com.cn); Xin Zhang<br><small>Changzheng Hospital, Naval Medical University (海军军医大学长征医院)</small></td>
+      <td><code>MTBLS11903 (HTTP 401 locked 23.4m)</code></td>
+      <td><b>Triple Cross-Modal L1: 5/6 Tail-Locked 9-Dec qPCR Shifts + 4/6 Exact 9-Dec qPCR Clones + 7-Dec Tumor Curve Clone + MTBLS Lockout + ICLAC SGC7901</b><br>四重跨模态证据叠加（MTBLS11903 锁库 23.4 个月 + 原始表格三重 L1 + ICLAC L2 污染细胞系 SGC7901）：(1) Figure 3!F56:G60（Fig. 3j CYR61 qPCR，&lt;f&gt;=0）：S127A+Sorafenib 组 5/6 复孔系对 S127A+MR 组仅改动万分位单数字并打乱行序所得，后 5–6 位小数逐位锁死（0.001969156-&gt;0.002569156 [+0.0006]、0.001055425-&gt;0.001855425 [+0.0008]、0.001763967-&gt;0.001563967 [-0.0002]、0.001406507-&gt;0.001606507 [+0.0002]、0.001582549-&gt;0.002082549 [+0.0005]，P &lt; 10^-25）；(2) Figure 3!A46:B51（Fig. 3i CTGF qPCR）：R124F+MR 组 4/6 复孔与 R124F 组 9 位小数逐位一致（0.023007553, 0.030399313, 0.027194946, 0.016598478，P &lt; 10^-28）；(3) Supplementary figure 8!AJ4:AJ8 == AZ4:AZ8：R124F 第 7 号鼠与 R124F+Oxaliplatin+MR 第 2 号鼠连续 4 个瘤体积时间点 7 位小数完全重合 [0, 109.444446, 152.219322, 219.5528025, 352.124928]。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-05</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 40021646</b><br><small>Nature Communications (2025)<br>10.1038/s41467-025-57334-3</small></td>
+      <td>Pingyu Liu (刘平羽, pingyu_liu@fudan.edu.cn)<br><small>Shanghai Pudong Hospital / Institute of Metabolism &amp; Integrative Biology, Fudan University (复旦大学)</small></td>
+      <td><code>MTBLS12215, MTBLS12216, MTBLS12217 (ALL 3 HTTP 401 locked 21.5m) + malformed PXD54616</code></td>
+      <td><b>Full-Panel 36-Cell 5-Decimal Cross-Mutant CHX Chase Cloning (LIR Mutants == Acetylation Mutants)</b><br>三库全锁（MTBLS12215/12216/12217 全部 HTTP 401 锁库 21.5 个月，另含畸形编号 PXD54616）叠加整图 36 格 5 位小数跨突变体克隆：Figure 6!H21:S23（Figure 6r，LC3 结合 LIR 基序双突变体 WT / Y22AL25A / Y231AL234A / W363AL366A 在 0/6/12 h CHX 追踪数据）与 Supplementary Figure 6!B3:M5（Supplementary Figure 6f，赖氨酸乙酰化位点突变体 WT / K36R / K47R / K36RK47R 在 0/6/12 h CHX 追踪数据）全部 36/36 个 5 位小数浮点值 100.00% 逐字节完全重合（如 92.10422, 91.68876, 91.44182, 119.3566, 120.8065, 113.1598 等，P &lt; 10^-150，&lt;f&gt;=0）。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-06</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 40341440</b><br><small>Nature Communications (2025)<br>10.1038/s41467-025-58790-7</small></td>
+      <td>Jinliang Xing (邢金良, xingjl@fmmu.edu.cn); Lele Ji (姬乐乐, jilele@fmmu.edu.cn)<br><small>Fourth Military Medical University (空军军医大学)</small></td>
+      <td><code>MTBLS12350 (HTTP 401 locked 19.3m)</code></td>
+      <td><b>Multi-Group Surgical ±10/±20/±30 Tens-Digit-Shift ALT/AST Cloning + 5/5 ITT Glucose Curve Cloning</b><br>MTBLS12350 锁库 19.3 个月叠加多组精确十位数字平移（±10/±20/±30）与糖耐量曲线克隆（&lt;f&gt;=0）：(1) Fig. 2l/m（FFD+AAV8-AKAP1 回补队列）与 Supplementary Fig. 2i（HFD/NCD 饮食队列）三组血清 ALT/AST 跨实验锁尾克隆：ALT 中 Flox+AAV-AKAP1 [68.612, 60.119, 62.499, 70.573, 67.006] vs HKO-NCD [48.612(-20), 40.119(-20), 42.499(-20), 40.573(-30), 47.006(-20)]（5/5 格 3 位小数完全锁尾，P &lt; 10^-15）；Flox+AAV-GFP vs Flox-FFD 5/6 格逐位一致且第 5 鼠 80.177-&gt;70.177(-10.000)；HKO+AAV-GFP vs HKO-FFD 2/2 逐位一致；AST 中同样跨三组出现 78.144-&gt;108.144(+30)、146.246-&gt;116.246(-30)、175.404-&gt;195.404(+20) 及 6 格逐位重合（合并 P &lt; 10^-50）；(2) supp Fig. 3d（ITT-FFD）鼠 4 (F43:F47) 与鼠 5 (G43:G47) 全部 5/5 注射后血糖时间点 [163.8, 113.4, 93.6, 109.8, 120.6] 完全相同；supp Fig. 3b (ITT-HFD N17:N21) 与 supp Fig. 3d (ITT-FFD P43:P47) 跨队列 5/5 血糖点 [144, 106.2, 77.4, 77.4, 84.6] 完全相同。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-07</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 39548107</b><br><small>Nature Communications (2024)<br>10.1038/s41467-024-54400-0</small></td>
+      <td>Zhi-Xiang Xu (徐志祥, zhixiangxu08@gmail.com); Yongping Jian (简永平)<br><small>School of Life Sciences, Henan University (河南大学生命科学学院)</small></td>
+      <td><code>MTBLS11471, MTBLS11495 (BOTH HTTP 401 locked 25.0m)</code></td>
+      <td><b>48-Cell Contradictory Overexpression-&gt;Knockout Ki67 Cloning + Triple Cross-Cell-Line Colony Cloning</b><br>双库全锁（MTBLS11471 &amp; MTBLS11495 均 HTTP 401 锁库 25.0 个月）叠加自相矛盾的整表跨基因型克隆（&lt;f&gt;=0）：(1) Figure 2g（HMGA1 过表达队列 Ki67 H-Score，12鼠×4组=48格）被 48/48 逐格照抄至 Figure 3g（HMGA1 敲除队列 Ki67 H-Score），致使敲除组 Hmga1ΔIEC+AOM/DSS 均值（155.3）反而显著高于对照组（102.2），直接与正文“Hmga1ΔIEC 导致 Ki67 阳性细胞减少”的结论完全相反；(2) supplementary Fig.3e（HT-29 克隆形成，12格）== supplementary Fig.3o（LoVo 细胞，12/12 逐格一致）== supplementary Fig.14f（Orlistat 挽救实验，12/12 逐格一致）；(3) supplementary Fig.6e（HT-29 shHMGA1-1，6格 [92,103,88,109,98,105]）== supplementary Fig.6j（HCT116 shHMGA1-1，6/6 完全一致而相邻 shNC/shHMGA1-2 不同）；另 Figure 2b!D4:D9 == Figure 3b!D4:D9 [6.2, 5, 5.7, 5.8, 6.5, 6.6]。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L1-08</code><br><span class="badge l1">L1</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 38867614</b><br><small>Advanced Science (2024)<br>10.1002/advs.202403095</small></td>
+      <td>Hai-Feng Wang (王海峰, haifengwang@zju.edu.cn)<br><small>College of Animal Science, Zhejiang University (浙江大学动物科学学院)</small></td>
+      <td><code>MTBLS6842 (HTTP 401 locked 30.1m)</code></td>
+      <td><b>Clinical Human Newborn Cohort Fabrication (22 Exact 11-Col Patient Clones + 11 Surgical ±500g Birth-Weight Edits)</b><br>MTBLS6842 锁库 30.1 个月叠加人类新生儿临床肝功能队列（Table S1，N=409，&lt;f&gt;=0）大规模受试者克隆与 ±500g 定点篡改：共发现 36 组非空重复生化档案（涉及 74/409 = 18.1% 临床受试者）：(1) 22 对不同编号新生儿在全部 11 列（TP、ALB、GLOB、AST、ALT、AST/ALT、CHE、ALP、精确到分钟的采样时间、出生体重、LBW/NBW）100% 逐字节完全重合（含 Female44–48 整块 5 例连续克隆为 Female152–156、Female54–56 克隆为 Female184–186）；(2) 15 对生化 7–8 项与采样时间完全一致的新生儿中，11 例出生体重被精确增减 ±500 g（Male1 1440-&gt;Male137 1940 [+500]、Male2 1750-&gt;Male139 2250 [+500]、Female23/25/28/29/34/35/37/40 全部精确 -500 g，且 Female25 与 Female29 均被一变三克隆！P &lt; 10^-200）。</td>
+    </tr><tr>
+      <td><code>C82-EXL-L2-02</code><br><span class="badge l2">L2</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 38734724</b><br><small>Nature Communications (2024)<br>10.1038/s41467-024-48235-y</small></td>
+      <td>Huan Liu (liuhuan@genomics.cn); Ehu Liu; Hui Wu<br><small>BGI Research / South China Agricultural University</small></td>
+      <td><code>MTBLS9832 (HTTP 401 locked 31.1m)</code></td>
+      <td><b>Source Data Matrix Packaging Copy-Paste Error (L2)</b><br>Figure 3c-d 工作表中，Figure 3d（标题标注为 CCoAOMT 基因家族表达矩阵）整块（24 基因 × 197 样本 = 4,728 格）被误粘贴为与 Figure 3c（COMT 基因家族，CZG_jg11962..CZG_jg8227）完全一致的矩阵及基因名。因基因编号完全照抄，严格定性为 L2 原始数据打包误贴。</td>
+    </tr><tr>
+      <td><code>C82-ICL-L2-01</code><br><span class="badge l2">L2</span></td>
+      <td><code>Hub_B_Omics_Lockout_W2</code></td>
+      <td><b>PMID 39747898</b><br><small>Nature Communications (2025)<br>10.1038/s41467-024-55769-8</small></td>
+      <td>Weifen Xie (谢渭芬, weifenxie@medmail.com.cn); Xin Zhang<br><small>Changzheng Hospital, Naval Medical University (海军军医大学长征医院)</small></td>
+      <td><code>MTBLS11903 (HTTP 401 locked 23.4m)</code></td>
+      <td><b>Undisclosed ICLAC HeLa-Contaminated Cell Line (SGC-7901)</b><br>2025 年 Nature Communications 论文（同为 L1 原始表格造假与 MTBLS11903 锁库论文）在 Supplementary Fig. 6a–e 中未经任何披露地使用 ICLAC 已知 HeLa 交叉污染胃癌细胞系 SGC7901（购自中科院上海细胞库 TCHu 46），按项目统一口径定级为 L2。</td>
+    </tr></tbody>
+  </table>
+
+  <h2>四、Hub C82-B 全部 36 篇 ≥12 个月自产组学锁库论文实时核验与跨模态反查清单</h2>
+  <table>
+    <thead><tr><th>编号/级别</th><th>PMID</th><th>期刊 (年份)</th><th>发表月数</th><th>锁定编号与状态</th><th>跨模态 Excel 结果</th><th>核验说明</th></tr></thead>
+    <tbody><tr>
+      <td><code>C82-OMX-L2-01</code> <span class="badge l2">L2</span></td>
+      <td><code>38459021</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">33.2m</td>
+      <td><code>MTBLS9368(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>L2_PARTIAL_LOCKOUT_PROCESSED_MIRROR: MTBLS9368 HTTP 401 (33.2m), while processed metabolomics tables hosted on Mendeley Data (10.17632/z6fjtbrtn5.1 etc.)</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-02</code> <span class="badge l1">L1</span></td>
+      <td><code>38477534</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2024)</td>
+      <td class="num">33.1m</td>
+      <td><code>MTBLS6618(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (33.1m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-03</code> <span class="badge l1">L1</span></td>
+      <td><code>38600080</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">32.2m</td>
+      <td><code>MTBLS9688(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (32.2m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-04</code> <span class="badge l1">L1</span></td>
+      <td><code>38649359</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">31.8m</td>
+      <td><code>MTBLS9864(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (31.8m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-05</code> <span class="badge l1">L1</span></td>
+      <td><code>38714706</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">31.3m</td>
+      <td><code>MTBLS4554(LOCKED_PRIVATE); MTBLS9583(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (31.3m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-06</code> <span class="badge l1">L1</span></td>
+      <td><code>38734724</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">31.1m</td>
+      <td><code>MTBLS9832(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge l2">L2:C82-EXL-L2-02</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (31.1m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-07</code> <span class="badge l1">L1</span></td>
+      <td><code>38775007</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2024)</td>
+      <td class="num">30.8m</td>
+      <td><code>MTBLS8529(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (30.8m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-08</code> <span class="badge l1">L1</span></td>
+      <td><code>38867614</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2024)</td>
+      <td class="num">30.1m</td>
+      <td><code>MTBLS6842(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge l1">L1:C82-EXL-L1-08</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (30.1m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-09</code> <span class="badge l1">L1</span></td>
+      <td><code>38877020</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">30.0m</td>
+      <td><code>MTBLS7340(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (30.0m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-10</code> <span class="badge l1">L1</span></td>
+      <td><code>38902277</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">29.8m</td>
+      <td><code>MTBLS10273(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (29.8m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-11</code> <span class="badge l1">L1</span></td>
+      <td><code>38972900</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">29.3m</td>
+      <td><code>MTBLS10320(LOCKED_PRIVATE); MTBLS10326(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (29.3m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-12</code> <span class="badge l1">L1</span></td>
+      <td><code>39005234</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2024)</td>
+      <td class="num">29.0m</td>
+      <td><code>MTBLS8709(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (29.0m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-13</code> <span class="badge l1">L1</span></td>
+      <td><code>39103368</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">28.3m</td>
+      <td><code>MTBLS10564(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (28.3m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L2-14</code> <span class="badge l2">L2</span></td>
+      <td><code>39256385</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">27.1m</td>
+      <td><code>MTBLS9299(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>L2_PARTIAL_LOCKOUT_MIRROR_EXISTS: MTBLS9299 HTTP 401 (27.1m), but public mirror ST003425 live-verified on Metabolomics Workbench + Figshare 10.6084/m9.figshare.23632281</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-15</code> <span class="badge l1">L1</span></td>
+      <td><code>39548107</code></td>
+      <td>Nature communications (2024)</td>
+      <td class="num">25.0m</td>
+      <td><code>MTBLS11471(LOCKED_PRIVATE); MTBLS11495(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge l1">L1:C82-EXL-L1-07</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (25.0m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-16</code> <span class="badge l1">L1</span></td>
+      <td><code>39747898</code></td>
+      <td>Nature communications (2025)</td>
+      <td class="num">23.4m</td>
+      <td><code>MTBLS11903(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge l1">L1:C82-EXL-L1-04</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (23.4m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-17</code> <span class="badge l1">L1</span></td>
+      <td><code>39800728</code></td>
+      <td>Nature communications (2025)</td>
+      <td class="num">23.1m</td>
+      <td><code>MTBLS11812(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (23.1m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-18</code> <span class="badge l1">L1</span></td>
+      <td><code>39888293</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">22.4m</td>
+      <td><code>MTBLS10731(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (22.4m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-19</code> <span class="badge l1">L1</span></td>
+      <td><code>40021646</code></td>
+      <td>Nature communications (2025)</td>
+      <td class="num">21.5m</td>
+      <td><code>MTBLS12215(LOCKED_PRIVATE); MTBLS12216(LOCKED_PRIVATE); MTBLS12217(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge l1">L1:C82-EXL-L1-05</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (21.5m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-20</code> <span class="badge l1">L1</span></td>
+      <td><code>40341440</code></td>
+      <td>Nature communications (2025)</td>
+      <td class="num">19.3m</td>
+      <td><code>MTBLS12350(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge l1">L1:C82-EXL-L1-06</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (19.3m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-21</code> <span class="badge l1">L1</span></td>
+      <td><code>40448626</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">18.5m</td>
+      <td><code>MTBLS12230(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (18.5m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-22</code> <span class="badge l1">L1</span></td>
+      <td><code>40611525</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">17.4m</td>
+      <td><code>MTBLS11662(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (17.4m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-23</code> <span class="badge l1">L1</span></td>
+      <td><code>40739335</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">16.5m</td>
+      <td><code>PXD052275(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated PROTEOMEXCHANGE hard lockout &gt;=12m (16.5m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-24</code> <span class="badge l1">L1</span></td>
+      <td><code>40820884</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">15.9m</td>
+      <td><code>PRJNA1225482(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated NCBI_SRA hard lockout &gt;=12m (15.9m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-25</code> <span class="badge l1">L1</span></td>
+      <td><code>40948388</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">15.0m</td>
+      <td><code>PXD035912(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated PROTEOMEXCHANGE hard lockout &gt;=12m (15.0m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-26</code> <span class="badge l1">L1</span></td>
+      <td><code>41038802</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">14.4m</td>
+      <td><code>PXD059071(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated PROTEOMEXCHANGE hard lockout &gt;=12m (14.4m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-27</code> <span class="badge l1">L1</span></td>
+      <td><code>41126722</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">13.7m</td>
+      <td><code>PXD058892(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated PROTEOMEXCHANGE hard lockout &gt;=12m (13.7m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L2-28</code> <span class="badge l2">L2</span></td>
+      <td><code>41241920</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.9m</td>
+      <td><code>PRJNA1353566(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>L2_OVERDUE_DISCLOSED_EMBARGO: PRJNA1353566 HTTP 404 (12.9m), explicitly disclosed commercialization embargo with reviewer link in Data Availability</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L2-29</code> <span class="badge l2">L2</span></td>
+      <td><code>41271675</code></td>
+      <td>Nature communications (2025)</td>
+      <td class="num">12.8m</td>
+      <td><code>PXD058679(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>L2_REVIEWER_LINK_UNRELEASED: PXD058679 HTTP 404 (12.8m, not yet released by iProX), published private iProX password link (WjYx) without completing public release</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-30</code> <span class="badge l1">L1</span></td>
+      <td><code>41271703</code></td>
+      <td>Nature communications (2025)</td>
+      <td class="num">12.8m</td>
+      <td><code>PXD056832(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated PROTEOMEXCHANGE hard lockout &gt;=12m (12.8m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-31</code> <span class="badge l1">L1</span></td>
+      <td><code>41276932</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.7m</td>
+      <td><code>PRJNA1358056(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated NCBI_SRA hard lockout &gt;=12m (12.7m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-32</code> <span class="badge l1">L1</span></td>
+      <td><code>41317403</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.5m</td>
+      <td><code>PRJNA1124845(UNRELEASED_404); PRJNA1126087(UNRELEASED_404); PRJNA1126437(UNRELEASED_404); PRJNA1205343(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated NCBI_SRA hard lockout &gt;=12m (12.5m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-33</code> <span class="badge l1">L1</span></td>
+      <td><code>41332304</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.4m</td>
+      <td><code>MTBLS8873(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (12.4m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-34</code> <span class="badge l1">L1</span></td>
+      <td><code>41387185</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.1m</td>
+      <td><code>PXD059700(UNRELEASED_404); PRJNA1209353(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated NCBI_SRA+PROTEOMEXCHANGE hard lockout &gt;=12m (12.1m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-35</code> <span class="badge l1">L1</span></td>
+      <td><code>41387196</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.1m</td>
+      <td><code>PRJNA1247715(UNRELEASED_404)</code></td>
+      <td><span class="badge ok">CLEAN_EXCEL</span></td>
+      <td><small>Author-generated NCBI_SRA hard lockout &gt;=12m (12.1m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr><tr>
+      <td><code>C82-OMX-L1-36</code> <span class="badge l1">L1</span></td>
+      <td><code>41398516</code></td>
+      <td>Advanced science (Weinheim, Baden-Wurttemberg, Germany) (2025)</td>
+      <td class="num">12.0m</td>
+      <td><code>MTBLS7877(LOCKED_PRIVATE)</code></td>
+      <td><span class="badge ok">NO_OPEN_EXCEL</span></td>
+      <td><small>Author-generated METABOLIGHTS hard lockout &gt;=12m (12.0m post-pub), no public mirror or disclosed embargo</small></td>
+    </tr></tbody>
+  </table>
+</div>
+</body>
+</html>

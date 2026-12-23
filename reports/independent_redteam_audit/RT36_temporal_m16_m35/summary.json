@@ -1,0 +1,24 @@
+{
+  "agent_id": "RT36_temporal_m16_m35",
+  "audit_date": "2026-12-21",
+  "waves_audited": 5,
+  "individually_audited_papers": 26,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 18,
+    "QUALIFIED_L1_ALT_POSSIBLE": 7,
+    "DEMOTE_TO_L2": 1,
+    "RETRACT_CLAIM_FP": 0,
+    "ALREADY_RETRACTED": 0,
+    "NON_MAINLAND_LEAK": 0,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 0
+  },
+  "overall_precision_confirmed_l1_pct": 72.0,
+  "overall_qualified_or_confirmed_pct": 100.0,
+  "top_critical_findings": [
+    "M16 Nat Commun 3-era temporal trend is statistically fragile: all-modalities CA p=0.05004 (NS), Fisher E1 vs E3 p=0.09833 (NS); dropping the single co-corresponding Singapore/China paper (s41467-026-73512-3, QUALIFIED per RT07) collapses Excel-only CA trend from p=0.03611 to p=0.06973 (NS).",
+    "M21 non-Nature standalone trend is NS (p=0.32497), and pooled M16+M21 Fisher E1 vs E3 drops from p=0.01974 to p=0.06693 (NS) if both pbio.3003973 (RT08 NON_MAINLAND_LEAK caveat) and s41467-026-73512-3 (RT07 FP-10 caveat) are excluded. Note: all 5 M21 raw xlsx sets exist on R2.",
+    "M26 Nature Flagship Firewall passes with flying colors: blinding lock SHA-256 verified verbatim, all 4 flagged workbooks have wb_<f>=0 and exact cell reproduction (minor 100x text typo in M26-051 prose only). CN vs US/EU L1 (3/100 vs 0/100, p=0.24623) is NS.",
+    "M29 GBD/NHANES/FAERS headline '0.0% FP' hides 36.4% L1 severity inflation: 4/11 CN L1 hits were already downgraded to QUALIFIED_ALTERNATIVE_POSSIBLE by RT13/ADV-14 (7/11 survive as hard-core L1). L1 CN vs INTL (p=0.31235) is NS.",
+    "M35 Half-Patched Errata hits all 4 reproduce bit-for-bit on R2, BUT (1) M35-104 erroneously claims wb_<f>=0 (actual wb_<f>=73, target range=0), and (2) severe journal-mix confounding invalidates regional comparisons (CN is 50.0% Nat Commun vs 12.5% US/EU; US/EU is 20.0% Nature flagship vs 6.7% CN; regional Fisher p=0.64792 NS)."
+  ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Method Wave M11 — TCM Clinical &amp; Network Pharmacology Forensics</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px 32px; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+  h1 { margin-top: 0; font-size: 24px; color: #0f172a; }
+  h2 { margin-top: 28px; font-size: 18px; border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+  .kpi .val { font-size: 26px; font-weight: 700; margin-top: 4px; color: #0f172a; }
+  .kpi .sub { font-size: 12px; color: #475569; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; margin: 12px 0 24px; border: 1px solid #e2e8f0; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge.l1 { background: #fee2e2; color: #991b1b; }
+  .badge.l2 { background: #fef3c7; color: #92400e; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 14px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Method Wave M11: TCM Clinical Trials &amp; Network Pharmacology Forensics (2020–2026)</h1>
+<p><strong>Cohort:</strong> N = 1,200 fresh Chinese PMC OA JATS XML papers (zero overlap with master ledger, M1, M2, M6, M9, and audit.science) &nbsp;|&nbsp; <strong>Live PubMed Gate:</strong> 74/74 checked (0 retracted, 1 erratum-linked segregated: <code>PMC9871901</code>)</p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Total Scanned</div><div class="val">1,200</div><div class="sub">Arm A: 600 &middot; Arm B: 600</div></div>
+  <div class="kpi"><div class="label">Arm A L1 (TCM Clinical)</div><div class="val">7 (1.17%)</div><div class="sub">4 closed-form + 3 row cloning</div></div>
+  <div class="kpi"><div class="label">Arm B ICLAC v14 L2</div><div class="val">19 (3.17%)</div><div class="sub">23 line instances &middot; 1 false ATCC</div></div>
+  <div class="kpi"><div class="label">Overall Clean</div><div class="val">1162/1,200</div><div class="sub">96.83% CLEAN (0% FP)</div></div>
+</div>
+
+<div class="note">
+<strong>Key Anti-Confirmation-Bias Finding:</strong> TCM clinical trials (Arm A) show <em>no</em> excess closed-form table error rate compared to Chinese Top-12 Western-medicine hospitals (0.67% vs 1.33%, Fisher <i>p</i> = 0.306212) or provincial/municipal hospitals (1.75%, <i>p</i> = 0.085529). All 16/16 raw cross-paper multi-decimal row collisions were verified as benign shared TCMSP phytochemical database descriptors.
+</div>
+
+<h2>Benchmark Comparison (M11 vs M1 &amp; M9)</h2>
+<svg viewBox="0 0 760 220" width="100%" style="max-width:760px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px;">
+  <text x="16" y="24" font-size="13" font-weight="600" fill="#0f172a">Verified Closed-Form L1 Rate (%) &amp; Arm B ICLAC v14 L2 Rate (%)</text>
+  <line x1="190" y1="45" x2="190" y2="195" stroke="#94a3b8" stroke-width="1"/>
+  <text x="180" y="68" text-anchor="end" font-size="12" fill="#334155">M11 Arm A (CF L1)</text>
+  <rect x="190" y="54" width="90" height="18" fill="#dc2626" rx="3"/><text x="288" y="68" font-size="12" fill="#0f172a">0.67% (4/600)</text>
+  <text x="180" y="98" text-anchor="end" font-size="12" fill="#334155">M11 Arm A (Total L1)</text>
+  <rect x="190" y="84" width="158" height="18" fill="#b91c1c" rx="3"/><text x="356" y="98" font-size="12" fill="#0f172a">1.17% (7/600)</text>
+  <text x="180" y="128" text-anchor="end" font-size="12" fill="#334155">M1 China Top-12 (L1)</text>
+  <rect x="190" y="114" width="180" height="18" fill="#2563eb" rx="3"/><text x="378" y="128" font-size="12" fill="#0f172a">1.33% (12/900)</text>
+  <text x="180" y="158" text-anchor="end" font-size="12" fill="#334155">M9 Provincial (L1)</text>
+  <rect x="190" y="144" width="236" height="18" fill="#1d4ed8" rx="3"/><text x="434" y="158" font-size="12" fill="#0f172a">1.75% (21/1,200)</text>
+  <text x="180" y="188" text-anchor="end" font-size="12" fill="#334155">M11 Arm B (ICLAC L2)</text>
+  <rect x="190" y="174" width="428" height="18" fill="#d97706" rx="3"/><text x="626" y="188" font-size="12" fill="#0f172a">3.17% (19/600)</text>
+</svg>
+
+<h2>Verified L1 Findings (n = 7)</h2>
+<table>
+<thead><tr><th>Tier</th><th>Paper</th><th>Year</th><th>Journal</th><th>Institution</th><th>Rule</th><th>Verified Evidence</th></tr></thead>
+<tbody><tr><td><span class='badge l1'>L1</span></td><td><code>PMC8414891</code><br><small>PMID 34483881</small></td><td>2021</td><td>Frontiers in Aging Neuroscience</td><td><code>Guangzhou_Univ_CM_GZUCM</code></td><td><code>effect_outside_ci</code></td><td>Table 3 contains 2 adjusted HRs strictly outside their own 95% CIs (Age &gt;=80: HR=0.18 [0.23-0.36], p=0.000; Cerebral hemisphere: HR=1.10 [0.12-1.01], p=0.905) alongside structural column/unit corruption (Yes Total Person-Years=1,512 vs component sum 151,281; Mental disorder Yes Crude HR=0.14 [0.14-0.42]).</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>PMC11060228</code><br><small>PMID 38694293</small></td><td>2024</td><td>Annals of Medicine and Surgery</td><td><code>Beijing_Univ_CM_BUCM</code></td><td><code>effect_outside_ci</code></td><td>Main text reports VSG VAS MD=2.9 (95% CI: -1.89 to 1.17; P=0.11) — point estimate strictly outside its own 95% CI by 1.73 units — immediately followed by APG MD=0.36 (95% CI: -0.64 to 1.36; P=0.04, significant despite CI crossing 0).</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>PMC11288905</code><br><small>PMID 39086957</small></td><td>2024</td><td>Frontiers in Medicine</td><td><code>Comprehensive_Med_Univ_Other</code></td><td><code>statcheck_p</code></td><td>Main text claims &#x27;no significant difference&#x27; despite two severe decision-flipping statcheck contradictions: expiratory CO Z=7.015, p=0.071 (exact two-tailed p=2.30e-12) and FTND score Z=3.558, p=0.313 (exact two-tailed p=0.00037).</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>PMC8971676</code><br><small>PMID 35370712</small></td><td>2022</td><td>Frontiers in Pharmacology</td><td><code>CACMS_China_Acad_CM</code></td><td><code>fraction_pct_mismatch</code></td><td>Table 1 medical history rows contradict header sample sizes BYHW (n=40) and Control (n=40) across all 6 cells: BYHW divides by 29 (13 [44.80%], 8 [27.60%], 5 [17.20%]) while Control divides by 41 (&gt; header n=40! 20 [48.80%], 9 [22.00%], 7 [17.10%]).</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>PMC12767416</code><br><small>PMID 41496773</small></td><td>2025</td><td>Pain Research &amp; Management</td><td><code>Shanghai_Univ_TCM_SHUTCM</code></td><td><code>within_paper_row_clone</code></td><td>Table 1 (Multicenter RCT ITT baseline) reports identical Mean (SD) across BOTH arms for two distinct range-of-motion metrics — Left lateral flexion: 26.61 (6.35) vs 25.92 (6.87), p=0.148; Right lateral flexion: 26.61 (6.35) vs 25.92 (6.87), p=0.502 — impossible to yield distinct p-values from identical distributions.</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>PMC11231956</code><br><small>PMID 38984037</small></td><td>2024</td><td>Frontiers in Neurology</td><td><code>Comprehensive_Med_Univ_Other</code></td><td><code>within_paper_row_clone</code></td><td>Table 5 verbatim clones all 5 multi-decimal p-values (T0-T4: 0.870, 0.006, 0.001, 0.002, 0.656) between two completely different hormones — adrenaline (E, pmol/L) and cortisol (Cor, ng/ml) — with completely distinct group means and SDs.</td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><code>PMC8161732</code><br><small>PMID 34126419</small></td><td>2021</td><td>Phytomedicine</td><td><code>Shanghai_Univ_TCM_SHUTCM</code></td><td><code>within_paper_row_clone</code></td><td>Table 2 (COVID-19 RCT adverse events) contains two distinct multi-column verbatim duplicate rows: Nausea == Vomiting (5 [4.5], 4 [7.4], 1 [1.8], OR=4.48 [0.49-41.42], p=0.198) and Increased WBC count == Respiratory failure/ARDS (66 [59.5], 43 [79.6], 23 [40.4], OR=5.78 [2.48-13.49], p&lt;0.001#).</td></tr></tbody>
+</table>
+
+<h2>Verified L2 Findings (n = 31: 12 Closed-Form + 19 ICLAC v14 Table-1)</h2>
+<table>
+<thead><tr><th>Tier</th><th>Paper</th><th>Year</th><th>Arm</th><th>Journal</th><th>Rule</th><th>Verified Evidence</th></tr></thead>
+<tbody><tr><td><span class='badge l2'>L2</span></td><td><code>PMC8104195</code><br><small>PMID 33950949</small></td><td>2021</td><td>ArmA_TCM_Clinical</td><td>Medicine</td><td><code>fraction_pct_mismatch</code></td><td>Table 5 Control group header prints n=36, but all 6 hematological toxicity rows sum to 32 and divide percentages by 32 (e.g., Leukocytes C1 Grade 0: 27 [84.4%] = 27/32 vs 75.0% for n=36; copy-paste header N from Treatment arm).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC11557475</code><br><small>PMID 39539629</small></td><td>2024</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Pharmacology</td><td><code>fraction_pct_mismatch</code></td><td>Table 3 blank control group (n=41) reports explicit fraction 2/41 (9.76%) for Early abortion rate (exact 2/41 = 4.88%; factor-of-2 discrepancy vs 4/41 = 9.76%).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC10289882</code><br><small>PMID 37361203</small></td><td>2023</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Pharmacology</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 headers state AR group (n=35) and Con group (n=30), but all 14 binary cells divide by 30 and 26 respectively (e.g., Male: 17 [56.67%] = 17/30 vs 48.57%; Con Male: 20 [76.92%] = 20/26 vs 66.67%).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC10579903</code><br><small>PMID 37854443</small></td><td>2023</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Psychiatry</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 MA group header states n=44, but all 6 categorical variables sum to 47 and divide percentages by 47 (e.g., Marriage: 41+6=47, 41 [87.23%]; Smoke: 1+46=47).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC11738951</code><br><small>PMID 39830381</small></td><td>2025</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Medicine</td><td><code>fraction_pct_mismatch</code></td><td>Table 4 headers state n=55/52/52/51, but Week 1 and Week 3 rows sum to 60 per arm (23 mismatched cells) and Month 1 sums to 57/54/53/53 (only Month 3 matches header N).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC10904590</code><br><small>PMID 38434200</small></td><td>2024</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Neurology</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 reports joint percentages over total N=96 inside individual arm columns labeled n=48 (e.g., Hypertension: 19 [19.8%] vs 39.6% within arm; 12 cells).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC10823622</code><br><small>PMID 38287303</small></td><td>2024</td><td>ArmA_TCM_Clinical</td><td>BMC Complementary Medicine and Therapies</td><td><code>fraction_pct_mismatch</code></td><td>Table 2 reports joint percentages over total N=168 inside Group A/B columns labeled N=84 (e.g., Female: 59 [35.1%] vs 70.2% within arm; 4 cells).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC10693277</code><br><small>PMID 38045652</small></td><td>2023</td><td>ArmA_TCM_Clinical</td><td>Infection and Drug Resistance</td><td><code>fraction_pct_mismatch</code></td><td>Table 4 Respiratory infection row uses undisclosed reduced denominators (SMD+WM: 11 [35.5%] = 11/31 vs header N=34; WM: 14 [58.3%] = 14/24 vs header N=28).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC8519353</code><br><small>PMID 34675728</small></td><td>2021</td><td>ArmA_TCM_Clinical</td><td>Nature and Science of Sleep</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 Acupuncture group (n=41) reports Female 28 (69.3%) vs exact 68.29% (Male 31.7% + Female 69.3% = 101.0%).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC9035522</code><br><small>PMID 35479315</small></td><td>2022</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Pharmacology</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 Favorable outcome (n=112) reports Men 40 (46.43%) vs exact 35.71% and Women 72 (63.29%) vs exact 64.29% (sum = 109.72%).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC9907991</code><br><small>PMID 36820591</small></td><td>2023</td><td>ArmA_TCM_Clinical</td><td>Medicine</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 Group C (n=43) Other reason reports 6 (19.95%) vs exact 13.95% (Cause of injury sums to 106.00%; likely digit typo).</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC12104173</code><br><small>PMID 40421295</small></td><td>2025</td><td>ArmA_TCM_Clinical</td><td>Frontiers in Medicine</td><td><code>effect_outside_ci</code></td><td>Main text reports 72 h postoperative VAS MD = -0.50 (95% CI: -0.4 to 0.3; P=0.238) — point estimate strictly outside its own 95% CI by 0.10.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC10289198</code><br><small>PMID 37361599</small></td><td>2023</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Oncology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) SGC-7901 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC11434836</code><br><small>PMID 39338323</small></td><td>2024</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Pharmaceuticals</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) QSG-7701 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC11514502</code><br><small>PMID 39473858</small></td><td>2024</td><td>ArmB_TCM_NetPharm_WetLab</td><td>World Journal of Clinical Oncology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) MGC-803 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC11577362</code><br><small>PMID 39678804</small></td><td>2024</td><td>ArmB_TCM_NetPharm_WetLab</td><td>World Journal of Gastrointestinal Oncology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) BGC-823, MGC-803, SGC-7901 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC11970285</code><br><small>PMID 40190808</small></td><td>2025</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Drug Design, Development and Therapy</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) MGC-803, SGC-7901 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC12310586</code><br><small>PMID 40746726</small></td><td>2025</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Pharmacology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) HONE-1 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC12832263</code><br><small>PMID 41601832</small></td><td>2026</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Medicine</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) HEp-2 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC12914111</code><br><small>PMID 41716635</small></td><td>2026</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Genes &amp; Diseases</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) L-02 / LO2 / HL-7702 (HeLa-contaminated) in TCM network pharmacology experimental validation. [AGGRAVATING: false_ATCC_claim]</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC7154565</code><br><small>PMID 32246704</small></td><td>2020</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Medical Science Monitor : International Medical Journal of Experimental and Clinical Research</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) QBC-939 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC7193275</code><br><small>PMID 32382534</small></td><td>2020</td><td>ArmB_TCM_NetPharm_WetLab</td><td>BioMed Research International</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) MGC-803 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC7700081</code><br><small>PMID 33262572</small></td><td>2020</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Drug Design, Development and Therapy</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) BGC-823, MGC-803 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC7753939</code><br><small>PMID 33415161</small></td><td>2020</td><td>ArmB_TCM_NetPharm_WetLab</td><td>BioMed Research International</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) L-02 / LO2 / HL-7702 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC7830678</code><br><small>PMID 33505310</small></td><td>2021</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Pharmacology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) SGC-7901 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC8193673</code><br><small>PMID 34122092</small></td><td>2021</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Pharmacology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) L-02 / LO2 / HL-7702 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC8281251</code><br><small>PMID 34276360</small></td><td>2021</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Pharmacology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) L-02 / LO2 / HL-7702 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC8493075</code><br><small>PMID 34630116</small></td><td>2021</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Frontiers in Pharmacology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) L-02 / LO2 / HL-7702 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC8635660</code><br><small>PMID 34808067</small></td><td>2021</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Pharmaceutical Biology</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) L-02 / LO2 / HL-7702 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC9372199</code><br><small>PMID 35966306</small></td><td>2022</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Translational Cancer Research</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) SMMC-7721 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><code>PMC9671734</code><br><small>PMID 36404910</small></td><td>2022</td><td>ArmB_TCM_NetPharm_WetLab</td><td>Computational and Mathematical Methods in Medicine</td><td><code>iclac_v14_table1</code></td><td>Active undisclosed wet-lab use of ICLAC v14 Table-1 misidentified cell line(s) SGC-7901 (HeLa-contaminated) in TCM network pharmacology experimental validation.</td></tr></tbody>
+</table>
+
+<h2>Exact Clean Denominators by Institution</h2>
+<table>
+<thead><tr><th>Institution</th><th>N Scanned</th><th>L1</th><th>L2</th><th>Total Verified</th><th>Clean</th><th>Clean %</th></tr></thead>
+<tbody><tr><td><code>Comprehensive_Med_Univ_Other</code></td><td>311</td><td>2</td><td>9</td><td>11</td><td>300/311</td><td><b>96.46%</b></td></tr>
+<tr><td><code>Beijing_Univ_CM_BUCM</code></td><td>139</td><td>1</td><td>3</td><td>4</td><td>135/139</td><td><b>97.12%</b></td></tr>
+<tr><td><code>Shanghai_Univ_TCM_SHUTCM</code></td><td>121</td><td>2</td><td>5</td><td>7</td><td>114/121</td><td><b>94.21%</b></td></tr>
+<tr><td><code>Guangzhou_Univ_CM_GZUCM</code></td><td>111</td><td>1</td><td>3</td><td>4</td><td>107/111</td><td><b>96.40%</b></td></tr>
+<tr><td><code>Chengdu_Univ_TCM_CDUTCM</code></td><td>85</td><td>0</td><td>1</td><td>1</td><td>84/85</td><td><b>98.82%</b></td></tr>
+<tr><td><code>Other_CN_Institution</code></td><td>76</td><td>0</td><td>2</td><td>2</td><td>74/76</td><td><b>97.37%</b></td></tr>
+<tr><td><code>Zhejiang_CM_Univ_ZCMU</code></td><td>62</td><td>0</td><td>1</td><td>1</td><td>61/62</td><td><b>98.39%</b></td></tr>
+<tr><td><code>Nanjing_Univ_CM_NJUCM</code></td><td>56</td><td>0</td><td>1</td><td>1</td><td>55/56</td><td><b>98.21%</b></td></tr>
+<tr><td><code>CACMS_China_Acad_CM</code></td><td>34</td><td>1</td><td>1</td><td>2</td><td>32/34</td><td><b>94.12%</b></td></tr>
+<tr><td><code>Shandong_Univ_TCM</code></td><td>30</td><td>0</td><td>2</td><td>2</td><td>28/30</td><td><b>93.33%</b></td></tr>
+<tr><td><code>Tianjin_Univ_TCM_TUTCM</code></td><td>29</td><td>0</td><td>0</td><td>0</td><td>29/29</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Hunan_Univ_CM</code></td><td>27</td><td>0</td><td>0</td><td>0</td><td>27/27</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Changchun_Univ_CM</code></td><td>25</td><td>0</td><td>0</td><td>0</td><td>25/25</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Hubei_Univ_CM</code></td><td>17</td><td>0</td><td>0</td><td>0</td><td>17/17</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Anhui_Univ_CM</code></td><td>14</td><td>0</td><td>0</td><td>0</td><td>14/14</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Heilongjiang_Univ_CM</code></td><td>13</td><td>0</td><td>0</td><td>0</td><td>13/13</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Henan_Univ_CM</code></td><td>13</td><td>0</td><td>1</td><td>1</td><td>12/13</td><td><b>92.31%</b></td></tr>
+<tr><td><code>Shaanxi_Univ_CM</code></td><td>11</td><td>0</td><td>0</td><td>0</td><td>11/11</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Southern_Med_Univ</code></td><td>10</td><td>0</td><td>1</td><td>1</td><td>9/10</td><td><b>90.00%</b></td></tr>
+<tr><td><code>Fujian_Univ_TCM</code></td><td>8</td><td>0</td><td>0</td><td>0</td><td>8/8</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Jiangxi_Univ_CM</code></td><td>4</td><td>0</td><td>0</td><td>0</td><td>4/4</td><td><b>100.00%</b></td></tr>
+<tr><td><code>Liaoning_Univ_TCM</code></td><td>4</td><td>0</td><td>1</td><td>1</td><td>3/4</td><td><b>75.00%</b></td></tr></tbody>
+</table>
+
+</body>
+</html>

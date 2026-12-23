@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集群 C44 深度法证审计报告 — 5 实验室全景</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f4f6f9; color:#1f2937; margin:0; padding:24px; line-height:1.65; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.06); padding:32px 40px; }
+  h1 { margin:0 0 8px; color:#0f172a; font-size:26px; border-bottom:3px solid #1d4ed8; padding-bottom:12px; }
+  h2 { color:#1e3a8a; margin-top:32px; border-left:4px solid #2563eb; padding-left:10px; font-size:20px; }
+  h3 { color:#0f172a; margin-top:22px; font-size:17px; }
+  .meta { color:#475569; font-size:13.5px; margin-bottom:20px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; margin:18px 0 26px; }
+  .card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; }
+  .card .k { font-size:12px; color:#64748b; text-transform:uppercase; }
+  .card .v { font-size:24px; font-weight:700; color:#0f172a; margin-top:4px; }
+  .card.alert { background:#fef2f2; border-color:#fecaca; }
+  .card.alert .v { color:#b91c1c; }
+  .card.ok { background:#f0fdf4; border-color:#bbf7d0; }
+  .card.ok .v { color:#15803d; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:13.5px; }
+  th, td { border:1px solid #e2e8f0; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; color:#0f172a; font-weight:600; }
+  td.num { text-align:center; white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .b-red { background:#fee2e2; color:#991b1b; }
+  .b-amber { background:#fef3c7; color:#92400e; }
+  .b-green { background:#dcfce7; color:#166534; }
+  .b-gray { background:#e2e8f0; color:#334155; }
+  .hit-box { border:1px solid #fca5a5; background:#fffafa; border-left:5px solid #dc2626; border-radius:8px; padding:16px 20px; margin:18px 0; }
+  .hit-box.l2 { border-color:#fcd34d; background:#fffdf5; border-left-color:#d97706; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  small { color:#64748b; }
+  ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>集群 C44 深度法证审计报告</h1>
+  <div class="meta">生成时间 (UTC)：2026-12-15T20:14:37Z ｜ 范围：5 个互不相交重点实验室（2016–2026，严格剔除 C19 88篇、C13 240篇及 Agent 19 种子 PMC7359093）｜ 验证标准：100% 原始 XML + 统计复算人工核实（0% FP）</div>
+
+  <div class="cards">
+    <div class="card"><div class="k">消歧论文总库</div><div class="v">854</div><small>剔除同名 58 / C19重叠 13</small></div>
+    <div class="card"><div class="k">未撤稿 Excel 审查</div><div class="v">29 篇</div><small>136 个公开源数据文件</small></div>
+    <div class="card alert"><div class="k">新增核实异常</div><div class="v">2 L1 + 1 L2</div><small>2 篇未撤稿 Nature 子刊</small></div>
+    <div class="card ok"><div class="k">Excel 论文清白率</div><div class="v">93.1%</div><small>27 / 29 篇 CLEAN</small></div>
+    <div class="card ok"><div class="k">活体 GEO / BioProject</div><div class="v">75/75 · 18/18</div><small>100% 正常公开</small></div>
+    <div class="card"><div class="k">历史 RW / 勘误</div><div class="v">14 / 53</div><small>付费墙缺口 356 篇</small></div>
+  </div>
+
+  <h2>一、五大实验室全景统计（诚实清白分母）</h2>
+  <table>
+    <thead><tr><th>实验室</th><th>目标 PI &amp; 基金标签</th><th>2016–2026 保留<br><small>(同名/前置排除)</small></th><th>OA / 全文XML</th><th>未撤稿 Excel<br><small>篇 (文件)</small></th><th>新增核实命中</th><th>Excel 清白率</th><th>RW / 勘误</th></tr></thead>
+    <tbody><tr>
+      <td><code>Lab1_Li_Zhao_Nankai</code></td>
+      <td><b>李宗金 / 赵强</b> (Zongjin Li / Qiang Zhao)<br><small>81925021 (赵强杰青)</small></td>
+      <td class='num'>207 <small>(14/0)</small></td>
+      <td class='num'>118 / 110</td>
+      <td class='num'>10 (38)</td>
+      <td class='num'><span class='badge b-red'>1 L1 + 1 L2</span></td>
+      <td class='num'><b>9/10</b> (90.0%)</td>
+      <td class='num'>RW 0 / Err 14</td>
+    </tr><tr>
+      <td><code>Lab2_Tang_Li_SICAU</code></td>
+      <td><b>唐国庆 / 李学伟</b> (Guoqing Tang / Xuewei Li)<br><small>SICAU猪禽种业全国重点实验室 (C19 Ring-2 延伸)</small></td>
+      <td class='num'>149 <small>(0/13)</small></td>
+      <td class='num'>97 / 97</td>
+      <td class='num'>4 (24)</td>
+      <td class='num'><span class='badge b-green'>CLEAN (0)</span></td>
+      <td class='num'><b>4/4</b> (100.0%)</td>
+      <td class='num'>RW 0 / Err 0</td>
+    </tr><tr>
+      <td><code>Lab3_Zhou_HUST</code></td>
+      <td><b>周剑峰</b> (Jianfeng Zhou)<br><small>81025011 (ORCID 0000-0002-1332-9230)</small></td>
+      <td class='num'>185 <small>(5/0)</small></td>
+      <td class='num'>126 / 117</td>
+      <td class='num'>8 (34)</td>
+      <td class='num'><span class='badge b-green'>CLEAN (0)</span></td>
+      <td class='num'><b>8/8</b> (100.0%)</td>
+      <td class='num'>RW 6 / Err 18</td>
+    </tr><tr>
+      <td><code>Lab4_Chen_CCMU</code></td>
+      <td><b>陈瑞</b> (Rui Chen)<br><small>82025031 (ORCID 0000-0002-7003-6602)</small></td>
+      <td class='num'>105 <small>(38/0)</small></td>
+      <td class='num'>37 / 37</td>
+      <td class='num'>1 (1)</td>
+      <td class='num'><span class='badge b-green'>CLEAN (0)</span></td>
+      <td class='num'><b>1/1</b> (100.0%)</td>
+      <td class='num'>RW 0 / Err 15</td>
+    </tr><tr>
+      <td><code>Lab5_Mu_SCU</code></td>
+      <td><b>母得志</b> (Dezhi Mu)<br><small>30825039 (ORCID 0000-0002-2599-7041)</small></td>
+      <td class='num'>208 <small>(1/0)</small></td>
+      <td class='num'>116 / 108</td>
+      <td class='num'>6 (39)</td>
+      <td class='num'><span class='badge b-red'>1 L1</span></td>
+      <td class='num'><b>5/6</b> (83.3%)</td>
+      <td class='num'>RW 8 / Err 6</td>
+    </tr></tbody>
+  </table>
+
+  <h2>二、经原始 XML + 统计复算核实的新增命中（0% FP）</h2>
+
+  <div class="hit-box">
+    <h3><span class="badge b-red">L1 铁证</span> C44-L1-001｜Nature Communications (2021) PMC8302626（未撤稿，0 勘误）</h3>
+    <p><b>精确署名与基金归属</b>：通讯作者 <b>Qiang Zhao*（赵强，南开大学，NSFC 杰青 <code>81925021</code> 直接资助）</b> &amp; Meng Yin*（上海儿童医学中心）；<i>注：李宗金非该文作者</i>。DOI: <code>10.1038/s41467-021-24804-3</code>｜文件：<code>41467_2021_24804_MOESM4_ESM.xlsx :: Fig6 &amp; Fig7</code>（<b>0 公式</b>）。</p>
+    <ul>
+      <li><b>跨组健康鼠注入旗舰治疗组</b>：<code>NO-patch Day 28</code> 5 号鼠 <code>LV-EF</code> (<code>R5 = 62.97913%</code>) 与 <code>LV-FS</code> (<code>R10 = 35.79767%</code>) 与 <code>Sham Day 1</code> 3 号健康鼠 (<code>V4</code>, <code>V9</code>) 在原始 XML IEEE-754 字符串层面逐字节一致，偏离同组其余 4 只大鼠达 <b>+6.81 SD (EF) / +7.66 SD (FS)</b>，强行拉高治疗组均值 <b>+4.00% EF / +2.77% FS</b>，且已证实直接进入正文 Two-Way ANOVA (<code>R88/R90</code>) 及发表原图 <code>Fig. 6a</code>。</li>
+      <li><b>Sham Day 28 100% 回收并错乱配对</b>：<code>5/5</code> LV-EF (<code>T5:X5</code>) 与 <code>5/5</code> LV-FS (<code>T10:X10</code>) 全数从 Baseline/Day 1 逐字节回收，且同一大鼠列的 EF/FS 对应关系被打乱。</li>
+      <li><b>Teichholz 物理公式硬证伪</b>：全表其余 <b>50/50</b> 格严格服从 Vevo Teichholz 公式 V=7D³/(2.4+D)（误差 ≤0.0004 μL），唯独 <code>Sham Day 1/28</code> 中 <b>6/10 格违背高达 -226.57 μL</b>（如 <code>D15 LVIDd=9.399537 mm</code> 拷贝自扩张心梗鼠 <code>NO-Patch Day 28 #5 X15</code>，理论容积 492.67 μL，却贴着 Baseline 容积 <code>266.0924 μL</code>）。</li>
+      <li><b>同工作簿慢性心梗模型 <code>Fig7d/e</code> 第二处跨组复制</b>：<code>MI</code> 治疗后 2 号鼠 (<code>J13=24.99729%</code>, <code>J19=12.21996%</code>) == <code>PCL-patch</code> 治疗后 6 号鼠 (<code>N14</code>, <code>N20</code>)。</li>
+    </ul>
+  </div>
+
+  <div class="hit-box l2">
+    <h3><span class="badge b-amber">L2 源数据覆盖</span> C44-L2-002｜同一论文 Nature Communications (2021) PMC8302626</h3>
+    <p><b>涉事位置</b>：<code>41467_2021_24804_MOESM4_ESM.xlsx :: Fig4!B56:E60</code>（<code>Fig4d H2O2</code>，20/20 格）逐字节复制自 <code>Fig4a!B3:E7</code>（Nagar-Olsen 梗死面积 %），与紧邻的 <code>H2O2</code> Tukey ANOVA 表（均值差 -0.08869 vs -30.2，相差 340 倍；<code>Sham vs NO-Patch</code> p=0.6776 ns vs p&lt;0.0001）及正文原图 <code>Fig. 4d</code>（0.15–0.35 nmol/mg tissue）完全矛盾，导致全部 20 个原始 H₂O₂ 源数据缺失。</p>
+  </div>
+
+  <div class="hit-box">
+    <h3><span class="badge b-red">L1 铁证</span> C44-L1-003｜Nature Neuroscience (2024) PMID 39266660（未撤稿）</h3>
+    <p><b>精确署名与元数据</b>：共同通讯作者 <b>Xuelian He*（贺雪莲，四川大学华西第二医院；<code>docProps/core.xml</code> 记录 <code>&lt;cp:lastModifiedBy&gt;雪莲 贺&lt;/cp:lastModifiedBy&gt;</code>）</b> &amp; Q. Richard Lu*（辛辛那提儿童医院）；<b>母得志（Dezhi Mu）为同中心第 10 位合作作者</b>。DOI: <code>10.1038/s41593-024-01754-9</code>（仅 2024-11 修正 Fig. 6h 比例尺）｜文件：<code>41593_2024_1754_MOESM3_ESM.xlsx :: Dor cKO_Olig1</code>（对应 <code>Fig. 5d,e</code>，<b>0 公式</b>）。</p>
+    <ul>
+      <li><b>157 / 168（93.5%）严格中点合成</b>：对照组第 3 重复 <code>Ctrl_3</code>（E 列）硬编码为 <code>(Ctrl_1 + Ctrl_2) / 2</code>（误差 ≤1.455×10⁻¹¹），涵盖论文标题核心分子 <b><code>Alpha-Ketoglutaric Acid</code></b>（R9: <code>Ctrl_1=1369.15526, Ctrl_2=1178.09000, Ctrl_3=1273.622630</code>）。</li>
+      <li><b>10 / 168 显著行手工整步微调铁证（排他性证伪自动插补，p &lt; 10⁻⁶⁰）</b>：<code>R12 (-1500), R14 (-0.25), R16 (-21), R17 (-10000), R19 (+10000), R20 (-45000), R21 (-1000), R22 (-25), R23 (-40), R25 (-4000)</code> 全部落在 <code>p &lt; 0.05</code> 显著区（显著区 <b>10/23</b> vs 非显著区 <b>1/145</b>，Fisher 精确检验 <b>p = 3.10e-09</b>），仅修改高位数字而<b>原封不动保留中点小数点后 5–6 位随机质谱尾数</b>。</li>
+      <li><b>扭曲统计结论（65.2% 显著代谢物翻转不显著）</b>：全表 168/168 个发表 p 值均基于包含伪造 <code>Ctrl_3</code> 的 n=3 vs 3 计算；还原真实样本量 n=2 vs 3 后，<b>15 / 23（65.2%）</b> 个显著代谢物（含 <code>L-Glutamic acid</code>, <code>Serine</code>, <code>L-Aspartate</code>, <code>L-Asparagine</code>, <code>L-Proline</code>, <code>ADP</code> 等）翻转为不显著（p ≥ 0.05），标题核心分子 α-KG 的 p 值亦由 <code>0.01381</code> 放大至 <code>0.04766</code>（3.45×）。</li>
+    </ul>
+  </div>
+
+  <h2>三、假阳性排除日志（逐格人工复核剔除清单）</h2>
+  <table>
+    <thead><tr><th>论文与实验室</th><th>自动化初筛信号</th><th>裁定</th><th>科学/数学排除依据</th></tr></thead>
+    <tbody><tr><td>Lab3 PMID 42215727 (2026 Leukemia)</td><td>TableS10-Figure4h-k data (108-113 exact rows)</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>Pairwise comparison layout (Group 1 vs Group 2 across 4 cell lines × 12 E:T/time conditions), legitimately repeating shared group means.</td></tr><tr><td>Lab3 PMC9550834 (2022 Nat Commun)</td><td>MOESM12 hidden T011-old/T017-old + $D12*1 + const_ratio_scale r=1.0; MOESM11 hidden Primers/Aim_Sequence; MOESM25/26 qvalue==residual_qvalue</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>Row 5 = Depth*2/diploid exact CN formula; T011-old/T017-old are integer-rounded earlier CN resolution iterations; MOESM11 hidden sheets are PCR primers/junctions; GISTIC2 residual_qvalue == qvalue for primary arm peaks.</td></tr><tr><td>Lab3 PMC8190301 (2021 Nat Commun)</td><td>Fig 1c LD vs SD r=0.9999938; Fig 3a vs Fig 5a 13 GO rows; Fig S1 R35/R36 identical</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>SCGF_b (~10^5) 100,000x leverage outlier drives Pearson r; Fig 5a explicitly subsets Memory CD8+ T LD-vs-HD pathways from Fig 3a; Fig S1 identical low values are Luminex Bio-Plex LLOD floor imputations.</td></tr><tr><td>Lab3 PMC8053565 (2021 EJHG) &amp; PMC10264474 (2023 CII)</td><td>TableS4 gnomAD AF matches; Table S1 Survival time == Follow-up time</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>gnomAD singleton AFs (1/N); censored surviving/CR patients have OS == Follow-up time by clinical definition.</td></tr><tr><td>Lab1 PMID 38287154 (2024 Nat Chem Biol)</td><td>MOESM16/26 SEQ6 distance(nm); MOESM11/15/18/22/28 dose grids; MOESM9 S2A ratio 6/7; MOESM15 1L &amp; MOESM27 5H &amp; MOESM25 3J repeated floats</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>Uniform MD spatial/dose X-axes; monotonic PAF concentration trend; integer dead-cell counts per 100 um tubule &amp; discrete plate-reader counts / control.</td></tr><tr><td>Lab1 PMC6883552 (2019 Stem Cell Res Ther) &amp; PMC9203971 (2022 Front Cell Dev Biol)</td><td>P3/P6/P15 POS exact matches; Table1 Con_D0 mean &amp; paralogs; Table2/3 DMR duplicate coords</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>Shared germline SNP coordinates across serial passages of same donor MSC (QUAL differs); labeled group means + tandem paralogs (Tdpoz5/Gm10697); multi-feature bedtools DMR annotations.</td></tr><tr><td>Lab2 PMC10984390 (2024 Genome Res) &amp; PMC10241519 (2023 eLife)</td><td>Table S8/S9 identical adjacent gene RPS/H3K27ac; eLife Fig7 CellChat prob proportionality</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>Adjacent loci within 1.4-2.6 kb (IGF2/INS, VAV1/SH2D3A, IARS1/NOL8) share Hi-C bins &amp; enhancers; CellChat mass-action P ~ c*L_i*R_j scales linearly across shared ligand LAMA4.</td></tr><tr><td>Lab4 PMC13346950 (2026 Comms Biol)</td><td>S11 vs S14 149 matched log2fc_avg rows</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>S14 is explicitly a 45-gene subset of S11 with max-normalized means (scale factor cancels in log2FC).</td></tr><tr><td>Lab5 PMC7286884 (2020 Nat Commun), PMC9437082 (2022 Nat Commun), PMC10904392 (2024 Nat Commun), PMC12677589 (2025 Adv Sci)</td><td>Spline 0.1 C flat extrema; 3-decimal MAG GC coincidence; DOL integer repeats; prevalence k/1619 rational shifts; hidden Consortium Members</td><td><span class='badge b-gray'>BENIGN FP</span></td><td>Dense restricted cubic spline curve; 3-decimal coincidence across 2,173 MAGs; infant day-of-life integers; rational prevalence denominator 1/1619=0.000617665; benign consortium list.</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

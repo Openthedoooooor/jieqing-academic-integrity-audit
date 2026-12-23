@@ -1,0 +1,37 @@
+{
+  "agent_id": "RT-26",
+  "unique_dois_live_checked_r2": 120,
+  "nat31_counts": {
+    "CONFIRMED_PRIORITY_L1": 20,
+    "ALREADY_CORRECTED_OR_EOC": 6,
+    "QUALIFIED_L1_ALT_POSSIBLE": 5
+  },
+  "adv10_counts": {
+    "CONFIRMED_PRIORITY_L1": 29,
+    "ALREADY_CORRECTED_OR_EOC": 4,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 8,
+    "QUALIFIED_L1_ALT_POSSIBLE": 8,
+    "RETRACT_CLAIM_FP": 1
+  },
+  "adv16_counts": {
+    "CONFIRMED_PRIORITY_L1": 20,
+    "NON_MAINLAND_LEAK": 1,
+    "QUALIFIED_L1_ALT_POSSIBLE": 10,
+    "RETRACT_CLAIM_FP": 2,
+    "UNVERIFIABLE_NO_RAW_ARTIFACT": 8,
+    "ALREADY_CORRECTED_OR_EOC": 1
+  },
+  "adv10_non_unverifiable_fp_rate": 0.0238,
+  "adv16_non_unverifiable_fp_rate": 0.0882,
+  "critical_catches": [
+    "NAT31 (31/31) live Nature.com HTTP 200 & raw OOXML checked on R2: 20 CONFIRMED_PRIORITY_L1, 6 ALREADY_CORRECTED_OR_EOC, 5 QUALIFIED_L1_ALT_POSSIBLE, 0 RETRACT_CLAIM_FP, 0 NON_MAINLAND_LEAK.",
+    "NAT31_05 (10.1038/s41556-025-01829-0, Nat Cell Biol 2026) MISSED CORRECTION: Master CSV marked CLEAN/API_LOCKED_UNFLAGGED despite live Author Correction 10.1038/s41556-026-02017-4 (2026-06-16).",
+    "NAT31_15 / ADV10_A04 (10.1038/s41588-025-02253-8, Nat Genet 2025) ACTIVE EDITOR'S NOTE (2026-05-25) missed by master CSV (CLEAN) and unseparated by ADV-10.",
+    "NAT31_22 (10.1038/s41594-024-01387-3, Nat Struct Mol Biol 2024) master CSV left redteam_verdict=PRIORITY_INVESTIGATION despite Author Correction 10.1038/s41594-024-01410-7 (2024-10-25).",
+    "ADV16_03 (10.1172/jci.insight.186504, JCI Insight 2025, PMID 39846251) CONFIRMED NON_MAINLAND_LEAK (FP-10): all first/last/senior authors US-based (Boston Children's / Harvard BWH), zero Mainland China affiliation.",
+    "ADV16_15 (10.1371/journal.ppat.1013481, PLOS Pathog 2025, PMID 40911632) NEW FP-4 CATCH IN ADV-16: \"143 repeated 3-cell float blocks\" are actually tiny rounding ties ([5e-06, 5e-06, 6e-06]) and an arithmetic +0.06 step grid ([0.06, 0.12, 0.18]).",
+    "ADV16_08 (10.1172/jci198270, J Clin Invest 2026, PMID 42228402) VERIFIED REAL keyboard-mashed Figure 8I values (72.4567, 68.9012, 58.2345...); US-CN joint study (Na Li & Zhaolin Sun @ Dalian Medical Univ CN; Deyu Fang @ Northwestern USA).",
+    "NAT31_28 (10.1038/s41593-021-00971-w, Nat Neurosci 2022) legacy .xls MOESM13::Wang_SourceData_ED_Fig7 independently verified via xlrd: R113:121==R125:133 exact 320/320 floats.",
+    "NAT31_08 (10.1038/s41592-025-02962-2, Nat Methods 2026) Rule #2 catch: 139,501 workbook formulas across 10 MOESM files, but MOESM14/16/22 flagged anomalies are hardcoded (any_f=False)."
+  ]
+}

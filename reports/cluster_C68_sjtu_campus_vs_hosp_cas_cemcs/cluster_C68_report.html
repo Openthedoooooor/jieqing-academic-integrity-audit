@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C68 法证审计报告 — 上交大本部 vs 附属医院 &amp; 中科院分子细胞中心</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --green:#059669; --blue:#2563eb; }
+  body { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); margin:0; padding:28px; line-height:1.65; }
+  .container { max-width:1280px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:24px; }
+  header h1 { margin:0 0 8px 0; font-size:24px; }
+  header p { margin:4px 0; color:#cbd5e1; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .kpi .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .kpi .val { font-size:26px; font-weight:700; margin:4px 0; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-bottom:22px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  h2 { margin-top:0; font-size:18px; border-bottom:2px solid var(--border); padding-bottom:8px; color:#1e293b; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; color:#334155; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .badge-red { background:#fee2e2; color:#991b1b; }
+  .badge-amber { background:#fef3c7; color:#92400e; }
+  .badge-green { background:#d1fae5; color:#065f46; }
+  .badge-blue { background:#dbeafe; color:#1e40af; }
+  .badge-gray { background:#e2e8f0; color:#475569; }
+  .hit-card { border:1px solid var(--border); border-left:5px solid var(--red); border-radius:10px; padding:16px 18px; margin-bottom:14px; background:#fff; }
+  .card-l2 { border-left-color:var(--amber); background:#fffbeb; }
+  .hit-header { font-size:15px; margin-bottom:6px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .hit-meta { font-size:13px; color:var(--muted); margin:3px 0; }
+  .hit-class { font-weight:700; color:#991b1b; margin:8px 0 4px 0; font-size:14px; }
+  .card-l2 .hit-class { color:#92400e; }
+  .hit-proof { font-size:13.5px; background:#f8fafc; border:1px solid var(--border); padding:10px 12px; border-radius:8px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  .callout { background:#eff6ff; border-left:4px solid var(--blue); padding:12px 16px; border-radius:8px; font-size:14px; margin:12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Cluster C68 法证审计报告：上海交通大学“本部 vs 附属医院”配对基线 &amp; 中科院分子细胞中心 (CAS CEMCS)</h1>
+    <p>2024–2026 Nature Portfolio / EMBO 开放 Source Data Excel 全栈逐格核验 · 2018–2026 PubMed / Retraction Watch 宏观遥测</p>
+    <p>生成时间 (UTC)：2026-12-15T20:55:45.359714+00:00 &nbsp;|&nbsp; 零重叠断言：已扫描 90 个先验与并行集群（25,212 DOI / 24,891 PMID），<code>doi_overlap = 0, pmid_overlap = 0</code></p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">独立 PI 审计样本</div><div class="val">77 篇</div><div class="sub">385 工作簿 · 59 OA XML · 0 重叠</div></div>
+    <div class="kpi"><div class="label">上海交大本部 (C68-A1)</div><div class="val" style="color:var(--blue)">4.35% L1</div><div class="sub">1/23 L1 · 2/23 L2 · 20/23 (87.0%) CLEAN</div></div>
+    <div class="kpi"><div class="label">交大附属医院 (C68-A2)</div><div class="val" style="color:var(--red)">6.67% L1</div><div class="sub">瑞金 1/10 · 仁济 1/10 · 九院 0/10 (100% CLEAN)</div></div>
+    <div class="kpi"><div class="label">中科院分子细胞中心 (C68-B)</div><div class="val" style="color:var(--red)">12.50% L1</div><div class="sub">3/24 L1 · 21/24 (87.5%) CLEAN · 379× 冰山比</div></div>
+    <div class="kpi"><div class="label">总体洁净率 &amp; 零假阳性</div><div class="val" style="color:var(--green)">89.61%</div><div class="sub">69/77 CLEAN · 人工排除 34 篇自动假阳性</div></div>
+  </div>
+
+  <section>
+    <h2>一、三队列前瞻性开放 Excel 逐格核验总表（0% FP）</h2>
+    <table>
+      <thead><tr><th>队列 / 分层</th><th class="num">独立 PI 论文</th><th class="num">工作簿</th><th class="num">OA XML</th><th class="num">确证 L1 (率, 95% CI)</th><th class="num">确证 L2</th><th class="num">确证 CLEAN (洁净率)</th></tr></thead>
+      <tbody>
+    <tr>
+      <td><b>Pool C68-A1 — 上海交大本部</b> (生科/Bio-X/系统生物医学/生医工)</td>
+      <td class="num">23</td>
+      <td class="num">130</td>
+      <td class="num">18</td>
+      <td class="num"><span class="badge badge-red">1/23 (4.35%)</span> <small>[0.77%–20.99%]</small></td>
+      <td class="num">2/23</td>
+      <td class="num"><span class="badge badge-green">20/23 (86.96%)</span></td>
+    </tr>
+    <tr>
+      <td><b>Pool C68-A2 — 上海交大附属医院合计</b> (瑞金+仁济+九院)</td>
+      <td class="num">30</td>
+      <td class="num">101</td>
+      <td class="num">19</td>
+      <td class="num"><span class="badge badge-red">2/30 (6.67%)</span> <small>[1.85%–21.32%]</small></td>
+      <td class="num">0/30</td>
+      <td class="num"><span class="badge badge-green">28/30 (93.33%)</span></td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;├─ 瑞金医院 (C68-A2_Ruijin)</td>
+      <td class="num">10</td>
+      <td class="num">35</td>
+      <td class="num">5</td>
+      <td class="num"><span class="badge badge-red">1/10 (10.00%)</span> <small>[1.79%–40.42%]</small></td>
+      <td class="num">0/10</td>
+      <td class="num"><span class="badge badge-green">9/10 (90.00%)</span></td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;├─ 仁济医院 (C68-A2_Renji)</td>
+      <td class="num">10</td>
+      <td class="num">24</td>
+      <td class="num">8</td>
+      <td class="num"><span class="badge badge-red">1/10 (10.00%)</span> <small>[1.79%–40.42%]</small></td>
+      <td class="num">0/10</td>
+      <td class="num"><span class="badge badge-green">9/10 (90.00%)</span></td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;└─ 上海第九人民医院 (C68-A2_Ninth)</td>
+      <td class="num">10</td>
+      <td class="num">42</td>
+      <td class="num">6</td>
+      <td class="num"><span class="badge badge-green">0/10 (0.00%)</span> <small>[0.0%–27.75%]</small></td>
+      <td class="num">0/10</td>
+      <td class="num"><span class="badge badge-green">10/10 (100.00%)</span></td>
+    </tr>
+    <tr>
+      <td><b>Pool C68-B — 中科院分子细胞中心 (CAS CEMCS/SIBCB)</b></td>
+      <td class="num">24</td>
+      <td class="num">154</td>
+      <td class="num">15</td>
+      <td class="num"><span class="badge badge-red">3/24 (12.50%)</span> <small>[4.34%–31.0%]</small></td>
+      <td class="num">0/24</td>
+      <td class="num"><span class="badge badge-green">21/24 (87.50%)</span></td>
+    </tr>
+    <tr>
+      <td><b>Cluster C68 总计</b></td>
+      <td class="num">77</td>
+      <td class="num">385</td>
+      <td class="num">52</td>
+      <td class="num"><span class="badge badge-red">6/77 (7.79%)</span> <small>[3.62%–15.98%]</small></td>
+      <td class="num">2/77</td>
+      <td class="num"><span class="badge badge-green">69/77 (89.61%)</span></td>
+    </tr></tbody>
+    </table>
+    <div class="callout">
+      <b>核心洞见：</b>
+      (1) <b>交大“本部 vs 附属医院”</b>在 2018–2026 全期刊宏观层面上存在显著医院梯度（RW 撤稿 <b>2.30×</b>, p=0.049333；PubMed 勘误 <b>1.65×</b>, p=0.004284），但在 2024–2026 顶刊开放 Excel 层面差距温和（6.67% vs 4.35%, <b>1.53×</b>, p=1.000），且宏观撤稿率最高的<b>上海九院在顶刊队列达到 10/10 = 100% CLEAN</b>；
+      (2) <b>中科院分子细胞中心 (CEMCS)</b> 前瞻性 Excel L1 率达 <b>12.50% (3/24)</b>，高度收敛于中科院生命科学旗舰所基线（CEMPS 13.3% ≈ CEMCS 12.5% ≈ IOZ 12.0% &gt; IBP 7.3%），但历史 RW 撤稿率仅 0.033% (1/3,032)，呈现高达 <b>379× 的隐蔽冰山剪刀差</b>（勘误率高达 3.265%，为交大本部 4.06×）。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、2018–2026 PubMed / Retraction Watch 宏观遥测与精确双侧 Fisher 检验</h2>
+    <table>
+      <thead><tr><th>机构 / 院系分层</th><th class="num">原始论文</th><th class="num">PubMed 撤稿</th><th class="num">RW 2018–2026 撤稿</th><th class="num">RW 历史全库</th><th class="num">PubMed 勘误</th><th class="num">EoC</th></tr></thead>
+      <tbody>
+    <tr>
+      <td><b>上海交大本部</b> (非医院)</td>
+      <td class="num">4,102</td>
+      <td class="num">6 (0.146%)</td>
+      <td class="num">6 (0.146%)</td>
+      <td class="num">12</td>
+      <td class="num">33 (0.804%)</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td><b>交大三家附属医院合计</b></td>
+      <td class="num">28,304</td>
+      <td class="num">78 (0.276%)</td>
+      <td class="num">95 (0.336%)</td>
+      <td class="num">145</td>
+      <td class="num">375 (1.325%)</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;├─ 瑞金医院</td>
+      <td class="num">11,212</td>
+      <td class="num">22 (0.196%)</td>
+      <td class="num">35 (0.312%)</td>
+      <td class="num">62</td>
+      <td class="num">163 (1.454%)</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;├─ 仁济医院</td>
+      <td class="num">8,426</td>
+      <td class="num">22 (0.261%)</td>
+      <td class="num">24 (0.285%)</td>
+      <td class="num">37</td>
+      <td class="num">116 (1.377%)</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;└─ 上海九院</td>
+      <td class="num">9,956</td>
+      <td class="num">35 (0.352%)</td>
+      <td class="num">38 (0.382%)</td>
+      <td class="num">50</td>
+      <td class="num">118 (1.185%)</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <td><b>中科院分子细胞中心 (CEMCS)</b></td>
+      <td class="num">3,032</td>
+      <td class="num">3 (0.099%)</td>
+      <td class="num">1 (0.033%)</td>
+      <td class="num">1</td>
+      <td class="num">99 (3.265%)</td>
+      <td class="num">0</td>
+    </tr></tbody>
+    </table>
+    <h3 style="margin-top:18px;font-size:15px;">精确双侧 Fisher 检验矩阵</h3>
+    <table>
+      <thead><tr><th>统计对比项</th><th class="num">组 A</th><th class="num">组 B</th><th class="num">相对风险 RR</th><th class="num">OR</th><th class="num">双侧 Fisher p</th><th>显著性</th></tr></thead>
+      <tbody>
+    <tr>
+      <td>SJTU Hospitals (C68-A2) vs SJTU Main Campus (C68-A1) — Prospective Excel L1</td>
+      <td class="num">2/30 (6.667%)</td>
+      <td class="num">1/23 (4.348%)</td>
+      <td class="num"><b>1.533×</b></td>
+      <td class="num">1.571</td>
+      <td class="num"><b>1.0</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Hospitals (C68-A2) vs SJTU Main Campus (C68-A1) — Prospective Excel L1+L2</td>
+      <td class="num">2/30 (6.667%)</td>
+      <td class="num">3/23 (13.043%)</td>
+      <td class="num"><b>0.511×</b></td>
+      <td class="num">0.476</td>
+      <td class="num"><b>0.642058</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Ruijin+Renji vs SJTU Ninth — Prospective Excel L1</td>
+      <td class="num">2/20 (10.000%)</td>
+      <td class="num">0/10 (0.000%)</td>
+      <td class="num"><b>inf×</b></td>
+      <td class="num">inf</td>
+      <td class="num"><b>0.54023</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>CAS CEMCS (C68-B) vs SJTU Main Campus (C68-A1) — Prospective Excel L1</td>
+      <td class="num">3/24 (12.500%)</td>
+      <td class="num">1/23 (4.348%)</td>
+      <td class="num"><b>2.875×</b></td>
+      <td class="num">3.143</td>
+      <td class="num"><b>0.608511</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>CAS CEMCS (C68-B) vs SJTU Hospitals (C68-A2) — Prospective Excel L1</td>
+      <td class="num">3/24 (12.500%)</td>
+      <td class="num">2/30 (6.667%)</td>
+      <td class="num"><b>1.875×</b></td>
+      <td class="num">2.0</td>
+      <td class="num"><b>0.645674</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>CAS CEMCS (C68-B) vs SJTU Combined (A1+A2) — Prospective Excel L1</td>
+      <td class="num">3/24 (12.500%)</td>
+      <td class="num">3/53 (5.660%)</td>
+      <td class="num"><b>2.208×</b></td>
+      <td class="num">2.381</td>
+      <td class="num"><b>0.368637</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Hospitals All3 vs SJTU Main Campus — PubMed 2018-2026 Retractions</td>
+      <td class="num">78/28304 (0.276%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>1.884×</b></td>
+      <td class="num">1.886</td>
+      <td class="num"><b>0.14087</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Hospitals All3 vs SJTU Main Campus — Retraction Watch 2018-2026 Retractions</td>
+      <td class="num">95/28304 (0.336%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>2.295×</b></td>
+      <td class="num">2.299</td>
+      <td class="num"><b>0.049333</b></td>
+      <td><span class="badge badge-red">显著 (p&lt;0.05)</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Hospitals All3 vs SJTU Main Campus — PubMed 2018-2026 Errata</td>
+      <td class="num">375/28304 (1.325%)</td>
+      <td class="num">33/4102 (0.804%)</td>
+      <td class="num"><b>1.647×</b></td>
+      <td class="num">1.656</td>
+      <td class="num"><b>0.004284</b></td>
+      <td><span class="badge badge-red">显著 (p&lt;0.05)</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Ninth vs SJTU Main Campus — PubMed 2018-2026 Retractions</td>
+      <td class="num">35/9956 (0.352%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>2.403×</b></td>
+      <td class="num">2.408</td>
+      <td class="num"><b>0.039461</b></td>
+      <td><span class="badge badge-red">显著 (p&lt;0.05)</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Ninth vs SJTU Main Campus — Retraction Watch 2018-2026 Retractions</td>
+      <td class="num">38/9956 (0.382%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>2.609×</b></td>
+      <td class="num">2.616</td>
+      <td class="num"><b>0.020311</b></td>
+      <td><span class="badge badge-red">显著 (p&lt;0.05)</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Renji vs SJTU Main Campus — Retraction Watch 2018-2026 Retractions</td>
+      <td class="num">24/8426 (0.285%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>1.947×</b></td>
+      <td class="num">1.95</td>
+      <td class="num"><b>0.172913</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>SJTU Ruijin vs SJTU Main Campus — Retraction Watch 2018-2026 Retractions</td>
+      <td class="num">35/11212 (0.312%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>2.134×</b></td>
+      <td class="num">2.138</td>
+      <td class="num"><b>0.109816</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr>
+    <tr>
+      <td>CAS CEMCS vs SJTU Main Campus — PubMed 2018-2026 Errata</td>
+      <td class="num">99/3032 (3.265%)</td>
+      <td class="num">33/4102 (0.804%)</td>
+      <td class="num"><b>4.059×</b></td>
+      <td class="num">4.162</td>
+      <td class="num"><b>0.0</b></td>
+      <td><span class="badge badge-red">显著 (p&lt;0.05)</span></td>
+    </tr>
+    <tr>
+      <td>CAS CEMCS vs SJTU Main Campus — Retraction Watch 2018-2026 Retractions</td>
+      <td class="num">1/3032 (0.033%)</td>
+      <td class="num">6/4102 (0.146%)</td>
+      <td class="num"><b>0.225×</b></td>
+      <td class="num">0.225</td>
+      <td class="num"><b>0.250561</b></td>
+      <td><span class="badge badge-gray">不显著</span></td>
+    </tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、逐格原始 XML 确证命中档案（6 篇 L1 + 2 篇 L2）</h2>
+    
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-red">C68-A1-L1-01 · L1 确凿数据造假/篡改</span>
+        <span class="badge badge-blue">C68-A1_SJTU_Campus</span>
+        <strong>Linyong Zhu (朱麟勇)</strong> — <em>Nature Methods</em> (2026)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>上海交通大学本部（生物医学工程学院 / 生命科学技术相关平台） &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41592-026-03061-6" target="_blank">10.1038/s41592-026-03061-6</a> &nbsp;|&nbsp;
+        <b>PMID：</b>42014878 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>NirFAP680: a highly bright and stable large Stokes shift near-infrared fluorogen-activating protein.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>41592_2026_3061_MOESM6_ESM.xlsx (Fig. 2d/2f/2g/2h); 41592_2026_3061_MOESM13/14_ESM.xlsx (ED Fig. 4b/5d)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=Administrator; lastModifiedBy=zhengda chen; created=2023-07-12; modified=2025-11-27/12-03</code></div>
+      <div class="hit-class">异常定性：2,986/2,986 (100.0%) 精确中点伪造第三生物学重复 + 尾段连续浮点整块克隆 (16行/10行) + 公式剥离 (&lt;f&gt;=0)</div>
+      <div class="hit-proof">1) Figure 2g (Ex 561 nm, &lt;f&gt;=0): NirFAP680 Biological replicate #1 在 594/594 (100.0%) 个非平局时间点上精确等于 (Rep#2+Rep#3)/2 (如 R5: (1.001542+0.999041)/2=1.0002915-&gt;1.000292; R165: (0.966615+0.958947)/2=0.962781); mKelly1 Biological replicate #3 在 599/599 (100.0%) 个时间点精确等于 (Rep#1+Rep#2)/2; 2) Figure 2h (Ex 640 nm, &lt;f&gt;=0): NirFAP680 (596/596)、miRFP682 (598/598)、HaloTag-SiR (599/599) 的 Rep#3 全部 100.0% 精确等于 (Rep#1+Rep#2)/2 — 五条光漂白曲线合计 2,986/2,986 个时间点将两组实测平均值硬编码冒充为第3个独立生物学重复; 3) Figure 2f (mCardinal, C5, 6位小数): 末尾 R863:878 (No.861-876) 与 R879:894 (No.877-892) 连续 16/16 个单细胞荧光值逐位克隆, 人为将样本量由 n=876 扩增至 892; 4) Figure 2g (frFAST Rep#1, C6): R167:176 与 R177:186 连续 10/10 个 6 位小数时间点相邻克隆 (同期 Rep#2/#3 均独立波动); 5) Figure 2d: HaloTag-SiR R7/R19/R21 及 NirFAP680 R7 存在 4 组 8 位小数精确中点 (如 R19: 81.484376, 73.176165, 64.867954, 步长 -8.308211); 6) 附带 L2 证据: Extended Fig. 5d (MOESM14) R43:138 残留 96 行来自 Extended Fig. 4b (MOESM13) 的 STED 位置与计数数据未清除。</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <span class="badge badge-amber">C68-A1-L2-01 · L2 源数据汇编错贴</span>
+        <span class="badge badge-blue">C68-A1_SJTU_Campus</span>
+        <strong>Shiyi Zhang (张诗宜)</strong> — <em>Nature Communications</em> (2026)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>上海交通大学本部（生物医学工程学院） &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41467-026-71739-8" target="_blank">10.1038/s41467-026-71739-8</a> &nbsp;|&nbsp;
+        <b>PMID：</b>41974707 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>JAK inhibitors alleviate EGFR-inhibitor-induced diarrhea by protecting intestinal stem cells from adaptive-immune-exacerbated injury.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>41467_2026_71739_MOESM4_ESM.xlsx (Figure S6D)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=yuan C; lastModifiedBy=yuan C; modified=2026-03-24</code></div>
+      <div class="hit-class">异常定性：Source Data 汇编跨基因整块复制粘贴错误 (L2, 未进入下游 Mean 绘图区)</div>
+      <div class="hit-proof">Figure S6D (&lt;f&gt;=0) 中趋化因子受体 CXCR4 的 Repeat1 (R31:33, C4:C9, 3×6=18格: 1.315, 1.168, 1.071, 0.682, 1.566, 0.927 等) 与另一基因 CCR7 的 Repeat1 (R45:47, C4:C9, 18格) 18/18 逐格完全一致; 核验显示 CCR7 的 Repeat2 (R49:51) 与下游 CCR7-Mean (R54:56, 均值来自 Repeat2 各列组) 均为独立真实数据且未引用 R45:47, 故严格定性为 L2 源数据整理误粘贴, 排除 L1。</div>
+    </div>
+    <div class="hit-card card-l2">
+      <div class="hit-header">
+        <span class="badge badge-amber">C68-A1-L2-02 · L2 源数据汇编错贴</span>
+        <span class="badge badge-blue">C68-A1_SJTU_Campus</span>
+        <strong>Pan Tan (谈攀)</strong> — <em>Nature Communications</em> (2025)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>上海交通大学本部（生命科学技术学院 / 自然科学研究院） &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41467-025-61599-z" target="_blank">10.1038/s41467-025-61599-z</a> &nbsp;|&nbsp;
+        <b>PMID：</b>40610472 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=684</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>Harnessing protein language model for structure-based discovery of highly efficient and robust PET hydrolases.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>41467_2025_61599_MOESM7_ESM.xlsx (Figure 2c vs Supplementary Figure 9)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=user; lastModifiedBy=Irene Serrano Valdivia; modified=2025-06-23</code></div>
+      <div class="hit-class">异常定性：Source Data 跨温度条件误粘贴导致封闭反应体系产物浓度异常暴跌 78% (L2)</div>
+      <div class="hit-proof">正文声明 Supplementary Fig. 9 中 IsPETase 在 30 °C 下于 24 h 后达到平台期 (&#x27;plateaued after 24 h at 30 °C&#x27;): 源数据 24 h 均值 70.20 μM、48 h 均值 69.52 μM, 但 72 h (R10) 却骤降至 15.38 μM (3个重复: 15.2626842, 15.7453422, 15.1217802), 经核验该3个7位小数数值与 Figure 2c R49 (IsPETase 在 55 °C 高温失活条件下的数据) 100% 逐位一致; 封闭反应体系累积产物 TPA+MHET 不可能在 48-72 h 消失 78%, 实为汇编 Source Data 时将 55 °C 行误粘贴至 30 °C/72 h 行 (L2 汇编错贴, 保留活公式 =AVERAGE/=STDEV.S)。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-red">C68-A2-L1-01 · L1 确凿数据造假/篡改</span>
+        <span class="badge badge-blue">C68-A2_Ruijin</span>
+        <strong>Jieming Qu (瞿介明)</strong> — <em>Nature Communications</em> (2026)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>上海交通大学医学院附属瑞金医院（呼吸与危重症医学科） &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41467-026-69539-1" target="_blank">10.1038/s41467-026-69539-1</a> &nbsp;|&nbsp;
+        <b>PMID：</b>41663414 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>Phosphoglycerate dehydrogenase-mediated serine reprogramming aggravates macrophage hyperinflammation in murine Pseudomonas aeruginosa pneumonia.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>Source_data-figure1-7XS1-7.xlsx (Fig 3, Fig 5, Fig 6, Fig S4)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=rong chen; lastModifiedBy=陈蓉; created=2025-11-09; modified=2026-01-03</code></div>
+      <div class="hit-class">异常定性：四重独立 L1 铁证: 单格精确 +500 手工篡改跨实验复用 + 4/4 三重复精确中点合成 + 跨基因 6/6 与 12/12 逐格克隆 (&lt;f&gt;=0)</div>
+      <div class="hit-proof">单本源数据工作簿 (&lt;f&gt;=0) 存在 4 处相互独立的确凿异常: 1) 跨实验复用+单格精确篡改: Fig 5 R149 (iAM细胞 DMSO 抑制剂对照组) L-/D-serine 6格 [2550.762, 2545.653, 2775.328, 247.3375, 248.7307, 247.8019] 与 Fig S4 R18 (iAM细胞 PAO1 感染 2h 时间点) [2550.762, 2545.653, 2275.328, 247.3375, 248.7307, 247.8019] 中 5/6 格 7 位有效数字逐位相同, 仅第3格手工修改单个百位数字 (2275.328 -&gt; 2775.328, 差值精确为 +500.000000); 2) 连续 4/4 组三重复精确中点伪造: Fig S4 R19 (4h) 与 R20 (6h) 的 L-serine 及 D-serine 全部 4 组三重复均满足 Rep#3 = (Rep#1+Rep#2)/2 (4h L-ser: (2378.502+2289.337)/2=2333.9195-&gt;2333.92; 4h D-ser: (248.2663+248.4211)/2=248.3437000; 6h L-ser: (2283.377+2126.178)/2=2204.7775-&gt;2204.778; 6h D-ser: (247.4149+249.8143)/2=248.6146000); 3) 跨基因克隆 #1: Fig 6b 中 Stat1 (R8) 与 Nfkb1 (R9) 两个不同转录因子基因的 6/6 个 9 位小数 qPCR 值 (两组×3重复) 逐位完全相同 [1.106970501, 0.880935898, 1.025462172, 0.651665453, 0.452978269, 0.734214709]; 4) 跨基因克隆 #2: Fig 3c 中 Phgdh (R21:22) 与 il-1β (R29:30) 全部 4 组×3重复共 12/12 个 6 位有效数字 qPCR 值完全相同 (包括 PAO1 感染后荒谬的 3,126 倍上调克隆至 Phgdh)。(已排除 Fig 7j PAO1 == Fig 7k nc 共享对照组以严守 0% FP。)</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-red">C68-A2-L1-02 · L1 确凿数据造假/篡改</span>
+        <span class="badge badge-blue">C68-A2_Renji</span>
+        <strong>Xiyuan Lu (陆熙园)</strong> — <em>Nature Communications</em> (2026)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>上海交通大学医学院附属仁济医院（心内科） &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41467-026-73991-4" target="_blank">10.1038/s41467-026-73991-4</a> &nbsp;|&nbsp;
+        <b>PMID：</b>42310006 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>Mitochondrial protein OPA3 sustains cardiac function by regulating calcium handling in male mice.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>Source_Data.xlsx (Fig. 8, Fig. 4, Supplementary Fig. 12)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=WYF; lastModifiedBy=Taiwei Chen; created=2024-12-01; modified=2026-03-19</code></div>
+      <div class="hit-class">异常定性：违背 Teichholz 心超物理定律的整组 EF (%) 克隆 (8/8只鼠) + 跨组整鼠3指标拷贝 + 跨队列 30/30 单细胞钙瞬变克隆 (&lt;f&gt;=0)</div>
+      <div class="hit-proof">1) Teichholz 物理不变量铁证 (Fig. 8b, &lt;f&gt;=0): 全文 5 个心超工作表 (Fig.2 / Fig.8 / SFig.6 / SFig.7 / SFig.8) 其余 152/152 只小鼠的报告射血分数 EF (%) 均与 Teichholz 方程 EF=(Vd-Vs)/Vd×100 (V=7D³/(2.4+D)) 吻合在 ±0.22% 以内 (0/152 违例); 唯独 Fig. 8b 的 AAV-Opa3-Mut-TAC 组 (R27:34, n=8) 8/8 只小鼠的 EF (%) [62.70593, 67.54425, 59.00967, 56.44127, 74.82494, 69.89296, 63.06679, 54.60561] 被整列原封不动克隆自 AAV-Opa3-TAC 组 (R19:26), 与同排小鼠自身的 LVID,d / LVID,s / FS (%) (均值仅 21.4%, 重度心衰) 所决定的真实 Teichholz EF (36.8%-54.4%) 严重背离 (+10.18% 至 +33.06%); 2) 跨组整鼠拷贝: Fig. 8b R33 (AAV-Opa3-Mut-TAC 第7只鼠) 的 FS (25.23781%)、LVID,d (4.426637 mm)、LVID,s (3.30945 mm) 三项实测心超指标全部逐位克隆自 R18 (AAV-Vector-TAC 第8只鼠); 3) 跨独立实验队列 30/30 克隆: Fig. 4g (基因敲除对照 Opa3fl/fl, 6只鼠 30个心肌细胞, R3:32) 与 Supplementary Fig. 12g (腺病毒 shRNA 对照 Ad-Scramble, 6只鼠 30个心肌细胞, R3:32) 的 F340/F380 钙瞬变比值 30/30 (100.0%) 逐位完全相同 (0.775, 1.164, 1.088, 1.032, ...), 而同行配对的 Rate constant (s-1) 列则完全不同 (3.66/4.89/3.61 vs 4.05/4.03/3.96)。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-red">C68-B-L1-01 · L1 确凿数据造假/篡改</span>
+        <span class="badge badge-blue">C68-B_CAS_CEMCS</span>
+        <strong>JianFeng Chen (陈剑峰)</strong> — <em>Nature Communications</em> (2024)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>中国科学院分子细胞科学卓越创新中心 (CAS CEMCS / SIBCB) &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41467-024-50464-0" target="_blank">10.1038/s41467-024-50464-0</a> &nbsp;|&nbsp;
+        <b>PMID：</b>39033133 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>Ca2+ transients on the T cell surface trigger rapid integrin activation in a timescale of seconds.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>41467_2024_50464_MOESM8_ESM.xlsx (Fig. 1, 3, 4, 5, 6, Supplementary Fig. 5, 6)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=Li Yue; lastModifiedBy=Wang Mocha; created=2023-02-08; modified=2024-06-17</code></div>
+      <div class="hit-class">异常定性：跨越 7 张主图与附图、13 个数据列的系统性时间序列片段拼接克隆 (&gt;150 个 5 位小数时间点, 均无公式 &lt;f&gt;=0)</div>
+      <div class="hit-proof">单本源数据工作簿中跨越 7 个独立图版出现大规模 5 位小数时间序列片段重复拼接 (全部克隆区 &lt;f&gt;=0): 1) Fig. 6d (C8, Rhod Red indicator 均值): R4:32 (t=-29.8..54.2s) 连续 29/29 个 5 位小数时间点逐位克隆至尾段 R56:84 (t=126.2..210.2s), 而配对 SEM 列 (C9) 完全不同; 2) Supplementary Fig. 5 (C6, CCL25+SKF-96365 Fluo-4 均值): R97:114 与 R115:132 连续 18/18 点紧邻拼接克隆 (1.0621, 1.04151, 1.04298, ...), 同表 C5/C7 SEM 另存在 8 点与 12 点克隆; 3) Supplementary Fig. 6 (C27, CCL25+SKF-96365 SEM): R31:56 与 R57:82 连续 26/26 点紧邻克隆 (外加 R7:20==R21:34 共 14 点), 导致全列 81 个时间点仅含 17 个唯一值; 4) Fig. 4a (C2 均值与 C3 SEM, Ionomycin Fluo-4): R77:86 与 R87:96 均值与 SEM 双列同时紧邻克隆 10×2=20 格 (同期对照组 C4:C5 独立波动); 5) 另见 Fig. 1 C2 (10点 R119:128==R135:144) 与 C3 SEM (8点 R101:108==R135:142)、Fig. 3 C29 BAPTA SEM (10点 R119:128==R153:162)、Fig. 5 C29 (5点 R132:136==R157:161)。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-red">C68-B-L1-02 · L1 确凿数据造假/篡改</span>
+        <span class="badge badge-blue">C68-B_CAS_CEMCS</span>
+        <strong>Ya-Rui Du (杜雅蕊)</strong> — <em>Nature Chemical Biology</em> (2026)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>中国科学院分子细胞科学卓越创新中心 (CAS CEMCS / SIBCB) &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41589-025-02100-1" target="_blank">10.1038/s41589-025-02100-1</a> &nbsp;|&nbsp;
+        <b>PMID：</b>41571914 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>Targeting thymine DNA glycosylase induces synthetic lethality in p53-deficient cancers.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>41589_2025_2100_MOESM6_ESM.xlsx (Fig. 3k); 41589_2025_2100_MOESM14_ESM.xlsx (Ext. Fig. 6i)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=Jiaxin Zhou; lastModifiedBy=Jiaxin Zhou; modified=2025-10-23 / 2025-10-27</code></div>
+      <div class="hit-class">异常定性：跨剂量/分组的等比代数缩放伪造第3重复 (×1.092207, ×1.006394, ×0.970228) + 精确 -0.100000 偏移 (&lt;f&gt;=0)</div>
+      <div class="hit-proof">两本独立源数据工作簿 (&lt;f&gt;=0) 均呈现将第2个生物学重复通过常数缩放或固定平移合成第3个重复的代数铁证: 1) Fig. 3k (MOESM6, relative dsRNA intensity, 5组: DMSO / Tdg KO / 0.625 / 1.25 / 2.5 μM): 第3重复 (R5: [1, 1.439931, 1.215822, 1.323446, 1.470402]) 在全部 5/5 组上均精确等于第2重复 (R4: [0.915578, 1.318368, 1.11318, 1.211717, 1.346268]) × (1/0.915578 = 1.092207), 6位有效数字零残差; 2) Ext. Fig. 6i (MOESM14, A549 与 H1299 5浓度梯度): A549 中 Rep#3 (C4) 在全部 4/4 个给药浓度 (0.1235–3.3333 μM) 精确等于 Rep#2 (C3) × (1/0.993647 = 1.0063936) (如 0.936634-&gt;0.942622, 1.02759-&gt;1.03416, 1.071509-&gt;1.07836, 0.933355-&gt;0.939323), DMSO 格直接取倒数 1/0.993647=1.006394; H1299 中 Rep#3 (C7) 在 0.1235/0.3704/1.1111 μM 三浓度精确等于 Rep#2 (C6) × 0.970228 (0.937807-&gt;0.909887, 1.072973-&gt;1.041028, 1.36832-&gt;1.327582), DMSO 格为倒数 1/0.970228=1.030686, 而在最高剂量 3.3333 μM (R6) 处 C7=2.066736 精确等于 C6=2.166736 减去 0.100000 (6位小数零残差)。</div>
+    </div>
+    <div class="hit-card card-l1">
+      <div class="hit-header">
+        <span class="badge badge-red">C68-B-L1-03 · L1 确凿数据造假/篡改</span>
+        <span class="badge badge-blue">C68-B_CAS_CEMCS</span>
+        <strong>Yong Chen (陈勇)</strong> — <em>Nature Communications</em> (2024)
+      </div>
+      <div class="hit-meta">
+        <b>单位：</b>中国科学院分子细胞科学卓越创新中心 (CAS CEMCS / SIBCB) &nbsp;|&nbsp;
+        <b>DOI：</b><a href="https://doi.org/10.1038/s41467-024-48418-7" target="_blank">10.1038/s41467-024-48418-7</a> &nbsp;|&nbsp;
+        <b>PMID：</b>38773107 &nbsp;|&nbsp;
+        <b>公式标签：</b><code>&lt;f&gt;=0</code>
+      </div>
+      <div class="hit-meta"><b>标题：</b>The SUN-family protein Sad1 mediates heterochromatin spatial organization through interaction with histone H2A-H2B.</div>
+      <div class="hit-meta"><b>涉事文件：</b><code>41467_2024_48418_MOESM6_ESM.xlsx (FigureS10)</code> &nbsp;|&nbsp; <b>core.xml：</b><code>creator=Fei Li; lastModifiedBy=Yong Chen; created=2024-03-11; modified=2024-03-20</code></div>
+      <div class="hit-class">异常定性：相分离液滴面积未排序原始序列整块复制以扩增样本量 n (250mM 14行 + 600mM 19行 = 33个液滴重复, &lt;f&gt;=0)</div>
+      <div class="hit-proof">FigureS10 (Fig. S10c Quantitation of condensate Area(µm2), 标称 250mM NaCl n=143、600mM NaCl n=133, 均为未排序原始图像分割序列, &lt;f&gt;=0): 1) 250mM NaCl (C4): R7:20 连续 14/14 个 3 位小数液滴面积 [0.501, 1.157, 7.001, 1.312, 3.375, 0.636, 0.193, 0.598, 0.521, 0.984, 2.681, 0.675, 0.231, 3.491] 在同列 R34:47 处原序完整克隆; 2) 600mM NaCl (C6): R7:25 连续 19/19 个 3 位小数液滴面积 [0.54, 0.27, 0.463, 0.039, 0.154, 0.656, 0.077, 0.193, 0.193, 0.039, 0.135, 0.579, 0.212, 0.174, 0.289, 0.328, 0.714, 0.598, 0.463] 在同列 R38:56 处原序完整克隆, 合计 33 个相分离液滴观测值人为重复计入统计学样本量。(同工作簿 Fig. S8 的 act1 属共享内参、Fig. 6 及 150mM NaCl 排序像素平局均已核验排除。)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、零假阳性审计透明度：已人工复核排除的 34 篇自动预警 CLEAN 论文</h2>
+    <table>
+      <thead><tr><th>队列</th><th>DOI</th><th>通讯 PI</th><th>人工逐格复核排除理由</th></tr></thead>
+      <tbody><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-023-44564-6</code></td><td>Zhi-Gang Qian</td><td>流变学频率扫描固定横轴 Frequency (rad/s) 与含公式表</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-024-48513-9</code></td><td>Fei Tao</td><td>分子动力学 1001 帧离散接触比例 (k/86 量化步长) 与平缓基线尾段</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-024-55478-2</code></td><td>Zhichao Ma</td><td>Fig.4c 四条分支实验共享同一 US off 超声关闭基线对照, US on 数据各自独立</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-025-56054-y</code></td><td>Xiaohua Qian</td><td>91 例患者测试集离散准确率步长 1/91=0.010989, Lasso/ENet/SGLasso 同特征集自然平局</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-025-57732-7</code></td><td>Jianting Zheng</td><td>Fig.S5c(14d) 与 Fig.S17b(WT) 为同一野生型酶对照曲线复用; Fig.1b/S18 为 3 位小数 OD600 酶标仪量化</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-025-67278-3</code></td><td>Xudong Qu</td><td>NMR 谱中甲基等效质子 H30/H31/H32 化学位移天然一致</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-026-71037-3</code></td><td>Ning-Yi Zhou</td><td>mM 乘以分子量 146.14 换算为 ng/mL 浓度单位</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-026-71558-x</code></td><td>Zhangsheng Yu</td><td>双模型集成权重 TITAN+PRISM=1.000 (slope=-1, intercept=1) 降序 3 位小数平局</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41467-026-78763-8</code></td><td>Lei Li</td><td>ITC 等温滴定量热仪标准注射浓度协议横轴 (Xt/Mt/XMT), 实测热焓 ΔQ/ΔH 独立</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41564-026-02543-9</code></td><td>Huahua Jian</td><td>1,901 条宏基因组噬菌体表中 7 条生境标签重归类至 Others 行元数据冗余</td></tr><tr><td><code>C68-A1</code></td><td><code>10.1038/s41587-026-03160-x</code></td><td>Yaojun Tong</td><td>Fig.2b 相对表达量 X 与 Fig.2c 敲低效率 100-X 数学互补, 故标准差 SD(100-X)=SD(X)</td></tr><tr><td><code>C68-A2_Ninth</code></td><td><code>10.1038/s41467-025-62295-8</code></td><td>Qing Zhong</td><td>Supp Data 2 为 Fig.2c 完整总表, DepMap 22Q2 公共队列 OFD1 表达量多图共享</td></tr><tr><td><code>C68-A2_Ninth</code></td><td><code>10.1038/s41467-025-64577-7</code></td><td>Qian Bian</td><td>ChIP-seq 峰计数零膨胀矩阵</td></tr><tr><td><code>C68-A2_Ninth</code></td><td><code>10.1038/s41467-025-67246-x</code></td><td>Xiangtian Zhou</td><td>Fig.3b/3g 总队列与 Fig.3d/3i 分亚区/时间点层级拆分展示</td></tr><tr><td><code>C68-A2_Ninth</code></td><td><code>10.1038/s41467-026-71007-9</code></td><td>Ming Lei</td><td>Proteome Discoverer 质谱导出表 #Peptides / #Unique Peptides / Sequest HT 冗余列</td></tr><tr><td><code>C68-A2_Ninth</code></td><td><code>10.1038/s41467-026-73058-4</code></td><td>Jiahui Du</td><td>MOESM16 含 3,464 个完整活公式 (=E26-C26 / =AVERAGE / =POWER(0.5,H26)) 链接原始 Ct 与汇总表</td></tr><tr><td><code>C68-A2_Renji</code></td><td><code>10.1038/s41467-025-65488-3</code></td><td>Pengfei Lan</td><td>ELISA 空白背景单孔 OD=0.0749 偶发重合导致四参数标准曲线下游单列数值一致</td></tr><tr><td><code>C68-A2_Renji</code></td><td><code>10.1038/s41467-026-72843-5</code></td><td>Jinyao Liu</td><td>Fig.2H/I/J 共享同一批 25 只鼠血浆 LPS 纵轴分别关联血浆/结肠/回肠 zonulin (Fig.9 同理)</td></tr><tr><td><code>C68-A2_Renji</code></td><td><code>10.1038/s41467-026-77615-9</code></td><td>Jin Zhang</td><td>肿瘤负荷基线百分比变化活公式 (x/x0-1)×100 (intercept=-100.0)</td></tr><tr><td><code>C68-A2_Renji</code></td><td><code>10.1038/s41564-025-02120-6</code></td><td>Min Li</td><td>同一 80 例队列鼻腔激素数据用于 Fig.3d/e 分组比较与 Fig.3f/g PHQ-9 相关性分析</td></tr><tr><td><code>C68-A2_Ruijin</code></td><td><code>10.1038/s41467-025-66873-8</code></td><td>Weifeng Shi</td><td>蜱虫样本池计数表 Fed / Unfed / Sum / Sequenced 公式汇总</td></tr><tr><td><code>C68-A2_Ruijin</code></td><td><code>10.1038/s41467-026-68318-2</code></td><td>Min Lu</td><td>Fig.2O 与 SFig.2A 合法复用同一 HACHO 红外光谱; SFig.11A 为 XPS 分峰拟合共享本底</td></tr><tr><td><code>C68-A2_Ruijin</code></td><td><code>10.1038/s41467-026-73967-4</code></td><td>Valerie Voon</td><td>151×151 脑电时频平滑网格矩阵</td></tr><tr><td><code>C68-A2_Ruijin</code></td><td><code>10.1038/s41467-026-77544-7</code></td><td>Dalong Ni</td><td>Fig.2d MB+TA+dCPO 组即为 Fig.2f 时间梯度 0 min 初始基线光谱</td></tr><tr><td><code>C68-A2_Ruijin</code></td><td><code>10.1038/s41467-026-78465-1</code></td><td>Jiqiu Wang</td><td>770 例样本同一 STAR-PAP 表达列分别与3个靶基因做相关性散点图</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s41467-024-53830-0</code></td><td>Daming Gao</td><td>xCell 免疫浸润评分零值列导致比值=0.0</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s41467-026-70296-4</code></td><td>Ligang Wu</td><td>卵母细胞两两差异表共享 PF 阶段 mean_RPM, 9 样本均值产生 k/9 小数尾数</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s41467-026-71750-z</code></td><td>Xiao-Long Zhou</td><td>直方图频数百分比 (n=169 vs 去除1个异常值后 n=168, 恒定比值 169/168=1.005952)</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s41588-024-01979-1</code></td><td>Dong Gao</td><td>互补细胞亚群比例相加=100% (Ck8++Ck5+=100%), 单孔 Cq=Cq Mean, Seurat 差异表</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s41589-026-02336-5</code></td><td>Shuo Han</td><td>E7a 为人类线粒体 MT-ATP8/MT-ATP6 物理重叠 46 bp 区; E7e 为同一基因可变剪接转录本外显子重叠</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s43018-024-00820-2</code></td><td>Jun Qin</td><td>KSEA 激酶富集分析中 PDK1/PDK2 共享完全相同的3个 PDHA1 磷酸化底物位点</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s43018-026-01169-4</code></td><td>Yun Zhao</td><td>ED_Fig.6d 为 LDH 细胞毒性酶标仪步长 100/551=0.181488; ED_Fig.6c 为 1 位小数流式百分比均值归一化</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s44318-024-00185-3</code></td><td>Yidong Shen</td><td>Numerical_data_summary_in_Fig.2/5.xlsx 为单独 qPCR 分文件的官方汇总总表</td></tr><tr><td><code>C68-B</code></td><td><code>10.1038/s44319-026-00699-3</code></td><td>Lei Zhang</td><td>荧光素酶相对活性 Relative activity = 原始读数 / VEC对照组均值</td></tr></tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

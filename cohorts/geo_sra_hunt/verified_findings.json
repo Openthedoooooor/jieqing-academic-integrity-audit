@@ -1,0 +1,1755 @@
+{
+  "summary": {
+    "audit_date": "2026-12-15",
+    "server_nodes": "R2 (10T3/paper_audit/cohort_geo_hunt) | R1 NGSCheckMate escalation: not triggered (0 FASTQ containment > 0.50)",
+    "cohort_scope": "NSFC Life Sciences Jieqing (31525*-32525*) & Medicine Jieqing (81925*-82525*)",
+    "strict_jieqing_papers_screened": 3159,
+    "papers_with_omics_accessions": 341,
+    "unique_accessions_discovered": 989,
+    "unique_accessions_by_type": {
+      "GSE": 469,
+      "PRJNA": 469,
+      "CRA": 21,
+      "SRP": 6,
+      "PRJCA": 20,
+      "PRJEB": 4
+    },
+    "live_geo_soft_audited": 240,
+    "live_unlinked_bioproject_srp_audited": 113,
+    "total_live_repository_audits": 353,
+    "matrices_downloaded_and_audited": 60,
+    "unique_gses_with_audited_matrices": 60,
+    "xlsx_matrices_audited": 8,
+    "xlsx_rng_or_offset_formulas_found": 0,
+    "matrix_exact_or_jitter_clones_confirmed": 0,
+    "human_sex_annotated_matrices_found": 0,
+    "matrix_scale_breakdown": {
+      "RAW_INTEGER_COUNTS": 24,
+      "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS": 33,
+      "LOG_NORMALIZED": 1,
+      "LOG_OR_ZSCORE": 2
+    },
+    "matrix_top_organisms": {
+      "Mus musculus": 33,
+      "Homo sapiens": 16,
+      "Arabidopsis thaliana": 2,
+      "Toxoplasma gondii": 2,
+      "10090": 2,
+      "Oryzias latipes": 2
+    },
+    "wave2_bioprojects_audited": 9,
+    "wave2_srr_runs_sampled_50k": 50,
+    "wave2_total_reads_inspected": 2500000,
+    "wave2_pairwise_comparisons": 961,
+    "wave2_max_sourmash_containment": 0.30097,
+    "wave2_duplicate_read_id_pairs": 0,
+    "wave2_cross_project_flowcell_collisions": 0,
+    "wave2_synthetic_rng_fastqs": 0,
+    "verified_counts": {
+      "L1_confirmed_fraud": 0,
+      "L2_confirmed_data_availability_violations": 9,
+      "L2_distinct_jieqing_papers": 8,
+      "L3_confirmed_excel_and_labeling_defects": 6,
+      "cleared_benign_false_positives": 6
+    }
+  },
+  "l1_findings": [],
+  "l2_findings": [
+    {
+      "id": "L2-GEO-GSE256427",
+      "severity": "L2",
+      "category": "GEO_OVERDUE_PRIVATE_EMBARGO",
+      "accession": "GSE256427",
+      "repository": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256427",
+      "pmid": "39331521",
+      "doi": "10.1093/plphys/kiae517",
+      "journal": "Plant Physiol",
+      "pub_date": "2024-Dec-23",
+      "paper_age_months": 23.7,
+      "jieqing_grants": [
+        "32025031"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Shuai Zhang",
+      "title": "The microRNA399d-PHOSPHATE2 module alters rice sensitivity to rice ragged stunt virus by manipulating phosphate uptake.",
+      "evidence": "论文已于 2024-Dec-23 正式发表（距 2026-12-15 已逾 23.7 个月），且 PubMed 官方 DataBankList 明确登记 GSE256427；实时查询 NCBI GEO 官方 SOFT 接口显示该数据集仍处于 PRIVATE（私有封锁）状态，预定解禁日期被推迟至 Feb 17, 2028。",
+      "private_until": "Feb 17, 2028"
+    },
+    {
+      "id": "L2-GEO-GSE236190",
+      "severity": "L2",
+      "category": "GEO_OVERDUE_PRIVATE_EMBARGO",
+      "accession": "GSE236190",
+      "repository": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236190",
+      "pmid": "39570029",
+      "doi": "10.1096/fj.202401279RR",
+      "journal": "FASEB J",
+      "pub_date": "2024-Nov-30",
+      "paper_age_months": 24.5,
+      "jieqing_grants": [
+        "31525024"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Qinghui Ai",
+      "title": "Phosphatidylethanolamine exerts anti-inflammatory action by regulating mitochondrial function in macrophages of large yellow croaker (Larimichthys crocea).",
+      "evidence": "论文已于 2024-Nov-30 正式发表（距 2026-12-15 已逾 24.5 个月），且 PubMed 官方 DataBankList 明确登记 GSE236190；实时查询 NCBI GEO 官方 SOFT 接口显示该数据集仍处于 PRIVATE（私有封锁）状态，预定解禁日期被推迟至 May 15, 2027。",
+      "private_until": "May 15, 2027"
+    },
+    {
+      "id": "L2-BP-PRJNA1193680",
+      "severity": "L2",
+      "category": "BIOPROJECT_404_OR_UNRELEASED",
+      "accession": "PRJNA1193680",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1193680",
+      "pmid": "39607735",
+      "doi": "10.1093/plphys/kiae635",
+      "journal": "Plant Physiol",
+      "pub_date": "2024-Dec-23",
+      "paper_age_months": 23.7,
+      "jieqing_grants": [
+        "32125034"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Aide Wang",
+      "title": "Transcription factors PuNAC37/PuWRKY74 and E3 ubiquitin ligase PuRDUF2 inhibit volatile ester synthesis in 'Nanguo' pear.",
+      "context_snippet": "PubMed DataBankList (BioProject): PRJNA1193680",
+      "bioproject_summary": {},
+      "evidence": "论文发表于 2024-Dec-23（距今 23.7 个月），在 pubmed_databank:BioProject 明确宣称原始测序数据存储于 PRJNA1193680；经 R2 实时交叉核验 NCBI BioProject/SRA/BioSample/Assembly/Nucleotide/GDS 六库全返回 0 条记录，且 ENA 官方 API 返回 HTTP 404（从未公开或登录号错误/失效）。"
+    },
+    {
+      "id": "L2-BP-PRJNA1231219",
+      "severity": "L2",
+      "category": "BIOPROJECT_404_OR_UNRELEASED",
+      "accession": "PRJNA1231219",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1231219",
+      "pmid": "42161908",
+      "doi": "10.1038/s41413-026-00541-5",
+      "journal": "Bone Res",
+      "pub_date": "2026-May-20",
+      "paper_age_months": 6.9,
+      "jieqing_grants": [
+        "82125023"
+      ],
+      "divisions": [
+        "Medicine"
+      ],
+      "pi_last_author": "Hui Xie",
+      "title": "Akkermansia muciniphila attenuates intervertebral disc degeneration via extracellular vesicle-mediated delivery of the effector protein B2UKX5.",
+      "context_snippet": "PubMed DataBankList (BioProject): PRJNA1231219",
+      "bioproject_summary": {},
+      "evidence": "论文发表于 2026-May-20（距今 6.9 个月），在 pubmed_databank:BioProject 明确宣称原始测序数据存储于 PRJNA1231219；经 R2 实时交叉核验 NCBI BioProject/SRA/BioSample/Assembly/Nucleotide/GDS 六库全返回 0 条记录，且 ENA 官方 API 返回 HTTP 404（从未公开或登录号错误/失效）。"
+    },
+    {
+      "id": "L2-BP-PRJNA1019695",
+      "severity": "L2",
+      "category": "BIOPROJECT_EMPTY_SHELL_ZERO_DATA",
+      "accession": "PRJNA1019695",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1019695",
+      "pmid": "40278790",
+      "doi": "10.1002/advs.202504405",
+      "journal": "Adv Sci (Weinh)",
+      "pub_date": "2025-Jul-25",
+      "paper_age_months": 16.7,
+      "jieqing_grants": [
+        "32325045"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Qingmei Guan",
+      "title": "MdDSK2a-Like-MdMTA Module Functions in Apple Cold Response via Regulating ROS Detoxification and Cell Wall Deposition.",
+      "context_snippet": "0 and clusterProfiler v3.18.1.[ 102 , 103 ] Data Availability StatementThe RNA‐seq and m6A‐seq data have been deposited to the NCBI with the dataset identifier PRJNA1019695 and PRJNA1019696, respectively. N. Hou , J. He , C. Bao , F. Zhi , X. Shen , Y. Liu , C",
+      "bioproject_summary": {
+        "uid": "1019695",
+        "project_acc": "PRJNA1019695",
+        "title": "Malus domestica cultivar:GL-3 Transcriptome or Gene expression",
+        "data_type": "Transcriptome or Gene expression",
+        "organism": "Malus domestica",
+        "registration_date": "2023/09/21 00:00"
+      },
+      "evidence": "论文发表于 2025-Jul-25（距今 16.7 个月），在正文 Data Availability 明确登记 PRJNA1019695；NCBI BioProject 存在空壳元数据（标题：\"Malus domestica cultivar:GL-3 Transcriptome or Gene expression\"，数据类型：Transcriptome or Gene expression，注册日期：2023/09/21 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0"
+    },
+    {
+      "id": "L2-BP-PRJNA1019696",
+      "severity": "L2",
+      "category": "BIOPROJECT_EMPTY_SHELL_ZERO_DATA",
+      "accession": "PRJNA1019696",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1019696",
+      "pmid": "40278790",
+      "doi": "10.1002/advs.202504405",
+      "journal": "Adv Sci (Weinh)",
+      "pub_date": "2025-Jul-25",
+      "paper_age_months": 16.7,
+      "jieqing_grants": [
+        "32325045"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Qingmei Guan",
+      "title": "MdDSK2a-Like-MdMTA Module Functions in Apple Cold Response via Regulating ROS Detoxification and Cell Wall Deposition.",
+      "context_snippet": "iler v3.18.1.[ 102 , 103 ] Data Availability StatementThe RNA‐seq and m6A‐seq data have been deposited to the NCBI with the dataset identifier PRJNA1019695 and PRJNA1019696, respectively. N. Hou , J. He , C. Bao , F. Zhi , X. Shen , Y. Liu , C. Li , T. Fan , X",
+      "bioproject_summary": {
+        "uid": "1019696",
+        "project_acc": "PRJNA1019696",
+        "title": "MdDSK2 MdMTA MeRIP",
+        "data_type": "Other",
+        "organism": "Malus domestica",
+        "registration_date": "2023/09/21 00:00"
+      },
+      "evidence": "论文发表于 2025-Jul-25（距今 16.7 个月），在正文 Data Availability 明确登记 PRJNA1019696；NCBI BioProject 存在空壳元数据（标题：\"MdDSK2 MdMTA MeRIP\"，数据类型：Other，注册日期：2023/09/21 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0"
+    },
+    {
+      "id": "L2-BP-PRJNA827447",
+      "severity": "L2",
+      "category": "BIOPROJECT_EMPTY_SHELL_ZERO_DATA",
+      "accession": "PRJNA827447",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA827447",
+      "pmid": "40504144",
+      "doi": "10.1073/pnas.2427053122",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pub_date": "2025-Jun-17",
+      "paper_age_months": 17.9,
+      "jieqing_grants": [
+        "32225042"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Jun-Bo Luan",
+      "title": "Hamiltonella symbionts benefit whitefly fertilization by regulating the maternal protein Tudor-mediated piRNA pathway.",
+      "context_snippet": "for whitefly mRNAs and piRNA are available at the National Center for Biotechnology Information Short Read Archive, with accession number PRJNA827505 (61) and PRJNA827447 (62) respectively. All study data are included in the article and/or supporting informati",
+      "bioproject_summary": {
+        "uid": "827447",
+        "project_acc": "PRJNA827447",
+        "title": "Role of small RNAs in whitefly-Hamiltonella  interactions",
+        "data_type": "Raw sequence reads",
+        "organism": "",
+        "registration_date": "2022/04/16 00:00"
+      },
+      "evidence": "论文发表于 2025-Jun-17（距今 17.9 个月），在正文 Data Availability 明确登记 PRJNA827447；NCBI BioProject 存在空壳元数据（标题：\"Role of small RNAs in whitefly-Hamiltonella  interactions\"，数据类型：Raw sequence reads，注册日期：2022/04/16 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0（同文配对的 mRNA BioProject PRJNA827505 已有 6 个公开 SRA Run，而 piRNA 项目 PRJNA827447 始终为空壳）。"
+    },
+    {
+      "id": "L2-BP-PRJNA1232059",
+      "severity": "L2",
+      "category": "BIOPROJECT_404_OR_UNRELEASED",
+      "accession": "PRJNA1232059",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1232059",
+      "pmid": "40448601",
+      "doi": "10.1002/advs.202504200",
+      "journal": "Adv Sci (Weinh)",
+      "pub_date": "2025-Aug-31",
+      "paper_age_months": 15.5,
+      "jieqing_grants": [
+        "32325025"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Haitao Wu",
+      "title": "EFTUD2 Regulates Cortical Morphogenesis via Modulation of Caspase-3 and Aifm1 Splicing Pathways.",
+      "context_snippet": "terials AvailabilityOriginal RNA‐seq, ISO‐seq, and RIP‐seq data have been deposited in the National Center for Biotechnology Information Sequence Read Archive (PRJNA1232059). Data Availability StatementThe data that support the findings of this study are avail",
+      "bioproject_summary": {},
+      "evidence": "论文发表于 2025-Aug-31（距今 15.5 个月），在 pmc_data_availability 明确宣称原始测序数据存储于 PRJNA1232059；经 R2 实时交叉核验 NCBI BioProject/SRA/BioSample/Assembly/Nucleotide/GDS 六库全返回 0 条记录，且 ENA 官方 API 返回 HTTP 404（从未公开或登录号错误/失效）。"
+    },
+    {
+      "id": "L2-BP-PRJNA824204",
+      "severity": "L2",
+      "category": "BIOPROJECT_EMPTY_SHELL_ZERO_DATA",
+      "accession": "PRJNA824204",
+      "repository": "NCBI BioProject / SRA",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA824204",
+      "pmid": "39358679",
+      "doi": "10.1186/s12864-024-10838-6",
+      "journal": "BMC Genomics",
+      "pub_date": "2024-Oct-02",
+      "paper_age_months": 26.4,
+      "jieqing_grants": [
+        "32225049"
+      ],
+      "divisions": [
+        "LifeSci"
+      ],
+      "pi_last_author": "Peng Xu",
+      "title": "Alternative splicing dynamically regulates common carp embryogenesis under thermal stress.",
+      "context_snippet": "files. C. carpio reference genome and all raw RNA-seq data was stored at National Center of Biotechnology Information (NCBI) under BioProject accession number PRJNA824204 and PRJNA823855, respectively. DeclarationsEthics approval and consent to participateThe ",
+      "bioproject_summary": {
+        "uid": "824204",
+        "project_acc": "PRJNA824204",
+        "title": "Bulk transcriptomes of common carp during embryogenesis and under thermal stress",
+        "data_type": "Raw sequence reads",
+        "organism": "Cyprinus carpio",
+        "registration_date": "2022/04/06 00:00"
+      },
+      "evidence": "论文发表于 2024-Oct-02（距今 26.4 个月），在正文 Data Availability 明确登记 PRJNA824204；NCBI BioProject 存在空壳元数据（标题：\"Bulk transcriptomes of common carp during embryogenesis and under thermal stress\"，数据类型：Raw sequence reads，注册日期：2022/04/06 00:00，非 Umbrella 伞状项目），但经 NCBI esearch/elink 六库及 ENA 核查，其下属 SRA=0、BioSample=0、Assembly=0、Nucleotide=0、GDS=0（同文配对的 PRJNA823855 仅有 1 个公开 SRA Run，而注册为鲤鱼转录组的 PRJNA824204 始终为空壳）。"
+    }
+  ],
+  "l3_findings": [
+    {
+      "id": "L3-EXCELDATE-GSE241079",
+      "severity": "L3",
+      "category": "EXCEL_DATE_CORRUPTED_GENES",
+      "accession": "GSE241079",
+      "filename": "GSE241079_FPKM_anno.txt.gz",
+      "pmid": "41526719",
+      "doi": "10.1038/s44319-025-00688-y",
+      "journal": "EMBO Rep",
+      "pub_year": "2026",
+      "jieqing_grants": [
+        "82225005"
+      ],
+      "pi_last_author": "Junjie Xiao",
+      "title": "p16INK4a promotes myocardial ischemia-reperfusion injury by regulating bile acid transport via Slco1a4.",
+      "corrupted_count": 24,
+      "examples": [
+        "1-Mar",
+        "2-Mar",
+        "11-Mar",
+        "3-Mar",
+        "5-Mar",
+        "6-Mar",
+        "7-Mar",
+        "8-Mar",
+        "9-Mar",
+        "15-Sep",
+        "1-Sep",
+        "10-Sep"
+      ],
+      "evidence": "GEO 补充表达矩阵 GSE241079_FPKM_anno.txt.gz（16716 基因 × 12 样本）检出 24 个被 Microsoft Excel 自动转换为日期格式的基因名（如 1-Mar, 2-Mar, 11-Mar, 3-Mar, 5-Mar, 6-Mar，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护"
+    },
+    {
+      "id": "L3-EXCELDATE-GSE244429",
+      "severity": "L3",
+      "category": "EXCEL_DATE_CORRUPTED_GENES",
+      "accession": "GSE244429",
+      "filename": "GSE244429_BMP910_EC_count.txt.gz",
+      "pmid": "39453386",
+      "doi": "10.7554/eLife.95811",
+      "journal": "Elife",
+      "pub_year": "2024",
+      "jieqing_grants": [
+        "82225009"
+      ],
+      "pi_last_author": "Li Tang",
+      "title": "GDF2 and BMP10 coordinate liver cellular crosstalk to maintain liver health.",
+      "corrupted_count": 27,
+      "examples": [
+        "2-Sep",
+        "2-Mar",
+        "10-Sep",
+        "9-Mar",
+        "8-Sep",
+        "4-Sep",
+        "9-Sep",
+        "6-Mar",
+        "3-Sep",
+        "3-Mar",
+        "5-Mar",
+        "7-Mar"
+      ],
+      "evidence": "GEO 补充表达矩阵 GSE244429_BMP910_EC_count.txt.gz（48820 基因 × 6 样本）检出 27 个被 Microsoft Excel 自动转换为日期格式的基因名（如 2-Sep, 2-Mar, 10-Sep, 9-Mar, 8-Sep, 4-Sep，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护"
+    },
+    {
+      "id": "L3-EXCELDATE-GSE262508",
+      "severity": "L3",
+      "category": "EXCEL_DATE_CORRUPTED_GENES",
+      "accession": "GSE262508",
+      "filename": "GSE262508_TPM.csv.gz",
+      "pmid": "39682078",
+      "doi": "10.1111/cpr.13783",
+      "journal": "Cell Prolif",
+      "pub_year": "2025",
+      "jieqing_grants": [
+        "31925009"
+      ],
+      "pi_last_author": "Hongjie Yao",
+      "title": "CTCF Point Mutation at R567 Disrupts Mouse Heart Development via 3D Genome Rearrangement and Transcription Dysregulation.",
+      "corrupted_count": 26,
+      "examples": [
+        "1-Mar",
+        "2-Mar",
+        "10-Mar",
+        "11-Mar",
+        "3-Mar",
+        "4-Mar",
+        "5-Mar",
+        "6-Mar",
+        "7-Mar",
+        "8-Mar",
+        "9-Mar",
+        "15-Sep"
+      ],
+      "evidence": "GEO 补充表达矩阵 GSE262508_TPM.csv.gz（24597 基因 × 9 样本）检出 26 个被 Microsoft Excel 自动转换为日期格式的基因名（如 1-Mar, 2-Mar, 10-Mar, 11-Mar, 3-Mar, 4-Mar，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护"
+    },
+    {
+      "id": "L3-MISLABEL-GSE263864",
+      "severity": "L3",
+      "category": "RAW_COUNT_FILENAME_MISLABELED_TPM",
+      "accession": "GSE263864",
+      "filename": "GSE263864_raw-counts.txt.gz",
+      "pmid": "40122822",
+      "doi": "10.1186/s12964-025-02137-8",
+      "journal": "Cell Commun Signal",
+      "pub_year": "2025",
+      "jieqing_grants": [
+        "82125014"
+      ],
+      "pi_last_author": "Shidou Zhao",
+      "title": "BDNF secreted by mesenchymal stem cells improves aged oocyte quality and development potential by activating the ERK1/2 pathway.",
+      "frac_integer": 0.01666,
+      "actual_columns": [
+        "Aged TPM",
+        "Aged_sec TPM",
+        "Young TPM",
+        "A/Y",
+        "AS/A"
+      ],
+      "evidence": "文件名为 GSE263864_raw-counts.txt.gz（宣称 raw-counts），但实际 98.33% 非零值为小数；人工核查表头确认其真实列为 ['Aged TPM', 'Aged_sec TPM', 'Young TPM', 'A/Y', 'AS/A']（实为 TPM 标准化表达值及比值），属良性文件命名误标（非计数造假），但缺少原始整数计数矩阵。"
+    },
+    {
+      "id": "L3-EXCELDATE-GSE271163",
+      "severity": "L3",
+      "category": "EXCEL_DATE_CORRUPTED_GENES",
+      "accession": "GSE271163",
+      "filename": "GSE271163_normalized_read_count.csv.gz",
+      "pmid": "39737574",
+      "doi": "10.1002/2211-5463.13934",
+      "journal": "FEBS Open Bio",
+      "pub_year": "2025",
+      "jieqing_grants": [
+        "32225012"
+      ],
+      "pi_last_author": "Wu Guangming",
+      "title": "Enhancing human ACE2 expression in mouse models to improve COVID-19 research.",
+      "corrupted_count": 26,
+      "examples": [
+        "1-Mar",
+        "2-Mar",
+        "10-Mar",
+        "11-Mar",
+        "3-Mar",
+        "4-Mar",
+        "5-Mar",
+        "6-Mar",
+        "7-Mar",
+        "8-Mar",
+        "9-Mar",
+        "1-Sep"
+      ],
+      "evidence": "GEO 补充表达矩阵 GSE271163_normalized_read_count.csv.gz（56424 基因 × 21 样本）检出 26 个被 Microsoft Excel 自动转换为日期格式的基因名（如 1-Mar, 2-Mar, 10-Mar, 11-Mar, 3-Mar, 4-Mar，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护"
+    },
+    {
+      "id": "L3-EXCELDATE-GSE260684",
+      "severity": "L3",
+      "category": "EXCEL_DATE_CORRUPTED_GENES",
+      "accession": "GSE260684",
+      "filename": "GSE260684_CON_DFO_FAC.txt.gz",
+      "pmid": "39853900",
+      "doi": "10.1002/adhm.202405085",
+      "journal": "Adv Healthc Mater",
+      "pub_year": "2025",
+      "jieqing_grants": [
+        "82225001"
+      ],
+      "pi_last_author": "Songmin Ying",
+      "title": "Iron Drives Eosinophil Differentiation in Allergic Airway Inflammation Through Mitochondrial Metabolic Adaptation.",
+      "corrupted_count": 23,
+      "examples": [
+        "8-Sep",
+        "9-Mar",
+        "9-Sep",
+        "6-Sep",
+        "2-Mar",
+        "1-Sep",
+        "5-Sep",
+        "11-Sep",
+        "7-Mar",
+        "4-Sep",
+        "1-Mar",
+        "10-Mar"
+      ],
+      "evidence": "GEO 补充表达矩阵 GSE260684_CON_DFO_FAC.txt.gz（16645 基因 × 27 样本）检出 23 个被 Microsoft Excel 自动转换为日期格式的基因名（如 8-Sep, 9-Mar, 9-Sep, 6-Sep, 2-Mar, 1-Sep，原应为 MARCH/SEPT 家族基因），证实该表达矩阵在提交前曾直接经 Excel 打开保存而未做文本保护；且其 GEO 样本元数据 GSM8122362–8122364 存在 Excel 拖拽递增填充失误（treatment 字段被误填为 IL33 → IL34 → IL35）。"
+    }
+  ],
+  "cleared_false_positives": [
+    {
+      "target": "GSE313852 / PRJNA1381679 (PMID 42107071, Adv Sci 2026, Grant 82325003)",
+      "initial_trigger": "NEAR_DUP_COLS(6)：WT-1/2/3 与 KO-1/2/3 组内两两 r = 0.999958–0.999967",
+      "deep_verification": "1) 矩阵深度体检：min=-1.968、max=18.06、28,965 个全零基因完全一致，且差值分布具强重尾（kurtosis=4.65–457.3，绝非均匀抖动 -1.2），低表达 Q1 方差（0.004）远小于高表达 Q3/Q4（0.068），符合 GEO 元数据声明的 DESeq2 (v1.28.1) rlog() 正则化对数收缩物理特征；2) 原始 SRA 实证：进一步抽样测序库 PRJNA1381679 全部 6 个 Run（SRR36462330–SRR36462335，各 5 万条 reads），均为真实 NovaSeq A00808 下机数据，存在正常 3' 端 Phred 衰减（3.55–4.25），6 样本两两 sourmash 最大包含度仅 0.2041，共享 Read ID 为 0。",
+      "verdict": "CLEARED_BENIGN（DESeq2 rlog 正常收缩效应，原始测序数据完全真实独立）"
+    },
+    {
+      "target": "GSE301343 (PMID 41738493) & GSE260684 (PMID 39853900)",
+      "initial_trigger": "同矩阵内列对 r = 1.000000（EXACT/NEAR_DUP_COLS）",
+      "deep_verification": "逐列核对表头：`GSE301343` 中完全一致列为 `st_gene_id` 与 `gene_id`（均为 Entrez Gene ID），高相关列为同一样本的 `fpkm_*` vs `tpm_*` 与 `read_count_*` vs `norm_read_count_*`；`GSE260684` 为同一样本 `fpkm_FAC6A` vs `tpm_FAC6A`。",
+      "verdict": "CLEARED_BENIGN（同一样本不同标准化口径并列展示，跨样本完全正常）"
+    },
+    {
+      "target": "GSE193282 (PMID 39438470), GSE249865 (PMID 39915446), GSE308694 (PMID 41974704)",
+      "initial_trigger": "初筛列对 r = 0.999997–0.999999",
+      "deep_verification": "核查表头为基因组坐标注释列 `gene_start`/`gene_end`（或 `start_position`/`end_position`），升级列过滤器剔除注释列后全部清零。",
+      "verdict": "CLEARED_BENIGN（基因组起止坐标自然共线性，非样本表达列）"
+    },
+    {
+      "target": "GSE281154 (PMID 41484221, GSE281154_CD8+_T_cells_Gene_expr_with_pval.xlsx)",
+      "initial_trigger": "XLSX 检出 252 个残留 Excel 公式单元格",
+      "deep_verification": "逐条解析 `xl/worksheets/sheet1.xml` `<f>` 标签，全部 252 个公式均为火山图绘图转换 `-LOG10(I2)` 等标准对数公式，含 0 个 `RAND`/`RANDBETWEEN` 或硬编码偏移。",
+      "verdict": "CLEARED_BENIGN（正常火山图 -log10(p) 公式）"
+    },
+    {
+      "target": "PRJNA1006367 (SRR25667423) vs PRJNA1050310 (SRR27154011)",
+      "initial_trigger": "跨项目 50k reads 抽样共享 3,789 条 150bp 完全一致序列（占比 10.6%）",
+      "deep_verification": "核查两项目样本组织与原始序列：两者均为小鼠心肌组织（IRI 心肌缺血与衰老心肌）NovaSeq 6000 150bp RNA-seq，分属不同流通池（HHVLCDSXY vs HJWWMDSXY），共享 Read ID 为 0，sourmash 最大包含度仅 0.2228；高频共享序列为小鼠高丰度线粒体 rRNA/mRNA 固定酶切起始片段，属同组织高表达转录本自然重合。",
+      "verdict": "CLEARED_BENIGN（同物种同心肌组织高丰度线粒体/管家转录本自然重合）"
+    },
+    {
+      "target": "PRJNA1095168 (PMID 39095478), PRJNA786258 (PMID 39806170), SRP39858539 等及 9 个基因组组装 BioProject",
+      "initial_trigger": "Stage 4c 单库检索初筛为 0 Run",
+      "deep_verification": "经 Stage 4d/4e 多库核查：`PRJNA1095168` 通过 `elink bioproject_sra` 确有 40 个 SRA Run；`PRJNA786258` 在 ENA XML 公开（HTTP 200）；`SRP39858539` 等 4 例为 PMC JATS XML 表格单元格无空格拼接伪影（实为 6 位有效号 `SRP398585` + 表格数字 `39`）；另有 9 个 `PRJNA`/`PRJEB` 为 GenBank 全基因组组装/核酸库项目（`Assembly`/`Nucleotide` 有公开数据，而非 SRA 项目）。",
+      "verdict": "CLEARED_BENIGN（多库交叉验证排除假阳性）"
+    }
+  ],
+  "wave2_audited_bioprojects": [
+    {
+      "bioproject": "PRJNA1006367",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "41526719",
+          "pmcid": "PMC12936097",
+          "doi": "10.1038/s44319-025-00688-y",
+          "title": "p16INK4a promotes myocardial ischemia-reperfusion injury by regulating bile acid transport via Slco1a4.",
+          "journal": "EMBO Rep",
+          "pub_year": "2026",
+          "pub_date": "2026-Feb-12",
+          "jieqing_grants": [
+            "82225005"
+          ],
+          "divisions": [
+            "Medicine"
+          ],
+          "pi_last_author": "Junjie Xiao",
+          "corresponding_emails": [
+            "anthros@med.umich.edu",
+            "junjiexiao@shu.edu.cn"
+          ],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE241079"
+        }
+      ],
+      "total_ena_runs": 12,
+      "sampled_runs": [
+        "SRR25667423",
+        "SRR25667431",
+        "SRR25667428",
+        "SRR25667433",
+        "SRR25667426",
+        "SRR25667424"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        "Mus musculus"
+      ],
+      "instruments": [
+        "Illumina NovaSeq 6000"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1023030",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "43114432",
+          "pmcid": "PMC13822012",
+          "doi": "10.1186/s13073-026-01686-y",
+          "title": "Machine learning-based definition of cellular senescence reveals pro-senescence potential implications in lung adenocarcinoma.",
+          "journal": "Genome Med",
+          "pub_year": "2026",
+          "pub_date": "2026-Sep-08",
+          "jieqing_grants": [
+            "82225007"
+          ],
+          "divisions": [
+            "Medicine"
+          ],
+          "pi_last_author": "Hou-Zao Chen",
+          "corresponding_emails": [
+            "gonghong_wei@fudan.edu.cn",
+            "wangxm815@ibms.pumc.edu.cn",
+            "chenhouzao@ibms.cams.cn"
+          ],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE244427"
+        }
+      ],
+      "total_ena_runs": 9,
+      "sampled_runs": [
+        "SRR26249793",
+        "SRR26249796",
+        "SRR26249794",
+        "SRR26249798",
+        "SRR26249800",
+        "SRR26249795"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "instruments": [
+        "Illumina NovaSeq 6000"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1050310",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "41526719",
+          "pmcid": "PMC12936097",
+          "doi": "10.1038/s44319-025-00688-y",
+          "title": "p16INK4a promotes myocardial ischemia-reperfusion injury by regulating bile acid transport via Slco1a4.",
+          "journal": "EMBO Rep",
+          "pub_year": "2026",
+          "pub_date": "2026-Feb-12",
+          "jieqing_grants": [
+            "82225005"
+          ],
+          "divisions": [
+            "Medicine"
+          ],
+          "pi_last_author": "Junjie Xiao",
+          "corresponding_emails": [
+            "anthros@med.umich.edu",
+            "junjiexiao@shu.edu.cn"
+          ],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE249775"
+        }
+      ],
+      "total_ena_runs": 16,
+      "sampled_runs": [
+        "SRR27154015",
+        "SRR27154011",
+        "SRR27154019",
+        "SRR27154009",
+        "SRR27154012",
+        "SRR27154020"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        ""
+      ],
+      "instruments": [
+        "Illumina NovaSeq 6000"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1072960",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "41832971",
+          "pmcid": "PMC13521275",
+          "doi": "10.1093/procel/pwag014",
+          "title": "Phase separation of DUX family proteins drives totipotent-like state via 3D genome reorganization and retrotransposon activation.",
+          "journal": "Protein Cell",
+          "pub_year": "2026",
+          "pub_date": "2026-Sep-01",
+          "jieqing_grants": [
+            "32425022"
+          ],
+          "divisions": [
+            "LifeSci"
+          ],
+          "pi_last_author": "Fan Yang",
+          "corresponding_emails": [],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE325205"
+        }
+      ],
+      "total_ena_runs": 21,
+      "sampled_runs": [
+        "SRR27868670",
+        "SRR27868674",
+        "SRR37417207",
+        "SRR27868679",
+        "SRR27868675",
+        "SRR37417204"
+      ],
+      "library_strategies": [
+        "ATAC-seq",
+        "Hi-C",
+        "OTHER",
+        "RNA-Seq"
+      ],
+      "organisms": [
+        "Mus musculus"
+      ],
+      "instruments": [
+        "Illumina NovaSeq 6000"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1074098",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "42191895",
+          "pmcid": "PMC13279281",
+          "doi": "10.1038/s41556-026-01960-6",
+          "title": "Epigenetic programming by H3K23ac defines lineage fate of Meg3+ haematopoietic stem cells and drives immune ageing.",
+          "journal": "Nat Cell Biol",
+          "pub_year": "2026",
+          "pub_date": "2026-Jun-26",
+          "jieqing_grants": [
+            "82025002"
+          ],
+          "divisions": [
+            "Medicine"
+          ],
+          "pi_last_author": "Huiyuan Zhang",
+          "corresponding_emails": [
+            "lunzhi.dai@scu.edu.cn",
+            "hongbohu@scu.edu.cn",
+            "hyzhang@scu.edu.cn"
+          ],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE263781"
+        }
+      ],
+      "total_ena_runs": 15,
+      "sampled_runs": [
+        "SRR28110443",
+        "SRR28110456",
+        "SRR28110454",
+        "SRR28110444",
+        "SRR28110445",
+        "SRR28110453"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        ""
+      ],
+      "instruments": [
+        "Illumina NovaSeq 6000"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1078318",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "41728947",
+          "pmcid": "PMC12926917",
+          "doi": "10.1093/nar/gkag130",
+          "title": "DDX24 modulates angiogenesis by promoting CCR4-NOT complex-dependent mRNA decay.",
+          "journal": "Nucleic Acids Res",
+          "pub_year": "2026",
+          "pub_date": "2026-Feb-05",
+          "jieqing_grants": [
+            "32225011"
+          ],
+          "divisions": [
+            "LifeSci"
+          ],
+          "pi_last_author": "Huanhuan He",
+          "corresponding_emails": [],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE256143"
+        }
+      ],
+      "total_ena_runs": 4,
+      "sampled_runs": [
+        "SRR28025205",
+        "SRR28025206",
+        "SRR28025203",
+        "SRR28025204"
+      ],
+      "library_strategies": [
+        "RIP-Seq"
+      ],
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "instruments": [
+        "HiSeq X Ten"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1078324",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "41728947",
+          "pmcid": "PMC12926917",
+          "doi": "10.1093/nar/gkag130",
+          "title": "DDX24 modulates angiogenesis by promoting CCR4-NOT complex-dependent mRNA decay.",
+          "journal": "Nucleic Acids Res",
+          "pub_year": "2026",
+          "pub_date": "2026-Feb-05",
+          "jieqing_grants": [
+            "32225011"
+          ],
+          "divisions": [
+            "LifeSci"
+          ],
+          "pi_last_author": "Huanhuan He",
+          "corresponding_emails": [],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE256145"
+        }
+      ],
+      "total_ena_runs": 18,
+      "sampled_runs": [
+        "SRR28022198",
+        "SRR28022209",
+        "SRR28022201",
+        "SRR28022202",
+        "SRR28022193",
+        "SRR28022206"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "instruments": [
+        "HiSeq X Ten"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1078325",
+      "linked_gse": "",
+      "priority_flag": false,
+      "pmid_matched": true,
+      "papers": [
+        {
+          "pmid": "41728947",
+          "pmcid": "PMC12926917",
+          "doi": "10.1093/nar/gkag130",
+          "title": "DDX24 modulates angiogenesis by promoting CCR4-NOT complex-dependent mRNA decay.",
+          "journal": "Nucleic Acids Res",
+          "pub_year": "2026",
+          "pub_date": "2026-Feb-05",
+          "jieqing_grants": [
+            "32225011"
+          ],
+          "divisions": [
+            "LifeSci"
+          ],
+          "pi_last_author": "Huanhuan He",
+          "corresponding_emails": [],
+          "source": "elink_gds_bioproject",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "Linked BioProject of GSE256144"
+        }
+      ],
+      "total_ena_runs": 6,
+      "sampled_runs": [
+        "SRR28015882",
+        "SRR28015880",
+        "SRR28015883",
+        "SRR28015879"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "instruments": [
+        "Illumina HiSeq 3000"
+      ]
+    },
+    {
+      "bioproject": "PRJNA1381679",
+      "linked_gse": "GSE313852",
+      "priority_flag": true,
+      "pmid_matched": true,
+      "total_ena_runs": 6,
+      "sampled_runs": [
+        "SRR36462330",
+        "SRR36462331",
+        "SRR36462332",
+        "SRR36462333",
+        "SRR36462334",
+        "SRR36462335"
+      ],
+      "library_strategies": [
+        "RNA-Seq"
+      ],
+      "organisms": [
+        "Mus musculus"
+      ],
+      "instruments": [
+        "Illumina HiSeq X Ten / NovaSeq (A00808)"
+      ],
+      "papers": [
+        {
+          "pmid": "42107071",
+          "pmcid": "PMC13335963",
+          "doi": "10.1002/advs.75648",
+          "title": "PIEZO1 is Required for Acute Myeloid Leukemia Progression and Leukemia Stem Cell Maintenance via HIF1A-SLC7A11 Axis-Mediated Ferroptosis Defense.",
+          "journal": "Adv Sci (Weinh)",
+          "pub_year": "2026",
+          "pub_date": "2026-Aug-10",
+          "jieqing_grants": [
+            "82325003"
+          ],
+          "divisions": [
+            "Medicine"
+          ],
+          "pi_last_author": "Haojian Zhang",
+          "corresponding_emails": [],
+          "source": "elink_pubmed_gds",
+          "role": "DEPOSITED_CONFIRMED_ELINK",
+          "context": "NCBI elink pubmed_gds: Leukemia stem cells defend ferroptosis by controlling cystine uptake via PIEZO1-HIF1A-SLC7A11 axis"
+        }
+      ]
+    }
+  ],
+  "wave1_audited_matrices_catalog": [
+    {
+      "gse": "GSE167379",
+      "filename": "GSE167379_Counts_matrix_summary.xlsx",
+      "n_genes": 30000,
+      "n_samples": 9,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Caenorhabditis elegans",
+      "pmid": "38994733",
+      "grants": [
+        "31525015"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE275602",
+      "filename": "GSE275602_TRMT61a_CD8_counts_anno.xlsx",
+      "n_genes": 16352,
+      "n_samples": 13,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39873720",
+      "grants": [
+        "82325024"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE281154",
+      "filename": "GSE281154_CD8+_T_cells_Gene_expr_with_pval.xlsx",
+      "n_genes": 16078,
+      "n_samples": 7,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41259048",
+      "grants": [
+        "82425027"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE283083",
+      "filename": "GSE283083_circRNA_reads_count.xlsx",
+      "n_genes": 30000,
+      "n_samples": 7,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "39823477",
+      "grants": [
+        "82025031"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE284711",
+      "filename": "GSE284711_gene_sample_log2FPKM_with_symbo.xlsx",
+      "n_genes": 30000,
+      "n_samples": 6,
+      "scale": "LOG_NORMALIZED",
+      "organism": "Mus musculus",
+      "pmid": "40038243",
+      "grants": [
+        "82325024"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE308694",
+      "filename": "GSE308694_fpkmMerge.xlsx",
+      "n_genes": 22079,
+      "n_samples": 4,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41974704",
+      "grants": [
+        "82025007"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE186321",
+      "filename": "GSE186321_HepG2_rna_seq.upper.normalized.counts.txt.gz",
+      "n_genes": 22235,
+      "n_samples": 12,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "42185542",
+      "grants": [
+        "32225011"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE193282",
+      "filename": "GSE193282_gene_fpkm_CD44.txt.gz",
+      "n_genes": 54532,
+      "n_samples": 7,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39438470",
+      "grants": [
+        "82225010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE196779",
+      "filename": "GSE196779_WT_Senp3SKO_diplotene_RNAseq_FPKM.txt.gz",
+      "n_genes": 22747,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41888129",
+      "grants": [
+        "31725018"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE210589",
+      "filename": "GSE210589_gene_fpkm_NCBI.txt.gz",
+      "n_genes": 34075,
+      "n_samples": 27,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Solanum lycopersicum",
+      "pmid": "42386734",
+      "grants": [
+        "32325008"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE239601",
+      "filename": "GSE239601_counts_anno.txt.gz",
+      "n_genes": 16519,
+      "n_samples": 7,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41535541",
+      "grants": [
+        "82325024"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE239606",
+      "filename": "GSE239606_counts_anno.txt.gz",
+      "n_genes": 21878,
+      "n_samples": 6,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41535541",
+      "grants": [
+        "82325024"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE241079",
+      "filename": "GSE241079_FPKM_anno.txt.gz",
+      "n_genes": 16716,
+      "n_samples": 12,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41526719",
+      "grants": [
+        "82225005"
+      ],
+      "flags_raw": [
+        "EXCEL_DATE_GENES(24)"
+      ]
+    },
+    {
+      "gse": "GSE242798",
+      "filename": "GSE242798_exprSet.csv.gz",
+      "n_genes": 59385,
+      "n_samples": 4,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "39511147",
+      "grants": [
+        "82025029",
+        "82025002"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE244427",
+      "filename": "GSE244427_raw_tpm_normalized.txt.gz",
+      "n_genes": 17816,
+      "n_samples": 10,
+      "scale": "LOG_OR_ZSCORE",
+      "organism": "Homo sapiens",
+      "pmid": "43114432",
+      "grants": [
+        "82225007"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE244429",
+      "filename": "GSE244429_BMP910_EC_count.txt.gz",
+      "n_genes": 48820,
+      "n_samples": 6,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39453386",
+      "grants": [
+        "82225009"
+      ],
+      "flags_raw": [
+        "EXCEL_DATE_GENES(27)"
+      ]
+    },
+    {
+      "gse": "GSE248431",
+      "filename": "GSE248431_gene_fpkm.txt.gz",
+      "n_genes": 46671,
+      "n_samples": 7,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39915446",
+      "grants": [
+        "82025006"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE249865",
+      "filename": "GSE249865_gene_fpkm.txt.gz",
+      "n_genes": 58938,
+      "n_samples": 7,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "39915446",
+      "grants": [
+        "82025006"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE254656",
+      "filename": "GSE254656_ifl_WT_vs_brm_gene_expression.txt.gz",
+      "n_genes": 32548,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Arabidopsis thaliana",
+      "pmid": "40298113",
+      "grants": [
+        "32025003"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE255567",
+      "filename": "GSE255567_coD14_conKO1_RNA_featureCounts.txt.gz",
+      "n_genes": 27979,
+      "n_samples": 4,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "40164694",
+      "grants": [
+        "31925010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE255570",
+      "filename": "GSE255570_E10.5forebrain_RNA_featureCounts.txt.gz",
+      "n_genes": 24982,
+      "n_samples": 4,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "40164694",
+      "grants": [
+        "31925010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE256144",
+      "filename": "GSE256144_KD1_DDX24_RNAseq_geo.txt.gz",
+      "n_genes": 16733,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "41728947",
+      "grants": [
+        "32225011"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE256145",
+      "filename": "GSE256145_KD1_DDX24_RNAhl_seq_geo.txt.gz",
+      "n_genes": 10331,
+      "n_samples": 22,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "41728947",
+      "grants": [
+        "32225011"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE259270",
+      "filename": "GSE259270_dCas9-KRAB-Dgat2-En4.VS.dCas9-KRAB-Control.TPM.txt.gz",
+      "n_genes": 55487,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39873971",
+      "grants": [
+        "32225046"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE262508",
+      "filename": "GSE262508_TPM.csv.gz",
+      "n_genes": 24597,
+      "n_samples": 9,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39682078",
+      "grants": [
+        "31925009"
+      ],
+      "flags_raw": [
+        "EXCEL_DATE_GENES(26)"
+      ]
+    },
+    {
+      "gse": "GSE263864",
+      "filename": "GSE263864_raw-counts.txt.gz",
+      "n_genes": 9126,
+      "n_samples": 5,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "40122822",
+      "grants": [
+        "82125014"
+      ],
+      "flags_raw": [
+        "RAW_COUNT_NON_INT(0.01666)"
+      ]
+    },
+    {
+      "gse": "GSE268750",
+      "filename": "GSE268750_processed_data_files_FPKM.txt.gz",
+      "n_genes": 8225,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Toxoplasma gondii",
+      "pmid": "40593611",
+      "grants": [
+        "32325048"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE269185",
+      "filename": "GSE269185_FPKM.txt.gz",
+      "n_genes": 61928,
+      "n_samples": 8,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "40568903",
+      "grants": [
+        "82425001"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE271163",
+      "filename": "GSE271163_normalized_read_count.csv.gz",
+      "n_genes": 56424,
+      "n_samples": 21,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39737574",
+      "grants": [
+        "32225012"
+      ],
+      "flags_raw": [
+        "EXCEL_DATE_GENES(26)"
+      ]
+    },
+    {
+      "gse": "GSE275892",
+      "filename": "GSE275892_allgenes.txt.gz",
+      "n_genes": 20323,
+      "n_samples": 8,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "41560319",
+      "grants": [
+        "82425010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE275988",
+      "filename": "GSE275988_gene_expression.txt.gz",
+      "n_genes": 32548,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Arabidopsis thaliana",
+      "pmid": "40295864",
+      "grants": [
+        "32025003"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE276744",
+      "filename": "GSE276744_tpm.csv.gz",
+      "n_genes": 55401,
+      "n_samples": 4,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39682078",
+      "grants": [
+        "31925009"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE279227",
+      "filename": "GSE279227_HCAEC_PRDM15_OE_rawcounts.txt.gz",
+      "n_genes": 28395,
+      "n_samples": 9,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "42448836",
+      "grants": [
+        "82025004"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE280122",
+      "filename": "GSE280122_iGRA1_RNAseq.txt.gz",
+      "n_genes": 8182,
+      "n_samples": 8,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Toxoplasma gondii",
+      "pmid": "40576341",
+      "grants": [
+        "32325048"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE280694",
+      "filename": "GSE280694_raw_counts.txt.gz",
+      "n_genes": 24426,
+      "n_samples": 6,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39578459",
+      "grants": [
+        "82325010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE281035",
+      "filename": "GSE281035_mm10_Smartseq3_processed_readcount.csv.gz",
+      "n_genes": 40916,
+      "n_samples": 4264,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "10090",
+      "pmid": "42285921",
+      "grants": [
+        "32125014"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE283464",
+      "filename": "GSE283464_Expression_read_counts.tsv.gz",
+      "n_genes": 27304,
+      "n_samples": 27,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "42496207",
+      "grants": [
+        "31525410"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE288571",
+      "filename": "GSE288571_All_Gene_Count.txt.gz",
+      "n_genes": 26099,
+      "n_samples": 27,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Oryzias latipes",
+      "pmid": "40355444",
+      "grants": [
+        "32425055"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE288572",
+      "filename": "GSE288572_All_miRNA_Count.txt.gz",
+      "n_genes": 437,
+      "n_samples": 27,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Oryzias latipes",
+      "pmid": "40355444",
+      "grants": [
+        "32425055"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE289320",
+      "filename": "GSE289320_norm_input.tsv.gz",
+      "n_genes": 27729,
+      "n_samples": 8,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "40103332",
+      "grants": [
+        "82425010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE291068",
+      "filename": "GSE291068_counts.csv.gz",
+      "n_genes": 55401,
+      "n_samples": 34,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "40808575",
+      "grants": [
+        "32025006"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE291141",
+      "filename": "GSE291141_Processed_data_TPMs_allSamples.csv.gz",
+      "n_genes": 53801,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "42168207",
+      "grants": [
+        "82425060"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE292106",
+      "filename": "GSE292106_readcount.txt.gz",
+      "n_genes": 60664,
+      "n_samples": 9,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "41815017",
+      "grants": [
+        "32425034"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE294498",
+      "filename": "GSE294498_raw_counts.txt.gz",
+      "n_genes": 62705,
+      "n_samples": 9,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "42477347",
+      "grants": [
+        "32025016"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE297155",
+      "filename": "GSE297155_gene_expression.txt.gz",
+      "n_genes": 32105,
+      "n_samples": 4,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Danio rerio",
+      "pmid": "40511787",
+      "grants": [
+        "32025014"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE298699",
+      "filename": "GSE298699_TPM_PCMC_sample.txt.gz",
+      "n_genes": 18176,
+      "n_samples": 18,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41195564",
+      "grants": [
+        "32225019"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE298700",
+      "filename": "GSE298700_TPM_mast_cell_samples.txt.gz",
+      "n_genes": 17752,
+      "n_samples": 24,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41195564",
+      "grants": [
+        "32225019"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE298703",
+      "filename": "GSE298703_TPM_peritoneal_sample.txt.gz",
+      "n_genes": 16726,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41195564",
+      "grants": [
+        "32225019"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE301343",
+      "filename": "GSE301343_gene_expression.txt.gz",
+      "n_genes": 17657,
+      "n_samples": 28,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "41738493",
+      "grants": [
+        "82525047"
+      ],
+      "flags_raw": [
+        "NEAR_DUP_COLS(6)"
+      ]
+    },
+    {
+      "gse": "GSE301783",
+      "filename": "GSE301783_A549-expression-matrix.txt.gz",
+      "n_genes": 60307,
+      "n_samples": 9,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "41387548",
+      "grants": [
+        "82025001"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE308198",
+      "filename": "GSE308198_gene_sample_FPKM.txt.gz",
+      "n_genes": 55335,
+      "n_samples": 9,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41128612",
+      "grants": [
+        "82325010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE310284",
+      "filename": "GSE310284_AllSamplesGeneExpressionFPKM.txt.gz",
+      "n_genes": 19844,
+      "n_samples": 6,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41975073",
+      "grants": [
+        "82425042"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE313852",
+      "filename": "GSE313852_expr_allSamples.txt.gz",
+      "n_genes": 55367,
+      "n_samples": 6,
+      "scale": "LOG_OR_ZSCORE",
+      "organism": "Mus musculus",
+      "pmid": "42107071",
+      "grants": [
+        "82325003"
+      ],
+      "flags_raw": [
+        "NEAR_DUP_COLS(6)"
+      ]
+    },
+    {
+      "gse": "GSE319522",
+      "filename": "GSE319522_rawcounts.txt.gz",
+      "n_genes": 22013,
+      "n_samples": 8,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "42545862",
+      "grants": [
+        "82325007"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE325140",
+      "filename": "GSE325140_Rawsample_counts.txt.gz",
+      "n_genes": 55291,
+      "n_samples": 26,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41832971",
+      "grants": [
+        "32425022"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE241770",
+      "filename": "GSE241770_G0G14.5G18.5WT.Acss2KO.readcount.tab.gz",
+      "n_genes": 21767,
+      "n_samples": 1004,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "10090",
+      "pmid": "40393969",
+      "grants": [
+        "32125014"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE158627",
+      "filename": "GSE158627_TKO_VS_WT_ATM.xlsx",
+      "n_genes": 1477,
+      "n_samples": 3,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "33150865",
+      "grants": [
+        "31725010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE319015",
+      "filename": "GSE319015_processed_data_file.xlsx",
+      "n_genes": 22198,
+      "n_samples": 10,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "41734071",
+      "grants": [
+        "32125011"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE241588",
+      "filename": "GSE241588_Huh7_Torin1_input_reads.txt.gz",
+      "n_genes": 9656,
+      "n_samples": 6,
+      "scale": "RAW_INTEGER_COUNTS",
+      "organism": "Homo sapiens",
+      "pmid": "39103523",
+      "grants": [
+        "31925010"
+      ],
+      "flags_raw": []
+    },
+    {
+      "gse": "GSE260684",
+      "filename": "GSE260684_CON_DFO_FAC.txt.gz",
+      "n_genes": 16645,
+      "n_samples": 27,
+      "scale": "CONTINUOUS_TPM_FPKM_OR_EST_COUNTS",
+      "organism": "Mus musculus",
+      "pmid": "39853900",
+      "grants": [
+        "82225001"
+      ],
+      "flags_raw": [
+        "NEAR_DUP_COLS(1)",
+        "EXCEL_DATE_GENES(23)"
+      ]
+    }
+  ]
+}

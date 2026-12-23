@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C193 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 1180px; color: #1f2937; line-height: 1.5; padding: 0 1rem; }
+  h1, h2 { color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.35rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.25rem 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.9rem 1rem; }
+  .kpi .val { font-size: 1.65rem; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 0.85rem; color: #475569; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 0.45rem 0.6rem; text-align: left; }
+  th { background: #f1f5f9; }
+  tr.total { font-weight: 700; background: #ecfdf5; }
+  code { background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+  .alert { background: #fef3c7; border-left: 4px solid #d97706; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  .ok { background: #ecfdf5; border-left: 4px solid #059669; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>Cluster C193 Forensic Audit Report</h1>
+<p><strong>Scope:</strong> C182 Ring-1 Escalation (CAS GIBH <code>Jinxin Xu / Jinsong Liu</code>, 2019–2026, excl. <code>PMC11387744</code>) + 4 Flagship International-Governance Basic Research Institutes Ring-3 (<code>NIBS</code>, <code>CAS CEBSIT/ION</code>, <code>SZBL</code>, <code>CIBR</code>, 2021–2026).</p>
+<p><strong>Zero-Overlap Shield:</strong> <code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>pmcid_overlap=0</code> against 50,110 DOIs / 43,416 PMIDs / 28,426 PMCIDs.</p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">0 / 78</div><div class="lbl">Combined Ring-3 Excel Hits (0.00%)</div></div>
+  <div class="kpi"><div class="val">p = 0.0002675</div><div class="lbl">Two-sided Fisher vs CAMS IBMS/IMM (4/13)</div></div>
+  <div class="kpi"><div class="val">423</div><div class="lbl">Workbooks Audited (10.46M numeric cells)</div></div>
+  <div class="kpi"><div class="val">1</div><div class="lbl">Verified Unretracted Hit (R1 ICLAC MGC-803)</div></div>
+</div>
+
+<h2>Per-Hub Summary &amp; Clean Denominators</h2>
+<table>
+<thead><tr><th>Hub</th><th>Arm</th><th>Accepted</th><th>Distinct PIs</th><th>Excel</th><th>Workbooks</th><th>XMLs</th><th>Numeric Cells</th><th>Formulas</th><th>Excel Hits</th><th>ICLAC Hits</th><th>Fisher <em>p</em> vs 4/13</th></tr></thead>
+<tbody>
+<tr><td><code>R1_CAS_GIBH_XuLiu</code></td><td>R1</td><td>18</td><td>13</td><td>4</td><td>26</td><td>10</td><td>123,870</td><td>167</td><td>0/4</td><td>1</td><td><code>0.133746</code></td></tr>
+<tr><td><code>R3_NIBS</code></td><td>R3</td><td>18</td><td>18</td><td>18</td><td>158</td><td>16</td><td>1,520,693</td><td>889</td><td>0/18</td><td>0</td><td><code>0.0227237</code></td></tr>
+<tr><td><code>R3_CAS_ION</code></td><td>R3</td><td>20</td><td>20</td><td>20</td><td>54</td><td>17</td><td>2,708,024</td><td>357</td><td>0/20</td><td>0</td><td><code>0.0174731</code></td></tr>
+<tr><td><code>R3_SZBL</code></td><td>R3</td><td>20</td><td>20</td><td>20</td><td>76</td><td>18</td><td>1,294,331</td><td>384</td><td>0/20</td><td>0</td><td><code>0.0174731</code></td></tr>
+<tr><td><code>R3_CIBR</code></td><td>R3</td><td>20</td><td>20</td><td>20</td><td>109</td><td>10</td><td>4,808,376</td><td>55,606</td><td>0/20</td><td>0</td><td><code>0.0174731</code></td></tr>
+<tr class="total"><td>Combined Ring-3 (4 institutes)</td><td>R3</td><td>78</td><td>78</td><td>78</td><td>397</td><td>61</td><td>10,331,424</td><td>57,236</td><td>0/78 (0.00%)</td><td>0/61 (0.00%)</td><td><code>0.000267523</code></td></tr>
+</tbody>
+</table>
+
+<div class="ok"><strong>International-Governance Benchmark:</strong> All 4 flagship institutes (NIBS <code>0/18</code>, CAS CEBSIT/ION <code>0/20</code>, SZBL <code>0/20</code>, CIBR <code>0/20</code>) recorded <strong>0.00%</strong> verified Excel Source Data manipulation and <strong>0.00%</strong> body-only ICLAC v14 Table-1 misidentified cell lines.</div>
+
+<div class="alert"><strong>Verified New Hit (Arm 1 — R1_CAS_GIBH_XuLiu):</strong> <code>PMC9249674</code> (<em>iScience</em>, July 2022, DOI: <code>10.1016/j.isci.2022.104591</code>, last/lead author <strong>Jinsong Liu</strong>, CAS GIBH) reports culturing <strong><code>MGC-803</code></strong> (<code>ICLAC-00588</code>, <code>CVCL_5334</code>, Table-1 <code>no_authentic_stock</code>: HeLa somatic hybrid) with zero disclosure or STR authentication statement. Live Crossref status: <strong>Unretracted</strong>.</div>
+
+<h2>0.0% False-Positive Gate Adjudication</h2>
+<ul>
+  <li><strong>Live <code>&lt;f&gt;</code> formulas (57,403 cells):</strong> ElementTree scan found only 1 pattern match (<code>PMC11947274</code> <code>IF(B2&lt;=-0.5,"dependent","independent")</code>, benign threshold rule); 0 synthetic offset/RANDBETWEEN/zero formulas.</li>
+  <li><strong><code>D2_constant_offset_tail_lock</code> (14 raw hits):</strong> All benign (RT-qPCR &Delta;&Delta;Ct, time/voltage axis shifts, background subtraction).</li>
+  <li><strong><code>D5b_dragfill_plus1_mod10</code> (131 raw hits):</strong> All benign (uniform step grid axes and FPLC elution volume <code>ml</code> axis in <code>PMC13561862</code>).</li>
+  <li><strong><code>D3_constant_ratio_zero_f</code> &amp; <code>D3_seeded_stream_affine</code>:</strong> All benign (normalized ratios, fold changes, calibrated mass, <code>p.adjust</code>/<code>qvalue</code>, complementary fractions, time/age/elution axes).</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,1007 @@
+{
+  "generated_at": "2026-12-15T17:36:22Z",
+  "scope": "Wave-2 Deep Raw-Data Forensics across Clusters C1-C7 + SD-L2-01 (Matrices + 88 FASTQs + R1 NGSCheckMate)",
+  "denominators": {
+    "clusters_audited": 12,
+    "unique_gses_discovered": 27,
+    "unique_sra_studies_discovered": 30,
+    "total_ena_runs_discovered": 1134,
+    "expression_matrices_audited": 20,
+    "expression_matrices_clean": 20,
+    "clinical_sex_samples_verified": 233,
+    "fastq_runs_streamed_50k": 88,
+    "fastq_studies_audited": 23,
+    "fastq_pairwise_comparisons": 3828,
+    "fastq_confirmed_duplicates_l1": 0,
+    "r1_ncm_cohorts_audited": 3,
+    "r1_ncm_human_runs_genotyped": 24,
+    "r1_ncm_genotype_pairs_checked": 88
+  },
+  "seed_nature_doi_data_availability": {
+    "10.1038/s41467-026-70222-8": {
+      "cluster": "C1",
+      "http_status": 200,
+      "accessions_found": [
+        "HRA014233"
+      ]
+    },
+    "10.1038/s43018-025-01031-z": {
+      "cluster": "C1",
+      "http_status": 200,
+      "accessions_found": [
+        "GSE103512",
+        "GSE14333",
+        "HRA006866"
+      ]
+    },
+    "10.1038/s43587-025-00927-w": {
+      "cluster": "C2",
+      "http_status": 200,
+      "accessions_found": [
+        "GSE250222",
+        "GSE296744"
+      ]
+    },
+    "10.1038/s41556-025-01610-3": {
+      "cluster": "C3",
+      "http_status": 200,
+      "accessions_found": [
+        "PXD059133"
+      ]
+    },
+    "10.1038/s42255-022-00616-7": {
+      "cluster": "C4",
+      "http_status": 200,
+      "accessions_found": [
+        "GSE124535",
+        "GSE58043",
+        "PRJNA769502",
+        "PXD034782"
+      ]
+    },
+    "10.1038/s41591-024-03405-9": {
+      "cluster": "SD_L2_01",
+      "http_status": 200,
+      "accessions_found": [
+        "GSE41919",
+        "GSE48452",
+        "GSE49541",
+        "GSE84044",
+        "PRJEB14215",
+        "PRJEB6337",
+        "PRJEB65440",
+        "PRJEB66346"
+      ]
+    }
+  },
+  "verified_findings_counts": {
+    "L1": 2,
+    "L2": 1,
+    "INFO": 1
+  },
+  "verified_findings": [
+    {
+      "finding_id": "W2-C6-MTBLS8218",
+      "severity": "L1",
+      "cluster": "C6_Jiang",
+      "pi_lab": "Peng Jiang / Hong Wu (Tsinghua Univ, 82125030)",
+      "paper": "Nature Communications 2024 (PMID 38263319, 2024-01-23)",
+      "accession": "MTBLS8218",
+      "modality": "Metabolomics Repository Compliance",
+      "category": "PERPETUALLY_UNRELEASED_OVER_12M",
+      "detail_zh": "论文发表已满 34.8 个月（近 3 年），正文声明代谢组学原始数据已提交至 MetaboLights (MTBLS8218)，但官方 API 持续返回 HTTP 401 锁定未公开（同文蛋白组 PXD040377/PXD040380 已公开）。",
+      "verification_status": "LIVE_API_VERIFIED"
+    },
+    {
+      "finding_id": "W2-C5-MTBLS10954",
+      "severity": "L1",
+      "cluster": "C5",
+      "pi_lab": "Lili Zhou (Nanfang Hospital SMU, 82225010)",
+      "paper": "Cell Death & Disease 2025 (PMID 39979265, 2025-02-20)",
+      "accession": "MTBLS10954",
+      "modality": "Lipidomics Repository Compliance",
+      "category": "PERPETUALLY_UNRELEASED_OVER_12M",
+      "detail_zh": "论文发表已满 21.8 个月，正文声明脂质组学数据上传至 MetaboLights (MTBLS10954)，官方 API 持续返回 HTTP 401 锁定未公开；同文转录组 GSE252060/PRJNA1057245 全部 6 个原始 FASTQ 经实测为独立样本，但 GEO 附表 GSM7993183_IRI2.txt.gz 存在额外夹带重复 IRI3 列的导出瑕疵。",
+      "verification_status": "LIVE_API_AND_RAW_FASTQ_VERIFIED"
+    },
+    {
+      "finding_id": "W2-C7-PRJNA1231219",
+      "severity": "L2",
+      "cluster": "C7_Xie",
+      "pi_lab": "Hui Xie / Yong Zhou (Central South Univ, 82125023)",
+      "paper": "Bone Research 2026 (PMID 42161908, 2026-05-20)",
+      "accession": "PRJNA1231219",
+      "modality": "RNA-seq Repository Compliance",
+      "category": "UNRELEASED_6_TO_12M",
+      "detail_zh": "论文发表已满 6.9 个月，正文声明原始转录组数据已上传 NCBI SRA (PRJNA1231219)，但 NCBI BioProject、ENA 及 SRA 均检索不到任何公开记录（SRA_cnt=0）。",
+      "verification_status": "LIVE_API_VERIFIED"
+    },
+    {
+      "finding_id": "W2-C1-CONTROLLED-HRA",
+      "severity": "INFO",
+      "cluster": "C1",
+      "pi_lab": "Xiaoping Miao / Jianbo Tian (Wuhan Univ, 81925032/82025030)",
+      "paper": "Nat Commun 2026 (10.1038/s41467-026-70222-8) & Nat Cancer 2025 (10.1038/s43018-025-01031-z)",
+      "accession": "HRA014233; HRA006866",
+      "modality": "Controlled-Access Data Availability",
+      "category": "CONTROLLED_ACCESS_ONLY_NO_PUBLIC_RAW_SEQ",
+      "detail_zh": "C1 两篇旗舰 Nature 系列论文的新测人类原始测序数据均仅托管于受控访问库 GSA-Human (HRA014233 / HRA006866)，课题组 7 篇杰青论文在公开 GEO/SRA 中无自测原始测序数据，无法开展公开免申请 FASTQ 独立核验。",
+      "verification_status": "NATURE_COM_VERIFIED"
+    }
+  ],
+  "audited_matrices": [
+    {
+      "gse": "GSE124535",
+      "clusters": [
+        "C4"
+      ],
+      "file": "GSE124535_HCC.RNA-seq.35.samples.fpkm.txt.gz",
+      "shape": [
+        63652,
+        70
+      ],
+      "max_r": 0.990818,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "Clean expression matrix (0 duplicate/shift/jitter/Poisson/sex anomalies)."
+    },
+    {
+      "gse": "GSE124535",
+      "clusters": [
+        "C4"
+      ],
+      "file": "GSE124535_RAW.tar::merged_70_gsm_files (GSM3536049_L001P.fpkm.txt.gz)",
+      "shape": [
+        63652,
+        70
+      ],
+      "max_r": 0.990818,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "Clean expression matrix (0 duplicate/shift/jitter/Poisson/sex anomalies)."
+    },
+    {
+      "gse": "GSE175759",
+      "clusters": [
+        "C5"
+      ],
+      "file": "GSE175759_RAW.tar::merged_90_gsm_files (GSM5345902_sample1.txt.gz)",
+      "shape": [
+        57820,
+        90
+      ],
+      "max_r": 0.998156,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "All 90 human nephropathy samples clean (max_r=0.9982, 0 duplicate/jitter/Poisson flags, 0 true dual-sex contaminations at XIST>=6 & Y>=6; initial flags were 3-10 background XIST reads in deep male RNA-seq)."
+    },
+    {
+      "gse": "GSE193282",
+      "clusters": [
+        "C5"
+      ],
+      "file": "GSE193282_gene_fpkm_CD44.txt.gz",
+      "shape": [
+        54532,
+        6
+      ],
+      "max_r": 0.989976,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "6 sample cols (WT_1..3, CD44_KO_1..3) clean; initial r=0.999998 flag was gene_start vs gene_end coordinates."
+    },
+    {
+      "gse": "GSE193282",
+      "clusters": [
+        "C5"
+      ],
+      "file": "GSE193282_gene_fpkm_beta-catenin.txt.gz",
+      "shape": [
+        54532,
+        6
+      ],
+      "max_r": 0.990305,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "6 sample cols (WT_1..3, B_cat_KO_1..3) clean; initial r=0.999998 flag was gene_start vs gene_end coordinates."
+    },
+    {
+      "gse": "GSE254004",
+      "clusters": [
+        "C2"
+      ],
+      "file": "GSE254004_gene_count.txt.txt.gz",
+      "shape": [
+        55565,
+        6
+      ],
+      "max_r": 0.99953,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "KO1 vs KO3 r_raw=0.999530 verified biological replicate (r_log2=0.9889, Poisson dispersion=1.224 > 1.0, log2FC kurtosis=+8.10, exact_eq=0.185%); gene_start/gene_end excluded."
+    },
+    {
+      "gse": "GSE254004",
+      "clusters": [
+        "C2"
+      ],
+      "file": "GSE254004_gene_fpkm.txt.txt.gz",
+      "shape": [
+        55565,
+        6
+      ],
+      "max_r": 0.9985,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "Clean after excluding gene_start/gene_end annotation columns."
+    },
+    {
+      "gse": "GSE263864",
+      "clusters": [
+        "C2"
+      ],
+      "file": "GSE263864_raw-counts.txt.gz",
+      "shape": [
+        9126,
+        5
+      ],
+      "max_r": 0.996411,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN_NAMING_NOTE",
+      "note": "File named raw-counts.txt.gz on GEO actually contains explicitly labeled TPM columns ('Aged TPM', 'Aged_sec TPM'); no column duplication or jitter."
+    },
+    {
+      "gse": "GSE296744",
+      "clusters": [
+        "C2"
+      ],
+      "file": "GSE296744_mRNA_FPKM.txt.gz",
+      "shape": [
+        67415,
+        17
+      ],
+      "max_r": 0.992924,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "Clean expression matrix (0 duplicate/shift/jitter/Poisson/sex anomalies)."
+    },
+    {
+      "gse": "GSE84188",
+      "clusters": [
+        "C6_Jiang"
+      ],
+      "file": "GSE84188_norm_matrix_corrected.txt.gz",
+      "shape": [
+        14288,
+        42
+      ],
+      "max_r": 0.998846,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "Clean expression matrix (0 duplicate/shift/jitter/Poisson/sex anomalies)."
+    },
+    {
+      "gse": "GSE252060",
+      "clusters": [
+        "C5"
+      ],
+      "file": "GSE252060_RAW.tar (6 UTF-16 GSM count files)",
+      "shape": [
+        54532,
+        6
+      ],
+      "max_r": 0.996374,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN_WITH_EXPORT_QUIRK",
+      "note": "True 6 biological count columns (IRI1..3, CD44_KO_IRI1..3) are all distinct (max_r=0.9964, 0 jitter/Poisson flags, corroborated by all 6 distinct raw FASTQs in PRJNA1057245). Minor GEO file export quirk: GSM7993183_IRI2.txt.gz accidentally includes an extra duplicate 'IRI3' column alongside its true 'IRI2' column."
+    },
+    {
+      "gse": "GSE296744",
+      "clusters": [
+        "C2"
+      ],
+      "file": "GSE296744_mRNA_POI_vs_C.DE_ALL.annotaion2.xlsx",
+      "shape": [
+        0,
+        0
+      ],
+      "max_r": null,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "Native ZIP/XML Excel audit: 0 hidden sheets, 0 formulas, 0 RAND/offset formula leaks."
+    },
+    {
+      "gse": "GSE154127",
+      "clusters": [
+        "C4"
+      ],
+      "file": "GSE154127_series_matrix.txt.gz",
+      "shape": [
+        135750,
+        10
+      ],
+      "max_r": 0.959787,
+      "clinical_sex_checked": 10,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix audited (10 clinical sex labels verified, 0 anomalies)."
+    },
+    {
+      "gse": "GSE181614",
+      "clusters": [
+        "C4"
+      ],
+      "file": "GSE181614_series_matrix.txt.gz",
+      "shape": [
+        58944,
+        10
+      ],
+      "max_r": 0.987123,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix clean (0 duplicate/shift/jitter anomalies)."
+    },
+    {
+      "gse": "GSE41919",
+      "clusters": [
+        "SD_L2_01"
+      ],
+      "file": "GSE41919_series_matrix.txt.gz",
+      "shape": [
+        42405,
+        19
+      ],
+      "max_r": 0.991371,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix clean (0 duplicate/shift/jitter anomalies)."
+    },
+    {
+      "gse": "GSE48452",
+      "clusters": [
+        "SD_L2_01"
+      ],
+      "file": "GSE48452_series_matrix.txt.gz",
+      "shape": [
+        33297,
+        73
+      ],
+      "max_r": 0.989459,
+      "clinical_sex_checked": 73,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix audited (73 clinical sex labels verified, 0 anomalies)."
+    },
+    {
+      "gse": "GSE49541",
+      "clusters": [
+        "SD_L2_01"
+      ],
+      "file": "GSE49541_series_matrix.txt.gz",
+      "shape": [
+        54675,
+        72
+      ],
+      "max_r": 0.993715,
+      "clinical_sex_checked": 0,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix clean (0 duplicate/shift/jitter anomalies)."
+    },
+    {
+      "gse": "GSE51260",
+      "clusters": [
+        "C4"
+      ],
+      "file": "GSE51260_series_matrix.txt.gz",
+      "shape": [
+        27126,
+        12
+      ],
+      "max_r": 0.990443,
+      "clinical_sex_checked": 12,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix audited (12 clinical sex labels verified, 0 anomalies)."
+    },
+    {
+      "gse": "GSE58043",
+      "clusters": [
+        "C4"
+      ],
+      "file": "GSE58043_series_matrix.txt.gz",
+      "shape": [
+        62738,
+        14
+      ],
+      "max_r": 0.981021,
+      "clinical_sex_checked": 14,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix audited (14 clinical sex labels verified, 0 anomalies)."
+    },
+    {
+      "gse": "GSE84044",
+      "clusters": [
+        "SD_L2_01"
+      ],
+      "file": "GSE84044_series_matrix.txt.gz",
+      "shape": [
+        54675,
+        124
+      ],
+      "max_r": 0.99225,
+      "clinical_sex_checked": 124,
+      "sex_mismatches": 0,
+      "jitter_hits": 0,
+      "poisson_hits": 0,
+      "status": "CLEAN",
+      "note": "GEO series_matrix audited (124 clinical sex labels verified, 0 anomalies)."
+    }
+  ],
+  "r1_ngscheckmate_cohorts": [
+    {
+      "study_id": "PRJNA1260993",
+      "clusters": [
+        "C2"
+      ],
+      "samples_genotyped": 8,
+      "total_pairs": 28,
+      "matched_pairs": 0,
+      "unmatched_pairs": 28,
+      "min_depth_range": [
+        1.39,
+        2.83
+      ],
+      "vaf_corr_range": [
+        -0.0045,
+        0.3436
+      ],
+      "matched_pair_details": [],
+      "all_pairs_sample": [
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483450__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2204,
+          "min_depth": 1.39
+        },
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483451__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2461,
+          "min_depth": 2.83
+        },
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483454__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.322,
+          "min_depth": 2.08
+        },
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483456__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.235,
+          "min_depth": 2.27
+        },
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483459__Human_granulosa_cells_from_con",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.294,
+          "min_depth": 1.46
+        },
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483462__Human_granulosa_cells_from_con",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2242,
+          "min_depth": 2.46
+        },
+        {
+          "sample_a": "SRR33483448__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483463__Human_granulosa_cells_from_con",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3124,
+          "min_depth": 1.98
+        },
+        {
+          "sample_a": "SRR33483450__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483451__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2484,
+          "min_depth": 1.39
+        },
+        {
+          "sample_a": "SRR33483450__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483454__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2149,
+          "min_depth": 1.39
+        },
+        {
+          "sample_a": "SRR33483450__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483456__Human_granulosa_cells_from_POI",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3349,
+          "min_depth": 1.39
+        },
+        {
+          "sample_a": "SRR33483450__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483459__Human_granulosa_cells_from_con",
+          "ncm_call": "unmatched",
+          "vaf_correlation": -0.0045,
+          "min_depth": 1.39
+        },
+        {
+          "sample_a": "SRR33483450__Human_granulosa_cells_from_POI",
+          "sample_b": "SRR33483462__Human_granulosa_cells_from_con",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3414,
+          "min_depth": 1.39
+        }
+      ]
+    },
+    {
+      "study_id": "PRJNA328248",
+      "clusters": [
+        "C6_Jiang"
+      ],
+      "status": "insufficient_fastqs"
+    },
+    {
+      "study_id": "PRJNA716518",
+      "clusters": [
+        "C7_Chen"
+      ],
+      "status": "insufficient_fastqs"
+    },
+    {
+      "study_id": "PRJNA733490",
+      "clusters": [
+        "C5"
+      ],
+      "samples_genotyped": 10,
+      "total_pairs": 45,
+      "matched_pairs": 3,
+      "unmatched_pairs": 42,
+      "min_depth_range": [
+        1.23,
+        3.17
+      ],
+      "vaf_corr_range": [
+        -0.0207,
+        0.4765
+      ],
+      "matched_pair_details": [
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678577__IgAN_sample45",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.4765,
+          "min_depth": 1.23,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR14678569__IgAN_sample37",
+          "sample_b": "SRR14678586__Control_sample54",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.4344,
+          "min_depth": 1.23,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR14678586__Control_sample54",
+          "sample_b": "SRR14678612__Membranous nephropathy_sample8",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.455,
+          "min_depth": 1.23,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        }
+      ],
+      "all_pairs_sample": [
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678537__IgAN_sample5",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3514,
+          "min_depth": 1.36,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678569__IgAN_sample37",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2593,
+          "min_depth": 1.36,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678571__IgAN_sample39",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3043,
+          "min_depth": 1.36,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678577__IgAN_sample45",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.4765,
+          "min_depth": 1.23,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678583__Control_sample51",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3653,
+          "min_depth": 1.36,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678586__Control_sample54",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3945,
+          "min_depth": 1.23,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678612__Membranous nephropathy_sample8",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3132,
+          "min_depth": 1.36,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678619__minimal change disease_sample8",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2586,
+          "min_depth": 1.3,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678533__IgAN_sample1",
+          "sample_b": "SRR14678620__minimal change disease_sample8",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.3758,
+          "min_depth": 1.36,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678537__IgAN_sample5",
+          "sample_b": "SRR14678569__IgAN_sample37",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2895,
+          "min_depth": 3.09,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678537__IgAN_sample5",
+          "sample_b": "SRR14678571__IgAN_sample39",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.273,
+          "min_depth": 3.0,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR14678537__IgAN_sample5",
+          "sample_b": "SRR14678577__IgAN_sample45",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.2716,
+          "min_depth": 1.23,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        }
+      ]
+    },
+    {
+      "study_id": "PRJNA769502",
+      "clusters": [
+        "C4"
+      ],
+      "status": "insufficient_fastqs"
+    },
+    {
+      "study_id": "PRJNA893398",
+      "clusters": [
+        "C3"
+      ],
+      "samples_genotyped": 6,
+      "total_pairs": 15,
+      "matched_pairs": 6,
+      "unmatched_pairs": 9,
+      "min_depth_range": [
+        1.51,
+        1.6
+      ],
+      "vaf_corr_range": [
+        -0.0649,
+        0.9111
+      ],
+      "matched_pair_details": [
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031765__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.9111,
+          "min_depth": 1.6,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031771__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.8604,
+          "min_depth": 1.51,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031765__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031771__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.7449,
+          "min_depth": 1.51,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031768__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031770__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.7145,
+          "min_depth": 1.55,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031768__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031773__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.6468,
+          "min_depth": 1.55,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031770__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031773__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.6994,
+          "min_depth": 1.57,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        }
+      ],
+      "all_pairs_sample": [
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031765__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.9111,
+          "min_depth": 1.6,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031768__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": -0.0111,
+          "min_depth": 1.55,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031770__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": -0.0242,
+          "min_depth": 1.59,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031771__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.8604,
+          "min_depth": 1.51,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031764__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031773__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": -0.015,
+          "min_depth": 1.57,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031765__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031768__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.1141,
+          "min_depth": 1.55,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031765__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031770__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": -0.0649,
+          "min_depth": 1.59,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031765__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031771__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.7449,
+          "min_depth": 1.51,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031765__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031773__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.0379,
+          "min_depth": 1.57,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031768__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031770__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.7145,
+          "min_depth": 1.55,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        },
+        {
+          "sample_a": "SRR22031768__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031771__T24 and UMUC14 cell samples",
+          "ncm_call": "unmatched",
+          "vaf_correlation": 0.1233,
+          "min_depth": 1.51,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "expected_independent_unmatched"
+        },
+        {
+          "sample_a": "SRR22031768__T24 and UMUC14 cell samples",
+          "sample_b": "SRR22031773__T24 and UMUC14 cell samples",
+          "ncm_call": "matched",
+          "vaf_correlation": 0.6468,
+          "min_depth": 1.55,
+          "donor_a": null,
+          "donor_b": null,
+          "evaluation": "L1_unexpected_genotype_match"
+        }
+      ]
+    }
+  ],
+  "fastq_manual_verification_notes": {
+    "total_runs_ok": 88,
+    "max_within_study_sourmash_containment": 0.45059,
+    "max_cross_study_sourmash_containment": 0.33369,
+    "rejected_false_positives": [
+      "25 flat-Phred Q30 ('?') runs confirmed as official NCBI SRA-Lite quality simplification (not synthetic reads).",
+      "4 stripped '@1..@50000' header runs (3 in PRJNA733490, 1 in PRJNA769502) caused 6 spurious Read-ID collisions with 0 shared sequences across studies.",
+      "PRJEB66346 ERR12095621 vs ERR12095640 (containment=0.451) confirmed as Illumina MiSeq gut metagenome RNA-Seq (shared bacterial 16S/23S rRNA), 0 shared Read IDs.",
+      "11 within-study shared Flowcell/Lane groups confirmed as normal same-batch Illumina multiplexing."
+    ]
+  }
+}

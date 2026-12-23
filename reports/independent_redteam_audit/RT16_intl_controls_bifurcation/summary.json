@@ -1,0 +1,49 @@
+{
+  "agent_id": "RT16_intl_controls_bifurcation",
+  "audit_date": "2026-12-21",
+  "overall_claim_status": "PARTIALLY_CORROBORATED_WITH_DENOMINATOR_AND_SCANNER_DEFECTS",
+  "quarantine_audit": {
+    "master_csv_rows": 1539,
+    "non_cn_control_dois_checked": 360,
+    "r1_non_cn_dois": 300,
+    "m31_non_cn_dois": 60,
+    "leaks_into_master_csv": 0
+  },
+  "denominator_audit": {
+    "pure_useu_nature_papers_claimed": 240,
+    "pure_useu_nature_papers_actual": 240,
+    "pure_useu_nature_cross_wave_overlaps": 0,
+    "pure_useu_nature_empty_papers": 0,
+    "pure_useu_nature_workbooks_claimed_v3": ">1060",
+    "pure_useu_nature_workbooks_actual": 1035,
+    "pure_useu_nature_xlsx": 1022,
+    "pure_useu_nature_xls": 13,
+    "workbook_overstatement_defect": "v3 claims '>1,060 workbooks', actual verified sum is 1,035 (overstated by >=25 workbooks)"
+  },
+  "scanner_capability_gaps_found": {
+    "M36": ["no_xlrd_xls_parse", "no_midpoint_check", "no_rule7_partial_70pct_delta"],
+    "M38": ["no_xlrd_xls_parse", "no_midpoint_check", "no_rule7_partial_70pct_delta"],
+    "M37": ["no_rule7_partial_70pct_delta"],
+    "M39": ["no_rule7_partial_70pct_delta"],
+    "M40": ["no_rule7_partial_70pct_delta"],
+    "M41": []
+  },
+  "independent_rescan_results": {
+    "total_workbooks_rescanned": 1228,
+    "xls_parsed_ok": 14,
+    "xls_failed": 0,
+    "rand_formulas_found": 0,
+    "susp_arith_formula_workbooks": 39,
+    "non_1x_candidate_papers": 71,
+    "new_confirmed_synthetic_in_useu_240": 0,
+    "new_confirmed_synthetic_in_jp_20": 0,
+    "new_confirmed_synthetic_in_kr_20": 0
+  },
+  "key_hits_verified": {
+    "sg_synthetic_confirmed": 2,
+    "sg_zero_cn_hk_tw_mo_aff": true,
+    "useu_nature_exact_1x_confirmed": 8,
+    "m31_us_hawaii_sciadv_synthetic_confirmed": 1,
+    "m31_us_hawaii_extra_finding": "7,882 spectral rows (not just 999); t=2200s (X) also scaled 0.813769x of t=1400s (P); OpenAlex last/corr author is Zesen Wang (AI listed Kaiser RI)"
+  }
+}

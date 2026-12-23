@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cluster C22 法医学审计报告 — 西交大一附院升级深挖（侯鹏 + 黄宁/北大桥 + 刘静）</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --card2:#162032; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --l1:#ef4444; --l2:#f59e0b; --clean:#10b981; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width:1260px; margin:0 auto; padding:28px 22px 60px; }
+  header { background:linear-gradient(135deg,#1e293b,#0f172a); border:1px solid var(--border); border-radius:14px; padding:24px 28px; margin-bottom:24px; }
+  h1 { margin:0 0 8px; font-size:1.65rem; color:#f8fafc; }
+  h2 { margin:30px 0 14px; font-size:1.25rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+  h3 { margin:10px 0 8px; font-size:1.05rem; color:#f8fafc; }
+  .subtitle { color:var(--muted); font-size:0.92rem; margin:0; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:14px; margin:20px 0 26px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .kpi .val { font-size:1.7rem; font-weight:700; color:#f8fafc; }
+  .kpi .lbl { font-size:0.82rem; color:var(--muted); margin-top:4px; }
+  .kpi.kpi-l1 .val { color:var(--l1); }
+  .kpi.kpi-l2 .val { color:var(--l2); }
+  .kpi.kpi-clean .val { color:var(--clean); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:10px; overflow:hidden; margin:14px 0 22px; font-size:0.88rem; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0b1220; color:#cbd5e1; font-weight:600; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  tr.total-row { background:#172554; font-weight:600; }
+  .subdesc { font-size:0.78rem; color:var(--muted); margin-top:2px; font-weight:400; }
+  .muted { color:var(--muted); font-size:0.8rem; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:0.78rem; font-weight:700; }
+  .badge-l1 { background:rgba(239,68,68,.2); color:#fca5a5; border:1px solid #ef4444; }
+  .badge-l2 { background:rgba(245,158,11,.2); color:#fcd34d; border:1px solid #f59e0b; }
+  .badge-clean { background:rgba(16,185,129,.2); color:#6ee7b7; border:1px solid #10b981; }
+  .badge-zero { background:rgba(148,163,184,.12); color:#94a3b8; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.76rem; background:#0f172a; border:1px solid var(--border); color:#cbd5e1; margin-left:6px; }
+  .status-chip { color:#fca5a5; border-color:rgba(239,68,68,.4); }
+  .finding-card { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:16px 0; }
+  .finding-card.tier-l1 { border-left-color:var(--l1); }
+  .finding-card.tier-l2 { border-left-color:var(--l2); }
+  .finding-head { margin-bottom:8px; }
+  .meta, .loc { font-size:0.88rem; color:#cbd5e1; }
+  .attr-note { background:var(--card2); border-left:3px solid var(--clean); padding:8px 12px; border-radius:6px; font-size:0.86rem; color:#cbd5e1; }
+  .callout { background:var(--card2); border:1px solid var(--border); border-left:4px solid var(--clean); border-radius:10px; padding:14px 18px; margin:16px 0; font-size:0.92rem; }
+  code { background:#0b1220; padding:1px 5px; border-radius:4px; font-size:0.85em; color:#7dd3fc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C22 法医学集群扩展审计报告</h1>
+    <p class="subtitle">西安交通大学第一附属医院升级深挖：侯鹏（C22-A） + 黄宁 / 北大合作桥（C22-B） + 刘静（C22-C） · 零重叠 · 零误报 · 零株连</p>
+    <p class="subtitle" style="margin-top:6px;">生成时间 (UTC): 2026-12-15T17:57:04.638272+00:00 ｜ 计算节点: R2 服务器 ｜ 排除 C3 已审池: 325 篇（22 篇直接重叠已从新增分母剥离）</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">191</div><div class="lbl">全新消歧探测论文（排除347同名+22 C3重叠）</div></div>
+    <div class="kpi"><div class="val">14 / 43</div><div class="lbl">全新 `.xlsx` 论文 / 工作簿（806,510 格）</div></div>
+    <div class="kpi kpi-l1"><div class="val">1</div><div class="lbl">新确认未撤稿 L1（33020662 Fig.7a 20/20复制）</div></div>
+    <div class="kpi kpi-l2"><div class="val">1 + 1</div><div class="lbl">新确认 L2（1项Excel精度异常 + 1项3/4图像勘误群）</div></div>
+    <div class="kpi kpi-clean"><div class="val">12/14 (85.7%)</div><div class="lbl">核验清白 `.xlsx` 论文（北大桥 4/4、侯鹏 4/4 全清白）</div></div>
+    <div class="kpi"><div class="val">0 / 86</div><div class="lbl">RW撤稿（0） / OA XML statcheck错误（0/86）</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>核心零株连结论：</strong>
+    (1) <strong>北京大学滕俊琳/陈建国合作桥（C22B_Ring2_PKU_TengChen）100% 核验清白</strong>（4/4 开放 Source Data `.xlsx` 含 2026 年 35.1 MB <em>Nat Commun</em> 全清白，0 撤稿，0 勘误），将 <code>C3-L1-03</code> 的 174 格液滴克隆精准定位于交大一作/末位通讯稿件整理环节；
+    (2) <strong>侯鹏课题组（C22A）</strong>除 C3 种子 <code>43058217</code> 外，其余 4/4 开放 `.xlsx` 文献全清白、0 撤稿、0 图像勘误（仅 1 处 L3 级 1 位 GEO 笔误 <code>GSE512512 → GSE51212</code>），但有 100 篇全新无 `.xlsx` 论文已排队待图像核查；
+    (3) <strong>刘静（C22C）</strong>33 篇全新独立文献中，<strong>3/4（75.0%）官方勘误为图像重复/整图替换勘误</strong>（均由其担任共同一作或末位通讯，含 2025 年 <em>Neoplasia</em> <code>MS023</code> 克隆图重复），另有 1 项 <em>Nat Cell Biol</em> 2020 L2 精度异常；
+    (4) <strong>黄宁（C22B）</strong>NIH 博后阶段 <em>Nature Metabolism</em> 2020 论文（三作，<code>core.xml=Sunan Li</code>）检出 <code>C22-L1-01</code>（<code>Fig. 7a AA===AB</code> 20/20 位级复制并进入已发表 RM-ANOVA <code>DF=59</code>）。
+  </div>
+
+  <h2>一、子集群分环统计与清白分母表（100% 新增，零 C3 重叠）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>子集群与严格消歧口径</th>
+        <th class="num">新增论文</th>
+        <th class="num">剔除C3重叠</th>
+        <th class="num">OA XML(错)</th>
+        <th class="num">审计 `.xlsx` 论文</th>
+        <th class="num">新 L1</th>
+        <th class="num">新 L2</th>
+        <th class="num">CLEAN</th>
+        <th class="num">RW撤稿</th>
+        <th class="num">勘误(图)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>C22A_Ring1_PengHou</strong><div class='subdesc'>Peng Hou (FAH-XJTU Endocrinology &amp; Tumor Precision Medicine, ORCID 0000-0001-7010-7944, 2016-2026; excl. 2 C3-audited incl. Seed 43058217)</div></td><td class='num'>104</td><td class='num'>2</td><td class='num'>43 (0)</td><td class='num'>4 <span class='muted'>(6簿/14表/146,143格)</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class='badge badge-clean'>4</span></td><td class='num'>0</td><td class='num'>1 (0图)</td></tr><tr><td><strong>C22A_Ring2_CoreLab</strong><div class='subdesc'>Peng Hou Core Lab Co-PIs/First Authors without Peng Hou (Meiju Ji / Zhen Yang, FAH-XJTU, 2016-2026)</div></td><td class='num'>2</td><td class='num'>0</td><td class='num'>1 (0)</td><td class='num'>0 <span class='muted'>(0簿/0表/0格)</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class='badge badge-clean'>0</span></td><td class='num'>0</td><td class='num'>0 (0图)</td></tr><tr><td><strong>C22B_Ring1_NingHuang</strong><div class='subdesc'>Ning Huang (FAH-XJTU Anesthesiology &amp; Brain Science / XJTU Neurosci + NIH/PKU career, ORCID 0000-0002-8233-2572, 2016-2026; excl. Seed 42098154)</div></td><td class='num'>30</td><td class='num'>1</td><td class='num'>16 (0)</td><td class='num'>2 <span class='muted'>(9簿/33表/78,841格)</span></td><td class='num'><span class="badge badge-l1">1</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class='badge badge-clean'>1</span></td><td class='num'>0</td><td class='num'>0 (0图)</td></tr><tr><td><strong>C22B_Ring2_PKU_TengChen</strong><div class='subdesc'>PKU Bridge: Junlin Teng (0000-0002-7611-0631) &amp; Jianguo Chen (Peking Univ, 2016-2026; strictly disjoint from Ning Huang)</div></td><td class='num'>22</td><td class='num'>0</td><td class='num'>13 (0)</td><td class='num'>4 <span class='muted'>(5簿/29表/21,391格)</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class='badge badge-clean'>4</span></td><td class='num'>0</td><td class='num'>0 (0图)</td></tr><tr><td><strong>C22C_Ring1_JingLiu</strong><div class='subdesc'>Jing Liu (FAH-XJTU Urology / BIDMC Harvard, ORCID 0000-0002-3113-4015, 2018-2026; strictly excl. 19 C3-probed papers incl. Seed 37193698)</div></td><td class='num'>33</td><td class='num'>19</td><td class='num'>13 (0)</td><td class='num'>4 <span class='muted'>(23簿/70表/560,135格)</span></td><td class='num'><span class="badge badge-zero">0</span></td><td class='num'><span class="badge badge-l2">1 (+1图勘)</span></td><td class='num'><span class='badge badge-clean'>3</span></td><td class='num'>0</td><td class='num'>4 (3图)</td></tr><tr class="total-row"><td><strong>TOTAL_C22_NEW</strong><div class='subdesc'>All Cluster C22 Sub-Targets Combined (100% NEW papers, strictly excluding all 325 C3-probed / 57 C3-xlsx papers)</div></td><td class='num'>191</td><td class='num'>22</td><td class='num'>86 (0)</td><td class='num'>14 <span class='muted'>(43簿/146表/806,510格)</span></td><td class='num'><span class="badge badge-l1">1</span></td><td class='num'><span class="badge badge-l2">1 (+1图勘)</span></td><td class='num'><span class='badge badge-clean'>12</span></td><td class='num'>0</td><td class='num'>5 (3图)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、全新逐格核验 L1 / L2 级异常证据卡</h2>
+  
+        <div class="finding-card tier-l1">
+          <div class="finding-head">
+            <span class="badge badge-l1">C22-L1-01 · L1</span>
+            <span class="chip">C22B_Ring1_NingHuang</span>
+            <span class="chip">SourceData_Excel</span>
+            <span class="chip status-chip">UNRETRACTED (Published 2020-09-21)</span>
+          </div>
+          <h3>Nature Metabolism (2020) — AMPK–PAK–myosin VI axis recruits axonal mitochondria to presynaptic terminals to sustain synaptic transmission</h3>
+          <p class="meta"><strong>PMID:</strong> <code>33020662</code> &nbsp;|&nbsp; <strong>DOI:</strong> <code>10.1038/s42255-020-00289-0</code> &nbsp;|&nbsp; <strong>关键作者:</strong> Sunan Li (1st), ..., Ning Huang (3/4, NIH/NINDS postdoc), Zu-Hang Sheng (Senior, NIH/NINDS)</p>
+          <p class="loc"><strong>精确定位:</strong> <code>42255_2020_289_MOESM12_ESM.xlsx :: 7a!AA2:AA21 vs 7a!AB2:AB21 (20/20 cells, 0 formulas)</code></p>
+          <p><strong>异常类型:</strong> Within-Group Individual Patch-Clamp Trace Exact Duplication Inflating Sample Size n (18-&gt;19) in Published Two-Way RM-ANOVA</p>
+          <p><strong>逐格核验铁证:</strong> In Source Data Fig. 7a (paired cortical neuron 20 Hz whole-cell patch-clamp EPSC depression, 20 action-potential timepoints), individual recording #18 (Col AA: &#x27;ddH2O&#x27;, AA2:AA21) and #19 (Col AB: &#x27;ddH2O&#x27;, AB2:AB21) are 100% bit-for-bit identical across all 20/20 7-decimal values (1, 0.6516802, 0.5112812, 0.4386676, 0.4664297, 0.3830797, ..., 0.3654186; 0 formulas). Both identical copies directly entered the embedded Prism Two-Way RM-ANOVA and published Fig. 7a caption (F(2,59)=7.764, P=0.0010, N=62=19+24+19, DF_Subject=59). SciPy recomputation exactly reproduces published F(2,59)=7.7643 (P=0.001015) with duplicate AB included, vs F(2,58)=7.6801 (P=0.001099) after removing AB (qualitative P&lt;0.01 preserved, but verified sample-size inflation). Note: Same paper also reuses identical control columns across separate panels (1k/2l/5k CTRL/DMSO/AICAR/PTX 30-34 cells; 2d/4n WT/WT-MYO6 30 cells; 7c/7d GFP Ctr n=22 x 10=220 cells) without legend disclosure; kept analytically distinct from within-group duplicate AA===AB.</p>
+          <p class="attr-note"><strong>责任边界与零株连说明:</strong> core.xml creator/lastModifiedBy=&#x27;Sunan Li&#x27; (1st author, NIH/NINDS); Ning Huang is 3rd/4 authors during NIH postdoc prior to joining FAH-XJTU. Zero guilt-by-association: attribution explicitly distinguished.</p>
+        </div>
+        
+        <div class="finding-card tier-l2">
+          <div class="finding-head">
+            <span class="badge badge-l2">C22-L2-01 · L2</span>
+            <span class="chip">C22C_Ring1_JingLiu</span>
+            <span class="chip">SourceData_Excel</span>
+            <span class="chip status-chip">UNRETRACTED (Published 2020-02-17)</span>
+          </div>
+          <h3>Nature Cell Biology (2020) — Hippo-mediated phosphorylation of Raptor restricts mTORC1 activation and suppresses tumorigenesis</h3>
+          <p class="meta"><strong>PMID:</strong> <code>32015438</code> &nbsp;|&nbsp; <strong>DOI:</strong> <code>10.1038/s41556-020-0463-6</code> &nbsp;|&nbsp; <strong>关键作者:</strong> Middle author Jing Liu (11/21, BIDMC/Harvard), Wenyi Wei (Co-Senior, BIDMC/Harvard)</p>
+          <p class="loc"><strong>精确定位:</strong> <code>41556_2020_463_MOESM7_ESM.xlsx :: Statistical Source Data Fig. 5!C28:C30</code></p>
+          <p><strong>异常类型:</strong> Mixed-Precision / Truncated Cq Entry Anomaly Inside 13-Decimal Raw qPCR Instrument Export</p>
+          <p><strong>逐格核验铁证:</strong> Across 119 qPCR Cq cells in Fig. 5b/5c/5f (MOESM7_ESM.xlsx), 116/119 cells are raw 13-decimal instrument exports (e.g., C25=26.429698566257599, C26=26.450053344440299, C27=26.360989358963302), including GADPH S606A (C10:C12) and GLUT1 WT/S606D (C22:C27). ONLY the 3 replicate cells of Fig. 5b GLUT1 S606A appear as 1-2 decimal values in raw XML (&lt;v&gt;25.26&lt;/v&gt;, &lt;v&gt;25.7&lt;/v&gt;, &lt;v&gt;25.31&lt;/v&gt;). Benign alternative: single triplicate re-assayed on a 2-decimal qPCR export. (Note: identical GADPH C35:C43 vs C98:C106 across Fig. 5c/5f is cleared as benign shared cDNA plate.)</p>
+          <p class="attr-note"><strong>责任边界与零株连说明:</strong> core.xml creator/lastModifiedBy=&#x27;小 鱼&#x27;; Jing Liu is middle author (11/21) in Wenyi Wei Harvard lab. Strictly graded L2 (not L1) because a benign 2-decimal qPCR software re-run cannot be ruled out from Source Data alone.</p>
+        </div>
+        
+        <div class="finding-card tier-l2">
+          <div class="finding-head">
+            <span class="badge badge-l2">C22-L2-02 · L2</span>
+            <span class="chip">C22C_Ring1_JingLiu</span>
+            <span class="chip">Image_Errata_Pattern</span>
+            <span class="chip status-chip">3/4 CORRECTED VIA OFFICIAL IMAGE ERRATA (2023-2025)</span>
+          </div>
+          <h3>Nature Communications (2021) / Cell Death &amp; Differentiation (2022) / Neoplasia (2023) (2023) — Cluster of 3/4 (75%) Image-Duplication / Figure-Replacement Errata on Co-First &amp; Senior-Author Papers of Jing Liu</h3>
+          <p class="meta"><strong>PMID:</strong> <code>34795215;35217790;37269817</code> &nbsp;|&nbsp; <strong>DOI:</strong> <code>10.1038/s41467-021-26871-y;10.1038/s41418-022-00960-x;10.1016/j.neo.2023.100912</code> &nbsp;|&nbsp; <strong>关键作者:</strong> Jing Liu (Co-First on 34795215 &amp; 35217790; Senior/Last Author on 37269817), Wenyi Wei (Co-Senior)</p>
+          <p class="loc"><strong>精确定位:</strong> <code>Official notices PMID 40745173 (PMC12313855), PMID 35440730 (PMC9883215), PMID 40273836 (PMC12041750)</code></p>
+          <p><strong>异常类型:</strong> Recurrent Published Western Blot &amp; Colony-Formation Image Duplication Errata (incl. Same PRMT1 Inhibitor MS023 as Seed C3-L1-01)</p>
+          <p><strong>逐格核验铁证:</strong> (1) PMID 34795215 (Nat Commun 2021, Co-First Jing Liu) -&gt; Correction 2025-07-31 (PMID 40745173): Fig. 4d Tubulin Western blot inadvertently duplicated from Fig. 4h (replaced with Vinculin + corrected Source Data); (2) PMID 35217790 (Cell Death Differ 2022, Co-First Jing Liu) -&gt; Correction 2023-01 (PMID 35440730): error in Fig. 6 requiring full corrected figure replacement; (3) PMID 37269817 (Neoplasia 2023, Senior/Last Author Jing Liu, &#x27;PRMT1 methylates METTL14&#x27;) -&gt; Corrigendum 2025-07 (PMID 40273836): Fig. 6C inadvertently redisplayed EV colony-formation image as EV+MS023 — using the exact same PRMT1 inhibitor MS023 as Jing Liu&#x27;s unretracted L1 seed C3-L1-01 (Nat Commun 2023 PMID 37193698).</p>
+          <p class="attr-note"><strong>责任边界与零株连说明:</strong> Strictly excludes benign affiliation/contribution erratum PMID 32669607-&gt;32859994 (Cell Research 2021). All 3 image errata occurred on papers where Jing Liu was co-first or senior/last author.</p>
+        </div>
+        
+
+  <h2>三、全部 14 篇全新 `.xlsx` 审计文献完整台账（清白分母透明披露）</h2>
+  <table>
+    <thead>
+      <tr><th>子集群</th><th>PMID</th><th>年份</th><th>期刊</th><th>目标作者位次</th><th class="num">簿 / 表 / 数值单元格</th><th>最终核验判定</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>C22A_Ring1_PengHou</code></td><td><code>38532312</code></td><td>2024</td><td>BMC cancer</td><td>middle(11/13)</td><td class='num'>2 / 2 / 142,819</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22A_Ring1_PengHou</code></td><td><code>38795180</code></td><td>2024</td><td>Cellular and molecular life sciences : CMLS</td><td>last(9/9)</td><td class='num'>1 / 1 / 249</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22A_Ring1_PengHou</code></td><td><code>34344877</code></td><td>2021</td><td>Cell death &amp; disease</td><td>last(7/7)</td><td class='num'>2 / 9 / 2,507</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22A_Ring1_PengHou</code></td><td><code>28931918</code></td><td>2017</td><td>Scientific reports</td><td>middle(4/11)</td><td class='num'>1 / 2 / 568</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22B_Ring1_NingHuang</code></td><td><code>35119360</code></td><td>2022</td><td>eLife</td><td>middle(6/10)</td><td class='num'>2 / 2 / 66,727</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22B_Ring1_NingHuang</code></td><td><code>33020662</code></td><td>2020</td><td>Nature metabolism</td><td>co-senior(3/4)</td><td class='num'>7 / 31 / 12,114</td><td><span class="badge badge-l1">L1 (C22-L1-01)</span></td></tr><tr><td><code>C22B_Ring2_PKU_TengChen</code></td><td><code>42062288</code></td><td>2026</td><td>Nature communications</td><td>middle(9/11)</td><td class='num'>1 / 13 / 10,136</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22B_Ring2_PKU_TengChen</code></td><td><code>39753555</code></td><td>2025</td><td>Nature communications</td><td>middle(3/5)</td><td class='num'>1 / 5 / 1,194</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22B_Ring2_PKU_TengChen</code></td><td><code>35005829</code></td><td>2022</td><td>EMBO reports</td><td>last(4/4)</td><td class='num'>2 / 10 / 10,052</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22B_Ring2_PKU_TengChen</code></td><td><code>31521166</code></td><td>2019</td><td>BMC biology</td><td>last(8/8)</td><td class='num'>1 / 1 / 9</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22C_Ring1_JingLiu</code></td><td><code>35217790</code></td><td>2022</td><td>Cell death and differentiation</td><td>second(2/16)</td><td class='num'>6 / 8 / 67,996</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22C_Ring1_JingLiu</code></td><td><code>33762578</code></td><td>2021</td><td>Cell death &amp; disease</td><td>second(2/43)</td><td class='num'>1 / 1 / 45</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22C_Ring1_JingLiu</code></td><td><code>34795215</code></td><td>2021</td><td>Nature communications</td><td>first(1/8)</td><td class='num'>9 / 54 / 490,304</td><td><span class="badge badge-clean">CLEAN</span></td></tr><tr><td><code>C22C_Ring1_JingLiu</code></td><td><code>32015438</code></td><td>2020</td><td>Nature cell biology</td><td>middle(11/21)</td><td class='num'>7 / 7 / 1,790</td><td><span class="badge badge-l2">L2 (C22-L2-01)</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>四、误报拦截与良性信号清洗审计轨迹（Zero-FP Gate）</h2>
+  <table>
+    <thead>
+      <tr><th>PMID</th><th>子集群</th><th>原始算法候选信号</th><th>逐格人工核验排除依据</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>38795180</code></td><td><code>C22A_Ring1_PengHou</code></td><td>SEQ6 (F79=0.6532098765432099) + SYM_TRIP (C5R68:R70)</td><td>Exact rational quotients from phospho-array integer optical densities divided by housekeeping intensity (1431 = 27x53 -&gt; denominator factor 81 yields .012345679/.987654321; R68:R70*1431 = 204.5, 202.0, 199.5 exact 2.5 scanner steps). VERIFIED CLEAN.</td></tr><tr><td><code>34344877</code></td><td><code>C22A_Ring1_PengHou</code></td><td>tail_edits (GENOTYPE CALLING) + v11_horiz + hidden_cols</td><td>Whole-exome sequencing SNV calling table where p(Bayes0.333)=1.0 vs p(HET) BINOM=0.0 (delta=-1) and repeated genotype probability vectors across identical diploid calls. VERIFIED CLEAN.</td></tr><tr><td><code>38532312</code></td><td><code>C22A_Ring1_PengHou</code></td><td>SEQ6 (K2385, L2583) + SYM_TRIP (C4R63:R65) + col_clones</td><td>Illumina BeadChip microarray table: K2385=1/2.822299314 and L2583=log2(0.364302836) match exact arithmetic (chance 6-digit substrings in 142k cells); Detection Pval steps 12/770, 13/770, 14/770; trimmed==mean for single-sample columns. VERIFIED CLEAN.</td></tr><tr><td><code>35119360</code></td><td><code>C22B_Ring1_NingHuang</code></td><td>8x SEQ6 in Proteins Col H + v11_horiz</td><td>Mass-spectrometry protein Coverage [%] for 81-aa / 162-aa proteins (exact 100*k/81 -&gt; 1.2345679, 76.5432098, 87.6543209, etc.). VERIFIED CLEAN.</td></tr><tr><td><code>35005829</code></td><td><code>C22B_Ring2_PKU_TengChen</code></td><td>13x COPY_MULTIPLICATIVE_UNIFORM_JITTER (Fig. 3D) + 12x SEQ6 (Fig. 3G)</td><td>Fig. 3D is ER Ca2+ step-drop curves (480-&gt;150 uM upon histamine) across 3 replicate runs driving high r with independent baseline noise; Fig. 3G AF8*162=114887.000 &amp; AF14*162=113906.000 exact integers/162. VERIFIED CLEAN.</td></tr><tr><td><code>42062288</code></td><td><code>C22B_Ring2_PKU_TengChen</code></td><td>6x SEQ6 (fig4/fig5/fig6f) + 2x SYM_TRIP (fig3/fig6f)</td><td>fig4/fig5 values are exact 17/81 &amp; 19/81 fractions; fig3 line-profile is 8-bit grayscale/255; fig6f is sorted 1,200-protein log10(WC/KC) table. VERIFIED CLEAN.</td></tr><tr><td><code>31521166</code></td><td><code>C22B_Ring2_PKU_TengChen</code></td><td>post_submission_modification metadata only</td><td>Journal copy-editing / deposit timestamp update; 0 numeric anomalies. VERIFIED CLEAN.</td></tr><tr><td><code>35217790</code></td><td><code>C22C_Ring1_JingLiu</code></td><td>MOESM2 col_clones + MOESM5 row_clone (novel.551 vs ENSMUSG00000084169) + 1x SEQ6</td><td>MOESM2 splits TCGA MYC diploid cohort into side-by-side column; MOESM5 two rows have identical raw DESeq2 read counts (KO=0, WT=19.2399) yielding identical DESeq2 stats; single random SEQ6 in 68k cells. VERIFIED CLEAN (Excel).</td></tr><tr><td><code>34795215</code></td><td><code>C22C_Ring1_JingLiu</code></td><td>MOESM3/4 row_clones &amp; col_clones + 1x SEQ6</td><td>MOESM4 permutation p-values quantized to 1/10,000 produce identical Fisher combined p/q for tied input pairs; MOESM3 same recurrent fusion across tumor types; single random SEQ6 in 490k cells. VERIFIED CLEAN (Excel).</td></tr><tr><td><code>32015438</code></td><td><code>C22C_Ring1_JingLiu</code></td><td>MOESM13 EDF1 E4:E17==E19:E32 + MOESM7 Fig5c/5f GAPDH + MOESM11/21 SYM_TRIP</td><td>EDF1 Col E is benign control-mean normalization denominator; Fig5c/5f share same-plate GAPDH cDNA control; Fig7 &amp; EDF8 SYM_TRIP are formula quotients of integer/0.05-step weights and counts (70,75,80/486). (Only MOESM7 C28:C30 kept as L2.)</td></tr><tr><td><code>33020662</code></td><td><code>C22B_Ring1_NingHuang</code></td><td>MOESM3 1f copy_jitter + MOESM12 hardcoded_override (0,2,4,6,8,10)</td><td>1f segment bridged blank rows into Prism ANOVA table; hardcoded_override is benign 2-sec time axis. (Only MOESM12 7a AA===AB elevated to L1!)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>五、L3 轻微笔误与待机构 PDF / GPU 图像队列摘要</h2>
+  <div class="callout" style="border-left-color:var(--accent);">
+    <p><strong>L3 轻微笔误（不计入 L1/L2）：</strong><code>C22-L3-GEO-01</code> — 侯鹏课题组 <em>Cell Death &amp; Disease</em> 2022（PMID <code>36309484</code>）方法部分引用不存在的 <code>GSE512512</code>，经 NCBI 邻域比对证实为真实 EGFR-TKI 厄洛替尼数据集 <code>GSE51212</code> 的 1 位数字插入笔误；该文自测 RNA-seq <code>GSE201549</code> 及全部其余 30+ 个 GEO 编号均真实有效。</p>
+    <p style="margin-bottom:0;"><strong>待机构 PDF / GPU 图像队列（<code>need_institutional_pdf.csv</code>）：</strong>共 <strong>175 篇</strong>无开放 `.xlsx` 论文（<code>P0_URGENT_GPU_IMAGE</code>: 42 篇；<code>P1_HIGH_FLAGSHIP</code>: 37 篇；<code>P2_STANDARD</code>: 96 篇），已同步至本地报告目录供后续 GPU 跨论文 Western blot / 克隆图与共聚焦图像核查。</p>
+  </div>
+</div>
+</body>
+</html>

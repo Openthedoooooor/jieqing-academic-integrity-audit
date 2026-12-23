@@ -1,0 +1,366 @@
+{
+  "cluster": "C106",
+  "generated_at": "2026-12-16 09:52:36",
+  "prior_dedup_registry": {
+    "dois": 35499,
+    "pmcs": 23100,
+    "pmids": 34856,
+    "overlap_verified": 0
+  },
+  "arm1_global_ooxml_retro_sweep": {
+    "workbooks_scanned_comments_revisions": 38260,
+    "workbooks_scanned_docprops": 38951,
+    "unique_workbooks_triaged": 180,
+    "triage_breakdown": {
+      "SMOKING_GUN_C87_SEED_NOT_RECOUNTED": 1,
+      "CLEAN_BENIGN_HUMAN_NOTE": 79,
+      "PRIOR_HIT_UPGRADE_UNRESOLVED_COMMENT": 1,
+      "PRIOR_HIT_UPGRADE_MEAN_IMPUTATION": 1,
+      "CLEAN_NORMAL_REVISION_LOG": 9,
+      "CLEAN_SOFTWARE_TOOLTIP": 87,
+      "AI_FORMATTING_METADATA_CLEAN": 2
+    },
+    "explicit_ai_confession_prevalence": "1/38,951 (0.0026%, solely C87 seed PMC13845060)",
+    "integrity_comment_prevalence": "3/38,951 (0.0077%: 1 C87 seed + 2 prior-hit upgrades)",
+    "clean_ai_formatting_metadata_workbooks": 2,
+    "new_comment_upgrades_on_prior_hits": 2,
+    "brand_new_arm1_hits": 0
+  },
+  "arm2_ring1_five_hub_escalations": {
+    "hubs_audited": 5,
+    "total_nonprior_papers_discovered": 679,
+    "total_jats_xml_audited": 303,
+    "total_open_excel_audited": 17,
+    "corrupt_epmc_zip_excluded": [
+      "PMC13227254"
+    ],
+    "new_l1_hits": 0,
+    "new_l2_hits": 0,
+    "omics_live_verified_public": 92,
+    "omics_lockouts": 0,
+    "verdict": "0/17 (0.00%) new Excel L1/L2, 0 statcheck FPs, 0 ICLAC hits, 0/92 live omics lockouts across all 5 C87-derived Ring-1 hubs."
+  },
+  "arm3_northwest_china_ring3_baselines": {
+    "lzu_med_hospitals": {
+      "n_open_excel": 20,
+      "n_hospitals": 14,
+      "n_basic_med_pharmacy": 6,
+      "l1_hits": 2,
+      "l1_rate": "10.00%",
+      "wilson95": "2.79%-30.10%",
+      "hospital_stratum_l1_rate": "14.29%",
+      "basic_med_pharm_l1_rate": "0.00%",
+      "macro_profile": {
+        "pubmed_2015_2026_total": 31698,
+        "pubmed_2015_2026_retractions": 114,
+        "pubmed_2015_2026_errata": 247,
+        "rw_sqlite_count": 174
+      }
+    },
+    "lzu_nonmed_campus": {
+      "n_open_excel": 13,
+      "l1_hits": 0,
+      "l1_rate": "0.00%",
+      "wilson95": "0.00%-22.81%"
+    },
+    "xjtu_2nd_hospital": {
+      "n_open_excel_total": 15,
+      "n_primary_led": 9,
+      "n_external_led": 6,
+      "excel_l1_overall": 3,
+      "excel_l1_overall_rate": "20.00%",
+      "excel_l1_overall_wilson95": "7.05%-45.19%",
+      "excel_l1_primary": 1,
+      "excel_l1_primary_rate": "11.11%",
+      "excel_l1_external": 2,
+      "excel_l1_external_rate": "33.33%",
+      "aux_iclac_l2_primary": 1,
+      "macro_profile": {
+        "pubmed_2015_2026_total": 5982,
+        "pubmed_2015_2026_retractions": 45,
+        "pubmed_2015_2026_errata": 83,
+        "rw_sqlite_count": 27
+      },
+      "xjtu_all_rw_count": 163,
+      "xjtu_1st_hosp_rw_count": 56
+    }
+  },
+  "totals_c106": {
+    "total_new_open_excel_papers_audited": 65,
+    "total_brand_new_verified_hits": 6,
+    "new_l1_source_data_excel": 5,
+    "new_l2_iclac_cell_lines": 1,
+    "prior_hit_comment_upgrades": 2,
+    "need_institutional_pdf_count": 784
+  },
+  "fisher_exact_tests": [
+    {
+      "comparison": "C106 LZU Med/Hospitals (2/20) vs C88 LZU SLS Pure (3/13)",
+      "group_a": "2/20 (10.00%)",
+      "group_b": "3/13 (23.08%)",
+      "odds_ratio": 0.3704,
+      "p_value_two_sided": 0.35996,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 LZU Med/Hospitals (2/20) vs C106 LZU Non-Med Campus (0/13)",
+      "group_a": "2/20 (10.00%)",
+      "group_b": "0/13 (0.00%)",
+      "odds_ratio": null,
+      "p_value_two_sided": 0.50758,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 LZU Hospitals Only (2/14) vs C106 LZU Basic Med/Pharm (0/6)",
+      "group_a": "2/14 (14.29%)",
+      "group_b": "0/6 (0.00%)",
+      "odds_ratio": null,
+      "p_value_two_sided": 1.0,
+      "significant_005": false
+    },
+    {
+      "comparison": "Combined LZU Biomed [C88 SLS + C106 Med/Hosp] (5/33) vs LZU Non-Med (0/13)",
+      "group_a": "5/33 (15.15%)",
+      "group_b": "0/13 (0.00%)",
+      "odds_ratio": null,
+      "p_value_two_sided": 0.30146,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Overall (3/15) vs C3 XJTU 1st Hosp (2/34)",
+      "group_a": "3/15 (20.00%)",
+      "group_b": "2/34 (5.88%)",
+      "odds_ratio": 4.0,
+      "p_value_two_sided": 0.15977,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Primary (1/9) vs C3 XJTU 1st Hosp (2/34)",
+      "group_a": "1/9 (11.11%)",
+      "group_b": "2/34 (5.88%)",
+      "odds_ratio": 2.0,
+      "p_value_two_sided": 0.51511,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Overall (3/15) vs C89 XJTU Main Campus (1/14)",
+      "group_a": "3/15 (20.00%)",
+      "group_b": "1/14 (7.14%)",
+      "odds_ratio": 3.25,
+      "p_value_two_sided": 0.5977,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Primary (1/9) vs C89 XJTU Affil Hosps (2/15)",
+      "group_a": "1/9 (11.11%)",
+      "group_b": "2/15 (13.33%)",
+      "odds_ratio": 0.8125,
+      "p_value_two_sided": 1.0,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Overall (3/15) vs C46 PKU Cancer Hosp (0/22)",
+      "group_a": "3/15 (20.00%)",
+      "group_b": "0/22 (0.00%)",
+      "odds_ratio": null,
+      "p_value_two_sided": 0.05856,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Overall (3/15) vs C78 CMU 4 Flagships (5/25)",
+      "group_a": "3/15 (20.00%)",
+      "group_b": "5/25 (20.00%)",
+      "odds_ratio": 1.0,
+      "p_value_two_sided": 1.0,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 XJTU 2nd Hosp Overall (3/15) vs C87 FMMU Xijing/Tangdu (11/54)",
+      "group_a": "3/15 (20.00%)",
+      "group_b": "11/54 (20.37%)",
+      "odds_ratio": 0.9773,
+      "p_value_two_sided": 1.0,
+      "significant_005": false
+    },
+    {
+      "comparison": "C106 LZU Med/Hospitals (2/20) vs C87 FMMU Xijing/Tangdu (11/54)",
+      "group_a": "2/20 (10.00%)",
+      "group_b": "11/54 (20.37%)",
+      "odds_ratio": 0.4343,
+      "p_value_two_sided": 0.49314,
+      "significant_005": false
+    }
+  ],
+  "verified_hits": [
+    {
+      "hit_id": "C106-L1-01",
+      "arm": "Arm3_LZU_Med_Hospitals_Ring3",
+      "hub": "C106_A3_LZU_Med_Hospitals_Ring3",
+      "leadership": "LZU_Primary_Led (LZU 2nd Hospital)",
+      "tier": "L1",
+      "modality": "Source Data Excel",
+      "pmcid": "PMC13820733",
+      "pmid": "43113675",
+      "doi": "10.1038/s42003-026-10552-x",
+      "year": 2026,
+      "journal": "Communications Biology",
+      "last_author": "Zhiping Wang*",
+      "institution": "Department of Urology, Lanzhou University Second Hospital (Gansu Province Clinical Research Center for Urinary System Disease)",
+      "title": "CGP60474, a novel MITD1-targeted inhibitor for bladder cancer progression via CDK4/cyclin D1 pathway modulation.",
+      "file_or_location": "42003_2026_10552_MOESM6_ESM.xlsx :: Sheet 'F7 E' (UMUC-3 cells) === Sheet 'FS6 E' (J82 cells)",
+      "evidence_summary": "ALL 50/50 3-decimal CCK-8 absorbance values (5 timepoints 12-96h x 10 replicates across sgMITD1 & sgCtrl: 0.209, 0.219, 0.262, ..., 2.657, 2.608) in Fig. 7e (UMUC-3 bladder cancer cells) and Supplementary Fig. S6e (J82 bladder cancer cells, confirmed verbatim in MOESM1_ESM.pdf p.8) are 100% bit-for-bit identical.",
+      "statistical_impact": "Two distinct human bladder cancer cell lines (UMUC-3 vs J82) share an identical 50-cell experimental proliferation matrix (p < 1e-100 under independent biological replication).",
+      "formula_check": "f=None (100% hardcoded static floats in both sheets; zero formulas)",
+      "prior_overlap_verified": "0_OVERLAP_VERIFIED_AGAINST_35499_DOIS"
+    },
+    {
+      "hit_id": "C106-L1-02",
+      "arm": "Arm3_LZU_Med_Hospitals_Ring3",
+      "hub": "C106_A3_LZU_Med_Hospitals_Ring3",
+      "leadership": "LZU_Primary_Led (LZU 2nd Hospital)",
+      "tier": "L1",
+      "modality": "Source Data Excel",
+      "pmcid": "PMC11579381",
+      "pmid": "39567627",
+      "doi": "10.1038/s42003-024-07196-0",
+      "year": 2024,
+      "journal": "Communications Biology",
+      "last_author": "Xuewen Kang*",
+      "institution": "Department of Orthopaedics, Lanzhou University Second Hospital",
+      "title": "PLGA/BK microspheres targeting the bradykinin signaling pathway as a therapeutic strategy to delay intervertebral disc degeneration.",
+      "file_or_location": "42003_2024_7196_MOESM3_ESM.xlsx :: Sheet 'Fig4' row 19 (Aggrecan control-1, Col E IntDen vs Col F RawIntDen)",
+      "evidence_summary": "In raw ImageJ immunofluorescence measurement tables for Aggrecan & MMP-9, 29/29 other rows (r20:r33, r36:r50) maintain exact integer identity IntDen === RawIntDen (scale=1 px). Solely on row 19 (Aggrecan control-1), IntDen Col E = 27,760,484 while untouched ImageJ RawIntDen Col F = 20,760,484 — an exact single-digit +7,000,000 ('0' -> '7') manual edit fed into live formula J19=E19/D19.",
+      "statistical_impact": "Single-digit edit inflated control-1 intensity from 22.13 to 29.59, halving Control SD (4.95 -> 2.36) and magnifying Control vs TBHP two-sided t-test significance 30-fold from p=0.0292 (*) to p=0.00097 (***).",
+      "formula_check": "E19 hardcoded=27760484, F19 hardcoded=20760484; J19 live formula '=E19/D19'",
+      "prior_overlap_verified": "0_OVERLAP_VERIFIED_AGAINST_35499_DOIS"
+    },
+    {
+      "hit_id": "C106-L1-03",
+      "arm": "Arm3_XJTU2_Ring3",
+      "hub": "C106_A3_XJTU2_Ring3",
+      "leadership": "XJTU2_Primary_Led (Dual-Appointed Last/Corr Author at XJTU 2nd Hosp & Karolinska)",
+      "tier": "L1",
+      "modality": "Source Data Excel",
+      "pmcid": "PMC11822037",
+      "pmid": "39939342",
+      "doi": "10.1038/s41467-025-56857-z",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "last_author": "Rikard Holmdahl*",
+      "institution": "National & Local Joint Engineering Research Center of Biodiagnosis and Biotherapy, Second Affiliated Hospital of Xi'an Jiaotong University / Karolinska Institutet",
+      "title": "The systemic lupus erythematosus-associated NCF190H allele synergizes with viral infection to cause mouse lupus but also limits virus spread.",
+      "file_or_location": "41467_2025_56857_MOESM4_ESM.xlsx :: Sheet 'Fig 4c&d' J18:J22 (90H) === K18:K22 (MNV-R90)",
+      "evidence_summary": "In Fig. 4d (Male IgG antibodies, ug/ml), ALL 5/5 (100%) values of MNV-R90 (virus-infected WT male mice, K18:K22) are bit-for-bit identical in exact row order to 90H (uninfected Ncf1-90H mutant male mice, J18:J22) across 8-9 significant digits: [89.392576, 164.406354, 80.76, 98.440704, 173.413056].",
+      "statistical_impact": "Complete 5-animal cohort duplication between two biologically distinct experimental conditions (uninfected mutant vs virus-infected WT) in primary lupus-severity readout.",
+      "formula_check": "f=None (100% hardcoded static floats in both J18:J22 and K18:K22; zero formulas)",
+      "prior_overlap_verified": "0_OVERLAP_VERIFIED_AGAINST_35499_DOIS"
+    },
+    {
+      "hit_id": "C106-L1-04",
+      "arm": "Arm3_XJTU2_Ring3",
+      "hub": "C106_A3_XJTU2_Ring3",
+      "leadership": "External_Led_CoAuthor (SYSU 6th Hosp Lead + XJTU 2nd Hosp Co-Author)",
+      "tier": "L1",
+      "modality": "Source Data Excel",
+      "pmcid": "PMC10786880",
+      "pmid": "38216551",
+      "doi": "10.1038/s41467-024-44779-1",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "last_author": "Huashan Liu*",
+      "institution": "The Sixth Affiliated Hospital, Sun Yat-sen University (Lead) + Precision Medical Research Institute, Second Affiliated Hospital of XJTU (Co-Author)",
+      "title": "Mutant KRAS-activated circATXN7 fosters tumor immunoescape by sensitizing tumor-specific T cells to activation-induced cell death.",
+      "file_or_location": "41467_2024_44779_MOESM4_ESM.xlsx :: Sheet 'Supplementary Figure 3' F78:F92 (KRASMUT) === F100:F114 (KRASWT)",
+      "evidence_summary": "In Supplementary Fig. 3M (KRASWT | GPR81 vs NF-kB activity, F100:F114), all 15/15 NF-kB activity values are a verbatim bit-for-bit copy of the KRASMUT cohort (F78:F92: 0.2962, 0.3677, 0.4713, ...) instead of the genuine KRASWT NF-kB column (C100:C114: 0.8695, 1.0963, 0.8308, ...).",
+      "statistical_impact": "Reverses the published Pearson correlation direction between GPR81 and NF-kB activity in KRASWT tumors from genuine r=+0.4404 (p=0.1004) to copied r=-0.3790 (p=0.1636).",
+      "formula_check": "f=None (100% hardcoded static floats; zero formulas)",
+      "prior_overlap_verified": "0_OVERLAP_VERIFIED_AGAINST_35499_DOIS"
+    },
+    {
+      "hit_id": "C106-L1-05",
+      "arm": "Arm3_XJTU2_Ring3",
+      "hub": "C106_A3_XJTU2_Ring3",
+      "leadership": "External_Led_CoAuthor (UNC Chapel Hill Lead + XJTU 2nd Hosp Co-Author)",
+      "tier": "L1",
+      "modality": "Source Data Excel",
+      "pmcid": "PMC11785528",
+      "pmid": "39779871",
+      "doi": "10.1038/s41590-024-02042-1",
+      "year": 2025,
+      "journal": "Nature Immunology",
+      "last_author": "Gianpietro Dotti*",
+      "institution": "UNC Lineberger Comprehensive Cancer Center (Lead) + Dept. of Oncology, Second Affiliated Hospital of XJTU (Co-Author)",
+      "title": "A multi-kinase inhibitor screen identifies inhibitors preserving stem-cell-like chimeric antigen receptor T cells.",
+      "file_or_location": "41590_2024_2042_MOESM16_ESM.xlsx :: Sheet 'c' (EDF 4c/5c) Row 3 B3:AC3 (IFN-gamma) === Row 7 B7:AC7 (IL-2)",
+      "evidence_summary": "Across all 28/28 cells (7 experimental conditions: -Daudi, DMSO, Dasatinib, KIs, 761A, 387B, 263A x 4 human donors; 20/20 non-zero 7-sig-fig ELISA values), the entire IL-2 cytokine release row (B7:AC7) is a 100% bit-for-bit verbatim clone of the IFN-gamma row (B3:AC3: 2598.108, 2855.694, 2329.204, ..., 2411.143).",
+      "statistical_impact": "Two biologically distinct cytokines (IFN-gamma vs IL-2) share 28/28 identical multi-decimal ELISA readings across 4 independent donors and 7 kinase-inhibitor treatments.",
+      "formula_check": "f=None (100% hardcoded static floats in both rows; zero formulas)",
+      "prior_overlap_verified": "0_OVERLAP_VERIFIED_AGAINST_35499_DOIS"
+    },
+    {
+      "hit_id": "C106-L2-01",
+      "arm": "Arm3_XJTU2_Ring3",
+      "hub": "C106_A3_XJTU2_Ring3",
+      "leadership": "XJTU2_Primary_Led (XJTU 2nd Hospital)",
+      "tier": "L2",
+      "modality": "ICLAC Misidentified Cell Lines",
+      "pmcid": "PMC11848607",
+      "pmid": "39737867",
+      "doi": "10.1002/advs.202401127",
+      "year": 2025,
+      "journal": "Advanced Science",
+      "last_author": "Zongfang Li* / Shemin Lu*",
+      "institution": "Department of General Surgery & National-Local Joint Engineering Research Center of Biodiagnostic & Biotherapy, Second Affiliated Hospital of Xi'an Jiaotong University",
+      "title": "Mechanical Force-Induced cGAS Activation in Carcinoma Cells Facilitates Splenocytes into Liver to Drive Metastasis.",
+      "file_or_location": "JATS Full-Text XML (PMC11848607) — In vivo hepatocellular carcinoma liver metastasis model",
+      "evidence_summary": "Undisclosed use of BEL-7404 (BEL7404, ICLAC-00018 — documented HeLa-contaminated misidentified human cell line) as a primary hepatocellular carcinoma model; 0 mentions of HeLa, STR authentication, misidentification, or contamination in full JATS XML.",
+      "statistical_impact": "Experimental liver-metastasis findings rely on a HeLa-contaminated cervical carcinoma line mislabeled as hepatocellular carcinoma (XML-only OA paper; counted in ICLAC auxiliary modality, NOT in Excel L1 denominator).",
+      "formula_check": "N/A (JATS XML full-text ICLAC v14 regex + context disclosure verification)",
+      "prior_overlap_verified": "0_OVERLAP_VERIFIED_AGAINST_35499_DOIS"
+    }
+  ],
+  "prior_hit_upgrades": [
+    {
+      "upgrade_id": "C106-UPG-01",
+      "prior_cluster_id": "C15-R2-05 (L1) & C7-06 (L2)",
+      "pmcid": "PMC13086588",
+      "pmid": "41813885",
+      "doi": "10.1038/s41556-026-01907-x",
+      "year": 2026,
+      "journal": "Nature Cell Biology",
+      "last_author": "Rui-Hua Xu* / Huai-Qiang Ju*",
+      "institution": "Sun Yat-sen University Cancer Center (SYSUCC)",
+      "workbook_and_cell": "41556_2026_1907_MOESM17_ESM.xlsx::Sheet1!B3 (Extended Data Fig. 2a) & EDF 2d",
+      "new_comment_or_metadata_evidence": "Unresolved Chinese threaded comment in xl/threadedComments/threadedComment1.xml: '这张图和图B的顺序不一样，不知道是组别和数据之间有没有标错' (Author explicitly flags group-to-data order confusion before publication). Additionally, EDF 2d labels column 'Tumor volume (mm3)' above 0.06-0.92 g tumor-weight numbers; workbook built by Openpyxl 3.1.5.",
+      "status": "NEW_COMMENT_UPGRADE_ON_PRIOR_HIT (DO NOT DOUBLE COUNT AS NEW PAPER)"
+    },
+    {
+      "upgrade_id": "C106-UPG-02",
+      "prior_cluster_id": "Wave3 W3-L2-01 (L2)",
+      "pmcid": "PMC7250897",
+      "pmid": "32424118",
+      "doi": "10.1038/s41467-020-16403-5",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "last_author": "Hong-Xuan Lin*",
+      "institution": "CAS Center for Excellence in Molecular Plant Sciences (CEMPS)",
+      "workbook_and_cell": "41467_2020_16403_MOESM4_ESM.xlsx::Fig. 3!C150",
+      "new_comment_or_metadata_evidence": "Hardcoded value 2.15124 with xl/comments1.xml note 'Author: 异常数据，改用均值' (replacing anomalous replicate with mean of remaining 2 replicates). C106 newly verified 0 mentions of outlier exclusion or mean imputation in PMC full text and quantified two-sided t-test p-value shift from p=0.0286 (n=2) to p=0.0115 (imputed n=3).",
+      "status": "QUANTIFIED_NONDISCLOSURE_UPGRADE_ON_PRIOR_HIT (DO NOT DOUBLE COUNT AS NEW PAPER)"
+    },
+    {
+      "upgrade_id": "C106-REF-C87",
+      "prior_cluster_id": "C87-L1-01 (Trigger Seed)",
+      "pmcid": "PMC13845060",
+      "pmid": "43149556",
+      "doi": "10.1038/s41467-026-79269-z",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "last_author": "Yaou Liu*",
+      "institution": "Beijing Tiantan Hospital, Capital Medical University",
+      "workbook_and_cell": "nat_41467_2026_79269_MOESM4_ESM.xlsx (xl/comments1.xml, Figure 3a cells G35/G41/G43/G115)",
+      "new_comment_or_metadata_evidence": "C87 Trigger Seed confirmed as the SOLE explicit AI-synthetic confession comment across all 38,951 scanned R2 workbooks (1/38,951 = 0.0026%): '教学用途合成值...重算 p_fdr=0.0500...不应作为真实研究结果'.",
+      "status": "C87_TRIGGER_SEED_CROSSREF_ONLY (NOT COUNTED IN C106)"
+    }
+  ]
+}

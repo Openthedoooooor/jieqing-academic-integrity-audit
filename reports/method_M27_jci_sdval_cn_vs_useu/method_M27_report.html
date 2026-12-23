@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M27 — JCI Supporting Data Values Blinded Benchmark (CN vs US/EU)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 28px auto; max-width: 1180px; color: #1f2937; background: #f9fafb; line-height: 1.5; }
+  h1 { color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 10px; }
+  h2 { color: #1e3a8a; margin-top: 28px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .kpi .label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 26px; font-weight: 700; color: #111827; margin-top: 4px; }
+  .kpi .sub { font-size: 12px; color: #4b5563; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; font-size: 13px; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .tier-l1 { background: #fee2e2; color: #991b1b; }
+  .tier-l2 { background: #fef3c7; color: #92400e; }
+  .reg-cn { background: #dbeafe; color: #1e40af; }
+  .reg-intl { background: #dcfce7; color: #166534; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Methodology Wave M27: <em>JCI</em> <code>sdval.xlsx</code> Blinded Benchmark (CN vs US/EU, 2023–2026)</h1>
+<div class="note"><strong>Protocol:</strong> Strictly ZERO pre-subtraction (<code>seed=20261224</code>), pure corresponding/last-author regions (dual CN+US/EU excluded), 12-detector OOXML/BIFF8 Excel suite, blinded grading LOCKED in <code>blind_grades_locked.json</code> prior to unblinding. 0.0% FP gate enforced.</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Mainland China L1</div><div class="val">0/60 (0.00%)</div><div class="sub">95% CI: 0.00–6.02%</div></div>
+  <div class="kpi"><div class="label">US/EU Control L1</div><div class="val">1/60 (1.67%)</div><div class="sub">95% CI: 0.29–8.86%</div></div>
+  <div class="kpi"><div class="label">Mainland China L1+L2</div><div class="val">2/60 (3.33%)</div><div class="sub">95% CI: 0.92–11.36%</div></div>
+  <div class="kpi"><div class="label">US/EU Control L1+L2</div><div class="val">2/60 (3.33%)</div><div class="sub">95% CI: 0.92–11.36%</div></div>
+</div>
+<p><strong>Two-sided Fisher Exact Tests:</strong> L1 (CN vs US/EU) <code>p = 1.0000</code> | L1+L2 (CN vs US/EU) <code>p = 1.0000</code> | Benchmarks: EMBO Press L1 <code>1.67%</code>, Nat Commun M16 L1 <code>8.75%</code>.</p>
+<p><strong>Post-hoc overlaps across 120 enrolled papers:</strong> <code>local_master=0</code>, <code>audit_science=0</code>, <code>BH-6=0</code>.</p>
+<h2>All Unblinded Findings (Strict Quarantine Enforced)</h2>
+<table>
+<thead><tr><th>Blind ID</th><th>Tier</th><th>Region</th><th>DOI / PMID</th><th>Year</th><th>Last Author</th><th>Live Status</th><th>Forensic Summary</th></tr></thead>
+<tbody><tr><td><code>M27-010</code></td><td><span class='badge tier-l2'>L2</span></td><td><span class='badge reg-intl'>US_EU</span></td><td><code>10.1172/jci178446</code><br><small>PMID 40955663</small></td><td>2025</td><td>Andrew E Aplin<br><small>Department of Pharmacology, Physiology, and Cancer Biology, Thomas Jefferson University, P</small></td><td><small>LIVE_UNRETRACTED_ZERO_ERRATA</small></td><td><small>JCI178446.sdval.xlsx, sheet &#x27;Fig. 5B&#x27; (sheet &lt;f&gt;=0): Incucyte live-cell imaging time-course (1205LuTR-NR2F1, BRAFi+MEKi+DOX). Replicates K and L are completely distinct for t=0..166 h, then suddenly become byte-for-byte identical to 5 decimal places for 155 consecutive 2-hour rows starting at t=168 h (59.34033==59.34033, 58.97887==58.97887, 59.95992==59.95992, 51.08837==51.08837, 57.01738==57.01738...); L==M for 66 consecutive rows. Graded conservatively L2 (major replicate duplication error in source data).</small></td></tr><tr><td><code>M27-049</code></td><td><span class='badge tier-l2'>L2</span></td><td><span class='badge reg-cn'>Mainland_China</span></td><td><code>10.1172/jci203386</code><br><small>PMID 43019015</small></td><td>2026</td><td>Juejin Wang<br><small>Key Laboratory of Targeted Intervention of Cardiovascular Disease, Collaborative Innovatio</small></td><td><small>LIVE_UNRETRACTED_ZERO_ERRATA</small></td><td><small>JCI203386.sdval.xlsx, sheet &#x27;Figure-8E&#x27; (workbook &lt;f&gt;=0): 50/351 rows (14.25% vs 0.1% null, binomial p&lt;1e-88) between distinct protein line-scans HSP90beta (col E) and C/EBP-beta (col F) differ by exact integers (-28, -11, -15, -17, -18, -32, -20, -25, -9, -29, -13, -35, -3, -39, -37) preserving all 3 decimal digits (e.g., 17.017-&gt;8.017, 16.272-&gt;5.272, 16.074-&gt;5.074, 15.828-&gt;4.828, 20.564-&gt;9.564, 19.299-&gt;6.299). Graded conservatively L2 pending confocal figure-curve overlay check. (Note: Figure 3E midpoints were inspected and REJECTED as benign unlabeled 2-replicate mean columns.)</small></td></tr><tr><td><code>M27-073</code></td><td><span class='badge tier-l1'>L1</span></td><td><span class='badge reg-intl'>US_EU</span></td><td><code>10.1172/jci201385</code><br><small>PMID 42096281</small></td><td>2026</td><td>Kurt W Prins<br><small>Gazes Cardiac Research Institute, Division of Cardiology, Department of Medicine, Medical </small></td><td><small>LIVE_UNRETRACTED_ZERO_ERRATA</small></td><td><small>JCI201385.sdval.xlsx, sheet &#x27;Langendorff Findings (Sup Fig 2&#x27; (&lt;f&gt;=0): FOUR independent column pairs across separate animal groups/replicates exhibit exact multiples of 100.000 integer shifts preserving all 3 decimal digits: U-&gt;V = -100.000 on 9/9 rows (100%: 2202.951-&gt;2102.951, 2211.847-&gt;2111.847, 2249.259-&gt;2149.259, 2318.043-&gt;2218.043, 2373.629-&gt;2273.629, 2330.484-&gt;2230.484, 2272.205-&gt;2172.205, 2293.687-&gt;2193.687, 2300.618-&gt;2200.618); J-&gt;P = +100.0 (7/9 rows); K-&gt;Q = +200.0 (6/9 rows); L-&gt;R = +300.0 (7/9 rows). Total 29/36 cells shifted by exact multiples of 100.000 (p &lt;&lt; 1e-80).</small></td></tr><tr><td><code>M27-111</code></td><td><span class='badge tier-l2'>L2</span></td><td><span class='badge reg-cn'>Mainland_China</span></td><td><code>10.1172/jci186052</code><br><small>PMID 41090362</small></td><td>2025</td><td>Pengcheng Bu<br><small>Key Laboratory of Epigenetic Regulation and Intervention, Institute of Biophysics, Chinese</small></td><td><small>LIVE_UNRETRACTED_ZERO_ERRATA</small></td><td><small>JCI186052.sdval.xlsx, sheet &#x27;Supplemental Figure 4A&#x27; (workbook &lt;f&gt;=0): 180/180 paired cells (90/90 &#x27;Normal&#x27; cols A==D and 90/90 &#x27;Primary tumor&#x27; cols B==E) duplicated byte-for-byte to 7 significant digits between Left and Right groups, with 37 unpaired Left-only rows confirming partial manual copy-paste rather than a formula mirror. Graded conservatively L2 (major cross-condition duplication pending editorial check).</small></td></tr></tbody>
+</table>
+<h2>Deliverable Quarantine</h2>
+<ul>
+  <li><code>verified_new_hits.csv</code>: <strong>2</strong> novel Mainland China L1/L2 hits</li>
+  <li><code>international_control_hits_m27.csv</code>: <strong>2</strong> quarantined US/EU control hits</li>
+  <li><code>all_unbiased_hits_m27.csv</code>: <strong>4</strong> total unbiased hits</li>
+</ul>
+</body>
+</html>

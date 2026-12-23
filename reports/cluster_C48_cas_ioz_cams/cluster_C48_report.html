@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<title>Cluster C48 专项审计报告 — 中科院动物所/医科院血研所桥梁及北京动物所独立基线</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(15,23,42,.08);padding:32px 38px}
+h1{font-size:23px;margin:0 0 8px;border-bottom:3px solid #1e3a8a;padding-bottom:10px}
+h2{font-size:18px;color:#1e3a8a;margin:26px 0 10px;border-left:4px solid #2563eb;padding-left:10px}
+h3{font-size:15px;margin:12px 0 6px}
+.meta{font-size:12.5px;color:#475569;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin:16px 0 22px}
+.kpi{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px}
+.kpi.red{background:#fef2f2;border-color:#fecaca}.kpi.red .v{color:#b91c1c}
+.kpi.amb{background:#fffbeb;border-color:#fde68a}.kpi.amb .v{color:#b45309}
+.kpi.grn{background:#f0fdf4;border-color:#bbf7d0}.kpi.grn .v{color:#15803d}
+.v{font-size:21px;font-weight:700}.l{font-size:12px;color:#475569;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0 20px}
+th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#1e293b;color:#fff}.num{text-align:right;white-space:nowrap}
+tr:nth-child(even) td{background:#f8fafc}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:11.5px}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:600}
+.b-red{background:#fee2e2;color:#991b1b}.b-amber{background:#fef3c7;color:#92400e}.b-green{background:#dcfce7;color:#166534}.b-blue{background:#dbeafe;color:#1e40af}.b-slate{background:#e2e8f0;color:#334155}
+.card{border:1px solid #cbd5e1;border-radius:10px;padding:15px 18px;margin:14px 0}
+.card.l1{border-left:5px solid #dc2626;background:#fffafa}.card.l2{border-left:5px solid #d97706;background:#fffdf5}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1e3a8a;margin:12px 0}
+.hl{background:#fee2e2;font-weight:700;color:#991b1b}
+</style></head><body><div class="wrap">
+<h1>Cluster C48 专项审计报告：中科院动物所（王金勇/张梦云）+ 医科院血研所（竺晓凡）桥梁及纯北京动物所独立基线</h1>
+<div class="meta">种子参考（已排除）：<code>C23-L1-02</code> (<em>Nat Biomed Eng</em> 2026 <code>PMID 41057651</code>) | 严格排除 C12/C33 及 C1–C46 重叠 | 纯正北京中科院动物所（剔除 9 篇昆明动物所） | 100% 逐格人工核实（0% 假阳性） | 2026-12-16 UTC</div>
+<div class="kpis">
+  <div class="kpi grn"><div class="v">0 / 4 CLEAN</div><div class="l">Ring 1A 王金勇/张梦云其余开放 Excel（37 表全洁净）</div></div>
+  <div class="kpi red"><div class="v">12.82% (7.77×)</div><div class="l">Ring 1A 历史勘误率（5/39，含 2025 图像与流式更正；北京 IOZ 基线 1.65%）</div></div>
+  <div class="kpi grn"><div class="v">0 / 8 CLEAN</div><div class="l">Ring 1B 竺晓凡开放 Excel（8/8 洁净；勘误率 2.04% 正常）</div></div>
+  <div class="kpi red"><div class="v">3 / 25 (12.0%)</div><div class="l">Ring 3 纯北京动物所基线 L1（<em>Nature</em> 2025 + <em>Nat Aging</em> 2026 + <em>Nat Commun</em> 2025）</div></div>
+  <div class="kpi amb"><div class="v">2 / 25 (8.0%)</div><div class="l">Ring 3 L2 行标签倒置/互换（严格区分于伪造）</div></div>
+  <div class="kpi grn"><div class="v">0 异常 / 155 XML</div><div class="l">statcheck 0 | ICLAC v14 0 | 47/47 自存 NCBI PUBLIC | 0 RNG 公式</div></div>
+</div>
+<div class="note"><strong>客观性与零连坐声明：</strong>本审计完整记录 Ring 1A（4/4 CLEAN）、Ring 1B（8/8 CLEAN，2.04% 正常勘误率）与 Ring 3（20/25 = 80.0% 严格 CLEAN）的洁净分母；严格区分 <strong>L1 跨组/跨代谢物/跨细胞系数据复制</strong> 与 <strong>L2 行标签互换错误</strong>。</div>
+<h2>一、三队列严格量化对比（Ring 1A / Ring 1B / Ring 3 纯北京中科院动物所基线）</h2>
+<table><thead><tr><th>队列与机构</th><th class="num">消歧/宏观</th><th class="num">排除重叠</th><th class="num">撤稿</th><th class="num">勘误</th><th class="num">撤+勘率</th><th class="num">新未撤稿</th><th class="num">XML</th><th class="num">Excel(表)</th><th class="num">CLEAN</th><th class="num">新增 L1</th><th class="num">L2</th></tr></thead><tbody><tr><td><strong>Ring 1A: Jinyong Wang (王金勇) &amp; Mengyun Zhang (张梦云)</strong><br><small style='color:#64748b'>Institute of Zoology, CAS (Beijing) / GIBH, CAS</small></td><td class='num'>39</td><td class='num'>4</td><td class='num'>0</td><td class='num'>5</td><td class='num'><span class='badge b-red'>12.82%</span></td><td class='num'>35</td><td class='num'>27</td><td class='num'>4 (37)</td><td class='num'><span class='badge b-green'>4/4</span></td><td class='num'><span class='badge b-green'>0 (0.0%)</span></td><td class='num'>0</td></tr><tr><td><strong>Ring 1B: Xiaofan Zhu (竺晓凡)</strong><br><small style='color:#64748b'>Institute of Hematology &amp; Blood Diseases Hospital, CAMS &amp; PUMC (Tianjin)</small></td><td class='num'>196</td><td class='num'>18</td><td class='num'>0</td><td class='num'>4</td><td class='num'><span class='badge b-slate'>2.04%</span></td><td class='num'>178</td><td class='num'>102</td><td class='num'>8 (52)</td><td class='num'><span class='badge b-green'>8/8</span></td><td class='num'><span class='badge b-green'>0 (0.0%)</span></td><td class='num'>0</td></tr><tr><td><strong>Ring 3: Independent CAS IOZ (Beijing) Baseline (21 distinct PIs)</strong><br><small style='color:#64748b'>Institute of Zoology, Chinese Academy of Sciences (Beijing, excl. Jinyong Wang/Mengyun Zhang &amp; C1-C46)</small></td><td class='num'>5,035</td><td class='num'>9</td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='badge b-slate'>1.65%</span></td><td class='num'>25</td><td class='num'>26</td><td class='num'>25 (115)</td><td class='num'><span class='badge b-green'>20/25</span></td><td class='num'><span class='badge b-red'>3 (12.0%)</span></td><td class='num'>2</td></tr></tbody></table>
+<h2>二、Ring 3 纯北京中科院动物所基线核实异常证据（3 例 L1 + 2 例 L2）</h2>
+<div class="card l1">
+  <h3><span class="badge b-red">C48-R3-L1-01</span> <em>Nature</em> (2025) — <code>PMC12350148</code> / <code>PMID 40562929</code>（末位通讯：<code>Le Kang</code> 康乐）</h3>
+  <p><code>41586_2025_9110_MOESM6_ESM.xlsx::Figure 3a</code>（<code>has_formula=False</code>）：两种完全不同的生物合成中间体 <strong><code>CA</code>（肉桂酸，<code>H5:M12</code>）</strong> 与 <strong><code>4VP</code>（4-乙烯基苯酚，<code>V5:AA12</code>）</strong> 在肠道/血淋巴/后腿 × 群居/散居全部 6 列共 <strong>42/42 个单元格精确至 6 位小数 100% 逐字节完全一致</strong>（如 gut G: <code>1.357859, 1.445903, 4.938726, 1.800257, 3.098733...</code>），且共享完全相同的非矩形样本数 <code>n=8,6,8,6,6,8</code>（亦与图注 <code>n=5</code> 不符）。</p>
+</div>
+<div class="card l1">
+  <h3><span class="badge b-red">C48-R3-L1-02</span> <em>Nature Aging</em> (2026) — <code>PMID 41571992</code>（末位通讯：<code>Moshi Song</code> 宋默识）</h3>
+  <p><code>43587_2025_1056_MOESM10_ESM.xlsx::Fig. 4h</code>（<code>has_formula=False</code>）：qRT-PCR 中 <strong><code>Cxcl1</code></strong> 在野生型对照 <strong><code>WT+PBS</code>（<code>E4:E9</code>）</strong> 与敲除给药组 <strong><code>KO-3+3TC</code>（<code>E46:E51</code>）</strong> 全部 <strong>6/6 只小鼠按完全相同顺序精确至 6 位小数 100% 一致</strong>（<code>1.037395, 0.902083, 0.924635, 0.948687, 0.918884, 0.962748</code>），而同组其余 6 个趋化因子（<code>Ccl2/Ccl5/Ccl8/Cxcl15/Cxcl3/Cxcl5</code>）完全不同。</p>
+</div>
+<div class="card l1">
+  <h3><span class="badge b-red">C48-R3-L1-03</span> <em>Nature Communications</em> (2025) — <code>PMC11889117</code> / <code>PMID 40055326</code>（末位通讯：<code>Ng Shyh-Chang</code> 黄仕强）</h3>
+  <p><code>41467_2024_53820_MOESM11_ESM.xlsx</code>（<code>has_formula=False</code>）两处独立异常：① <strong><code>Figure S2b</code></strong> 两个独立人胚胎干细胞系 <strong><code>H1</code>（<code>F5:J5</code>）与 <code>H9</code>（<code>P5:T5</code>）</strong> 的 <code>GAPDH</code> 3 个复孔、均值及 15 位小数 p 值完全一致（<code>0.959, 1.042, 1.001, Mean=1.000667, P=0.941610297636856</code>），而 <code>IGF2/H19</code> 完全不同；② <strong><code>Figure 1</code>（Myotube）与 <code>Figure S4b</code>（protocol C）</strong> 的 <code>FTO-TT</code> 第 1 复孔在全部 9 个肌源基因上 100% 完全一致，而第 2、3 复孔完全不同。</p>
+</div>
+<div class="card l2">
+  <h3><span class="badge b-amber">C48-R3-L2-01 & C48-R3-L2-02</span> 源数据行标签倒置/互换错误（2 例，严格区分于伪造）</h3>
+  <ul>
+    <li><strong><code>PMC12663348</code>（<em>Nat Commun</em> 2025，<code>Xianhui Wang</code>）</strong>：<code>Figure 1c</code> 中标为 <code>Isolated in new cage</code> 的 30 格数据与 <code>Supplementary fig. 1b</code> 的 <code>Paired in old cage</code> 100% 相同，确认为 <code>Isolated (n=12)</code> 与 <code>Paired (n=13)</code> 行标签写反。</li>
+    <li><strong><code>PMC12003174</code>（<em>Nat Aging</em> 2025，<code>Jingtao Guo</code>）</strong>：<code>Elongating spermatids</code> 与 <code>SMC</code> 的 10 格 17 位小数 <code>xgbt</code> 准确率向量在 <code>F2b</code> 与 <code>F2c</code>/附表 2 间互换。</li>
+  </ul>
+</div>
+<h2>三、Ring 1A（王金勇/张梦云）高密度历史勘误核实（5 / 39 = 12.82%，为北京动物所基线 7.77×）</h2>
+<ul>
+  <li><strong><code>PMID 40251398</code>（<em>Nature Cancer</em> 2025，中位作者）</strong>：2025-07 更正（<code>40610723</code>）— <strong>Fig. 1d 活体小鼠成像图重复</strong>（<code>19 CAR-NK</code> Day 2 第 6 鼠重复第 2 鼠；<code>18.2 CAR-NK</code> Day 37 重复 Day 30 第 6 鼠）。</li>
+  <li><strong><code>PMID 29434353</code>（<em>Nature Immunology</em> 2018，末位通讯）</strong>：2025-06 更正（<code>40457065</code>，出版 7 年后）— <strong>Supplementary Fig. 2e 脾脏和骨髓 CD4/CD8 流式图错误</strong>（另含 2018 出版商更正 <code>29915300</code>）。</li>
+  <li>其余 3 篇勘误均为良性示意图标签/基金号/常规更正（<code>38830795</code>、<code>36344493</code>、<code>35402823</code>）。</li>
+</ul>
+</div></body></html>

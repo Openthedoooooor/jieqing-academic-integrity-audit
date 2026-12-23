@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>20位零撤稿杰青 PI 全分辨率图像与源数据深度取证审计报告</title>
+<style>
+  :root { --red:#b91c1c; --red-bg:#fef2f2; --amber:#b45309; --amber-bg:#fffbeb; --green:#15803d; --green-bg:#f0fdf4; --ink:#1e293b; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--bg); margin: 0; padding: 24px; line-height: 1.65; }
+  .wrap { max-width: 1280px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,23,42,.06); padding: 32px 38px; }
+  header { border-bottom: 3px solid #0f172a; padding-bottom: 18px; margin-bottom: 24px; }
+  h1 { margin: 0 0 8px 0; font-size: 25px; color: #0f172a; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  h2 { margin-top: 32px; font-size: 19px; color: #0f172a; border-left: 4px solid #0f172a; padding-left: 10px; }
+  h3 { margin-top: 22px; font-size: 16px; color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+  .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 4px; }
+  .kpi .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .kpi.alert { background: var(--red-bg); border-color: #fecaca; }
+  .kpi.alert .val { color: var(--red); }
+  .kpi.clean { background: var(--green-bg); border-color: #bbf7d0; }
+  .kpi.clean .val { color: var(--green); }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 18px 0; background: #fff; }
+  .card.l1 { border-left: 5px solid var(--red); }
+  .card.l2 { border-left: 5px solid var(--amber); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .b-l1 { background: #fee2e2; color: #991b1b; }
+  .b-l2 { background: #fef3c7; color: #92400e; }
+  .b-clean { background: #dcfce7; color: #166534; }
+  .b-na { background: #f1f5f9; color: #64748b; }
+  figure { margin: 16px 0 6px; text-align: center; background: #fafafa; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  figure img { max-width: 100%; height: auto; border-radius: 4px; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: middle; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.row-hit { background: #fff7f7; }
+  .callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; font-size: 13.5px; margin: 14px 0; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  details { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: #fcfcfd; }
+  summary { cursor: pointer; font-weight: 600; color: #0f172a; }
+  footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>20位“零撤稿”国家杰青多年度论文全分辨率图像（CV）与开放源数据（Excel）取证审计报告</h1>
+    <div class="sub">生成时间（UTC）：<code>2026-12-15T18:07:33Z</code> ｜ 算力节点：R2 104核服务器 ｜ 核验原则：100% 视觉/逐单元格复核，零假阳性，完整披露清白分母</div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">审计队列（零 Retraction Watch 记录）</div><div class="val">20 PI / 266 篇</div><div class="note">2016–2026 OA 论文，9,980 张去模板净图</div></div>
+    <div class="kpi"><div class="lbl">Part A：全分辨率 CV 筛查图像对</div><div class="val">2,245,097</div><div class="note">跨论文 2,077,376 + 论文内 167,721；174/174 候选 100% 视觉复核</div></div>
+    <div class="kpi"><div class="lbl">Part B：开放源数据 Excel 审计</div><div class="val">351 + 47 份</div><div class="note">19 PI / 96 篇 / 1,606 工作表 / 2,961,660 序列对</div></div>
+    <div class="kpi alert"><div class="lbl">实锤异常（双模态合计）</div><div class="val">4 / 20 PI (20%)</div><div class="note">CV 2 例 L1（pi_02, pi_08）；Excel 2 例 L1/L2（pi_01, pi_13）</div></div>
+    <div class="kpi clean"><div class="lbl">严格清白分母（CLEAN）</div><div class="val">16 / 20 PI (80%)</div><div class="note">CV 清白 18/20（90%）；含表 Excel 清白 17/19（89.5%）</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>跨模态优先升级联动摘要：</strong>
+    <code>pi_08</code>（李明洲，四川农业大学）继协调器检出 2026《Nat Commun》(PMC13620170) L1 平移后，本审计在其 2021《Nat Commun》(PMC8211698) 再度独立实锤 L1 图形复制与样本数抄错；
+    <code>pi_01</code>（刘文，厦门大学）继 R1 BLAST 检出 PMC10233356 引物 L1 错误后，本审计在其 2021《Nat Commun》(PMC8007824) 实锤 L1/L2 源数据整列覆盖（CV 为 CLEAN）；
+    <code>pi_13</code>（姚红杰，广州国家实验室）CV 为 CLEAN，但在 2024《EMBO J》(PMC11099042) 实锤 L2 DESeq2 顶部 4 行复制；
+    <code>pi_04</code>（张玉峰，武汉大学，R1 BLAST 引物 L1）经 R2 加倍深度图像（2,700 次 RANSAC）与 13 份 Excel 审计均确认为 <strong>严格 CLEAN</strong>。
+  </div>
+
+  <h2>一、实锤案例深度取证档案（零假阳性）</h2>
+
+  <div class="card l1">
+    <h3><span class="badge b-l1">IMG-01 | L1 实锤</span> <code>pi_02</code> 秦成峰（Cheng-Feng Qin，军事医学研究院，杰青 81925025）— 跨图小鼠肺荧光切片复用与比例尺矛盾</h3>
+    <p><strong>论文：</strong><em>Treatment of SARS-CoV-2-induced pneumonia with NAD+ and NMN in two mouse models.</em>，<strong>Cell Discovery</strong> (2022) 8:38 ｜ <code>PMC9053567</code> ｜ DOI: <a href="https://doi.org/10.1038/s41421-022-00409-y" target="_blank">10.1038/s41421-022-00409-y</a>（未撤稿）</p>
+    <p><strong>核心铁证：</strong>Fig. 1f（<code>MASCp6</code> 基线建模组，PDF p.3，下方配对 <code>Cd68</code>）与 Fig. 4i（<code>MASCp6+saline</code> 腹腔注射生理盐水治疗对照组，PDF p.7，下方配对 <code>Cas3</code>）未经声明地复用了同一张小鼠肺组织 <code>Nucleocapsid/DAPI</code> 荧光切片（RootSIFT/RANSAC <code>RGB_BvsB/Orig</code> 命中 <strong>169 内点/99%</strong>，<code>HP-NCC=0.892</code>，面积比 <code>det=1.45</code>；S3 切片对 <code>pi_02_cv10</code> 独立复现 33 内点，<code>HP-NCC=0.830</code>）。Fig. 4i 将同一视野线性放大约 <code>1.20×</code> 裁剪复用，但两图均标注 <code>200 μm</code> 比例尺，形成物理尺度矛盾。</p>
+    <figure>
+      <img src="evidence/pi_02_PMC9053567_Fig1f_vs_Fig4i.jpg" alt="pi_02 PMC9053567 Fig. 1f vs Fig. 4i evidence montage" />
+      <figcaption>图 1：<code>pi_02</code>（秦成峰）《Cell Discovery》(2022) PMC9053567 Fig. 1f vs Fig. 4i 红框几何对齐证据拼图（169 内点，HP-NCC=0.892，det=1.45）。</figcaption>
+    </figure>
+  </div>
+
+  <div class="card l1">
+    <h3><span class="badge b-l1">IMG-02 | L1 实锤</span> <code>pi_08</code> 李明洲（Mingzhou Li，四川农业大学，杰青 32225046）— Fig. 7a 箱线图跨物种复用重着色 + 样本数逐位抄错（Nature 官方 Source Data 实锤）</h3>
+    <p><strong>论文：</strong><em>A pig BodyMap transcriptome reveals diverse tissue physiologies and evolutionary dynamics of transcription.</em>，<strong>Nature Communications</strong> (2021) 12:3715 ｜ <code>PMC8211698</code> ｜ DOI: <a href="https://doi.org/10.1038/s41467-021-23560-8" target="_blank">10.1038/s41467-021-23560-8</a>（未撤稿）</p>
+    <p><strong>双重铁证：</strong>（1）<strong>红框 <code>Cat</code>（暗红）与 <code>Dog</code>（橙色）</strong>：已发表 Fig. 7a（PDF p.14）中 Dog 的 21 个增强子分箱箱线图完全复制了 Cat 的中位数、箱体与上下须（RootSIFT <strong>70 内点/87.5%</strong>，<code>HP-NCC=0.821</code>，<code>Raw-NCC=0.927</code>，<code>det=0.999</code>），仅重着色并套印 Dog 自己的样本量 <code>n</code>。解析 Nature 官方附件 <code>41467_2021_23560_MOESM12_ESM.zip → Source data/Figure 7.xlsx (Sheet 'a')</code> 证明 Cat 与 Dog 真实分布截然不同（Bin 16：Cat med=2.169 vs Dog med=1.441；Bin 19：Cat Q3=2.440 vs Dog Q3=0.586；Bin 20：Cat med=0.919 vs Dog med=2.148）。（2）<strong>蓝框 <code>Rat</code> 与 <code>Rabbit</code></strong>：图顶 20 组基因样本数 <code>n</code>（7,830 至 94）在 Rat 与 Rabbit 间逐位完全一致，而官方 Source Data 中 Rabbit 真实样本量为 <code>7,482, 1,877, 1,849 ... 30, 101</code>。</p>
+    <figure>
+      <img src="evidence/pi_08_PMC8211698_Fig7a_CatDog_RatRabbit.jpg" alt="pi_08 PMC8211698 Fig. 7a Cat vs Dog and Rat vs Rabbit evidence montage" />
+      <figcaption>图 2：<code>pi_08</code>（李明洲）《Nature Communications》(2021) PMC8211698 Fig. 7a 全宽原图、RootSIFT 红框对齐及 Nature 官方 Source Data 数值反证汇总。</figcaption>
+    </figure>
+  </div>
+
+  <div class="card l1">
+    <h3><span class="badge b-l1">XLS-01 | L1/L2 实锤</span> <code>pi_01</code> 刘文（Wen Liu，厦门大学，杰青 82125028）— 源数据 54/54 行整列覆盖致实时公式虚高约 200 倍</h3>
+    <p><strong>论文：</strong><em>Profiling PRMT methylome reveals roles of hnRNPA1 arginine methylation in RNA splicing and cell growth.</em>，<strong>Nature Communications</strong> (2021) ｜ <code>PMC8007824</code> ｜ 文件：<code>41467_2021_21963_MOESM10_ESM.xlsx</code>（工作表 <code>Raw data for hnRNPA1</code>，未撤稿）</p>
+    <p><strong>逐格铁证：</strong>乳腺癌（BRCA）临床样本块第 3–56 行（54/54 条肽段）中，列 <code>S</code>（<code>S1N</code> 正常组织原始 TMT 强度）被列 <code>Q</code>（<code>S3T/S3N</code> 肿瘤/癌旁比值）100% 原样覆盖；全表唯一实时公式单元格 <code>O3 = "=T3/S3"</code> 因而计算出 <code>219.5 / 0.58170557 = 377.3387</code>，严重扭曲首条肽段的肿瘤/癌旁比值。</p>
+    <table>
+      <thead><tr><th>行号</th><th>列 Q (S3T/S3N 比值)</th><th>列 S (S1N 强度，被覆盖)</th><th>列 T (S1T 强度)</th><th>列 O (S1T/S1N)</th></tr></thead>
+      <tbody>
+        <tr class="row-hit"><td>Row 3</td><td class="num">0.5817055740828966</td><td class="num">0.5817055740828966</td><td class="num">219.5</td><td><code>=T3/S3</code> → <strong>377.3387</strong></td></tr>
+        <tr><td>Row 4</td><td class="num">1.429906542056075</td><td class="num">1.429906542056075</td><td class="num">23.2</td><td>1.13（静态值）</td></tr>
+        <tr><td>Row 5</td><td class="num">0.8600416233090532</td><td class="num">0.8600416233090532</td><td class="num">39.3</td><td>1.583（静态值）</td></tr>
+        <tr><td>Row 56</td><td class="num">2.659615384615385</td><td class="num">2.659615384615385</td><td class="num">108.1</td><td>1.023（静态值）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card l2">
+    <h3><span class="badge b-l2">XLS-02 | L2 实锤</span> <code>pi_13</code> 姚红杰（Hongjie Yao，广州国家实验室 / 中科院，杰青 31925009）— Dataset EV2 顶部 4 基因 DESeq2 整行复制</h3>
+    <p><strong>论文：</strong><em>TEAD2 initiates ground-state pluripotency by mediating chromatin looping.</em>，<strong>The EMBO Journal</strong> (2024) ｜ <code>PMC11099042</code> ｜ 文件：<code>44318_2024_86_MOESM9_ESM.xlsx</code>（<code>Sheet1</code>，19,524 基因，未撤稿）</p>
+    <p><strong>逐格铁证：</strong>第 3–6 行（表达量最高的 4 个不同看家基因 <code>Eef1a1</code>、<code>Hsp90ab1</code>、<code>Atp5b</code>、<code>Hsp90aa1</code>）的 <code>B:G</code> 全部 6 列 DESeq2 统计输出 16 位有效数字完全相同（<code>BaseMean=86396.3578957635</code>，<code>log2FC=-0.0351935968250453</code>，<code>lfcSE=0.0176499523408218</code>，<code>Stat=-1.99397687571357</code>，<code>P=0.0461545816802721</code>，<code>Padj=0.090401298641745</code>）。全表 19,524 行穷举证实此 4 行为全表唯一高表达（<code>BaseMean ≥ 30</code>）重复簇，属典型发布前表格复制/拖拽填充错误。</p>
+  </div>
+
+  <h2>二、20 位未撤稿杰青 PI 全分母审计总表（含全部 16 位 CLEAN PI）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>PI ID</th><th>姓名</th><th>单位</th><th>杰青编号</th><th>论文数</th><th>净图数</th><th>CV 筛查对</th><th>RANSAC 精检</th><th>视觉复核</th><th>CV 结论</th><th>Excel (表数)</th><th>Excel 结论</th><th>R2 综合结论</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-hit"><td><code>pi_01</code> <span title="优先升级PI">⭐</span></td><td><strong>Wen Liu</strong></td><td>State Key Laboratory of Vaccines for Infectious Diseases, Xiang An Biomedicine Laboratory, School of Pharmaceutical Sciences, Xiamen University, Xiamen, China</td><td><code>82125028</code></td><td class='num'>15</td><td class='num'>717</td><td class='num'>231,793</td><td class='num'>2,700</td><td class='num'>36</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>40 (97)</td><td><span class="badge b-l1">VERIFIED_L1/L2</span></td><td><span class="badge b-l1">VERIFIED_EXCEL_L1/L2</span></td></tr><tr class="row-hit"><td><code>pi_02</code></td><td><strong>Cheng-Feng Qin</strong></td><td>Research Unit of Discovery and Tracing of Natural Focus Diseases, Chinese Academy of Medical Sciences, Beijing, China</td><td><code>81925025</code></td><td class='num'>15</td><td class='num'>577</td><td class='num'>125,106</td><td class='num'>1,050</td><td class='num'>16</td><td><span class="badge b-l1">VERIFIED_L1</span></td><td class='num'>10 (65)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-l1">VERIFIED_IMAGE_L1</span></td></tr><tr><td><code>pi_03</code></td><td><strong>Junjie Xiao</strong></td><td>Cardiac Regeneration and Ageing Lab, Institute of Geriatrics (Shanghai University), Affiliated Nantong Hospital of Shanghai University (The Sixth People&#x27;s Hospital of Nantong), School of Medicine, Shanghai University, Nantong, 226011, China</td><td><code>82225005</code></td><td class='num'>15</td><td class='num'>649</td><td class='num'>199,543</td><td class='num'>1,050</td><td class='num'>4</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>2 (57)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_04</code> <span title="优先升级PI">⭐</span></td><td><strong>Yufeng Zhang</strong></td><td>State Key Laboratory of Oral &amp; Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School &amp; Hospital of Stomatology, Wuhan University, Wuhan, China</td><td><code>82025011</code></td><td class='num'>15</td><td class='num'>739</td><td class='num'>235,195</td><td class='num'>2,700</td><td class='num'>18</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>13 (82)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_05</code></td><td><strong>Qiao-Quan Liu</strong></td><td>Key Laboratory of Crop Genetics and Physiology of Jiangsu Province/Key Laboratory of Plant Functional Genomics of the Ministry of Education/Jiangsu Key Laboratory of Crop Genomics and Molecular Breeding, College of Agriculture, Yangzhou University, Yangzhou 225009, China</td><td><code>31825019</code></td><td class='num'>15</td><td class='num'>380</td><td class='num'>53,664</td><td class='num'>1,050</td><td class='num'>1</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>12 (30)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_06</code></td><td><strong>Xiaowei Chen</strong></td><td>Brain Research Center and State Key Laboratory of Trauma and Chemical Poisoning, Third Military Medical University, Chongqing, 400038, China</td><td><code>31925018</code></td><td class='num'>15</td><td class='num'>503</td><td class='num'>112,506</td><td class='num'>1,050</td><td class='num'>17</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>8 (121)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_07</code></td><td><strong>Quan Yuan</strong></td><td>State Key Laboratory of Oral Diseases &amp; National Center for Stomatology &amp; National Clinical Research Center for Oral Diseases, West China Hospital of Stomatology, Sichuan University, Chengdu, China</td><td><code>82125006</code></td><td class='num'>15</td><td class='num'>780</td><td class='num'>224,183</td><td class='num'>1,050</td><td class='num'>4</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>2 (16)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr class="row-hit"><td><code>pi_08</code> <span title="优先升级PI">⭐</span></td><td><strong>Mingzhou Li</strong></td><td>State Key Laboratory of Swine and Poultry Breeding Industry, College of Animal Science and Technology, Sichuan Agricultural University, Chengdu, 611130, China</td><td><code>32225046</code></td><td class='num'>15</td><td class='num'>442</td><td class='num'>84,822</td><td class='num'>1,050</td><td class='num'>12</td><td><span class="badge b-l1">VERIFIED_L1</span></td><td class='num'>58 (193)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-l1">VERIFIED_IMAGE_L1</span></td></tr><tr><td><code>pi_09</code></td><td><strong>Zi-Bing Jin</strong></td><td>Beijing Institute of Ophthalmology, Beijing Key Laboratory of Ophthalmology and Visual Sciences, Beijing Tongren Hospital, Capital Medical University, Beijing, 100005, China</td><td><code>82125007</code></td><td class='num'>15</td><td class='num'>402</td><td class='num'>68,133</td><td class='num'>1,050</td><td class='num'>10</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>4 (36)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_10</code></td><td><strong>Ke-Wu Zeng</strong></td><td>State Key Laboratory of Natural and Biomimetic Drugs, School of Pharmaceutical Sciences, Peking University, Beijing, China</td><td><code>82325050</code></td><td class='num'>14</td><td class='num'>512</td><td class='num'>119,796</td><td class='num'>1,050</td><td class='num'>8</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>16 (38)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_11</code></td><td><strong>Xiao-Wei Wang</strong></td><td>Ministry of Agriculture Key Laboratory of Molecular Biology of Crop Pathogens and Insects, Institute of Insect Sciences, Zhejiang University, Hangzhou 310058, China</td><td><code>31925033</code></td><td class='num'>14</td><td class='num'>334</td><td class='num'>39,280</td><td class='num'>1,050</td><td class='num'>10</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>13 (21)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_12</code></td><td><strong>Weiwei Yang</strong></td><td>Key Laboratory of Multi-cell Systems, Shanghai Key Laboratory of Molecular Andrology, CAS Center for Excellence in Molecular Cell Science, Shanghai Institute of Biochemistry and Cell Biology, University of Chinese Academy of Sciences, Chinese Academy of Sciences, Shanghai, China</td><td><code>32025013</code></td><td class='num'>12</td><td class='num'>448</td><td class='num'>84,548</td><td class='num'>1,050</td><td class='num'>3</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>6 (151)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr class="row-hit"><td><code>pi_13</code> <span title="优先升级PI">⭐</span></td><td><strong>Hongjie Yao</strong></td><td>University of Chinese Academy of Sciences, Beijing, China</td><td><code>31925009</code></td><td class='num'>12</td><td class='num'>505</td><td class='num'>111,715</td><td class='num'>1,050</td><td class='num'>0</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>50 (239)</td><td><span class="badge b-l2">VERIFIED_L2</span></td><td><span class="badge b-l2">VERIFIED_EXCEL_L2</span></td></tr><tr><td><code>pi_14</code></td><td><strong>Hua-Bing Li</strong></td><td>Chongqing International Institute for Immunology, Chongqing, China</td><td><code>82325024</code></td><td class='num'>12</td><td class='num'>313</td><td class='num'>32,943</td><td class='num'>1,050</td><td class='num'>0</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>4 (30)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_15</code></td><td><strong>Li-Na Niu</strong></td><td>State Key Laboratory of Oral &amp; Maxillofacial Reconstruction and Regeneration, National Clinical Research Center for Oral Diseases, School of Stomatology, The Fourth Military Medical University, Xi&#x27;an, Shaanxi, China</td><td><code>82325012</code></td><td class='num'>12</td><td class='num'>590</td><td class='num'>155,358</td><td class='num'>1,050</td><td class='num'>3</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>2 (45)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_16</code></td><td><strong>Zhiyong Mao</strong></td><td>Shanghai Key Laboratory of Maternal Fetal Medicine, Clinical and Translational Research Center of Shanghai First Maternity and Infant Hospital, Frontier Science Center for Stem Cell Research, School of Life Sciences and Technology, Tongji University, Shanghai, China</td><td><code>82225017</code></td><td class='num'>11</td><td class='num'>417</td><td class='num'>70,303</td><td class='num'>1,050</td><td class='num'>11</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>2 (2)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_17</code></td><td><strong>Yongzhuo Huang</strong></td><td>NMPA Key Laboratory for Quality Research and Evaluation of Pharmaceutical Excipients, Shanghai, 201203, China</td><td><code>81925035</code></td><td class='num'>10</td><td class='num'>378</td><td class='num'>69,002</td><td class='num'>1,050</td><td class='num'>4</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>0 (0)</td><td><span class="badge b-na">无开放表</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_18</code></td><td><strong>Qing Sang</strong></td><td>Institute of Pediatrics, Children&#x27;s Hospital of Fudan University, The Institutes of Biomedical Sciences, State Key Laboratory of Genetic Engineering, Fudan University, Shanghai, China</td><td><code>82325021</code></td><td class='num'>10</td><td class='num'>327</td><td class='num'>48,585</td><td class='num'>1,050</td><td class='num'>10</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>14 (23)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_19</code></td><td><strong>Xiaoyu Hu</strong></td><td>Institute for Immunology and School of Medicine, Tsinghua University, Beijing, China</td><td><code>31725010</code></td><td class='num'>15</td><td class='num'>605</td><td class='num'>122,383</td><td class='num'>1,050</td><td class='num'>6</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>41 (151)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr><tr><td><code>pi_20</code></td><td><strong>Yangming Wang</strong></td><td>Institute of Molecular Medicine, College of Future Technology, Peking University, Beijing, China</td><td><code>32025007</code></td><td class='num'>9</td><td class='num'>362</td><td class='num'>56,239</td><td class='num'>1,050</td><td class='num'>1</td><td><span class="badge b-clean">CLEAN</span></td><td class='num'>54 (209)</td><td><span class="badge b-clean">CLEAN</span></td><td><span class="badge b-clean">CLEAN</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、零假阳性防线：良性候选剔除审计日志</h2>
+  <details open>
+    <summary>展开/折叠：已通过视觉复核、PDF 边界框及公式语义核验剔除的 172 项 CV 候选与良性 Excel 候选分类</summary>
+    <table>
+      <thead><tr><th>良性类别</th><th>典型剔除案例</th><th>处置</th></tr></thead>
+      <tbody><tr><td><strong>CV: Split-Channel vs. Merged IF/Confocal</strong></td><td>pi_02 PMC9053567 cv01/cv02; pi_06 PMC12558652; pi_09 PMC13552911/PMC7444242; pi_10 PMC8121893; pi_16 PMC10070447; pi_18 PMC10598138/PMC11551447; pi_19 PMC12328230; pi_20 PMC6433952</td><td><span class='badge b-clean'>REJECTED_BENIGN</span></td></tr><tr><td><strong>CV: Overlapping PDF XObject / Nested FlowJo Layers</strong></td><td>pi_04 PMC10902347 p03_x14..x17; pi_07 PMC6235890 p04_x13/x14 (identical bbox 70.5,64.9,177.1,167.8)</td><td><span class='badge b-clean'>REJECTED_BENIGN</span></td></tr><tr><td><strong>CV: Disclosed Low-Mag / High-Mag Zoom Inset</strong></td><td>pi_15 PMC13057037 Fig. 6e (dotted zoom box explicitly described in legend); pi_08 PMC12749530 Fig. 4I vs 5D UMAP context</td><td><span class='badge b-clean'>REJECTED_BENIGN</span></td></tr><tr><td><strong>CV: Distinct Gels/Blots Matched Only on Shared Labels/Borders</strong></td><td>pi_01 PMC8007824 cv24 (RT-PCR gels); pi_01 PMC8821934 cv30 (p-SRC vs ITGA3 WB); pi_05 PMC5301931 Fig. 5B vs 5C (pixel-diff confirmed distinct PCR gels); pi_10 PMC12866838 Fig. 7E vs 7F GAPDH; pi_11 PMC8269243 VgR/Actin &amp; 50um scale bar; pi_16 PMC13781645 Fig. 2D vs 2J pDNA-PKcs; pi_18 PMC13457618 Fig. EV3A oocyte grid</td><td><span class='badge b-clean'>REJECTED_BENIGN</span></td></tr><tr><td><strong>CV: Bar Charts / Schematics / Brain Atlas Templates / Stereo Cryo-EM</strong></td><td>pi_01 (34/36), pi_02 PMC8967717 stereo cryo-EM, pi_03 (4/4), pi_04 (16/18), pi_06 Allen Mouse Brain Atlas templates (17/17), pi_08 PMC5428504 bar charts, pi_11/pi_17 bar charts</td><td><span class='badge b-clean'>REJECTED_BENIGN</span></td></tr><tr><td><strong>Excel: Legitimate Unit Equivalence / Normalization / Gene Synonyms / Cross-Sheet Summary</strong></td><td>pi_02 PMC9053567 (pmol/mg == nmol/g); pi_03 PMC9646739 (Fig 6 echoed in Supp Table 2); pi_05 PMC11130328 (raw vs control-normalized Luc/Rluc); pi_12 PMC12824153 (Fig 7c Nuclear RelA reused in Fig 7d correlation); pi_13 PMC11217373 (Spikes/min / 960 = Hz); pi_15 PMC11799281 (Hz x-axis); pi_19 PMC5821458 (qPCR dCt-&gt;ddCt); pi_20 PMC13324433 (U2AF2 == U2AF65 synonym); pi_08 PMC8211698 Fig 1g (log(k/N) rank identity)</td><td><span class='badge b-clean'>REJECTED_BENIGN</span></td></tr></tbody>
+    </table>
+  </details>
+
+  <footer>
+    本报告由 R2 104 核全分辨率 CV + Excel 取证流水线自动汇总并经多模态逐图/逐单元格人工复核生成。关联文件：<code>unflagged_20pi_audit_summary.json</code>、<code>per_pi_audit_table.csv</code>、<code>unflagged_20pi_report.md</code> 及 <code>evidence/*.jpg</code>。
+  </footer>
+</div>
+</body>
+</html>

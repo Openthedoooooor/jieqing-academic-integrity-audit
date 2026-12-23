@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C177 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 1120px; color: #1f2937; line-height: 1.5; padding: 0 1rem; }
+  h1 { border-bottom: 2px solid #0f766e; padding-bottom: .4rem; color: #0f172a; }
+  h2 { color: #0f766e; margin-top: 2rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; }
+  .kpi .val { font-size: 1.6rem; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: .82rem; color: #475569; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+  th, td { border: 1px solid #cbd5e1; padding: .5rem .65rem; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .card { background: #fffbeb; border-left: 4px solid #d97706; padding: 1rem 1.25rem; border-radius: 6px; margin: 1rem 0; }
+  .ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .ev-grid img { width: 100%; border: 1px solid #cbd5e1; border-radius: 4px; }
+  code { background: #f1f5f9; padding: .1rem .3rem; border-radius: 3px; font-size: .86rem; }
+</style>
+</head>
+<body>
+  <h1>Cluster C177 Forensic Audit Report</h1>
+  <p><strong>Scope:</strong> C167 Chemistry Ring-1 Escalations (Arm 1) + Top-4 Chinese Chemistry Departments Wave-2 Ring-3 (Arm 2: PKU, THU, NJU, XMU)<br>
+  <strong>Date:</strong> 2026-12-20 | <strong>Compute:</strong> R1 (<code>Lu-1</code>, <code>max_workers=6</code>) | <strong>Zero-Overlap Shield:</strong> 16,998 excluded DOIs (<code>doi_overlap=0</code>) | <strong>Verified FP Rate:</strong> 0.0%</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">181</div><div class="lbl">Fresh Papers Scanned</div></div>
+    <div class="kpi"><div class="val">117</div><div class="lbl">Papers w/ Excel WB</div></div>
+    <div class="kpi"><div class="val">333</div><div class="lbl">Total Workbooks Audited</div></div>
+    <div class="kpi"><div class="val">0 / 1</div><div class="lbl">Verified L1 / L2 Hits</div></div>
+    <div class="kpi"><div class="val">99.15%</div><div class="lbl">Clean Rate (0.0% FP)</div></div>
+  </div>
+
+  <h2>Per-Hub Denominators &amp; Results</h2>
+  <table>
+    <thead><tr><th>Arm</th><th>Hub</th><th>Manifest</th><th>Papers w/ WB</th><th>Distinct PIs w/ WB</th><th>Total WBs</th><th>Raw Alerts</th><th>L1</th><th>L2</th><th>Clean %</th><th>Any Hit %</th></tr></thead>
+    <tbody><tr>
+      <td>arm1_ring1</td>
+      <td><code>R1_Fudan_DongliangChao</code></td>
+      <td class="num">8</td>
+      <td class="num">4</td>
+      <td class="num">4</td>
+      <td class="num">4</td>
+      <td class="num">4</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">100.00%</td>
+      <td class="num">0.00%</td>
+    </tr>
+<tr>
+      <td>arm1_ring1</td>
+      <td><code>R1_Nankai_HBU_TingweiHe</code></td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">6</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">100.00%</td>
+      <td class="num">0.00%</td>
+    </tr>
+<tr>
+      <td>arm1_ring1</td>
+      <td><code>R1_USTC_ShuHongYu_Deep</code></td>
+      <td class="num">25</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">100.00%</td>
+      <td class="num">0.00%</td>
+    </tr>
+<tr>
+      <td>arm2_ring3</td>
+      <td><code>R3_PKU_Chem</code></td>
+      <td class="num">33</td>
+      <td class="num">25</td>
+      <td class="num">25</td>
+      <td class="num">98</td>
+      <td class="num">15</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">100.00%</td>
+      <td class="num">0.00%</td>
+    </tr>
+<tr>
+      <td>arm2_ring3</td>
+      <td><code>R3_THU_Chem</code></td>
+      <td class="num">36</td>
+      <td class="num">30</td>
+      <td class="num">30</td>
+      <td class="num">90</td>
+      <td class="num">23</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num">96.67%</td>
+      <td class="num">3.33%</td>
+    </tr>
+<tr>
+      <td>arm2_ring3</td>
+      <td><code>R3_NJU_Chem</code></td>
+      <td class="num">38</td>
+      <td class="num">26</td>
+      <td class="num">26</td>
+      <td class="num">34</td>
+      <td class="num">15</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">100.00%</td>
+      <td class="num">0.00%</td>
+    </tr>
+<tr>
+      <td>arm2_ring3</td>
+      <td><code>R3_XMU_Chem</code></td>
+      <td class="num">36</td>
+      <td class="num">30</td>
+      <td class="num">30</td>
+      <td class="num">100</td>
+      <td class="num">23</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">100.00%</td>
+      <td class="num">0.00%</td>
+    </tr>
+</tbody>
+  </table>
+
+  <h2>Verified Finding (L2 — Conservative Source Data Error Grading)</h2>
+  <div class="card">
+    <h3><code>10.1038/s41467-026-72337-4</code> — R3_THU_Chem (Huaping Xu, <em>Nature Communications</em>, 2026-04-23, unretracted)</h3>
+    <p><strong>Title:</strong> Recyclable thermoplastic silicone elastomers from non-carbon heteroatomic polymer backbones<br>
+    <strong>Workbook:</strong> <code>41467_2026_72337_MOESM5_ESM.xlsx</code> (51 sheets, <code>raw OOXML &lt;f&gt; = 0</code>, creator: <code>yuanbo Zhang</code>)</p>
+    <ul>
+      <li><code>Figure S11</code> (1H NMR, PTeSiO-C8) vs <code>Figure S12</code> (125Te NMR, PTeSiO-C8): <strong>65,536 / 65,536</strong> exact identical floats (<code>max_abs_diff = 0</code>, <code>std = 124.2793</code>).</li>
+      <li><code>Figure S13</code> (1H NMR, PTeSiO-C12) vs <code>Figure S14</code> (125Te NMR, header mislabeled PTeSiO-C8 vs PDF caption PTeSiO-C12): <strong>65,536 / 65,536</strong> exact identical floats (<code>max_abs_diff = 0</code>, <code>std = 89.0042</code>).</li>
+      <li><code>Figure S5</code> C6 (Copolymer) vs <code>Figure S8</code> C2 (1H NMR, PTeSiO-C4): <strong>26,630 / 26,630</strong> exact identical floats (<code>max_abs_diff = 0</code>, <code>std = 234.1250</code>).</li>
+    </ul>
+    <p><strong>PDF Visual Verification:</strong> Published <code>MOESM1_ESM.pdf</code> images (p.20 and p.23) are genuinely distinct spectra; therefore graded conservatively as <strong>L2</strong> (confirmed Source Data copy-paste / mislabeling error across multiple NMR figures).</p>
+    <div class="ev-grid">
+      <div><img src="evidence/ev_72337_FigS11_S12.jpg" alt="Figure S11 PDF"><p style="font-size:.8rem;color:#475569;">MOESM1_ESM.pdf p.20 — Figure S11 (1H NMR of PTeSiO-C8)</p></div>
+      <div><img src="evidence/ev_72337_FigS13_S14.jpg" alt="Figure S14 PDF"><p style="font-size:.8rem;color:#475569;">MOESM1_ESM.pdf p.23 — Figure S14 (125Te NMR of PTeSiO-C12)</p></div>
+    </div>
+  </div>
+
+  <h2>Candidates Eliminated by 0.0% FP PDF Visual Gate</h2>
+  <table>
+    <thead><tr><th>DOI</th><th>Hub</th><th>Reason Eliminated</th></tr></thead>
+    <tbody><tr><td><code>10.1038/s41467-026-72518-1</code></td><td><code>R3_NJU_Chem</code></td><td>Fig S15a is explicitly methanol (LiOH+CH3OH), benign re-plot of Fig S4b</td></tr>
+<tr><td><code>10.1038/s41467-025-59069-7</code></td><td><code>R1_Fudan_DongliangChao</code></td><td>Fig S36a cell1 is explicitly a re-plot of Fig S35a 15DMSO for two-cell comparison</td></tr>
+<tr><td><code>10.1038/s41467-026-75847-3</code></td><td><code>R3_THU_Chem</code></td><td>Fig S35a is explicitly labeled Original DPM10-PAMPS (same spectrum as Fig S9)</td></tr>
+<tr><td><code>10.1038/s41467-026-72309-8</code></td><td><code>R1_USTC_ShuHongYu_Deep</code></td><td>Fig 4b and Fig 4c both plot the same PB reference curve for comparison</td></tr>
+<tr><td><code>10.1038/s41467-026-79390-z</code></td><td><code>R3_XMU_Chem</code></td><td>Fig 2c and Fig 4f re-plot the same 20-cycle transformed LMO reference XRD</td></tr>
+<tr><td><code>10.1038/s41467-026-69790-6</code></td><td><code>R3_PKU_Chem</code></td><td>Fig 4d (DR 1.7) and Supp Fig 49e (1.7) re-plot the same fiber</td></tr>
+<tr><td><code>10.1038/s41467-026-78574-x</code></td><td><code>R3_NJU_Chem</code></td><td>Trap #1: shared FTIR wavenumber x-axis (Ixx y-values differ)</td></tr>
+<tr><td><code>10.1038/s41467-026-72987-4</code></td><td><code>R3_THU_Chem</code></td><td>CuO/Ag and Ag in Fig 2d re-plotted as individual references in Fig S6/S8</td></tr>
+</tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,429 @@
+=== w2_eng.detect_ratio_and_tail01_for_workbook return dict check ===
+      out: Dict[str, Any] = {"ratio_hits": [], "tail01_hits": [], "seq6_hits": [], "sym_trip_hits": [], "error": None}
+              k_hits = len(matched_cells)
+              if k_hits > 0:
+                  p_val = float(_binom_dist.sf(k_hits - 1, max(windows_total, k_hits), 2e-5))
+                  if k_hits >= 2 or max_run_len >= 7 or windows_total <= 500:
+                      out["seq6_hits"].append({
+                          "matched_cell_count": k_hits,
+              return kept
+                          if len(out["ratio_hits"]) < 40:
+                                              out["ratio_hits"].append({
+                          if len(out["tail01_hits"]) < 40 and a_dec_frac >= 0.5:
+                                          out["tail01_hits"].append({
+                  if len(grp) < 3 or len(out["sym_trip_hits"]) >= 30:
+                      if len(out["sym_trip_hits"]) >= 30:
+                              if len(out["sym_trip_hits"]) >= 30:
+                                  out["sym_trip_hits"].append({
+          out["error"] = f"{type(exc).__name__}:{exc}"
+      return out
+
+=== PAPERS WITH ERRORS (21) ===
+  PMC13221228 (The Journal of clinical investigation, 2026, files=1) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13298975 (PLoS biology, 2026, files=4) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13624625 (Proceedings of the National Academy of Sciences of the United States of America, 2026, files=4) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12452921 (Proceedings of the National Academy of Sciences of the United States of America, 2025, files=2) | efL1=50 rngL1=0 | errs=['rng(pnas.2500116122.sd02.xlsx):Per-paper wall timeout exceeded']
+  PMC12541428 (Proceedings of the National Academy of Sciences of the United States of America, 2025, files=2) | efL1=0 rngL1=5 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12700547 (The Journal of clinical investigation, 2025, files=2) | efL1=0 rngL1=733 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC10786390 (PLoS biology, 2023, files=1) | efL1=0 rngL1=3 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12934089 (Genome biology, 2026, files=3) | efL1=0 rngL1=3 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13215057 (The Journal of cell biology, 2026, files=4) | efL1=0 rngL1=17 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13325647 (Cell proliferation, 2026, files=2) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13693128 (Genome biology, 2026, files=1) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13733210 (Genome biology, 2026, files=1) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13771418 (Advanced science (Weinheim, Baden-Wurttemberg, Germany), 2026, files=2) | efL1=0 rngL1=2 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13821536 (Aging cell, 2026, files=5) | efL1=0 rngL1=62 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12240641 (Cell proliferation, 2025, files=1) | efL1=0 rngL1=25 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12275094 (Protein & cell, 2025, files=3) | efL1=0 rngL1=11 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC5996476 (Genome biology, 2018, files=5) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13430888 (Journal of neuroinflammation, 2026, files=5) | efL1=0 rngL1=150 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC13669401 (Biology of reproduction, 2026, files=5) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12482813 (BMC genomics, 2025, files=1) | efL1=0 rngL1=0 | errs=['ef:Per-paper wall timeout exceeded']
+  PMC12523111 (Veterinary research, 2025, files=5) | efL1=0 rngL1=2 | errs=['ef:Per-paper wall timeout exceeded']
+
+--- Sample ef_l1_findings [excel_tier3_linear_duplicate] (PMC12807484) ---
+{"finding_id": "EXL-T3-001", "tier": "L1", "engine": "excel_forensics", "category": "excel_tier3_linear_duplicate", "title": "Tier-3 linear-scaled duplicate (r=0.999999, 5 pts): Figure7.D!H13:H17 vs Figure7.D!T10:T14", "summary_zh": "检测到非单调数值序列存在极高精度线性缩放关系（Tier 3）：jci-136-196365-s106.xlsx::Figure7.D!T10:T14（表头：无）≈ 1.7366 × jci-136-196365-s106.xlsx::Figure7.D!H13:H17（表头：无） + 0.802598，连续 5 点皮尔逊相关系数 r = 0.999999（最大拟合残差 4.65e+00）。", "location": {"range_a": "jci-136-196365-s106.xlsx::Figure7.D!H13:H17", "range_b": "jci-136-196365-s106.xlsx::Figure7.D!T10:T14", "header_a": "", "header_b": "", "cross_sheet": false, "cross_workbook": false}, "metrics": {"length": 5, "slope": 1.73660196498966, "intercept": 0.8025976755361751, "pearson_r": 0.9999994949570483, "rmse": 2.3897355956868127, "max_abs_residual": 4.647946336597215, "formula_linked": false}, "evidence": {"raw_values_a": ["3438", "0", "0", "1657", "0"], "raw_values_b": ["5969", "0", "0", "2883", "0"]}, "evidence_plot": null, "triage_only
+
+--- Sample ef_l1_findings [excel_tier1_exact_duplicate] (PMC12843542) ---
+{"finding_id": "EXL-T1-070", "tier": "L1", "engine": "excel_forensics", "category": "excel_tier1_exact_duplicate", "title": "Tier-1 exact 5-value duplicate: Figure.1!O27:S27 == Figure.1!O28:S28", "summary_zh": "检测到连续 5 个浮点数值完全重合（Tier 1 精确重复）：pbio.3003603.s007.xlsx::Figure.1!O27:S27（表头：CD8+ Cell Count）与 pbio.3003603.s007.xlsx::Figure.1!O28:S28（表头：CD8+GZMB+ Cell Count），其中 5/5 格 XML 原始 IEEE-754 字符串逐字节一致。", "location": {"range_a": "pbio.3003603.s007.xlsx::Figure.1!O27:S27", "range_b": "pbio.3003603.s007.xlsx::Figure.1!O28:S28", "header_a": "CD8+ Cell Count", "header_b": "CD8+GZMB+ Cell Count", "orientation": "row", "cross_sheet": false, "cross_workbook": false}, "metrics": {"length": 5, "max_abs_diff": 0.0, "raw_ieee754_exact_matches": 5, "max_decimal_places": 0, "formula_linked": false}, "evidence": {"raw_values_a": ["29", "116", "215", "154", "65"], "raw_values_b": ["29", "116", "215", "154", "65"]}, "evidence_plot": null, "triage_only": false}
+
+--- Sample ef_l1_findings [excel_tier2_offset_duplicate] (PMC12843542) ---
+{"finding_id": "EXL-T2-072", "tier": "L1", "engine": "excel_forensics", "category": "excel_tier2_offset_duplicate", "title": "Tier-2 constant-offset (+0.03) duplicate (4 pts): Figure.4!M20:P20 vs Figure.4!AI20:AL20", "summary_zh": "检测到一阶差分完全一致的恒定偏移复制序列（Tier 2，类似 2025 Nature Source Data 模式）：pbio.3003603.s007.xlsx::Figure.4!AI20:AL20（表头：Pearson'R (PD-L1-LAMP1) | sh HSD17B12）= pbio.3003603.s007.xlsx::Figure.4!M20:P20（表头：Pearson'R (PD-L1-LAMP1) | sh HSD17B12） +0.03，连续 4 点最大偏移残差仅 0.00e+00。", "location": {"range_a": "pbio.3003603.s007.xlsx::Figure.4!M20:P20", "range_b": "pbio.3003603.s007.xlsx::Figure.4!AI20:AL20", "header_a": "Pearson'R (PD-L1-LAMP1) | sh HSD17B12", "header_b": "Pearson'R (PD-L1-LAMP1) | sh HSD17B12", "orientation": "row", "cross_sheet": false, "cross_workbook": false}, "metrics": {"length": 4, "constant_offset": 0.03, "max_first_diff_residual": 0.0, "max_offset_residual": 0.0, "ieee754_artifact_count_b": 0, "formula_linked": false}, "evidence": {"raw_values_a": ["0.16", "0
+
+ef_l1_findings type counts: {'excel_tier3_linear_duplicate': 1327, 'excel_tier1_exact_duplicate': 2072, 'excel_tier2_offset_duplicate': 161}
+
+=== TIER-1 EXACT DUPLICATE PAPERS (73 papers) ===
+
+[PMC13068320] (PLoS biology, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13294372] (Cell discovery, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13626822] (The Journal of clinical investigation, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13767643] (The Journal of clinical investigation, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11808122] (Cell discovery, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11957691] (The Journal of clinical investigation, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11990765] (PLoS biology, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12091770] (PLoS biology, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10760972] (The Journal of clinical investigation, 2024) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10986965] (PLoS biology, 2024) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11161053] (PLoS biology, 2024) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11551429] (Proceedings of the National Academy of Sciences of the United States of America, 2024) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10019680] (PLoS biology, 2023) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC8809606] (PLoS biology, 2022) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC9071265] (eLife, 2022) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC9214534] (Proceedings of the National Academy of Sciences of the United States of America, 2022) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC9351462] (Proceedings of the National Academy of Sciences of the United States of America, 2022) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC9433100] (The Journal of clinical investigation, 2022) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13325906] (Cell proliferation, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13550515] (Clinical and translational medicine, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13583293] (Advanced science (Weinheim, Baden-Wurttemberg, Germany), 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12781535] (Microbiome, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12903537] (Cardiovascular diabetology, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12921124] (Stress biology, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13326988] (Journal of integrative plant biology, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13387003] (Journal of virology, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13387885] (Plant biotechnology journal, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13691442] (Plant biotechnology journal, 2026) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11847395] (BMC genomics, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12449052] (The ISME journal, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12484350] (Microbial ecology, 2025) — 50 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13651202] (Genome biology, 2026) — 44 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10188538] (Cell death & disease, 2023) — 39 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12452921] (Proceedings of the National Academy of Sciences of the United States of America, 2025) — 36 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10721146] (The Journal of clinical investigation, 2023) — 36 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC8844066] (Cell discovery, 2022) — 35 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12352892] (The Journal of clinical investigation, 2025) — 32 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12233908] (PLoS biology, 2025) — 31 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11969252] (Cell proliferation, 2025) — 31 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13068348] (PLoS biology, 2026) — 28 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11735090] (The Journal of clinical investigation, 2024) — 26 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10950240] (PLoS biology, 2024) — 22 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13334941] (Advanced science (Weinheim, Baden-Wurttemberg, Germany), 2026) — 20 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10866652] (The Journal of clinical investigation, 2024) — 17 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13474511] (Genome biology, 2026) — 17 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13767634] (The Journal of clinical investigation, 2026) — 16 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12357400] (BMC biology, 2025) — 13 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12055922] (Current microbiology, 2025) — 11 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13212597] (Cell discovery, 2026) — 9 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11563689] (The Journal of clinical investigation, 2024) — 6 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10801921] (Proceedings of the National Academy of Sciences of the United States of America, 2024) — 5 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12867141] (The Journal of clinical investigation, 2026) — 4 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13266343] (Cancer research, 2026) — 4 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12318384] (BMC genomics, 2025) — 4 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11645155] (The Journal of clinical investigation, 2024) — 3 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC9564942] (Proceedings of the National Academy of Sciences of the United States of America, 2022) — 3 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13088608] (BMC genomics, 2026) — 3 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13842876] (Environmental microbiome, 2026) — 3 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12135351] (Animal microbiome, 2025) — 3 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12843542] (PLoS biology, 2026) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13068325] (PLoS biology, 2026) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11473147] (The Journal of clinical investigation, 2024) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10013924] (PLoS biology, 2023) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC10575737] (The Journal of clinical investigation, 2023) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12172457] (Journal of virology, 2025) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12361011] (Stress biology, 2025) — 2 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12259254] (The Journal of clinical investigation, 2025) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12700549] (The Journal of clinical investigation, 2025) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11361732] (PLoS biology, 2024) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC11648663] (Proceedings of the National Academy of Sciences of the United States of America, 2024) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC13508433] (Genome biology, 2026) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12879398] (Microbiome, 2026) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+[PMC12888363] (Molecular horticulture, 2026) — 1 tier1 hits, top_sc=0
+  sc=0 | ::() == ::() | vals=[] | 
+
+=== TIER-3 LINEAR / SCALING PAPERS (51 papers) ===
+
+[PMC12520685] (The Journal of clinical investigation, 2025) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10183818] (The EMBO journal, 2023) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10366100] (Cell discovery, 2023) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC8812561] (Proceedings of the National Academy of Sciences of the United States of America, 2022) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13726040] (Genome biology, 2026) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC6130073] (Genome biology, 2018) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11774232] (FASEB journal : official publication of the Federation of American Societies for Experimental Biology, 2025) — 50 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12700549] (The Journal of clinical investigation, 2025) — 49 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11361732] (PLoS biology, 2024) — 49 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11648663] (Proceedings of the National Academy of Sciences of the United States of America, 2024) — 49 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12879398] (Microbiome, 2026) — 49 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12915902] (PLoS biology, 2026) — 48 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC9564942] (Proceedings of the National Academy of Sciences of the United States of America, 2022) — 47 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13088608] (BMC genomics, 2026) — 47 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13842876] (Environmental microbiome, 2026) — 47 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12843542] (PLoS biology, 2026) — 46 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12888363] (Molecular horticulture, 2026) — 44 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12150449] (BMC biology, 2025) — 42 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13212597] (Cell discovery, 2026) — 41 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12055922] (Current microbiology, 2025) — 39 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10575737] (The Journal of clinical investigation, 2023) — 33 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13474511] (Genome biology, 2026) — 32 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12172457] (Journal of virology, 2025) — 27 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12333285] (BMC genomics, 2025) — 26 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10866652] (The Journal of clinical investigation, 2024) — 24 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13068325] (PLoS biology, 2026) — 23 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11735090] (The Journal of clinical investigation, 2024) — 23 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13508433] (Genome biology, 2026) — 22 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13767634] (The Journal of clinical investigation, 2026) — 17 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10950240] (PLoS biology, 2024) — 17 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10866454] (The Journal of clinical investigation, 2024) — 16 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12318384] (BMC genomics, 2025) — 16 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11645155] (The Journal of clinical investigation, 2024) — 15 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13678870] (BMC genomics, 2026) — 15 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC8833219] (Proceedings of the National Academy of Sciences of the United States of America, 2022) — 14 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC8844066] (Cell discovery, 2022) — 10 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11870729] (The Journal of clinical investigation, 2025) — 6 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12352892] (The Journal of clinical investigation, 2025) — 6 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11093599] (The Journal of clinical investigation, 2024) — 6 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13651202] (Genome biology, 2026) — 6 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12807484] (The Journal of clinical investigation, 2026) — 4 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC10801921] (Proceedings of the National Academy of Sciences of the United States of America, 2024) — 4 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12933112] (Proceedings of the National Academy of Sciences of the United States of America, 2026) — 3 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC13266343] (Cancer research, 2026) — 3 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11969252] (Cell proliferation, 2025) — 3 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11929459] (Proceedings of the National Academy of Sciences of the United States of America, 2025) — 2 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12259254] (The Journal of clinical investigation, 2025) — 2 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC11319715] (EMBO molecular medicine, 2024) — 2 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC8922272] (The EMBO journal, 2022) — 1 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12135351] (Animal microbiome, 2025) — 1 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 
+
+[PMC12170496] (Stress biology, 2025) — 1 tier3 hits, top_sc=10
+  sc=10 |  | :() vs :() | slope=None, int=None | 

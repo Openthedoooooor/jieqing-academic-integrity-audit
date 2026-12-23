@@ -1,0 +1,36 @@
+{
+  "task_force": "BH-8",
+  "generated_at": "2026-12-20T15:06:12.024602Z",
+  "files_copied_from_browser": 22,
+  "excel_workbooks_audited": 7,
+  "pdfs_image_scanned": 11,
+  "unique_oligo_strings_extracted": 377,
+  "verified_l1_hits": 1,
+  "verified_l2_hits": 0,
+  "false_positives_filtered": [
+    "adr4458_data_file_s1.xlsx :: Fig5A PCA data (3 duplicate rows are LC-MS metabolite synonyms/isomers: dl-3-Indolelactic acid == FG7175000, asn-pro == MFCD01318772, Mimosine isomer)",
+    "adr4458_data_file_s2.xlsx :: FigS7A PCA data (1 duplicate row: 2-Phospho-D-glyceric acid == D-Xylonic acid, LC-MS untargeted annotation duplicate)",
+    "adr4458_data_file_s2.xlsx :: FigS3 (horiz_mid hits were next to legitimate =AVERAGE(C:E) formulas)",
+    "mmc1_1.pdf & mmc4.pdf :: dHash near_dups (small 124-256px white-background flow cytometry dot plots; 0 exact MD5 duplicates)",
+    "LAST_DIGIT_BIAS detector bug (.rstrip('0') dropped digit '0') — ignored in verdicts"
+  ],
+  "primary_smoking_gun": {
+    "hit_id": "BH8-L1-001",
+    "tier": "L1_SMOKING_GUN",
+    "paper_year": 2025,
+    "journal": "Science Translational Medicine",
+    "doi": "10.1126/scitranslmed.adr4458",
+    "title": "Succinate-loaded tumor cell-derived microparticles reprogram tumor-associated macrophage metabolism",
+    "bohuang_role": "Co-corresponding author (last, tjhuangbo@hotmail.com; with Ke Tang)",
+    "first_author": "Shuya Lu",
+    "file": "adr4458_data_file_s1.xlsx (from scitranslmed.adr4458_data_files_s1_to_s3.zip)",
+    "sheet_location": "Fig5 (xl/worksheets/sheet9.xml), Fig. 5E ECAR (rows 3-17) & OCR (rows 20-34)",
+    "anomaly_class": "BoHuang_SigA_ExactMidpoint + SigB_ExactPlus10Shift + ExactIntegerMidpointOffsets + ZeroFormulas",
+    "xml_creator": "Shuya Lu / lastModifiedBy: Shuya (modified 2025-02-21T10:05:47Z)",
+    "formula_count": 0,
+    "quantitative_proof": "100/120 biological-replicate triples satisfy rep3 == (rep1+rep2)/2 within ±0.00005 (Ctrl 30/30, MP 29/30, Succ 30/30, SMP 11/30). Across ALL 15/15 ECAR time points (R3-R17, 1.445-124.181 min), SMP rep1 (Col M) = Ctrl rep3 (Col F) + EXACTLY +10.00000 (max 7-sig-fig rounding diff 0.00004). ALL 5/5 non-exact OCR triples are perturbed from (rep1+rep2)/2 by exact integers: MP R20 (+1.00000), SMP R31 (+2.00000), SMP R32 (-2.00000), SMP R33 (-3.00000), SMP R34 (-2.00000).",
+    "crossref_retraction_erratum": "NONE (updates=0, verified 2026-12-20)",
+    "novelty_status": "NOVEL_UNREPORTED",
+    "proof_image": "evidence/adr4458_Fig5E_proof.jpg"
+  }
+}

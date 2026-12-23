@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSFC 杰青/青A Wave-1 零空转取证审计报告</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1b2430; --muted: #5a6778;
+    --border: #dfe6ef; --accent: #1d4ed8; --danger: #b91c1c; --danger-bg: #fef2f2;
+    --ok: #0f766e; --ok-bg: #f0fdfa; --code-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 28px 36px; }
+  header h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 700; }
+  header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  main { max-width: 1280px; margin: 24px auto 48px; padding: 0 20px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  .kpi.alert { border-left: 4px solid var(--danger); background: var(--danger-bg); }
+  .kpi.clean { border-left: 4px solid var(--ok); background: var(--ok-bg); }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi .val { font-size: 26px; font-weight: 700; margin: 4px 0; }
+  .kpi.alert .val { color: var(--danger); }
+  .kpi.clean .val { color: var(--ok); }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  h2 { margin: 0 0 14px; font-size: 18px; border-bottom: 2px solid var(--border); padding-bottom: 8px; color: #0f172a; }
+  h3 { margin: 18px 0 8px; font-size: 15px; color: #1e293b; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; color: #334155; }
+  td.num { text-align: right; white-space: nowrap; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-family: Consolas, Menlo, monospace; font-size: 12px; }
+  code.path { font-size: 11px; word-break: break-all; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .badge-l1 { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  .badge-seed { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+  .callout { background: #fff7ed; border-left: 4px solid #ea580c; padding: 12px 14px; border-radius: 6px; font-size: 13px; margin: 12px 0; }
+  .proof-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; font-family: Consolas, Menlo, monospace; font-size: 12px; overflow-x: auto; margin: 10px 0; }
+  ul { margin: 6px 0 0 18px; padding: 0; font-size: 13px; }
+  li { margin-bottom: 6px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NSFC 生命科学与医学“杰青/青A”队列 Wave-1 零空转取证审计报告</h1>
+  <p>生成时间：2026-12-15 17:14 UTC ｜ 覆盖 164 篇 Wave-1 PMC OA 论文 · 40 个杰青课题组 · 216 份 Excel · 348 份 PDF · 100% 人工逐格与视觉复核（ZERO 误报）</p>
+</header>
+<main>
+  <div class="kpi-grid">
+    <div class="kpi alert">
+      <div class="label">Part A 人工核实 L1 Excel 异常</div>
+      <div class="val">5 处 / 2 篇顶刊</div>
+      <div class="sub">PMC12823430 (4 处) &amp; PMC13620170 (1 处)；0 OOXML 公式</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Part A Excel 扫描规模</div>
+      <div class="val">216 份 / 46 篇</div>
+      <div class="sub">196 .xlsx + 5 ZIP-.xls + 15 BIFF-.xls；RNG 公式 = 0</div>
+    </div>
+    <div class="kpi clean">
+      <div class="label">Part B 整图级重复（核实后）</div>
+      <div class="val">0 处</div>
+      <div class="sub">348 PDF → 2,603 净图；250 原始候选 100% 人工/视觉排除</div>
+    </div>
+    <div class="kpi">
+      <div class="label">512px GPU 代理包（&le; 5 MB）</div>
+      <div class="val">7 套就绪</div>
+      <div class="sub">Top-5 种子组 + 2 个 L1 异常加赠组（1.56–4.06 MB）</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一、人工逐格核实的 L1 级 Excel 源数据严重异常总表（ZERO 误报）</h2>
+    <div class="callout">
+      <strong>作者与基金归属精准核实提示：</strong>针对 <code>PMC12823430</code>（<em>Nature Aging</em>, 2026），全文致谢明确记载 <code>82325017 to L.-Q.Z.</code>，且 <code>PMC12512383</code> 亦明确记载 <code>82325017 to Ling-Qiang Zhu</code>，故 NSFC 2023 医学杰青 <code>82325017</code> 负责人确认为<strong>朱铃强（Ling-Qiang Zhu，华中科技大学同济医学院病理生理学系）</strong>，论文通讯作者为<strong>鲁友明（Youming Lu）</strong>与<strong>张启发（Qifa Zhang）</strong>；针对 <code>PMC13620170</code>（<em>Nature Communications</em>, 2026），全文致谢确认 <code>32225046 to M.L.</code>，即四川农业大学<strong>李明洲（Mingzhou Li）</strong>（亦为四位共同通讯作者之一）。
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:110px;">编号</th>
+          <th style="width:190px;">论文与期刊</th>
+          <th style="width:210px;">杰青基金与通讯作者</th>
+          <th style="width:230px;">文件 / 工作表 / 单元格范围</th>
+          <th>程序化与人工逐格核实铁证（0 OOXML &lt;f&gt; 公式）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class='badge badge-l1'>W1-EXL-L1-001</span></td><td><code>PMC12823430</code><br><small>Nature aging (2026)</small><br><small>DOI: 10.1038/s43587-025-01028-4</small></td><td><code>82325017</code><br>Ling-Qiang Zhu (朱铃强, 82325017 基金负责人; Phase-1 自动高频映射曾标为同系合作者 Dan Liu)<br><small>通讯: Youming Lu (鲁友明, lym@hust.edu.cn); Qifa Zhang (张启发, qifazh@mail.hzau.edu.cn)</small></td><td><code>43587_2025_1028_MOESM16_ESM.xlsx</code><br><strong>Extended Data Fig. 2b vs Extended Data Fig. 2c</strong><br><small>B4:L30 (latency, 24 rows) &amp; B35:L61 (3-dec swimming length, 24 rows) across C57/Vehicle, C57/ALA, PS1/Vehicle, PS1/ALA (n=11 mice/group x 6 days)</small></td><td><strong>45/48 behavioral rows (39/48 exact 11/11 constant shift after mouse-column permutation, incl. 6 exact 0.0 permuted copies; + 6/48 extra 3-dec length rows preserving &gt;=10/11 identical 3-dec fractional tails)</strong><br><small>8-month ALA 10ug/g cohort (Fig. 2b) vs independent 11-month ALA 10ug/g cohort (Fig. 2c): e.g. C57/Vehicle Day 1 length 2b!B35:L35 [832.119, 794.786, 647.472, 752.408, 682.787, 716.084, 664.625, 730.210, 626.283, 778.642, 700.949] vs 2c!B35:L35 [649.472, 702.949, 780.642, 628.283, 684.787, 718.084, 796.786, 754.408, 834.119, 732.210, 666.625] = exact 11/11 permutation + 2.000 cm to 0.001 cm! Other exact 11/11 length shifts: C57/Veh d2 +27.000, d3 -41.000; C57/ALA d1 -37.000, d2 +58.000, d4 0.000 (exact 3-dec copy), d5 -13.000; PS1/Veh d1-d6 -19, +76, +59, +64, +59, +67; PS1/ALA d1,2,4,5,6 +47, +32, +82, +91, +95. Zero OOXML &lt;f&gt; formulas; chance probability &lt; 10^-200.</small></td></tr><tr><td><span class='badge badge-l1'>W1-EXL-L1-002</span></td><td><code>PMC12823430</code><br><small>Nature aging (2026)</small><br><small>DOI: 10.1038/s43587-025-01028-4</small></td><td><code>82325017</code><br>Ling-Qiang Zhu (朱铃强, 82325017 基金负责人; Phase-1 自动高频映射曾标为同系合作者 Dan Liu)<br><small>通讯: Youming Lu (鲁友明, lym@hust.edu.cn); Qifa Zhang (张启发, qifazh@mail.hzau.edu.cn)</small></td><td><code>43587_2025_1028_MOESM16_ESM.xlsx</code><br><strong>Extended Data Fig. 2f</strong><br><small>Latency B15:L15 (C57/ALA Day 5) vs B22:L22 (PS1/Vehicle Day 5); Length B46:L46 vs B53:L53 (n=11 mice/group)</small></td><td><strong>11/11 exact latency copy + 11/11 exact +17.000 cm length shift</strong><br><small>Two distinct genotypes &amp; treatments in 8-month ALA 100ug/g experiment (C57/ALA Day 5 vs PS1/Vehicle Day 5): Latency B15:L15 == B22:L22 identically [19.3, 28.2, 16.8, 25.1, 22.0, 30.5, 17.9, 23.7, 15.4, 27.0, 20.6]; 3-decimal swimming length B53:L53 - B46:L46 == +17.000 cm on 11/11 mice (177.737-&gt;194.737, 267.538-&gt;284.538, ..., 190.854-&gt;207.854). Zero OOXML &lt;f&gt; formulas.</small></td></tr><tr><td><span class='badge badge-l1'>W1-EXL-L1-003</span></td><td><code>PMC12823430</code><br><small>Nature aging (2026)</small><br><small>DOI: 10.1038/s43587-025-01028-4</small></td><td><code>82325017</code><br>Ling-Qiang Zhu (朱铃强, 82325017 基金负责人; Phase-1 自动高频映射曾标为同系合作者 Dan Liu)<br><small>通讯: Youming Lu (鲁友明, lym@hust.edu.cn); Qifa Zhang (张启发, qifazh@mail.hzau.edu.cn)</small></td><td><code>43587_2025_1028_MOESM15_ESM.xlsx</code><br><strong>Extended Data Fig. 1e</strong><br><small>Day 4 across 3 groups (n=15 male mice): C57/BRD B14:P14 &amp; B45:P45; PS1/STD B21:P21 &amp; B52:P52; PS1/BRD B28:P28 &amp; B59:P59</small></td><td><strong>15/15 exact PS1/STD-&gt;PS1/BRD (-9.4 s &amp; -92.572 cm); 14/15 exact C57/BRD-&gt;PS1/STD (+10.6 s &amp; +99.680 cm)</strong><br><small>Male 11-month STD vs BRD experiment Day 4: PS1/STD -&gt; PS1/BRD shifted by EXACTLY -9.4 s on 15/15 mice (36.3-&gt;26.9, 45.5-&gt;36.1, 29.9-&gt;20.5, ...) AND EXACTLY -92.572 cm to 3 decimal places on 15/15 mice (338.533-&gt;245.961, 431.361-&gt;338.789, 273.957-&gt;181.385, ...). Upstream C57/BRD -&gt; PS1/STD shifted by EXACTLY +10.6 s and +99.680 cm on 14/15 mice (mouse #3: +11.6 s / +109.770 cm). Zero OOXML &lt;f&gt; formulas.</small></td></tr><tr><td><span class='badge badge-l1'>W1-EXL-L1-004</span></td><td><code>PMC12823430</code><br><small>Nature aging (2026)</small><br><small>DOI: 10.1038/s43587-025-01028-4</small></td><td><code>82325017</code><br>Ling-Qiang Zhu (朱铃强, 82325017 基金负责人; Phase-1 自动高频映射曾标为同系合作者 Dan Liu)<br><small>通讯: Youming Lu (鲁友明, lym@hust.edu.cn); Qifa Zhang (张启发, qifazh@mail.hzau.edu.cn)</small></td><td><code>43587_2025_1028_MOESM15_ESM.xlsx</code><br><strong>Extended Data Fig. 1d</strong><br><small>Day 1 C57/BRD (B11:P11 latency, B42:P42 length) vs PS1/STD (B18:P18 latency, B49:P49 length) (n=15 female mice)</small></td><td><strong>14/15 exact (-5.7 s latency &amp; +80.087 cm length; mouse #9: -6.1 s / +76.051 cm)</strong><br><small>Female 11-month STD vs BRD experiment Day 1: C57/BRD -&gt; PS1/STD shifted by EXACTLY -5.7 s on 14/15 mice AND EXACTLY +80.087 cm to 3 decimal places on 14/15 mice (only mouse #9 differs: -6.1 s / +76.051 cm). Notably opposite sign between latency decrease (-5.7 s) and swimming length increase (+80.087 cm). Zero OOXML &lt;f&gt; formulas.</small></td></tr><tr><td><span class='badge badge-l1'>W1-EXL-L1-005</span></td><td><code>PMC13620170</code><br><small>Nature communications (2026)</small><br><small>DOI: 10.1038/s41467-026-77217-5</small></td><td><code>32225046</code><br>Mingzhou Li (李明洲, mingzhou.li@sicau.edu.cn)<br><small>通讯: Ting Luo (ting.luo@ncu.edu.cn); Yong Zhuo (zhuoyong@sicau.edu.cn); Mingzhou Li (mingzhou.li@sicau.edu.cn); De Wu (wude@sicau.edu.cn)</small></td><td><code>41467_2026_77217_MOESM4_ESM.xlsx</code><br><strong>Figure5 (Fig. 5a/5b) vs Figure7 (Fig. 7d/7f); corroborated by Fiigure S8 (Fig. S8c) vs Fiigure S10 (Fig. S10o)</strong><br><small>Fetal weight: Figure5!B4:B57 (n=54) -&gt; Figure7!B16:B25, B71:B78, B89:B113, B125:B134 (-0.0100 g, 53/54) &amp; B57-&gt;B124 (+0.0100 g, 1/54); Placental weight: Fiigure S8!B31:B94 (n=64) -&gt; Fiigure S10!B338:B347, B391:B398, B409:B444, B445:B454 (0.0000 g exact copy, 64/64); Ratio: Figure5!I4 (11.38398) vs Figure7!K16 (11.26620)</small></td><td><strong>54/54 fetal weights (53 exact -0.0100 g + 1 exact +0.0100 g) corroborated by 64/64 exact 0.0000 g paired placental weights</strong><br><small>Genetic Cd38fl/fl Young fetal weights (Figure 5a, n=54, 0.0001 g precision) were sliced into 4 non-contiguous blocks and embedded inside the separate pharmacological NR/78c Young cohort (Figure 7d, n=134) with EXACTLY -0.0100 g shift on 53/54 fetuses (e.g. 0.9665-&gt;0.9565, 1.0477-&gt;1.0377, 0.9304-&gt;0.9204) and +0.0100 g on B57-&gt;B124 (0.7614-&gt;0.7714). Crucially, 64/64 paired placental weights in Fiigure S8 (Fig. S8c) reappear with 0.0000 g shift at the EXACT SAME 4 block positions in Fiigure S10 (Fig. S10o), causing altered fetal/placental weight ratios in Figure 7f (e.g. Fetus #1: Fig 5b 0.9665/0.0849=11.38398 -&gt; Fig 7f 0.9565/0.0849=11.26620). Zero OOXML &lt;f&gt; formulas; eliminates benign shared-control explanation.</small></td></tr>
+      </tbody>
+    </table>
+
+    <h3>实证数值片段（现场从 R2 原始 .xlsx 校验通过）</h3>
+    <div class="proof-box">
+[W1-EXL-L1-001] PMC12823430 MOESM16 Extended Data Fig. 2b vs 2c — C57/Vehicle Day 1 Swimming Length (cm, 0.001 precision)
+  2b!B35:L35 = [832.119, 794.786, 647.472, 752.408, 682.787, 716.084, 664.625, 730.21, 626.283, 778.642, 700.949]
+  2c!B35:L35 = [649.472, 702.949, 780.642, 628.283, 684.787, 718.084, 796.786, 754.408, 834.119, 732.21, 666.625]
+  sorted(2c) - sorted(2b) = [+2.000] x 11/11 mice (39/48 rows exact 11/11 shift; +6/48 rows >=10/11 3-dec tail match)
+
+[W1-EXL-L1-005] PMC13620170 MOESM4 Figure5 vs Figure7 + Fiigure S8 vs Fiigure S10 (0.0001 g balance precision)
+  Fetal Weight  : 53/54 rows shifted by EXACTLY -0.0100 g across 4 blocks (B4:B13->B16:B25, B14:B21->B71:B78, B32:B56->B89:B113, B22:B31->B125:B134); B57(0.7614)->B124(0.7714) = +0.0100 g
+  Placental Wt  : 64/64 rows in Fig S8c (B31:B94) copied with EXACTLY 0.0000 g shift into Fig S10o (B338:B474) at the SAME 4 block positions
+  Ratio Proof   : Fetus #1 Fig 5b (Figure5!I4) = 0.9665 / 0.0849 = 11.38398  -->  Fig 7f (Figure7!K16) = 0.9565 / 0.0849 = 11.26620
+    </div>
+  </section>
+
+  <section>
+    <h2>二、R2 已生成的 7 套 512px 本地 RTX 5060 GPU 轻量代理包（全部 &le; 5 MB）</h2>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">Part B 整图 XObject 哈希预筛未覆盖多子图拼板（如 Western blot、免疫荧光/组织切片复合面板）内的局部复用。以下 7 套代理包均已去重、剔除出版商 Logo，并严格控制在 5 MB 以内，可直接低带宽同步至本地 RTX 5060 执行 DINOv2 + LightGlue 深度跨论文与子图扫描。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>基金号</th>
+          <th>课题组负责人</th>
+          <th>分类</th>
+          <th class="num">论文数</th>
+          <th class="num">净图数</th>
+          <th>代理规格</th>
+          <th class="num">归档大小</th>
+          <th>R2 归档路径</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>82225019</code></td><td>Yang Yu</td><td><span class="badge badge-seed">Top-5 种子组</span></td><td class='num'>11</td><td class='num'>232</td><td><code>512px / Q=75</code></td><td class='num'><strong>3.905 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/82225019_Yang_Yu_512px.tar.gz</code></td></tr><tr><td><code>32025023</code></td><td>Dali Li</td><td><span class="badge badge-seed">Top-5 种子组</span></td><td class='num'>6</td><td class='num'>46</td><td><code>512px / Q=85</code></td><td class='num'><strong>1.560 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/32025023_Dali_Li_512px.tar.gz</code></td></tr><tr><td><code>82125018</code></td><td>Yanan Du</td><td><span class="badge badge-seed">Top-5 种子组</span></td><td class='num'>5</td><td class='num'>105</td><td><code>512px / Q=85</code></td><td class='num'><strong>4.061 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/82125018_Yanan_Du_512px.tar.gz</code></td></tr><tr><td><code>82225010</code></td><td>Lili Zhou</td><td><span class="badge badge-seed">Top-5 种子组</span></td><td class='num'>5</td><td class='num'>68</td><td><code>512px / Q=85</code></td><td class='num'><strong>3.232 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/82225010_Lili_Zhou_512px.tar.gz</code></td></tr><tr><td><code>82125030</code></td><td>Peng Jiang</td><td><span class="badge badge-seed">Top-5 种子组</span></td><td class='num'>2</td><td class='num'>196</td><td><code>512px / Q=85</code></td><td class='num'><strong>1.569 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/82125030_Peng_Jiang_512px.tar.gz</code></td></tr><tr><td><code>82325017</code></td><td>Ling-Qiang Zhu (朱铃强) [co-group Dan Liu / Youming Lu, HUST]</td><td><span class="badge badge-l1">加赠 L1 异常组</span></td><td class='num'>4</td><td class='num'>256</td><td><code>512px / Q=85</code></td><td class='num'><strong>3.535 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/82325017_LingQiang_Zhu_512px.tar.gz</code></td></tr><tr><td><code>32225046</code></td><td>Mingzhou Li (李明洲) [SICAU]</td><td><span class="badge badge-l1">加赠 L1 异常组</span></td><td class='num'>8</td><td class='num'>113</td><td><code>512px / Q=85</code></td><td class='num'><strong>3.360 MB</strong></td><td><code class='path'>/home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/gpu_proxies/32225046_Mingzhou_Li_512px.tar.gz</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、误报排除透明审计日志（人工逐格 + 拼图视觉复核）</h2>
+    <h3>Part A Excel 良性候选排除记录</h3>
+    <ul><li><strong><code>PMC13279281</code></strong>（Hongbo Hu / <code>82025002</code>）：MOESM17 4N-8N = 4N+8N cumulative sum; MOESM18 Fig. 4e/4f identical DAPI across 201 HSCs confirmed co-stained in JATS XML; MOESM19 Fig. 5c constant ratio = H3K23ac / mean(total H3).</li><li><strong><code>PMC11695936</code></strong>（Yanan Du / <code>82125018</code>）：MOESM7 Fig. 2a/S1a &amp; Fig. 5d/S5c confirmed shared autoclaved/fresh chive reference in JATS XML.</li><li><strong><code>PMC13223304</code></strong>（Lianzhong Ai / <code>32025029</code>）：MOESM16 formulas (=S4+3000..=X4+13000) benign stepped Y-axis chromatogram stacking.</li><li><strong><code>PMC11733290</code></strong>（Hongbo Zhou / <code>32025021</code>）：MOESM4 formula (=A2-15) signal-peptide amino-acid residue numbering offset.</li><li><strong><code>PMC12905319</code></strong>（Wei Hu / <code>31725025</code>）：MOESM33 Figure 4 hidden rows R20-R21 completely empty; MOESM25-27 qvalue/p.adjust constant ratio = Storey pi0.</li><li><strong><code>PMC10773142</code></strong>（Jiangping Song / <code>82125004</code>）：MOESM5/6 8-hour OOXML timestamp inversion (17:51Z vs 09:54Z) = China UTC+8 timezone artifact.</li><li><strong><code>PMC8116522</code></strong>（Zhiwei Huang / <code>31825008</code>）：MOESM4 externalLink1 points to collaborator local WeChat Kraken stats workbook (no fabrication).</li><li><strong><code>PMC12823430</code></strong>（Ling-Qiang Zhu / <code>82325017</code>）：MOESM14 Fig. 7c constant step (0.0305175) = 16-bit electrophysiology ADC quantization step (1000/32768). (Distinct from MOESM15/16 L1 hits.)</li><li><strong><code>PMC11997070</code></strong>（Lei Zheng / <code>82025024</code>）：Fig. 5h pools Fig. 5b BI+BSI cohorts; Fig. 5c/5i 0.027 step = 1/37 ROC curve grid.</li><li><strong><code>PMC13864622 / PMC12283967 / PMC13031901 / PMC11666462 / PMC10864178</code></strong>（Multiple / <code>Multiple</code>）：Discrete 0.2/10-step scores, shared CRISPR reference editors, sorted TCGA FPKM, biological replicate matrices.</li><li><strong><code>PMC12012180 / PMC13279281 / PMC12056056</code></strong>（Cross-paper / <code>Multiple</code>）：Only cross-paper float-vector match was all-zero padj / NOM.p.val / P.DE columns.</li></ul>
+    <h3>Part B 图像 250 对原始匹配排除记录（整图级确认 = 0）</h3>
+    <ul><li><strong><code>cross_paper_same_lab</code></strong>（原始 1 对 → 确认 0）：PMC12120239 vs PMC12120246 (82225019 Yang Yu): PMC12120239 is literally a Published Erratum reprinting PMC12120246&#x27;s figure.</li><li><strong><code>cross_paper_cross_lab</code></strong>（原始 16 对 → 确认 0）：Publisher boilerplate: Advanced Science journal headers &amp; Nature Portfolio Reporting Summary banners.</li><li><strong><code>same_paper_main_vs_supp</code></strong>（原始 28 对 → 确认 0）：Expected uncropped source blot / supplementary figure overlaps &amp; Peer Review File figures.</li><li><strong><code>intra_paper_main_vs_main</code></strong>（原始 134 对 → 确认 0）：PDF multi-page clip/page-break strips, same-bbox stacked layers, Graphical Abstract reuse, BioRender clip-art (PMC11695936 p11), ChIP/CUT&amp;Tag TSS heatmaps, single-channel vs Merge IF, mirrored UMAP, and visually distinct similar-layout panels (all top pairs eye-verified on rendered contact collages).</li><li><strong><code>intra_paper_supp_vs_supp</code></strong>（原始 71 对 → 确认 0）：Nature Communications Peer Review Round 1/2 figures (PMC12913789, PMC13620170), same hippocampal slice multi-channel Aβ1-16/Thioflavin-S/Merge (PMC12823430 MOESM1 p13), Y-maze heatmap templates (p3 vs p5), and clipped multi-page supplementary strips.</li></ul>
+  </section>
+
+  <footer>Wave-1 NSFC Jieqing Forensic Audit · R2 Path: /home/auditor/10T3/paper_audit/cohort_jieqing/wave1_audit/</footer>
+</main>
+</body>
+</html>

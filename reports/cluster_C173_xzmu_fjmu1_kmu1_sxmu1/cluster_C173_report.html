@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cluster C173 Integrity Audit Report</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--border:#334155}
+  body{margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1,h2{margin:0 0 12px;letter-spacing:-0.01em}
+  h1{font-size:1.75rem;color:#fff}
+  h2{font-size:1.2rem;color:var(--accent);margin-top:26px}
+  .sub{color:var(--muted);margin-bottom:20px;font-size:0.95rem}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .kpi .v{font-size:1.65rem;font-weight:700;color:#fff}
+  .kpi .v.ok{color:var(--ok)}
+  .kpi .l{font-size:0.8rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.04em}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:14px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:0.88rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--accent);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:600;background:#14532d;color:#86efac}
+  .badge-rej{background:#334155;color:#cbd5e1}
+  code{background:#0f172a;padding:1px 5px;border-radius:4px;font-size:0.84em;color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C173 — Integrity Audit Report</h1>
+  <div class="sub">Serial-Hub Escalation: XZMU (<code>Cheng Xiao*</code> Ring-2 Collaborators &amp; Key Lab of Anesthesiology/Neuroscience Ring-3) + 3 Unaudited Provincial Flagship Hospitals Ring-3 (FJMU1, KMU1, SXMU1) · Server R2 (max 6 threads) · 2026-12-20</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">126</div><div class="l">Unique OA XMLs</div></div>
+    <div class="kpi"><div class="v">86</div><div class="l">Open-Excel Papers</div></div>
+    <div class="kpi"><div class="v">170</div><div class="l">OOXML Workbooks</div></div>
+    <div class="kpi"><div class="v ok">0 / 0</div><div class="l">New L1 / L2 Hits</div></div>
+    <div class="kpi"><div class="v ok">100.0%</div><div class="l">Clean Rate (0% FP)</div></div>
+    <div class="kpi"><div class="v ok">0 / 0 / 0</div><div class="l">DOI / PMID / PMC Overlap</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Exact Clean Denominators by Hub</h2>
+    <table>
+      <thead><tr><th>Hub ID</th><th>Institution</th><th>Era</th><th>XML</th><th>Excel</th><th>Distinct PIs</th><th>Workbooks</th><th>Auto ≥65</th><th>L1 / L2</th><th>Clean Rate</th></tr></thead>
+      <tbody>
+        <tr><td><code>arm1a_xzmu_ring2</code></td><td>Xuzhou Medical University (Ring-2 Non-Cheng-Xiao)</td><td>2023–2026</td><td>8</td><td>8</td><td>8</td><td>12</td><td>3</td><td>0 / 0</td><td><span class="badge">8/8 (100.0%)</span></td></tr>
+        <tr><td><code>arm1b_xzmu_anes_r3</code></td><td>XZMU Key Lab Anesthesiology/Neuroscience Ring-3</td><td>2024–2026</td><td>21</td><td>18</td><td>18</td><td>23</td><td>11</td><td>0 / 0</td><td><span class="badge">18/18 (100.0%)</span></td></tr>
+        <tr><td><code>arm2_fjmu1</code></td><td>First Affiliated Hospital of Fujian Medical University</td><td>2024–2026</td><td>35</td><td>20</td><td>20</td><td>35</td><td>12</td><td>0 / 0</td><td><span class="badge">20/20 (100.0%)</span></td></tr>
+        <tr><td><code>arm2_kmu1</code></td><td>First Affiliated Hospital of Kunming Medical University</td><td>2021–2026</td><td>32</td><td>20</td><td>20</td><td>54</td><td>9</td><td>0 / 0</td><td><span class="badge">20/20 (100.0%)</span></td></tr>
+        <tr><td><code>arm2_sxmu1</code></td><td>First Hospital of Shanxi Medical University</td><td>2021–2026</td><td>30</td><td>20</td><td>20</td><td>46</td><td>12</td><td>0 / 0</td><td><span class="badge">20/20 (100.0%)</span></td></tr>
+        <tr><td><strong>TOTAL C173</strong></td><td><strong>5 Hubs</strong></td><td><strong>2021–2026</strong></td><td><strong>126</strong></td><td><strong>86</strong></td><td><strong>86</strong></td><td><strong>170</strong></td><td><strong>47</strong></td><td><strong>0 / 0</strong></td><td><span class="badge">86/86 (100.0%)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Key Scientific Conclusion (Zero Guilt-by-Association)</h2>
+    <p>Triggered by <code>Cheng Xiao*</code>'s <strong>2/5 (40.0%)</strong> serial L1 across C156 (<em>PLOS Biol</em> 2026, <code>PMC13432146</code>) and C165 (<em>Nat Commun</em> 2025, <code>PMC12084612</code>), we extracted all recurring co-authors/co-PIs and audited <strong>8 independent non-<code>Cheng-Xiao</code> papers</strong> (2023–2026 <em>Nat Commun</em> / <em>Commun Biol</em> / <em>Transl Psychiatry</em>, all involving <code>Jun-Li Cao</code>) plus <strong>18 distinct primary-last PIs</strong> in XZMU Anesthesiology/Neuroscience Ring-3. Zero <code>core.xml</code> provenance links to <code>Cheng Xiao</code> or <code>Xiangying Xu</code> were found, and <strong>100.0% of audited papers across all 5 hubs passed raw-OOXML zero-FP verification clean.</strong></p>
+  </div>
+
+  <div class="card">
+    <h2>Top Automated Alerts Rejected Under Raw-OOXML Zero-FP Gate</h2>
+    <table>
+      <thead><tr><th>PMCID</th><th>Hub</th><th>Signal</th><th>Status</th><th>Raw Verification Reason</th></tr></thead>
+      <tbody>
+        <tr><td><code>PMC10404280</code></td><td><code>arm1a_xzmu_ring2</code></td><td>D1 clone Fig 1k vs S Fig 12d; D4/D5 Fig 3</td><td><span class="badge badge-rej">REJECT FP</span></td><td>Same <code>n=28</code> CCI-Ided neurons replotted as reference NAc-ensemble in S Fig 12d vs NAc-ensemble-D2 (Trap #1); Fig 3 PWT = von Frey filament steps (Trap #4).</td></tr>
+        <tr><td><code>PMC13315944</code></td><td><code>arm1b_xzmu_anes_r3</code></td><td>D2 tail lock (19 flags)</td><td><span class="badge badge-rej">REJECT FP</span></td><td><code>k/3</code> AWR score means (<code>.333333/.666667</code>, Trap #4).</td></tr>
+        <tr><td><code>PMC11297946</code></td><td><code>arm1b_xzmu_anes_r3</code></td><td>D2 tail lock (122 flags)</td><td><span class="badge badge-rej">REJECT FP</span></td><td><code>k/30</code> avoidance rate percentages (<code>83.33333333 = 25/30</code>, Trap #4).</td></tr>
+        <tr><td><code>PMC12996399</code></td><td><code>arm1b_xzmu_anes_r3</code></td><td>D1 clone Fig S3 F vs J</td><td><span class="badge badge-rej">REJECT FP</span></td><td>Shared x-axis covariate <code>La (μg/g)</code> vs TG/LDL-C/AST (Trap #1).</td></tr>
+        <tr><td><code>PMC11001948</code></td><td><code>arm2_sxmu1</code></td><td>D1 clone Animal/Intestinal</td><td><span class="badge badge-rej">REJECT FP</span></td><td>Taxonomic hierarchy identity (<code>c_Bacteroidia == o_Bacteroidales</code>, <code>f_Bacteroidaceae == g_Bacteroides</code>).</td></tr>
+        <tr><td><code>PMC11876361</code></td><td><code>arm2_fjmu1</code></td><td><code>adj.P.Val == P.Value</code> (1e-12 tol)</td><td><span class="badge badge-rej">REJECT FP</span></td><td>Distinct tiny p-values (<code>1.76e-158</code> vs <code>3.31e-154</code>); genuinely BH-adjusted.</td></tr>
+        <tr><td><code>PMC11760952</code></td><td><code>arm1a_xzmu_ring2</code></td><td>ICLAC v14 <code>HEp-2</code></td><td><span class="badge badge-rej">REJECT FP</span></td><td>Reference #44 only (<em>Tabuchi et al., 2000</em>); 0 body-text ICLAC Table-1 hits across 126 XMLs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

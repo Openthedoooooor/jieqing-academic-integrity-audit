@@ -1,0 +1,203 @@
+{
+  "cluster": "C195",
+  "title": "ZJU LSI Pinglong Xu Ring-1 Escalation + 20 ZJU LSI Sister PIs Ring-2 Baseline",
+  "server": "R1 (Lu-1, max_workers=6)",
+  "zero_overlap_shield": {
+    "exclusions_dois": 50110,
+    "exclusions_pmids": 43416,
+    "exclusions_pmcids": 28442,
+    "prior_pinglong_xu_l1_seeds_excluded": [
+      {
+        "pmid": "28346439",
+        "doi": "10.1038/ncb3496",
+        "journal": "Nat Cell Biol 2017",
+        "source_cluster": "C101-L1-08",
+        "role": "last"
+      },
+      {
+        "pmid": "31332347",
+        "doi": "10.1038/s41556-019-0352-z",
+        "journal": "Nat Cell Biol 2019",
+        "source_cluster": "C189",
+        "role": "last (17/17)"
+      },
+      {
+        "pmid": "38519472",
+        "doi": "10.1038/s41467-024-46705-x",
+        "journal": "Nat Commun 2024",
+        "source_cluster": "C141-L1-02",
+        "role": "2nd_last (10/11)"
+      },
+      {
+        "pmid": "41387436",
+        "doi": "10.1038/s41467-025-65982-8",
+        "journal": "Nat Commun 2025",
+        "source_cluster": "C101-L1-09",
+        "role": "co-author"
+      }
+    ],
+    "doi_overlap": 0,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "denominators": {
+    "arm1_pinglong_xu": {
+      "raw_pubmed_hits": 92,
+      "excl_overlap": 35,
+      "non_article": 31,
+      "eligible_papers": 26,
+      "xml_downloaded": 19,
+      "excel_papers": 7,
+      "excel_workbooks": 32,
+      "esm_primer_papers": 8,
+      "esm_files": 34,
+      "oligos_extracted_blasted": 22
+    },
+    "arm2_zju_lsi_sisters": {
+      "pis_queried": 20,
+      "pis_with_primary_last": 16,
+      "eligible_papers": 88,
+      "xml_downloaded": 60,
+      "excel_papers": 23,
+      "excel_workbooks": 98
+    },
+    "total": {
+      "eligible_papers": 114,
+      "xml_downloaded": 79,
+      "excel_papers": 30,
+      "excel_workbooks": 130
+    }
+  },
+  "findings": {
+    "new_l1_total": 0,
+    "new_l1_arm1_excel": "0/7 (0.00%)",
+    "new_l1_arm2_excel": "0/23 (0.00%)",
+    "new_l2_total": 3,
+    "new_l2_arm1": 2,
+    "new_l2_arm2": 1,
+    "excel_score_gt0_triaged": 15,
+    "excel_fp_rejected": 13,
+    "xml_statcheck_fp_rejected": 1,
+    "iclac_v14_table1_raw_hits": 3,
+    "iclac_v14_table1_verified_l2": 1,
+    "iclac_v14_table1_fp_rejected": 2,
+    "blastn_short_raw_mismatches": 4,
+    "blastn_short_verified_l2_pairs": 1,
+    "blastn_short_fp_rejected": 2
+  },
+  "verified_hits": [
+    {
+      "hit_id": "C195-L2-01",
+      "tier": "L2",
+      "modality": "Primer/siRNA BLAST + Source Data Excel",
+      "arm": "R1_ZJU_PinglongXu",
+      "hub_pi": "Pinglong Xu",
+      "pi_role": "last",
+      "pmid": "35501370",
+      "pmcid": "",
+      "doi": "10.1038/s41556-022-00894-z",
+      "journal": "Nat Cell Biol",
+      "year": 2022,
+      "retraction_status": "UNRETRACTED_CLEAN (Crossref update-to=0, updated-by=0)",
+      "anomaly_type": "dual_wrong_target_siRNA_plus_exact_21cell_panel_clone",
+      "evidence_summary": "(1) Table S3_Oligos (41556_2022_894_MOESM3_ESM.xlsx, formulas=0, lastModifiedBy=Pinglong Xu): siSEC24C-1 (5'-ACUUAUGUUAUCGAGUCAAUG-3', R49) and siSEC24C-2 (5'-UUGAUGUAAAGCGACUAAUAU-3', R50) both match Homo sapiens SEC24A (NM_021982.3) 21/21 (100.0%, 0 mm, 0 gap) with ZERO hit to SEC24C (siSEC24C-1 also 21/21 Mus musculus Sec24a NM_175255.3). (2) SourceData_Extended Fig4 (41556_2022_894_MOESM19_ESM.xlsx, formulas=0, lastModifiedBy=Pinglong Xu): S4D (B4:E10) and S4E (J4:M10) are identical across ALL 21/21 numeric cells (7 conditions x 3 replicates) to 6 decimals (Ctrl 1.009073/1.008529/0.982398; DmSTING 1.88058/1.82712/1.911765; NvSTING 1.715453/1.754806/1.699461; etc.). Paywalled body/legend prevents confirming whether Table S3 has a gene-suffix typo (C vs A) or whether S4D/S4E intentionally share one experiment; classified conservatively as L2 pending raw-data/editorial clarification.",
+      "fair_attribution": "Last/senior author Pinglong Xu* (ZJU LSI); workbook core.xml lastModifiedBy=Pinglong Xu (creators: Liu Shengduo / 张丹)."
+    },
+    {
+      "hit_id": "C195-L2-02",
+      "tier": "L2",
+      "modality": "ICLAC v14 Table-1 (Body-Only XML)",
+      "arm": "R1_ZJU_PinglongXu",
+      "hub_pi": "Pinglong Xu",
+      "pi_role": "mid_9_of_11",
+      "pmid": "33188184",
+      "pmcid": "",
+      "doi": "10.1038/s41467-020-19627-7",
+      "journal": "Nat Commun",
+      "year": 2020,
+      "retraction_status": "UNRETRACTED (Crossref update-to=0, updated-by=1; check notice type)",
+      "anomaly_type": "undisclosed_iclac_v14_table1_cell_line_BGC-823",
+      "evidence_summary": "Body text uses BGC-823 as 'human gastric carcinoma cell lines BGC-823 (Supplementary Fig. S8a-c) and HGC-27' without disclosing that BGC-823 is an ICLAC v14 Table-1 misidentified cell line (HeLa-contaminated; no authentic stock).",
+      "fair_attribution": "Middle co-author Pinglong Xu [9/11]; primary senior/last author is Xiaojian Wang* (ZJU). First author: Miao Tian."
+    },
+    {
+      "hit_id": "C195-L2-03",
+      "tier": "L2",
+      "modality": "Source Data Excel",
+      "arm": "R2_ZJU_LSI_Sisters",
+      "hub_pi": "Qing Zhou",
+      "pi_role": "last",
+      "pmid": "41813671",
+      "pmcid": "",
+      "doi": "10.1038/s41467-026-70317-2",
+      "journal": "Nat Commun",
+      "year": 2026,
+      "retraction_status": "UNRETRACTED_CLEAN (Crossref update-to=0, updated-by=0)",
+      "anomaly_type": "exact_27cell_cross_condition_row_clone_TS6h_eq_TSZ6h",
+      "evidence_summary": "41467_2026_70317_MOESM4_ESM.xlsx, sheet 'Supplementary Figure.6': Row 37 (TS, Time=6 h) and Row 39 (TSZ, Time=6 h) are identical across ALL 27/27 numeric columns to 5-7 decimals (93.39399, 91.97165, 88.68200, 88.98695, 87.45394, 88.99962, 81.88114, 74.80069, 76.11555, 82.68105, ...), whereas Time=3 h rows (R36 TS vs R38 TSZ) differ. Note: Fig. 1h t=0 h row equality (R181 vs R188) is benign shared baseline. Classified conservatively as L2 (likely copy-paste duplication requiring correction/raw-data check).",
+      "fair_attribution": "Last/senior author Qing Zhou* (ZJU LSI). Strictly independent of Pinglong Xu / Xin-Hua Feng / Long Zhang."
+    }
+  ],
+  "key_fp_rejections": [
+    {
+      "pmid": "40229581",
+      "doi": "10.1038/s41589-025-01885-5",
+      "arm": "R1_ZJU_PinglongXu",
+      "reason": "81-point moving-average quantization (77.87654321*81=6308.000) + 3-sig-fig lipidomics export + explicit shared WT reference trace"
+    },
+    {
+      "pmid": "40579572",
+      "doi": "10.1038/s41589-025-01952-x",
+      "arm": "R2_ZJU_LSI_Sisters (Jun Huang)",
+      "reason": "Random 3-dec tail collisions in n=332 (1/332 vs exp 0.33) and n=370 (2/370 vs exp 0.37) fluorescence intensity columns"
+    },
+    {
+      "pmid": "36333315",
+      "doi": "10.1038/s41467-022-34427-x",
+      "arm": "R2_ZJU_LSI_Sisters (Heng-Yu Fan)",
+      "reason": "Exact N/49 integer division quantization (12.897959=632/49, 15.89796=779/49) producing 1/49 natural fractional-tail matches"
+    },
+    {
+      "pmid": "36593310",
+      "doi": "10.1038/s41594-022-00866-9",
+      "arm": "R2_ZJU_LSI_Sisters (Shixian Lin)",
+      "reason": "LC-MS/MS MaxQuant PEP/Score & Metascape GO enrichment derivative columns"
+    },
+    {
+      "pmid": "41826677",
+      "doi": "10.1038/s41557-026-02084-y",
+      "arm": "R2_ZJU_LSI_Sisters (Shixian Lin)",
+      "reason": "Calibrated retention time & mass-spec m/z intensity columns across panels"
+    },
+    {
+      "pmid": "42481497",
+      "doi": "10.1038/s41467-026-75573-w",
+      "arm": "R2_ZJU_LSI_Sisters (Aiming Ren)",
+      "reason": "Shared ITC/fluorescence Fitted_X axes & molar-ratio grids"
+    },
+    {
+      "pmid": "39303711",
+      "doi": "cell_rep_med_2024",
+      "arm": "R1_ZJU_PinglongXu",
+      "reason": "ICLAC regex matched 'McCoy’s 5A Medium' (culture medium, not McCoy cell line)"
+    },
+    {
+      "pmid": "41813671",
+      "doi": "10.1038/s41467-026-70317-2",
+      "arm": "R2_ZJU_LSI_Sisters (Qing Zhou)",
+      "reason": "ICLAC regex matched 'McCoy’s 5 A medium' (culture medium); note TS 6h = TSZ 6h Excel row clone IS retained as C195-L2-03"
+    },
+    {
+      "pmid": "34904664",
+      "doi": "10.1093/nar/gkab1213",
+      "arm": "R2_ZJU_LSI_Sisters (Heng-Yu Fan)",
+      "reason": "Prose word 'placeholder' used biologically ('acting as a placeholder of mRNA polyA tails')"
+    },
+    {
+      "pmid": "33188184",
+      "doi": "10.1038/s41467-020-19627-7",
+      "arm": "R1_ZJU_PinglongXu",
+      "reason": "BLAST O20 ('FAM' probe) and O21 (Cas9 genomic DNA identification primer) rejected as BLAST FPs; paper retained as C195-L2-02 for BGC-823"
+    }
+  ]
+}

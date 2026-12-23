@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C32 (Top-4 Tier-A 杰青实验室) 多模态科研诚信核查报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f5f7fa; color:#1f2937; margin:0; padding:24px; line-height:1.65; }
+  .container { max-width:1280px; margin:0 auto; background:#fff; border-radius:12px; padding:32px 36px; box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+  h1 { margin-top:0; font-size:26px; color:#111827; border-bottom:3px solid #1d4ed8; padding-bottom:12px; }
+  h2 { margin-top:32px; font-size:20px; color:#1e3a8a; border-left:4px solid #2563eb; padding-left:12px; }
+  .subtitle { color:#4b5563; font-size:14px; margin-bottom:20px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin:20px 0 28px; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; }
+  .kpi .val { font-size:26px; font-weight:700; color:#1e40af; }
+  .kpi .val.danger { color:#b91c1c; }
+  .kpi .val.ok { color:#15803d; }
+  .kpi .lbl { font-size:12px; color:#475569; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:14px 0 22px; }
+  th, td { border:1px solid #e2e8f0; padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#eff6ff; color:#1e3a8a; font-weight:600; }
+  tr.total-row td { background:#f1f5f9; font-weight:700; }
+  td.num { text-align:right; white-space:nowrap; }
+  .text-danger { color:#b91c1c; }
+  .text-ok { color:#15803d; }
+  .notice { background:#fffbeb; border-left:4px solid #d97706; padding:12px 16px; border-radius:6px; font-size:13.5px; margin:14px 0 22px; }
+  .hit-card { border:1px solid #e2e8f0; border-left:5px solid #dc2626; border-radius:8px; padding:16px 20px; margin-bottom:16px; background:#ffffff; }
+  .hit-card.ctrl-card { border-left-color:#7c3aed; background:#faf5ff; }
+  .hit-header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .hit-id { font-weight:700; font-family:monospace; font-size:14px; background:#111827; color:#fff; padding:2px 8px; border-radius:4px; }
+  .badge { font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; }
+  .badge-fab { background:#fee2e2; color:#991b1b; }
+  .badge-err { background:#ffedd5; color:#9a3412; }
+  .badge-ctrl { background:#ede9fe; color:#5b21b6; }
+  .role-senior { background:#dbeafe; color:#1e40af; }
+  .role-coauth { background:#e5e7eb; color:#374151; }
+  .journal-tag { font-size:12.5px; color:#4b5563; margin-left:auto; }
+  .hit-card h3 { margin:6px 0 8px; font-size:16px; color:#111827; }
+  .meta-line { margin:4px 0; font-size:13px; color:#374151; }
+  .proof-box { background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:10px 12px; margin-top:8px; font-size:13.5px; }
+  .ctrl-card .proof-box { background:#f3e8ff; border-color:#d8b4fe; }
+  .sample-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:8px 12px; margin-top:8px; font-size:12.5px; word-break:break-all; }
+  code { background:#f1f5f9; padding:1px 4px; border-radius:3px; font-family:Consolas, monospace; font-size:90%; }
+  footer { margin-top:32px; padding-top:14px; border-top:1px solid #e2e8f0; font-size:12.5px; color:#64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C32（Top-4 Tier-A 杰青实验室）多模态科研诚信核查报告</h1>
+  <div class="subtitle">生成时间 (UTC)：2026-12-15T19:25:35Z &nbsp;|&nbsp; R2 隔离审计 · 100% 合法 OA 源数据 · 原始 OOXML 逐格核验 (0% FP) · 诚实干净分母与零连坐</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">479</div><div class="lbl">当前未撤稿论文总分母<br>(+3 既往撤稿 / +1 核查期撤稿)</div></div>
+    <div class="kpi"><div class="val">304</div><div class="lbl">全量无超时审计 Excel 工作簿<br>(89 篇论文 · 0 超时 · 307 XML)</div></div>
+    <div class="kpi"><div class="val danger">13</div><div class="lbl">100% 核实未撤稿新增命中<br>(11 篇 PI 资深 + 2 篇合作)</div></div>
+    <div class="kpi"><div class="val ok">466/479 (97.3%)</div><div class="lbl">未撤稿干净论文总数与干净率<br>(未撤稿 Excel 干净率 85.2%)</div></div>
+    <div class="kpi"><div class="val ok">161/161 &amp; 25/25</div><div class="lbl">GEO &amp; BioProject 100% 公开<br>(statcheck 307 XML: 0 异常)</div></div>
+    <div class="kpi"><div class="val">165</div><div class="lbl">付费墙文献登记数<br>(need_institutional_pdf.csv)</div></div>
+  </div>
+
+  <div class="notice">
+    <strong>零连坐与实时撤稿更正声明：</strong>
+    (1) Lab 3（仇子龙）2026 年 <em>Nature</em> EoC 论文 <code>10.1038/s41586-026-10113-6</code> 在核查期间查证已于 <strong>2026-12-15 正式撤稿</strong>（<code>10.1038/s41586-026-11525-0</code>），本报告将其独立取证结果（<code>C32-CTRL-01</code>）单列为阳性对照核验；仇子龙其余全部 <strong>93/93 篇未撤稿论文（含 19 篇未撤稿 Excel 论文）实现 0 异常（100% 干净）</strong>。<br>
+    (2) Lab 4（邹卫国）6 篇未撤稿命中中，<code>C32-H12</code>（<em>Nature Neuroscience</em> 2026）与 <code>C32-H13</code>（<em>Nature</em> 2023）目标 PI 均为非通讯普通合作作者，已明确标示零连坐隔离。
+  </div>
+
+  <h2>一、分实验室诚实干净分母总表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>实验室 (PI / 杰青项目号 / 单位)</th>
+        <th>既往/核查期撤稿</th>
+        <th>当前未撤稿总数</th>
+        <th>OA XML</th>
+        <th>未撤稿 Excel 论文(簿)</th>
+        <th>付费墙登记</th>
+        <th>核实新命中 (资深/合作)</th>
+        <th>未撤稿干净数 (率)</th>
+        <th>未撤稿 Excel 干净率</th>
+        <th>撤稿对照核验</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+    <tr>
+      <td><strong>林天歆</strong> (Tianxin Lin)<br><small>杰青 <code>81825016</code> · 中山大学孙逸仙纪念医院 (Sun Yat-sen Memorial Hospital, SYSU)</small></td>
+      <td class="num">0 (+0)</td>
+      <td class="num"><strong>168</strong></td>
+      <td class="num">117</td>
+      <td class="num">19 (65)</td>
+      <td class="num">48</td>
+      <td class="num"><strong class="text-danger">3</strong> (3 / 0)</td>
+      <td class="num text-ok"><strong>165/168</strong> (98.2%)</td>
+      <td class="num">16/19 (84.2%)</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td><strong>郝继辉</strong> (Jihui Hao)<br><small>杰青 <code>81525021</code> · 天津医科大学肿瘤医院 (Tianjin Medical University Cancer Institute &amp; Hospital)</small></td>
+      <td class="num">2 (+0)</td>
+      <td class="num"><strong>142</strong></td>
+      <td class="num">83</td>
+      <td class="num">31 (95)</td>
+      <td class="num">58</td>
+      <td class="num"><strong class="text-danger">4</strong> (4 / 0)</td>
+      <td class="num text-ok"><strong>138/142</strong> (97.2%)</td>
+      <td class="num">27/31 (87.1%)</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td><strong>仇子龙</strong> (Zilong Qiu)<br><small>杰青 <code>31625013</code> · 中国科学院神经科学研究所 / 上海交通大学医学院附属新华医院 (CAS ION / Xinhua Hosp SJTU)</small></td>
+      <td class="num">0 (+1)</td>
+      <td class="num"><strong>93</strong></td>
+      <td class="num">53</td>
+      <td class="num">19 (74)</td>
+      <td class="num">37</td>
+      <td class="num"><strong class="text-ok">0</strong> (0 / 0)</td>
+      <td class="num text-ok"><strong>93/93</strong> (100.0%)</td>
+      <td class="num">19/19 (100.0%)</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <td><strong>邹卫国</strong> (Weiguo Zou)<br><small>杰青 <code>81725010</code> · 中国科学院分子细胞科学卓越创新中心 (CAS CEMCS / SIBCB)</small></td>
+      <td class="num">1 (+0)</td>
+      <td class="num"><strong>76</strong></td>
+      <td class="num">53</td>
+      <td class="num">19 (67)</td>
+      <td class="num">22</td>
+      <td class="num"><strong class="text-danger">6</strong> (4 / 2)</td>
+      <td class="num text-ok"><strong>70/76</strong> (92.1%)</td>
+      <td class="num">13/19 (68.4%)</td>
+      <td class="num">0</td>
+    </tr>
+      <tr class="total-row">
+        <td>Cluster C32 总计（4 个 Tier-A 实验室）</td>
+        <td class="num">3 (+1)</td>
+        <td class="num">479</td>
+        <td class="num">306 (含对照 307)</td>
+        <td class="num">88 (301)</td>
+        <td class="num">165</td>
+        <td class="num text-danger">13 (11 / 2)</td>
+        <td class="num text-ok">466/479 (97.29%)</td>
+        <td class="num">75/88 (85.23%)</td>
+        <td class="num">1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>二、100% 原始 OOXML 逐格核实发现详情（13 篇未撤稿新增命中 + 1 篇撤稿阳性对照）</h2>
+  
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H01</span>
+        <span class="badge badge-fab">L1 铁证造假</span>
+        <span class="badge role-senior">林天歆 · PI资深/通讯</span>
+        <span class="journal-tag">Nature Communications (2025) · PMID:40858620</span>
+      </div>
+      <h3>Reprogramming the tumor microenvironment with c-MYC-based gene circuit platform to enhance specific cancer immunotherapy</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41467-025-63377-3</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (共同通讯作者，倒数第2位/12位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>zip_41467_2025_63377_MOESM6_ESM_Source_Data.xlsx</code> &rarr; <code>Fig.4!H23:AA26 vs Fig.6!C32:AA35 (Fig. 4l vs Fig. 6g, IFN-γ pg/ml, 100 cells)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 跨实验 100 格恒定平移 + 三位小数尾锁伪造 (Cross-experiment constant-offset &amp; 3dp tail-lock fabrication) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (100/100 hardcoded &lt;v&gt; floats)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>Fig.4l (cMSC/CtC 体外/皮下实验) 与 Fig.6g (原位膀胱癌膀胱灌注 AAV/BCG/丝裂霉素/吉西他滨+顺铂实验) 均标注为独立小鼠实验的 IFN-γ (pg/ml)，但 Fig.6g 全部 100 个数值由 Fig.4l 整数平移生成：(1) mock(H23:L26, 20格) → AAV-blank(C32:G35, 20格) 精确 +30.000；(2) cMSC(S) d0(M23:Q23) 同时以 +30.000 写入 Mitomycin d0(M32:Q32) 与 MSC(SIPC)/CtC(S) d0(R32:V32)，致两实验组 Day 0 完全一致；(3) BCG d0(H32:L32) 与 Gem+Cis d0(W32:AA32) 5格完全一致；(4) cMSC(SIPC) d0(R23:V23) → BCG d7(+90.000) 且 → Gem+Cis d7(+30.000)；(5) cMSC(SIPC)/CtC(S) d0(W23:AA23) → Gem+Cis d14(+30.000) 且 → BCG d14 整数尾锁(+100/+170/+120/+130/+140)；(6) cMSC(S) d7-21(M24:Q26, 15格) 与 Mitomycin(M33:Q35) 及 MSC(SIPC)/CtC(S)(R33:V35) 全部 15×2=30 格保留 100% 相同三位小数尾数；(7) BCG d21 与 Gem+Cis d21 5/5 格三位小数尾锁。随机重合概率 &lt; 10^-150。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Fig.4!H23:L23=[0.932, 2.569, 3.139, 2.623, 1.314] -&gt; Fig.6!C32:G32=[30.932, 32.569, 33.139, 32.623, 31.314] (+30.000); Fig.4!R23:V23=[2.323, 0.545, 0.907, 1.741, 1.902] -&gt; Fig.6!H33:L33=[92.323, 90.545, 90.907, 91.741, 91.902] (+90.000) &amp; W33:AA33=[32.323, 30.545, 30.907, 31.741, 31.902] (+30.000); Fig.4!M24:Q24=[102.476, 95.627, 117.141, 125.624, 96.305] -&gt; Fig.6!M33:Q33=[42.476, 45.627, 47.141, 35.624, 36.305] &amp; R33:V33=[202.476, 25.627, 187.141, 225.624, 196.305]</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H02</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-senior">林天歆 · PI资深/通讯</span>
+        <span class="journal-tag">Cell Proliferation (2023) · PMID:37070134</span>
+      </div>
+      <h3>YTHDC1 positively regulates PTEN expression and plays a critical role in cisplatin resistance of bladder cancer</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1111/cpr.13404</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位唯一通讯作者，第5/5位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>CPR-56-e13404-s003.xlsx</code> &rarr; <code>合并!R72 vs R73 (Patient 71 vs Patient 72) &amp; R60 vs R71 (Patient 59 vs Patient 70)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 临床队列病例整行重复 (Clinical cohort duplicate patient rows) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (hardcoded clinical patient rows)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>膀胱癌临床队列附表（共 77 例）中存在 2 组高置信度完整重复病例：Patient 71 (R72) 与 Patient 72 (R73) 在全部 8 个临床及随访字段完全一致，其中总生存期精确至 16 位浮点数 1.3479452054794521 (= 492/365 年)；Patient 59 (R60) 与 Patient 70 (R71) 在全部 8 个字段（性别、年龄 55、分级 H、分期 4、P/P、生存期 21.67、结局 1）完全一致。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>R72(Patient 71)==R73(Patient 72): Male | 64 | H | 4 | N | P | 1.3479452054794521 | 1; R60(Patient 59)==R71(Patient 70): Male | 55 | H | 4 | P | P | 21.67 | 1</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H03</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-senior">林天歆 · PI资深/通讯</span>
+        <span class="journal-tag">Journal of Translational Medicine (2025) · PMID:40301980</span>
+      </div>
+      <h3>Modifiable factors affects cancer-specific survival: findings from a large population-based prospective cohort study</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1186/s12967-025-06372-y</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位通讯作者，第14/14位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>12967_2025_6372_MOESM5_ESM.xlsx</code> &rarr; <code>S3!H208:J314 == T208:V314 (Male, 107/107 vars) &amp; S3!H410:J516 == T410:V516 (Female, 107/107 vars)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 附表整块误粘贴 (Massive cohort descriptive table copy-paste error, 214 variables / 642 cells) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>Continuous Mean/SD/IQR columns H:J &amp; T:V contain ZERO formulas (16-digit hardcoded floats)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>Table S3 报告 UK Biobank 305 项可改变因素在全人群及男/女亚组中 Post-cancer 与 Pre-cancer 队列的基线统计量。全样本表 (R6:R112) 两组数值正常独立，但在 Male 亚组 (R208:R314, Post-cancer n=14,746 vs Pre-cancer n=40,768) 及 Female 亚组 (R410:R516, Post-cancer n=28,626 vs Pre-cancer n=37,259) 中，Pre-cancer 队列全部 107+107=214 项连续变量的 16 位浮点 Mean、SD、IQR 与 Post-cancer 队列 100% 逐格完全一致（且 Male 表 R208 列错填 Field ID）。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Male R208(Pulse rate): H208=T208=68.683256475667207, I208=U208=12.301937749940899 (n=14746 vs 40768); Female R410(Pulse rate): H410=T410=70.8607584744625 (n=28626 vs 37259); 214/214 continuous vars identical.</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H04</span>
+        <span class="badge badge-fab">L1 铁证造假</span>
+        <span class="badge role-senior">郝继辉 · PI资深/通讯</span>
+        <span class="journal-tag">Nature Communications (2025) · PMID:41476081</span>
+      </div>
+      <h3>Adaptation to cystine limitation stress confers a targetable lipid metabolism vulnerability in pancreatic ductal adenocarcinoma</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41467-025-68099-0</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (共同通讯作者，倒数第2位/26位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41467_2025_68099_MOESM4_ESM.xlsx</code> &rarr; <code>Figure 2!F46:I57 (Fig. 2G Seahorse OCR); Figure S1!B95:G101 vs Figure S5!F5:K11 (Fig. S1N vs S5B); Figure S1/S2/S5 keyboard decimals</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 三重独立数据造假：精确常数倍缩放重复 + 跨药物整数平移尾锁 + 键盘相邻小数造假 (Triple independent fabrication) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas across all flagged panels (100% hardcoded &lt;v&gt; floats)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>同一 Source Data 工作簿检出三项完全独立的造假铁证：(1) Fig.2G MiaPaCa2 Seahorse OCR 中 CLSA 组 4 列生物学重复(12时间点)中 3 列为第 1 列精确常数倍：Col G = 1.050000×F、Col H = 0.950000×F、Col I = 1.080000×F（全部 12 时间点极差=0.000000），而同面板 Ctrl 与 PANC-1 组离散度 22%–47%；(2) Fig.S1N(甲氨蝶呤) 与 Fig.S5B(Denifanstat) 两种完全不同药物的 42 格细胞活力数据中，29/42 格（含 Control 组 21/21 格）保留 100% 相同两位小数尾数并做整数平移（0/+3/+4/+5/+10~+63），首行 4 格完全一致；(3) 多表存在极显著键盘相邻两位小数富集（期望 16/99=16.2%）：Fig.S1 Col K 13/19 (68.4%, p=5.26e-7)、Fig.S5 Col F 10/13 (76.9%, p=2.16e-6)、Fig.S2 Col D 16/29 (55.2%, p=1.74e-6)、Fig.S2 Col C 15/27 (55.6%, p=3.27e-6)。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Fig.2G R46: F=300.114022, G=315.1197(=1.05F), H=285.1083(=0.95F), I=324.1231(=1.08F); Fig.S1N B96:B101=[95.45, 85.98, 61.67, 35.89, 22.56, 17.34] vs Fig.S5B F6:F11=[98.45, 95.98, 91.67, 89.89, 82.56, 67.34] (diffs=+3,+10,+30,+54,+60,+50)</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H05</span>
+        <span class="badge badge-fab">L1 铁证造假</span>
+        <span class="badge role-senior">郝继辉 · PI资深/通讯</span>
+        <span class="journal-tag">Nature Communications (2025) · PMID:41350522</span>
+      </div>
+      <h3>Targeting TNK2/ACK1 reverses the immunosuppressive tumor microenvironment and synergizes with immunochemotherapy in pancreatic cancer</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41467-025-67197-3</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位通讯作者，第25/25位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41467_2025_67197_MOESM6_ESM.xlsx</code> &rarr; <code>Fig.3 (32 AP runs), Extended Fig.16 (10 runs), Extended Fig.17 (12 runs), Extended Fig.18 (1 run); Fig.3!B51:E54 vs Extended Fig.7!B4:E7</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 大规模等差线性插值伪造小鼠肿瘤曲线 (55 组) + 跨图恒定小数平移 (.35 尾锁) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas across all 55 arithmetic progression rows and Fig.3g/ExtFig.7b</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>正文明确声称正交移植小鼠肿瘤生长曲线为 n=8 独立实验小鼠，但原始 OOXML 检出：(1) 横跨 4 个工作表共 55 行 5–8 只“独立小鼠”的肿瘤体积为精确非整数等差数列（中间 6 只小鼠系首尾两只小鼠的 6 位小数等步长线性插值，step=(x_8-x_1)/7，残差 &lt; 10^-5）：Fig.3 共 32 行、Extended Fig.16 共 10 行、Extended Fig.17 共 12 行、Extended Fig.18 共 1 行；(2) Fig.3g (B51:E54) 与 Extended Fig.7b (B4:E7) 四个实验组共 16 只小鼠中，15/16 格差值精确以 .35 结尾（其中 Vector 组 B 列 4/4 只小鼠差值精确为恒定 +39.35；TNK2 组 +19.35/+23.35/+19.35/+25.35；sh1 组 +51.35/+39.35/+46.35/+50.35）。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Fig.3!D4:K4=[0.0392, 0.037614, 0.036029, 0.034443, 0.032857, 0.031271, 0.029686, 0.0281] (step=-0.0015857); ExtFig.16!K4:R4=[0.934, 0.911143, 0.888286, 0.865429, 0.842571, 0.819714, 0.796857, 0.774] (step=-0.022857); Fig.3g-ExtFig.7b Col B=[39.35, 39.35, 39.35, 39.35]</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H06</span>
+        <span class="badge badge-fab">L1 铁证造假</span>
+        <span class="badge role-senior">郝继辉 · PI资深/通讯</span>
+        <span class="journal-tag">Communications Biology (2026) · PMID:41795000</span>
+      </div>
+      <h3>Rationally and in silico guided APOBEC3F-directed CBE for enhanced PDAC genetic therapy</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s42003-026-09770-0</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (共同通讯作者，倒数第2位/13位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>42003_2026_9770_MOESM4_ESM.xlsx</code> &rarr; <code>Figure 4 (73 seq cells + 11 mean-locked triplets), Figure S10 (59), Figure S4 (32), Figure S6 (18), Fig.1 (2), Fig.2 (2); Figure 5!K23:M27</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 186 格键盘顺次数字造假 (6–16 位顺次串) + 11 组反推均值锁三重复 + Fig.5b 错列比值计算错误 &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas across all 186 sequential-digit cells and Fig.5b</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>(1) 跨 6 个工作表共 186 个高精浮点格含 6–16 位顺次键盘数字串（123456789012345 / 987654321098765，经数学检验非 k/81 除法：如 0.0123456、7.5678901、0.0218765432987654、0.0823456789012345、0.912345678）；(2) Figure 4 (R266:R277) 中 11 组 7 位小数三重复中，Rep1 与 Rep2 为差值 +0.5555555 的顺次键盘串，Rep3 被精确反推为 3×Mean(2位小数)-Rep1-Rep2 以精确凑出两位小数均值（如 [7.5678901, 8.1234567, 8.2186532] 均值精确=7.9700000；[25.1876543, 25.7432098, 25.6891359] 均值精确=25.5400000）；(3) Figure 5-b (EMX1) 计算 heA3F 脱靶特异性(K23:M27)时错用 hyA3F 的脱靶率(N4:P8)作分母而非 heA3F 自身脱靶率(K4:M8)，致 K/N 恒等于 3.929093 并将 OT-2 特异性虚增 4.4 倍（57.70 误代真实值 13.01）。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Fig.4!C275:C277=[4.5678901, 5.1234567, 5.0086532] (mean=4.9000000); Fig.S4!B47=0.0218765432987654, C47=0.0823456789012345; Fig.S10!B29:D29=[0.912345678, 0.865432109, 0.987654321]; Fig.5b K24=K3/N5=57.6965 (true K3/K5=13.0107)</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H07</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-senior">郝继辉 · PI资深/通讯</span>
+        <span class="journal-tag">Cell Reports Medicine (2025) · PMID:40834852</span>
+      </div>
+      <h3>A CD147-targeted small-molecule inhibitor potentiates gemcitabine efficacy by triggering ferroptosis in pancreatic ductal adenocarcinoma</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1016/j.xcrm.2025.102292</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位通讯作者，第23/23位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>mmc2.xlsx</code> &rarr; <code>Sheet1!R31 vs R93 (Table S1: Pathology ID 480865 duplicated)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 临床 TMA 队列同一病理号整行重复录入 (Duplicate Pathology ID in clinical TMA cohort) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (hardcoded clinical table)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>正文明确声明组织芯片队列为 108 例 PDAC 患者（&#x27;Tissue microarray analysis of 108 PDAC specimens&#x27;），但 Table S1 共计 109 行患者记录、108 个唯一病理号：病理号 480865 在第 31 行与第 93 行全部 12 列（性别、年龄 73、吸烟、饮酒、分化 3、肿瘤 4 cm、分期 4、DFS=7、OS=17、删失状态）100% 完全重复。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>R31 == R93: Pathology ID=480865 | Sex=1 | Age=73 | Smoke=1 | Alc=1 | Grade=3 | Size=4 | Stage=4 | DFS=7(1) | OS=17(1)</code></div>
+    </div>
+    <div class="hit-card ctrl-card">
+      <div class="hit-header">
+        <span class="hit-id">C32-CTRL-01</span>
+        <span class="badge badge-ctrl">已撤稿阳性对照核验 (2026-12-15)</span>
+        <span class="badge role-senior">仇子龙 · PI资深/通讯</span>
+        <span class="journal-tag">Nature (2026) · PMID:41708849</span>
+      </div>
+      <h3>In vivo base editing of Chd3 rescues behavioural abnormalities in mice [RETRACTED 2026-12-15: 10.1038/s41586-026-11525-0]</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41586-026-10113-6</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位通讯作者，第33/33位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41586_2026_10113_MOESM7_ESM.xlsx</code> &rarr; <code>EDFig2!C56:C66,F56:H66 vs SuppFig3!C33:F43 (EDFig 2j vs SuppFig 3e, 42/42 neurons)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 已撤稿/EoC 阳性对照独立验证：42/42 神经元两位小数前缀锁死 + 人工微扰尾部造假 (42/42 prefix-locked jitter fabrication) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (all 42 pairs hardcoded 6dp floats)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>注：该文在 Phase 1 索引时为 Nature EoC，核查期间确认已于 2026-12-15 由 Nature 正式撤稿（10.1038/s41586-026-11525-0），故单列为阳性对照核验、不计入未撤稿新命中分母。其公开 Source Data MOESM7 中，EDFig 2j 与 SuppFig 3e（7 DIV 树突总长度）四个共享实验组全部 42/42 个神经元测量值均精确共享相同两位小数前缀 (xx.xx)，仅在小数第 3–6 位手工添加微扰噪声（且 14/42 格第 3 位小数异常为 0，如 5.341093→5.340439、6.430031→6.430676、7.544457→7.543827），随机重合概率 &lt; 10^-80。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Vector #1-4: EDFig2=[5.341093, 6.784632, 4.231120, 5.420348] vs SuppFig3=[5.340439, 6.782191, 4.231678, 5.420531]; shRNA2+WT #1-4: [6.430031, 6.020498, 5.934584, 4.322124] vs [6.430676, 6.020417, 5.930868, 4.320631]</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H08</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-senior">邹卫国 · PI资深/通讯</span>
+        <span class="journal-tag">Nature Communications (2025) · PMID:41125571</span>
+      </div>
+      <h3>Targeting VGLL4 maintains extracellular matrix homeostasis and mitigates osteoarthritis in a preclinical model</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41467-025-64361-7</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位通讯作者，第18/18位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41467_2025_64361_MOESM6_ESM.xlsx</code> &rarr; <code>Figure 5!C8:F9 == C10:F11 (Figure 5i, 4 groups × 2 rows = 8 duplicated 5dp micro-CT cells)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 四实验组整行双倍复制 + 图注样本量矛盾 (Multi-group verbatim row duplication &amp; n discrepancy) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (hardcoded 5dp micro-CT BV values)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>Figure 5i（钙化半月板及滑膜 micro-CT 体积定量）图注声称 n=12 samples per group，但 Source Data 仅含 9 行 (R8:R16)，且其中 R8 与 R9 跨全部 4 个独立实验组 (ctrl-sham, dmm-gfp, dmm-smad3, dmm-smad3mut) 100% 逐格复制至 R10 与 R11（共 8 格 5 位小数完全重合），实际唯一小鼠仅 n=7/组。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>R8==R10: [0.1338, 0.28934, 0.16865, 0.24057]; R9==R11: [0.16672, 0.32466, 0.2665, 0.35299]</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H09</span>
+        <span class="badge badge-fab">L1 铁证造假</span>
+        <span class="badge role-senior">邹卫国 · PI资深/通讯</span>
+        <span class="journal-tag">Nature Communications (2022) · PMID:35953487</span>
+      </div>
+      <h3>TET enzymes regulate skeletal development through increasing chromatin accessibility of RUNX2 target genes</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41467-022-32138-x</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位通讯作者，第9/9位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41467_2022_32138_MOESM4_ESM.xlsx</code> &rarr; <code>Figure7!A17:L18 == A19:L20 (Fig. 7h-j, 12 dup cells); Figure S3!C21:J25 (Fig. S1l, 5 genes exact 2×2 ratio lock)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 三面板 n=2→n=4 整块翻倍复制 + 实验室系统性 2×2 内参交叉伪重复 (Verbatim n doubling + systemic 2×2 qPCR pseudo-replication) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas across both Figure7 and Figure S3</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>同一工作簿含两项铁证：(1) Fig. 7h/7i/7j (Col1a1/Col1a2/Alpl RNA Pol II ChIP-qPCR) 图注声称 n=4 independent samples，但 R19:R20 与 R17:R18 跨全部 6 列 (WT &amp; TCKO × 3 基因，12 格 6 位小数) 100% 逐格一致，系将 n=2 样本直接翻倍为 n=4；(2) Figure S3 (标注 Figure S1l, 5 基因 Col2/Acan/Adamts5/Sox6/Sox9) 中 4 列重复满足 15 位浮点精确互逆比例锁：WT 组 D/C = E/F = 1.03776683（(D/C)×(F/E)=1.00000000）、TCKO+GFP 组 H/G = I/J = 1.0011547（(H/G)×(J/I)=1.00000000），数学上证明仅 2 份目标基因 Ct 与 2 份内参 Ct 做 2×2 笛卡尔交叉扩充成 4 份“重复”（与该课题组 2019 PLOS Biol 及 2020 Nat Commun 呈完全相同指纹）。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Fig.7h-j R17==R19: [5.549668, 1.409434, 2.838553, 0.396462, 2.733661, 0.715465]; R18==R20: [8.212129, 1.911785, 3.214354, 0.493140, 5.625077, 0.528664]; Fig.S3 D/C=1.03776683 &amp; F/E=0.96360760 across all 5 genes</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H10</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-senior">邹卫国 · PI资深/通讯</span>
+        <span class="journal-tag">Nature Communications (2020) · PMID:31941964</span>
+      </div>
+      <h3>Mechanical sensing protein PIEZO1 regulates bone homeostasis via osteoblast-osteoclast crosstalk</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41467-019-14146-6</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (末位唯一通讯作者，第22/22位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41467_2019_14146_MOESM4_ESM.xlsx</code> &rarr; <code>Figure S5!E13:L19 (Supplementary Figure 5c, 6 genes × WT &amp; Prx1-CKO exact 2×2 reciprocal ratio lock)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 实验室系统性 2×2 qPCR 内参交叉伪重复 (Systemic 2×2 housekeeping-cross qPCR pseudo-replication) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (hardcoded 7-sig-fig floats)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>Supplementary Figure 5c 中 6 个独立成骨基因 (piezo1, alp, runx2, osx, bglap, bsp) 在 WT (E:H) 与 Prx1-CKO (I:L) 两组均呈现与 PMID:35953487 完全同源的 2×2 内参交叉伪重复数学锁：WT 组 6/6 基因满足 G/E = 1.042396 且 H/F = 0.959328（乘积=1.000000）；Prx1-CKO 组 6/6 基因满足 K/I = 0.974321 且 L/J = 1.026356（乘积=1.000000）；连第 7 个基因 col1a1 亦满足 (G/E)×(H/F)=1.000000 与 (K/I)×(L/J)=1.000000。将 n=2 生物/技术测定交叉扩充为 n=4。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>WT G/E=1.042396, H/F=0.959328 across piezo1/alp/runx2/osx/bglap/bsp; Prx1-CKO K/I=0.974321, L/J=1.026356 across all 6 genes</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H11</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-senior">邹卫国 · PI资深/通讯</span>
+        <span class="journal-tag">PLOS Biology (2019) · PMID:31265461</span>
+      </div>
+      <h3>Targeted genetic screening in mice through haploid embryonic stem cells identifies critical genes in bone development</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1371/journal.pbio.3000350</code> &nbsp;|&nbsp; <strong>作者角色:</strong> SENIOR_CORRESPONDING (共同通讯作者，倒数第2位/11位)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>pbio.3000350.s019.xlsx</code> &rarr; <code>Figure S5A!B3:M6 (12-digit cross-gene D4/D0==D10/D7 ratio lock) &amp; Figure S5B!B3:M6 (10 verbatim 17-digit D0==D3 / D1==D5 cell duplicates + 15-digit ratio lock)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 分化时间序列 qPCR 严重失真：跨基因/跨时间点 12–15 位比例锁 + 17 位浮点跨时间点完全重合 &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>Data rows R3:R6 contain ZERO formulas (only summary rows R7/R8 have AVERAGE/STDEVA)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>两张成骨/成脂分化时间进程图 Source Data 均存在严重底层数据错配：(1) Figure S5A (Irx5/Alp/Osterix, D0/D4/D7/D10) 中，R3 全部 6 个时间点比值 (Irx5 D4/D0, D10/D7; Alp D4/D0, D10/D7; Osx D4/D0, D10/D7) 精确相等至 12 位有效数字 (0.964056020405)，R4 全部 6 个比值精确相等 (1.006514491098)，R5/R6 亦呈 12 位恒定比值 (0.948595055111 / 0.935167930539)，且列均值几乎恒平（疑似行列转置叠加 2×2 内参交叉）；(2) Figure S5B (Irx5/Cebpa/Pparg1, D0/D1/D3/D5) 中 Pparg1 R3/R4/R6、Irx5 R5、Cebpa R5 出现 D3==D0 且 D5==D1 共 10 格 17 位浮点完全重合，同时 R3 全部 6 组比值恒等于 1.0394749。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>Fig.S5A R3: D4/D0==D10/D7==0.964056020405 across Irx5/Alp/Osterix; Fig.S5B Pparg1 R3: D0=D3=0.13595020650877454, D1=D5=0.14131683073206869</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H12</span>
+        <span class="badge badge-fab">L1 铁证造假</span>
+        <span class="badge role-coauth">邹卫国 · 非资深普通合作者(零连坐)</span>
+        <span class="journal-tag">Nature Neuroscience (2026) · PMID:42768215</span>
+      </div>
+      <h3>Tibial bone compression promotes recovery after brain injury through osteocyte PIEZO1</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41593-026-02422-w</code> &nbsp;|&nbsp; <strong>作者角色:</strong> CO_AUTHOR_NON_SENIOR (第13/17位普通合作作者；末位资深作者为南方医科大学白晓春 Xiaochun Bai)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41593_2026_2422_MOESM8_ESM.xlsx</code> &rarr; <code>Extended Data Fig.3!B3:D18 vs G3:I18 (EDFig 3b MAP2 vs EDFig 3c Nissl, 33/46 exact 3dp integer shifts)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 跨染色指标三维小数尾锁整数平移造假 (Cross-stain 3dp integer tail-lock fabrication, p ≈ 10^-88) + 样本量矛盾 &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas across all 92 cells (hardcoded 3dp floats)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>注：邹卫国仅系本文第 13/17 位非通讯合作作者（零连坐原则明确标注）。Nature Neuroscience 官方图注载明 Extended Data Fig.3b 为海马 MAP2 免疫荧光定量、3c 为 Nissl 阳性细胞定量（两项完全不同的组织染色指标），且图注称 TBI+NT+LOAD 组 n=6（而 Source Data 含 16 只）。原始 OOXML 核查显示 46 对小鼠中高达 33/46 对 (71.7%) 差值为精确整数 (+26.000 至 +60.000，三位小数尾数完全一致：TBI 13/14、TBI+LOAD 14/16、TBI+NT+LOAD 6/16)，39/46 对精确至 0.1 整数倍、42/46 对精确至 0.01 整数倍，随机发生概率约 10^-88。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>TBI(B3:B9 vs G3:G9): [13.487, 15.572, 12.324, 14.542, 13.329, 11.085, 11.13] -&gt; [63.487(+50), 55.572(+40), 51.324(+39), 54.542(+40), 72.329(+59), 61.085(+50), 57.13(+46)]; TBI+LOAD(C3:C8 vs H3:H8): +46, +60, +40, +29, +40, +40</code></div>
+    </div>
+    <div class="hit-card ">
+      <div class="hit-header">
+        <span class="hit-id">C32-H13</span>
+        <span class="badge badge-err">L1 确证数据错误</span>
+        <span class="badge role-coauth">邹卫国 · 非资深普通合作者(零连坐)</span>
+        <span class="journal-tag">Nature (2023) · PMID:37704733</span>
+      </div>
+      <h3>A vertebral skeletal stem cell lineage driving metastasis</h3>
+      <p class="meta-line"><strong>DOI:</strong> <code>10.1038/s41586-023-06519-1</code> &nbsp;|&nbsp; <strong>作者角色:</strong> CO_AUTHOR_NON_SENIOR (第20/25位普通合作作者；末位通讯作者为 Weill Cornell Matthew B. Greenblatt*)</p>
+      <p class="meta-line"><strong>源文件与坐标:</strong> <code>41586_2023_6519_MOESM4_ESM.xlsx</code> &rarr; <code>Extended Fig10!D38:G38 == D39:G39 (EDFig 10i L5 vertebral Tb.Sp: wt == mfge8-/-)</code></p>
+      <p class="meta-line"><strong>异常类型:</strong> 野生型与基因敲除组整行误粘贴 (WT vs KO verbatim row copy-paste in Nature micro-CT Source Data) &nbsp;|&nbsp; <strong>OOXML公式状态:</strong> <code>ZERO formulas (hardcoded 4dp micro-CT measurements)</code></p>
+      <div class="proof-box"><strong>逐格原始 OOXML 核验铁证：</strong>注：邹卫国仅系本文第 20/25 位非通讯合作作者（零连坐原则明确标注）。Extended Data Fig.10i 报告 8 周龄 WT 与 Mfge8-/- 小鼠 L5 椎体 micro-CT 参数 (n=4/组)。同表 BV/TV、Tb.N、Tb.Th 三项参数 WT 与 Mfge8-/- 均正常互异，唯独 Tb.Sp 行 mfge8-/- (D39:G39) 4/4 只小鼠数值与 wt (D38:G38) 100% 逐格完全相同。</div>
+      <div class="sample-box"><strong>原始单元格抽样值：</strong><code>wt(D38:G38) == mfge8-/-(D39:G39): [0.224, 0.225, 0.2049, 0.2209]</code></div>
+    </div>
+
+  <h2>三、零误报防线：原始 OOXML 复核排除的 17 类典型假阳性记录</h2>
+  <table>
+    <thead>
+      <tr><th>实验室</th><th>PMID</th><th>期刊</th><th>初筛信号</th><th>人工逐格核验排除原因</th></tr>
+    </thead>
+    <tbody>
+      
+    <tr>
+      <td><code>Lab1_Tianxin_Lin</code></td>
+      <td><code>41917051</code></td>
+      <td>Nat Commun (2026)</td>
+      <td><code>Figure 7 C3:I13 == C22:I32</code></td>
+      <td>同一 AAV-NT 对照组分别绘制于汇总曲线(Fig 7b)与个体曲线(spider plot)，属良性重复作图。</td>
+    </tr>
+    <tr>
+      <td><code>Lab1_Tianxin_Lin</code></td>
+      <td><code>39256488</code></td>
+      <td>Nat Cancer (2024)</td>
+      <td><code>Fig4b +1.0 / 0.321928 尾锁</code></td>
+      <td>log2(count+1) 计数对数变换的自然数学恒等式（如 log2(2.5)-log2(2)=0.321928），良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab1_Tianxin_Lin</code></td>
+      <td><code>41350284</code></td>
+      <td>Nat Commun (2025)</td>
+      <td><code>Figure 1 B34:B138 == F34:F138 == J34:J138</code></td>
+      <td>同一批 ru-2d 乳酸患者队列依次用于箱线图(Fig.1H)、ROC(Fig.1I)与相关图(Fig.1J)，良性复用。</td>
+    </tr>
+    <tr>
+      <td><code>Lab2_Jihui_Hao</code></td>
+      <td><code>40461565</code></td>
+      <td>Nat Commun (2025)</td>
+      <td><code>Figure 4 M-TR == erPE7max</code></td>
+      <td>正文确认 M-TR 即为定名后的 erPE7max，Fig.4B 筛选图与 Fig.4C 对比图引用同组数据，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab2_Jihui_Hao</code></td>
+      <td><code>41392982</code></td>
+      <td>J Clin Invest (2025)</td>
+      <td><code>5A_RPA2 pS33 小数模式</code></td>
+      <td>ImageJ 常规 3 位小数荧光定量，无异常键盘序列或伪造特征，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab2_Jihui_Hao</code></td>
+      <td><code>40675949</code></td>
+      <td>Nat Commun (2025)</td>
+      <td><code>Figure2 F6_SYM</code></td>
+      <td>低浓度 BHB 两位小数离散量化网格 (0.02/0.03/0.04/0.05)，属量化精度触发的对称假阳性。</td>
+    </tr>
+    <tr>
+      <td><code>Lab2_Jihui_Hao</code></td>
+      <td><code>41501032</code></td>
+      <td>Nat Commun (2026)</td>
+      <td><code>Figure 3E B2:B21 == B22:B41</code></td>
+      <td>交叉验证重复编号索引列 (Repetition=1..10)，非实验测量值。</td>
+    </tr>
+    <tr>
+      <td><code>Lab2_Jihui_Hao</code></td>
+      <td><code>41545349</code></td>
+      <td>Nat Commun (2026)</td>
+      <td><code>Figure 2A == Figure 3A PFS</code></td>
+      <td>同一临床试验 PFS 队列用于总生存曲线(Fig.2A)与亚组森林图(Fig.3A)，良性复用。</td>
+    </tr>
+    <tr>
+      <td><code>Lab3_Zilong_Qiu</code></td>
+      <td><code>36702845</code></td>
+      <td>Nat Commun (2023)</td>
+      <td><code>Sup Fig 10 .123457/.987654</code></td>
+      <td>除以基准值 81% (10/81=0.123457, 91/81=1.123457) 产生的纯数学循环小数，与 PMID:41795000 手敲串本质不同。</td>
+    </tr>
+    <tr>
+      <td><code>Lab3_Zilong_Qiu</code></td>
+      <td><code>41188225</code></td>
+      <td>Nat Commun (2025)</td>
+      <td><code>Fig.6 R68==R69</code></td>
+      <td>离散计数/3 形成的单调阶梯曲线 (53, 52.667, 51, 51, 51)，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab3_Zilong_Qiu</code></td>
+      <td><code>37433774</code></td>
+      <td>Nat Commun (2023)</td>
+      <td><code>Figure 6J == Figure 6L</code></td>
+      <td>同一 control(top) 组用于汇总肿瘤生长曲线(6J)与单鼠曲线(6L)，良性复用。</td>
+    </tr>
+    <tr>
+      <td><code>Lab3_Zilong_Qiu</code></td>
+      <td><code>34184986</code></td>
+      <td>eLife (2021)</td>
+      <td><code>Fig 3S1F D14:H14 == D19:H19</code></td>
+      <td>显微成像信号饱和平台期连续像素相等值 (104.7796/123.8416/113.9054) 及小整数计数，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab4_Weiguo_Zou</code></td>
+      <td><code>37704733</code></td>
+      <td>Nature (2023)</td>
+      <td><code>Extended Fig7 f == g</code></td>
+      <td>f 与 g 同标 Freq. of Parent 且组名完全一致 (Sham/OVX lbSSCs/vSSCs)，仅重新组合绘图，良性排除（但同文 EDFig10i Tb.Sp 确认为真错误 C32-H13）。</td>
+    </tr>
+    <tr>
+      <td><code>Lab4_Weiguo_Zou</code></td>
+      <td><code>41006212</code></td>
+      <td>Nat Commun (2025)</td>
+      <td><code>Figure1h == Sup.Fig 3b</code></td>
+      <td>半定量 OARSI 离散评分 (0, 0.5, 1) 小样本巧合，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab4_Weiguo_Zou</code></td>
+      <td><code>38514612</code></td>
+      <td>Nat Commun (2024)</td>
+      <td><code>Figure 1 B12:H12 == B14:H14</code></td>
+      <td>小整数计数偶然重合 (20, 11, 9, 9, 0) 及公式衍生列，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab4_Weiguo_Zou</code></td>
+      <td><code>36064711</code></td>
+      <td>Nat Commun (2022)</td>
+      <td><code>Figure 2g,2h r=1.000</code></td>
+      <td>跨列量纲跨越 5 个数量级 (BV=0.002 至 BS/BV=118) 造成的高杠杆伪相关，良性排除。</td>
+    </tr>
+    <tr>
+      <td><code>Lab4_Weiguo_Zou</code></td>
+      <td><code>33270017</code></td>
+      <td>eLife (2020)</td>
+      <td><code>SD vs SEM r=1.0 &amp; CIA score rows</code></td>
+      <td>SEM = SD/sqrt(n) 精确公式恒等式及 CIA 离散 0/1 关节炎评分巧合，良性排除。</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Cluster C32 Tier-A Top-4 Forensic Audit &nbsp;|&nbsp; R2 Workspace: <code>/home/auditor/10T3/paper_audit/cluster_C32_tierA_top4/</code> &nbsp;|&nbsp; Zero-FP Raw OOXML Verified
+  </footer>
+</div>
+</body>
+</html>

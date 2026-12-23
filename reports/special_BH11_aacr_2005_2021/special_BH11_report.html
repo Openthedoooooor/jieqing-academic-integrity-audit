@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BH-11 Forensic Audit Report — Bo Huang AACR 2005–2021 &amp; Research 2023</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Arial, sans-serif; max-width: 1120px; margin: 24px auto; padding: 0 16px; color: #1f2937; line-height: 1.5; }
+h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+.kpi { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; min-width: 180px; }
+.card.hit { background: #fef2f2; border-color: #fca5a5; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 12px 0 24px; }
+th, td { border: 1px solid #d1d5db; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f3f4f6; }
+img { max-width: 100%; border: 1px solid #d1d5db; margin: 8px 0; }
+code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Task Force BH-11: Bo Huang 2005–2021 AACR Era &amp; <i>Research</i> 2023 (PMC10443527)</h1>
+<p><b>Compute:</b> R1 (<code>~/audit_BH11_aacr_2005_2021/</code>, <code>max_workers=6</code>) &nbsp;|&nbsp; <b>Compliance:</b> 100% Sanctioned Open APIs — Zero Cloudflare/403 Bypass</p>
+<div class="kpi">
+  <div class="card hit"><b>Verified New Hits</b><br><span style="font-size:24px;color:#b91c1c;">1 (L2)</span><br><small>0.0% FP</small></div>
+  <div class="card"><b>AACR PDFs Downloaded</b><br><span style="font-size:24px;">11 / 11</span><br><small>+ 2/2 2019 Editor's Notes</small></div>
+  <div class="card"><b>Oligos BLASTed</b><br><span style="font-size:24px;">279</span><br><small>135 AACR + 147 DOCX</small></div>
+  <div class="card"><b>Image Pairs Screened</b><br><span style="font-size:24px;">2,080</span><br><small>65 figs, 0 new dups</small></div>
+</div>
+<h2>1. Verified New L2 Hit (<code>BH11-NEW-001</code>)</h2>
+<p><b>Paper:</b> <i>Research</i> (2023), <code>PMC10443527</code>, <code>PMID 37614365</code>, <code>10.34133/research.0215</code> (Bo Huang <b>last author</b>)<br>
+<b>Location:</b> <code>research.0215.f1.zip :: Supplementary Information-Res-v4.docx :: Table S6 (rows R35–R36)</code><br>
+<b>Claimed:</b> <code>RhoGDI-SGRNA2 (human)</code> antisense &nbsp;→&nbsp; <code>TGCACACAGTGTAAGCCAAG</code><br>
+<b>Proof:</b> Non-complementary to paired sense <code>TGTCCAGCTCCTGGATCTCC</code> (true RC = <code>GGAGATCCAGGAGCTGGACA</code>, 20/20 human <code>ARHGDIA</code>). Exact <b>20/20 (100.000%, 0 mismatches)</b> match to <b>mouse <code>Smyd3</code> (<code>NM_027188.4</code>)</b>, 0 nt match to <code>ARHGDIA</code>.</p>
+<h2>2. Visually Verified 2019 <i>Cancer Research</i> Editor's Notes &amp; Half-Patch Audit</h2>
+<img src="evidence/evidence_editors_notes_2005_2007.png" alt="2019 Editor's Notes beta-actin verification">
+<img src="evidence/evidence_halfpatch_2005_2007_full.png" alt="Half-patch full Western blot check">
+<h2>3. Per-Paper Audit Log</h2>
+<table>
+<thead><tr><th>DOI</th><th>PMID</th><th>Year</th><th>Journal</th><th>Role</th><th>Access</th><th>Imgs</th><th>Oligos</th><th>Verdict &amp; Notes</th></tr></thead>
+<tbody><tr><td><code>10.1158/0008-5472.can-21-0753</code></td><td>34348966</td><td>2021</td><td><i>Cancer Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>8</td><td>3</td><td><b>CLEAN</b><br><small>No retractions/errata; 2 sgRNA overhang matches (PCK1 20/20)</small></td></tr><tr><td><code>10.1158/0008-5472.can-20-2569</code></td><td>33168645</td><td>2021</td><td><i>Cancer Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>8</td><td>0</td><td><b>CLEAN</b><br><small>No retractions/errata; 0 main-text oligos</small></td></tr><tr><td><code>10.1158/2326-6066.cir-19-0789</code></td><td>32661094</td><td>2020</td><td><i>Cancer Immunol Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>8</td><td>8</td><td><b>CLEAN</b><br><small>No retractions/errata; all 8 oligos full match</small></td></tr><tr><td><code>10.1158/2326-6066.cir-17-0716</code></td><td>30018046</td><td>2018</td><td><i>Cancer Immunol Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>8</td><td>49</td><td><b>INCONCLUSIVE_PRIMER_GENOMIC</b><br><small>CD80/CD86 are ChIP promoter primers (benign); LAMP1 pair needs genomic DNA BLAST (no RefSeq mRNA hit, NOT called L1/L2)</small></td></tr><tr><td><code>10.1158/2326-6066.cir-17-0574</code></td><td>30002156</td><td>2018</td><td><i>Cancer Immunol Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>8</td><td>11</td><td><b>INCONCLUSIVE_PRIMER_GENOMIC</b><br><small>IL6 pair has no RefSeq mRNA match; needs genomic DNA BLAST (NOT called L1/L2)</small></td></tr><tr><td><code>10.1158/0008-5472.can-17-3719</code></td><td>29764867</td><td>2018</td><td><i>Cancer Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>7</td><td>0</td><td><b>CLEAN</b><br><small>No retractions/errata; 0 main-text oligos</small></td></tr><tr><td><code>10.1158/2326-6066.cir-14-0177</code></td><td>25477253</td><td>2015</td><td><i>Cancer Immunol Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>5</td><td>9</td><td><b>CLEAN_FIGSHARE_403</b><br><small>mtDNA fragment benign; Figshare 6548708 API HTTP 403 blocked (not bypassed)</small></td></tr><tr><td><code>10.1158/0008-5472.can-14-2615</code></td><td>25712344</td><td>2015</td><td><i>Cancer Res</i></td><td>last</td><td>PDF_HTTP_200</td><td>4</td><td>2</td><td><b>CLEAN_FIGSHARE_403</b><br><small>PMC4629827 XML fetched; all 2 oligos full match; Figshare 6507890 API HTTP 403 blocked (not bypassed)</small></td></tr><tr><td><code>10.1158/0008-5472.can-06-4067</code></td><td>17483348</td><td>2007</td><td><i>Cancer Res</i></td><td>first</td><td>PDF_HTTP_200</td><td>5</td><td>12</td><td><b>PRIOR_PUBLISHED_EOC</b><br><small>Editor&#x27;s Note 2019 (can-19-1891, PMID 31416850): Fig. 4A beta-actin == 2005 Fig. 2C beta-actin. Visually confirmed; NO extra unreported band reuse in half-patch check.</small></td></tr><tr><td><code>10.1158/0008-5472.can-05-1299</code></td><td>16424049</td><td>2006</td><td><i>Cancer Res</i></td><td>first</td><td>PDF_HTTP_200</td><td>20</td><td>11</td><td><b>CLEAN</b><br><small>No retractions/errata; all 11 oligos full match; RT-PCR gels visually checked</small></td></tr><tr><td><code>10.1158/0008-5472.can-05-0784</code></td><td>15958541</td><td>2005</td><td><i>Cancer Res</i></td><td>first</td><td>PDF_HTTP_200</td><td>13</td><td>30</td><td><b>PRIOR_PUBLISHED_EOC</b><br><small>2005 author-add erratum + Editor&#x27;s Note 2019 (can-19-1889, PMID 31416849): Fig. 2C/2D beta-actin lanes 2-4 rotated dup. Visually confirmed; NO extra unreported band reuse in half-patch check.</small></td></tr><tr><td><code>10.34133/research.0215</code></td><td>37614365</td><td>2023</td><td><i>Research (AAAS SPJ)</i></td><td>last</td><td>AWS_S3_ZIP_OK</td><td>8</td><td>147</td><td><b>VERIFIED_NEW_L2_HIT</b><br><small>Table S6 RhoGDI-SGRNA2 (human) antisense TGCACACAGTGTAAGCCAAG == 20/20 MOUSE Smyd3 (NM_027188.4), non-complementary to paired sense TGTCCAGCTCCTGGATCTCC (ARHGDIA).</small></td></tr></tbody>
+</table>
+</body>
+</html>

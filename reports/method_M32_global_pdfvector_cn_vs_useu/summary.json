@@ -1,0 +1,112 @@
+{
+  "wave": "M32",
+  "title": "Blinded Global PDF-Vector Curve & Spectra Duplication Benchmark (CN vs US/EU)",
+  "design": {
+    "years": "2023-2026 OA",
+    "pdf_source": "Direct legal OA publisher PDFs (nature.com/articles/*.pdf & link.springer.com/content/pdf/*.pdf; verified 64-77% vector-PDF yield vs ~12% on PMC OA S3 PDFs)",
+    "blinding": "Strict blind IDs M32-001..M32-199 before vector scanning and 300-DPI visual verification; zero pre-subtraction",
+    "matching": "Exact 1:1 journal & domain strata (100 Mainland China vs 99 US/EU; 1 CellDiscov_Biomed US/EU deficit)"
+  },
+  "totals": {
+    "Mainland China": {
+      "n_papers": 100,
+      "n_curves": 5234,
+      "n_raw_flagged": 33,
+      "n_tier_a": 22,
+      "n_deep_checked": 3,
+      "n_l1": 0,
+      "n_l2": 0
+    },
+    "US/EU": {
+      "n_papers": 99,
+      "n_curves": 4997,
+      "n_raw_flagged": 44,
+      "n_tier_a": 37,
+      "n_deep_checked": 2,
+      "n_l1": 0,
+      "n_l2": 0
+    }
+  },
+  "total_papers": 199,
+  "total_vector_curves": 10231,
+  "total_raw_candidates": 321,
+  "total_tier_a_papers_visually_inspected": 59,
+  "fisher_exact_two_sided": {
+    "raw_vector_candidates": {
+      "cn": "33/100 (33.0%)",
+      "useu": "44/99 (44.4%)",
+      "odds_ratio": 0.616,
+      "p_value": 0.1105
+    },
+    "tier_a_complex_candidates": {
+      "cn": "22/100 (22.0%)",
+      "useu": "37/99 (37.4%)",
+      "odds_ratio": 0.473,
+      "p_value": 0.0202
+    },
+    "confirmed_l1": {
+      "cn": "0/100 (0.0%)",
+      "useu": "0/99 (0.0%)",
+      "odds_ratio": NaN,
+      "p_value": 1.0
+    },
+    "confirmed_l1_plus_l2": {
+      "cn": "0/100 (0.0%)",
+      "useu": "0/99 (0.0%)",
+      "odds_ratio": NaN,
+      "p_value": 1.0
+    }
+  },
+  "deep_checked_benign_traps": [
+    {
+      "blind_id": "M32-182",
+      "region": "Mainland China",
+      "journal": "Nature Communications",
+      "domain": "Biomaterials/Nanomedicine",
+      "doi": "10.1038/s41467-026-75580-x",
+      "verdict": "BENIGN_RULED_OUT",
+      "reason": "Shared reference curve (Ir1-LSF EXAFS R-space re-plotted as baseline in Fig. 2d & e)",
+      "proof_jpg": "M32-182_p01_zoom.jpg"
+    },
+    {
+      "blind_id": "M32-073",
+      "region": "Mainland China",
+      "journal": "Nature Communications",
+      "domain": "Electrochemistry/Catalysis",
+      "doi": "10.1038/s41467-026-78041-7",
+      "verdict": "BENIGN_RULED_OUT",
+      "reason": "Distinct EIS/DRT deconvolution peaks (tau1 peak at x=0.563 vs 0.468; std(diff_x_norm)=0.028)",
+      "proof_jpg": "M32-073_p01_zoom.jpg"
+    },
+    {
+      "blind_id": "M32-014",
+      "region": "Mainland China",
+      "journal": "Nature Communications",
+      "domain": "Electrochemistry/Catalysis",
+      "doi": "10.1038/s41467-026-78002-0",
+      "verdict": "BENIGN_RULED_OUT",
+      "reason": "Textbook AC sinusoidal V(t)/I(t) waveforms in circuit schematic (Fig. 1B/C Node M)",
+      "proof_jpg": "M32-014_p01_zoom.jpg"
+    },
+    {
+      "blind_id": "M32-032",
+      "region": "US/EU",
+      "journal": "Nature Communications",
+      "domain": "Biomaterials/Nanomedicine",
+      "doi": "10.1038/s41467-026-78911-0",
+      "verdict": "BENIGN_RULED_OUT",
+      "reason": "Shared reference curve (Phase III Achilles-Hes7 intensity re-plotted in panel l)",
+      "proof_jpg": "M32-032_p01_zoom.jpg"
+    },
+    {
+      "blind_id": "M32-008",
+      "region": "US/EU",
+      "journal": "Nature Communications",
+      "domain": "Biomaterials/Nanomedicine",
+      "doi": "10.1038/s41467-026-76578-1",
+      "verdict": "BENIGN_RULED_OUT",
+      "reason": "Shared reference curve (DNA SD/MFI, n=37 cells, plotted vs Roundness & BF SD)",
+      "proof_jpg": "M32-008_p01_zoom.jpg"
+    }
+  ]
+}

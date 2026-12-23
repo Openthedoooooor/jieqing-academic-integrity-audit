@@ -1,0 +1,184 @@
+{
+  "agent_id": "RT-37",
+  "audit_date": "2026-12-21",
+  "mission": "Pre-Subtraction Bias & False-Zero Audit across remaining clean/low-rate institutional cohorts in Grand Report v3 + deep OOXML/caption confirmation of RT-17's 2 False Negatives",
+  "cohort_verdicts": [
+    {
+      "cohort_id": "C248_PKU_THU_PhysEng",
+      "v3_claim": "PKU/THU 物理/工程/材料 (C248) 0/40 (0.00%)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "No global exclusion file. Arm 1 excluded only 3 C240 seed PMCs; Arm 2 (PKU 20, THU 20, CAS_IOP 17) had zero pre-subtraction.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "0/40 (PKU 0/20 + THU 0/20); full C248 Arm 2 = 1/57 (1.75%, CAS_IOP 1/17)",
+      "unique_dois_check": "harvest_manifest_clean.json: 58/58 unique DOIs, 58/58 unique PMIDs, 58/58 unique PMCIDs (57 last_author + 1 corresponding_author)",
+      "master_l1_same_institution_hits": {"PKU_main": 17, "THU_main": 15, "CAS_IOP": 1},
+      "verdict": "QUALIFIED_CHERRY_PICKED_SUBSET",
+      "notes": "Zero-pre-sub claim is TRUE for PKU+THU (0/40), but v3 omits CAS_IOP (1/17 = 5.88%) from the same cluster's Arm 2 control table."
+    },
+    {
+      "cohort_id": "C252_Top4_Cancer_Centers",
+      "v3_claim": "Top-4 国家癌症中心 (C252) 1/78 (1.28%)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "No exclusion file; zero_pre_sub=True verified in 01_harvest_c252.py.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/78 (1.28%; CHCAMS PMID 41193425, dual-affiliated with WMU fangh@wmu.edu.cn) + 1 L2 (FUSCC PMID 40670349)",
+      "unique_dois_check": "78/78 unique DOIs, 78/78 unique PMIDs, 78/78 unique PMCIDs (FUSCC 20, SYSUCC 20, TMUCIH 20, CHCAMS 18)",
+      "verdict": "CONFIRMED_ZERO_PRESUB_CLEAN_DENOMINATOR",
+      "notes": "Cleanest zero-pre-sub hospital cohort audited. Dual-affiliation note on CHCAMS hit 41193425 (fangh@wmu.edu.cn) should be disclosed."
+    },
+    {
+      "cohort_id": "C257_Top4_Specialty_Hospitals",
+      "v3_claim": "Top-4 专科旗舰医院 (C257) 1/58 (1.72%)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "No exclusion file; pre_subtraction=False.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/58 (1.72%; WCHS_SCU PMID 40750776) + 1 L2 (SH9H_SJTU PMID 42168182)",
+      "unique_dois_check": "RT-17 54 vs 58 DISCREPANCY RESOLVED: harvest_manifest.json stopped at 54 (BCH_CCMU=9), while results/c257_all58_meta.json & downloads/BCH_CCMU/ contain 58/58 unique DOIs/PMIDs (BCH_CCMU=13; 4 extra BCH papers 39953476, 39961946, 42402552, 42406787 added via top-up scripts and scanned in ooxml_extra_bch.json without updating harvest_manifest.json). All 4 extra BCH dirs hold valid .xlsx files.",
+      "verdict": "CONFIRMED_ZERO_PRESUB_MANIFEST_DESYNC",
+      "notes": "Denominator 58 is genuine unique papers, NOT inflated — but harvest_manifest.json is stale (54) and 7 corrupt/bad OOXML files noted by RT-17 still require re-fetch."
+    },
+    {
+      "cohort_id": "CAS_16_Institutes_v3_4_290",
+      "v3_claim": "中科院 16 所生科+化材 (C244+既往) 4/290 (1.38%) — labeled '零预扣净分母 L1 检出率' in v3 SVG chart",
+      "pre_excluded_prior_dois": true,
+      "pre_exclusion_detail": "MIXED: C244 (64 papers: SIOC 20, ICCAS 20, NIMTE 13, IPE 11) had ZERO pre-subtraction. HOWEVER, C181 (60 papers: IMCAS/CEMPS/SIMM) explicitly pre-excluded 77,482 DOIs / 82,156 PMIDs / 41,528 PMCIDs (global_exclusion_c181.json), AND C200 (48 papers: BIG/SIII_IPS/KIZ) explicitly pre-excluded 50,663 DOIs / 44,094 PMIDs / 28,910 PMCIDs (exclusions_C200.json).",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "4/290 reported (C145 0/59 + C176 1/59 + C181 1/60 + C200 1/48 + C244 1/64)",
+      "unique_dois_check": "C244: 64/64 unique DOIs/PMIDs/PMCIDs (all last_author). C200: 51/51 unique (48 Arm 2 + 3 Arm 1).",
+      "master_l1_same_institution_hits": {"CAS_IMCAS": 1, "CAS_CEMPS_SIPPE": 8, "CAS_SIMM": 1, "CAS_SIII_IPS": 3},
+      "verdict": "PRE_SUBTRACTION_BIAS_MISLABELED_IN_V3",
+      "notes": "v3 SVG title explicitly claims '零预扣净分母' (zero pre-subtraction), which is FALSE for the C181+C200 components (108/290 = 37.2% of the denominator used massive 50k-77k DOI exclusion shields!)."
+    },
+    {
+      "cohort_id": "C214_Top4_TCM_Pharm",
+      "v3_claim": "Top-4 中医药/药学 0/80 (0.00%)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "No prior DOI exclusion shield; skipped only 3 Author Correction notice PMCs during harvest (retracted_skipped_during_harvest.json).",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "0/80 L1, 1/80 L2 (GZUCM PMID 42373832)",
+      "unique_dois_check": "80/80 unique DOIs/PMIDs/PMCIDs (GZUCM 20, NJUCM 20, BUCM 20, SPU 20). ROLE DILUTION CONFIRMED: last_author=41 (51.3%), corresponding_author=8 (10.0%), contributing_aff (middle co-author)=31 (38.8%)!",
+      "verdict": "ZERO_PRESUB_BUT_SEVERE_ROLE_DILUTION",
+      "notes": "Strict senior/corresponding-author denominator is 0/49 (not 0/80). Master L1 also contains GZUCM (1), BUCM (1), SPU (1)."
+    },
+    {
+      "cohort_id": "C259_NWPU_BIT_0_30",
+      "v3_claim": "西工/北理 0/30 (0.00%)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "01_harvest_c259.py has ZERO pre-subtraction. known_master_l1.json (1,777 DOIs) is loaded ONLY in 02_comprehensive_audit_c259.py for post-hoc overlap tagging.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "0/30 (NWPU 0/15 + BIT 0/15); full C259 = 3/60 (5.00%; XJTU 2/15, UESTC 1/15)",
+      "unique_dois_check": "60/60 unique DOIs/PMIDs/PMCIDs (all last_author)",
+      "verdict": "QUALIFIED_CHERRY_PICKED_SUBSET",
+      "notes": "Genuine zero-pre-sub for NWPU+BIT (0/30), but v3 cherry-picks the two clean hubs from a 3/60 (5.00%) cluster (XJTU 2/15, UESTC 1/15)."
+    },
+    {
+      "cohort_id": "C206_HIT_XJTU_NWPU_BIT",
+      "v3_claim": "NWPU 0/20 + BIT 0/20 (supporting clean eng control)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "No exclusion file; zero_pre_subtraction=True.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/77 unique (1.30%; HIT PMC12916806) + 1 L2 (XJTU PMC12706061)",
+      "unique_dois_check": "80 campus slots -> 77 unique DOIs (3 cross-campus dupes: 10.1038/s41467-026-70975-2, 10.1038/s41467-026-68759-9, 10.1038/s41467-025-65228-7).",
+      "verdict": "CONFIRMED_ZERO_PRESUB_MINOR_CROSS_CAMPUS_DUPS",
+      "notes": "Report unique denominator (77), not slot count (80)."
+    },
+    {
+      "cohort_id": "C183_Top4_BasicMed",
+      "v3_claim": "Top-4 BasicMed benchmark (1/48 parsed = 2.08%)",
+      "pre_excluded_prior_dois": true,
+      "pre_exclusion_detail": "EXPLICIT PRE-EXCLUSION: exclusions_C183.json excluded 43,057 DOIs / 8,359 PMIDs / 22,250 PMCIDs + 18 Bo Huang-network authors.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/48 parsed (2.08%) / 1/51 harvested (1.96%); SYSU_ZSSOM PMID 41730908",
+      "unique_dois_check": "51/51 unique DOIs/PMIDs/PMCIDs; 48/51 had readable numeric workbooks.",
+      "master_l1_same_institution_hits": {"HUST_Tongji_Basic": 13, "SYSU_ZSSOM": 2},
+      "verdict": "PRE_SUBTRACTION_BIAS_RESIDUAL_RATE_ONLY",
+      "notes": "Must be labeled a residual/novel discovery rate, NOT an unbiased prevalence rate."
+    },
+    {
+      "cohort_id": "C190_4_985_Campuses",
+      "v3_claim": "4 Major 985 Campuses Ring-3 Benchmark (1/76 = 1.32%)",
+      "pre_excluded_prior_dois": true,
+      "pre_exclusion_detail": "EXPLICIT PRE-EXCLUSION: exclusions_C190.json excluded 49,439 DOIs / 22,535 PMIDs / 27,793 PMCIDs.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/76 (1.32%; R3_TJU_Campus PMID 41896244)",
+      "unique_dois_check": "76/76 unique DOIs/PMIDs/PMCIDs (TJU 20, SCU 20, SDU 20, NKU 16).",
+      "master_l1_same_institution_hits": {"NKU": 9, "TJU": 10, "SCU": 9, "SDU": 13},
+      "verdict": "PRE_SUBTRACTION_BIAS_RESIDUAL_RATE_ONLY",
+      "notes": "Residual/novel discovery rate only; cannot be cited as unbiased institutional prevalence."
+    },
+    {
+      "cohort_id": "C200_CAS_3_Bio_Insts",
+      "v3_claim": "CAS BIG/SIII_IPS/KIZ (1/48 = 2.08%)",
+      "pre_excluded_prior_dois": true,
+      "pre_exclusion_detail": "EXPLICIT PRE-EXCLUSION: exclusions_C200.json excluded 50,663 DOIs / 44,094 PMIDs / 28,910 PMCIDs (skipped 78 BIG + 17 SIII/IPS + 30 KIZ candidates!).",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/48 Arm 2 (CAS_SIII_IPS PMID 36746963) + 2/3 Arm 1 (Bin Qi)",
+      "unique_dois_check": "51/51 unique DOIs/PMIDs/PMCIDs.",
+      "verdict": "PRE_SUBTRACTION_BIAS_RESIDUAL_RATE_ONLY",
+      "notes": "Directly contaminates v3's 'CAS 16 Institutes (~1.4%)' zero-pre-sub claim."
+    },
+    {
+      "cohort_id": "C201_CAS_3_PhysChem",
+      "v3_claim": "CAS IMR/SIC/DICP (0/21 Open-Excel = 0.00%)",
+      "pre_excluded_prior_dois": true,
+      "pre_exclusion_detail": "MASSIVE EXPLICIT PRE-EXCLUSION: c201_exclusion.json excluded 143,491 DOIs / 251,545 PMIDs / 92,233 PMCIDs (129 source files)!",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "0/21 Arm 2 Open-Excel (0/58 total)",
+      "unique_dois_check": "58/58 unique DOIs/PMIDs, but only 29/58 unique PMCIDs (Arm 1 includes non-PMC records).",
+      "verdict": "PRE_SUBTRACTION_BIAS_RESIDUAL_RATE_ONLY",
+      "notes": "Largest pre-exclusion shield audited (143,491 DOIs). Cannot be cited as unbiased baseline prevalence."
+    },
+    {
+      "cohort_id": "C208_Top4_Comprehensive_Hospitals",
+      "v3_claim": "OMITTED from v3 Top-18 flagship hospital summary",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "pre_subtraction=False verified in scripts/01_harvest_c208.py.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "1/80 (1.25%; SRRSH PMID 41554751) + 1 L2 ICLAC (Renji PMID 36433955)",
+      "unique_dois_check": "80/80 unique DOIs/PMIDs/PMCIDs (Renji 20, Huashan 20, SRRSH 20, SYSMH 20).",
+      "verdict": "CONFIRMED_ZERO_PRESUB_OMITTED_FROM_V3",
+      "notes": "Should be included alongside C216+C218+C246 in v4 hospital prevalence reporting."
+    },
+    {
+      "cohort_id": "C251_CAAS_CAS_PlantMicroOcean",
+      "v3_claim": "农科院+中科院植微海 (C251) 2/75 (2.67%)",
+      "pre_excluded_prior_dois": false,
+      "pre_exclusion_detail": "No exclusion file; only affiliation regex exclusions.",
+      "novel_vs_total_conflation": false,
+      "total_l1_in_cohort": "2/75 (2.67%) + 1 L2",
+      "unique_dois_check": "75/75 unique DOIs/PMIDs/PMCIDs (CAAS 20, IMCAS 20, IBCAS 20, IOCAS 15; all last_author).",
+      "verdict": "CONFIRMED_ZERO_PRESUB_CLEAN_DENOMINATOR",
+      "notes": "Clean, honest zero-pre-sub denominator."
+    }
+  ],
+  "rt17_false_negative_verdicts": [
+    {
+      "id": "RT17-FN-01",
+      "hub": "C216 / Xiangya",
+      "pmid": "39462094",
+      "pmcid": "PMC11513124",
+      "doi": "10.1038/s42003-024-07118-5",
+      "file": "42003_2024_7118_MOESM3_ESM.xlsx",
+      "sheet": "Fig.6D",
+      "workbook_total_formulas": 0,
+      "sheet_formulas": 0,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap_triggered": "FP-1 / FP-2 (Control-mean normalization pasted as values)",
+      "raw_proof": "mean(NC = F6:F11) = 0.387166666666667; mean(YL109 = G6:G11) = 0.404100000000000. max|H/mean(NC) - B| = 4.44e-16 (IEEE-754 machine epsilon); max|I/mean(YL109) - C| = 5.55e-16 (IEEE-754 machine epsilon). Columns B3:B8 and C3:C8 are EXACT normalized cell-viability values (CP / mean(NC) and YL109+CP / mean(YL109)) derived from the raw MTT OD490/570 block F5:I11 sitting immediately next to them. ZERO fabrication."
+    },
+    {
+      "id": "RT17-FN-02",
+      "hub": "C216 / FAH-USTC",
+      "pmid": "42337255",
+      "pmcid": "PMC13443800",
+      "doi": "10.1038/s41467-026-74367-4",
+      "file": "41467_2026_74367_MOESM4_ESM.zip::DATA Source/DATA Source-manuscript.xlsx",
+      "sheet": "Figure5d",
+      "workbook_total_formulas": 0,
+      "sheet_formulas": 0,
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "fp_trap_triggered": "Possible fixed initial baseline/modeling overhead (unconfirmed)",
+      "raw_proof": "D4 (EED-LOMT, t=0) = 0.05736 (NOT 5.736 as misstated by RT-17!). E4:E9 (PSA-LOMT) - D4:D9 (EED-LOMT) = +1.45888 kWh EXACTLY across ALL 6/6 timepoints (t=0, 4, 8, 12, 16, 20 d) in both Bar-Y and Line-Y blocks (12/12 pairs, zero variance). Live Nature OA HTML confirms Fig. 5d plots cumulative energy consumption (refrigeration + O2 removal) and Fig. 5e plots time-dependent cumulative energy-consumption difference relative to LT. Because the difference is constant even at t=0 (when LT=0), it may represent a fixed startup/regeneration energy offset or modeled baseline constant rather than wet-lab fabrication — remains QUALIFIED_L1_ALT_POSSIBLE pending author clarification."
+    }
+  ]
+}

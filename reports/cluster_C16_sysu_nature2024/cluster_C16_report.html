@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C16 专项集群扩展审计报告 — 中山大学附属第七医院 &amp; 孙逸仙纪念医院 Nature (2024) 种子课题组</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --text: #1b2430; --muted: #5a677a;
+    --border: #dfe6ef; --red: #c62828; --red-bg: #fdecec;
+    --amber: #b45309; --amber-bg: #fef3c7; --blue: #1d4ed8; --blue-bg: #dbeafe;
+    --green: #166534; --green-bg: #dcfce7; --dark: #111827;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; margin: 0; padding: 24px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #7f1d1d 100%);
+    color: #fff; border-radius: 14px; padding: 28px 32px; margin-bottom: 22px;
+    box-shadow: 0 10px 26px rgba(15,23,42,.18);
+  }
+  header h1 { margin: 0 0 8px 0; font-size: 1.55rem; line-height: 1.35; }
+  header .sub { color: #cbd5e1; font-size: 0.92rem; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .kpi .val { font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
+  .kpi .lbl { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+  .kpi.danger .val { color: var(--red); }
+  .kpi.ok .val { color: var(--green); }
+  .kpi.info .val { color: var(--blue); }
+  section {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  h2 {
+    margin: 0 0 14px 0; font-size: 1.22rem; padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0; color: #0f172a;
+  }
+  h3 { margin: 14px 0 8px 0; font-size: 1.04rem; color: #0f172a; }
+  code {
+    background: #f1f5f9; padding: 1px 5px; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total-row td { background: #fef2f2; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700; margin-right: 4px;
+  }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-blue { background: var(--blue-bg); color: var(--blue); }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-dark { background: var(--dark); color: #fff; }
+  .callout {
+    background: #fff7ed; border-left: 4px solid #ea580c; padding: 12px 16px;
+    border-radius: 6px; margin: 12px 0; font-size: 0.93rem;
+  }
+  .callout-red {
+    background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px 16px;
+    border-radius: 6px; margin: 12px 0; font-size: 0.93rem;
+  }
+  .hit-card {
+    border: 1px solid var(--border); border-left: 5px solid var(--amber);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; background: #fff;
+  }
+  .hit-card.hit-unflagged { border-left-color: var(--red); background: #fffafa; }
+  .hit-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .hit-date { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+  .hit-card h3 a { color: var(--blue); text-decoration: none; }
+  .hit-card h3 a:hover { text-decoration: underline; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 6px 18px; font-size: 0.88rem; color: #334155; margin: 10px 0;
+  }
+  .evidence-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 10px 14px; font-size: 0.9rem; color: #1e293b;
+  }
+  ul.clean-list li { margin-bottom: 7px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>C16 专项集群扩展审计报告：中山大学附属第七医院 &amp; 孙逸仙纪念医院 <em>Nature</em> (2024) 种子课题组</h1>
+    <div class="sub">
+      种子论文：<code>10.1038/s41586-024-07620-9</code>（未撤稿，2026-07-23 Editor's Note） &middot;
+      审计时间：2026-12-15T18:08:41Z &middot;
+      复核标准：<code>excel_forensics.py v1.1</code> + 全量原始 XML <code>&lt;f&gt;=0</code> 逐单元格人工复核门禁（零误报）
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi danger">
+      <div class="val">10 / 12</div>
+      <div class="lbl">种子 <em>Nature</em> 2024 Source Data 沦陷文件（覆盖 25+ 子图，13 张表 &chi;&sup2;=1218.93）</div>
+    </div>
+    <div class="kpi danger">
+      <div class="val">6 篇</div>
+      <div class="lbl">新确认未撤稿 L1 铁证论文（Ring 1: 3 篇 + Ring 3: 3 篇；<strong>0 误报</strong>）</div>
+    </div>
+    <div class="kpi danger">
+      <div class="val">4 / 6</div>
+      <div class="lbl">完全无 Editor's Note 新 L1（含主刊 <strong><em>Nature</em> 2025</strong>！）</div>
+    </div>
+    <div class="kpi info">
+      <div class="val">3 连击</div>
+      <div class="lbl">连续三篇主刊 <em>Nature</em> L1（2022 / 2024 / 2025，共享核心作者群）</div>
+    </div>
+    <div class="kpi ok">
+      <div class="val">84 / 90</div>
+      <div class="lbl">非种子审计含 Excel 核实 CLEAN（R1: 38/41 &middot; R2: 12/12 &middot; R3: 34/37）</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>核心发现与总盘点（诚实记录 CLEAN 分母）</h2>
+    <div class="callout-red">
+      <strong>最高危发现：主刊 <em>Nature</em> 连续三连击（2022 / 2024 / 2025）！</strong>
+      除 2024 种子论文扩展出 10/12 份 Source Data 全面造假外，同一核心作者群（<strong>张常华、李华福、Axel Behrens</strong> 及 <strong>何裕隆 / 陈恒星</strong>）的 <em>Nature</em> 2022（<code>10.1038/s41586-022-04888-7</code>）存在完全同源的“保尾数零和整数偏移”指纹；而最新发表的 <strong><em>Nature</em> 2025（<code>10.1038/s41586-025-09574-y</code>，一作李华福 <code>lastModBy='李华福'</code>）至今零 Editor's Note</strong>，却存在跨两种不同小鼠遗传模型的 <strong>42/42 单元格 100.0% 逐位复制</strong>及高表达基因 <code>Fn1/S100a4</code> 精确一致至 7 位有效数字的铁证！
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>审计圈层</th><th>检索/筛选范围</th><th class="num">审计 Excel 论文</th><th class="num">Excel 文件</th>
+          <th class="num">新确认未撤稿 L1</th><th class="num">L2</th><th class="num">核实 CLEAN（分母）</th><th>零 Editor's Note 新 L1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>种子论文（扩展）</strong></td><td><code>10.1038/s41586-024-07620-9</code> (<em>Nature</em> 2024)</td>
+          <td class="num">1</td><td class="num">18</td><td class="num"><em>种子扩展 (10/12 SD)</em></td><td class="num">0</td>
+          <td class="num">0 (2/12 SD 干净)</td><td>0（已挂 Editor's Note）</td>
+        </tr>
+        <tr>
+          <td><strong>Ring 1（6 位种子作者）</strong></td><td>426 篇消歧论文（探测 307，付费墙 118）</td>
+          <td class="num"><strong>41</strong></td><td class="num">120</td>
+          <td class="num"><span class="badge badge-red">3</span></td><td class="num">0</td>
+          <td class="num"><strong>38 / 41</strong> (92.7%)</td>
+          <td><strong>2</strong>（<em>Nature</em> 2025, <em>Adv Sci</em> 2024）</td>
+        </tr>
+        <tr>
+          <td><strong>Ring 2（核心合作者）</strong></td><td>7 位核心合作者 119 篇非 R1 论文</td>
+          <td class="num"><strong>12</strong></td><td class="num">47</td>
+          <td class="num"><span class="badge badge-green">0</span></td><td class="num">0</td>
+          <td class="num"><strong>12 / 12</strong> (100.0%)</td><td>0</td>
+        </tr>
+        <tr>
+          <td><strong>Ring 3 — 中山七院其他组</strong></td><td>2019–2026 Nature Portfolio 开放基线</td>
+          <td class="num"><strong>19</strong></td><td class="num">99</td>
+          <td class="num"><span class="badge badge-red">2</span></td><td class="num">0</td>
+          <td class="num"><strong>17 / 19</strong> (89.5%)</td>
+          <td><strong>1</strong>（<em>Nat Commun</em> 2025）</td>
+        </tr>
+        <tr>
+          <td><strong>Ring 3 — 孙逸仙纪念其他组</strong></td><td>2019–2026 Nature Portfolio 开放基线</td>
+          <td class="num"><strong>18</strong></td><td class="num">89</td>
+          <td class="num"><span class="badge badge-red">1</span></td><td class="num">0</td>
+          <td class="num"><strong>17 / 18</strong> (94.4%)</td>
+          <td><strong>1</strong>（<em>Nat Commun</em> 2026）</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>非种子合计（Ring 1–3）</strong></td><td>全圈层去重开放 Excel 审计</td>
+          <td class="num"><strong>90</strong></td>
+          <td class="num"><strong>355</strong></td>
+          <td class="num"><span class="badge badge-red">6</span></td><td class="num"><strong>0</strong></td>
+          <td class="num"><strong>84 / 90</strong> (93.3%)</td>
+          <td><strong>4 / 6 零警示！</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>一、种子论文 <code>10.1038/s41586-024-07620-9</code>（<em>Nature</em> 2024）全量残余附件审计</h2>
+    <p>对官网全部 20 份 ESM（2 份 PDF + 6 份补充表 + 12 份 Source Data <code>MOESM9–20</code>）逐表核验：<code>MOESM3/5/6</code> 为真实 LC-MS/MS 蛋白质组数据，<code>MOESM7</code> 临床随访与 KM 曲线一致，Source Data 中仅 <code>MOESM10</code> 与 <code>MOESM20</code> 干净；<strong>其余 10/12 份 Source Data 覆盖 25+ 子图存在 L1 级伪造</strong>。</p>
+    <h3>1.1 13 张独立 6 位小数表“键盘乱敲”小数位统计（合并 &chi;&sup2; = 1218.93, P = 10<sup>&minus;256.0</sup>）</h3>
+    <p>小数位 <code>0..9</code> 频数 <code>[524, 1159, 998, 452, 748, 1117, 754, 335, 406, 461]</code>，高频键 <code>{1,2,5}</code> 占 <strong>47.08%</strong>（理论 30%），数字 <code>7</code> 跌至 <strong>4.82%</strong>，并检出 <strong>5 组跨表精确 6 位小数碰撞</strong>（<code>100.021354</code>, <code>70.696521</code>, <code>90.801254</code>, <code>85.901245</code>, <code>100.012151</code>）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th>文件</th><th>工作表</th><th class="num">5–6 位格数</th><th class="num">总小数位</th>
+          <th class="num">&chi;&sup2; (df=9)</th><th class="num">P 值</th>
+          <th class="num">{1,2,5} 占比</th><th class="num">数字 7 占比 (次)</th><th>发现批次</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>MOESM9</code></td><td><code>Figure 1j</code></td><td class='num'>42</td><td class='num'>251</td><td class='num'><strong>52.39</strong></td><td class='num'><code>3.82e-08</code></td><td class='num'>24.3%</td><td class='num'>8.4% (21)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM11</code></td><td><code>Figure 3a</code></td><td class='num'>72</td><td class='num'>431</td><td class='num'><strong>49.30</strong></td><td class='num'><code>1.46e-07</code></td><td class='num'>38.5%</td><td class='num'>5.1% (22)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM13</code></td><td><code>Extended Data Fig. 1b</code></td><td class='num'>210</td><td class='num'>1252</td><td class='num'><strong>136.80</strong></td><td class='num'><code>4.71e-25</code></td><td class='num'>39.5%</td><td class='num'>10.1% (127)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM14</code></td><td><code>Extended Data Fig. 2e</code></td><td class='num'>167</td><td class='num'>997</td><td class='num'><strong>102.71</strong></td><td class='num'><code>4.45e-18</code></td><td class='num'>39.8%</td><td class='num'>7.6% (76)</td><td><span class='badge badge-amber'>Wave-2 + C16</span></td></tr><tr><td><code>MOESM14</code></td><td><code>Extended Data Fig. 2f</code></td><td class='num'>150</td><td class='num'>897</td><td class='num'><strong>199.62</strong></td><td class='num'><code>3.98e-38</code></td><td class='num'>44.4%</td><td class='num'>2.8% (25)</td><td><span class='badge badge-amber'>Wave-2 + C16</span></td></tr><tr><td><code>MOESM15</code></td><td><code>Extended Data Fig. 3a</code></td><td class='num'>84</td><td class='num'>503</td><td class='num'><strong>135.35</strong></td><td class='num'><code>9.39e-25</code></td><td class='num'>49.7%</td><td class='num'>2.2% (11)</td><td><span class='badge badge-amber'>Wave-2 + C16</span></td></tr><tr><td><code>MOESM15</code></td><td><code>Extended Data Fig. 3c</code></td><td class='num'>42</td><td class='num'>251</td><td class='num'><strong>45.85</strong></td><td class='num'><code>6.41e-07</code></td><td class='num'>43.0%</td><td class='num'>2.4% (6)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM16</code></td><td><code>Extended Data Fig. 4d</code></td><td class='num'>72</td><td class='num'>429</td><td class='num'><strong>213.26</strong></td><td class='num'><code>5.46e-41</code></td><td class='num'>59.7%</td><td class='num'>1.2% (5)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM17</code></td><td><code>Extended Data Fig. 6a</code></td><td class='num'>36</td><td class='num'>215</td><td class='num'><strong>136.12</strong></td><td class='num'><code>6.53e-25</code></td><td class='num'>61.4%</td><td class='num'>0.5% (1)</td><td><span class='badge badge-amber'>Wave-2 + C16</span></td></tr><tr><td><code>MOESM17</code></td><td><code>Extended Data Fig. 6e</code></td><td class='num'>42</td><td class='num'>250</td><td class='num'><strong>81.52</strong></td><td class='num'><code>8.06e-14</code></td><td class='num'>52.8%</td><td class='num'>3.6% (9)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM17</code></td><td><code>Extended Data Fig. 6i</code></td><td class='num'>72</td><td class='num'>431</td><td class='num'><strong>240.07</strong></td><td class='num'><code>1.24e-46</code></td><td class='num'>58.5%</td><td class='num'>0.5% (2)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM17</code></td><td><code>Extended Data Fig. 6l</code></td><td class='num'>72</td><td class='num'>427</td><td class='num'><strong>327.26</strong></td><td class='num'><code>4.25e-65</code></td><td class='num'>65.6%</td><td class='num'>0.9% (4)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr><td><code>MOESM19</code></td><td><code>Extended Data Fig. 9f</code></td><td class='num'>104</td><td class='num'>620</td><td class='num'><strong>275.68</strong></td><td class='num'><code>3.72e-54</code></td><td class='num'>56.0%</td><td class='num'>4.2% (26)</td><td><span class='badge badge-red'>NEW (C16)</span></td></tr><tr class='total-row'><td><strong>合并合计</strong></td><td><strong>13 张独立表</strong></td><td class='num'><strong>1,165</strong></td><td class='num'><strong>6,954</strong></td><td class='num'><strong>1218.93</strong></td><td class='num'><strong>10<sup>&minus;256.0</sup></strong></td><td class='num'><strong>47.08%</strong></td><td class='num'><strong>4.82% (335)</strong></td><td><span class='badge badge-red'>全篇系统性</span></td></tr>
+      </tbody>
+    </table>
+    <h3>1.2 其余六大类种子论文 L1 铁证</h3>
+    <ul class="clean-list">
+      <li><span class='badge badge-amber'>SEED-2 | CONFIRMED (Wave-2)</span> <code>MOESM12 :: Figure 4a</code>：All 48/48 non-100% cells of PDO #5 generated from PDO #4 via exact integer offsets preserving 12–13 decimal places, plus unmistakable manual insertion typo I10 (12.18078237752) -&gt; I22 (8.2818078237752).</li>
+<li><span class='badge badge-red'>SEED-3 | NEW (C16)</span> <code>MOESM11 :: Figure 3i &amp; MOESM18 :: Extended Data Fig. 8d (Laser microirradiation)</code>：Exact constant-offset replicate tracks across all timepoints (Fig 3i Untreated WT: C=B+0.20, D=B+0.50; Lactate 5mM/10mM: I=H+0.20, J=H+0.40; EDF 8d EGFP-RAD50/MRE11: C=B+0.20, D=B+0.35) plus 100% identical K388R groups.</li>
+<li><span class='badge badge-red'>SEED-4 | NEW (C16)</span> <code>MOESM9 :: Figure 1l, MOESM11 :: Figure 3b, MOESM19 :: Extended Data Fig. 9d (Comet assay, n=60 cells)</code>：Period-6 integer-shifted (+2.0/-2.0) 6-cell templates across all 12 columns of EDF 9d and Fig 1l/3b, plus 60/60 (100%) verbatim column copy Fig 3b!D6:D65 == EDF 9d!E6:E65 (Si-LDHA) and 55/60 match to EDF 9d!D6:D65 (Si-NC).</li>
+<li><span class='badge badge-red'>SEED-5 | NEW (C16)</span> <code>MOESM9/12/14/19 :: 7 animal xenograft experiments (Fig 1e, 1f, 1h, EDF 2a, Fig 4b, Fig 4c, EDF 9g)</code>：52 exact 6-mouse xenograft tumor-volume row-block duplicates across 7 independent animal experiments; exact 6-mouse tuple (220, 188, 122, 166, 128, 166) appears 18 times across 6 experiments; Fig 4b (Cisplatin) and Fig 4c (IR) share 10+ 6-mouse rows shifted by 1 week.</li>
+<li><span class='badge badge-red'>SEED-6 | NEW (C16)</span> <code>MOESM19 :: Extended Data Fig. 9h (Mouse body weights: Control vs Stiripentol)</code>：3 of 6 mice 100% identical across all longitudinal timepoints (9/9, 9/9, 11/11); Mouse 1 exact +0.04/+0.03 offset; Mouse 3 exact -0.02 offset.</li>
+<li><span class='badge badge-red'>SEED-7 | NEW (C16)</span> <code>MOESM14 :: Extended Data Fig. 2d (&#x27;Reletive intensity&#x27;)</code>：Single-digit-edited 4-decimal rows (PDX-1 IR R15 vs PDX-1 Cisplatin R20: 3.4612-&gt;2.4612, 2.6511-&gt;3.6513, 2.7161-&gt;2.0162) plus 4/6 exact 4-decimal copies (MGC803-P T4:Y4 vs PDX-2 H25:M25).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>二、全部 6 篇新确认未撤稿 L1 铁证档案（100% 原始 XML <code>&lt;f&gt;=0</code> 复核）</h2>
+    
+        <div class="hit-card hit-flagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C16-L1-01</span>
+              <span class="badge badge-blue">Ring 1</span>
+              <span class="badge badge-red">L1 铁证</span>
+              <span class='badge badge-amber'>Active Nature Editor&#x27;s Note（仍未撤稿）</span>
+            </div>
+            <div class="hit-date"><em>Nature</em> (2022-06-29)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41586-022-04888-7" target="_blank" rel="noopener">10.1038/s41586-022-04888-7</a> — GREM1 is required to maintain cellular heterogeneity in pancreatic cancer.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>35768509</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>种子重合：</strong>Huafu Li, Yulong He, Changhua Zhang (+ Axel Behrens)</div>
+            <div><strong>核心作者：</strong>一作 Linxiang Lan, Theodore Evan, Huafu Li；通讯/末作 Yulong He, Changhua Zhang, Anguraj Sadanandam, Axel Behrens</div>
+            <div><strong>附属机构：</strong>Digestive Medicine Centre, The Seventh Affiliated Hospital of Sun Yat-Sen University, Shenzhen, China (with ICR London)</div>
+            <div><strong>文件元数据：</strong><code>Source Data MOESM7 (.xlsx) &amp; MOESM15 (.xlsx), &lt;f&gt;=0 hardcoded floats</code></div>
+            <div><strong>缺陷归类：</strong>Zero-sum exact integer-offset fabrication preserving 7–8 decimal tails (identical signature to Nature 2024 PDO#4-&gt;#5) + cross-drug exact 14-decimal copies &amp; exact -0.40/+0.10 offsets</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证细节：</strong>(1) MOESM7::Extended Data Fig. 3b (&lt;f&gt;=0): Mouse 4 (E1:E3 = 60.8752673, 4.45466936, 34.6700633) = Mouse 3 (D1:D3 = 57.8752673, 1.45466936, 40.6700633) + (+3, +3, -6); Mouse 5 (F1:F3 = 45.8752673, 5.45466936, 48.6700633) = Mouse 3 + (-12, +4, +8) — preserving 7–8 decimal digits while forcing sum = 100.0%. (2) MOESM15::Extended Data Fig. 11b (&lt;f&gt;=0): 4 exact 14-decimal cell copies between opposite drugs 6h_BMP2 and 6h_LDN193189 (E8==K8=1.03231403120677, G8==M8=1.2163778932882801, E9==K9=2.2368708847330399, F9==L9=1.8831598831270999); 0h_vehicle (B4:D4) copied to 12h_LDN193189 (N6:P6) with exact -0.40000000 (1.23758657 -&gt; 0.83758657); C6=1.19304802 -&gt; D6=1.29304802 (+0.10000000).</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C16-L1-02</span>
+              <span class="badge badge-blue">Ring 1</span>
+              <span class="badge badge-red">L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature</em> (2025-09-24)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41586-025-09574-y" target="_blank" rel="noopener">10.1038/s41586-025-09574-y</a> — SPP1 is required for maintaining mesenchymal cell fate in pancreatic cancer.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>40993391</code> &middot; PMCID <code>PMC12675285</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>种子重合：</strong>Huafu Li, Hengxing Chen, Changhua Zhang (+ Axel Behrens)</div>
+            <div><strong>核心作者：</strong>一作 Huafu Li (#1 first author), Linxiang Lan, Hengxing Chen；通讯/末作 Anguraj Sadanandam, Shao-Zhen Lin, Changhua Zhang, Axel Behrens</div>
+            <div><strong>附属机构：</strong>The Seventh Affiliated Hospital, Sun Yat-sen University, Shenzhen, China (with ICR London)</div>
+            <div><strong>文件元数据：</strong><code>MOESM9/12/19 (.xlsx): lastModBy=&#x27;李华福&#x27; (Huafu Li), &lt;f&gt;=0 hardcoded floats</code></div>
+            <div><strong>缺陷归类：</strong>42/42-cell bit-for-bit cross-experiment block duplication across distinct mouse genetic models (KPR172H/+C vs KPF) + 7-significant-digit identical normalized expression of distinct mesenchymal genes Fn1 and S100a4</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证细节：</strong>(1) MOESM12::Extended data fig.2 b (C5:I11: KPR172H/+C; Plv-con vs Plv-Spp1) == MOESM19::Extended data fig.11 b (C6:I12: KPF; Plv-GFP&amp;pINDUCER-con vs Plv-Spp1-GFP&amp;pINDUCER-Grem1; Vehicle): ALL 42/42 numeric cells (7 genes × 6 replicates to 9–10 decimal places) are 100.0% bit-for-bit identical across two different mouse genetic models and distinct viral constructs (captions confirmed in EuropePMC PMC12675285; both files lastModBy=&#x27;李华福&#x27;, &lt;f&gt;=0). (2) MOESM9::Figure 2b (&lt;f&gt;=0): Highly expressed mesenchymal genes Fn1 (C8:E8 = 0.951432868, 1.050973828, 0.997593304) and S100a4 (C9:E9 = 0.951432926, 1.050973758, 0.997593316) in Itgb3 WT/WT agree to 7 significant digits (max_rel_dev = 6.87e-8; cannot be Ct=40 ceiling because Itgb3 Δ/Δ drops both 7×–16×), while in Itgb3 Δ/Δ (G:I), S100a4/Fn1 = 0.39647355 (max_rel_dev=1.01e-7) and Vim/Fn1 = 0.00045022 (max_rel_dev=2.15e-6).</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C16-L1-03</span>
+              <span class="badge badge-blue">Ring 1</span>
+              <span class="badge badge-red">L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Advanced Science</em> (2024-10-11)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1002/advs.202404994" target="_blank" rel="noopener">10.1002/advs.202404994</a> — Gastric Cancer Actively Remodels Mechanical Microenvironment to Promote Chemotherapy Resistance via MSCs-Mediated Mitochondrial Transfer.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>39392399</code> &middot; PMCID <code>PMC11653701</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>种子重合：</strong>Yulong He</div>
+            <div><strong>核心作者：</strong>一作 Xin He, Li Zhong, Nan Wang；通讯/末作 Yuehan Yin, Yulong He, Andy Peng Xiang, Jiancheng Wang</div>
+            <div><strong>附属机构：</strong>Scientific Research Center &amp; Digestive Diseases Center, The Seventh Affiliated Hospital of Sun Yat-sen University, Shenzhen, China</div>
+            <div><strong>文件元数据：</strong><code>ADVS-11-2404994-s002.xlsx: creator=&#x27;鑫 何&#x27; (Xin He), lastModBy=&#x27;楠&#x27; (Nan Wang), &lt;f&gt;=0</code></div>
+            <div><strong>缺陷归类：</strong>Systematic hand-mutation of 13-decimal raw qPCR Ct templates (locked digit columns, sequential tail counters 922..962, keyboard digit-insertion shift) + verbatim 4-value copy</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证细节：</strong>ADVS-11-2404994-s002.xlsx :: Figure 5 (&lt;f&gt;=0): (1) GAPDH Panel E (D54:D58): 20.4289234527942, 20.1385264922922, 20.4284224324932, 20.2485214624952, 21.0182254425962 — locked digit columns (...8_2_4_2_9_2) with sequential hand-typed counter 922, 932, 942, 952, 962! (2) GAPDH Panel G (D89:D92): tails ...22942, ...23952, ...22972, ...26982 (same locked template + sequential counter). (3) Fn1 Panel E keyboard insertion shift: 31.699223317836 -&gt; 31.694225317826 -&gt; 31.5493223317836 (9-digit substring &#x27;223317836&#x27; shifted right by 1 decimal place after manual edit). (4) Similar locked-column hand edits in cola3 (D61:D66) + S2 verbatim 4-value copy F8:F11 == F12:F15 = [1.837, 1.333, 1.646, 1.148].</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C16-L1-04</span>
+              <span class="badge badge-blue">Ring 3</span>
+              <span class="badge badge-red">L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Communications</em> (2025-10-21)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41467-025-64066-x" target="_blank" rel="noopener">10.1038/s41467-025-64066-x</a> — Chromatin looping-based CRISPR screen identifies TLK2 as chromatin loop formation regulator in cancer stemness plasticity.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>41120304</code> &middot; PMCID <code>PMC12540834</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>种子重合：</strong>NONE (Independent SYSU 7th / SYSUCC Lab)</div>
+            <div><strong>核心作者：</strong>一作 Zifeng Wang, Fang Liu, Nana Chen；通讯/末作 Bo Wang, Zhou Songyang, Bin He, Quentin Liu</div>
+            <div><strong>附属机构：</strong>Psychobehavioral Cancer Research Center, The Seventh Affiliated Hospital, Sun Yat-sen University &amp; State Key Laboratory of Oncology in South China, SYSUCC, Guangzhou, China</div>
+            <div><strong>文件元数据：</strong><code>41467_2025_64066_MOESM6_ESM.xlsx, &lt;f&gt;=0 hardcoded floats</code></div>
+            <div><strong>缺陷归类：</strong>4 distinct cancer cell lines generated by exact linear multipliers (r &gt; 0.999998) with propagating internal tie + cross-line baseline copies + 14-cell verbatim PLA foci duplication</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证细节：</strong>(1) MOESM6::Figure S6 (Figure S6A, &lt;f&gt;=0): 4 distinct cancer cell lines (MCF7, T47D, HCC1806, U2OS) Day-3 9-well proliferation OD rows are exact linear multiples of each other: r(MCF7, T47D) = 0.9999981 (~1.135×), r(T47D, HCC1806) = 0.99999955 (1.110×), r(HCC1806, U2OS) = 0.99999857 (1.120×); internal tie F==K propagates across all 4 lines; T47D siNC == HCC1806 shCtrl ([0.214075, 0.211675, 0.215975]) and HCC1806 siNC == U2OS shCtrl ([0.2397375, 0.2370375, 0.2419375]). (2) MOESM6::Figure 3 (Figure 3F, &lt;f&gt;=0): 14 consecutive PLA foci counts duplicated verbatim (D16:D29 == D43:D56 = [8,9,9,7,8,9,11,12,14,12,13,9,8,5]).</div>
+        </div>
+        
+        <div class="hit-card hit-flagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C16-L1-05</span>
+              <span class="badge badge-blue">Ring 3</span>
+              <span class="badge badge-red">L1 铁证</span>
+              <span class='badge badge-amber'>Active Nature Cancer Editor&#x27;s Note（仍未撤稿）</span>
+            </div>
+            <div class="hit-date"><em>Nature Cancer</em> (2025-03-19)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s43018-025-00937-y" target="_blank" rel="noopener">10.1038/s43018-025-00937-y</a> — Palmitoylation of GPX4 via the targetable ZDHHC8 determines ferroptosis sensitivity and antitumor immunity.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>40108413</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>种子重合：</strong>NONE (Independent SYSU School of Life Sciences / 7th Affil co-authored Lab)</div>
+            <div><strong>核心作者：</strong>一作 Liang Zhou, Guangyu Lian, Tao Zhou；通讯/末作 Xiaoqian Zhou, Desheng Lu, Feng Zhi, Jun Cui</div>
+            <div><strong>附属机构：</strong>School of Life Sciences &amp; Innovation Center of Sixth Affiliated Hospital, SYSU; co-authored with Scientific Research Center, The Seventh Affiliated Hospital of Sun Yat-sen University, Shenzhen, China</div>
+            <div><strong>文件元数据：</strong><code>43018_2025_937_MOESM4_ESM.xlsx, &lt;f&gt;=0 hardcoded floats</code></div>
+            <div><strong>缺陷归类：</strong>8/8 (100%) verbatim cell viability replicate duplication across distinct drugs (IKE+Fer1 vs RSL3+Fer1) and distinct genetic perturbations (GPX4-WT/C75S vs Mock/ZDHHC8-KO1)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证细节：</strong>MOESM4::Fig. 2 (Fig. 2i row 47: IKE+Fer1, GPX4-WT &amp; GPX4-C75S) vs MOESM4::Fig. 4 (Fig. 4c row 18: RSL3+Fer1, Mock &amp; ZDHHC8-KO1) (&lt;f&gt;=0): ALL 8/8 cell viability replicates are 100.0% identical across both arms — [106.53, 103.16, 102.74, 116.21] and [102.36, 123.5, 105.7, 102.36].</div>
+        </div>
+        
+        <div class="hit-card hit-unflagged">
+          <div class="hit-header">
+            <div>
+              <span class="badge badge-dark">C16-L1-06</span>
+              <span class="badge badge-blue">Ring 3</span>
+              <span class="badge badge-red">L1 铁证</span>
+              <span class='badge badge-red'>零 Editor's Note（完全未被标记！）</span>
+            </div>
+            <div class="hit-date"><em>Nature Communications</em> (2026-09-24)</div>
+          </div>
+          <h3><a href="https://doi.org/10.1038/s41467-026-77923-0" target="_blank" rel="noopener">10.1038/s41467-026-77923-0</a> — Chronic stress activates a hypothalamic vagal circuit to promote hepatocellular carcinoma progression in male mice.</h3>
+          <div class="meta-grid">
+            <div><strong>标识：</strong>PMID <code>42918811</code> &middot; PMCID <code>PMC13691123</code> &middot; 原始 XML <code>&lt;f&gt;=0</code></div>
+            <div><strong>种子重合：</strong>NONE (Independent SYSU Memorial / SYSUCC Anesthesiology Lab)</div>
+            <div><strong>核心作者：</strong>一作 Kun Zhang, Jianxing Zhang, Dongmei Chi；通讯/末作 Weian Zeng, Handong Ouyang, Chaopeng Ou, Xiaohui Bai</div>
+            <div><strong>附属机构：</strong>Dept. of Anesthesiology, Sun Yat-sen Memorial Hospital, Sun Yat-sen University &amp; Dept. of Anesthesiology, SYSUCC, Guangzhou, China</div>
+            <div><strong>文件元数据：</strong><code>41467_2026_77923_MOESM9_ESM.xlsx (caption verified in MOESM1_ESM.pdf p.6), &lt;f&gt;=0 hardcoded floats</code></div>
+            <div><strong>缺陷归类：</strong>30/30 values of Rheobase (pA) fabricated as exact 0.500 × Firing Frequency at 60 pA (biologically inverted!) + Excel auto-drag error (61..67 instead of 0..60 pA)</div>
+          </div>
+          <div class="evidence-box"><strong>逐格硬证细节：</strong>MOESM9::sFig 4 (&lt;f&gt;=0; Supplementary Fig. 4d &amp; 4e captions confirmed via pymupdf on MOESM1_ESM.pdf p.6): ALL 30/30 mouse values (10 mice × 3 groups) of Rheobase (S Figure 4e, D27:M29) equal exact 0.500 × Firing frequency at 60 pA (S Figure 4d, D9:M9, D16:M16, D23:M23), with every single ratio between 0.49991 and 0.50078! Biologically impossible &amp; inverted: CXCL1-excited neurons firing at 2.5× higher frequency MUST have LOWER rheobase (threshold current), yet multiplying firing rate by 0.5 produced a 2.5× HIGHER rheobase! In addition, C17:C23 contains an Excel auto-drag bug (61, 62, 63, 64, 65, 66, 67 instead of 0, 10, 20, 30, 40, 50, 60 pA).</div>
+        </div>
+        
+  </section>
+
+  <section>
+    <h2>三、Ring 1–3 机构撤稿勘误背景与 Retraction Watch 遥测</h2>
+    <div class="callout">
+      <strong>Ring 1（6 位种子作者 426 篇消歧论文）：</strong>已撤稿 <strong>3 篇</strong>，挂 <code>ErratumIn</code> 原文 <strong>14 篇</strong>；另在 Ring 2 中检出共同通讯作者 <strong>Axel Behrens</strong> 一篇独立 <em>Nature</em> 2023 论文（<code>10.1038/s41586-023-05771-9</code>）已于 <strong>2026-01-14</strong> 因机构调查确认数据操纵被撤稿。
+    </div>
+    <ul class="clean-list">
+      <li><code>10.2147/cmar.s159790</code> (PMID <code>29795988</code>, 2018, <em>Cancer management and research</em>) — 涉及种子作者：Yulong He（RW 收录：是）</li>
+<li><code>10.1159/000491617</code> (PMID <code>29991048</code>, 2018, <em>Cellular physiology and biochemistry : international journal of experimental cellular physiology, biochemistry, and pharmacology</em>) — 涉及种子作者：Changhua Zhang, Yulong He（RW 收录：否）</li>
+<li><code>10.1186/s13046-021-02052-z</code> (PMID <code>34412665</code>, 2021, <em>Journal of experimental &amp; clinical cancer research : CR</em>) — 涉及种子作者：Changhua Zhang, Yulong He, Huafu Li（RW 收录：是）</li>
+    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>医院机构</th><th class="num">2019–2026 PubMed 发文</th><th class="num">PubMed 撤稿</th>
+          <th class="num">PubMed 勘误</th><th>Retraction Watch 全量</th><th class="num">Ring 3 Excel 审计</th><th class="num">新 L1 / CLEAN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>中山大学附属第七医院</strong></td>
+          <td class="num">3,998</td>
+          <td class="num">14</td>
+          <td class="num">60</td>
+          <td><strong>13 条</strong>（13 Retraction）</td>
+          <td class="num">19 篇（99 文件）</td>
+          <td class="num"><strong>2 L1</strong> / 17 CLEAN</td>
+        </tr>
+        <tr>
+          <td><strong>中山大学孙逸仙纪念医院</strong></td>
+          <td class="num">8,244</td>
+          <td class="num">25</td>
+          <td class="num">147</td>
+          <td><strong>38 条</strong>（32 Retraction, 4 EoC, 2 Correction）</td>
+          <td class="num">18 篇（89 文件）</td>
+          <td class="num"><strong>1 L1</strong> / 17 CLEAN</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、零误报门禁（Zero-FP Gate）排除记录（全部计入 CLEAN 分母）</h2>
+    <p>以下 12 篇自动化告警论文经原始 XML、数学逆推（如 2<sup>&minus;&Delta;&Delta;Ct</sup> 0.01 网格量子化、生日悖论、<code>SE = &Delta;CI / 3.92</code>、均值离散化等）与实验设计人工核验，确认为良性现象并诚实归入 CLEAN 分母：</p>
+    <table>
+      <thead><tr><th>圈层</th><th>DOI</th><th>期刊</th><th>人工复核排除原因</th></tr></thead>
+      <tbody><tr><td>Ring 1</td><td><code>10.1038/s41556-019-0299-0</code></td><td>Nat Cell Biol (2019)</td><td>246/246 floats lie on exact 0.01-grid log2(v) -&gt; benign 2-decimal Ct 2^(-ddCt) quantization.</td></tr>
+<tr><td>Ring 1</td><td><code>10.1038/s41467-025-55851-9</code></td><td>Nat Commun (2025)</td><td>Shared siNC/NC GAPDH reference baseline across panels &amp; survival months = days/30.</td></tr>
+<tr><td>Ring 1</td><td><code>10.1007/s00464-025-12181-7</code></td><td>Surg Endosc (2025)</td><td>Reformatted summary table of the same clinical meta-analysis dataset across sheets.</td></tr>
+<tr><td>Ring 1</td><td><code>10.3389/fphar.2021.792293</code></td><td>Front Pharmacol (2021)</td><td>Standard LOCF (last observation carried forward) clinical endpoint handling.</td></tr>
+<tr><td>Ring 3 (7th)</td><td><code>10.1038/s41467-025-60746-w</code></td><td>Nat Commun (2025)</td><td>Birthday paradox across 7,394 6-decimal floats in sFig.5 predicts 273.3 random collisions (observed 236 &lt; expected).</td></tr>
+<tr><td>Ring 3 (7th)</td><td><code>10.1038/s41467-026-78947-2</code></td><td>Nat Commun (2026)</td><td>Symmetric 95% confidence interval bounds (±0.003) around point estimates.</td></tr>
+<tr><td>Ring 3 (7th)</td><td><code>10.1038/s41467-026-70709-4</code></td><td>Nat Commun (2026)</td><td>Standard statistical identity SE = (CI_high - CI_low) / 3.92.</td></tr>
+<tr><td>Ring 3 (7th)</td><td><code>10.1038/s41467-026-70132-9</code></td><td>Nat Commun (2026)</td><td>Benign rational denominators (/180, /81) from fixed cell/field count ratios.</td></tr>
+<tr><td>Ring 3 (7th)</td><td><code>10.1038/s42003-026-10827-3</code></td><td>Commun Biol (2026)</td><td>Sholl analysis averages over n=5 neurons (/5 rational discretization).</td></tr>
+<tr><td>Ring 3 (Mem)</td><td><code>10.1038/s41589-025-01888-2</code></td><td>Nat Chem Biol (2025)</td><td>Mean of 3 integer replicates (/3 rational discretization).</td></tr>
+<tr><td>Ring 3 (Mem)</td><td><code>10.1038/s41467-026-76459-7</code></td><td>Nat Commun (2026)</td><td>Same 20-patient clinical cohort vectors reused in paired correlation scatterplots.</td></tr>
+<tr><td>Ring 3 (Mem)</td><td><code>10.1038/s41556-019-0407-1</code></td><td>Nat Cell Biol (2019)</td><td>Complementary E-cadherin / Vimentin co-staining percentage pairs summing to 100%.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、付费墙待补审计队列（<code>need_institutional_pdf.csv</code>）</h2>
+    <p>Ring 1 共登记 <strong>118 篇</strong>无开放 PMCID 且非开放 ESM 论文（<strong>HIGH 优先级 21 篇</strong>、<strong>MEDIUM 32 篇</strong>、<strong>STANDARD 65 篇</strong>），等待机构权限批量补检。</p>
+  </section>
+
+  <footer>
+    Cluster-Expansion Specialist Team C16 &middot; 严格遵循只读共享资源隔离与零误报人工复核规范 &middot; 所有交付件均小于 2 MB
+  </footer>
+</div>
+</body>
+</html>

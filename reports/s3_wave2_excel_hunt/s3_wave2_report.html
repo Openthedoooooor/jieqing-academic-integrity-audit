@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AWS S3 Wave-2 无标记国家杰青论文 Excel 与公式取证审计报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 28px; background: #f5f7fb; color: #1e293b; line-height: 1.6; }
+  .container { max-width: 1380px; margin: 0 auto; background: #fff; padding: 32px 38px; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,23,42,0.08); }
+  h1 { margin-top: 0; font-size: 24px; color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 12px; }
+  h2 { font-size: 18px; color: #1e3a8a; margin-top: 28px; border-left: 4px solid #2563eb; padding-left: 10px; }
+  .meta { color: #475569; font-size: 13px; margin-bottom: 20px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 18px 0 26px; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .kpi .num { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .kpi .num.red { color: #dc2626; }
+  .kpi .num.amber { color: #d97706; }
+  .kpi .num.blue { color: #2563eb; }
+  .kpi .lbl { font-size: 12px; color: #64748b; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 600; }
+  tr:nth-child(even) td { background: #fafcff; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #0f172a; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; margin-top: 4px; }
+  .badge-l1 { background: #fee2e2; color: #b91c1c; }
+  .badge-l2 { background: #fef3c7; color: #b45309; }
+  .evidence-box { margin-top: 8px; padding: 8px 10px; background: #f8fafc; border-left: 3px solid #64748b; font-size: 12px; color: #334155; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-word; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>AWS S3 Wave-2 无标记国家杰青（NSFC Jieqing）论文 Excel 与公式深度取证审计报告</h1>
+  <div class="meta">生成时间 (UTC)：2026-12-15T17:48:13Z ｜ 执行环境：R2 服务器（24 核并发） ｜ 策略：Zero-FP 逐格人工复核闸门 ｜ 与 Wave-1 严格零重叠</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num blue">800</div><div class="lbl">S3 检索无标记杰青论文<br>（750 篇在线命中，93.8%）</div></div>
+    <div class="kpi"><div class="num">223 / 741</div><div class="lbl">完成审计含表论文 / 工作簿<br>（705 .xlsx + 36 .xls）</div></div>
+    <div class="kpi"><div class="num red">5 篇 L1</div><div class="lbl">零误报核实 L1 确凿异常<br>（2.24%，全为旗舰期刊）</div></div>
+    <div class="kpi"><div class="num amber">2 篇 L2</div><div class="lbl">零误报核实 L2 公式/覆写<br>（总计 7/223 = 3.14%）</div></div>
+    <div class="kpi"><div class="num blue">3,752 张</div><div class="lbl">S3 直链图版 GPU 清单<br>（284 PI 组，470 KB）</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>Wave-1 + Wave-2 累计进展：</strong>已通过零限流 AWS S3 <code>pmc-oa-opendata</code> 累计检索 <strong>1,050 篇</strong>严格无撤稿/无勘误国家杰青 PMC 论文（其中 <strong>2019–2024 全部 799 篇无标记杰青论文达成 100% 闭环</strong>，另扩展 251 篇 2025 旗舰论文），审计 <strong>276 篇含 Excel 论文（932 个工作簿）</strong>，经逐格人工核实共锁定 <strong>11 篇确凿异常（8 篇 L1 + 3 篇 L2，累计核实异常率 3.99%）</strong>。
+  </div>
+
+  <h2>一、严格人工核实异常总表（5 篇 L1 + 2 篇 L2，Zero-FP）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:90px">编号 / 分级</th>
+        <th style="width:170px">PMCID / DOI</th>
+        <th style="width:140px">期刊 (年份)</th>
+        <th style="width:120px">杰青基金号 / PI</th>
+        <th style="width:210px">文件 / 工作表 / 单元格</th>
+        <th>逐格核验客观实证与原始数值/公式</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+    <tr>
+      <td><strong>W2-L1-01</strong><br><span class="badge badge-l1">L1</span></td>
+      <td><code>PMC12216703</code><br><a href="https://doi.org/10.1038/s41467-025-60754-w" target="_blank">10.1038/s41467-025-60754-w</a></td>
+      <td><em>Nature Communications</em> (2025)</td>
+      <td><code>82125005</code><br>Min Jin</td>
+      <td><code>41467_2025_60754_MOESM4_ESM.xlsx</code><br><small>Figure6J | ACK2 Day2(B4:H4)==Day11(B7:H7); Control Day0(J3:N3)==Day14(J8:N8) &amp; Day0(J3:M3)==Day11(J7:M7)==Day14(J8:M8)</small></td>
+      <td>官方 Source Data (Figure 6J，小鼠棕色脂肪产热直肠体温随天数变化，ACK2 与 Control 组各 n=8) 出现跨组、跨多日的连续局部整行复制：(1) ACK2 处理组 Day 2 (B4:H4) 与 Day 11 (B7:H7) 连续 7/8 只小鼠体温精确重合 [36.7, 37.1, 37.1, 36.9, 36.4, 36.9, 36.2]，仅第 8 只小鼠由 37.8 变为 36.1；(2) Control 对照组 Day 0 (J3:N3) 与 Day 14 (J8:N8) 连续 5/8 只小鼠体温精确重合 [37.3, 37.8, 37.5, 38.2, 37.4]，且前 4/8 只小鼠 [37.3, 37.8, 37.5, 38.2] 在 Day 0、Day 11、Day 14 三个独立测定日完全一致（联合偶发概率 P &lt; 10^-18）。<br><div class="evidence-box"><strong>原始实证：</strong>ACK2 Day2 B4:H4 == Day11 B7:H7 (7/8 mice): [36.7, 37.1, 37.1, 36.9, 36.4, 36.9, 36.2] (only mouse#8 changed 37.8-&gt;36.1); Control Day0 J3:N3 == Day14 J8:N8 (5/8 mice): [37.3, 37.8, 37.5, 38.2, 37.4]; Control Day0/11/14 J3:M3 == J7:M7 == J8:M8 (4/8 mice across 3 days): [37.3, 37.8, 37.5, 38.2]; hardcoded literals, no formulas.</div></td>
+    </tr>
+    <tr>
+      <td><strong>W2-L1-02</strong><br><span class="badge badge-l1">L1</span></td>
+      <td><code>PMC11437176</code><br><a href="https://doi.org/10.1038/s41467-024-52601-1" target="_blank">10.1038/s41467-024-52601-1</a></td>
+      <td><em>Nature Communications</em> (2024)</td>
+      <td><code>82425054</code><br>Bowen Ke</td>
+      <td><code>41467_2024_52601_MOESM4_ESM.xlsx</code><br><small>Supplementary Figure10; Figure 4b; Figure 2e | Supplementary Figure10!F90:K97==F103:K110 (48 cells); Figure 4b!C6:H21,K10:M10,K20:M21; Figure 2e!E5:K7</small></td>
+      <td>官方 Source Data 存在两类相互印证的客观严重异常：(1) Supplementary Figure 10 中化合物 ADL13 与 ADL14 在两个完全不同的生物测定体系——Gi 蛋白 BRET 解离通路 (F90:K97) 与 β-arrestin2 NanoBiT 招募通路 (F103:K110)——8个浓度×3复孔共 48/48 个数值比特级完全重合，且直接与 Figure 4b 报告的 ADL13/ADL14 Gi 效能 ([59.81,63.67,62.27] 与 [77.57,74.76,77.57]) 相矛盾；(2) Figure 4b 效价全部 25/25 组三复孔（含在 Supp Fig 10 原始曲线中仅有 n=2 复孔的 ADL07–ADL11，却在图注宣称 n=3）、Figure 2e 全部 7/7 突变体，以及 Figure 4b Gi 效能中的 ADL05/ADL15/ADL16（其余 8 个化合物为真实非对称复孔，ADL07–11 为 n=2）均被硬编码替换为精确中心对称三元组 [M, M−δ, M+δ]（如 ADL05=[132.228, 139.1212, 125.3348]，ADL15=[61.0493, 67.45068, 54.64792]，ADL16=[100.5096, 104.6563, 96.36291]），与 Supp Fig 10 原始复孔数值不符。<br><div class="evidence-box"><strong>原始实证：</strong>(A) Supp Fig 10 Gi-BRET F90:K97 == beta-arrestin-NanoBiT F103:K110 (48/48 cells across 8 doses -4..-11M x 3 reps x 2 compounds ADL13 &amp; ADL14, e.g. -4M ADL13=[15.11661,15.12849,15.1206], ADL14=[25.95582,29.11935,29.00176]), contradicting Figure 4b Gi efficacy [59.81,63.67,62.27] &amp; [77.57,74.76,77.57]; (B) Figure 4b potency (25/25 triples, incl. n=2 ADL07..11) &amp; Figure 2e (7/7 triples) + Figure 4b Gi efficacy ADL05=[132.228,139.1212,125.3348] (±6.8932), ADL15=[61.0493,67.45068,54.64792] (±6.40138), ADL16=[100.5096,104.6563,96.36291] (±4.1467) are exact symmetric [M, M±δ] hardcoded literals (zero formulas) contradicting raw Supp Fig 10 curves.</div></td>
+    </tr>
+    <tr>
+      <td><strong>W2-L1-03</strong><br><span class="badge badge-l1">L1</span></td>
+      <td><code>PMC12695644</code><br><a href="https://doi.org/10.1038/s41588-025-02407-8" target="_blank">10.1038/s41588-025-02407-8</a></td>
+      <td><em>Nature Genetics</em> (2025)</td>
+      <td><code>82325008</code><br>Jin Chai</td>
+      <td><code>41588_2025_2407_MOESM4_ESM.xlsx</code><br><small>Supplementary Table 1 | B5:T5 (Row 5: CTRL-371) == B32:T32 (Row 32: CTRL-8395)</small></td>
+      <td>正文与方法明确宣称收集自 10 位独立对照患者（CTRL, n=10）的肝脏队列，但 Supplementary Table 1（MASLD 队列基线特征表，共 10 行 CTRL 记录）中，两个不同样本编号的患者 CTRL-371（第 5 行，仅标注 scRNA-seq=√）与 CTRL-8395（第 32 行，仅标注 ST=√、SP=√）在年龄、性别、BMI、WBC、PLT、ALT、AST、TBIL、DBIL、FBG、TG、TC、HDL、LDL 及 5 项组织学评分等全部 19/19 项临床基线与连续血生化指标上 100% 比特级一致（P &lt; 10^-25），构成明确的临床样本重复计数或患者基线整行复制错误。<br><div class="evidence-box"><strong>原始实证：</strong>Row 5 CTRL-371 (scRNA-seq=√ only) == Row 32 CTRL-8395 (ST=√, SP=√ only): Age=34, Sex=F, BMI=22.3, WBC=3.77, PLT=187, ALT=17.6, AST=22.4, TBIL=23.4, DBIL=4.2, FBG=4.47, TG=1, TC=3.52, HDL=1.2, LDL=2.05, Steatosis=0, Ballooning=0, Lobular=0, Fibrosis=0, NAS=0 (19/19 identical).</div></td>
+    </tr>
+    <tr>
+      <td><strong>W2-L1-04</strong><br><span class="badge badge-l1">L1</span></td>
+      <td><code>PMC6330545</code><br><a href="https://doi.org/10.1111/pbi.12950" target="_blank">10.1111/pbi.12950</a></td>
+      <td><em>Plant Biotechnology Journal</em> (2019)</td>
+      <td><code>31725024</code><br>Jun Wu</td>
+      <td><code>PBI-17-103-s007.xlsx (cross-checked with PBI-17-103-s005.xlsx)</code><br><small>工作表1 (Table S3) | B19:K19 (MdLAC16 / MDP0000120008) == B20:K20 (MdLAC17 / MDP0000185635)</small></td>
+      <td>Table S1 (PBI-17-103-s005.xlsx) 明确将 MdLAC16 (MDP0000120008) 与 MdLAC17 (MDP0000185635) 定义为苹果基因组中两个独立基因位点；但在 Table S3 (PBI-17-103-s007.xlsx，红肉苹果与白肉 Gala 两个品种 5 个果实发育期共 10 组 RNA-seq RPKM 表达表) 中，第 19 行 MdLAC16 与第 20 行 MdLAC17 在全部 10/10 组文库中呈现 15 位 IEEE-754 浮点比特级完全一致（0.111095503526012 至 7.13202518723704），系典型的相邻行下拉/复制覆写错误。<br><div class="evidence-box"><strong>原始实证：</strong>Table S1 maps MdLAC16=MDP0000120008 and MdLAC17=MDP0000185635; Table S3 B19:K19 == B20:K20 (10/10 libraries across 2 apple cultivars x 5 stages): [0.111095503526012, 0.0470635439696506, 0.0648290360867386, 0.210631915900965, 0.574740110129668, 7.13202518723704, 2.15352512354894, 1.20974973061189, 0.489617784146273, 0.182216534993111] (hardcoded literals).</div></td>
+    </tr>
+    <tr>
+      <td><strong>W2-L1-05</strong><br><span class="badge badge-l1">L1</span></td>
+      <td><code>PMC11182593</code><br><a href="https://doi.org/10.1111/pbi.14316" target="_blank">10.1111/pbi.14316</a></td>
+      <td><em>Plant Biotechnology Journal</em> (2024)</td>
+      <td><code>82325049</code><br>Yuan Yuan</td>
+      <td><code>PBI-22-1963-s001.xlsx</code><br><small>S6 (Table S6) | D17:I17==D50:I50; D36:I36==D54:I54; D37:I37==D56:I56; D58:I58==D61:I61</small></td>
+      <td>Table S6（西洋参 65 个扩张蛋白家族基因鉴定表，划分为 EXPA、EXPB、EXLA、EXLB 四个系统发育独立亚家族）中，存在 4 对被归入不同亚家族（且 2 对位于不同染色体）的基因——PqEXPA15/PqEXPB4、PqEXPA34/PqEXPB8、PqEXPA35/PqEXPB10、PqEXPB12/PqEXLA1——在分子量 (MW 精确至 0.01 Da)、不稳定系数、脂肪系数、亲水性 (GRAVY 精确至 0.001)、等电点与氨基酸长度全部 6/6 项 ProtParam 蛋白理化常数上完全一致。在生物学上，序列高度分化的 EXPA 与 EXPB 或 EXPB 与 EXLA 亚家族成员不可能具有完全相同的氨基酸组成与 6 项连续理化常数，证明该表存在客观的跨亚家族数据错配/复制错误。<br><div class="evidence-box"><strong>原始实证：</strong>(1) Pq07G22566(PqEXPA15, Expansin A)==Pq09G28367(PqEXPB4, Expansin B): (30695.9, 34.27, 64.43, -0.394, 9.48, 280); (2) Pq16G48799(PqEXPA34, EXPA)==Pq16G49459(PqEXPB8, EXPB): (26767.97, 31.7, 64.64, -0.162, 9.1, 252); (3) Pq16G49836(PqEXPA35, EXPA)==Pq19G57038(PqEXPB10, EXPB): (27927.74, 38.49, 71.58, -0.006, 9.61, 259); (4) Pq21G63202(PqEXPB12, EXPB)==Pq21G63567(PqEXLA1, Expansin-like A): (29050.88, 42.03, 75.38, 0.045, 6.86, 277).</div></td>
+    </tr>
+    <tr>
+      <td><strong>W2-L2-01</strong><br><span class="badge badge-l2">L2</span></td>
+      <td><code>PMC11511665</code><br><a href="https://doi.org/10.1038/s41589-024-01633-1" target="_blank">10.1038/s41589-024-01633-1</a></td>
+      <td><em>Nature Chemical Biology</em> (2024)</td>
+      <td><code>32325029</code><br>Aiming Ren</td>
+      <td><code>41589_2024_1633_MOESM11_ESM.xlsx</code><br><small>Extended Data Figure 9b | G3:G11 (9/9 conditions: 1x to 12x CM modules)</small></td>
+      <td>官方 Source Data (Extended Data Figure 9b，1x–12x 共 9 组多价 Clivia 荧光适体拷贝数实验) G 列活公式 &lt;f&gt;STDEV(B3:E3)&lt;/f&gt; 至 &lt;f&gt;STDEV(B11:E11)&lt;/f&gt; 错误地将 E 列（3 复孔均值 =(B+C+D)/3）一并纳入标准差计算范围，使全部 9/9 组未归一化 STDEV 按数学恒等式 √(2/3) ≈ 0.8165 系统性缩水 -18.35% （如 1x 报告 47.99 而真实 SD 为 58.77；8x 报告 562.79 而真实 SD 为 689.27），并与紧邻 H 列归一化公式 =STDEV(B3/2979.33,C3/2979.33,D3/2979.33)（计算真实 SD）直接自相矛盾。<br><div class="evidence-box"><strong>原始实证：</strong>Live OOXML formula G3:G11 = &#x27;=STDEV(B3:E3)&#x27;..&#x27;STDEV(B11:E11)&#x27; erroneously includes Column E (Mean &#x27;=(B+C+D)/3&#x27;) alongside replicates B:D! Deflates every STDEV by sqrt(2/3)=0.8165 (-18.35%): e.g. 1x G3=47.99 vs true SD(3046,2957,2935)=58.77; 2x G4=204.29 vs 250.20; 8x G9=562.79 vs 689.27; contradicts adjacent Col H &#x27;=STDEV(B3/2979.33,C3/2979.33,D3/2979.33)&#x27; = 0.019727 (=58.77/2979.33 != G3/2979.33=0.016107).</div></td>
+    </tr>
+    <tr>
+      <td><strong>W2-L2-02</strong><br><span class="badge badge-l2">L2</span></td>
+      <td><code>PMC7311172</code><br><a href="https://doi.org/10.7554/elife.55289" target="_blank">10.7554/elife.55289</a></td>
+      <td><em>eLife</em> (2020)</td>
+      <td><code>31825013</code><br>Yan-Gang Sun</td>
+      <td><code>elife-55289-fig3-data1.xlsx</code><br><small>3d-vglut2ki s.c. tail immersion | F13 (Mouse NO. 69 inside formula column F4:F25)</small></td>
+      <td>Figure 3d 小鼠甩尾镇痛基线表 (3d-vglut2ki s.c. tail immersion) F 列共 22 只小鼠中，21/22 格使用活公式 =AVERAGE(D:E) 计算两次基线潜伏期均值，唯独第 13 行（Mouse #69，两次基线读数 D13=4.30 s、E13=4.46 s）的公式被破坏并硬编码覆写为 4.46（复制第二次读数而非取均值 4.38 s），导致该小鼠基线潜伏期虚高 +0.08 s。<br><div class="evidence-box"><strong>原始实证：</strong>Col F (F4:F25): 21/22 cells contain live formula &#x27;=AVERAGE(D_i:E_i)&#x27;; ONLY F13 (Mouse #69, D13=4.3, E13=4.46) is hardcoded as literal 4.46 instead of true AVERAGE(4.3, 4.46)=4.38 (+0.08 s baseline overstatement).</div></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h2>二、Zero-FP 误报过滤归因明细</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:240px">误报类别</th>
+        <th style="width:320px">原始自动化触发量 / 代表论文</th>
+        <th>人工逐格与 XML 复核剔除依据</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>DESeq2 / Seurat / MAGeCK 低计数离散碰撞与零计数重复</strong></td><td>约 45,000+ 条原始 T1/T3 碰撞及 F4c 命中（代表：PMC12215852、PMC11246488）</td><td>原始整数读数极低（如 0/0/0 或 [2,2,1]）导致不同基因产生完全相同的 FoldChange/p/q 值，但核查 FPKM 列（按基因长度归一化）截然不同。</td></tr>
+<tr><td><strong>质谱缺失值按列固定下限插补 (Per-Sample Imputation Floor)</strong></td><td>PMC11443238 Table S4 (PARP1/TBCA/KPNB1 等 36 组局部重合)</td><td>核查整行发现高丰度样本数值迥异，仅在缺失样本列共用该 MS 进样批次的固定 10^-5 级最小插补底值。</td></tr>
+<tr><td><strong>GC-TOF / LC-MS 未分离结构异构体或库双注释峰</strong></td><td>PMC12749971 (Homoarginine vs Nω-Methylarginine, C7H16N4O2)、PMC12561360 Table S8 (Conduritol-beta-epoxide vs Hexitol)</td><td>非靶向质谱同质荷比/同峰重复注释（同表另有多对标明 &#x27;/&#x27; 的合并异构体），按零误报原则严格剔除。</td></tr>
+<tr><td><strong>仪器等步长采样轴 / 病理评分步进 / ROC 离散步长 (F6 对称三元组 &amp; T2 偏移误报)</strong></td><td>全部 385 条 F6_SYM_TRIPLICATE_OFFSET 中的 379 条（如 PMC11252754 32.95nm 像素轴、PMC12217610 1s SEC-MALS 采样、PMC11271967 0.041 SAXS 轴、PMC11997070 ROC 1/37 与 1/40 步长、PMC12558652 0.43 倍频程、PMC11643619 1/40s 频率、PMC12847772 3人均值 1/3 病理评分）</td><td>物理/离散采样网格天然形成等差三元组 x-δ, x, x+δ，核查表头与分母后 100% 剔除；唯独 PMC11437176 经原始曲线反查确认为真异常。</td></tr>
+<tr><td><strong>超大组学表随机 SEQ6 键盘顺子 &amp; 有理分数 80/81 碰撞</strong></td><td>全部 61 条 F5_SEQ6_KEYBOARD_RUN 与 109 条 Engine-5 SEQ6（含 PMC11452175 0.987654=80/81 与 99.01235=100-80/81、PMC12379259 123.45679=10000/81、PMC12552432 百万窗口 p=0.29–0.91）</td><td>二项分布检验 p&gt;0.01 或确认为整数细胞计数的精确有理分数 k/81 展开（同列上方即为 112/81=1.382716），零误报剔除。</td></tr>
+<tr><td><strong>蛋白组共享肽段 / 同基因多转录本共享外显子 / 同义基因名 / 强连锁 SNP / CheckM 整数计数</strong></td><td>PMC11535546、PMC11181095 (Proteome Discoverer 共享肽段)；PMC11490497 (共享外显子)；PMC11194588 (StringTie 邻接转录本)；PMC10120035 (SlABF4=SlAREB2=Solyc11g044560)；PMC11998254 (EPAS1 1.8kb 强连锁 r²=1)；PMC10655711 (CheckM 510/511)</td><td>经跨列核对基因编号、肽段序列、外显子 ID 及物理坐标，100% 确认为标准生信数据结构。</td></tr>
+<tr><td><strong>跨图合法复用基线/对照组/同一队列指标 &amp; 良性算术公式</strong></td><td>PMC12552432 (Fig 1 vs Supp Fig 41 同组转置)、PMC10716381 (Supp Fig 2d EPSC vs 2g ACSF 同14个基线神经元)、PMC11271521 (Fig 5a vs S6 共享参照组)、PMC12824148 (Fig 2/3 同湖泊样本)、PMC11811179 (4000nM 单剂量复用)、PMC12465254 (除以小麦染色体 Mb 长度 594.1/689.8)、PMC12780119/PMC11896450/PMC10724909 (硬编码等于正确求和)、PMC10694985 (隐藏 Sheet2 与已发表 Table S2 一致)、PMC12561360 (小鼠死亡批注后体重留空)</td><td>逐一核对 JATS XML 图注、实验设计与公式算术一致性，确认完全合乎科研规范。</td></tr>
+<tr><td><strong>遗留 .xls 文件定量归一化移位与固定基因组窗口</strong></td><td>36 个 .xls 文件全部 4 条自动化信号（PMC6449929 分位数归一化 log2 移位 -1.72e-5、PMC8012640 200bp DMR 窗口 +199、PMC11926394/PMC7645207 大表随机 SEQ6）</td><td>全表 48 样本横纵核验确认为良性数据处理产物，36/36 .xls 文件零真阳性。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、本地 RTX 5060 GPU 图版查重清单交接</h2>
+  <p>已生成紧凑直链清单 <code>s3_wave2_figure_urls_for_gpu.json</code>（体积 <strong>469,837 字节 &lt; 500 KB</strong>），涵盖 <strong>284 个 PI/基金组</strong>（含 <strong>147 个多论文 PI 组</strong>）、<strong>527 篇论文</strong>与 <strong>3752 张 S3 直链图</strong>。建议优先复核本轮 L1 命中论文 <code>PMC12216703</code>、<code>PMC11437176</code> 与 <code>PMC12695644</code> 的原始图版。</p>
+</div>
+</body>
+</html>

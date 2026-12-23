@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Method Wave M4 Report — PRNG/Affine, Fractional-Tail Null &amp; Midpoint Excel Sweep</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1080px; margin: 2rem auto; padding: 0 1.2rem; color: #1e293b; line-height: 1.55; }
+  h1 { color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 0.4rem; }
+  h2 { color: #1e3a8a; margin-top: 2rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; }
+  .kpi { background: #f1f5f9; border-left: 4px solid #2563eb; padding: 0.9rem 1rem; border-radius: 6px; }
+  .kpi .val { font-size: 1.65rem; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 0.85rem; color: #475569; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 0.55rem 0.7rem; text-align: left; }
+  th { background: #e2e8f0; color: #0f172a; }
+  .badge-l1 { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; }
+  .badge-l2 { background: #d97706; color: #fff; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; }
+  .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 0.88em; }
+</style>
+</head>
+<body>
+<h1>Method Wave M4 — PRNG/Affine, Fractional-Tail Null &amp; Any-Position Midpoint Excel Sweep</h1>
+<p><strong>Date:</strong> 2026-12-20 &nbsp;|&nbsp; <strong>Compute:</strong> R2 (8 threads cap) &nbsp;|&nbsp; <strong>Overlap vs 30,457 DOIs / 30,456 PMIDs / 12,152 PMCIDs:</strong> <code>0 / 0 / 0</code> &nbsp;|&nbsp; <strong>Verified FP Rate:</strong> <code>0.0%</code></p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">215</div><div class="lbl">Fresh Paper Dirs Scanned (219 harvested)</div></div>
+  <div class="kpi"><div class="val">648</div><div class="lbl">Workbooks (49,540 OOXML formulas)</div></div>
+  <div class="kpi"><div class="val">3 L1 / 1 L2</div><div class="lbl">Verified Unretracted Hits (0.0% FP)</div></div>
+  <div class="kpi"><div class="val">98.1%</div><div class="lbl">Clean Rate (211 / 215 CLEAN)</div></div>
+</div>
+
+<h2>1. Clean Denominators by Hub</h2>
+<table>
+  <tr><th>Hub</th><th>Journals</th><th>Manifest Scanned</th><th>Extra Dirs</th><th>L1</th><th>L2</th><th>Clean</th><th>Clean %</th></tr>
+  <tr><td>PLOS_Biology</td><td>PLOS Biology</td><td>40</td><td>0</td><td><b>2</b></td><td>0</td><td>38</td><td>95.0%</td></tr>
+  <tr><td>Nature_Sub_2025_2026</td><td>Nat Commun, Commun Biol, STTT, Nat Aging</td><td>40</td><td>1</td><td><b>1</b></td><td>0</td><td>40</td><td>97.6%</td></tr>
+  <tr><td>Cell_Discovery</td><td>Cell Discovery</td><td>25</td><td>0</td><td>0</td><td>0</td><td>25</td><td>100.0%</td></tr>
+  <tr><td>PLOS_Genetics_Pathog</td><td>PLOS Pathogens, PLOS Genetics</td><td>35</td><td>0</td><td>0</td><td><b>1</b></td><td>34</td><td>97.1%</td></tr>
+  <tr><td>PLOS_CompBiol_Med</td><td>PLOS Comput Biol, PLOS Medicine</td><td>25</td><td>0</td><td>0</td><td>0</td><td>25</td><td>100.0%</td></tr>
+  <tr><td>GenomeBiol_MolCancer</td><td>Genome Biology, Molecular Cancer</td><td>25</td><td>0</td><td>0</td><td>0</td><td>25</td><td>100.0%</td></tr>
+  <tr><td>CommunBiol_Med_2025_2026</td><td>Commun Biol, Commun Med</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>100.0%</td></tr>
+  <tr><td>Other_Fresh_Unpacked_B2</td><td>Fresh unpacked dirs outside manifest_all</td><td>0</td><td>23</td><td>0</td><td>0</td><td>23</td><td>100.0%</td></tr>
+  <tr><th>TOTAL</th><th>All M4 Scanned Fresh OA Papers</th><th>191</th><th>24</th><th>3</th><th>1</th><th>211</th><th>98.1%</th></tr>
+</table>
+
+<h2>2. Verified Unretracted Hits (0.0% FP)</h2>
+
+<div class="card">
+  <h3><span class="badge-l1">L1</span> PMC13020787 — <em>PLOS Biology</em> (2026-03-26) &nbsp;<code>fractional_tail_null_scored</code></h3>
+  <p><strong>DOI:</strong> <code>10.1371/journal.pbio.3003676</code> &nbsp;|&nbsp; <strong>PMID:</strong> <code>41886399</code> &nbsp;|&nbsp; <strong>Corresp:</strong> De-Xiang Xu, Mingliang Fang, Yichao Huang (Anhui Medical Univ / Fudan Univ / Beijing Inst of Lifeomics) &nbsp;|&nbsp; <strong>Unretracted</strong></p>
+  <p>In <code>Fig 7G.xlsx</code> (<code>&lt;f&gt;=0</code>), across <strong>25 consecutive SPR binding rows (<code>t=31..55 s</code>)</strong>, the <code>125.00 μM</code> series differs from <code>250.00 μM</code> by a piecewise-linear Excel drag-filled offset (exact <code>-0.3000/s</code> and <code>-0.1000/s</code> steps plus <code>1/3</code> fractions <code>-7.93333, -8.03333, -7.26667...</code>) preserving all 5 sensor-noise decimal digits (<code>p = 3.53e-35</code>), whereas <code>t = -10..30 s</code> shows independent noise.</p>
+</div>
+
+<div class="card">
+  <h3><span class="badge-l1">L1</span> PMC13855946 — <em>Nature Communications</em> (2026-11-04) &nbsp;<code>constant_offset</code></h3>
+  <p><strong>DOI:</strong> <code>10.1038/s41467-026-79270-6</code> &nbsp;|&nbsp; <strong>PMID:</strong> <code>43167271</code> &nbsp;|&nbsp; <strong>Corresp:</strong> Yongjun Wu, He Tian, Zijian Hong (Zhejiang University) &nbsp;|&nbsp; <strong>Unretracted</strong></p>
+  <p>In <code>41467_2026_79270_MOESM3_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>), <code>S10_4vortex/5vortex/7vortex</code> are bit-identical to <code>Fig3_*</code>, whereas <strong>ALL 5,000 rows of <code>6vortex</code></strong> carry hardcoded integer shifts (<code>Elastic +5,000</code>, <code>Electric -7,000</code>, <code>Gradient -50,000</code>, <code>Total -52,000</code>) preserving 15 IEEE-754 decimal digits; <code>Fig3_6vortex</code> gradient energy density sits literally at <code>50000.00000096189 J/m³</code>.</p>
+</div>
+
+<div class="card">
+  <h3><span class="badge-l1">L1</span> PMC13193390 — <em>PLOS Biology</em> (2026-05-21) &nbsp;<code>seeded_stream_affine</code></h3>
+  <p><strong>DOI:</strong> <code>10.1371/journal.pbio.3003797</code> &nbsp;|&nbsp; <strong>PMID:</strong> <code>42166417</code> &nbsp;|&nbsp; <strong>Corresp:</strong> Jingwen Wang (Fudan University) &nbsp;|&nbsp; <strong>Unretracted</strong></p>
+  <p>In <code>pbio.3003797.s012.xlsx</code> sheet <code>Fig 1</code> (<code>0</code> formulas), <code>Fig 1E (right) dsGFP+LGTV</code> (mean <code>1.033105</code>) vs <code>Fig 1J (right) dsGFP+LGTV</code> (mean <code>0.983910</code>) obey exact <code>1.05000000×</code> constant-ratio scaling across all 10/10 replicates (<code>r = 1.00000000</code>, <code>max_resid = 4.97e-09</code>; neither mean is <code>1.00</code>).</p>
+</div>
+
+<div class="card">
+  <h3><span class="badge-l2">L2</span> PMC13734579 — <em>PLOS Pathogens</em> (2026) &nbsp;<code>live_formula_fab</code></h3>
+  <p><strong>DOI:</strong> <code>10.1371/journal.ppat.1014753</code> &nbsp;|&nbsp; <strong>PMID:</strong> <code>42961998</code> &nbsp;|&nbsp; <strong>Corresp:</strong> Jun-Min Li</p>
+  <p>40 live <code>ΔΔCt</code> cells in <code>ppat.1014753.s016.xlsx</code> use hardcoded rounded integer baseline subtractions (<code>=N2-8</code>, <code>=O2-12</code>, <code>=P2-8</code>, <code>=Q2-7</code>) instead of referencing exact reference-group means.</p>
+</div>
+
+<h2>3. Documented Zero-FP Rejections (7 Benign Traps)</h2>
+<table>
+  <tr><th>PMCID</th><th>Journal</th><th>Detector</th><th>Rejection Reason</th></tr>
+  <tr><td>PMC13068348</td><td>PLOS Biology 2026</td><td>fractional_tail_null_scored</td><td>Live <code>=LOG10(Y2)</code> standard-curve formula (-4.0 shift)</td></tr>
+  <tr><td>PMC13881824</td><td>Nat Commun 2026</td><td>seeded_stream_affine</td><td>Evenly spaced AFM histogram bin x-axis (2,048 bins)</td></tr>
+  <tr><td>PMC13482399</td><td>Cell Discovery 2026</td><td>seeded_stream_affine</td><td>Proteome Discoverer 2-channel scaled abundance (sum = 200)</td></tr>
+  <tr><td>PMC13855918</td><td>Nat Commun 2026</td><td>fractional_tail_null_scored</td><td>Proteome Discoverer TMT/LFQ scaled abundance (sum ≈ 200)</td></tr>
+  <tr><td>PMC13870284</td><td>Nat Commun 2026</td><td>fractional_tail_null_scored</td><td>PXRD <code>counts/24s</code> quantization (.3334/.1666) + plot offset</td></tr>
+  <tr><td>PMC13879144</td><td>Molecular Cancer 2026</td><td>any_position_midpoint_and_sd_mean</td><td>Shared β-actin housekeeping Cq across 5 genes in same cDNA</td></tr>
+  <tr><td>PMC13170872</td><td>PLOS Biology 2026</td><td>any_position_midpoint_and_sd_mean</td><td>1-dp thermocouple quantization (only 3/11 rows)</td></tr>
+</table>
+</body>
+</html>

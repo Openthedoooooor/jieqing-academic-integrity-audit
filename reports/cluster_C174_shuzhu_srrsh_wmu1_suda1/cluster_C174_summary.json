@@ -1,0 +1,180 @@
+{
+  "cluster": "C174",
+  "compute_host": "R2 (~/audit_C174_shuzhu_srrsh_wmu1_suda1/, max 6 workers)",
+  "exclusion_set_size": {
+    "dois": 40634,
+    "pmids": 34596,
+    "pmcids": 15129
+  },
+  "doi_overlap": 0,
+  "pmid_overlap": 0,
+  "totals": {
+    "papers_total": 78,
+    "distinct_pis_ring3": 60,
+    "papers_with_excel": 45,
+    "excel_workbooks_scanned": 132,
+    "papers_with_pmc_xml": 75,
+    "verified_new_l1": 0,
+    "verified_new_l2": 0,
+    "info_l3_typos": 1,
+    "clean_papers": 78,
+    "clean_pct": 100.0
+  },
+  "seed_excluded": {
+    "doi": "10.1038/s41564-026-02411-6",
+    "pmid": "42477069",
+    "journal": "Nature Microbiology (2026)",
+    "pi": "Shu Jeffrey Zhu",
+    "origin_cluster": "C150",
+    "finding": "L1 exact 0.3703599495x ratio across 6/6 replicates (CV=7.40e-10) + 10-digit cross-gene float match"
+  },
+  "informational_l3_notes": [
+    {
+      "hub": "WMU1",
+      "pmid": "41904174",
+      "doi": "10.1038/s41467-026-71232-2",
+      "journal": "Nat Commun (2026)",
+      "pi": "Bozhi Ye",
+      "file": "41467_2026_71232_MOESM4_ESM.xlsx",
+      "sheet": "Fig.4",
+      "cell": "G14",
+      "detail": "OCR time-series trace (GPX4oe+H/R): t=50s is 11.2878, t=55s drops to 1.19, t=60s returns to 11.3975 (sibling replicates H=9.67-9.86, I=12.82-12.92). Likely dropped leading digit typo (e.g. 11.19->1.19), NOT fabrication."
+    }
+  ],
+  "hubs": [
+    {
+      "hub_id": "SHU_ZHU_R1",
+      "arm": "Arm 1 (C150 Ring-1 Escalation)",
+      "target_label": "Shu Zhu / Shu Jeffrey Zhu (朱书, ZJU SRRSH / USTC)",
+      "era": "2018-2026",
+      "papers_total": 18,
+      "distinct_pis": 1,
+      "papers_with_excel": 3,
+      "excel_workbooks_scanned": 19,
+      "papers_with_pmc_xml": 16,
+      "verified_l1": 0,
+      "verified_l2": 0,
+      "info_l3_typos": 0,
+      "clean_papers": 18,
+      "clean_pct": 100.0,
+      "notes": "Seed paper 10.1038/s41564-026-02411-6 (PMID 42477069, CV=7.40e-10 exact 0.3703599495x ratio) excluded. Only 3/18 non-seed OA papers deposit Excel Source Data (17 workbooks from Nat Biomed Eng 2022 10.1038/s41551-022-00903-4)."
+    },
+    {
+      "hub_id": "SRRSH",
+      "arm": "Arm 2 (Ring-3 Teaching Hospital)",
+      "target_label": "Sir Run Run Shaw Hospital, Zhejiang University (浙大邵逸夫医院, excl. Shu Zhu & Hongchuan Jin)",
+      "era": "2021-2026",
+      "papers_total": 20,
+      "distinct_pis": 20,
+      "papers_with_excel": 17,
+      "excel_workbooks_scanned": 43,
+      "papers_with_pmc_xml": 19,
+      "verified_l1": 0,
+      "verified_l2": 0,
+      "info_l3_typos": 0,
+      "clean_papers": 20,
+      "clean_pct": 100.0,
+      "notes": "1 paper per distinct primary-last PI. Automated alerts in 41963334 (DESeq2 norm), 41730886 (log2(e)=1.4427 + shared PCoA patients), and 42754708 (CFU inoculum CI norm) all verified benign."
+    },
+    {
+      "hub_id": "WMU1",
+      "arm": "Arm 2 (Ring-3 Teaching Hospital)",
+      "target_label": "First Affiliated Hospital of Wenzhou Medical University (温州医科大学附属第一医院)",
+      "era": "2021-2026",
+      "papers_total": 20,
+      "distinct_pis": 20,
+      "papers_with_excel": 13,
+      "excel_workbooks_scanned": 50,
+      "papers_with_pmc_xml": 20,
+      "verified_l1": 0,
+      "verified_l2": 0,
+      "info_l3_typos": 1,
+      "clean_papers": 20,
+      "clean_pct": 100.0,
+      "notes": "1 paper per distinct primary-last PI. 1 benign L3 single-cell typo noted: 10.1038/s41467-026-71232-2 Fig.4 G14=1.19 (adjacent t=50s=11.2878, t=60s=11.3975). 39994201 (OS vs RFS same cohort), 38438584 (CHB re-stratification), 41253784 (distinct S1/S4/S6 tables) verified benign."
+    },
+    {
+      "hub_id": "SUDA1",
+      "arm": "Arm 2 (Ring-3 Teaching Hospital)",
+      "target_label": "First Affiliated Hospital of Soochow University (苏州大学附属第一医院)",
+      "era": "2021-2026",
+      "papers_total": 20,
+      "distinct_pis": 20,
+      "papers_with_excel": 12,
+      "excel_workbooks_scanned": 20,
+      "papers_with_pmc_xml": 20,
+      "verified_l1": 0,
+      "verified_l2": 0,
+      "info_l3_typos": 0,
+      "clean_papers": 20,
+      "clean_pct": 100.0,
+      "notes": "1 paper per distinct primary-last PI. 0 ICLAC v14 hits, 0 closed-form XML alerts, 0 Excel anomalies after 0%-FP verification."
+    }
+  ],
+  "rejected_benign_fps": [
+    {
+      "hub": "SRRSH",
+      "pmid": "42754708",
+      "doi": "10.1038/s41564-026-02483-4",
+      "detector": "constant_ratio_zero_f",
+      "raw_signal": "Fig. 5B: k=1.7699e-6 (1/565000), k=2.0833e-6 (1/480000), k=1.1771 (565000/480000)",
+      "verdict": "BENIGN (Competitive Index normalized to inoculum CFU-Kan=565000, CFU-Chl=480000 in row 2)"
+    },
+    {
+      "hub": "SRRSH",
+      "pmid": "41963334",
+      "doi": "10.1038/s41467-026-71563-0",
+      "detector": "constant_ratio_zero_f",
+      "raw_signal": "Table S10: 6 cols x 850-868 rows with k=0.303..0.377, CV=1.4e-10",
+      "verdict": "BENIGN (DESeq2/edgeR library-size normalization of raw RNA-seq read counts)"
+    },
+    {
+      "hub": "SRRSH",
+      "pmid": "41730886",
+      "doi": "10.1038/s41467-026-69705-5",
+      "detector": "constant_ratio_zero_f + exact_block_clone",
+      "raw_signal": "FigS3A: k=1.44269504; Fig2D vs Fig2E PCoA coords",
+      "verdict": "BENIGN (k=1/ln(2)=log2(e) unit conversion; identical patients T20170001+ colored by Stage vs Tumor side)"
+    },
+    {
+      "hub": "WMU1",
+      "pmid": "43145064",
+      "doi": "10.1038/s41467-026-78868-0",
+      "detector": "constant_ratio_zero_f",
+      "raw_signal": "Supp Fig 9f: k=300.0, CV=4.2e-17",
+      "verdict": "BENIGN (exact unit/scaling factor 300x)"
+    },
+    {
+      "hub": "WMU1",
+      "pmid": "39994201",
+      "doi": "10.1038/s41467-025-57184-z",
+      "detector": "exact_block_clone",
+      "raw_signal": "Fig 4i vs Fig 4j follow-up times",
+      "verdict": "BENIGN (same clinical cohort: OS vs RFS follow-up in months=days/30)"
+    },
+    {
+      "hub": "WMU1",
+      "pmid": "38438584",
+      "doi": "10.1038/s42003-024-05971-7",
+      "detector": "exact_block_clone",
+      "raw_signal": "Fig.S6b vs Fig.6a CHB values",
+      "verdict": "BENIGN (same CHB cohort re-stratified by fibrosis stage and HAI inflammation grade)"
+    },
+    {
+      "hub": "WMU1",
+      "pmid": "41253784",
+      "doi": "10.1038/s41392-025-02489-0",
+      "detector": "double_upload",
+      "raw_signal": "MOESM2/MOESM5/MOESM7 60-64% overlap",
+      "verdict": "BENIGN (distinct supplementary tables S1a-e, S4, S6 sharing cohort gene/sample annotations)"
+    },
+    {
+      "hub": "SHU_ZHU_R1",
+      "pmid": "35798834",
+      "doi": "10.1038/s41551-022-00903-4",
+      "detector": "exact_block_clone",
+      "raw_signal": "MOESM14 Sheet1 PC1/PC2 coords",
+      "verdict": "BENIGN (PCoA scatter coordinates grouped/re-listed on same sheet)"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "cluster_id": "C223",
+  "title": "Clustered Escalation on Dalian University of Technology (from C213 2/20 = 10.0%)",
+  "compute_server": "R2 (104 CPUs, 503G RAM)",
+  "date": "2026-12-21",
+  "seed_cluster": "C213",
+  "seed_papers_excluded": [
+    "PMC13396357",
+    "PMC13507094"
+  ],
+  "c213_dut_papers_excluded_count": 20,
+  "global_prior_pmcs_excluded_count": 1618,
+  "doi_overlap_with_c213_and_prior": 0,
+  "pmid_overlap_with_c213_and_prior": 0,
+  "total_excel_papers_scanned": 29,
+  "total_workbooks_scanned": 51,
+  "total_non_empty_ooxml_formulas": 99,
+  "total_scanned_clean": 26,
+  "total_L1_count": 3,
+  "total_L1_rate_pct": 10.34,
+  "total_L2_count": 0,
+  "arms": {
+    "Arm1_Ring1": {
+      "Arm1A_TianLiu": {
+        "epmc_oa_candidates": 12,
+        "skipped_seed": 1,
+        "skipped_prior": 1,
+        "excel_papers_scanned": 0,
+        "workbooks_scanned": 0,
+        "scanned_clean": 0,
+        "L1_count": 0,
+        "L1_rate_pct": null
+      },
+      "Arm1B_YangHou": {
+        "epmc_oa_candidates": 37,
+        "skipped_seed": 1,
+        "skipped_prior": 2,
+        "excel_papers_scanned": 9,
+        "workbooks_scanned": 17,
+        "scanned_clean": 8,
+        "L1_count": 1,
+        "L1_rate_pct": 11.11,
+        "l1_pmcids": ["PMC13824453"],
+        "note": "PMC10798983 also co-authored by Senlin Chu (CLEAN)."
+      },
+      "Arm1C_XinyueWang": {
+        "epmc_oa_candidates": 2,
+        "skipped_seed": 1,
+        "excel_papers_scanned": 0,
+        "workbooks_scanned": 0,
+        "scanned_clean": 0,
+        "L1_count": 0,
+        "L1_rate_pct": null
+      },
+      "Arm1C_SenlinChu": {
+        "epmc_oa_candidates": 2,
+        "skipped_seed": 1,
+        "deduped_cross_arm": 1,
+        "excel_papers_scanned": 0,
+        "workbooks_scanned": 0,
+        "scanned_clean": 0,
+        "L1_count": 0,
+        "L1_rate_pct": null
+      }
+    },
+    "Arm2_Ring3_DUT_Baseline": {
+      "target_n": 20,
+      "excel_papers_scanned": 20,
+      "distinct_last_pis": 20,
+      "workbooks_scanned": 34,
+      "scanned_clean": 18,
+      "L1_count": 2,
+      "L1_rate_pct": 10.0,
+      "l1_pmcids": ["PMC13527068", "PMC12722310"]
+    }
+  },
+  "hits": [
+    {
+      "hit_id": "C223-L1-01",
+      "pmcid": "PMC13824453",
+      "doi": "10.1038/s41467-026-79066-8",
+      "arm": "Arm1B_YangHou",
+      "tier": "L1",
+      "anomaly_type": "BIT_IDENTICAL_XRD_SPECTRUM",
+      "sheet": "Figure S12 (S12a)",
+      "n_points": 3501,
+      "max_residual": 0.0,
+      "ooxml_formulas": 0,
+      "visual_verified": true
+    },
+    {
+      "hit_id": "C223-L1-02",
+      "pmcid": "PMC13527068",
+      "doi": "10.1038/s41467-026-76170-7",
+      "arm": "Arm2_DUT_Baseline",
+      "tier": "L1",
+      "anomaly_type": "LIVE_SHARED_OFFSET_FORMULA",
+      "sheet": "Fig. 6e",
+      "formula": "C3=<f>B3-0.03</f>; C4:C52=<f t=\"shared\" ref=\"C4:C52\" si=\"0\">B4-0.03</f>",
+      "n_points": 25,
+      "max_residual": 0.0,
+      "ooxml_formulas": 2,
+      "visual_verified": true
+    },
+    {
+      "hit_id": "C223-L1-03",
+      "pmcid": "PMC12722310",
+      "doi": "10.1038/s41467-025-66466-5",
+      "arm": "Arm2_DUT_Baseline",
+      "tier": "L1",
+      "anomaly_type": "EXACT_AFFINE_XPS_SCALING",
+      "sheets": ["Sheet5 (Supp Fig. 12 W 4f)", "Sheet6 (Supp Fig. 13 O 1s)"],
+      "n_points": 401,
+      "affine_params": {
+        "W4f_G_vs_B": "0.967*x + 0.006 (max|res|=1.46e-11)",
+        "W4f_L_vs_B": "1.038*x - 0.005 (max|res|=3.64e-11)",
+        "O1s_G_vs_B": "1.240*x + 0.052 (max|res|=8.73e-11)",
+        "O1s_L_vs_B": "1.26604*x + 0.03309 (1.240*1.021, max|res|=4.80e-6)"
+      },
+      "ooxml_formulas": 0,
+      "visual_verified": true
+    }
+  ],
+  "fp_rate": 0.0
+}

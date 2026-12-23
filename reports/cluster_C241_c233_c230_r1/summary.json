@@ -1,0 +1,66 @@
+{
+  "cluster_id": "C241_c233_c230_r1",
+  "server": "R2 (<REMOTE_SRV>, 104 CPUs, 503 GiB RAM)",
+  "date": "2026-12-21",
+  "seeds_excluded": [
+    "40038255",
+    "41748578",
+    "42800805",
+    "41462021",
+    "42463659"
+  ],
+  "fei_peng_identity_resolution": {
+    "verdict": "TWO_DISTINCT_HOMONYMS",
+    "dmu_fei_peng": {
+      "seed_pmid": "40038255",
+      "seed_doi": "10.1038/s41392-025-02159-1",
+      "email": "pengfei@dmu.edu.cn",
+      "orcid": "0000-0003-0772-0273",
+      "openalex_id": "A5056379313",
+      "institution": "Institute of Cancer Stem Cell, Dalian Medical University, Dalian, China",
+      "field": "Cancer stem cell biology / oncology / microbiology",
+      "key_co_corresponding": "Quentin Liu (liuq9@mail.sysu.edu.cn, dual SYSU Cancer Center + DMU affiliation)"
+    },
+    "sysu_fei_peng": {
+      "seed_pmid": "41748578",
+      "seed_doi": "10.1038/s41467-026-70003-3",
+      "email": "pengf26@mail.sysu.edu.cn",
+      "orcid": "0000-0001-8817-3472",
+      "openalex_id": "A5034827616",
+      "institution": "School of Materials Science and Engineering, Sun Yat-sen University, Guangzhou, China",
+      "field": "Photochemical nanomotors / biomaterials / chemistry",
+      "key_co_authors": "Yingfeng Tu (Southern Medical University), Daniela A. Wilson (Radboud University), Yecheng Zhou (SYSU)"
+    },
+    "why_raw_query_overlapped": "13 DMU Fei Peng PMIDs (including seed 40038255) appeared in raw EuropePMC queries for AFF:\"Sun Yat-sen University\" solely because co-corresponding author Quentin Liu holds dual SYSU Cancer Center + DMU affiliations."
+  },
+  "totals": {
+    "unique_non_seed_oa_papers_discovered": 150,
+    "unique_non_seed_xlsx_papers_scanned": 9,
+    "unique_non_seed_workbooks_scanned": 22,
+    "L1_new": 0,
+    "L2_new": 1,
+    "fp_traps_ruled_out": 7
+  },
+  "ruled_out_benign_traps": [
+    "PMID 35361747 (Fei Peng DMU, STTT 2022, MOESM15/18): genomic exon coordinates (riExonStart_0base==upstreamES) and raw TCGA expression tables (.0000 zeros)",
+    "PMID 42624838 (Fei Peng DMU, STTT 2026, MOESM2): GSEA enrichment result tables (S10, S13) with ES/NES/p-values",
+    "PMID 37463926 (Fei Peng DMU, STTT 2023, MOESM3): GEO transcription factor z-score matrix (Table S1b)",
+    "PMID 37567901 (Fei Peng SYSU, Nat Commun 2023, MOESM7): Supp Fig 16b .1111/.2777/.3888/.1666/.6111 = exact 1/18 discrete fractions (temperature averages over 18 frames/pixels)",
+    "PMID 41545375 (Fei Peng SYSU, Nat Commun 2026, MOESM6): Fig 4a integer PID==PID column clone; Fig 2c/2f physical instrument/curve fit decimals",
+    "PMID 40057522 (Fei Peng SYSU, Nat Commun 2025, MOESM6): UV-vis absorbance spectra (Fig 2e)",
+    "PMID 39885140 (Defeng Xing HIT, Nat Commun 2025, MOESM4): 140 EXACT_CLONE pairs in Fig 2 & Supp Fig S3 are shared CsCl buoyant density x-axis fractions (1.69137..1.76268) reused across SIP panels while Copies_/Abundance_ y-values differ"
+  ],
+  "verified_l2_finding": {
+    "hub": "NJUST_JiajunFu",
+    "pmid": "41162417",
+    "doi": "10.1038/s41467-025-64611-8",
+    "journal": "Nature Communications",
+    "year": 2025,
+    "tier": "L2",
+    "category": "L2_SOURCE_DATA_COPY_PASTE_ERROR",
+    "file": "41467_2025_64611_MOESM8_ESM.zip/Source Data.xlsx",
+    "sheet": "Supplementary Figure 21a",
+    "finding": "Cols M:N ('1000th' cycle) are 129/129 bit-identical IEEE-754 copies of Cols D:E ('200th' cycle) on both Strain/% (max|dx|=0.0) and Stress/MPa (max|dy|=0.0, r=1.00000000, <f>=0, lastModifiedBy='LT'). Published MOESM1_ESM.pdf p. 12 shows a genuinely distinct 1000th curve below 800th (~0.045 MPa), proving a Source Data assembly copy-paste error rather than published figure fabrication."
+  },
+  "retraction_status": "All scanned papers and all 5 seed papers are unretracted (Crossref updated-by=0)."
+}

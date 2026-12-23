@@ -1,0 +1,59 @@
+{
+  "cluster_id": "C250_neu_xdu_zzu_shu_milestone",
+  "date": "2026-12-21",
+  "compute_server": "R2 (104 CPUs, 503G RAM)",
+  "design": "Zero-pre-subtraction stratified Source Data Excel audit across 4 regional tech/comprehensive campuses (Nature Communications / Communications OA)",
+  "totals": {
+    "target_n": 80,
+    "papers_scanned": 71,
+    "unique_norm_pis": 70,
+    "xlsx_files_scanned": 111,
+    "new_L1": 2,
+    "new_L2": 2,
+    "clean_papers": 66,
+    "post_hoc_prior_overlap": 1,
+    "post_hoc_overlap_pmcids": ["PMC13728218"],
+    "new_L1_rate_pct": 2.82,
+    "new_L1L2_rate_pct": 5.63
+  },
+  "per_hub": {
+    "NEU_Shenyang": {"scanned": 17, "unique_pis": 16, "xlsx": 32, "new_L1": 0, "new_L2": 1, "clean": 15, "post_hoc_overlap": 1, "boston_us_leakage": 0},
+    "XDU_Xian": {"scanned": 14, "unique_pis": 14, "xlsx": 16, "new_L1": 0, "new_L2": 1, "clean": 13, "post_hoc_overlap": 0},
+    "ZZU_Campus": {"scanned": 20, "unique_pis": 20, "xlsx": 36, "new_L1": 2, "new_L2": 0, "clean": 18, "post_hoc_overlap": 0, "yi_zhang_leakage": 0, "zzu1_hosp_leakage": 0},
+    "SHU_2025_26": {"scanned": 20, "unique_pis": 20, "xlsx": 27, "new_L1": 0, "new_L2": 0, "clean": 20, "post_hoc_overlap": 0}
+  },
+  "hardened_guardrails_verified": {
+    "api_bib_lock": true,
+    "wb_vs_target_formulas_separated": true,
+    "verbatim_headers_printed": true,
+    "trap_11_checked": true,
+    "rounding_null_checked": true,
+    "visual_300dpi_verified": true,
+    "calibrated_tiers_used": true
+  },
+  "new_L1_hits": [
+    {
+      "pmcid": "PMC12254247",
+      "pmid": "40645968",
+      "doi": "10.1038/s41467-025-61603-6",
+      "hub": "ZZU_Campus",
+      "pi": "Weihua Chen",
+      "tier": "PRIORITY_INVESTIGATION [L1]",
+      "anomaly_class": "SYNTHETIC_SCALAR_AFFINE_SHIFT_OR_FORMULA + EXACT_1X_CLONE",
+      "workbook_total_formulas": 3,
+      "target_range_formulas": 0
+    },
+    {
+      "pmcid": "PMC11850603",
+      "pmid": "39994188",
+      "doi": "10.1038/s41467-025-57026-y",
+      "hub": "ZZU_Campus",
+      "pi": "Chongxin Shan",
+      "tier": "PRIORITY_INVESTIGATION [L1]",
+      "anomaly_class": "EXACT_1X_CLONE + SYNTHETIC_SCALAR_AFFINE_SHIFT_OR_FORMULA",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0
+    }
+  ],
+  "note_on_denominators": "NEU_Shenyang (17/20) and XDU_Xian (14/20) exhausted all available open-access Nature Communications / Communications family papers with direct .xlsx Source Data in EuropePMC 2019-2026 under strict affiliation verification (Boston/USA NEU excluded). All 4 hubs report exact clean denominators without pre-subtraction."
+}

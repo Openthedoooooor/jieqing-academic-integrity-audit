@@ -1,0 +1,104 @@
+{
+  "agent_id": "RT-19",
+  "audit_date": "2026-12-21",
+  "scope": "Adversarial Codebase & Aggregation Engine Bug Hunt (read-only inspection + light OMP_NUM_THREADS=1 verification)",
+  "files_audited": [
+    "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+    "d:\\coding\\论文审查\\src\\collector\\compile_redteam_reconciliation.py",
+    "d:\\coding\\论文审查\\src\\collector\\build_grand_trends_report_v3.py",
+    "d:\\coding\\论文审查\\src\\vector_excel\\excel_forensics.py",
+    "d:\\coding\\论文审查\\.agents\\skills\\scientific-integrity-forensics\\scripts\\quick_ooxml_triage.py"
+  ],
+  "bugs": [
+    {
+      "id": "BUG-01",
+      "severity": "HIGH",
+      "category": "SILENT_DATA_LOSS",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "618-631, 1617-1621",
+      "title": "464 rows in live_unique_l1_papers_master.csv have empty evidence_brief due to omitted CSV column names and ADV-18 coverage gap",
+      "evidence": "All 464 empty rows are absent from adv18_hygiene_table.csv (766 DOIs) and from retracted_fp_exclusions.json['evidence_brief_backfills'] (381 keys, 0 hits among the 464 empty rows). Meanwhile summ omits summary_zh_or_en (158 rows), summary_en (126 rows), evidence_zh (27 rows), quantitative_proof (13), forensic_summary (7), finding (6), forensic_summary_zh (4), forensic_summary_en (4), numeric_proof (4), evidence_summary_en (3), raw_evidence (3). 443/464 empty rows DO have a non-empty reason in verdict_by_doi that is never used as fallback."
+    },
+    {
+      "id": "BUG-02",
+      "severity": "CRITICAL",
+      "category": "BROKEN_DENOMINATOR",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "920, 932, 1150-1162",
+      "title": "151/179 clusters render broken X/0 (0.0%) denominators in live_interim_synthesis_report.md",
+      "evidence": "Auto-discoverer only checks 3 container keys (totals_new_only, totals, overall_headline_metrics) and 4 inner keys. Newer clusters use corpus_totals (C102), cohort_totals (C103, C109), headline_metrics (C104), or different keys inside totals (C101). Silent default aud_n=0 produces 122 clusters with seed_core_l1 > 0 and seed_core_audited_n == 0 (e.g., C109 180/0 (0.0%), C15 16/0 (0.0%), C101 11/0 (0.0%), C114 11/0 (0.0%), C90 11/0 (0.0%)) and 170/179 with ring3_audited_n == 0."
+    },
+    {
+      "id": "BUG-03",
+      "severity": "CRITICAL",
+      "category": "METRICS_CONTAMINATION",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "1626-1628, 1663-1673, 1890-1898, 1928",
+      "title": "Omics Repository Lockouts still reported as 208 L1 in live_interim_synthesis_report.md and inflated dedup_paper_modality_unretracted_l1 (1,759)",
+      "evidence": "pure_omics_l1_papers (198 rows exported to pure_omics_open_science_compliance.csv) are excluded from unret_l1_papers (1,539) but NEVER removed from pm_pairs. mod_stats['Omics Repository Lockouts']['unique_unretracted_l1_papers'] remains 208 (198 pure + 10 cross-modal), dedup_paper_modality_unretracted_l1 remains 1,759, and modality_yield_table hardcodes yield_pct=0.79 and note_short='98.28%公开合规; 违约去重 L1=208篇 / L2=40篇'."
+    },
+    {
+      "id": "BUG-04",
+      "severity": "HIGH",
+      "category": "FALSE_PRECISION_CLAIM",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_grand_trends_report_v3.py",
+      "lines": "59-68, 118-160, 269, 292, 300, 365",
+      "title": "build_grand_trends_report_v3.py hardcodes major SVG charts, red-team precision metrics, institutional rates, footer totals, and falsely claims 100% API lock",
+      "evidence": "All 3 SVG chart datasets (mech_split 8 rows, rt_chart 12 rows, inst_chart 15 rows) are hardcoded literals. Line 269 hardcodes '62 假阳性 + 3 勘误公告 + 8 非内地漏网 + 1 降回L2' (sum=73 excluding L2), contradicting the KPI '-72' on line 268 due to 10.3389/fimmu.2024.1476479 appearing in BOTH retracted_fp_dois and non_mainland_leaks. Line 292 falsely claims '主账本 100% 实时 Crossref/PubMed 书目锁定' even though adv18_hygiene_table.csv only covers 766 DOIs (missing all 464 empty-brief rows). Lines 300 and 365 hardcode 163, 1,539, and 198."
+    },
+    {
+      "id": "BUG-05",
+      "severity": "MEDIUM",
+      "category": "HARDCODED_METRICS",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "1818-1919",
+      "title": "modality_yield_table hardcodes yield_pct and audited_denominator strings instead of recomputing from purged ledger",
+      "evidence": "Values 9.18, 6.59, 10.59, 5.90, 3.14, 1.62, 0.79, 0.00 and denominator strings are hardcoded literals and do not update when red-team exclusions change."
+    },
+    {
+      "id": "BUG-06",
+      "severity": "MEDIUM",
+      "category": "DEDUP_INTEGRITY",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "69, 82, 485, 844-851, 1613-1623",
+      "title": "Union-Find DOI scraping & post-dedup single-DOI lookup risks accidental merges and dropped verdicts",
+      "evidence": "Empty string '' and 'N/A' do NOT merge papers (0 dup PMCID/PMID in current master CSV). However: (1) add_item line 485 falls back to norm_doi(summary), which can grab a cited/partner/erratum DOI; (2) DOI_RE does not strip trailing backslash/colon or URL sub-paths like /supp; (3) lines 1613-1623 look up pmid_fixes/brief_backfills/verdict_by_doi/already_corr only for d0 = sorted(p['dois'])[0], dropping entries keyed to alternate DOIs; (4) lines 844-851 keep the longest journal/title/institution string rather than canonical metadata."
+    },
+    {
+      "id": "BUG-07",
+      "severity": "HIGH",
+      "category": "QUARANTINE_BYPASS",
+      "file": "d:\\coding\\论文审查\\src\\collector\\build_live_meta_analysis.py",
+      "lines": "549-555",
+      "title": "International control row quarantine misses major countries/ISO-2 codes and conflates co-author affiliations",
+      "evidence": "Missing full-name tokens: SINGAPORE, MACAU, MACAO, SWITZERLAND, GERMANY, FRANCE, CANADA, AUSTRALIA, JAPAN, KOREA, INDIA, IRAN, TURKEY, UNITED STATES, UNITED KINGDOM. Missing exact ISO-2 codes: SG, CH, FR, CA, NL, SE, IL, BR. Conversely, substring matching HONG KONG/TAIWAN on affiliation can drop Mainland-led papers with HK/TW co-authors."
+    },
+    {
+      "id": "BUG-08",
+      "severity": "HIGH",
+      "category": "FALSE_POSITIVE_GENERATOR",
+      "file": "d:\\coding\\论文审查\\.agents\\skills\\scientific-integrity-forensics\\scripts\\quick_ooxml_triage.py",
+      "lines": "185, 211, 213, 263, 295",
+      "title": "quick_ooxml_triage.py treats shared-formula child cells (<f t='shared' si='k'/>) as zero-formula hardcoded values (FP-1 generator)",
+      "evidence": "f_el.text is None on shared-formula child cells, so line 211 stores '' and line 263 (if f1 or f2:) fails to exclude them from zero-formula clone/offset alerts. Also line 295 only scans *.xlsx (skips .xlsm and .xls) and line 213 silently caps fingerprinting at 5,000 cells per workbook."
+    },
+    {
+      "id": "BUG-09",
+      "severity": "MEDIUM",
+      "category": "EXCEL_FORENSICS_ACCURACY",
+      "file": "d:\\coding\\论文审查\\src\\vector_excel\\excel_forensics.py",
+      "lines": "359-363, 403-404, 637, 1150, 1907-1912",
+      "title": "Shared-formula blind spots, unshifted formula text, banker's rounding, .xls rejection, and >20k cell openpyxl skip",
+      "evidence": "Line 1150 skips ALL shared-formula cells (including the master cell) in formula-vs-cache checks. Lines 359-363 copy the master formula string verbatim without shifting relative references. Line 637 uses Python round-half-to-even instead of Excel round-half-away-from-zero. Lines 403-404 skip openpyxl enrichment for workbooks >20,000 cells. Lines 1907-1912 reject .xls as unsupported."
+    },
+    {
+      "id": "BUG-10",
+      "severity": "MEDIUM",
+      "category": "RECONCILIATION_BUGS",
+      "file": "d:\\coding\\论文审查\\src\\collector\\compile_redteam_reconciliation.py",
+      "lines": "98-101, 188, 287-300",
+      "title": "Operator precedence bug in load_purge_list, implicit overwrite order, and diverging FP/correction counts",
+      "evidence": "Line 188 omits parentheses around 'or', allowing non-list values under purge_dois/fp_dois/retract_claim_fp_dois to enter the loop. Lines 98-101 rely on CSV list order rather than explicit precedence beyond ADV-8 Wave3 overrides. Summary JSON reports verdict_counts.RETRACT_CLAIM_FP=60 vs retracted_fp_count=62, and verdict_counts.ALREADY_CORRECTED_OR_EOC=23 vs already_corrected_or_eoc_count=61, because fp_purge/already_corrected are mutated independently of verdict_by_doi."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Method Wave M6 — Closed-Form Consistency Audit (Meta / MR / NHANES-SEER-UKB)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 1180px; color: #1e293b; line-height: 1.5; background: #f8fafc; }
+  h1, h2, h3 { color: #0f172a; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.2rem 0; }
+  .kpi { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .kpi .val { font-size: 1.8rem; font-weight: 700; color: #0f172a; }
+  .kpi .lbl { font-size: 0.85rem; color: #475569; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #f8fafc; }
+  .total-row { background: #e2e8f0; font-weight: 600; }
+  .card { background: #fff; border-left: 5px solid #dc2626; border-radius: 6px; padding: 0.9rem 1.1rem; margin: 0.8rem 0; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 4px; }
+  code { background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+<h1>Method Wave M6: Closed-Form Consistency Audit</h1>
+<p><b>Meta-Analyses, Mendelian Randomization (MR), and Clinical Epidemiology (NHANES / SEER / UK Biobank)</b> &bull; 2022–2026 PMC OA JATS XML &bull; 0% FP Gate &bull; Live PubMed <code>esummary</code> verified (<code>0</code> retractions/errata)</p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">1,500</div><div class="lbl">Total Clean Cohort (1,200 China + 300 US/EU)</div></div>
+  <div class="kpi"><div class="val">5 / 1,200</div><div class="lbl">China L1 Structural Violations (0.42%)</div></div>
+  <div class="kpi"><div class="val">24 / 1,200</div><div class="lbl">China L1+L2 (2.00% &bull; 98.00% CLEAN)</div></div>
+  <div class="kpi"><div class="val">0 L1 / 2 L2</div><div class="lbl">US/EU Control (0.67% &bull; 99.33% CLEAN)</div></div>
+</div>
+
+<h2>1. Prevalence by Arm &amp; Study Subtype (100% Clean Denominators)</h2>
+<table>
+  <thead><tr><th>Arm</th><th>Subtype</th><th>N Audited</th><th>L1</th><th>L2</th><th>L1+L2</th><th>L1 %</th><th>L1+L2 % (95% CI)</th><th>CLEAN (%)</th></tr></thead>
+  <tbody><tr class=''><td>China</td><td>MR</td><td>400</td><td><b>2</b></td><td>7</td><td><b>9</b></td><td>0.50%</td><td>2.25% (1.19–4.22%)</td><td>391 (97.75%)</td></tr>
+<tr class=''><td>China</td><td>Meta</td><td>400</td><td><b>2</b></td><td>2</td><td><b>4</b></td><td>0.50%</td><td>1.00% (0.39–2.54%)</td><td>396 (99.00%)</td></tr>
+<tr class=''><td>China</td><td>NHANES_SEER_UKB</td><td>400</td><td><b>1</b></td><td>10</td><td><b>11</b></td><td>0.25%</td><td>2.75% (1.54–4.86%)</td><td>389 (97.25%)</td></tr>
+<tr class='total-row'><td>China</td><td>ALL_SUBTYPES</td><td>1200</td><td><b>5</b></td><td>19</td><td><b>24</b></td><td>0.42%</td><td>2.00% (1.35–2.96%)</td><td>1176 (98.00%)</td></tr>
+<tr class=''><td>US/EU_Control</td><td>MR</td><td>100</td><td><b>0</b></td><td>0</td><td><b>0</b></td><td>0.00%</td><td>0.00% (0.00–3.70%)</td><td>100 (100.00%)</td></tr>
+<tr class=''><td>US/EU_Control</td><td>Meta</td><td>100</td><td><b>0</b></td><td>0</td><td><b>0</b></td><td>0.00%</td><td>0.00% (0.00–3.70%)</td><td>100 (100.00%)</td></tr>
+<tr class=''><td>US/EU_Control</td><td>NHANES_SEER_UKB</td><td>100</td><td><b>0</b></td><td>2</td><td><b>2</b></td><td>0.00%</td><td>2.00% (0.55–7.00%)</td><td>98 (98.00%)</td></tr>
+<tr class='total-row'><td>US/EU_Control</td><td>ALL_SUBTYPES</td><td>300</td><td><b>0</b></td><td>2</td><td><b>2</b></td><td>0.00%</td><td>0.67% (0.18–2.40%)</td><td>298 (99.33%)</td></tr></tbody>
+</table>
+
+<div class="note">
+  <b>Fisher Exact Tests (two-sided, China vs US/EU):</b> L1 only: <code>p = 0.5897</code> &bull; L2 only: <code>OR = 2.40, p = 0.2837</code> &bull; L1+L2 combined: <code>OR = 3.04, p = 0.1398</code>.<br>
+  <b>Zero-Overlap Assertions:</b> <code>doi_overlap = 0, pmcid_overlap = 0, pmid_overlap = 0</code> &bull; External controls strictly quarantined in <code>international_control_hits_m6.csv</code>.
+</div>
+
+<h2>2. Top Verified L1 Findings (China, 5 / 1,200 = 0.42%)</h2>
+<div class='card l1-card'><h4>L1-1: PMC13721340 &bull; Meta &bull; BMC Cancer (2026)</h4><p><b>PMID:</b> 42958110 &nbsp;|&nbsp; <b>DOI:</b> 10.1186/s12885-026-16508-y &nbsp;|&nbsp; <b>Check:</b> <code>repeated_stat_collision</code></p><p><b>Institution:</b> 1https://ror.org/050s6ns64grid.256112.30000 0004 1797 9307Department of Urology, Zhangzhou Affiliated Hospital of FuJian Medical University, Number of 59, Shengli West Road, Zhangzhou, Fujian Province 363000 China</p><p><b>Evidence:</b> Table 3 (Subgroup analysis of SNHG expression and bladder cancer prognosis): 4 distinct subgroup dichotomies (NOS 9 vs &lt;9, N&gt;=100 vs &lt;100, Multivariate vs Univariate, Source of HR: paper vs survival curve) all share the identical 2-vs-11 study partition (395 vs 648 patients) and repeat the exact same multi-decimal HR/95%CI/I2/P blocks — AND the &#x27;paper&#x27; (n=2, 395) vs &#x27;survival curve&#x27; (n=11, 648) estimates are INVERTED (paper=1.367 [0.893-1.840] p=0.853 vs survival curve=2.175 [1.092-3.258] p=0.574). Additionally, &#x27;low expression&#x27; reports a mathematically impossible negative lower CI for a Hazard Ratio: 0.8 (-0.280-1.880).</p></div>
+<div class='card l1-card'><h4>L1-2: PMC12927725 &bull; NHANES_SEER_UKB &bull; Journal of Pain Research (2026)</h4><p><b>PMID:</b> 41737305 &nbsp;|&nbsp; <b>DOI:</b> 10.2147/jpr.s555970 &nbsp;|&nbsp; <b>Check:</b> <code>effect_outside_ci</code></p><p><b>Institution:</b> 6Department of Science and Research, The Affiliated Anning First People’s Hospital of Kunming University of Science and Technology, Kunming, 650300, People’s Republic of China; School of Basic Medical Sciences, Kunming University of Science and Techn</p><p><b>Evidence:</b> Systemic 10x decimal/formatting corruption across 4+ separate subgroup tables (Tables 5, 7, 9, 10) plus percentage column: Table 5 reports &#x27;All patients: 7135 (1000.00%)&#x27;, &#x27;PIR &gt;3: 2640 (370.00%)&#x27;, &#x27;Other Hispanic: OR = 40.00 (2.55-6.28)&#x27;, and &#x27;No (R32): OR = 4.62 (40.00-5.33)&#x27;; Table 7 reports 20.00 (0.86-4.63); Table 9 reports 140.00 (1.70-115.53); Table 10 reports 30.00 (0.99-9.10). Every trailing &#x27;.00&#x27; value appears inflated 10-fold and strictly violates OR in [lower, upper] CI bounds across 4 tables.</p></div>
+<div class='card l1-card'><h4>L1-3: PMC13292545 &bull; MR &bull; Virus Research (2026)</h4><p><b>PMID:</b> 42235687 &nbsp;|&nbsp; <b>DOI:</b> 10.1016/j.virusres.2026.199756 &nbsp;|&nbsp; <b>Check:</b> <code>regression_exp_beta</code></p><p><b>Institution:</b> bDepartment of Geriatrics, Qingdao Mental Health Center, Qingdao University, Qingdao, Shandong Province, China.</p><p><b>Evidence:</b> Structural multi-row contradictions in MR mediation Table 3: (1) R04 (Smoking Initiation -&gt; MV-Age -&gt; COVID-19) duplicates Total effect (C) OR=2.289 (1.342-3.900), beta=0.828 verbatim as Direct effect (B) OR=2.289 (1.343-3.900), beta=0.828, and reports Mediation beta=-0.100 alongside OR=0.940 (true exp(-0.100)=0.905); (2) R05 reports A*B=(-0.084)*(0.096)=-0.0081 as Mediation beta=-0.001 with proportion +1.208%; (3) R06 (BMI -&gt; MV-Age -&gt; COVID-19) copies beta_B=0.828 from R04 and reports (-0.082)/(-0.345)=+23.77% as 7.826%; (4) R03 (BMI -&gt; TL -&gt; Sepsis) reports (-0.045)*(0.137)/0.413=-1.49% as +14.528% (10x off + sign flip).</p></div>
+<div class='card l1-card'><h4>L1-4: PMC13645338 &bull; Meta &bull; Journal of Medical Internet Research (2026)</h4><p><b>PMID:</b> 42842940 &nbsp;|&nbsp; <b>DOI:</b> 10.2196/95903 &nbsp;|&nbsp; <b>Check:</b> <code>repeated_stat_collision</code></p><p><b>Institution:</b> 1Teaching and Research Section of Clinical Nursing, Xiangya Hospital Central South University, Xiangya Hospital, Central South University, Changsha, Hunan, 410008, China, 86 13873158943, 86 13873158943</p><p><b>Evidence:</b> Table 3 (Univariable Bayesian network meta-regression analyses for functional disability): two distinct covariates — R00 &#x27;RoB 2 high risk&#x27; and R03 &#x27;Control type&#x27; — report 100% bit-for-bit identical posterior estimates across ALL 4 numerical columns: B=0.008 (-0.186 to 0.206), delta-DIC=-0.02, Dbar=101.05, Between-study SD=0.30 (0.17 to 0.43).</p></div>
+<div class='card l1-card'><h4>L1-5: PMC12826240 &bull; MR &bull; Medicine (2026)</h4><p><b>PMID:</b> 41560044 &nbsp;|&nbsp; <b>DOI:</b> 10.1097/md.0000000000047086 &nbsp;|&nbsp; <b>Check:</b> <code>regression_exp_beta</code></p><p><b>Institution:</b> aDepartment of Pharmacy, Women’s Hospital School of Medicine Zhejiang University, Hangzhou, Zhejiang Province, China</p><p><b>Evidence:</b> Table 3 (MR analysis of HDP on BCAAs): systematic multi-row directional contradiction across 9 of 20 rows (R00, R01, R02, R05, R10, R11, R13, R14, R17), where beta is reported positive while OR = exp(-beta) &lt; 1 (e.g., R05 Leucine MR Egger beta=+0.063 vs OR=0.939; R10 Isoleucine MR Egger beta=+0.047 vs OR=0.954; R00 Total BCAAs MR Egger beta=+0.013 vs OR=0.987). Missing minus signs reverse the stated causal direction in beta vs OR.</p></div>
+
+<h2>3. Verified L2 Findings — China (19 / 1,200 = 1.58%)</h2>
+<table>
+  <thead><tr><th>PMCID</th><th>PMID</th><th>Subtype</th><th>Year</th><th>Journal</th><th>Check</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>PMC13743938</td><td>42965987</td><td>MR</td><td>2026</td><td>Brazilian Journal of Otorhinolaryngology</td><td><code>regression_exp_beta</code></td><td>Table 1 R03 (Simple mode): beta=0.009 (exp=1.009) reported with OR=1.257 strictly outside 95% CI [0.857, 1.188]. All other 9 rows consistent.</td></tr>
+<tr><td>PMC12971251</td><td>41802718</td><td>MR</td><td>2026</td><td>The Journal of Obstetrics and Gynaecology Research</td><td><code>regression_exp_beta</code></td><td>Table 3 R00 (Sleeplessness/insomnia -&gt; PCOS): beta=0.21 (exp=1.234) vs reported OR=1.97 (1.32-2.96) (ln(1.97)=0.678; 37.4% discrepancy).</td></tr>
+<tr><td>PMC13183108</td><td>42152316</td><td>MR</td><td>2026</td><td>Medicine</td><td><code>regression_exp_beta</code></td><td>Table 2 R01 (WME): beta=-0.060 (SE=0.343, exp=0.942, 95% CI 0.48-1.84) reported with OR=0.61 (single-cell transposition/typo).</td></tr>
+<tr><td>PMC13183147</td><td>42152379</td><td>MR</td><td>2026</td><td>Medicine</td><td><code>regression_exp_beta</code></td><td>Table 2 R07 (Total stigmasterol -&gt; Total fatty acids, WM): beta=0.110 (SE=0.062, exp=1.116) vs reported OR=1.26 (0.90-1.77).</td></tr>
+<tr><td>PMC13632949</td><td>42826328</td><td>MR</td><td>2026</td><td>Medicine</td><td><code>regression_exp_beta</code></td><td>Table 3 R22 (Simple mode): beta=-0.115 (exp=0.891) vs reported OR=1.122 (0.497-2.536) (exact sign flip: exp(+0.115)=1.122).</td></tr>
+<tr><td>PMC13201008</td><td>42175415</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Medicine</td><td><code>effect_outside_ci</code></td><td>Table 4 R39 (HTN: No, Sedentary vs moderate): HR=2.05 reported with 95% CI 2.17-3.59 (p=0.01; likely typo 2.17 for 1.17).</td></tr>
+<tr><td>PMC12642245</td><td>41287115</td><td>NHANES_SEER_UKB</td><td>2025</td><td>European Journal of Medical Research</td><td><code>effect_outside_ci</code></td><td>Table 2 R06 (Q4, Model 2): OR=3.34 (1.65, 3.32) strictly above its own upper CI bound (likely typo 3.34 for 2.34).</td></tr>
+<tr><td>PMC13049204</td><td>41938176</td><td>MR</td><td>2026</td><td>International Journal of Women&#x27;s Health</td><td><code>effect_outside_ci</code></td><td>Table 1 R50 (CD45RA on resting CD4 Treg, IVW): OR=1.71 (1.02-1.34) strictly above upper CI bound (geometric mean=1.17; likely digit swap). Also R49 typo &#x27;0/93&#x27;.</td></tr>
+<tr><td>PMC13078201</td><td>41964897</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Future Science OA</td><td><code>effect_outside_ci</code></td><td>Table 3 R04 (T2 vs T1, Multivariate): HR=1.67 (0.99-1.38), p=0.072 strictly above upper CI bound (likely typo 1.67 for 1.17).</td></tr>
+<tr><td>PMC13200915</td><td>42175484</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Medicine</td><td><code>effect_outside_ci</code></td><td>Table 5 R06 (CERAD, WBC, Model 3): beta=1.55 reported with 95% CI -4.28 to 1.19 (dropped minus sign; should be -1.55).</td></tr>
+<tr><td>PMC13280809</td><td>42318783</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Mediators of Inflammation</td><td><code>effect_outside_ci</code></td><td>Table 2 R06 (Q4, Model 2): beta=2.61 (-4.29, -0.93), p=0.01 (dropped minus sign; should be -2.61).</td></tr>
+<tr><td>PMC13651049</td><td>42458396</td><td>Meta</td><td>2026</td><td>BMC Psychiatry</td><td><code>effect_outside_ci</code></td><td>Table 2 R02 (Publication years meta-regression): beta=-0.2187 with 95% CI -0.0517 to 0.0079 (midpoint=-0.0219; 10x decimal typo).</td></tr>
+<tr><td>PMC13651499</td><td>42857135</td><td>Meta</td><td>2026</td><td>eClinicalMedicine</td><td><code>effect_outside_ci</code></td><td>Table 3 R22 (Age meta-regression): beta=-0.109 with 95% CI [-0.047 to 0.025] (midpoint=-0.011; 10x decimal typo).</td></tr>
+<tr><td>PMC13672026</td><td>42890055</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Frontiers in Endocrinology</td><td><code>effect_outside_ci</code></td><td>Table 2 R41 (Sleep score 5, Model 1): HR=2.201 (0.939, 1.110) strictly above upper CI bound (compare Model 2: 2.206 [0.196, 24.780]; wrong CI pasted).</td></tr>
+<tr><td>PMC13720849</td><td>41562478</td><td>MR</td><td>2025</td><td>Psychiatry and Clinical Psychopharmacology</td><td><code>effect_outside_ci</code></td><td>Table 4 R01 (Weighted median): OR=1.075 (0.929-0.244) (upper CI typo 0.244 instead of 1.244; exp(0.072+1.96*0.075)=1.245).</td></tr>
+<tr><td>PMC13592930</td><td>42760689</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Medicine</td><td><code>arm_sum_mismatch</code></td><td>Table 1 header: Total n=8246 vs arms 6115 + 2121 = 8236 (diff=-10). Confirmed digit typo &#x27;2121&#x27; for &#x27;2131&#x27; via Male row: 1116/2131 = 52.37% (exact match to reported 52.37%).</td></tr>
+<tr><td>PMC12603864</td><td>41230143</td><td>NHANES_SEER_UKB</td><td>2025</td><td>Translational Andrology and Urology</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 R06 (Black, Training cohort n=712): reported 29 (44.10%) — true percentage is 4.07% (40.03 pp error; likely typo 44.10 for 4.10).</td></tr>
+<tr><td>PMC13593132</td><td>42760724</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Medicine</td><td><code>fraction_pct_mismatch</code></td><td>Table 1 R18 (HF, No CAD n=7361): reported 138 (16.87%) — true percentage is 1.87% (15.00 pp error; stray leading digit &#x27;1&#x27;).</td></tr>
+<tr><td>PMC12794270</td><td>41531546</td><td>NHANES_SEER_UKB</td><td>2026</td><td>Journal of Diabetes Research</td><td><code>fraction_pct_mismatch</code></td><td>Table 2 (T2D cohort N=14,066): Female reported 5710 (46.5%), Male 8356 (53.5%) — true percentages are 40.59% / 59.41% (5.91 pp mismatch).</td></tr></tbody>
+</table>
+
+<h2>4. Quarantined US/EU Control Hits (0 L1, 2 L2 / 300 = 0.67%)</h2>
+<table>
+  <thead><tr><th>PMCID</th><th>PMID</th><th>Subtype</th><th>Year</th><th>Journal</th><th>Check</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>PMC12936134</td><td>41312927</td><td>NHANES_SEER_UKB</td><td>2025</td><td>Asian Pacific Journal of Cancer Prevention : APJCP</td><td><code>effect_outside_ci</code></td><td>Table 2 R05 (Total, 2007-2013): age-adjusted incidence rate 10.0 (10.3-10.5) strictly below its own 95% CI (crude 43,446/417,019,115 = 10.42; likely typo 10.0 for 10.4).</td></tr>
+<tr><td>PMC13643490</td><td>42166742</td><td>NHANES_SEER_UKB</td><td>2026</td><td>The Journals of Gerontology Series A: Biological Sciences and Medical Sciences</td><td><code>effect_outside_ci</code></td><td>Table 2 R02 (Men only, Model C): HR=2.02 (2.10-2.31) strictly below lower CI bound (digit transposition of Model A 2.20 [2.10-2.31]).</td></tr></tbody>
+</table>
+</body>
+</html>

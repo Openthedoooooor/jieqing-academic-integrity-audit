@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C28 集群扩展法证审计报告 — 浙大医学院自噬代谢网 / 浙大生科院免疫学 / 清华欧光朔组</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --green:#15803d; --blue:#1d4ed8; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; margin:0; padding:24px; }
+  .container { max-width:1320px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#0f172a 0%,#312e81 100%); color:#fff; padding:26px 32px; border-radius:14px; margin-bottom:22px; }
+  .hero h1 { margin:0 0 8px; font-size:22px; }
+  .hero .sub { color:#cbd5e1; font-size:13px; }
+  .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:15px; }
+  .kpi .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; }
+  .kpi .val { font-size:23px; font-weight:700; margin:4px 0; }
+  .kpi .note { font-size:12px; color:var(--muted); }
+  .kpi.danger .val { color:var(--red); } .kpi.ok .val { color:var(--green); } .kpi.info .val { color:var(--blue); }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin-bottom:20px; }
+  .section h2 { margin-top:0; font-size:17px; border-bottom:2px solid #e2e8f0; padding-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:10px 0; }
+  th, td { border:1px solid var(--border); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .callout { border-left:4px solid var(--blue); background:#eff6ff; padding:13px 16px; border-radius:0 8px 8px 0; margin:12px 0; font-size:13.5px; }
+  .callout.warn { border-left-color:var(--red); background:#fef2f2; }
+  .callout.good { border-left-color:var(--green); background:#f0fdf4; }
+  .hit-card { border:1px solid var(--border); border-left:5px solid var(--red); border-radius:10px; padding:15px 17px; margin-bottom:14px; }
+  .hit-card.l2 { border-left-color:var(--amber); }
+  .hit-header { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+  .hit-title { font-weight:600; font-size:14.5px; margin-bottom:7px; }
+  .hit-grid { display:grid; gap:4px; font-size:13px; margin-bottom:9px; }
+  .proof-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:13px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
+  .badge-l1 { background:#fee2e2; color:#991b1b; } .badge-l2 { background:#fef3c7; color:#92400e; }
+  .badge-sc { background:#e0e7ff; color:#3730a3; } .badge-mod { background:#f1f5f9; color:#334155; }
+  .clean-pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#166534; font-weight:600; font-size:11.5px; }
+  .doi-link { font-family:ui-monospace,monospace; font-size:13px; color:var(--blue); text-decoration:none; font-weight:600; }
+  .journal-meta { color:var(--muted); font-size:12px; margin-left:auto; }
+  .anomaly-type { color:#b91c1c; font-weight:600; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>集群扩展专项组 C28 法证审计报告（浙大医学院自噬代谢网 × 浙大生科院免疫学 × 清华欧光朔组）</h1>
+    <div class="sub">严格剔除 C4（32篇）及 C29（0重叠）· 零假阳性 × 零株连 · 生成时间：2026-12-16 03:47:29</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi info"><div class="lbl">净增非重叠原创论著</div><div class="val">248 篇</div><div class="note">消歧 281 篇，剔除 C4 重叠 32 篇</div></div>
+    <div class="kpi info"><div class="lbl">审计 Excel Source Data</div><div class="val">29 篇 / 133 表</div><div class="note">C28-A:6 · B:7 · C:0 · D:16</div></div>
+    <div class="kpi danger"><div class="lbl">新检出 L1 Excel 铁证</div><div class="val">1 篇（C28-D）</div><div class="note">清华欧光朔 PLoS Biol 2019 (10/11 克隆)</div></div>
+    <div class="kpi danger"><div class="lbl">新检出 L2 XML / EoC</div><div class="val">3 项（A:2 / B:1）</div><div class="note">2篇未披露 BGC-823(HeLa) + 1项2026 EoC</div></div>
+    <div class="kpi ok"><div class="lbl">Excel 清白分母</div><div class="val">28 / 29 (96.55%)</div><div class="note">A: 6/6 · B: 7/7 · D: 15/16 全清白</div></div>
+    <div class="kpi ok"><div class="lbl">statcheck &amp; C28-A GEO</div><div class="val">0 / 114 · 13 / 13 公开</div><div class="note">11/11 GSE + 2/2 PRJNA 100% 公开</div></div>
+  </div>
+
+  <div class="section">
+    <h2>一、核心突破与零株连定性</h2>
+    <div class="callout warn">
+      <b>三大跨集群关键发现：</b><br>
+      1. <b>清华大学欧光朔/李伟课题组（C28-D）连续性速度数据异常</b>：继 C4 检出 *Nature Communications* 2026 (`10.1038/s41467-026-78399-8`) 38/38+18 连续速度克隆后，本次在其 2019 *PLoS Biology* (`10.1371/journal.pbio.3000369` Fig. 3F) 中再检出 <b>10/11 个 3 位小数 IFT 速度由顺向 Distal 完整克隆至逆向 Retrograde 且仅微调单格（0.829→0.803）</b> 的 L1 确凿异常。<br>
+      2. <b>C28-A 两篇未披露 ICLAC Table-1 HeLa 污染 `BGC-823` 论文（周天华 × 卓巍 × 刘伟）</b>：`10.1038/s12276-023-00946-w`（58 次，含 SCID 小鼠原位肝转移移植瘤）与 `10.1038/s41421-022-00395-1`（13 次，与 HeLa 同文并列作为独立细胞系），均零披露 HeLa 污染。<br>
+      3. <b>C28-B 刘健（ZJU-UoE）2026 年 3 月 25 日最新 *Nature Communications* 编辑部关切声明（EoC）</b>：`10.1038/s41467-026-71023-9`（尚未被 Retraction Watch 收录）直指其 2021 *Nat Commun* (`s41467-021-24898-9`) Fig. 2c/2g 与 Fig. 6h 图像重叠且原始数据不足以回应质疑。
+    </div>
+    <div class="callout good">
+      <b>零株连清白分母证明：</b>净增审计的 29 篇开放 Excel Source Data 论文中 <b>28 篇（96.55%）完全清白</b>——C28-A（刘伟/易聪）6/6 清白、C28-B（Dante Neculai/刘健）7/7 清白、C28-D（欧光朔）15/16 清白；114 篇 OA 全文 XML <b>0 处</b> `statcheck` 统计错误；C28-A 全部 11/11 GSE 与 2/2 PRJNA 100% 公开可查！
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>二、分实验室量化对比表（Per-Lab Stats）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr>
+          <th>子集群</th><th>课题组与时间窗</th><th>消歧原创</th><th>剔除 C4/C29</th><th>净增非重叠</th><th>RW撤稿</th><th>PubMed勘误</th>
+          <th>Excel(表数)</th><th>新 L1</th><th>清白 Excel</th><th>XML/错</th><th>新 L2</th><th>待补PDF</th>
+        </tr></thead>
+        <tbody><tr>
+      <td><b>C28-A</b></td>
+      <td>Wei Liu &amp; Cong Yi (ZJU School of Medicine, 2016-2026)</td>
+      <td class='num'>106</td>
+      <td class='num'>13 / 0</td>
+      <td class='num'>93</td>
+      <td class='num'></td>
+      <td class='num'>4 (3.77%)</td>
+      <td class='num'>6 (49)</td>
+      <td class='num'><b> (%)</b></td>
+      <td class='num'><span class='clean-pill'>6 (100.0%)</span></td>
+      <td class='num'>37 / 0</td>
+      <td class='num'><b>2</b></td>
+      <td class='num'>54</td>
+    </tr><tr>
+      <td><b>C28-B</b></td>
+      <td>Dante Neculai &amp; Jian Liu (ZJU Basic Med / 4th Hosp / ZJU-UoE, 2018-2026)</td>
+      <td class='num'>61</td>
+      <td class='num'>12 / 0</td>
+      <td class='num'>49</td>
+      <td class='num'></td>
+      <td class='num'>3 (4.92%)</td>
+      <td class='num'>7 (13)</td>
+      <td class='num'><b> (%)</b></td>
+      <td class='num'><span class='clean-pill'>7 (100.0%)</span></td>
+      <td class='num'>26 / 0</td>
+      <td class='num'><b>1</b></td>
+      <td class='num'>23</td>
+    </tr><tr>
+      <td><b>C28-C</b></td>
+      <td>Jian-Zhong Shao &amp; Li-Xin Xiang (ZJU CLS, 2018-2026)</td>
+      <td class='num'>36</td>
+      <td class='num'>5 / 0</td>
+      <td class='num'>31</td>
+      <td class='num'></td>
+      <td class='num'> (%)</td>
+      <td class='num'> ()</td>
+      <td class='num'><b> (%)</b></td>
+      <td class='num'><span class='clean-pill'> (%)</span></td>
+      <td class='num'>15 / 0</td>
+      <td class='num'><b></b></td>
+      <td class='num'>16</td>
+    </tr><tr style='background:#fef2f2;'>
+      <td><b>C28-D</b></td>
+      <td>Guangshuo Ou (School of Life Sciences, Tsinghua Univ, 2016-2026)</td>
+      <td class='num'>78</td>
+      <td class='num'>3 / 0</td>
+      <td class='num'>75</td>
+      <td class='num'></td>
+      <td class='num'>3 (3.85%)</td>
+      <td class='num'>16 (71)</td>
+      <td class='num'><b>1 (6.25%)</b></td>
+      <td class='num'><span class='clean-pill'>15 (93.75%)</span></td>
+      <td class='num'>36 / 0</td>
+      <td class='num'><b></b></td>
+      <td class='num'>37</td>
+    </tr><tr style='background:#f1f5f9;font-weight:700;'>
+      <td><b>TOTAL</b></td>
+      <td>All 4 Disjoint C28 Sub-Clusters Combined (Non-Overlapping with C4 &amp; C29)</td>
+      <td class='num'>281</td>
+      <td class='num'>33 / 0</td>
+      <td class='num'>248</td>
+      <td class='num'></td>
+      <td class='num'>10 (3.56%)</td>
+      <td class='num'>29 (133)</td>
+      <td class='num'><b>1 (3.45%)</b></td>
+      <td class='num'><span class='clean-pill'>28 (96.55%)</span></td>
+      <td class='num'>114 / 0</td>
+      <td class='num'><b>3</b></td>
+      <td class='num'>130</td>
+    </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>三、全部 4 项全新核实异常详录（Zero-FP 逐格/原文复核）</h2>
+    
+    <div class="hit-card l1">
+      <div class="hit-header">
+        <span class="badge badge-l1">C28-D-L1-01 · L1</span>
+        <span class="badge badge-sc">C28-D (Tsinghua Guangshuo Ou)</span>
+        <span class="badge badge-mod">Excel Source Data</span>
+        <a class="doi-link" href="https://doi.org/10.1371/journal.pbio.3000369" target="_blank">10.1371/journal.pbio.3000369</a>
+        <span class="journal-meta">PLoS biology (2019) · PMID 31299042</span>
+      </div>
+      <div class="hit-title">Spectrin-based membrane skeleton supports ciliogenesis.</div>
+      <div class="hit-grid">
+        <div><b>作者与 PI 角色：</b>Ru Jia ... Guangshuo Ou（共 13 人）｜ Senior Corresponding Lab — Guangshuo Ou [13/13, corr, School of Life Sciences, Tsinghua Univ], Wei Li [12/13, Tsinghua Med], Ru Jia [1/13]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Cross-Motor IFT Velocity Column Cloning (10/11 Exact 3-Decimal Clones Between Distal Anterograde &amp; Retrograde + Single-Cell Manual Tweak)</span></div>
+        <div><b>定位：</b><code>supp_1.xlsx (Sheet &#x27;Figure 3F&#x27;: IFT Velocities of Individual Cilium, um/s)</code> ｜ <code>G4:G14 (Distal anterograde, unc-70(cas983)) vs K4:K14 (Retrograde opposite-direction transport, unc-70(cas983))</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格/原文铁证：</b>In supp_1.xlsx :: Figure 3F (0 formulas in G4:G14 or K4:K14), for spectrin mutant unc-70(cas983) (n=11 cilia), 10 out of 11 three-decimal velocity measurements in Col G (Distal anterograde kinesin-2/OSM-3 transport: 0.933, 1.231, 0.840, 0.915, 1.175, 0.829, 0.938, 0.838, 1.016, 1.069, 1.063) are 100.000% IDENTICAL in exact row order to Col K (Retrograde dynein-2 opposite-direction transport: 0.933, 1.231, 0.840, 0.915, 1.175, 0.803, 0.938, 0.838, 1.016, 1.069, 1.063), with ONLY ONE cell (R9) tweaked from 0.829 to 0.803! Adjacent WT (N2) and spc-1(cas971) columns in the exact same sheet show completely independent Distal vs Retrograde velocities. Establishes a 2-paper serial velocity Source Data anomaly pattern in the Guangshuo Ou / Wei Li lab alongside C4-R1-L1-03 (Nat Commun 2026, 10.1038/s41467-026-78399-8).</div>
+    </div>
+    <div class="hit-card l2">
+      <div class="hit-header">
+        <span class="badge badge-l2">C28-A-L2-01 · L2</span>
+        <span class="badge badge-sc">C28-A (ZJU Med Wei Liu &amp; Cong Yi)</span>
+        <span class="badge badge-mod">OA Full-Text XML (ICLAC Table-1 Cell Line)</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s12276-023-00946-w" target="_blank">10.1038/s12276-023-00946-w</a>
+        <span class="journal-meta">Experimental &amp; molecular medicine (2023) · PMID 36797541</span>
+      </div>
+      <div class="hit-title">MAPK4 silencing in gastric cancer drives liver metastasis by positive feedback between cancer cells and macrophages.</div>
+      <div class="hit-grid">
+        <div><b>作者与 PI 角色：</b>Shuang Li ... Tianhua Zhou（共 16 人）｜ Co-authored by Wei Liu [14/16, ZJU Med], Wei Zhuo [15/16], Tianhua Zhou [16/16, corr, ZJU Med — C4 Ring 1 Seed PI]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Undisclosed ICLAC Table-1 HeLa-Contaminated Cell Line (BGC-823, 58 Mentions) Used in In Vivo Gastric Cancer Liver Metastasis Xenografts</span></div>
+        <div><b>定位：</b><code>PMC9981715.xml (Methods &amp; Results)</code> ｜ <code>58 occurrences of BGC-823 across Methods, Results &amp; Figures (incl. SCID mouse orthotopic stomach-wall xenograft metastasis model)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格/原文铁证：</b>Uses ICLAC Table-1 misidentified, HeLa-contaminated cell line BGC-823 (ICLAC-00060; cervical adenocarcinoma HeLa derivative misidentified as gastric cancer since 2015) 58 times throughout the paper — including in vivo orthotopic xenograft liver metastasis experiments in SCID mice — with ZERO disclosure of HeLa contamination (the sole occurrence of &#x27;contamination&#x27; in the entire full text refers to &#x27;negative for mycoplasma contamination&#x27;).</div>
+    </div>
+    <div class="hit-card l2">
+      <div class="hit-header">
+        <span class="badge badge-l2">C28-A-L2-02 · L2</span>
+        <span class="badge badge-sc">C28-A (ZJU Med Wei Liu &amp; Cong Yi)</span>
+        <span class="badge badge-mod">OA Full-Text XML (ICLAC Table-1 Cell Line)</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s41421-022-00395-1" target="_blank">10.1038/s41421-022-00395-1</a>
+        <span class="journal-meta">Cell discovery (2022) · PMID 35597784</span>
+      </div>
+      <div class="hit-title">m6Am methyltransferase PCIF1 is essential for aggressiveness of gastric cancer cells by inhibiting TM9SF1 mRNA translation.</div>
+      <div class="hit-grid">
+        <div><b>作者与 PI 角色：</b>Wei Zhuo ... Tianhua Zhou（共 13 人）｜ Co-authored by Wei Zhuo [1/13], Wei Liu [10/13, ZJU Med], Chengqi Yi [12/13, PKU], Tianhua Zhou [13/13, corr, ZJU Med — C4 Ring 1 Seed PI]</div>
+        <div><b>异常类型：</b><span class="anomaly-type">Undisclosed ICLAC Table-1 HeLa-Contaminated Cell Line (BGC-823, 13 Mentions) Used Simultaneously Alongside HeLa as a Separate Line</span></div>
+        <div><b>定位：</b><code>PMC9124189.xml (Methods &amp; Results)</code> ｜ <code>13 occurrences of BGC-823 alongside HeLa cells in Methods (&#x27;AGS, HEK-293T, and Hela cells... BGC-823 cells&#x27;) &amp; Results (Fig. 2, S3, polysome profiling)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格/原文铁证：</b>Uses ICLAC Table-1 HeLa-contaminated BGC-823 (ICLAC-00060) 13 times as an independent &#x27;gastric cancer&#x27; validation model (invasion/migration &amp; TM9SF1 polysome profiling) in the exact same paper that separately cultures and tests HeLa cells (&#x27;AGS, HEK-293T, and Hela cells... BGC-823 cells&#x27;), with ZERO disclosure that BGC-823 is HeLa-derived.</div>
+    </div>
+    <div class="hit-card l2">
+      <div class="hit-header">
+        <span class="badge badge-l2">C28-B-EoC-01 · L2</span>
+        <span class="badge badge-sc">C28-B (Dante Neculai &amp; Jian Liu ZJU-UoE)</span>
+        <span class="badge badge-mod">Official Publisher Editorial Expression of Concern (2026-03-25, Unindexed in RW)</span>
+        <a class="doi-link" href="https://doi.org/10.1038/s41467-026-71023-9" target="_blank">10.1038/s41467-026-71023-9</a>
+        <span class="journal-meta">Nature communications (2026) · PMID 41882015</span>
+      </div>
+      <div class="hit-title">Editorial Expression of Concern: Loss of Smad4 promotes aggressive lung cancer metastasis by de-repression of PAK3 via miRNA regulation.</div>
+      <div class="hit-grid">
+        <div><b>作者与 PI 角色：</b>Xiaohong Tan ... Xiaotao Li（共 23 人）｜ Jian Liu (ZJU-UoE Institute) — co-author on target Nat Commun 2021 (10.1038/s41467-021-24898-9); did not state agreement with EoC</div>
+        <div><b>异常类型：</b><span class="anomaly-type">2026 Nature Communications Editorial Expression of Concern for Overlapping Image Panels (Fig. 2c/2g &amp; Fig. 6h) &amp; Insufficient Source Data</span></div>
+        <div><b>定位：</b><code>Editorial Expression of Concern (Nat Commun 17:2793, 2026-03-25, PMID 41882015) targeting 10.1038/s41467-021-24898-9</code> ｜ <code>Fig. 2c (0 h SPK-1) overlapping Fig. 2g (0 h SPK Antagonist miR-543); Fig. 6h top row (p-JNK overlapping p-Jun)</code></div>
+      </div>
+      <div class="proof-box"><b>逐单元格/原文铁证：</b>Official Nature Communications Editorial Expression of Concern published 2026-03-25 (not yet indexed in retraction_watch.sqlite): &#x27;Specifically, the 0 h, SPK-1 assay in Figure 2c appears to overlap with the 0 h, SPK Antagonist miR-543 assay in Figure 2g; the p-JNK and p-Jun panels in the top row of Figure 6h appear to overlap partially. The Authors provided some source data on request from the Editors, but this was insufficient to address the concerns raised... Jian Liu did not explicitly state whether or not they agree with this Editorial Expression of Concern.&#x27; Cross-modal corroboration alongside C4-R2-L2-01 (EMBO Mol Med 2026 Table EV4 clinical cohort duplication).</div>
+    </div>
+    <div class="callout"><b>独立复核确认（Wave-2 既有发现，不重复计入新发现）：</b>C28-C 邵建忠/项黎新 <i>J Virol</i> 2026 (<code>10.1128/jvi.01387-25</code> / <code>PMC12817906</code>) 全文 <b>47 次</b>未披露使用 ICLAC Table-1 误认鱼类细胞系 <code>EPC</code>。</div>
+  </div>
+
+  <div class="section">
+    <h2>四、全部 28 篇经逐表复核清白的 Excel Source Data 论文名录（零株连档案）</h2>
+    <table>
+      <thead><tr><th>子集群</th><th>DOI</th><th>年份</th><th>期刊</th><th>审计工作簿数</th><th>复核状态</th></tr></thead>
+      <tbody><tr><td>C28-A</td><td><code>10.1038/s41556-026-02034-3</code></td><td class='num'>2026</td><td>Nature cell biology</td><td class='num'>17</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-A</td><td><code>10.1038/s44318-026-00792-2</code></td><td class='num'>2026</td><td>The EMBO journal</td><td class='num'>20</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-A</td><td><code>10.1038/s44319-024-00275-7</code></td><td class='num'>2024</td><td>EMBO reports</td><td class='num'>3</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-A</td><td><code>10.1016/j.isci.2022.104809</code></td><td class='num'>2022</td><td>iScience</td><td class='num'>7</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-A</td><td><code>10.1038/s41418-019-0482-7</code></td><td class='num'>2020</td><td>Cell death and differentiation</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-A</td><td><code>10.1038/s41467-020-19547-6</code></td><td class='num'>2020</td><td>Nature communications</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.1073/pnas.2419946122</code></td><td class='num'>2025</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td class='num'>4</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.1038/s41467-024-46705-x</code></td><td class='num'>2024</td><td>Nature communications</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.1038/s41467-024-51720-z</code></td><td class='num'>2024</td><td>Nature communications</td><td class='num'>2</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.3389/fimmu.2022.1011590</code></td><td class='num'>2022</td><td>Frontiers in immunology</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.1038/s41467-021-22871-0</code></td><td class='num'>2021</td><td>Nature communications</td><td class='num'>3</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.1038/s41467-020-16334-1</code></td><td class='num'>2020</td><td>Nature communications</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-B</td><td><code>10.1038/s41467-019-11425-0</code></td><td class='num'>2019</td><td>Nature communications</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1038/s41467-026-72521-6</code></td><td class='num'>2026</td><td>Nature communications</td><td class='num'>2</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1073/pnas.2600822123</code></td><td class='num'>2026</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td class='num'>2</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1371/journal.pgen.1012373</code></td><td class='num'>2026</td><td>PLoS genetics</td><td class='num'>3</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1371/journal.pgen.1012385</code></td><td class='num'>2026</td><td>PLoS genetics</td><td class='num'>7</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1038/s41467-025-62152-8</code></td><td class='num'>2025</td><td>Nature communications</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1038/s44319-025-00597-0</code></td><td class='num'>2025</td><td>EMBO reports</td><td class='num'>18</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1002/advs.202400569</code></td><td class='num'>2024</td><td>Advanced science (Weinheim, Baden-Wurttemberg, Germany)</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1038/s44318-024-00118-0</code></td><td class='num'>2024</td><td>The EMBO journal</td><td class='num'>7</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1371/journal.pbio.3002615</code></td><td class='num'>2024</td><td>PLoS biology</td><td class='num'>4</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1371/journal.pgen.1011377</code></td><td class='num'>2024</td><td>PLoS genetics</td><td class='num'>3</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1007/s11427-022-2332-5</code></td><td class='num'>2023</td><td>Science China. Life sciences</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1073/pnas.2120311119</code></td><td class='num'>2022</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td class='num'>6</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1073/pnas.2122249119</code></td><td class='num'>2022</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td class='num'>1</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1073/pnas.2201096119</code></td><td class='num'>2022</td><td>Proceedings of the National Academy of Sciences of the United States of America</td><td class='num'>4</td><td><span class='clean-pill'>CLEAN</span></td></tr><tr><td>C28-D</td><td><code>10.1371/journal.pgen.1010223</code></td><td class='num'>2022</td><td>PLoS genetics</td><td class='num'>3</td><td><span class='clean-pill'>CLEAN</span></td></tr></tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted);">另将 <b>130 篇</b> 无公开 Source Data 与 OA XML 的付费墙文献登记至 <code>need_institutional_pdf.csv</code>。</p>
+  </div>
+</div>
+</body>
+</html>

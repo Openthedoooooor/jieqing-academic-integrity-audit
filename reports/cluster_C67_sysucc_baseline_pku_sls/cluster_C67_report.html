@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Cluster C67 取证审计报告 — SYSUCC 独立基线 + PKU SLS 旗舰基线</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:24px; line-height:1.65; }
+  .wrap { max-width:1220px; margin:0 auto; }
+  h1 { color:#f8fafc; font-size:24px; border-bottom:2px solid #38bdf8; padding-bottom:10px; }
+  h2 { color:#38bdf8; font-size:18px; margin-top:28px; border-left:4px solid #38bdf8; padding-left:10px; }
+  h3 { color:#cbd5e1; font-size:15px; margin-top:18px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin:18px 0; }
+  .kpi { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:14px; }
+  .kpi .v { font-size:24px; font-weight:700; color:#38bdf8; }
+  .kpi .l { font-size:12px; color:#94a3b8; margin-top:4px; }
+  .kpi.red .v { color:#f87171; }
+  .kpi.green .v { color:#34d399; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13px; background:#1e293b; border-radius:8px; overflow:hidden; }
+  th, td { border:1px solid #334155; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:#93c5fd; font-weight:600; }
+  tr:nth-child(even) { background:#172033; }
+  code { background:#0b1220; color:#facc15; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .hit { color:#f87171; }
+  .clean { color:#34d399; }
+  .card { background:#1e293b; border-radius:10px; padding:16px; margin:14px 0; border-left:5px solid #64748b; }
+  .card-l1 { border-left-color:#ef4444; }
+  .card-l2 { border-left-color:#f59e0b; }
+  .card-hdr { font-size:15px; margin-bottom:8px; color:#f8fafc; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; margin-right:6px; }
+  .badge-l1 { background:#7f1d1d; color:#fecaca; }
+  .badge-l2 { background:#78350f; color:#fde68a; }
+  .badge-ed { background:#991b1b; color:#fff; }
+  .badge-unflag { background:#1e3a8a; color:#bfdbfe; }
+  .meta { font-size:12.5px; color:#cbd5e1; margin:3px 0; }
+  .mech { font-size:13px; color:#fbbf24; margin:6px 0; }
+  .note { background:#172554; border:1px solid #1d4ed8; padding:12px 14px; border-radius:8px; font-size:13px; margin:12px 0; }
+  ul { padding-left:20px; font-size:13.5px; }
+  li { margin:5px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C67 学术诚信取证审计报告：SYSUCC 独立基线（校院对比）+ 靶向扩线 + 北京大学生命科学学院（PKU SLS）旗舰 Ring-3 基线</h1>
+  <div class="note">
+    <b>零重叠与纯度校验通过</b>：相对 C1–C66 全部 64 个历史目录（41,218 DOI / 32,264 PMID）实现 <code>doi_overlap = 0, pmid_overlap = 0</code>；PubMed XML 末位作者核验 SYSUCC 纯度 <code>34/34 (100%)</code>、PKU SLS 校本部纯度 <code>35/35 (100%, 0 医学部医院溢出)</code>；NCBI GEO 存活率 <code>89/89 (100%)</code>；statcheck 错误 <code>0</code>；跨论文非 P 值 exact 复制 <code>0</code>。生成时间 (UTC)：<code>2026-12-15T21:03:24Z</code>。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v">78 篇 / 384 表</div><div class="l">独立开源码表审计规模 (+94 OA XML)</div></div>
+    <div class="kpi red"><div class="v">3 / 34 (8.82%)</div><div class="l">SYSUCC Ring-3 L1 率 (敏感性 2/33 = 6.06%)</div></div>
+    <div class="kpi green"><div class="v">1 / 35 (2.86%)</div><div class="l">PKU SLS Ring-3 L1 率 (34/35 L1-CLEAN)</div></div>
+    <div class="kpi green"><div class="v">5 / 5 (100%)</div><div class="l">李霖锋 (SYSU SLS) 其余论文全清白</div></div>
+    <div class="kpi"><div class="v">0.030% vs 0.277%</div><div class="l">2018–2026 PubMed 撤稿率: PKU SLS vs SYSUCC (P=4.43e-5)</div></div>
+    <div class="kpi"><div class="v">4 L1 + 4 L2</div><div class="l">全部经 raw-XML (&lt;f&gt;=0) 逐格实证 (0% FP)</div></div>
+  </div>
+
+  <h2>一、分池审计统计与 CLEAN 干净分母</h2>
+  <table>
+    <thead><tr><th>队列 ID</th><th>说明</th><th>Excel 篇数</th><th>文件数</th><th>OA XML</th><th>Ed.Note</th><th>铁证 L1</th><th>确认 L2</th><th>L1-CLEAN 分母</th><th>ICLAC 污染</th><th>重叠</th></tr></thead>
+    <tbody><tr><td><code>C67A_SYSUCC_Ring3_Baseline</code></td><td>SYSUCC Independent Ring-3 Baseline (2023–2026, 34 distinct PIs)</td><td>34</td><td>111</td><td>41</td><td>1</td><td class='hit'><strong>3 (8.82%)</strong></td><td>0 (0.00%)</td><td class='clean'>31/34 (91.18%)</td><td>9</td><td>0</td></tr>
+<tr><td><code>C67B_PKU_SLS_Ring3_Baseline</code></td><td>PKU SLS Independent Ring-3 Baseline (2024–2026, 35 distinct PIs)</td><td>35</td><td>244</td><td>25</td><td>0</td><td class='hit'><strong>1 (2.86%)</strong></td><td>3 (8.57%)</td><td class='clean'>34/35 (97.14%)</td><td>0</td><td>0</td></tr>
+<tr><td><code>C67A_LinFengLi</code></td><td>Lin-Feng Li Escalation (SYSU SLS, non-overlapping)</td><td>5</td><td>24</td><td>5</td><td>0</td><td class='clean'><strong>0 (0.00%)</strong></td><td>0 (0.00%)</td><td class='clean'>5/5 (100.00%)</td><td>0</td><td>0</td></tr>
+<tr><td><code>C67A_WenjunXin</code></td><td>Wenjun Xin Escalation (SYSU ZSSOM, non-overlapping)</td><td>4</td><td>5</td><td>23</td><td>0</td><td class='clean'><strong>0 (0.00%)</strong></td><td>1 (25.00%)</td><td class='clean'>4/4 (100.00%)</td><td>0</td><td>0</td></tr>
+<tr><td><code>C67A_JingdunXie_Rem</code></td><td>Jingdun Xie Remaining Escalation (SYSUCC, non-overlapping)</td><td>0</td><td>0</td><td>0</td><td>0</td><td class='clean'><strong>0 (0.00%)</strong></td><td>0 (0.00%)</td><td class='clean'>0/0 (0.00%)</td><td>0</td><td>0</td></tr></tbody>
+  </table>
+
+  <h2>二、PubMed 2018–2026 宏观撤稿/勘误与 Retraction Watch 对照</h2>
+  <table>
+    <thead><tr><th>机构单元</th><th>2018–2026 总发文</th><th>撤稿数 (占比)</th><th>勘误数 (占比)</th><th>撤稿/勘误比</th><th>RW 全历史</th><th>独立 Ring-3 Excel-L1 率</th></tr></thead>
+    <tbody>
+      <tr><td><b>SYSUCC (中山大学肿瘤防治中心)</b></td><td>12,982</td><td class="hit">36 (0.277%)</td><td>308 (2.373%)</td><td>0.117</td><td>52</td><td class="hit"><b>3/34 (8.82%)</b> [敏感性 2/33 = 6.06%]</td></tr>
+      <tr><td><b>SYSU SLS (中山大学生命科学学院)</b></td><td>5,674</td><td>13 (0.229%)</td><td>90 (1.586%)</td><td>0.144</td><td>16</td><td class="clean"><b>1/60 (1.67%)</b> [C39+C51]</td></tr>
+      <tr><td><b>PKU SLS (北京大学生命科学学院)</b></td><td>6,657</td><td class="clean"><b>2 (0.030%)</b></td><td>138 (2.073%)</td><td class="clean"><b>0.014</b></td><td class="clean"><b>4</b></td><td class="clean"><b>1/35 (2.86%)</b> [敏感性 2/35 = 5.71%]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、双向 Fisher 精确检验基准矩阵</h2>
+  <h3>3.1 中山大学校院对比（SYSUCC 肿瘤医院 vs 中大校本部生科院）</h3>
+  <table>
+    <thead><tr><th>对比项</th><th>组 A</th><th>组 B</th><th>OR</th><th>双尾 Fisher P 值</th></tr></thead>
+    <tbody><tr><td>SYSUCC Ring-3 Excel-L1 (Primary, 3/34) vs SYSU Main Campus SLS Baseline (1/60, C39+C51)</td><td>3/34 (8.82%)</td><td>1/60 (1.67%)</td><td>5.7097</td><td><code>0.132945</code></td></tr>
+<tr><td>SYSUCC Ring-3 Excel-L1 (Sensitivity excl. dual-affil 42457944, 2/33) vs SYSU SLS Baseline (1/60)</td><td>2/33 (6.06%)</td><td>1/60 (1.67%)</td><td>3.8065</td><td><code>0.286177</code></td></tr>
+<tr><td>PubMed 2018–2026 Retraction Rate: SYSUCC (36/12,982) vs SYSU SLS (13/5,674)</td><td>36/12982 (0.28%)</td><td>13/5674 (0.23%)</td><td>1.2109</td><td><code>0.64222</code></td></tr>
+<tr><td>PubMed 2018–2026 Errata Rate: SYSUCC (308/12,982) vs SYSU SLS (90/5,674)</td><td>308/12982 (2.37%)</td><td>90/5674 (1.59%)</td><td>1.5078</td><td><code>0.00050954</code></td></tr>
+<tr><td>ICLAC Misidentified Cell-Line Rate (OA XML): SYSUCC Ring-3 (9/41) vs PKU SLS Ring-3 (0/25)</td><td>9/41 (21.95%)</td><td>0/25 (0.00%)</td><td>Inf</td><td><code>0.0107184</code></td></tr></tbody>
+  </table>
+
+  <h3>3.2 北京大学生命科学学院（PKU SLS）全国顶尖机构对标矩阵</h3>
+  <table>
+    <thead><tr><th>对比项</th><th>PKU SLS</th><th>对照基准</th><th>OR</th><th>双尾 Fisher P 值</th></tr></thead>
+    <tbody><tr><td>PKU SLS (1/35, 2.86%) vs Tsinghua SLS (4/30, 13.33%, C31)</td><td>1/35 (2.86%)</td><td>4/30 (13.33%)</td><td>0.1912</td><td><code>0.172679</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs CAS CEMPS (4/30, 13.33%, C31)</td><td>1/35 (2.86%)</td><td>4/30 (13.33%)</td><td>0.1912</td><td><code>0.172679</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs CAS IOZ (3/25, 12.00%, C48)</td><td>1/35 (2.86%)</td><td>3/25 (12.00%)</td><td>0.2157</td><td><code>0.298399</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs USTC Main (3/25, 12.00%, C34)</td><td>1/35 (2.86%)</td><td>3/25 (12.00%)</td><td>0.2157</td><td><code>0.298399</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs XMU Senior (2/44, 4.55%, C26)</td><td>1/35 (2.86%)</td><td>2/44 (4.55%)</td><td>0.6176</td><td><code>1.0</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs SYSU SLS (1/60, 1.67%, C39+C51)</td><td>1/35 (2.86%)</td><td>1/60 (1.67%)</td><td>1.7353</td><td><code>1.0</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs SYSUCC Ring-3 (3/34, 8.82%, C67-A)</td><td>1/35 (2.86%)</td><td>3/34 (8.82%)</td><td>0.3039</td><td><code>0.356478</code></td></tr>
+<tr><td>PKU SLS (1/35, 2.86%) vs Pooled High-Rate Elite Baselines (THU+CEMPS+IOZ+USTC = 14/110, 12.73%)</td><td>1/35 (2.86%)</td><td>14/110 (12.73%)</td><td>0.2017</td><td><code>0.11859</code></td></tr>
+<tr><td>Sensitivity [PKU SLS incl. 41957282 = 2/35, 5.71%] vs Tsinghua SLS (4/30, 13.33%)</td><td>2/35 (5.71%)</td><td>4/30 (13.33%)</td><td>0.3939</td><td><code>0.402543</code></td></tr>
+<tr><td>PubMed 2018–2026 Retraction Rate: PKU SLS (2/6,657, 0.030%) vs SYSUCC (36/12,982, 0.277%)</td><td>2/6657 (0.03%)</td><td>36/12982 (0.28%)</td><td>0.1081</td><td><code>4.4304e-05</code></td></tr>
+<tr><td>PubMed 2018–2026 Retraction Rate: PKU SLS (2/6,657, 0.030%) vs SYSU SLS (13/5,674, 0.229%)</td><td>2/6657 (0.03%)</td><td>13/5674 (0.23%)</td><td>0.1309</td><td><code>0.00274603</code></td></tr></tbody>
+  </table>
+
+  <h2>四、逐篇核验实锤详情（4 篇 L1 铁证 + 4 篇 L2 瑕疵）</h2>
+  
+    <div class="card card-l1">
+      <div class="card-hdr">
+        <span class="badge badge-l1">铁证 L1</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#1 PMID 38906867</strong> · <em>Nat Commun</em> (2024) · Xiao Zhang (张晓, SYSUCC)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67A_SYSUCC_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s41467-024-49546-w</code> | <b>文件</b>: <code>41467_2024_49546_MOESM4_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: A cocktail nanovaccine targeting key entry glycoproteins elicits high neutralizing antibody levels against EBV infection.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Figure1 (Panel I) + FigureS8 (Panel G)</code> | <code>creator=ZL; lastModifiedBy=ling zhong; modified=2024-06-07T15:09:00Z</code></div>
+      <div class="mech"><b>异常机制</b>: Integer-Offset Decimal-Preserving Fabrication (12/12 5-decimal cells) + Exact Mouse Dilution-Curve Clone (8/8)</div>
+      <p>Zero formulas (&lt;f&gt;=0 across all 38 sheets). In Figure1 Panel I (CpG release kinetics %, 1–48 h), ALL 12/12 5-decimal values of NP-gB(%) Reps 1–2 (I124:J129) were fabricated from NP-gHgL(%) Reps 1–2 (F124:G129) via exact integer offsets preserving all 5 decimal places to 15-digit IEEE-754 precision: Rep 1 (+10, +10, +3, +10, +4, -2: 14.28508-&gt;24.28508, 23.44195-&gt;33.44195, 39.49264-&gt;42.49264, 64.84898-&gt;74.84898, 84.19134-&gt;88.19134, 92.62808-&gt;90.62808); Rep 2 (+10, +20, +10, +10, +3, +0: 17.98641-&gt;27.98641, 18.01121-&gt;38.01121, 33.11958-&gt;43.11958, 68.82309-&gt;78.82309, 86.23122-&gt;89.23122, 89.72673==89.72673; P&lt;1e-60). Additionally, in FigureS8 Panel G (NP-gHgL serial dilution 10..1280), Mouse 1 (C51:C58) and Mouse 2 (D51:D58) are 8/8 bit-exact [92.4, 89.5, 71.4, 63, 42, 17.2, 20.1, 23.7]. Paper also uses ICLAC HeLa-contaminated CNE2 and HNE1 lines.</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-hdr">
+        <span class="badge badge-l1">铁证 L1</span>
+        <span class='badge badge-ed'>LIVE Editor's Note</span>
+        <strong>#2 PMID 40691404</strong> · <em>Nat Genet</em> (2025) · Ming-Yuan Chen (陈明远, SYSUCC)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67A_SYSUCC_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s41588-025-02253-8</code> | <b>文件</b>: <code>41588_2025_2253_MOESM13_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: Single-cell and spatial transcriptomics reveal mechanisms of radioresistance and immune escape in recurrent nasopharyngeal carcinoma.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Extended Data Fig. 3g</code> | <code>creator=SQL; lastModifiedBy=xiao liu; modified=2025-04-12T20:32:05Z</code></div>
+      <div class="mech"><b>异常机制</b>: Constant ±0.02 Hand-Edited Matrix Fabrication Across Two Cell Lines (C666 vs TW03) &amp; Treatment Groups (MCAM- vs MCAM+)</div>
+      <p>Carries an active Nature Genetics Editor&#x27;s Note alerting readers to data reliability concerns. Zero formulas (&lt;f&gt;=0) on sheet Extended Data Fig.3g (MTT proliferation OD of C666 and TW03 NPC cell lines co-cultured with PBS, MCAM(-) or MCAM(+) CAFs at 24h–120h). Across ALL 45 paired OD cells between two distinct NPC cell lines (C666 B3:J7 vs TW03 B10:J14), Pearson r = 0.992296 and 26/45 (57.8%) cells differ by literally ±0.02 (including PBS Rep 1 exact -0.02 at all 5/5 timepoints: [0.22,0.43,0.58,0.81,1.21] -&gt; [0.20,0.41,0.56,0.79,1.19]). Within C666, MCAM(+) (H3:J7) vs MCAM(-) (E3:G7) yields r = 0.997837 with 15/15 (100%) cells differing exclusively by ±0.02 (12/15) or -0.04 (3/15), including Rep 2 exact +0.02 across all 5/5 timepoints ([0.27,0.56,0.62,0.85,1.23] -&gt; [0.29,0.58,0.64,0.87,1.25]).</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-hdr">
+        <span class="badge badge-l1">铁证 L1</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#3 PMID 42457944</strong> · <em>Nat Cancer</em> (2026) · Shuibin Lin (林水宾, SYSU 1st Affil Hosp &amp; State Key Lab of Oncology in South China / SYSUCC)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67A_SYSUCC_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s43018-026-01190-7</code> | <b>文件</b>: <code>43018_2026_1190_MOESM7_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: PAPOLA-mediated hyperactive polyadenylation promotes leukemogenesis and leukemia stem cell self-renewal through metabolic reprogramming.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Fig. 5b (Sheet1!E3:J518)</code> | <code>creator=ZYT; lastModifiedBy=86155; modified=2026-06-17T09:26:10Z</code></div>
+      <div class="mech"><b>异常机制</b>: Control-Group Stuffing with Threshold-Filtered AML Patients (&lt;8.10: 123/123) + Artificial Hard Ceiling (&lt;9.00) (Fisher P = 1.72e-111)</div>
+      <p>Zero formulas (&lt;f&gt;=0). In Fig. 5b (GSTM2 expression in Normal vs 5 AML cytogenetic subtypes: inv(16), t(8;21), t(15;17), t(11q23), Complex), rows 305–427 (123 consecutive values, mean=7.5012) of the Normal control column (E3:E518, n=516) consist of EXACTLY 123/123 (100.0%) of all AML subtype patients with GSTM2 &lt; 8.10 and 0/284 (0.0%) of AML subtype patients with GSTM2 &gt;= 8.10 (two-sided Fisher P = 1.72e-111), pasted verbatim in contiguous subtype-block order: Complex (36/36, E305:E340), inv(16) (13/13, E341:E353), t(15;17) (4/4, E354:E357), t(8;21) (54/54, E358:E411), t(11q23) (16/16, E412:E427). Simultaneously, Normal[0:302] are 302/302 &lt; 8.10 (max=8.0940) and Normal[425:516] (91 rows) lie strictly in [8.1024, 8.9906] with a hard ceiling at 9.00 (0/516 &gt;= 9.00), depressing the Normal baseline distribution relative to AML subtypes. Note: Shuibin Lin holds dual affiliations (1st: SYSU First Affiliated Hospital; 3rd: State Key Lab of Oncology in South China / SYSUCC).</p>
+    </div>
+    <div class="card card-l1">
+      <div class="card-hdr">
+        <span class="badge badge-l1">铁证 L1</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#4 PMID 41813825</strong> · <em>Nat Plants</em> (2026) · Yuling Jiao (焦雨铃, PKU SLS &amp; PKU-CLS)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67B_PKU_SLS_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s41477-026-02246-3</code> | <b>文件</b>: <code>41477_2026_2246_MOESM11_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: Grass inflorescence morphodynamics guides yield improvement in wheat.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>ED Fig. 6b == Fig. 7f; Fig. 7d == ED Fig. 7a; ED Fig. 7a/b/c; ED Fig. 5a/h; Fig. 5n</code> | <code>creator=(empty); lastModifiedBy=(empty); modified=2026-01-31T08:02:46Z</code></div>
+      <div class="mech"><b>异常机制</b>: Multi-Sheet Cross-Cultivar Exact Block Clone (60/60) + Multi-City/Multi-Sowing-Density Field-Trial Copy-Jitter + Arithmetic-Progression qPCR</div>
+      <p>Zero formulas (&lt;f&gt;=0) on all six affected sheets (Fig4, Fig6, Fig7, ED_Fig4, ED_Fig5, ED_Fig7). (1) Cross-cultivar/cross-construct exact clone: ALL 60/60 individual spikelet counts (3 groups x n=20) of Extended Data Fig. 6b (cv. NC4, gTaRA2-D/duo2#1, #2; Fig6!A3:C22) are 100.0% bit-exact to Fig. 7f (cv. Fielder, gTaRA-D2/tara2_m1#1, #2; Fig7!A9:C28). (2) Greenhouse-to-Field exact clone: Greenhouse Fielder (Fig. 7d/7f, n=20) is 20/20 (100%) bit-exact to Changping 2021/2022 field-trial low-density Fielder (ED Fig. 7a!D5:D24) and 18/20 (90%) bit-exact to Changping high-density Fielder (ED Fig. 7a!J5:J24). (3) Multi-city (~300 km apart: Zhaoxian, Hebei vs Changping, Beijing) &amp; multi-sowing-density (180 vs 360 seeds/m2) copy-jitter cloning: ED Fig. 7a Spikelet CP_low==CP_high 51/60 (85.0%) &amp; ZX_high==CP_high 45/60 (75.0%); ED Fig. 7b Tiller ZX_low==ZX_high 46/60 (76.7%) &amp; CP_low==CP_high 37/60 (61.7%); ED Fig. 7c Grain/spike (range 50–80) ZX_high(Hebei)==CP_high(Beijing) 41/60 (68.3%); ED Fig. 5a NC4/duo2 Grain/spike (range 40–85) low vs high density 59/80 (73.8%, r=0.931–0.964 across all 4 groups). (4) Fig. 5n Histone H4 RT-qPCR triplicates are exact +0.01 arithmetic progressions: NC4=[1.02, 1.03, 1.04], duo2=[6.23, 6.24, 6.25].</p>
+    </div>
+    <div class="card card-l2">
+      <div class="card-hdr">
+        <span class="badge badge-l2">核验 L2</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#5 PMID 41957282</strong> · <em>Nat Chem Biol</em> (2026) · Xiaoguang Lei (雷晓光, PKU SLS / PKU-CLS)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67B_PKU_SLS_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s41589-026-02195-0</code> | <b>文件</b>: <code>41589_2026_2195_MOESM9_ESM.xlsx (vs MOESM8)</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: Development of a clinically viable MRGPRX4 inverse agonist for cholestatic itch treatment.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Figure 3l (WT control curve) vs Figure 2f</code> | <code>creator=Jun Yang</code></div>
+      <div class="mech"><b>异常机制</b>: Synthetic Midpoint-Padded 3rd Replicate on WT Control Curve Only (R3 == (R1+R2)/2, 9/9 concentrations)</div>
+      <p>Zero formulas (&lt;f&gt;=0 across all 12 MOESM files). In Figure 3l (MOESM9), WT Replicate 3 (D7:D15) equals (Replicate 1 + Replicate 2)/2 EXACTLY across all 9/9 concentrations (-9 to -5), retaining IEEE-754 half-sum artifacts (6.300000000000001, 99.85499999999999, 101.17500000000001), whereas Figure 2f (MOESM8) plots the same WT data with n=2 (SD=|R1-R2|/sqrt(2)). All 10/10 mutant dose-response curves (Y254A..K96A) in Figure 3l have genuine independent n=3 replicates. Classified conservatively as L2 (padding a reused n=2 WT control curve with its mean to match n=3; shrinks WT SEM without changing WT mean/IC50).</p>
+    </div>
+    <div class="card card-l2">
+      <div class="card-hdr">
+        <span class="badge badge-l2">核验 L2</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#6 PMID 40389608</strong> · <em>Nat Methods</em> (2025) · Zhixing Chen (陈知行, PKU SLS / Future Tech)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67B_PKU_SLS_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s41592-025-02693-4</code> | <b>文件</b>: <code>41592_2025_2693_MOESM11_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: A palette of bridged bicycle-strengthened fluorophores.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Figure 5d (SiR-HTL)</code> | <code>creator=钧维 张; lastModifiedBy=钧维 张; modified=2025-02-26T13:15:14Z</code></div>
+      <div class="mech"><b>异常机制</b>: Isolated Single-Column Exact Photobleaching Trace Duplication (40/40 frames)</div>
+      <p>Zero formulas (&lt;f&gt;=0). In Figure 5d (Normalized Intensity-SiR-HTL, 6 replicate traces), Col K (Cell 4) and Col L (Cell 5) are 40/40 bit-exact to 8 decimal places ([1, 0.89365667, 0.8120935, 0.80379581, 0.74906116, ...]). No other duplicate columns found across all 4 MOESM workbooks; classified as isolated L2 copy-paste error.</p>
+    </div>
+    <div class="card card-l2">
+      <div class="card-hdr">
+        <span class="badge badge-l2">核验 L2</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#7 PMID 42401543</strong> · <em>Nat Commun</em> (2026) · Genji Qin (秦跟基, PKU SLS)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67B_PKU_SLS_Ring3_Baseline</code> | <b>DOI</b>: <code>10.1038/s41467-026-75154-x</code> | <b>文件</b>: <code>41467_2026_75154_MOESM4_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: The BZR1-BLH1-PIF4 feedback module acts as a molecular amplifier for precise thermomorphogenesis in Arabidopsis.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Figure 2j -&gt; Figure 6l (35S-BLH1-GFP L1)</code> | <code>creator=qinwenqi; lastModifiedBy=wenqi qin; modified=2026-06-19T05:26:40Z</code></div>
+      <div class="mech"><b>异常机制</b>: Undisclosed Cross-Experiment Control Recycling (50/50 seedlings) with Manual Rounding Transcription Errors</div>
+      <p>Zero formulas (&lt;f&gt;=0). In Figure 6l (cotyledon angles of WT, 35S-PIF4-FLAG, 35S-BLH1-GFP L1, and double line), while WT uses a distinct concurrent batch (n=34,35) and Fig. 6k measured n=(31,32) on 35S-BLH1-GFP L1, Fig. 6l&#x27;s 35S-BLH1-GFP L1 (n=25,25; AN4:AO28) silently recycles all 50/50 measurements from Fig. 2j (Y4:Z28, 3-decimal), manually rounded to 2 decimals with 4 transcription discrepancies (144.233-&gt;144.24, 142.279-&gt;142.37 [digit swap], 133.361-&gt;133.37, 145.222-&gt;145.24). Classified as L2 undisclosed cross-experiment control reuse.</p>
+    </div>
+    <div class="card card-l2">
+      <div class="card-hdr">
+        <span class="badge badge-l2">核验 L2</span>
+        <span class='badge badge-unflag'>未撤稿 / 零关注声明</span>
+        <strong>#8 PMID 42315515</strong> · <em>Nat Commun</em> (2026) · Xia Feng (co-senior: Wenjun Xin 信文君, SYSU Zhongshan School of Medicine)
+      </div>
+      <div class="meta"><b>池</b>: <code>C67A_WenjunXin</code> | <b>DOI</b>: <code>10.1038/s41467-026-74217-3</code> | <b>文件</b>: <code>41467_2026_74217_MOESM4_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>)</div>
+      <div class="meta"><b>标题</b>: Lateral septum GABAergic neurons mediate the effects of dexmedetomidine on allodynia and sleep in a male mouse model of neuropathic pain.</div>
+      <div class="meta"><b>图板与元数据</b>: <code>Figure 1 (Panel 1B SNI Day 21 vs Panel 1L SNI+Saline 2h)</code> | <code>creator=fan fighting; lastModifiedBy=fighting fan; modified=2026-05-29T13:01:22Z</code></div>
+      <div class="mech"><b>异常机制</b>: 5/6 Ordered Mouse Von Frey PWT Row Match Across Two Panels (1 mouse altered)</div>
+      <p>Zero formulas (&lt;f&gt;=0) on Figure 1. Panel 1B SNI Day 21 (J6:O6: [0.415, 0.132, 0.0275, 0.0364, 0.1904, 0.2767]) and Panel 1L SNI+Saline 2h (K36:P36: [0.415, 0.132, 0.0275, 0.0364, 0.1904, 0.2257]) share 5/6 identical discrete Von Frey PWT outcomes in exact mouse order (chance probability ~1.3e-6), with only Mouse 6 changed (0.2767-&gt;0.2257). Only 1 such row pair occurs across 107 float rows in 16 sheets; conservatively classified as L2 rather than L1 (possible reuse of Day-21 SNI cohort with 1 mouse modified).</p>
+    </div>
+
+  <h2>五、零误报排除清单（良性/技术性伪阳性透明记录）</h2>
+  <ul><li>SYSUCC 41090348 (Liao D, JCI 2025 Fig. 2O/2P): .xxx118/.xxx451/.xxx784 fractional tail quantization proven benign technical-triplicate mean (1/300 spacing) minus constant reference normalizer.</li>
+<li>SYSUCC 41813900 (Nature 2026 MOESM7 vs MOESM8): shared RAT clinical trial arm (n=110) plotted in Fig. 4 and ED Fig. 3.</li>
+<li>SYSUCC 41629701 (Zeng MS, Nature 2026): 4-fold serial dilution + 1-decimal mouse / 2-decimal macaque weights.</li>
+<li>SYSUCC 41986726 (Xu M, Nature 2026): reciprocal biallelic HLA residue encoding (AA_A70Q vs AA_A70H).</li>
+<li>SYSUCC 41173874 (Gao S, Nat Commun 2025): Poisson sqrt(Counts) histogram error bars.</li>
+<li>PKU 40461459 (Wang X, Nat Commun 2025): DIA-ABPP multi-cysteine shared peptides.</li>
+<li>PKU 40437094 (Zhang Z, Nature 2025): shared thymus CM09 SampleIDs across ED Fig. 3e and 7d.</li>
+<li>PKU 40885856 (Lin Y, Commun Biol 2025): shared REGN10987 Ref_RBD neutralization curve.</li>
+<li>PKU 42062292 (Zhou Y, Nat Commun 2026): 1/108 adjacent calcium-imaging ROI row duplication (cellIndex 50==51, logged as benign export glitch).</li>
+<li>PKU 40603633 (Xie XS, Nat Genet 2025): 1/810 adjacent single-cell RMSD row duplication (cell_299==cell_300 with unique sequencing QC, benign export glitch).</li>
+<li>Lin-Feng Li (C67A_LinFengLi): 5/5 non-overlapping papers 100% CLEAN (Hi-C PCA scores, 100 kb genomic windows, rational /13 fractions).</li></ul>
+</div>
+</body>
+</html>

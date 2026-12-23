@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2 端到端集成验证审查看板（示例）</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --border: #dce3ee;
+    --text: #162033;
+    --muted: #5a677d;
+    --accent: #2457c5;
+    --l1-bg: #fdecec; --l1-fg: #b42318; --l1-bd: #f5b5b0;
+    --l2-bg: #fff4e5; --l2-fg: #b54708; --l2-bd: #f7ce97;
+    --l3-bg: #eaf2ff; --l3-fg: #1d4ed8; --l3-bd: #bfd6ff;
+    --ok-bg: #ecfdf3; --ok-fg: #067647; --ok-bd: #a6f4c5;
+    --code-bg: #0f172a; --code-fg: #e2e8f0;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1b2640;
+    --border: #2a3959;
+    --text: #e6edf8;
+    --muted: #9aa8c4;
+    --accent: #60a5fa;
+    --l1-bg: #3b1219; --l1-fg: #fda4af; --l1-bd: #7f1d1d;
+    --l2-bg: #3a230a; --l2-fg: #fcd34d; --l2-bd: #854d0e;
+    --l3-bg: #12264a; --l3-fg: #93c5fd; --l3-bd: #1e40af;
+    --ok-bg: #0b2e22; --ok-fg: #6ee7b7; --ok-bd: #065f46;
+    --code-bg: #060a14; --code-fg: #cbd5e1;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .container { max-width: 1360px; margin: 0 auto; padding: 20px 24px 60px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  header h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.01em; }
+  .meta-line { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button, .btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 500; transition: all 0.15s;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.9; color: #fff; }
+  .notice {
+    background: var(--l3-bg); border: 1px solid var(--l3-bd); color: var(--l3-fg);
+    border-radius: 10px; padding: 12px 16px; font-size: 0.9rem; margin-bottom: 18px;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 0.8rem; color: var(--muted); }
+  .kpi-val { font-size: 1.75rem; font-weight: 700; margin-top: 4px; }
+  .kpi-l1 .kpi-val { color: var(--l1-fg); }
+  .kpi-l2 .kpi-val { color: var(--l2-fg); }
+  .kpi-l3 .kpi-val { color: var(--l3-fg); }
+  .kpi-ok .kpi-val { color: var(--ok-fg); }
+  .modality-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+  }
+  .mod-pill {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 0.82rem; display: flex; align-items: center; gap: 6px;
+  }
+  .mod-pill strong { color: var(--accent); }
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .filters select, .filters input {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; font-size: 0.88rem;
+  }
+  .filters input[type="search"] { flex: 1; min-width: 220px; }
+  .paper-section {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .paper-header {
+    padding: 14px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .paper-title { font-weight: 700; font-size: 1.02rem; }
+  .paper-sub { font-size: 0.83rem; color: var(--muted); }
+  .paper-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem;
+    font-weight: 600; border: 1px solid transparent;
+  }
+  .badge-L1 { background: var(--l1-bg); color: var(--l1-fg); border-color: var(--l1-bd); }
+  .badge-L2 { background: var(--l2-bg); color: var(--l2-fg); border-color: var(--l2-bd); }
+  .badge-L3 { background: var(--l3-bg); color: var(--l3-fg); border-color: var(--l3-bd); }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+  .badge-mod { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .finding-list { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .finding-card {
+    border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px;
+    background: var(--surface);
+  }
+  .finding-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .finding-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .conf-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+  .conf-bar { width: 88px; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .conf-fill { height: 100%; background: var(--accent); }
+  .summary-zh { font-size: 0.96rem; margin: 6px 0 10px; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px; margin-bottom: 10px;
+  }
+  .box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 0.84rem;
+  }
+  .box-title { font-weight: 600; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+  .kv-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .kv-table td { padding: 3px 6px; border-bottom: 1px dashed var(--border); vertical-align: top; word-break: break-word; }
+  .kv-table td:first-child { color: var(--muted); width: 38%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre.repro {
+    background: var(--code-bg); color: var(--code-fg); padding: 9px 12px; border-radius: 8px;
+    font-size: 0.8rem; overflow-x: auto; margin: 6px 0 0; position: relative;
+  }
+  .repro-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+  .artifact-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .artifact-gallery img { max-height: 220px; border-radius: 8px; border: 1px solid var(--border); }
+  .review-box {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.83rem;
+  }
+  .review-box select, .review-box input {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 8px; font-size: 0.82rem;
+  }
+  .review-box input[type="text"] { flex: 1; min-width: 180px; }
+  .empty-state { text-align: center; padding: 36px; color: var(--muted); }
+  footer { margin-top: 28px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Phase 2 端到端集成验证审查看板（示例）</h1>
+      <div class="meta-line">生成时间（UTC）：2026-12-15 16:20:12 UTC · 报告编号：AUDIT-FE0AFF549D · 校验规范：finding_schema.v1</div>
+    </div>
+    <div class="header-actions">
+      <button type="button" onclick="toggleTheme()">切换深色/浅色主题</button>
+      <button type="button" class="btn-primary" onclick="exportReviewDecisions()">导出双人复核签核 JSON</button>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>合规与中立声明：</strong>本看板汇总多模态自动化检测引擎输出的<strong>客观、可复现技术异常与数据不一致（Anomalies &amp; Discrepancies）</strong>，不代表对作者主观意图的定性判断。所有 <strong>L1 / L2</strong> 告警均须经<strong>双人独立复核</strong>并核验原始数据与可复现命令后方可采信；<strong>L3</strong> 仅作为队列优先级排序参考信号。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">纳入审查论文数</div><div class="kpi-val">6</div></div>
+    <div class="kpi-card kpi-l1"><div class="kpi-label">L1 高确定性客观异常</div><div class="kpi-val">3</div></div>
+    <div class="kpi-card kpi-l2"><div class="kpi-label">L2 中高度可疑（待查原数）</div><div class="kpi-val">2</div></div>
+    <div class="kpi-card kpi-l3"><div class="kpi-label">L3 风险预警 / 排序信号</div><div class="kpi-val">1</div></div>
+    <div class="kpi-card kpi-ok"><div class="kpi-label">无异常论文数</div><div class="kpi-val">1</div></div>
+  </div>
+
+  <div class="modality-bar">
+    
+    <span class="mod-pill">图像与实验照片 <strong>1</strong></span>
+    
+    <span class="mod-pill">PDF 矢量图谱与曲线 <strong>1</strong></span>
+    
+    <span class="mod-pill">Source Data 与统计数值 <strong>1</strong></span>
+    
+    <span class="mod-pill">核酸序列与试剂细胞系 <strong>1</strong></span>
+    
+    <span class="mod-pill">高通量测序与多组学 <strong>1</strong></span>
+    
+    <span class="mod-pill">文本、引文与 AI 痕迹 <strong>1</strong></span>
+    
+  </div>
+
+  <div class="filters">
+    <select id="filterTier" onchange="applyFilters()">
+      <option value="ALL">全部证据等级 (L1/L2/L3)</option>
+      <option value="L1">仅 L1 高确定性异常</option>
+      <option value="L2">仅 L2 待核查原始数据</option>
+      <option value="L3">仅 L3 风险预警信号</option>
+    </select>
+    <select id="filterModality" onchange="applyFilters()">
+      <option value="ALL">全部模态</option>
+      
+      <option value="image_forensics">图像与实验照片 (image_forensics)</option>
+      
+      <option value="vector_spectra">PDF 矢量图谱与曲线 (vector_spectra)</option>
+      
+      <option value="excel_stats">Source Data 与统计数值 (excel_stats)</option>
+      
+      <option value="seq_reagent">核酸序列与试剂细胞系 (seq_reagent)</option>
+      
+      <option value="omics_forensics">高通量测序与多组学 (omics_forensics)</option>
+      
+      <option value="text_citation">文本、引文与 AI 痕迹 (text_citation)</option>
+      
+    </select>
+    <select id="filterVerdict" onchange="applyFilters()">
+      <option value="ALL">全部复核状态</option>
+      <option value="pending">待双人复核</option>
+      <option value="confirmed">已确认异常</option>
+      <option value="needs_raw_data">需进一步核验原数</option>
+      <option value="false_positive">判定误报</option>
+    </select>
+    <input type="search" id="filterQuery" placeholder="检索 DOI、PMCID、论文标题、异常类别、引擎或摘要..." oninput="applyFilters()">
+    <span id="visibleCount" style="font-size:0.84rem;color:var(--muted);"></span>
+  </div>
+
+  <div id="papersContainer">
+  
+    <section class="paper-section" data-paper-id="PMC3082551">
+      <div class="paper-header">
+        <div>
+          <div class="paper-title">Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats</div>
+          <div class="paper-sub">
+            ID: <code>PMC3082551</code>
+             · DOI: <a href="https://doi.org/10.1371/journal.pone.0019194" target="_blank" rel="noopener">10.1371/journal.pone.0019194</a>
+             · PMC3082551
+             · PLoS ONE
+             (2011)
+            
+          </div>
+        </div>
+        <div class="paper-badges">
+          <span class="badge badge-L1">L1: 1</span>
+          
+          <span class="badge badge-L3">L3: 1</span>
+          
+        </div>
+      </div>
+
+      <div class="finding-list">
+      
+      
+        <article class="finding-card"
+          data-fid="F-5C6139BFC6E0"
+          data-tier="L1"
+          data-modality="image_forensics"
+          data-search="pmc3082551 10.1371/journal.pone.0019194 age related changes in nad+ metabolism oxidative stress and sirt1 activity in wistar rats wb_flip_duplication image_gpu.dinov2_lightglue:v1.0 已撤稿阳性基准论文中不同实验组图版经几何精排检出高内点匹配区域（示例集成测试项）。">
+          <div class="finding-top">
+            <div class="finding-tags">
+              <span class="badge badge-L1">L1</span>
+              <span class="badge badge-mod">图像与实验照片</span>
+              <span class="badge badge-mod">wb_flip_duplication</span>
+              <code style="font-size:0.78rem;color:var(--muted);">F-5C6139BFC6E0 · image_gpu.dinov2_lightglue:v1.0</code>
+            </div>
+            <div class="conf-wrap">
+              <span>置信度 96.2%</span>
+              <div class="conf-bar"><div class="conf-fill" style="width: 96%;"></div></div>
+            </div>
+          </div>
+
+          <div class="summary-zh">已撤稿阳性基准论文中不同实验组图版经几何精排检出高内点匹配区域（示例集成测试项）。</div>
+
+          <div class="meta-grid">
+            <div class="box">
+              <div class="box-title">定位与元数据 (Location)</div>
+              <table class="kv-table">
+                
+                  
+                    
+                    <tr><td>file</td><td>paper.pdf</td></tr>
+                    
+                  
+                    
+                    <tr><td>page</td><td>4</td></tr>
+                    
+                  
+                    
+                    <tr><td>figure_or_table</td><td>Fig. 3B vs Fig. 5A</td></tr>
+                    
+                  
+                
+              </table>
+            </div>
+            <div class="box">
+              <div class="box-title">客观量化证据 (Technical Evidence)</div>
+              <table class="kv-table">
+                
+                <tr><td>ransac_inliers</td><td>64</td></tr>
+                
+                <tr><td>ncc_overlap</td><td>0.974</td></tr>
+                
+                <tr><td>transform</td><td>horizontal_flip</td></tr>
+                
+              </table>
+            </div>
+          </div>
+
+          
+          <div class="box" style="margin-bottom:8px;">
+            <div class="box-title">证据产物路径 (Artifacts)</div>
+            <ul style="margin:4px 0 0 18px;padding:0;font-size:0.82rem;">
+              
+              <li><code>/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551/paper.pdf</code></li>
+              
+            </ul>
+            
+          </div>
+          
+
+          <div class="repro-row">
+            <span class="box-title" style="margin:0;">独立复现命令 (Repro Command)</span>
+            <button type="button" onclick="copyText(this, "python src/image_gpu/image_auditor.py --pdf /home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551/paper.pdf")">复制命令</button>
+          </div>
+          <pre class="repro"><code>python src/image_gpu/image_auditor.py --pdf /home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551/paper.pdf</code></pre>
+
+          <div class="review-box" data-review-fid="F-5C6139BFC6E0">
+            <strong>双人复核签核：</strong>
+            <label>复核员 A:
+              <select class="rev-r1" onchange="saveReview('F-5C6139BFC6E0')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <label>复核员 B:
+              <select class="rev-r2" onchange="saveReview('F-5C6139BFC6E0')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <input type="text" class="rev-notes" placeholder="复核备注 / 原始数据核验记录..." value="" oninput="saveReview('F-5C6139BFC6E0')">
+          </div>
+        </article>
+      
+        <article class="finding-card"
+          data-fid="F-66C281D77B4F"
+          data-tier="L3"
+          data-modality="text_citation"
+          data-search="pmc3082551 10.1371/journal.pone.0019194 age related changes in nad+ metabolism oxidative stress and sirt1 activity in wistar rats retracted_work_or_citation text_citation.retraction_pps_auditor:v1.0 openalex 与 crossref 确认该论文存在官方撤稿标记（is_retracted=true），作为基准阳性校验信号。">
+          <div class="finding-top">
+            <div class="finding-tags">
+              <span class="badge badge-L3">L3</span>
+              <span class="badge badge-mod">文本、引文与 AI 痕迹</span>
+              <span class="badge badge-mod">retracted_work_or_citation</span>
+              <code style="font-size:0.78rem;color:var(--muted);">F-66C281D77B4F · text_citation.retraction_pps_auditor:v1.0</code>
+            </div>
+            <div class="conf-wrap">
+              <span>置信度 100.0%</span>
+              <div class="conf-bar"><div class="conf-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="summary-zh">OpenAlex 与 Crossref 确认该论文存在官方撤稿标记（is_retracted=true），作为基准阳性校验信号。</div>
+
+          <div class="meta-grid">
+            <div class="box">
+              <div class="box-title">定位与元数据 (Location)</div>
+              <table class="kv-table">
+                
+                  
+                    
+                    <tr><td>file</td><td>metadata.json</td></tr>
+                    
+                  
+                
+              </table>
+            </div>
+            <div class="box">
+              <div class="box-title">客观量化证据 (Technical Evidence)</div>
+              <table class="kv-table">
+                
+                <tr><td>is_retracted</td><td>True</td></tr>
+                
+                <tr><td>retraction_evidence</td><td>{&#39;openalex_is_retracted&#39;: True, &#39;retraction_notice_dois&#39;: [&#39;10.1371/journal.pone.0313921&#39;, &#39;10.1371/journal.pone.0313921&#39;], &#39;retraction_notice_excerpt&#39;: &#34;.enableSingleRequest(); googletag.enableServices(); }); dataLayer = [{ &#39;mobileSite&#39;: &#39;false&#39;, &#39;desktopSite&#39;: &#39;true&#39; }]; Retraction: Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats | PLOS One (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({&#39;gtm.start&#39;: new Date().getTime(),event:&#39;gtm.js&#39;});var f=d.getElementsByTagName(s)[0], j&#34;, &#39;retraction_notice_title&#39;: &#39;Retraction: Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats&#39;}</td></tr>
+                
+              </table>
+            </div>
+          </div>
+
+          
+          <div class="box" style="margin-bottom:8px;">
+            <div class="box-title">证据产物路径 (Artifacts)</div>
+            <ul style="margin:4px 0 0 18px;padding:0;font-size:0.82rem;">
+              
+              <li><code>/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551/metadata.json</code></li>
+              
+            </ul>
+            
+          </div>
+          
+
+          <div class="repro-row">
+            <span class="box-title" style="margin:0;">独立复现命令 (Repro Command)</span>
+            <button type="button" onclick="copyText(this, "python src/text_citation/citation_auditor.py --meta /home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551/metadata.json")">复制命令</button>
+          </div>
+          <pre class="repro"><code>python src/text_citation/citation_auditor.py --meta /home/auditor/10T3/paper_audit/benchmarks/papers/PMC3082551/metadata.json</code></pre>
+
+          <div class="review-box" data-review-fid="F-66C281D77B4F">
+            <strong>双人复核签核：</strong>
+            <label>复核员 A:
+              <select class="rev-r1" onchange="saveReview('F-66C281D77B4F')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <label>复核员 B:
+              <select class="rev-r2" onchange="saveReview('F-66C281D77B4F')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <input type="text" class="rev-notes" placeholder="复核备注 / 原始数据核验记录..." value="" oninput="saveReview('F-66C281D77B4F')">
+          </div>
+        </article>
+      
+      </div>
+    </section>
+  
+    <section class="paper-section" data-paper-id="PMC12074999">
+      <div class="paper-header">
+        <div>
+          <div class="paper-title">Histone H1 deamidation facilitates chromatin relaxation for DNA repair</div>
+          <div class="paper-sub">
+            ID: <code>PMC12074999</code>
+             · DOI: <a href="https://doi.org/10.1038/s41586-025-08835-0" target="_blank" rel="noopener">10.1038/s41586-025-08835-0</a>
+             · PMC12074999
+             · Nature
+             (2025)
+            
+          </div>
+        </div>
+        <div class="paper-badges">
+          <span class="badge badge-L1">L1: 1</span>
+          
+          
+          
+        </div>
+      </div>
+
+      <div class="finding-list">
+      
+      
+        <article class="finding-card"
+          data-fid="F-456B49E40134"
+          data-tier="L1"
+          data-modality="excel_stats"
+          data-search="pmc12074999 10.1038/s41586-025-08835-0 histone h1 deamidation facilitates chromatin relaxation for dna repair excel_constant_offset_copy vector_excel.excel_diff_auditor:v1.0 source data excel 工作表中检出连续浮点测量序列与另一实验组存在一阶差分完全一致的恒定偏移（示例集成测试项）。">
+          <div class="finding-top">
+            <div class="finding-tags">
+              <span class="badge badge-L1">L1</span>
+              <span class="badge badge-mod">Source Data 与统计数值</span>
+              <span class="badge badge-mod">excel_constant_offset_copy</span>
+              <code style="font-size:0.78rem;color:var(--muted);">F-456B49E40134 · vector_excel.excel_diff_auditor:v1.0</code>
+            </div>
+            <div class="conf-wrap">
+              <span>置信度 98.5%</span>
+              <div class="conf-bar"><div class="conf-fill" style="width: 98%;"></div></div>
+            </div>
+          </div>
+
+          <div class="summary-zh">Source Data Excel 工作表中检出连续浮点测量序列与另一实验组存在一阶差分完全一致的恒定偏移（示例集成测试项）。</div>
+
+          <div class="meta-grid">
+            <div class="box">
+              <div class="box-title">定位与元数据 (Location)</div>
+              <table class="kv-table">
+                
+                  
+                    
+                    <tr><td>file</td><td>supp/41586_2025_8835_MOESM5_ESM.xlsx</td></tr>
+                    
+                  
+                    
+                    <tr><td>sheet</td><td>Fig1</td></tr>
+                    
+                  
+                    
+                    <tr><td>cells_or_bbox</td><td>B4:B12 vs D4:D12</td></tr>
+                    
+                  
+                
+              </table>
+            </div>
+            <div class="box">
+              <div class="box-title">客观量化证据 (Technical Evidence)</div>
+              <table class="kv-table">
+                
+                <tr><td>matched_length</td><td>9</td></tr>
+                
+                <tr><td>first_diff_max_abs_err</td><td>1e-12</td></tr>
+                
+                <tr><td>constant_offset</td><td>0.2</td></tr>
+                
+              </table>
+            </div>
+          </div>
+
+          
+          <div class="box" style="margin-bottom:8px;">
+            <div class="box-title">证据产物路径 (Artifacts)</div>
+            <ul style="margin:4px 0 0 18px;padding:0;font-size:0.82rem;">
+              
+              <li><code>/home/auditor/10T3/paper_audit/benchmarks/papers/PMC12074999/supp/41586_2025_8835_MOESM5_ESM.xlsx</code></li>
+              
+            </ul>
+            
+          </div>
+          
+
+          <div class="repro-row">
+            <span class="box-title" style="margin:0;">独立复现命令 (Repro Command)</span>
+            <button type="button" onclick="copyText(this, "python src/vector_excel/excel_auditor.py --dir /home/auditor/10T3/paper_audit/benchmarks/papers/PMC12074999/supp")">复制命令</button>
+          </div>
+          <pre class="repro"><code>python src/vector_excel/excel_auditor.py --dir /home/auditor/10T3/paper_audit/benchmarks/papers/PMC12074999/supp</code></pre>
+
+          <div class="review-box" data-review-fid="F-456B49E40134">
+            <strong>双人复核签核：</strong>
+            <label>复核员 A:
+              <select class="rev-r1" onchange="saveReview('F-456B49E40134')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <label>复核员 B:
+              <select class="rev-r2" onchange="saveReview('F-456B49E40134')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <input type="text" class="rev-notes" placeholder="复核备注 / 原始数据核验记录..." value="" oninput="saveReview('F-456B49E40134')">
+          </div>
+        </article>
+      
+      </div>
+    </section>
+  
+    <section class="paper-section" data-paper-id="PMC7428194">
+      <div class="paper-header">
+        <div>
+          <div class="paper-title">RETRACTED: Biogenic green synthesis of MgO nanoparticles using Saussurea costus biomasses for a comprehensive detection of their antimicrobial, cytotoxicity against MCF-7 breast cancer cells and photocatalysis potentials</div>
+          <div class="paper-sub">
+            ID: <code>PMC7428194</code>
+             · DOI: <a href="https://doi.org/10.1371/journal.pone.0237567" target="_blank" rel="noopener">10.1371/journal.pone.0237567</a>
+             · PMC7428194
+             · PLoS ONE
+             (2020)
+            
+          </div>
+        </div>
+        <div class="paper-badges">
+          <span class="badge badge-L1">L1: 1</span>
+          
+          
+          
+        </div>
+      </div>
+
+      <div class="finding-list">
+      
+      
+        <article class="finding-card"
+          data-fid="F-255167994690"
+          data-tier="L1"
+          data-modality="vector_spectra"
+          data-search="pmc7428194 10.1371/journal.pone.0237567 retracted: biogenic green synthesis of mgo nanoparticles using saussurea costus biomasses for a comprehensive detection of their antimicrobial, cytotoxicity against mcf-7 breast cancer cells and photocatalysis potentials vector_spectra_noise_correlation vector_excel.pdf_vector_spectra:v1.0 pdf 矢量路径提取发现两条不同样品表征谱线的高频噪声残差相关系数显著异常（示例集成测试项）。">
+          <div class="finding-top">
+            <div class="finding-tags">
+              <span class="badge badge-L1">L1</span>
+              <span class="badge badge-mod">PDF 矢量图谱与曲线</span>
+              <span class="badge badge-mod">vector_spectra_noise_correlation</span>
+              <code style="font-size:0.78rem;color:var(--muted);">F-255167994690 · vector_excel.pdf_vector_spectra:v1.0</code>
+            </div>
+            <div class="conf-wrap">
+              <span>置信度 94.1%</span>
+              <div class="conf-bar"><div class="conf-fill" style="width: 94%;"></div></div>
+            </div>
+          </div>
+
+          <div class="summary-zh">PDF 矢量路径提取发现两条不同样品表征谱线的高频噪声残差相关系数显著异常（示例集成测试项）。</div>
+
+          <div class="meta-grid">
+            <div class="box">
+              <div class="box-title">定位与元数据 (Location)</div>
+              <table class="kv-table">
+                
+                  
+                    
+                    <tr><td>file</td><td>paper.pdf</td></tr>
+                    
+                  
+                    
+                    <tr><td>page</td><td>3</td></tr>
+                    
+                  
+                    
+                    <tr><td>figure_or_table</td><td>Fig. 2</td></tr>
+                    
+                  
+                
+              </table>
+            </div>
+            <div class="box">
+              <div class="box-title">客观量化证据 (Technical Evidence)</div>
+              <table class="kv-table">
+                
+                <tr><td>high_freq_pearson_r</td><td>0.968</td></tr>
+                
+                <tr><td>vector_points_compared</td><td>420</td></tr>
+                
+              </table>
+            </div>
+          </div>
+
+          
+          <div class="box" style="margin-bottom:8px;">
+            <div class="box-title">证据产物路径 (Artifacts)</div>
+            <ul style="margin:4px 0 0 18px;padding:0;font-size:0.82rem;">
+              
+              <li><code>/home/auditor/10T3/paper_audit/benchmarks/papers/PMC7428194/paper.pdf</code></li>
+              
+            </ul>
+            
+          </div>
+          
+
+          <div class="repro-row">
+            <span class="box-title" style="margin:0;">独立复现命令 (Repro Command)</span>
+            <button type="button" onclick="copyText(this, "python src/vector_excel/vector_spectra.py --pdf /home/auditor/10T3/paper_audit/benchmarks/papers/PMC7428194/paper.pdf")">复制命令</button>
+          </div>
+          <pre class="repro"><code>python src/vector_excel/vector_spectra.py --pdf /home/auditor/10T3/paper_audit/benchmarks/papers/PMC7428194/paper.pdf</code></pre>
+
+          <div class="review-box" data-review-fid="F-255167994690">
+            <strong>双人复核签核：</strong>
+            <label>复核员 A:
+              <select class="rev-r1" onchange="saveReview('F-255167994690')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <label>复核员 B:
+              <select class="rev-r2" onchange="saveReview('F-255167994690')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <input type="text" class="rev-notes" placeholder="复核备注 / 原始数据核验记录..." value="" oninput="saveReview('F-255167994690')">
+          </div>
+        </article>
+      
+      </div>
+    </section>
+  
+    <section class="paper-section" data-paper-id="PMC13862242">
+      <div class="paper-header">
+        <div>
+          <div class="paper-title">ARHGEF12 promotes prostate cancer progression in association with PI3K-AKT signaling pathway</div>
+          <div class="paper-sub">
+            ID: <code>PMC13862242</code>
+             · DOI: <a href="https://doi.org/10.1371/journal.pone.0364511" target="_blank" rel="noopener">10.1371/journal.pone.0364511</a>
+             · PMC13862242
+             · PLoS ONE
+             (2026)
+            
+          </div>
+        </div>
+        <div class="paper-badges">
+          
+          <span class="badge badge-L2">L2: 1</span>
+          
+          
+        </div>
+      </div>
+
+      <div class="finding-list">
+      
+      
+        <article class="finding-card"
+          data-fid="F-F2328FC253AE"
+          data-tier="L2"
+          data-modality="omics_forensics"
+          data-search="pmc13862242 10.1371/journal.pone.0364511 arhgef12 promotes prostate cancer progression in association with pi3k-akt signaling pathway sra_accession_metadata_check omics_forensics.geo_sra_auditor:v1.0 已抽取文中 geo/sra 原始测序登录号并入队进行 fastq 抽样 sourmash 与 header 核验（示例集成测试项）。">
+          <div class="finding-top">
+            <div class="finding-tags">
+              <span class="badge badge-L2">L2</span>
+              <span class="badge badge-mod">高通量测序与多组学</span>
+              <span class="badge badge-mod">sra_accession_metadata_check</span>
+              <code style="font-size:0.78rem;color:var(--muted);">F-F2328FC253AE · omics_forensics.geo_sra_auditor:v1.0</code>
+            </div>
+            <div class="conf-wrap">
+              <span>置信度 82.0%</span>
+              <div class="conf-bar"><div class="conf-fill" style="width: 82%;"></div></div>
+            </div>
+          </div>
+
+          <div class="summary-zh">已抽取文中 GEO/SRA 原始测序登录号并入队进行 FASTQ 抽样 sourmash 与 Header 核验（示例集成测试项）。</div>
+
+          <div class="meta-grid">
+            <div class="box">
+              <div class="box-title">定位与元数据 (Location)</div>
+              <table class="kv-table">
+                
+                  
+                    
+                    <tr><td>file</td><td>paper.xml</td></tr>
+                    
+                  
+                    
+                    <tr><td>figure_or_table</td><td>Data Availability</td></tr>
+                    
+                  
+                
+              </table>
+            </div>
+            <div class="box">
+              <div class="box-title">客观量化证据 (Technical Evidence)</div>
+              <table class="kv-table">
+                
+                <tr><td>accessions</td><td>[&#39;GSE181294&#39;]</td></tr>
+                
+              </table>
+            </div>
+          </div>
+
+          
+          <div class="box" style="margin-bottom:8px;">
+            <div class="box-title">证据产物路径 (Artifacts)</div>
+            <ul style="margin:4px 0 0 18px;padding:0;font-size:0.82rem;">
+              
+              <li><code>/home/auditor/10T3/paper_audit/benchmarks/papers/PMC13862242/metadata.json</code></li>
+              
+            </ul>
+            
+          </div>
+          
+
+          <div class="repro-row">
+            <span class="box-title" style="margin:0;">独立复现命令 (Repro Command)</span>
+            <button type="button" onclick="copyText(this, "python src/omics_forensics/omics_auditor.py --paper-dir /home/auditor/10T3/paper_audit/benchmarks/papers/PMC13862242")">复制命令</button>
+          </div>
+          <pre class="repro"><code>python src/omics_forensics/omics_auditor.py --paper-dir /home/auditor/10T3/paper_audit/benchmarks/papers/PMC13862242</code></pre>
+
+          <div class="review-box" data-review-fid="F-F2328FC253AE">
+            <strong>双人复核签核：</strong>
+            <label>复核员 A:
+              <select class="rev-r1" onchange="saveReview('F-F2328FC253AE')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <label>复核员 B:
+              <select class="rev-r2" onchange="saveReview('F-F2328FC253AE')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <input type="text" class="rev-notes" placeholder="复核备注 / 原始数据核验记录..." value="" oninput="saveReview('F-F2328FC253AE')">
+          </div>
+        </article>
+      
+      </div>
+    </section>
+  
+    <section class="paper-section" data-paper-id="PMC3012077">
+      <div class="paper-header">
+        <div>
+          <div class="paper-title">Identification of Histone Deacetylase 3 as a Biomarker for Tumor Recurrence Following Liver Transplantation in HBV-Associated Hepatocellular Carcinoma</div>
+          <div class="paper-sub">
+            ID: <code>PMC3012077</code>
+             · DOI: <a href="https://doi.org/10.1371/journal.pone.0014460" target="_blank" rel="noopener">10.1371/journal.pone.0014460</a>
+             · PMC3012077
+             · PLoS ONE
+             (2010)
+            
+          </div>
+        </div>
+        <div class="paper-badges">
+          
+          <span class="badge badge-L2">L2: 1</span>
+          
+          
+        </div>
+      </div>
+
+      <div class="finding-list">
+      
+      
+        <article class="finding-card"
+          data-fid="F-3CDF9A799B68"
+          data-tier="L2"
+          data-modality="seq_reagent"
+          data-search="pmc3012077 10.1371/journal.pone.0014460 identification of histone deacetylase 3 as a biomarker for tumor recurrence following liver transplantation in hbv-associated hepatocellular carcinoma iclac_misidentified_cell_line seq_reagent.iclac_seek_blastn:v1.0 全文提及 iclac 登记的已知交叉污染/误认细胞系且包含待 blast 核验引物序列（示例集成测试项）。">
+          <div class="finding-top">
+            <div class="finding-tags">
+              <span class="badge badge-L2">L2</span>
+              <span class="badge badge-mod">核酸序列与试剂细胞系</span>
+              <span class="badge badge-mod">iclac_misidentified_cell_line</span>
+              <code style="font-size:0.78rem;color:var(--muted);">F-3CDF9A799B68 · seq_reagent.iclac_seek_blastn:v1.0</code>
+            </div>
+            <div class="conf-wrap">
+              <span>置信度 91.0%</span>
+              <div class="conf-bar"><div class="conf-fill" style="width: 91%;"></div></div>
+            </div>
+          </div>
+
+          <div class="summary-zh">全文提及 ICLAC 登记的已知交叉污染/误认细胞系且包含待 BLAST 核验引物序列（示例集成测试项）。</div>
+
+          <div class="meta-grid">
+            <div class="box">
+              <div class="box-title">定位与元数据 (Location)</div>
+              <table class="kv-table">
+                
+                  
+                    
+                    <tr><td>file</td><td>paper.xml</td></tr>
+                    
+                  
+                    
+                    <tr><td>figure_or_table</td><td>Materials &amp; Methods</td></tr>
+                    
+                  
+                
+              </table>
+            </div>
+            <div class="box">
+              <div class="box-title">客观量化证据 (Technical Evidence)</div>
+              <table class="kv-table">
+                
+                <tr><td>iclac_lines</td><td>[&#39;SMMC-7721&#39;]</td></tr>
+                
+                <tr><td>primer_candidates</td><td>0</td></tr>
+                
+              </table>
+            </div>
+          </div>
+
+          
+          <div class="box" style="margin-bottom:8px;">
+            <div class="box-title">证据产物路径 (Artifacts)</div>
+            <ul style="margin:4px 0 0 18px;padding:0;font-size:0.82rem;">
+              
+              <li><code>/home/auditor/10T3/paper_audit/benchmarks/papers/PMC3012077/metadata.json</code></li>
+              
+            </ul>
+            
+          </div>
+          
+
+          <div class="repro-row">
+            <span class="box-title" style="margin:0;">独立复现命令 (Repro Command)</span>
+            <button type="button" onclick="copyText(this, "python src/seq_reagent/primer_blast.py --paper-dir /home/auditor/10T3/paper_audit/benchmarks/papers/PMC3012077")">复制命令</button>
+          </div>
+          <pre class="repro"><code>python src/seq_reagent/primer_blast.py --paper-dir /home/auditor/10T3/paper_audit/benchmarks/papers/PMC3012077</code></pre>
+
+          <div class="review-box" data-review-fid="F-3CDF9A799B68">
+            <strong>双人复核签核：</strong>
+            <label>复核员 A:
+              <select class="rev-r1" onchange="saveReview('F-3CDF9A799B68')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <label>复核员 B:
+              <select class="rev-r2" onchange="saveReview('F-3CDF9A799B68')">
+                <option value="pending" selected>待复核</option>
+                <option value="confirmed" >确认异常</option>
+                <option value="needs_raw_data" >待核原数</option>
+                <option value="false_positive" >误报</option>
+              </select>
+            </label>
+            <input type="text" class="rev-notes" placeholder="复核备注 / 原始数据核验记录..." value="" oninput="saveReview('F-3CDF9A799B68')">
+          </div>
+        </article>
+      
+      </div>
+    </section>
+  
+    <section class="paper-section" data-paper-id="PMC10589265">
+      <div class="paper-header">
+        <div>
+          <div class="paper-title">Lactylation of METTL16 promotes cuproptosis via m6A-modification on FDX1 mRNA in gastric cancer</div>
+          <div class="paper-sub">
+            ID: <code>PMC10589265</code>
+             · DOI: <a href="https://doi.org/10.1038/s41467-023-42025-8" target="_blank" rel="noopener">10.1038/s41467-023-42025-8</a>
+             · PMC10589265
+             · Nature Communications
+             (2023)
+            
+          </div>
+        </div>
+        <div class="paper-badges">
+          
+          
+          
+          <span class="badge badge-ok">未检出自动化异常</span>
+        </div>
+      </div>
+
+      <div class="finding-list">
+      
+        <div class="meta-line">所有已运行检测模块未在该论文中触发告警。</div>
+      
+      
+      </div>
+    </section>
+  
+  </div>
+
+  <div id="emptyState" class="empty-state" style="display:none;">当前筛选条件下无匹配发现项。</div>
+  <footer>Paper Data Integrity Audit System · Unified Multi-Modal Dashboard · Local/R1/R2 Collaborative Architecture</footer>
+</div>
+
+<script>
+const REPORT_KEY = "paper_audit_reviews_AUDIT-FE0AFF549D";
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  try { localStorage.setItem("paper_audit_theme", next); } catch(e) {}
+}
+function copyText(btn, text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent; btn.textContent = "已复制";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    });
+  }
+}
+function loadAllReviews() {
+  try { return JSON.parse(localStorage.getItem(REPORT_KEY) || "{}"); } catch(e) { return {}; }
+}
+function saveReview(fid) {
+  const box = document.querySelector(`[data-review-fid="${fid}"]`);
+  if (!box) return;
+  const store = loadAllReviews();
+  store[fid] = {
+    reviewer_1_verdict: box.querySelector(".rev-r1").value,
+    reviewer_2_verdict: box.querySelector(".rev-r2").value,
+    notes: box.querySelector(".rev-notes").value,
+    updated_at: new Date().toISOString()
+  };
+  try { localStorage.setItem(REPORT_KEY, JSON.stringify(store)); } catch(e) {}
+  applyFilters();
+}
+function restoreReviews() {
+  try {
+    const savedTheme = localStorage.getItem("paper_audit_theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  } catch(e) {}
+  const store = loadAllReviews();
+  for (const [fid, val] of Object.entries(store)) {
+    const box = document.querySelector(`[data-review-fid="${fid}"]`);
+    if (!box) continue;
+    if (val.reviewer_1_verdict) box.querySelector(".rev-r1").value = val.reviewer_1_verdict;
+    if (val.reviewer_2_verdict) box.querySelector(".rev-r2").value = val.reviewer_2_verdict;
+    if (typeof val.notes === "string") box.querySelector(".rev-notes").value = val.notes;
+  }
+}
+function exportReviewDecisions() {
+  const payload = {
+    report_id: "AUDIT-FE0AFF549D",
+    exported_at: new Date().toISOString(),
+    decisions: {}
+  };
+  document.querySelectorAll("[data-review-fid]").forEach(box => {
+    const fid = box.getAttribute("data-review-fid");
+    payload.decisions[fid] = {
+      reviewer_1_verdict: box.querySelector(".rev-r1").value,
+      reviewer_2_verdict: box.querySelector(".rev-r2").value,
+      notes: box.querySelector(".rev-notes").value
+    };
+  });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "review_decisions_AUDIT-FE0AFF549D.json";
+  a.click();
+}
+function applyFilters() {
+  const tier = document.getElementById("filterTier").value;
+  const mod = document.getElementById("filterModality").value;
+  const verdict = document.getElementById("filterVerdict").value;
+  const q = document.getElementById("filterQuery").value.trim().toLowerCase();
+  let visibleCards = 0;
+  document.querySelectorAll(".paper-section").forEach(sec => {
+    const cards = sec.querySelectorAll(".finding-card");
+    if (cards.length === 0) {
+      const showClean = (tier === "ALL" && mod === "ALL" && verdict === "ALL" && !q);
+      sec.style.display = showClean ? "" : "none";
+      return;
+    }
+    let anyVisible = false;
+    cards.forEach(card => {
+      const cTier = card.getAttribute("data-tier");
+      const cMod = card.getAttribute("data-modality");
+      const cSearch = card.getAttribute("data-search") || "";
+      const r1 = card.querySelector(".rev-r1")?.value || "pending";
+      const r2 = card.querySelector(".rev-r2")?.value || "pending";
+      let ok = true;
+      if (tier !== "ALL" && cTier !== tier) ok = false;
+      if (mod !== "ALL" && cMod !== mod) ok = false;
+      if (verdict !== "ALL" && r1 !== verdict && r2 !== verdict) ok = false;
+      if (q && !cSearch.includes(q)) ok = false;
+      card.style.display = ok ? "" : "none";
+      if (ok) { anyVisible = true; visibleCards++; }
+    });
+    sec.style.display = anyVisible ? "" : "none";
+  });
+  document.getElementById("visibleCount").textContent = `当前显示 ${visibleCards} 条异常项`;
+  document.getElementById("emptyState").style.display = (visibleCards === 0 && document.querySelectorAll(".finding-card").length > 0) ? "" : "none";
+}
+restoreReviews();
+applyFilters();
+</script>
+</body>
+</html>

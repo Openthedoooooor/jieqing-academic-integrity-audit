@@ -1,0 +1,85 @@
+{
+  "cluster_id": "C180",
+  "title": "M15 & C170 Ring-1 Escalation + 4 Major Unaudited Universities Ring-3 (ECNU, BNU, SWU, SZU)",
+  "server": "R2",
+  "workdir": "~/audit_C180_ecnu_bnu_swu_szu/",
+  "max_workers": 6,
+  "date_utc": "2026-12-20",
+  "zero_overlap_shield": {
+    "pmids_excluded": 82070,
+    "pmcids_excluded": 41415,
+    "dois_excluded": 77383,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0,
+    "doi_overlap": 0,
+    "internal_dup_pmcid": 0,
+    "internal_dup_doi": 0
+  },
+  "denominators": {
+    "total_unique_papers": 116,
+    "arm1_ring1_xml_papers": 36,
+    "arm2_ring3_open_excel_papers": 80,
+    "arm2_distinct_primary_last_pis": 80,
+    "workbooks_scanned_total": 118,
+    "xlsx_body_only_rescanned": 96,
+    "raw_excel_alerts": 23135,
+    "closed_form_xml_hits": 0,
+    "iclac_raw_hits": 1,
+    "iclac_verified_hits": 0
+  },
+  "verified_findings": {
+    "l1_count": 2,
+    "l2_count": 0,
+    "arm2_l1_rate": "2/80 (2.50%)",
+    "hits": [
+      {
+        "tier": "L1",
+        "hub_id": "SWU",
+        "institution": "Southwest University (SWU)",
+        "pi_name": "Chong Li",
+        "pmid": "40210849",
+        "pmcid": "PMC11986143",
+        "doi": "10.1038/s41467-025-58746-x",
+        "year": 2025,
+        "journal": "Nature Communications",
+        "live_status": "Unretracted (Crossref updated-by=0; PubMed pubtype=['Journal Article'])",
+        "workbook": "41467_2025_58746_MOESM7_ESM.xlsx",
+        "formula_count": 0,
+        "core_creator": "kaicheng tang",
+        "core_modified": "2025-03-22T07:40:43Z",
+        "mechanism": "Exact multi-curve scalar-scaling fabrication (/1.1, /1.1, /1.2) across 137 wavelengths in Supplementary Fig. 4 (panel Fig. S5d FRET titration).",
+        "evidence_plate": "evidence/SWU_PMC11986143_SuppFig4-14.png"
+      },
+      {
+        "tier": "L1",
+        "hub_id": "ECNU",
+        "institution": "East China Normal University (ECNU)",
+        "pi_name": "Zhonghai Zhang",
+        "pmid": "39396084",
+        "pmcid": "PMC11470939",
+        "doi": "10.1038/s41467-024-53154-z",
+        "year": 2024,
+        "journal": "Nature Communications",
+        "live_status": "Unretracted (Crossref updated-by=0; PubMed pubtype=['Journal Article', \"Research Support, Non-U.S. Gov't\"])",
+        "workbook": "41467_2024_53154_MOESM6_ESM.xlsx",
+        "formula_count": 0,
+        "core_creator": "Fiona Gillespie",
+        "core_last_modified_by": "中海 张",
+        "core_modified": "2024-09-26T02:56:27Z",
+        "mechanism": "1,799/1,800 (99.944%) bit-identical IEEE-754 curve duplication (1,168 unique values, R3-R1801) between Fig. 3h ('Cu1-TiO2-x/TET') and Fig. 3i ('Cu1-TiO2-x/Z-MOF/TET/BSA').",
+        "evidence_plate": "evidence/ECNU_PMC11470939_Fig3_p5-05.png"
+      }
+    ]
+  },
+  "excluded_false_positives": [
+    "BNU PMC13469592 ICLAC '222' -> citation superscript on Mg3(Bi,Sb)2",
+    "BNU PMC13168333 const_ratio_affine -> header-row scan-rate outlier; actual CV curves independent (r_diff=0.894-0.987)",
+    "BNU PMC13181028 body_scalar_scaling -> shifted Time (ns) x-axis columns; actual photon-counting decays independent",
+    "ECNU PMC13720032 const_ratio_affine -> R3 Time/fs header outlier; actual TA spectra independent (r_diff=0.25-0.58)",
+    "SZU PMC13796323 const_ratio_affine -> exact count/percentage normalization (152.79, 118.93)",
+    "ECNU PMC11014942 live_fab_formula -> exact denominator proportion (E3/1968)",
+    "BNU PMC13478288 live_fab_formula -> legitimate scoring conversion (I3*25%*100)",
+    "SZU PMC13518900 live_fab_formula -> unit conversion (C3*0.005)",
+    "SZU PMC12715192 live_fab_formula -> genome coordinate span (J513+22)"
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Method Wave M2 (Tier-2 QA) — Medical AI Closed-Form Metrics Audit</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f6f8fa; color: #1f2328; }
+  header { background: #0f172a; color: #f8fafc; padding: 24px 32px; }
+  header h1 { margin: 0 0 6px 0; font-size: 20px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+  main { max-width: 1200px; margin: 20px auto; padding: 0 20px 40px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 16px; }
+  .card .lbl { font-size: 12px; color: #57606a; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: #0f172a; }
+  .card .sub { font-size: 12px; color: #57606a; margin-top: 2px; }
+  section { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px 20px; margin-bottom: 18px; }
+  h2 { margin: 0 0 12px 0; font-size: 16px; border-bottom: 1px solid #eaeef2; padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #eaeef2; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; font-weight: 600; }
+  .num { text-align: right; white-space: nowrap; }
+  code { background: #eff1f3; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Method Wave M2 (Tier-2 QA Verified) — Medical AI Closed-Form Metrics Audit</h1>
+  <p>Unbiased PMC OA JATS XML (2021–2026) | Cited-Lit &amp; Multi-Class Purged | AUC-Gated Collisions | Live PubMed Unretracted Check</p>
+</header>
+<main>
+  <div class="kpis">
+    <div class="card"><div class="lbl">Arm A (China) L1</div><div class="val">102 / 1,378</div><div class="sub">7.40% L1 | 140 L2 (17.56% L1+L2)</div></div>
+    <div class="card"><div class="lbl">Arm B (US/EU) L1</div><div class="val">14 / 307</div><div class="sub">4.56% L1 | 13 L2 (8.79% L1+L2)</div></div>
+    <div class="card"><div class="lbl">Fisher Exact (CN vs US/EU)</div><div class="val">OR 1.673</div><div class="sub">L1 p = 0.08106 | L1+L2 p = 9.5e-05</div></div>
+    <div class="card"><div class="lbl">PubMed / Quarantine</div><div class="val">0 Retr.</div><div class="sub">116 L1 checked | 0 overlap | 0 CN∩US/EU</div></div>
+  </div>
+  <section>
+    <h2>Closed-Form Detector Breakdown (Post-Tier-2 QA)</h2>
+    <table><thead><tr><th>Detector</th><th class="num">CN L1 (Rate)</th><th class="num">CN L2</th><th class="num">US/EU L1 (Rate)</th><th class="num">US/EU L2</th></tr></thead><tbody><tr><td><code>accuracy_outside_sens_spec</code></td><td class='num'><b>57</b> (4.14%)</td><td class='num'>49</td><td class='num'>5 (1.63%)</td><td class='num'>3</td></tr>
+<tr><td><code>f1_exceeds_harmonic_bound</code></td><td class='num'><b>29</b> (2.10%)</td><td class='num'>40</td><td class='num'>4 (1.30%)</td><td class='num'>9</td></tr>
+<tr><td><code>youden_mismatch</code></td><td class='num'><b>4</b> (0.29%)</td><td class='num'>1</td><td class='num'>1 (0.33%)</td><td class='num'>0</td></tr>
+<tr><td><code>tp_fp_tn_fn_rate_mismatch</code></td><td class='num'><b>2</b> (0.15%)</td><td class='num'>2</td><td class='num'>3 (0.98%)</td><td class='num'>0</td></tr>
+<tr><td><code>repeated_stat_collision</code></td><td class='num'><b>13</b> (0.94%)</td><td class='num'>107</td><td class='num'>4 (1.30%)</td><td class='num'>5</td></tr></tbody></table>
+  </section>
+  <section>
+    <h2>Year Breakdown (2021–2026)</h2>
+    <table><thead><tr><th>Arm_Year</th><th class="num">Scanned</th><th class="num">Perf-Table N</th><th class="num">L1</th><th class="num">L2</th><th class="num">Clean</th><th class="num">L1 Rate</th><th class="num">L1+L2 Rate</th></tr></thead><tbody><tr><td><code>CN_2021</code></td><td class='num'>138</td><td class='num'>79</td><td class='num'><b>6</b></td><td class='num'>5</td><td class='num'>68</td><td class='num'>7.59%</td><td class='num'>13.92%</td></tr>
+<tr><td><code>CN_2022</code></td><td class='num'>192</td><td class='num'>116</td><td class='num'><b>7</b></td><td class='num'>11</td><td class='num'>98</td><td class='num'>6.03%</td><td class='num'>15.52%</td></tr>
+<tr><td><code>CN_2023</code></td><td class='num'>219</td><td class='num'>141</td><td class='num'><b>15</b></td><td class='num'>12</td><td class='num'>114</td><td class='num'>10.64%</td><td class='num'>19.15%</td></tr>
+<tr><td><code>CN_2024</code></td><td class='num'>341</td><td class='num'>229</td><td class='num'><b>17</b></td><td class='num'>19</td><td class='num'>193</td><td class='num'>7.42%</td><td class='num'>15.72%</td></tr>
+<tr><td><code>CN_2025</code></td><td class='num'>647</td><td class='num'>435</td><td class='num'><b>38</b></td><td class='num'>46</td><td class='num'>351</td><td class='num'>8.74%</td><td class='num'>19.31%</td></tr>
+<tr><td><code>CN_2026</code></td><td class='num'>569</td><td class='num'>378</td><td class='num'><b>19</b></td><td class='num'>47</td><td class='num'>312</td><td class='num'>5.03%</td><td class='num'>17.46%</td></tr>
+<tr><td><code>USEU_2021</code></td><td class='num'>55</td><td class='num'>28</td><td class='num'><b>1</b></td><td class='num'>1</td><td class='num'>26</td><td class='num'>3.57%</td><td class='num'>7.14%</td></tr>
+<tr><td><code>USEU_2022</code></td><td class='num'>66</td><td class='num'>27</td><td class='num'><b>0</b></td><td class='num'>1</td><td class='num'>26</td><td class='num'>0.00%</td><td class='num'>3.70%</td></tr>
+<tr><td><code>USEU_2023</code></td><td class='num'>76</td><td class='num'>28</td><td class='num'><b>2</b></td><td class='num'>1</td><td class='num'>25</td><td class='num'>7.14%</td><td class='num'>10.71%</td></tr>
+<tr><td><code>USEU_2024</code></td><td class='num'>130</td><td class='num'>41</td><td class='num'><b>1</b></td><td class='num'>1</td><td class='num'>39</td><td class='num'>2.44%</td><td class='num'>4.88%</td></tr>
+<tr><td><code>USEU_2025</code></td><td class='num'>221</td><td class='num'>96</td><td class='num'><b>2</b></td><td class='num'>5</td><td class='num'>89</td><td class='num'>2.08%</td><td class='num'>7.29%</td></tr>
+<tr><td><code>USEU_2026</code></td><td class='num'>220</td><td class='num'>87</td><td class='num'><b>8</b></td><td class='num'>4</td><td class='num'>75</td><td class='num'>9.20%</td><td class='num'>13.79%</td></tr></tbody></table>
+  </section>
+  <section>
+    <h2>Top Verified China L1 Cases (Sample of 25)</h2>
+    <table><thead><tr><th>PMCID</th><th>Year</th><th>Journal</th><th>Detector</th><th>PubMed</th><th>Table / Row</th><th>Mathematical Evidence</th></tr></thead><tbody><tr><td><code>PMC9394801</code></td><td>2022</td><td>PLoS ONE</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 1 / Abdallah</td><td>Binary mathematical impossibility: Accuracy=0.9402 strictly outside [Sens,Spec]=[0.0162, 0.6145] by 0.3257.</td></tr>
+<tr><td><code>PMC12825770</code></td><td>2025</td><td>International Journal of Surge</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / Rad model</td><td>Binary mathematical impossibility: Accuracy=0.359 strictly outside [Sens,Spec]=[0.667, 0.7] by 0.3080.</td></tr>
+<tr><td><code>PMC11269194</code></td><td>2024</td><td>Frontiers in Oncology</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / wavelet_HLH_ngtdm_Stre</td><td>Binary mathematical impossibility: Accuracy=0.622 strictly outside [Sens,Spec]=[0.842, 0.842] by 0.2200.</td></tr>
+<tr><td><code>PMC13254217</code></td><td>2026</td><td>FASEB BioAdvances</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>TABLE 4 / LightGBM</td><td>Binary mathematical impossibility: Accuracy=0.762 strictly outside [Sens,Spec]=[0.522, 0.549] by 0.2130.</td></tr>
+<tr><td><code>PMC8991509</code></td><td>2022</td><td>Orphanet Journal of Rare Disea</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / LDH</td><td>Binary mathematical impossibility: Accuracy=0.6292 strictly outside [Sens,Spec]=[0.1842, 0.4409] by 0.1883.</td></tr>
+<tr><td><code>PMC11997054</code></td><td>2025</td><td>Scientific Reports</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 6 / </td><td>Binary mathematical impossibility: Accuracy=0.6341 strictly outside [Sens,Spec]=[0.7952, 0.8] by 0.1611.</td></tr>
+<tr><td><code>PMC12090640</code></td><td>2025</td><td>BMC Medical Imaging</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / XGBOOST</td><td>Binary mathematical impossibility: Accuracy=0.903 strictly outside [Sens,Spec]=[0.606, 0.745] by 0.1580.</td></tr>
+<tr><td><code>PMC12003451</code></td><td>2025</td><td>Neuroradiology</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / T2FLAIR</td><td>Binary mathematical impossibility: Accuracy=0.68 strictly outside [Sens,Spec]=[0.83, 0.86] by 0.1500.</td></tr>
+<tr><td><code>PMC11339247</code></td><td>2024</td><td>iScience</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 4 / eGFR</td><td>Binary mathematical impossibility: Accuracy=1.0 strictly outside [Sens,Spec]=[0.413, 0.857] by 0.1430.</td></tr>
+<tr><td><code>PMC12270886</code></td><td>2025</td><td>Frontiers in Oncology</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 4 / Training cohort</td><td>Binary mathematical impossibility: Accuracy=0.785 strictly outside [Sens,Spec]=[0.926, 0.93] by 0.1410.</td></tr>
+<tr><td><code>PMC12315366</code></td><td>2025</td><td>BMC Public Health</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 4 / Logistic Regression</td><td>Binary mathematical impossibility: Accuracy=0.93 strictly outside [Sens,Spec]=[0.68, 0.79] by 0.1400.</td></tr>
+<tr><td><code>PMC8979591</code></td><td>2022</td><td>Clinical Interventions in Agin</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / KNN, mean</td><td>Binary mathematical impossibility: Accuracy=0.863 strictly outside [Sens,Spec]=[0.576, 0.741] by 0.1220.</td></tr>
+<tr><td><code>PMC12401327</code></td><td>2025</td><td>Medicine</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / RF</td><td>Binary mathematical impossibility: Accuracy=0.72 strictly outside [Sens,Spec]=[0.36, 0.6] by 0.1200.</td></tr>
+<tr><td><code>PMC10643591</code></td><td>2023</td><td>Journal of Gastrointestinal On</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / Xception</td><td>Binary mathematical impossibility: Accuracy=0.67 strictly outside [Sens,Spec]=[0.7888, 0.8174] by 0.1188.</td></tr>
+<tr><td><code>PMC10521561</code></td><td>2023</td><td>World Journal of Surgical Onco</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / SUV/liver</td><td>Binary mathematical impossibility: Accuracy=0.946 strictly outside [Sens,Spec]=[0.722, 0.83] by 0.1160.</td></tr>
+<tr><td><code>PMC10882134</code></td><td>2024</td><td>Heliyon</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / Beyes</td><td>Binary mathematical impossibility: Accuracy=0.688 strictly outside [Sens,Spec]=[0.556, 0.577] by 0.1110.</td></tr>
+<tr><td><code>PMC10317593</code></td><td>2023</td><td>Thoracic Cancer</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>TABLE 3 / Traditional radiomics</td><td>Binary mathematical impossibility: Accuracy=0.78 strictly outside [Sens,Spec]=[0.64, 0.67] by 0.1100.</td></tr>
+<tr><td><code>PMC13289433</code></td><td>2026</td><td>BMC Medical Imaging</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 4 / Clinical Model</td><td>Binary mathematical impossibility: Accuracy=0.74 strictly outside [Sens,Spec]=[0.85, 0.9] by 0.1100.</td></tr>
+<tr><td><code>PMC10642475</code></td><td>2023</td><td>World Journal of Gastrointesti</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 4 / Decision tree</td><td>Binary mathematical impossibility: Accuracy=0.951 strictly outside [Sens,Spec]=[0.833, 0.862] by 0.0890.</td></tr>
+<tr><td><code>PMC12584552</code></td><td>2025</td><td>BMC Infectious Diseases</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / T2WI model</td><td>Binary mathematical impossibility: Accuracy=0.7786 strictly outside [Sens,Spec]=[0.6892, 0.6915] by 0.0871.</td></tr>
+<tr><td><code>PMC11380408</code></td><td>2024</td><td>BMC Medical Imaging</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / </td><td>Binary mathematical impossibility: Accuracy=0.881 strictly outside [Sens,Spec]=[0.761, 0.794] by 0.0870.</td></tr>
+<tr><td><code>PMC12542241</code></td><td>2025</td><td>BMC Medical Imaging</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 5 / ViT</td><td>Binary mathematical impossibility: Accuracy=0.664 strictly outside [Sens,Spec]=[0.75, 0.825] by 0.0860.</td></tr>
+<tr><td><code>PMC13368566</code></td><td>2026</td><td>Frontiers in Endocrinology</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3 / LightGBM</td><td>Binary mathematical impossibility: Accuracy=0.833 strictly outside [Sens,Spec]=[0.719, 0.747] by 0.0860.</td></tr>
+<tr><td><code>PMC12448597</code></td><td>2025</td><td>The Journal of Clinical Endocr</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 3. / Ipsilateral lateral LN</td><td>Binary mathematical impossibility: Accuracy=0.728 strictly outside [Sens,Spec]=[0.807, 0.935] by 0.0790.</td></tr>
+<tr><td><code>PMC8105820</code></td><td>2021</td><td>Annals of Translational Medici</td><td><code>accuracy_outside_sens_spec</code></td><td>UNRETRACTED</td><td>Table 2 / Nomogram</td><td>Binary mathematical impossibility: Accuracy=0.7879 strictly outside [Sens,Spec]=[0.864, 0.9231] by 0.0761.</td></tr></tbody></table>
+  </section>
+</main>
+</body>
+</html>

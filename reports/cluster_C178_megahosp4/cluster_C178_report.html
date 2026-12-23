@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C178 — Chinese Mega-Hospital Flagships Ring-3 Benchmark</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 24px auto; max-width: 1040px; padding: 0 20px; color: #1e293b; background: #f8fafc; }
+h1 { color: #0f172a; border-bottom: 2px solid #0ea5e9; padding-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 24px; }
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; }
+.card .num { font-size: 26px; font-weight: 700; color: #0f172a; }
+.card .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+.ok { color: #15803d; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 14px 0 24px; font-size: 14px; }
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+th { background: #f1f5f9; color: #334155; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+ul { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 28px; }
+li { margin: 6px 0; font-size: 14px; }
+.foot { font-size: 12px; color: #64748b; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>Cluster C178 — 4 Unaudited Chinese Mega-Hospital Flagships (2022–2026)</h1>
+<p>Ring-3 Open-Excel Forensic Benchmark: <code>NJGLH</code>, <code>GDPH</code>, <code>SHGH</code>, <code>CQMU1</code> &middot; Zero-Overlap Shield: <code>62,091</code> DOIs / <code>66,786</code> PMIDs / <code>26,303</code> PMCIDs (<code>overlap = 0</code>).</p>
+<div class="grid">
+  <div class="card"><div class="num">77</div><div class="lbl">Open-Excel Papers (Target 80)</div></div>
+  <div class="card"><div class="num">350</div><div class="lbl">Excel Workbooks Scanned</div></div>
+  <div class="card"><div class="num ok">0 / 77</div><div class="lbl">Verified L1 Hits (0.00%)</div></div>
+  <div class="card"><div class="num ok">0 / 77</div><div class="lbl">Verified L2 Hits (0.00%)</div></div>
+</div>
+<h2>Per-Hub Benchmark Breakdown</h2>
+<table>
+<thead><tr><th>Hub</th><th>Hospital</th><th>Papers</th><th>Excel</th><th>XML</th><th>Raw Flags</th><th>L1</th><th>L2</th><th>Prior Errata</th></tr></thead>
+<tbody>
+<tr><td><code>NJGLH</code></td><td>Nanjing Drum Tower Hospital</td><td>18/20</td><td>189</td><td>16</td><td>98</td><td class='ok'>0</td><td class='ok'>0</td><td>1</td></tr>
+<tr><td><code>GDPH</code></td><td>Guangdong Provincial People&#x27;s Hospital</td><td>19/20</td><td>61</td><td>17</td><td>108</td><td class='ok'>0</td><td class='ok'>0</td><td>1</td></tr>
+<tr><td><code>SHGH</code></td><td>Shanghai General Hospital</td><td>20/20</td><td>58</td><td>17</td><td>154</td><td class='ok'>0</td><td class='ok'>0</td><td>0</td></tr>
+<tr><td><code>CQMU1</code></td><td>First Affiliated Hospital of Chongqing Medical University</td><td>20/20</td><td>42</td><td>19</td><td>54</td><td class='ok'>0</td><td class='ok'>0</td><td>0</td></tr>
+</tbody>
+</table>
+<h2>0.0% False-Positive Gate Triage Notes</h2>
+<ul>
+<li>ICLAC v14 Table-1 body hit PMID=37005436 (&#x27;222&#x27;, contam=PA1): verified FP — matches MS-222 tricaine anesthetic and LC-MS/MS fragment m/z 222.1110.</li>
+<li>seeded_stream_affine GDPH PMID=41028837 (Nat Cell Biol 2025, Wei Zhao): verified benign — microscopy Distance [um] line-scan axes (Fig. 4d) and 2-fold serial dilution concentrations (ED Fig. 5b).</li>
+<li>seeded_stream_affine SHGH PMID=36310238 (Commun Biol 2022, Ruilan Wang): verified benign — calcium-imaging time(s) axes.</li>
+<li>seeded_stream_affine GDPH PMID=39168969 (Cell Death Dis 2024, Juli Liu): verified benign — MACS2 ChIP/ATAC-seq peak coordinates (start/end/abs_summit).</li>
+<li>seeded_stream_affine SHGH PMID=40715137 (Nat Commun 2025, Da Lin): verified benign — VEP genomic variant coordinates (Start/Stop).</li>
+<li>constant_ratio_zero_f CQMU1 PMID=41298370 (Nat Commun 2025, Guo-Jun Chen): verified benign — GO enrichment table (Bgratio = Bg/7279, ExpectedCount = 1271*Bgratio).</li>
+<li>constant_ratio_zero_f NJGLH PMID=39805883 (Sci Rep 2025, Ran Mo): verified benign — BAPC global pyoderma incidence prediction intervals tracking GBD rates.</li>
+<li>constant_ratio_zero_f SHGH PMID=40715137 (Nat Commun 2025, Da Lin): verified benign — SV percentage = SV number / 16 * 100% (6.25% per SV).</li>
+<li>any_position_midpoint (156 raw flags): 0 with parity_leak=true; all verified background rounding/normalization noise.</li>
+<li>fractional_tail_null_scored (111 raw flags) &amp; exact_block_clone (101 raw flags) &amp; double_upload (14 pairs): verified benign MR GWAS summary stats, WGCNA correlation modules, symmetric Euclidean distance matrices, Prism ANOVA exports, LC-MS/MS peptides, and companion tables.</li>
+</ul>
+<p class="foot">Generated 2026-12-20T14:41:36Z on R2 (max_workers=6). Standalone zero-CDN HTML report. Live PubMed check: 77/77 checked (0 retractions, 0 EoCs, 2 prior ErratumIn).</p>
+</body>
+</html>

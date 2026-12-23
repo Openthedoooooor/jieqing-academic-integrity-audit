@@ -1,0 +1,4097 @@
+[
+  {
+    "doi": "10.3389/fmed.2026.1786209",
+    "pmcid": "PMC13216482",
+    "pmid": "42221116",
+    "journal": "Frontiers in Medicine",
+    "pub_year": "2026",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC13216482.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "two-sided",
+        "count": 1,
+        "ctx": "HAP) values were used for interpretability analysis. All statistical tests were two-sided, and a P &lt; 0.05 was considered statistically significant. Results Comparison of baseline characteristics between training and validation"
+      },
+      {
+        "kw": "fisher",
+        "count": 1,
+        "ctx": "al data are presented as number (percentage) and compared using the χ 2 test or Fisher’s exact test. In the training set, univariate analysis was first conducted to screen variables associated with treatment efficacy. These st"
+      },
+      {
+        "kw": "robust",
+        "count": 4,
+        "ctx": "ted for assessing osteoporosis treatment efficacy. The RF-based model exhibited robust predictive performance and clinical utility. It shows potential for pre-therapeutic identification of high-risk patients, facilitating prec"
+      },
+      {
+        "kw": "micro",
+        "count": 3,
+        "ctx": " Osteoporosis is a systemic skeletal disease characterized by low bone mass and microarchitectural deterioration of bone tissue, leading to increased bone fragility and susceptibility to fracture ( 1 ). With the intensifying "
+      },
+      {
+        "kw": "cross-validation",
+        "count": 5,
+        "ctx": "ure selection. The optimal penalty coefficient (λ) was determined using 10-fold cross-validation. The variables selected by LASSO were further included in a multivariate logistic regression analysis to calculate the odds ratio (OR) and "
+      },
+      {
+        "kw": "fold",
+        "count": 6,
+        "ctx": " feature selection. The optimal penalty coefficient (λ) was determined using 10-fold cross-validation. The variables selected by LASSO were further included in a multivariate logistic regression analysis to calculate the odd"
+      },
+      {
+        "kw": "logistic regression",
+        "count": 10,
+        "ctx": " Absolute Shrinkage and Selection Operator (LASSO) regression, and multivariate logistic regression were used to determine independent predictors. Three machine learning models—Random Forest (RF), Support Vector Machine (SVM), and K-Neares"
+      }
+    ],
+    "tables": [
+      {
+        "label": "TABLE 2",
+        "caption": "Univariate analysis of treatment efficacy in the training set.",
+        "footnote": "",
+        "rows": [
+          [
+            "Variables",
+            "Ineffective treatment group ( n = 79)",
+            "Effective treatment group ( n = 301)",
+            "t /χ 2",
+            "P"
+          ],
+          [
+            "Age (years)",
+            "68.65 ± 7.62",
+            "66.92 ± 8.02",
+            "1.723",
+            "0.085"
+          ],
+          [
+            "BMI (kg/m 2 )",
+            "21.86 ± 3.25",
+            "22.51 ± 3.52",
+            "1.483",
+            "0.138"
+          ],
+          [
+            "Gender (male/female)",
+            "28(35.44%)/51(64.56%)",
+            "77(25.58%)/224(74.42%)",
+            "3.043",
+            "0.081"
+          ],
+          [
+            "Smoking history (Yes/No)",
+            "16(20.25%)/63(79.75%)",
+            "62(20.60%)/239(79.40%)",
+            "0.004",
+            "0.945"
+          ],
+          [
+            "Alcohol use history (yes/no)",
+            "10(12.66%)/69(87.34%)",
+            "36(11.96%)/265(88.04%)",
+            "0.028",
+            "0.865"
+          ],
+          [
+            "Comorbid hypertension (yes/no)",
+            "33(41.77%)/46(58.23%)",
+            "121(40.20%)/180(59.80%)",
+            "0.064",
+            "0.800"
+          ],
+          [
+            "Comorbid diabetes (yes/no)",
+            "29(36.71%)/50(63.29%)",
+            "60(19.93%)/241(80.07%)",
+            "9.818",
+            "0.001"
+          ],
+          [
+            "Comorbid coronary heart disease (yes/no)",
+            "16(20.25%)/63(79.75%)",
+            "54(17.94%)/247(82.06%)",
+            "0.222",
+            "0.636"
+          ],
+          [
+            "History of fragility fracture (yes/no)",
+            "33(41.77%)/46(58.23%)",
+            "74(24.58%)/227(75.42%)",
+            "9.138",
+            "0.002"
+          ],
+          [
+            "Glucocorticoid Use ≥ 6 months (Yes/No)",
+            "25(31.65%)/54(68.35%)",
+            "55(18.27%)/246(81.73%)",
+            "6.733",
+            "0.009"
+          ],
+          [
+            "Lumbar spine BMD T-score",
+            "−3.05 ± 0.76",
+            "−2.98 ± 0.70",
+            "0.776",
+            "0.437"
+          ],
+          [
+            "Femoral neck BMD T-score",
+            "−2.98 ± 0.58",
+            "−2.65 ± 0.56",
+            "6.029",
+            "0.001"
+          ],
+          [
+            "Total hip BMD T-score",
+            "−2.58 ± 0.51",
+            "−2.48 ± 0.54",
+            "1.481",
+            "0.139"
+          ],
+          [
+            "Serum OC (ng/mL)",
+            "16.96 ± 4.87",
+            "18.75 ± 5.32",
+            "2.707",
+            "0.007"
+          ],
+          [
+            "Serum PINP (ng/mL)",
+            "28.63 ± 9.52",
+            "37.85 ± 10.06",
+            "7.329",
+            "0.001"
+          ],
+          [
+            "Serum β-CTX (ng/mL)",
+            "0.52 ± 0.17",
+            "0.42 ± 0.12",
+            "5.998",
+            "0.001"
+          ],
+          [
+            "Serum 25(OH)D (ng/mL)",
+            "18.25 ± 6.23",
+            "24.17 ± 6.58",
+            "7.194",
+            "0.001"
+          ],
+          [
+            "Serum DKK1 (pg/mL)",
+            "386.52 ± 92.37",
+            "372.68 ± 85.41",
+            "1.260",
+            "0.208"
+          ],
+          [
+            "Serum sclerostin (ng/mL)",
+            "0.91 ± 0.27",
+            "0.86 ± 0.23",
+            "1.656",
+            "0.098"
+          ],
+          [
+            "Serum OPG (pg/mL)",
+            "438.65 ± 98.24",
+            "419.72 ± 93.56",
+            "1.583",
+            "0.114"
+          ],
+          [
+            "Serum RANKL (pg/mL)",
+            "328.56 ± 81.42",
+            "310.25 ± 76.38",
+            "1.870",
+            "0.062"
+          ],
+          [
+            "Treatment regimen",
+            "0.006",
+            "0.996"
+          ],
+          [
+            "Bisphosphonates",
+            "55(69.62%)",
+            "211(70.10%)"
+          ],
+          [
+            "Calcitonin analogs",
+            "16(20.25%)",
+            "60(19.93%)"
+          ],
+          [
+            "Parathyroid hormone analogs",
+            "8(10.13%)",
+            "30(9.97%)"
+          ]
+        ]
+      },
+      {
+        "label": "TABLE 3",
+        "caption": "Variable assignment.",
+        "footnote": "",
+        "rows": [
+          [
+            "Variable",
+            "Meaning",
+            "Assignment"
+          ],
+          [
+            "X1",
+            "Comorbid diabetes",
+            "1 = Yes, 0 = No"
+          ],
+          [
+            "X2",
+            "History of fragility fracture",
+            "1 = Yes, 0 = No"
+          ],
+          [
+            "X3",
+            "Glucocorticoid use ≥ 6 months",
+            "1 = Yes, 0 = No"
+          ],
+          [
+            "X4",
+            "Femoral neck BMD T-score",
+            "Continuous"
+          ],
+          [
+            "X5",
+            "Serum OC",
+            "Continuous"
+          ],
+          [
+            "X6",
+            "Serum PINP",
+            "Continuous"
+          ],
+          [
+            "X7",
+            "Serum β-CTX",
+            "Continuous"
+          ],
+          [
+            "X8",
+            "Serum 25(OH)D",
+            "Continuous"
+          ],
+          [
+            "Y",
+            "Osteoporosis treatment efficacy",
+            "1 = Ineffective treatment, 0 = Effective treatment"
+          ]
+        ]
+      },
+      {
+        "label": "TABLE 4",
+        "caption": "Multivariate logistic regression analysis of factors influencing osteoporosis treatment efficacy.",
+        "footnote": "",
+        "rows": [
+          [
+            "Factor",
+            "β",
+            "SE",
+            "Wald",
+            "P",
+            "OR",
+            "95%CI"
+          ],
+          [
+            "Comorbid diabetes",
+            "2.281",
+            "1.074",
+            "4.508",
+            "0.034",
+            "3.784",
+            "1.192–8.331"
+          ],
+          [
+            "History of fragility fracture",
+            "0.204",
+            "0.076",
+            "7.201",
+            "0.007",
+            "1.226",
+            "1.013–1.794"
+          ],
+          [
+            "Glucocorticoid use ≥ 6 months",
+            "1.442",
+            "0.885",
+            "2.652",
+            "0.013",
+            "4.228",
+            "1.746–9.974"
+          ],
+          [
+            "Femoral neck BMD T-score",
+            "−0.397",
+            "0.214",
+            "3.939",
+            "0.037",
+            "0.673",
+            "0.455–0.995"
+          ],
+          [
+            "Serum OC",
+            "−0.063",
+            "0.030",
+            "4.292",
+            "0.028",
+            "0.939",
+            "0.885–0.997"
+          ],
+          [
+            "Serum PINP",
+            "−0.098",
+            "0.017",
+            "33.155",
+            "0.001",
+            "0.906",
+            "0.877–0.937"
+          ],
+          [
+            "Serum β-CTX",
+            "4.405",
+            "1.134",
+            "15.096",
+            "0.001",
+            "5.879",
+            "3.870–10.886"
+          ],
+          [
+            "Serum 25(OH)D",
+            "−0.150",
+            "0.027",
+            "31.639",
+            "0.001",
+            "0.861",
+            "0.817–0.907"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.3389/fmed.2026.1950889",
+    "pmcid": "PMC13638423",
+    "pmid": "42840037",
+    "journal": "Frontiers in Medicine",
+    "pub_year": "2026",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC13638423.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "two-sided",
+        "count": 1,
+        "ctx": " and risk group (low/intermediate vs. high) evaluated model generalizability. A two-sided P &lt; 0.05 was considered statistically significant. 3 Results 3.1 Baseline characteristics A total of 62 patients were included [34 (54.8"
+      },
+      {
+        "kw": "fisher",
+        "count": 2,
+        "ctx": "rical data are presented as frequencies (percentages) and compared using χ 2 or Fisher's exact tests. Spearman rank correlation was used to assess associations between hematopoietic indicators and MRD levels. Lasso regression "
+      },
+      {
+        "kw": "bootstrap",
+        "count": 4,
+        "ctx": "n was used for variable selection. Internal validation was performed using 1000 bootstrap resamples. Results The two groups were well-balanced in baseline characteristics, with no significant differences. Those in the MRD-positiv"
+      },
+      {
+        "kw": "robust",
+        "count": 5,
+        "ctx": "-quality hematopoietic recovery. Delayed PLT recovery and reduced PLT nadir are robust independent correlates of MRD positivity, and their combined use offers a simple, accessible tool for early MRD risk stratification and eff"
+      },
+      {
+        "kw": "micro",
+        "count": 8,
+        "ctx": "allows normal hematopoiesis to resume unimpeded within a supportive bone marrow microenvironment, facilitating rapid and robust recovery ( 6 ). In contrast, persistent residual leukemia cells compete with normal hematopoietic"
+      },
+      {
+        "kw": "cross-validation",
+        "count": 3,
+        "ctx": "Least Absolute Shrinkage and Selection Operator (Lasso) regression with 10-fold cross-validation was used for variable selection. Internal validation was performed using 1000 bootstrap resamples. Results The two groups were well-balance"
+      },
+      {
+        "kw": "fold",
+        "count": 2,
+        "ctx": "ors. Least Absolute Shrinkage and Selection Operator (Lasso) regression with 10-fold cross-validation was used for variable selection. Internal validation was performed using 1000 bootstrap resamples. Results The two groups "
+      },
+      {
+        "kw": "logistic regression",
+        "count": 5,
+        "ctx": "ssed associations between hematopoietic indicators and MRD levels. Multivariate logistic regression identified independent correlates of MRD positivity. Receiver operating characteristic (ROC) curves with DeLong's test compared predictive "
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Comparison of peripheral blood hematopoietic recovery indicators [M (Q1, Q3)].",
+        "footnote": "ANC, absolute neutrophil count; PLT, platelet.",
+        "rows": [
+          [
+            "Indicator",
+            "MRD-negative ( n = 43)",
+            "MRD-positive ( n = 19)",
+            "Z-value",
+            "P -value"
+          ],
+          [
+            "ANC nadir, ×10 9 /L",
+            "0.12 (0.06, 0.20)",
+            "0.08 (0.03, 0.15)",
+            "−2.876",
+            "&lt;0.05"
+          ],
+          [
+            "ANC recovery time, days",
+            "18 (15, 22)",
+            "25 (20, 30)",
+            "−4.982",
+            "&lt;0.05"
+          ],
+          [
+            "PLT nadir, ×10 9 /L",
+            "12 (8, 18)",
+            "8 (5, 12)",
+            "−3.965",
+            "&lt;0.05"
+          ],
+          [
+            "PLT recovery time, days",
+            "22 (19, 26)",
+            "31 (27, 35)",
+            "−5.623",
+            "&lt;0.05"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Comparison of bone marrow hematopoietic recovery indicators [n (%)].",
+        "footnote": "",
+        "rows": [
+          [
+            "Indicator",
+            "MRD-negative ( n = 43)",
+            "MRD-positive ( n = 19)",
+            "χ 2 -value",
+            "P -value"
+          ],
+          [
+            "Bone marrow cellularity",
+            "16.892",
+            "&lt;0.05"
+          ],
+          [
+            "Hypocellular",
+            "12 (27.91)",
+            "13 (68.42)"
+          ],
+          [
+            "Non-hypocellular",
+            "31 (72.09)",
+            "6 (31.58)"
+          ],
+          [
+            "Granulocytic recovery",
+            "13.568",
+            "&lt;0.05"
+          ],
+          [
+            "Good",
+            "33 (76.74)",
+            "8 (42.11)"
+          ],
+          [
+            "Poor",
+            "10 (23.26)",
+            "11 (57.89)"
+          ],
+          [
+            "Megakaryocytic recovery",
+            "14.235",
+            "&lt;0.05"
+          ],
+          [
+            "Good",
+            "31 (72.09)",
+            "7 (36.84)"
+          ],
+          [
+            "Poor",
+            "12 (27.91)",
+            "12 (63.16)"
+          ]
+        ]
+      },
+      {
+        "label": "Table 4",
+        "caption": "Multivariate logistic regression analysis of MRD positivity.",
+        "footnote": "β, regression coefficient; SE, standard error; OR, odds ratio; CI, confidence interval; CR, complete remission; CRi, complete remission with incomplete hematologic recovery.",
+        "rows": [
+          [
+            "Variable",
+            "β",
+            "SE",
+            "OR",
+            "95% CI",
+            "P -value"
+          ],
+          [
+            "ANC recovery time (days)",
+            "0.032",
+            "0.021",
+            "1.033",
+            "0.991–1.076",
+            "0.128"
+          ],
+          [
+            "PLT recovery time (days)",
+            "0.136",
+            "0.042",
+            "3.872",
+            "1.765–8.483",
+            "0.001"
+          ],
+          [
+            "ANC nadir (×10 9 /L)",
+            "−0.875",
+            "0.562",
+            "0.416",
+            "0.145–1.192",
+            "0.102"
+          ],
+          [
+            "PLT nadir (×10 9 /L)",
+            "−0.982",
+            "0.376",
+            "2.945",
+            "1.328–6.527",
+            "0.008"
+          ],
+          [
+            "Hypocellular marrow (yes = 1)",
+            "0.653",
+            "0.412",
+            "1.921",
+            "0.897–4.118",
+            "0.098"
+          ],
+          [
+            "Remission status (CR as reference)"
+          ],
+          [
+            "CRi vs. CR",
+            "0.412",
+            "0.324",
+            "1.510",
+            "0.801–2.846",
+            "0.214"
+          ],
+          [
+            "Non-remission vs. CR",
+            "0.561",
+            "0.389",
+            "1.752",
+            "0.816–3.762",
+            "0.151"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.1097/md.0000000000044281",
+    "pmcid": "PMC12688939",
+    "pmid": "41366988",
+    "journal": "Medicine",
+    "pub_year": "2026",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC12688939.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "two-sided",
+        "count": 1,
+        "ctx": "onducted in R software 4.1.2 (The R Foundation for Statistical Computing, USA). Two-sided P &lt; .05 was considered statistically significant. 3. Results The basic characteristics of participants grouped according to whether they"
+      },
+      {
+        "kw": "micro",
+        "count": 3,
+        "ctx": "ent of syphilis transmission from 2015 to 2021 in Hubei province, China. J Appl Microbiol . 2023 ; 134 : lxad311 . 38130214 10.1093/jambio/lxad311 [35] Wekesa A Harrison M Watson RW . Physical activity and its mechanistic eff"
+      },
+      {
+        "kw": "logistic regression",
+        "count": 4,
+        "ctx": "n Survey 2009 to 2018 waves were enrolled in this study. Multivariable-adjusted logistic regression was applied to evaluate the association. Then, we conducted 4 machine learning models, including extreme gradient boosting, AdaBoost, Catbo"
+      },
+      {
+        "kw": "mendelian",
+        "count": 2,
+        "ctx": "mpared to drinking 0 to 2 cups per day after controlling for cofounders. [ 26 ] Mendelian randomization analyses and the NHANES 1999 to 2010 found no correlation between coffee consumption and prostate cancer, and using primary g"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Logistic risk analysis for caffeine intake, PA, and prostate cancer.",
+        "footnote": "Data are presented as OR (95% CI). Model 1 = No adjust. Model 2 = PA (when studying caffeine intake and prostate cancer)/caffeine intake (when studying PA and prostate cancer). Model 3 = Model 2 plus adjusted for age (years, continuous), education (&lt;9th grade, 9 to 11th grade, high school, some college, college graduate or above), race (Non-Hisp",
+        "rows": [
+          [
+            "Model 1",
+            "Model 2",
+            "Model 3",
+            "Model 4"
+          ],
+          [
+            "Caffeine intake"
+          ],
+          [
+            "Little",
+            "1.00",
+            "1.00",
+            "1.00",
+            "1.00"
+          ],
+          [
+            "Small",
+            "1.29 (0.56–2.95)",
+            "8.62 (0.66–11.33)",
+            "2.04 (0.54–4.18)",
+            "9.63 (0.41–2.98)"
+          ],
+          [
+            "Medium",
+            "1.31 (0.60–2.90)",
+            "3.88 (0.27–5.52)",
+            "1.03 (0.39–3.82)",
+            "4.07 (0.25–7.58)"
+          ],
+          [
+            "Large",
+            "1.62 (0.77–3.39)",
+            "5.84 (0.50–6.84)",
+            "9.63 (3.18–14.17) *",
+            "1.25 (2.21–15.52) *"
+          ],
+          [
+            "PA"
+          ],
+          [
+            "Little",
+            "1.00",
+            "1.00",
+            "1.00",
+            "1.00"
+          ],
+          [
+            "Small",
+            "0.54 (0.15–1.28)",
+            "0.69 (0.31–1.70)",
+            "0.61 (0.25–2.21)",
+            "0.51 (0.32–2.54)"
+          ],
+          [
+            "Moderate",
+            "0.64 (0.21–0.81) *",
+            "0.79 (0.36–1.76)",
+            "0.75 (0.51–2.74)",
+            "0.66 (0.48–0.81) *"
+          ],
+          [
+            "Large",
+            "1.74 (1.30–10.18) *",
+            "1.71 (1.13–3.72) *",
+            "1.67 (1.66–3.86) *",
+            "1.68 (1.47–3.80) *"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Detailed comparison of ROC curve related indicators of 4 machine learning algorithms.",
+        "footnote": "AUC = area under the curve.",
+        "rows": [
+          [
+            "Item",
+            "Boost tree",
+            "XGBoost",
+            "Catboost",
+            "Adaboost"
+          ],
+          [
+            "Sensitivity",
+            "0.934 (95% CI: 0.89–0.96)",
+            "0.887 (95% CI: 0.84–0.92)",
+            "0.972 (95% CI: 0.94–0.99)",
+            "0.867 (95% CI: 0.82–0.90)"
+          ],
+          [
+            "Specificity",
+            "0.729 (95% CI: 0.70–0.75)",
+            "0.751 (95% CI: 0.73–0.77)",
+            "0.675 (95% CI: 0.65–0.7)",
+            "0.765 (95% CI: 0.74–0.79)"
+          ],
+          [
+            "Prediction",
+            "0.374 (95% CI: 0.33–0.42)",
+            "0.382 (95% CI: 0.34–0.43)",
+            "0.342 (95% CI: 0.3–0.38)",
+            "0.390 (95% CI: 0.35–0.43)"
+          ],
+          [
+            "Negative prediction",
+            "0.984 (95% CI: 0.97–0.99)",
+            "0.974 (95% CI: 0.96–0.98)",
+            "0.993 (95% CI: 0.98–1.00)",
+            "0.971 (95% CI: 0.96–0.98)"
+          ],
+          [
+            "AUC",
+            "0.900 (95% CI: 0.87–0.93)",
+            "0.900 (95% CI: 0.87–0.93)",
+            "0.900 (95% CI: 0.87–0.93)",
+            "0.890 (95% CI: 0.86–0.92)"
+          ],
+          [
+            "Matthews correlation coefficient",
+            "0.488",
+            "0.477",
+            "0.465",
+            "0.478"
+          ],
+          [
+            "False positive rate",
+            "0.271",
+            "0.249",
+            "0.325",
+            "0.235"
+          ],
+          [
+            "F1 value",
+            "0.534",
+            "0.534",
+            "0.506",
+            "0.538"
+          ],
+          [
+            "True positive",
+            "198",
+            "188",
+            "206",
+            "229"
+          ],
+          [
+            "False positive",
+            "331",
+            "304",
+            "397",
+            "358"
+          ],
+          [
+            "True negative",
+            "889",
+            "916",
+            "823",
+            "1167"
+          ],
+          [
+            "False negative",
+            "14",
+            "24",
+            "6",
+            "35"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.1038/s41598-026-52487-7",
+    "pmcid": "PMC13396362",
+    "pmid": "42162116",
+    "journal": "Scientific Reports",
+    "pub_year": "2026",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC13396362.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "two-sided",
+        "count": 1,
+        "ctx": " (version 4.4.2; R Foundation for Statistical Computing, Vienna, Austria), with two-sided * p *-values &lt; 0.05 considered statistically significant. Results Figure 1 illustrates the technical flowchart of this study, with the l"
+      },
+      {
+        "kw": "bootstrap",
+        "count": 1,
+        "ctx": "erformance metrics are presented with 95% confidence intervals derived from 200 bootstrap resamples. Confidence intervals were computed separately for each dataset using the nonparametric percentile method. CI Confidence Interval"
+      },
+      {
+        "kw": "robust",
+        "count": 9,
+        "ctx": "ete-case analysis approach, excluding samples with any missing values to ensure robustness and comparability across datasets. Association analysis methods This study employed multiple analytical approaches to examine the relat"
+      },
+      {
+        "kw": "cross-validation",
+        "count": 2,
+        "ctx": "yperparameter optimization was achieved via a grid search approach with tenfold cross-validation conducted exclusively on the training set. Model performance was comprehensively evaluated using multiple metrics, including receiver opera"
+      },
+      {
+        "kw": "fold",
+        "count": 3,
+        "ctx": "including prolonged hospital stays, increased healthcare costs, and nearly threefold higher in-hospital mortality compared to those with either condition alone 6 . Accurate prognostic prediction in patients with concurrent H"
+      },
+      {
+        "kw": "logistic regression",
+        "count": 14,
+        "ctx": "tching (PSM), inverse probability treatment weighting (IPTW), and multivariable logistic regression to assess malignancy-associated mortality risk. For predictive modeling, five machine learning algorithms were trained on the eICU database"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table2",
+        "caption": "Performance comparison of machine learning models for mortality prediction in heart failure patients with malignancy.",
+        "footnote": "Performance metrics are presented with 95% confidence intervals derived from 200 bootstrap resamples. Confidence intervals were computed separately for each dataset using the nonparametric percentile method. CI Confidence Interval; KNN K-nearest neighbors; LR logistic regression; NPV negative predictive value; PPV positive predictive value; XGBoost",
+        "rows": [
+          [
+            "Dataset",
+            "Model",
+            "AUC (95% CI)",
+            "Brier score (95% CI)",
+            "Accuracy (95% CI)",
+            "Sensitivity (95% CI)",
+            "Specificity (95% CI)",
+            "PPV (95% CI)",
+            "NPV (95% CI)",
+            "F1 Score (95% CI)",
+            "AUPRC (95% CI)"
+          ],
+          [
+            "eICU-Train",
+            "AdaBoost",
+            "0.849 (0.836–0.861)",
+            "0.163 (0.157–0.169)",
+            "0.772 (0.756–0.788)",
+            "0.797 (0.726–0.770)",
+            "0.748 (0.726–0.770)",
+            "0.753 (0.731–0.776)",
+            "0.793 (0.770–0.818)",
+            "0.774 (0.752–0.786)",
+            "0.857 (0.839–0.872)"
+          ],
+          [
+            "eICU-Train",
+            "KNN",
+            "0.807 (0.793–0.823)",
+            "0.180 (0.173–0.186)",
+            "0.728 (0.710–0.747)",
+            "0.802 (0.777–0.825)",
+            "0.656 (0.631–0.682)",
+            "0.692 (0.670–0.713)",
+            "0.775 (0.748–0.804)",
+            "0.743 (0.687–0.732)",
+            "0.815 (0.797–0.833)"
+          ],
+          [
+            "eICU-Train",
+            "LR",
+            "0.760 (0.745–0.778)",
+            "0.199 (0.192–0.206)",
+            "0.690 (0.673–0.708)",
+            "0.686 (0.669–0.719)",
+            "0.693 (0.660–0.712)",
+            "0.683 (0.660–0.707)",
+            "0.697 (0.670–0.724)",
+            "0.685 (0.675–0.716)",
+            "0.765 (0.744–0.790)"
+          ],
+          [
+            "eICU-Train",
+            "Naive Bayes",
+            "0.811 (0.795–0.826)",
+            "0.191 (0.180–0.202)",
+            "0.728 (0.712–0.748)",
+            "0.828 (0.808–0.849)",
+            "0.633 (0.609–0.658)",
+            "0.684 (0.661–0.711)",
+            "0.793 (0.766–0.815)",
+            "0.749 (0.684–0.722)",
+            "0.817 (0.792–0.835)"
+          ],
+          [
+            "eICU-Train",
+            "XGBoost",
+            "0.999 (0.999–1.000)",
+            "0.035 (0.033–0.038)",
+            "0.984 (0.978–0.989)",
+            "0.992 (0.986–0.997)",
+            "0.975 (0.966–0.985)",
+            "0.975 (0.964–0.985)",
+            "0.992 (0.987–0.997)",
+            "0.983 (0.978–0.989)",
+            "0.999 (0.999–1.000)"
+          ],
+          [
+            "eICU-Valid",
+            "AdaBoost",
+            "0.740 (0.684–0.784)",
+            "0.168 (0.157–0.181)",
+            "0.773 (0.746–0.799)",
+            "0.814 (0.789–0.841)",
+            "0.575 (0.494–0.644)",
+            "0.902 (0.880–0.921)",
+            "0.390 (0.339–0.449)",
+            "0.856 (0.406–0.519)",
+            "0.440 (0.371–0.519)"
+          ],
+          [
+            "eICU-Valid",
+            "KNN",
+            "0.678 (0.635–0.719)",
+            "0.198 (0.184–0.212)",
+            "0.694 (0.664–0.725)",
+            "0.737 (0.707–0.769)",
+            "0.485 (0.419–0.567)",
+            "0.874 (0.850–0.897)",
+            "0.276 (0.230–0.322)",
+            "0.799 (0.298–0.398)",
+            "0.306 (0.248–0.369)"
+          ],
+          [
+            "eICU-Valid",
+            "LR",
+            "0.736 (0.688–0.778)",
+            "0.201 (0.190–0.212)",
+            "0.691 (0.659–0.718)",
+            "0.697 (0.664–0.729)",
+            "0.659 (0.589–0.736)",
+            "0.908 (0.883–0.931)",
+            "0.311 (0.259–0.366)",
+            "0.789 (0.361–0.483)",
+            "0.452 (0.374–0.525)"
+          ],
+          [
+            "eICU-Valid",
+            "Naive Bayes",
+            "0.743 (0.698–0.782)",
+            "0.151 (0.137–0.168)",
+            "0.794 (0.769–0.816)",
+            "0.861 (0.833–0.882)",
+            "0.473 (0.417–0.552)",
+            "0.887 (0.864–0.909)",
+            "0.414 (0.348–0.483)",
+            "0.874 (0.385–0.506)",
+            "0.428 (0.356–0.510)"
+          ],
+          [
+            "eICU-Valid",
+            "XGBoost",
+            "0.741 (0.697–0.782)",
+            "0.165 (0.154–0.181)",
+            "0.767 (0.742–0.788)",
+            "0.814 (0.789–0.839)",
+            "0.539 (0.473–0.602)",
+            "0.895 (0.870–0.914)",
+            "0.375 (0.323–0.429)",
+            "0.853 (0.386–0.490)",
+            "0.437 (0.359–0.518)"
+          ],
+          [
+            "MIMIC-IV",
+            "AdaBoost",
+            "0.739 (0.712–0.767)",
+            "0.188 (0.179–0.198)",
+            "0.720 (0.698–0.737)",
+            "0.745 (0.723–0.765)",
+            "0.617 (0.556–0.672)",
+            "0.887 (0.868–0.905)",
+            "0.374 (0.335–0.409)",
+            "0.755 (0.423–0.503)",
+            "0.417 (0.365–0.466)"
+          ],
+          [
+            "MIMIC-IV",
+            "KNN",
+            "0.701 (0.672–0.731)",
+            "0.217 (0.207–0.227)",
+            "0.663 (0.640–0.685)",
+            "0.672 (0.646–0.695)",
+            "0.625 (0.574–0.679)",
+            "0.879 (0.860–0.897)",
+            "0.320 (0.287–0.354)",
+            "0.715 (0.388–0.460)",
+            "0.359 (0.315–0.406)"
+          ],
+          [
+            "MIMIC-IV",
+            "LR",
+            "0.725 (0.693–0.753)",
+            "0.209 (0.201–0.218)",
+            "0.676 (0.654–0.697)",
+            "0.691 (0.668–0.716)",
+            "0.614 (0.561–0.661)",
+            "0.879 (0.858–0.895)",
+            "0.329 (0.292–0.365)",
+            "0.709 (0.390–0.465)",
+            "0.410 (0.362–0.472)"
+          ],
+          [
+            "MIMIC-IV",
+            "Naive Bayes",
+            "0.722 (0.697–0.749)",
+            "0.190 (0.176–0.205)",
+            "0.738 (0.718–0.759)",
+            "0.796 (0.770–0.819)",
+            "0.503 (0.453–0.550)",
+            "0.866 (0.846–0.885)",
+            "0.379 (0.337–0.431)",
+            "0.777 (0.395–0.476)",
+            "0.384 (0.334–0.436)"
+          ],
+          [
+            "MIMIC-IV",
+            "XGBoost",
+            "0.723 (0.698–0.755)",
+            "0.198 (0.187–0.210)",
+            "0.718 (0.699–0.739)",
+            "0.753 (0.729–0.774)",
+            "0.578 (0.525–0.629)",
+            "0.878 (0.860–0.895)",
+            "0.366 (0.331–0.408)",
+            "0.752 (0.406–0.493)",
+            "0.391 (0.342–0.439)"
+          ],
+          [
+            "MIMIC-III",
+            "AdaBoost",
+            "0.699 (0.638–0.748)",
+            "0.214 (0.198–0.230)",
+            "0.672 (0.636–0.709)",
+            "0.692 (0.649–0.736)",
+            "0.616 (0.526–0.690)",
+            "0.829 (0.787–0.866)",
+            "0.427 (0.360–0.503)",
+            "0.755 (0.437–0.566)",
+            "0.483 (0.405–0.555)"
+          ],
+          [
+            "MIMIC-III",
+            "KNN",
+            "0.655 (0.606–0.701)",
+            "0.239 (0.222–0.257)",
+            "0.631 (0.590–0.668)",
+            "0.636 (0.583–0.682)",
+            "0.616 (0.525–0.696)",
+            "0.817 (0.765–0.857)",
+            "0.386 (0.316–0.447)",
+            "0.715 (0.412–0.528)",
+            "0.423 (0.344–0.502)"
+          ],
+          [
+            "MIMIC-III",
+            "LR",
+            "0.680 (0.626–0.733)",
+            "0.229 (0.211–0.244)",
+            "0.622 (0.584–0.666)",
+            "0.631 (0.581–0.691)",
+            "0.596 (0.516–0.664)",
+            "0.808 (0.769–0.849)",
+            "0.375 (0.324–0.434)",
+            "0.709 (0.411–0.517)",
+            "0.448 (0.375–0.522)"
+          ],
+          [
+            "MIMIC-III",
+            "Naive Bayes",
+            "0.682 (0.634–0.737)",
+            "0.227 (0.201–0.251)",
+            "0.686 (0.649–0.727)",
+            "0.753 (0.719–0.800)",
+            "0.500 (0.412–0.577)",
+            "0.802 (0.762–0.840)",
+            "0.429 (0.355–0.503)",
+            "0.777 (0.393–0.530)",
+            "0.456 (0.373–0.536)"
+          ],
+          [
+            "MIMIC-III",
+            "XGBoost",
+            "0.689 (0.641–0.745)",
+            "0.225 (0.202–0.248)",
+            "0.666 (0.625–0.709)",
+            "0.697 (0.654–0.741)",
+            "0.575 (0.500–0.665)",
+            "0.815 (0.775–0.857)",
+            "0.414 (0.351–0.497)",
+            "0.752 (0.419–0.561)",
+            "0.465 (0.374–0.551)"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.1002/advs.202406766",
+    "pmcid": "PMC11714174",
+    "pmid": "39487959",
+    "journal": "Advanced Science",
+    "pub_year": "2025",
+    "source_streams": "hunt_vector_pdfs; sweep_biomed_statcheck_w2; sweep_stat_vector_jieqing",
+    "xml_path": "/home/auditor/10T3/paper_audit/sweep_stat_vector_jieqing/xml_s3_cache/PMC11714174.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "bonferroni",
+        "count": 1,
+        "ctx": "0.01, and *** p &lt; 0.001. One‐way or two‐way analysis of variance (ANOVA) and Bonferroni post hoc analyses were used in analyses with multiple experimental groups. GraphPad Prism 9 (GraphPad Software, USA) was used for analysis "
+      },
+      {
+        "kw": "micro",
+        "count": 16,
+        "ctx": "which in turn innervate ACC glutamatergic neurons, resulting in an ACC GABA→Glu microcircuit that can inhibit stress‐induced hyperexcitation of ACC Glu neurons and ultimately alleviate anxiety‐like behaviors in mice. Our resu"
+      },
+      {
+        "kw": "anova",
+        "count": 1,
+        "ctx": " ** p &lt; 0.01, and *** p &lt; 0.001. One‐way or two‐way analysis of variance (ANOVA) and Bonferroni post hoc analyses were used in analyses with multiple experimental groups. GraphPad Prism 9 (GraphPad Software, USA) was us"
+      }
+    ],
+    "tables": [],
+    "legends": [
+      {
+        "needle": "0.0215",
+        "ctx": "or saline before versus during the experimental observation period (ARS‐Saline, n = 9 mice; ARS‐BEO, n = 8 mice; t 15 = 0.0215, p = 0.0215). All data are presented as means ± SEM. * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001; n.s., not significant. For detailed statistical information, see also Table S"
+      },
+      {
+        "needle": "0.0215",
+        "ctx": "fore versus during the experimental observation period (ARS‐Saline, n = 9 mice; ARS‐BEO, n = 8 mice; t 15 = 0.0215, p = 0.0215). All data are presented as means ± SEM. * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001; n.s., not significant. For detailed statistical information, see also Table S1 . In subse"
+      },
+      {
+        "needle": "16.67",
+        "ctx": " time in open arms (C, right) in EPM tests (CON, n = 9 mice; ARS, n = 7 mice; ARS‐1% BEO, n = 7 mice; left, F (2, 20) = 16.67, p = 0.0026; right, F (2, 20) = 8.319, p = 0.0023). D,E) Heatmaps of locomotion traces from open field (OF) tests D) and summarized data of the entries in the center area (E, left"
+      }
+    ]
+  },
+  {
+    "doi": "10.1186/s12885-025-13452-1",
+    "pmcid": "PMC11708065",
+    "pmid": "39773128",
+    "journal": "BMC Cancer",
+    "pub_year": "2025",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC11708065.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "fdr",
+        "count": 7,
+        "ctx": "sulin and digestive system tumors Outcomes Methods Nsnp β Se OR(95%CI) P -value FDR-corrected P -value Colorectal MR Egger 8 0.141 0.091 1.151 (1.018, 1.295) 0.173 0.216 Weighted median 8 0.115 0.034 1.122 (1.048, 1.201) 0."
+      },
+      {
+        "kw": "false discovery",
+        "count": 2,
+        "ctx": "iral hepatitis undergo regular liver function checks. In the present study, the False Discovery Rate (FDR) correction was employed in order to address the issue of multiple comparisons. This approach has been demonstrated to enhance th"
+      },
+      {
+        "kw": "two-tailed",
+        "count": 1,
+        "ctx": "quired sample size using established parameters: a critical value of 1.96 for a two-tailed test at α = 0.05 and a corresponding value of 0.84 for achieving 80% power. We aimed to detect the smallest effect size, determined from pr"
+      },
+      {
+        "kw": "robust",
+        "count": 4,
+        "ctx": "nted IVW with four additional MR methods. The weighted median method provides a robust causal effect estimate by predicting the effect of each SNP on exposure and outcome, and assigning weights based on the variance of these p"
+      },
+      {
+        "kw": "micro",
+        "count": 6,
+        "ctx": "on of insulin therapy early in the course of the disease can reduce the risk of microangiopathy. Consequently, the reliance on exogenous insulin in diabetes treatment is growing, reflecting an upward trend in global insulin u"
+      },
+      {
+        "kw": "mendelian",
+        "count": 20,
+        "ctx": " between insulin use and malignant tumors of the digestive system: a two-sample mendelian randomized study Chen DengZhuo 1 2 3 Ma YongLi 2 Li JingHui 1 2 3 Wen Liang 1 2 3 Zhang GuoSheng 2 Huang ChengZhi huangchengzhi93@hotmail.c"
+      },
+      {
+        "kw": "two-sample",
+        "count": 9,
+        "ctx": "h Causality between insulin use and malignant tumors of the digestive system: a two-sample mendelian randomized study Chen DengZhuo 1 2 3 Ma YongLi 2 Li JingHui 1 2 3 Wen Liang 1 2 3 Zhang GuoSheng 2 Huang ChengZhi huangchengzhi93"
+      },
+      {
+        "kw": "mr-egger",
+        "count": 4,
+        "ctx": "analysis was inverse variance weighting (IVW), supplemented by weighted median, MR-Egger regression, weighted mode and simple mode methods. The reliability of the study was assessed by heterogeneity testing, pleiotropy analysis "
+      },
+      {
+        "kw": "ivw",
+        "count": 8,
+        "ctx": "e outcome event. The primary method of analysis was inverse variance weighting (IVW), supplemented by weighted median, MR-Egger regression, weighted mode and simple mode methods. The reliability of the study was assessed by"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Detailed information and intensity evaluation of SNPs were included in this study",
+        "footnote": "",
+        "rows": [
+          [
+            "SNP",
+            "EA",
+            "OA",
+            "BETA",
+            "SE",
+            "P",
+            "N",
+            "chr",
+            "Position",
+            "R 2",
+            "F-statistic"
+          ],
+          [
+            "rs1064173",
+            "A",
+            "G",
+            "0.00824",
+            "0.00028",
+            "7.46E-193",
+            "337,159",
+            "6",
+            "32,627,480",
+            "9.67E-04",
+            "879"
+          ],
+          [
+            "rs114355928",
+            "T",
+            "G",
+            "0.00818",
+            "0.00071",
+            "1.56E-30",
+            "337,159",
+            "6",
+            "32,265,881",
+            "1.99E-05",
+            "132"
+          ],
+          [
+            "rs3129886",
+            "C",
+            "T",
+            "0.00414",
+            "0.00028",
+            "3.70E-50",
+            "337,159",
+            "6",
+            "32,410,576",
+            "2.20E-04",
+            "222"
+          ],
+          [
+            "rs6679677",
+            "A",
+            "C",
+            "0.00387",
+            "0.00040",
+            "1.42E-22",
+            "337,159",
+            "1",
+            "114,303,808",
+            "4.66E-05",
+            "96"
+          ],
+          [
+            "rs689",
+            "T",
+            "A",
+            "0.00292",
+            "0.00027",
+            "6.08E-28",
+            "337,159",
+            "11",
+            "2,182,224",
+            "1.31E-04",
+            "120"
+          ],
+          [
+            "rs7744001",
+            "A",
+            "G",
+            "-0.00269",
+            "0.00026",
+            "4.27E-25",
+            "337,159",
+            "6",
+            "32,626,086",
+            "1.21E-04",
+            "107"
+          ],
+          [
+            "rs7903146",
+            "T",
+            "C",
+            "0.00238",
+            "0.00026",
+            "2.42E-19",
+            "337,159",
+            "10",
+            "114,758,349",
+            "8.83E-05",
+            "81"
+          ],
+          [
+            "rs9380190",
+            "C",
+            "T",
+            "-0.00204",
+            "0.00034",
+            "1.85E-09",
+            "337,159",
+            "6",
+            "30,769,565",
+            "2.41E-05",
+            "36"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Pleiotropy and heterogeneous analysis of the causal relationship between insulin use and digestive system malignancy",
+        "footnote": "",
+        "rows": [
+          [
+            "Outcomes",
+            "Heterogeneity test",
+            "Pleiotropy test"
+          ],
+          [
+            "MR-Egger",
+            "IVW",
+            "MR-Egger"
+          ],
+          [
+            "Q",
+            "Q_df",
+            "Q_pval",
+            "Q",
+            "Q_df",
+            "Q_pval",
+            "Intercept",
+            "SE",
+            "P"
+          ],
+          [
+            "CRC",
+            "13.91",
+            "6",
+            "0.03",
+            "14.55",
+            "7",
+            "0.04",
+            "−2.11E−04",
+            "4.00E−04",
+            "0.617"
+          ],
+          [
+            "Small intestine",
+            "5.17",
+            "6",
+            "0.52",
+            "7.01",
+            "7",
+            "0.43",
+            "−6.88E−05",
+            "4.93E−05",
+            "0.224"
+          ],
+          [
+            "Gastric",
+            "16.18",
+            "6",
+            "0.01",
+            "29.42",
+            "7",
+            "0.01",
+            "−5.89E−02",
+            "2.66E−02",
+            "0.686"
+          ],
+          [
+            "Liver",
+            "6.57",
+            "5",
+            "0.25",
+            "7.49",
+            "6",
+            "0.28",
+            "−0.116",
+            "0.138",
+            "0.439"
+          ],
+          [
+            "Esophagus",
+            "5.82",
+            "6",
+            "0.44",
+            "6.09",
+            "7",
+            "0.52",
+            "5.12E−05",
+            "9.69E−05",
+            "0.616"
+          ],
+          [
+            "Pancreas",
+            "17.17",
+            "6",
+            "0.01",
+            "17.24",
+            "7",
+            "0.02",
+            "0.009",
+            "0.059",
+            "0.873"
+          ]
+        ]
+      },
+      {
+        "label": "Table 4",
+        "caption": "MR results of the causal relationship between insulin and digestive system tumors",
+        "footnote": "",
+        "rows": [
+          [
+            "Outcomes",
+            "Methods",
+            "Nsnp",
+            "β",
+            "Se",
+            "OR(95%CI)",
+            "P -value",
+            "FDR-corrected P -value"
+          ],
+          [
+            "Colorectal",
+            "MR Egger",
+            "8",
+            "0.141",
+            "0.091",
+            "1.151 (1.018, 1.295)",
+            "0.173",
+            "0.216"
+          ],
+          [
+            "Weighted median",
+            "8",
+            "0.115",
+            "0.034",
+            "1.122 (1.048, 1.201)",
+            "0.001",
+            "0.005"
+          ],
+          [
+            "Inverse variance weighted",
+            "8",
+            "0.099",
+            "0.041",
+            "1.104 (1.018, 1.199)",
+            "0.016",
+            "0.027"
+          ],
+          [
+            "Simple mode",
+            "8",
+            "0.070",
+            "0.063",
+            "1.073 (0.933, 1.234)",
+            "0.313",
+            "0.313"
+          ],
+          [
+            "Weighted mode",
+            "8",
+            "0.120",
+            "0.036",
+            "1.128 (1.044, 1.216)",
+            "0.011",
+            "0.027"
+          ],
+          [
+            "Gastric",
+            "MR Egger",
+            "8",
+            "5.279",
+            "5.889",
+            "183.668 (0.238, ∞)",
+            "0.405",
+            "0.405"
+          ],
+          [
+            "Weighted median",
+            "8",
+            "-3.899",
+            "2.383",
+            "0.020 (0.000, 1.461)",
+            "0.102",
+            "0.273"
+          ],
+          [
+            "Inverse variance weighted",
+            "8",
+            "-5.971",
+            "3.726",
+            "0.002 (0.000, 0.154)",
+            "0.109",
+            "0.273"
+          ],
+          [
+            "Simple mode",
+            "8",
+            "-7.608",
+            "8.329",
+            "0.000 (0.000, 0.004)",
+            "0.391",
+            "0.405"
+          ],
+          [
+            "Weighted mode",
+            "8",
+            "-2.781",
+            "2.254",
+            "0.057 (0.010, 0.328)",
+            "0.257",
+            "0.405"
+          ],
+          [
+            "Esophagus",
+            "MR Egger",
+            "8",
+            "-0.013",
+            "0.022",
+            "0.987 (0.956, 1.019)",
+            "0.566",
+            "0.963"
+          ],
+          [
+            "Weighted median",
+            "8",
+            "0.001",
+            "0.013",
+            "1.001 (0.978, 1.024)",
+            "0.963",
+            "0.963"
+          ],
+          [
+            "Inverse variance weighted",
+            "8",
+            "-0.003",
+            "0.011",
+            "0.997 (0.976, 1.018)",
+            "0.765",
+            "0.963"
+          ],
+          [
+            "Simple mode",
+            "8",
+            "0.008",
+            "0.021",
+            "1.008 (0.976, 1.041)",
+            "0.697",
+            "0.963"
+          ],
+          [
+            "Weighted mode",
+            "8",
+            "0.003",
+            "0.015",
+            "1.003 (0.971, 1.036)",
+            "0.852",
+            "0.963"
+          ],
+          [
+            "Small intestine",
+            "MR Egger",
+            "8",
+            "0.020",
+            "0.011",
+            "1.020 (0.998, 1.042)",
+            "0.120",
+            "0.200"
+          ],
+          [
+            "Weighted median",
+            "8",
+            "0.014",
+            "0.007",
+            "1.014 (1.000, 1.029)",
+            "0.025",
+            "0.125"
+          ],
+          [
+            "Inverse variance weighted",
+            "8",
+            "0.007",
+            "0.005",
+            "1.007 (0.997, 1.018)",
+            "0.193",
+            "0.241"
+          ],
+          [
+            "Simple mode",
+            "8",
+            "0.013",
+            "0.012",
+            "1.013 (0.989, 1.037)",
+            "0.364",
+            "0.364"
+          ],
+          [
+            "Weighted mode",
+            "8",
+            "0.014",
+            "0.007",
+            "1.014 (0.999, 1.029)",
+            "0.098",
+            "0.200"
+          ],
+          [
+            "Pancreas",
+            "MR Egger",
+            "8",
+            "7.290",
+            "13.817",
+            "1404.892 (0.588, ∞)",
+            "0.617",
+            "0.771"
+          ],
+          [
+            "Weighted median",
+            "8",
+            "12.709",
+            "4.959",
+            "351154.189 (20.905, ∞)",
+            "0.010",
+            "0.050"
+          ],
+          [
+            "Inverse variance weighted",
+            "8",
+            "9.307",
+            "6.125",
+            "9542.088 (6.311, ∞)",
+            "0.129",
+            "0.215"
+          ],
+          [
+            "Simple mode",
+            "8",
+            "1.305",
+            "11.988",
+            "3.689 (0.029, ∞)",
+            "0.916",
+            "0.916"
+          ],
+          [
+            "Weighted mode",
+            "8",
+            "13.178",
+            "4.974",
+            "559101.526 (15.903, ∞)",
+            "0.033",
+            "0.083"
+          ],
+          [
+            "Liver",
+            "MR Egger",
+            "7",
+            "38.987",
+            "40.531",
+            "4959.511 (0.436, ∞)",
+            "0.380",
+            "0.602"
+          ],
+          [
+            "Weighted median",
+            "7",
+            "12.975",
+            "16.644",
+            "435.582 (0.291, ∞)",
+            "0.436",
+            "0.602"
+          ],
+          [
+            "Inverse variance weighted",
+            "7",
+            "7.042",
+            "13.492",
+            "1131.526 (0.772, ∞)",
+            "0.602",
+            "0.602"
+          ],
+          [
+            "Simple mode",
+            "7",
+            "16.422",
+            "26.170",
+            "14590647.135 (0.053, ∞)",
+            "0.553",
+            "0.602"
+          ],
+          [
+            "Weighted mode",
+            "7",
+            "13.254",
+            "21.230",
+            "559101.526 (2.236, ∞)",
+            "0.555",
+            "0.602"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.3389/fendo.2025.1473228",
+    "pmcid": "PMC11965131",
+    "pmid": "40182634",
+    "journal": "Frontiers in Endocrinology",
+    "pub_year": "2025",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC11965131.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "fisher",
+        "count": 1,
+        "ctx": " ( 2010 ) 4 : 89 – 98 . doi: 10.1016/j.jacl.2010.02.005 21122635 19 Vatcheva KP Fisher-Hoch SP Reininger BM McCormick JB . Sex and age differences in prevalence and risk factors for prediabetes in Mexican-Americans . Diabetes "
+      },
+      {
+        "kw": "robust",
+        "count": 1,
+        "ctx": " cholesterol (HDL-C) ratio ( 9 – 15 ). Recent investigations have established a robust correlation between AIP and conditions such as IR, prediabetes, and diabetes, highlighting its potential as a significant predictor of meta"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Relative odds of Infertility according to AIP in different models among all participants.",
+        "footnote": "Model 1: not adjusted for any covariables. Model 2: adjusted for age, race, education level and PIR. Model 3: adjusted for all relevant covariates including age, race, education level, PIR, smoked status, pelvic infection, ever taken birth control pills, ever use female hormones, CVD, daily sitting time, LTPA. OR odds ratio, CI confidence interval,",
+        "rows": [
+          [
+            "Model 1 OR (95% CI, P )",
+            "Model 2 OR (95% CI, P )",
+            "Model 3 OR (95% CI, P )"
+          ],
+          [
+            "Continuous variables"
+          ],
+          [
+            "AIP",
+            "2.00(1.22–3.27) 0.006",
+            "1.89(1.11–3.22) 0.018",
+            "1.94 (1.13–3.33) 0.016"
+          ],
+          [
+            "Categorical variable"
+          ],
+          [
+            "Q1",
+            "Ref",
+            "Ref",
+            "Ref"
+          ],
+          [
+            "Q2",
+            "1.66(0.97–2.84) 0.062",
+            "1.59(0.92–2.74) 0.093",
+            "1.63(0.94–2.81) 0.082"
+          ],
+          [
+            "Q3",
+            "2.39(1.44–3.99) &lt;0.001",
+            "2.36(1.40–3.99) 0.001",
+            "2.47(1.45–4.20) &lt;0.001"
+          ],
+          [
+            "Q4",
+            "2.01(1.20–3.39) 0.008",
+            "1.91(1.10–3.30) 0.021",
+            "1.97(1.13–3.44) 0.017"
+          ],
+          [
+            "P for trend",
+            "0.007",
+            "0.018",
+            "0.015"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Threshold effect analysis of AIP on female infertility using a two-piecewise linear regression model.",
+        "footnote": "OR odds ratios, CI confidence interval, ref reference group. P in bold indicates a statistically significant difference.",
+        "rows": [
+          [
+            "Adjusted OR (95% CI)",
+            "P value"
+          ],
+          [
+            "AIP",
+            "1.94(1.13–3.33)",
+            "0.016"
+          ],
+          [
+            "Inflection point 1"
+          ],
+          [
+            "&lt; 0.16",
+            "11.13(2.83–43.72)",
+            "&lt; 0.001"
+          ],
+          [
+            "&gt; 0.16",
+            "0.71(0.28–1.78)",
+            "0.464"
+          ],
+          [
+            "Log-likelihood ratio",
+            "0.003"
+          ]
+        ]
+      },
+      {
+        "label": "Table 4",
+        "caption": "Stratified associations between AIP and female infertility according to baseline characteristics.",
+        "footnote": "OR odds ratios, CI confidence interval, ref reference group. P in bold indicates a statistically significant difference.",
+        "rows": [
+          [
+            "Subgroup",
+            "N",
+            "Adjusted OR (95% CI)",
+            "P value",
+            "P for interaction"
+          ],
+          [
+            "Age",
+            "0.014"
+          ],
+          [
+            "&lt;35",
+            "803",
+            "4.16 (1.81, 9.56)",
+            "&lt;0.001"
+          ],
+          [
+            "≥35",
+            "519",
+            "1.09 (0.51, 2.34)",
+            "0.821"
+          ],
+          [
+            "Smoked status, N (%)",
+            "0.016"
+          ],
+          [
+            "No, N(%)",
+            "927",
+            "1.70 (0.84, 3.41)",
+            "0.138"
+          ],
+          [
+            "Yes, N(%)",
+            "395",
+            "2.76 (1.14, 6.71)",
+            "0.025"
+          ],
+          [
+            "CVD, N(%)",
+            "0.016"
+          ],
+          [
+            "No, N(%)",
+            "1290",
+            "1.90 (1.10, 3.41)",
+            "0.021"
+          ],
+          [
+            "Yes, N(%)",
+            "32",
+            "0.00 (0.00, 0.00)",
+            "&lt;0.001"
+          ],
+          [
+            "Daily sitting time",
+            "0.013"
+          ],
+          [
+            "&lt;4",
+            "478",
+            "0.84 (0.30, 2.34)",
+            "0.743"
+          ],
+          [
+            "4–&lt;6",
+            "286",
+            "3.53 (0.89, 13.99)",
+            "0.073"
+          ],
+          [
+            "6–&lt;8",
+            "259",
+            "3.60 (0.94, 13.82)",
+            "0.062"
+          ],
+          [
+            "≥8",
+            "299",
+            "1.73 (0.57, 4.25)",
+            "0.334"
+          ],
+          [
+            "LTPA, N(%)",
+            "0.038"
+          ],
+          [
+            "Inactive",
+            "590",
+            "2.11 (0.94, 4.77)",
+            "0.072"
+          ],
+          [
+            "Insufficiently active",
+            "236",
+            "1.58 (0.39, 6.36)",
+            "0.523"
+          ],
+          [
+            "Physically active",
+            "496",
+            "1.68 (0.64, 4.43)",
+            "0.292"
+          ],
+          [
+            "Ever treated for a pelvic infection/PID, N(%)",
+            "0.016"
+          ],
+          [
+            "No, N(%)",
+            "1259",
+            "1.84 (1.05, 3.23)",
+            "0.034"
+          ],
+          [
+            "Yes, N(%)",
+            "63",
+            "0.97 (0.04, 26.19)",
+            "0.984"
+          ],
+          [
+            "Ever taken birth control pills, N(%)",
+            "0.016"
+          ],
+          [
+            "No, N(%)",
+            "419",
+            "1.74 (0.59, 5.15)",
+            "0.314"
+          ],
+          [
+            "Yes, N(%)",
+            "903",
+            "2.10 (1.10, 3.99)",
+            "0.024"
+          ],
+          [
+            "Ever use female hormones, N(%)",
+            "0.016"
+          ],
+          [
+            "No, N(%)",
+            "1274",
+            "1.83 (1.05, 3.20)",
+            "0.032"
+          ],
+          [
+            "Yes, N(%)",
+            "48",
+            "0.08 (0.00,2876.1)",
+            "0.633"
+          ]
+        ]
+      },
+      {
+        "label": "Table 5",
+        "caption": "Waist circumference and female infertility.",
+        "footnote": "Model 1: not adjusted for any covariables. Model 2: adjusted for age, race, education level and PIR. Model 3: adjusted for age, racial background, levels of education, PIR, smoked status, pelvic infection, ever taken birth control pills, ever use female hormones, CVD, daily sitting time, LTPA. OR, odds ratio; CI, confidence interval. P in bold indi",
+        "rows": [
+          [
+            "Model 1 OR (95% CI, P )",
+            "Model 2 OR (95% CI, P )",
+            "Model 3 OR (95% CI, P )"
+          ],
+          [
+            "Continuous",
+            "1.020 (1.011–1.028) &lt;0.001",
+            "1.017 (1.008–1.027) &lt;0.001",
+            "1.018 (1.009–1.028) &lt;0.001"
+          ]
+        ]
+      },
+      {
+        "label": "Table 6",
+        "caption": "Relative odds of waist circumference according to AIP in different models among all participants.",
+        "footnote": "Model 1: not adjusted for any covariables. Model 2: adjusted for age, race, education level and PIR. Model 3: adjusted for all relevant covariates including age, race, education level, PIR, smoked status, pelvic infection, ever taken birth control pills, ever use female hormones, CVD, daily sitting time, LTPA. OR, odds ratio; CI, confidence interva",
+        "rows": [
+          [
+            "Model 1 OR (95% CI, P )",
+            "Model 2 OR (95% CI, P )",
+            "Model 3 OR (95% CI, P )"
+          ],
+          [
+            "Continuous variables"
+          ],
+          [
+            "AIP",
+            "16.14 (20.38–26.02) &lt;0.001",
+            "16.37 (20.56–26.15) &lt;0.001",
+            "15.60 (19.79–25.48) &lt;0.001"
+          ],
+          [
+            "Categorical variable"
+          ],
+          [
+            "Q1",
+            "Ref",
+            "Ref",
+            "Ref"
+          ],
+          [
+            "Q2",
+            "5.22 (4.30–9.47) &lt;0.001",
+            "4.91 (3.66–8.52) &lt;0.001",
+            "4.82 (3.55–8.43) &lt;0.001"
+          ],
+          [
+            "Q3",
+            "10.62 (11.42–16.59) &lt;0.001",
+            "10.21 (10.41–15.36) &lt;0.001",
+            "9.77 (9.94–14.93) &lt;0.001"
+          ],
+          [
+            "Q4",
+            "15.19 (17.42–22.59) &lt;0.001",
+            "15.22 (17.17–22.25) &lt;0.001",
+            "14.60 (16.55–21.68) &lt;0.001"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.3389/fmed.2025.1600481",
+    "pmcid": "PMC12263567",
+    "pmid": "40672825",
+    "journal": "Frontiers in Medicine",
+    "pub_year": "2025",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC12263567.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "bootstrap",
+        "count": 2,
+        "ctx": "neural network (2 hidden layers, L2 regularization) were implemented ( 18–20 ). Bootstrapping (1,000 iterations) corrected for optimism bias, and temporal validation ensured stability across time windows ( 21 , 22 ). Statistical "
+      },
+      {
+        "kw": "robust",
+        "count": 3,
+        "ctx": "advancements in causal inference, particularly propensity score matching (PSM), robust confounding adjustment by creating balanced cohorts through counterfactual frameworks ( 11 , 12 ). By creating balanced cohorts through cou"
+      },
+      {
+        "kw": "micro",
+        "count": 2,
+        "ctx": " mechanism, demonstrating that hypothermia-induced vasoconstriction exacerbates microvascular compromise, reducing tissue oxygenation and elevating ischemia risk. Similarly, urinary incontinence emerges as a proxy for autonom"
+      },
+      {
+        "kw": "cross-validation",
+        "count": 5,
+        "ctx": "ed non-redundant predictors. The optimal λ (λ = 0.021) was selected via 10-fold cross-validation using the 1-standard-error rule, prioritizing parsimony while maintaining predictive accuracy. LASSO identified variables (e.g., diabetes d"
+      },
+      {
+        "kw": "fold",
+        "count": 2,
+        "ctx": "elected non-redundant predictors. The optimal λ (λ = 0.021) was selected via 10-fold cross-validation using the 1-standard-error rule, prioritizing parsimony while maintaining predictive accuracy. LASSO identified variables "
+      },
+      {
+        "kw": "logistic regression",
+        "count": 3,
+        "ctx": "tion) with non-zero coefficients. Model training and validation A multivariable logistic regression model was trained on the LASSO-selected predictors. To capture non-linear relationships, an XGBoost model (learning rate = 0.01, max depth "
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Multivariable logistic regression analysis of clinical predictors of postoperative PU.",
+        "footnote": "PU, pressure ulcers; SE, standard error; OR, odds ratio; CI, confidence interval; BMI, body mass index.",
+        "rows": [
+          [
+            "Characteristics",
+            "B",
+            "SE",
+            "OR",
+            "CI",
+            "z",
+            "p"
+          ],
+          [
+            "Diabetes duration",
+            "1.327",
+            "0.263",
+            "1.62",
+            "1.12–3.25",
+            "2.121",
+            "0.001"
+          ],
+          [
+            "BMI",
+            "1.472",
+            "0.132",
+            "1.44",
+            "1.23–2.57",
+            "5.357",
+            "0.002"
+          ],
+          [
+            "Albumin",
+            "0.066",
+            "0.331",
+            "1.57",
+            "1.02–3.14",
+            "5.764",
+            "0.003"
+          ],
+          [
+            "Prealbumin",
+            "3.541",
+            "0.157",
+            "4.36",
+            "3.26–5.73",
+            "3.522",
+            "0.001"
+          ],
+          [
+            "Age",
+            "1.796",
+            "0.124",
+            "2.28",
+            "1.48–3.29",
+            "5.313",
+            "0.001"
+          ],
+          [
+            "Hemoglobin",
+            "0.154",
+            "0.288",
+            "3.17",
+            "2.25–4.34",
+            "3.421",
+            "0.002"
+          ],
+          [
+            "Temperature difference",
+            "0.746",
+            "0.142",
+            "1.39",
+            "1.12–2.78",
+            "3.715",
+            "0.001"
+          ],
+          [
+            "Urinary incontinence",
+            "1.158",
+            "0.150",
+            "4.11",
+            "3.02–4.79",
+            "7.901",
+            "0.001"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.3389/fmed.2025.1709669",
+    "pmcid": "PMC12705608",
+    "pmid": "41409362",
+    "journal": "Frontiers in Medicine",
+    "pub_year": "2025",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC12705608.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "robust",
+        "count": 3,
+        "ctx": "els to estimate missing data, with multiple imputations performed to ensure the robustness of the results. The imputed datasets were used for subsequent statistical analyses. To assess the relationship between the ROX Index an"
+      },
+      {
+        "kw": "macro",
+        "count": 1,
+        "ctx": ". Acacetin protects against sepsis-induced acute lung injury by facilitating M2 macrophage polarization via TRAF6/NF-κB/COX2 axis . Innate Immun . ( 2024 ) 30 : 11 – 20 . doi: 10.1177/17534259231216852 38043934 PMC10720600"
+      },
+      {
+        "kw": "cox regression",
+        "count": 4,
+        "ctx": " ICU length of stay (LOS), and hospital LOS. Restricted cubic spline models and Cox regression models were used to assess the associations between the ROX Index and clinical outcomes. Results A total of 23,502 sepsis patients were inc"
+      },
+      {
+        "kw": "proportional hazards",
+        "count": 4,
+        "ctx": "on between the ROX Index and patient outcomes, we constructed multivariable Cox proportional hazards regression models, taking into account potential confounders that could influence the results. Based on univariate analysis, relevant guide"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Baseline characteristics of patients with sepsis stratify by ROX index.",
+        "footnote": "The ROX Index was stratified into two strata based on survival analysis: the low ROX stratum (ROX &lt; 6.46) and the high ROX stratum (ROX ≥ 6.46). All indicators were based on the first 24 h of ICU admission. We selected the maximum values for heart rate, respiratory rate, WBC, BUN, creatinine, potassium, sodium, chloride, calcium, PT, INR, and la",
+        "rows": [
+          [
+            "Baseline characteristics",
+            "Low ROX stratum ( n = 2,767)",
+            "High ROX stratum ( n = 20,735)",
+            "P value"
+          ],
+          [
+            "Age, median (IQR), year",
+            "64.85 ± 16.63",
+            "66.08 ± 15.64",
+            "&lt; 0.001"
+          ],
+          [
+            "Weight, median (IQR), kg",
+            "81.20 (29.43)",
+            "80.00 (27.70)",
+            "&lt; 0.001"
+          ],
+          [
+            "15.6-2.2,-1.3498ptMale, n (%)",
+            "2,287 (58.49%)",
+            "11,829 (60.38%)",
+            "0.029"
+          ],
+          [
+            "Comorbidities"
+          ],
+          [
+            "Hypertension, n (%)",
+            "1,714 (43.84%)",
+            "9,646 (49.23%)",
+            "&lt; 0.001"
+          ],
+          [
+            "15.6-2.2,-1.3498ptSeptic shock, n (%)",
+            "1,413 (36.14%)",
+            "3,449 (17.60%)",
+            "&lt; 0.001"
+          ],
+          [
+            "History of disease"
+          ],
+          [
+            "Heart Failure Comorbidity, n (%)",
+            "1,408 (36.01%)",
+            "6,117 (31.22%)",
+            "&lt; 0.001"
+          ],
+          [
+            "Diabetes, n (%)",
+            "1,218 (31.15%)",
+            "6,204 (31.67%)",
+            "0.539"
+          ],
+          [
+            "Chronic lung disease, n (%)",
+            "1,197 (30.61%)",
+            "5,631 (28.74%)",
+            "0.020"
+          ],
+          [
+            "CCI, median (IQR)",
+            "5.00 (4.00)",
+            "5.00 (4.00)",
+            "0.002"
+          ],
+          [
+            "SOFA score, median (IQR)",
+            "4.00 (3.00)",
+            "3.00 (2.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "15.6-2.2,-1.3498ptSAPS II score, median (IQR)",
+            "46.00 (25.00)",
+            "39.00 (18.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "Treatments after ICU admission"
+          ],
+          [
+            "HFNC, n (%)",
+            "617 (15.78%)",
+            "936 (4.78%)",
+            "&lt; 0.001"
+          ],
+          [
+            "Non-invasive ventilation, n (%)",
+            "221 (5.65%)",
+            "834 (4.26%)",
+            "&lt; 0.001"
+          ],
+          [
+            "15.6-2.2,-1.3498ptInvasive ventilation, n (%)",
+            "2,673 (68.36%)",
+            "14,561 (74.32%)",
+            "&lt; 0.001"
+          ],
+          [
+            "Vital signs at ICU admission"
+          ],
+          [
+            "Heart rate, median (IQR), beats/min",
+            "115.00 (32.00)",
+            "103.00 (27.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "Respiratory rate, median (IQR), bpm",
+            "33.00 (8.00)",
+            "27.00 (8.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "Mean blood pressure, median (IQR), mmHg",
+            "55.00 (16.38)",
+            "58.00 (12.50)",
+            "&lt; 0.001"
+          ],
+          [
+            "SpO 2 , median (IQR), (%)",
+            "88.00 (7.00)",
+            "93.00 (5.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "15.6-2.2,-1.3498ptROX index, median (IQR)",
+            "5.14 (1.52)",
+            "10.38 (3.98)",
+            "&lt; 0.001"
+          ],
+          [
+            "Laboratory tests"
+          ],
+          [
+            "WBC count, median (IQR), × 10 9 /L",
+            "15.20 (11.00)",
+            "14.30 (8.50)",
+            "&lt; 0.001"
+          ],
+          [
+            "Hemoglobin, median (IQR), g/L",
+            "9.90 (3.30)",
+            "9.50 (2.90)",
+            "&lt; 0.001"
+          ],
+          [
+            "Platelet count, median (IQR), × 10 9 /L",
+            "169.00 (137.00)",
+            "157.00 (111.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "BUN, median (IQR), mg/dl",
+            "30.00 (29.00)",
+            "22.00 (21.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "Creatinine, median (IQR), mg/dl",
+            "1.50 (1.50)",
+            "1.10 (0.90)",
+            "&lt; 0.001"
+          ],
+          [
+            "Potassium, median (IQR)",
+            "4.60 (1.10)",
+            "4.50 (0.80)",
+            "&lt; 0.001"
+          ],
+          [
+            "Sodium, median (IQR), mmol/L",
+            "140.00 (6.00)",
+            "140.00 (5.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "Chloride, median (IQR)",
+            "105.00 (9.00)",
+            "107.00 (8.00)",
+            "&lt; 0.001"
+          ],
+          [
+            "Calcium, median (IQR)",
+            "8.50 (0.90)",
+            "8.50 (0.80)",
+            "0.081"
+          ],
+          [
+            "PT, median (IQR)",
+            "16.10 (7.70)",
+            "15.10 (4.72)",
+            "&lt; 0.001"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Relationships between ROX index and mortality in patients with sepsis.",
+        "footnote": "Model 1 adjusted for age; model 2 added gender to model 1; model 3 included SOFA score in addition to model 2.",
+        "rows": [
+          [
+            "Exposure",
+            "Crude model",
+            "Model 1",
+            "Model 2",
+            "Model 3"
+          ],
+          [
+            "HR (95% CI)",
+            "P value",
+            "HR (95% CI)",
+            "P value",
+            "HR (95% CI)",
+            "P value",
+            "HR (95% CI)",
+            "P value"
+          ],
+          [
+            "ICU-mortality",
+            "0.39 (0.36–0.42)",
+            "&lt; 0.001",
+            "0.37 (0.34–0.40)",
+            "&lt; 0.001",
+            "0.37 (0.34–0.40)",
+            "&lt; 0.001",
+            "0.39 (0.36–0.42)",
+            "&lt; 0.001"
+          ],
+          [
+            "28-day mortality",
+            "0.33 (0.31–0.35)",
+            "&lt; 0.001",
+            "0.31 (0.29–0.33)",
+            "&lt; 0.001",
+            "0.31 (0.30–0.33)",
+            "&lt; 0.001",
+            "0.33 (0.31–0.34)",
+            "&lt; 0.001"
+          ],
+          [
+            "14-day mortality",
+            "0.30 (0.28–0.32)",
+            "&lt; 0.001",
+            "0.29 (0.27–0.31)",
+            "&lt; 0.001",
+            "0.29 (0.27–0.31)",
+            "&lt; 0.001",
+            "0.30 (0.28–0.32)",
+            "&lt; 0.001"
+          ],
+          [
+            "7-day mortality",
+            "0.26 (0.24–0.28)",
+            "&lt; 0.001",
+            "0.25 (0.23–0.27)",
+            "&lt; 0.001",
+            "0.25 (0.23–0.27)",
+            "&lt; 0.001",
+            "0.26 (0.24–0.28)",
+            "&lt; 0.001"
+          ]
+        ]
+      },
+      {
+        "label": "Table 4",
+        "caption": "Absolute risk differences between ROX index and mortality in patients.",
+        "footnote": "Absolute risk differences (ARD) were calculated using multivariable adjustment: model 1 for age; model 2 for age and gender; model 3 for age, gender, and SOFA score.",
+        "rows": [
+          [
+            "Exposure",
+            "Crude model",
+            "Model 1",
+            "Model 2",
+            "Model 3"
+          ],
+          [
+            "ARD (95% CI)",
+            "ARD (95% CI)",
+            "ARD (95% CI)",
+            "ARD (95% CI)"
+          ],
+          [
+            "28-day mortality",
+            "0.27 (0.23–0.31)",
+            "0.28 (0.23–0.32)",
+            "0.27 (0.23–0.32)",
+            "0.26 (0.21–0.30)"
+          ],
+          [
+            "14-day mortality",
+            "0.22 (0.21–0.24)",
+            "0.23 (0.21–0.24)",
+            "0.23 (0.21–0.24)",
+            "0.21 (0.20–0.23)"
+          ],
+          [
+            "7-day mortality",
+            "0.16 (0.15–0.17)",
+            "0.17 (0.16–0.18)",
+            "0.17 (0.16–0.18)",
+            "0.16 (0.15–0.17)"
+          ]
+        ]
+      },
+      {
+        "label": "Table 5",
+        "caption": "Predictive performance of ROX index and SOFA score for 28-day mortality.",
+        "footnote": "ROX, respiratory oxygenation; SOFA, sequential organ failure assessment.",
+        "rows": [
+          [
+            "Variable",
+            "Cutoff value",
+            "Sensitivity (95% CI)",
+            "Specificity (95% CI)",
+            "Accuracy (95% CI)",
+            "AUC (95% CI)"
+          ],
+          [
+            "ROX index",
+            "6.90",
+            "0.37 (0.42–0.49)",
+            "0.74 (0.80–0.85)",
+            "0.68 (0.72–0.74)",
+            "0.62 (0.63–0.64)"
+          ],
+          [
+            "SOFA score",
+            "3.50",
+            "0.54 (0.55–0.57)",
+            "0.59 (0.60–0.61)",
+            "0.59 (0.59–0.59)",
+            "0.58 (0.59–0.60)"
+          ],
+          [
+            "ROX index + SOFA score",
+            "0.24",
+            "0.48 (0.50–0.56)",
+            "0.69 (0.74–0.77)",
+            "0.66 (0.69–0.70)",
+            "0.64 (0.65–0.66)"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.3389/fonc.2024.1433872",
+    "pmcid": "PMC11552536",
+    "pmid": "39529837",
+    "journal": "Frontiers in Oncology",
+    "pub_year": "2024",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC11552536.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "fisher",
+        "count": 1,
+        "ctx": "tandard deviations (SD) for quantitative variables were used, and chi-square or Fisher exact tests were used for categorical variables. Receiver operating characteristic curves (ROC) were constructed to predict axillary lymph "
+      },
+      {
+        "kw": "micro",
+        "count": 14,
+        "ctx": "ary lymph node groups. Multifocality/multicentricity, architectural distortion, microcalcifications, and the “stiff rim” sign in SWE were identified as independent risk factors to predict axillary lymph node metastasis accord"
+      },
+      {
+        "kw": "logistic regression",
+        "count": 2,
+        "ctx": "dent risk factors to predict axillary lymph node metastasis according to binary logistic regression analysis. The AUC of the predictive model based on these independent risk factors was 0.803 (95% CI: 0.739–0.867), which was significantly "
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Correlation between the color features of breast cancer and axillary lymph node metastasis.",
+        "footnote": "",
+        "rows": [
+          [
+            "Positive axillary lymph node",
+            "Negative axillary lymph node",
+            "P"
+          ],
+          [
+            "Hypovascular",
+            "9 (4.6%)",
+            "15 (7.7%)",
+            "0.845"
+          ],
+          [
+            "Hypervascular",
+            "61 (31.1%)",
+            "111 (56.6%)"
+          ],
+          [
+            "RI",
+            "0.78 ± 0.13",
+            "0.76 ± 0.12",
+            "0.266"
+          ],
+          [
+            "Vmax",
+            "18.1 ± 13.3",
+            "16.3 ± 10.0",
+            "0.205"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Correlation between the SWE features of breast cancer and axillary lymph node metastasis.",
+        "footnote": "",
+        "rows": [
+          [
+            "Positive axillary lymph node",
+            "Negative axillary lymph node",
+            "P"
+          ],
+          [
+            "“Stiff rim” sign",
+            "66 (33.7%)",
+            "96 (49.0%)",
+            "0.001"
+          ],
+          [
+            "No-“stiff rim” sign",
+            "4 (2.0%)",
+            "30 (15.3%)"
+          ],
+          [
+            "E mean (kPa)",
+            "153.61 ± 57.89",
+            "145.05 ± 65.64",
+            "0.258"
+          ],
+          [
+            "E min (kPa)",
+            "110.57 ± 59.81",
+            "105.87 ± 58.82",
+            "0.898"
+          ],
+          [
+            "E max (kPa)",
+            "182.62 ± 61.88",
+            "166.98 ± 73.55",
+            "0.141"
+          ],
+          [
+            "SD (kPa)",
+            "20.34 ± 10.52",
+            "17.26 ± 12.24",
+            "0.87"
+          ],
+          [
+            "Eratio",
+            "19.63 ± 11.28",
+            "15.49 ± 11.04",
+            "0.99"
+          ]
+        ]
+      },
+      {
+        "label": "Table 4",
+        "caption": "Multivariate analysis of B-mode US, color Doppler, and SWE to predict axillary lymph node metastasis.",
+        "footnote": "",
+        "rows": [
+          [
+            "Variable",
+            "β",
+            "Odds ratio (95% CI)",
+            "P"
+          ],
+          [
+            "0.874",
+            "–",
+            "–"
+          ],
+          [
+            "Multifocal/Multicentric",
+            "1.816",
+            "1.163 (1.064–1.414)",
+            "&lt;0.001"
+          ],
+          [
+            "Microcalcifications",
+            "0.938",
+            "1.391 (1.193–1.796)",
+            "0.010"
+          ],
+          [
+            "Architectural Distortion",
+            "1.145",
+            "1.318 (1.152–1.664)",
+            "0.002"
+          ],
+          [
+            "“Stiff rim” sign",
+            "1.754",
+            "1.173 (1.052–1.578)",
+            "0.004"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.3389/fonc.2024.1490348",
+    "pmcid": "PMC11688372",
+    "pmid": "39744008",
+    "journal": "Frontiers in Oncology",
+    "pub_year": "2024",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC11688372.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "two-sided",
+        "count": 1,
+        "ctx": "ts were used to assess the relationship between dose parameters. All tests were two-sided, and p &lt; 0.05 was considered statistically significant. All data analyses and graphing were performed using SPSS software (version 25.0;"
+      },
+      {
+        "kw": "fisher",
+        "count": 1,
+        "ctx": "rank-sum tests, whereas categorical variables were compared using chi-square or Fisher’s exact tests. Univariate and multivariate logistic regression analyses were performed to identify independent risk factors for RE. Spearma"
+      },
+      {
+        "kw": "micro",
+        "count": 2,
+        "ctx": "lymph nodes visible on imaging. The clinical target volume (CTV) was defined as microscopically visible tumor microfoci outside the GTV. CTV margins were 0.8 cm beyond the GTV for adenocarcinoma and 0.6 cm beyond the GTV for "
+      },
+      {
+        "kw": "logistic regression",
+        "count": 8,
+        "ctx": "mmatory markers, and radiomic score (Rad-score) were included in the univariate logistic regression analysis, and factors with p &lt; 0.05 in the univariate analysis were included in the multivariate logistic regression analysis. Factors w"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Inflammatory indicators and radiotherapy parameters of patients in the training and validation cohorts.",
+        "footnote": "NLR, neutrophil–lymphocyte ratio; LMR, lymphocyte–monocyte ratio; PLR, platelet–lymphocyte ratio; SII, systemic immunoinflammatory index; PAR, platelet–albumin ratio; D max , maximum dose; MED, mean esophagus dose; V 20 , percent of esophagus volume receiving ≥ 20 Gy; V 30 , percent of esophagus volume receiving ≥ 30 Gy; V 40 , percent of esophagus",
+        "rows": [
+          [
+            "Characteristics",
+            "Training (n = 71)",
+            "Validation (n = 31)",
+            "χ²",
+            "p-value"
+          ],
+          [
+            "NLR"
+          ],
+          [
+            "≤3.3",
+            "49 (69.01)",
+            "24 (77.42)",
+            "0.75",
+            "0.387"
+          ],
+          [
+            "&gt;3.3",
+            "22 (30.99)",
+            "7 (22.58)"
+          ],
+          [
+            "LMR"
+          ],
+          [
+            "≤3.8",
+            "51 (71.83)",
+            "23 (74.19)",
+            "1.85",
+            "0.828"
+          ],
+          [
+            "&gt;3.8",
+            "20 (28.17)",
+            "8 (25.81)"
+          ],
+          [
+            "PLR"
+          ],
+          [
+            "≤178.0",
+            "42 (59.15)",
+            "18 (58.06)",
+            "0.01",
+            "0.918"
+          ],
+          [
+            "&gt;178.0",
+            "29 (40.85)",
+            "13 (41.94)"
+          ],
+          [
+            "SII"
+          ],
+          [
+            "≤703.4",
+            "48 (67.61)",
+            "21 (67.74)",
+            "0.00",
+            "0.989"
+          ],
+          [
+            "&gt;703.4",
+            "23 (32.39)",
+            "10 (32.26)"
+          ],
+          [
+            "PAR"
+          ],
+          [
+            "≤4.0",
+            "30 (42.25)",
+            "9 (29.03)",
+            "1.60",
+            "0.206"
+          ],
+          [
+            "&gt;4.0",
+            "41 (57.75)",
+            "22 (70.97)"
+          ],
+          [
+            "D max"
+          ],
+          [
+            "≤58.4",
+            "40 (56.34)",
+            "14 (45.16)",
+            "1.08",
+            "0.298"
+          ],
+          [
+            "&gt;58.4",
+            "31 (43.66)",
+            "17 (54.84)"
+          ],
+          [
+            "MED"
+          ],
+          [
+            "≤13.3",
+            "43 (60.56)",
+            "13 (41.94)",
+            "3.02",
+            "0.082"
+          ],
+          [
+            "&gt;13.3",
+            "28 (39.44)",
+            "18 (58.06)"
+          ],
+          [
+            "V 20"
+          ],
+          [
+            "≤22.3",
+            "31 (43.66)",
+            "10 (32.26)",
+            "1.17",
+            "0.280"
+          ],
+          [
+            "&gt;22.3",
+            "40 (56.34)",
+            "21 (67.74)"
+          ],
+          [
+            "V 30"
+          ],
+          [
+            "≤15.9",
+            "34 (47.89)",
+            "11 (35.48)",
+            "1.35",
+            "0.246"
+          ],
+          [
+            "&gt;15.9",
+            "37 (52.11)",
+            "20 (64.52)"
+          ],
+          [
+            "V 40"
+          ],
+          [
+            "≤14.1",
+            "42 (59.15)",
+            "17 (54.84)",
+            "0.16",
+            "0.685"
+          ],
+          [
+            "&gt;14.1",
+            "29 (40.85)",
+            "14 (45.16)"
+          ],
+          [
+            "V 50"
+          ],
+          [
+            "≤11.3",
+            "47 (66.20)",
+            "19 (61.29)",
+            "0.23",
+            "0.633"
+          ],
+          [
+            "&gt;11.3",
+            "24 (33.80)",
+            "12 (38.71)"
+          ],
+          [
+            "V 60"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Univariate and multivariate analysis of clinical and radiomic characteristics for RE prediction.",
+        "footnote": "RE, radiation esophagitis; OR, odds ratio; CI, confidence interval; KPS, Karnofsky performance status; PD-L1, programmed cell death-ligand 1; PD-1, programmed cell death-1; NLR, neutrophil–lymphocyte ratio; LMR, lymphocyte–monocyte ratio; PLR, platelet–lymphocyte ratio; SII, systemic immunoinflammatory index; PAR, platelet–albumin ratio; D max , ma",
+        "rows": [
+          [
+            "Univariate analysis",
+            "Multivariate analysis"
+          ],
+          [
+            "Characteristics",
+            "OR (95% CI)",
+            "p-value",
+            "Regression coefficient",
+            "OR (95% CI)",
+            "p-value"
+          ],
+          [
+            "Sex"
+          ],
+          [
+            "Female",
+            "0.93 (0.79–0.90)",
+            "0.898"
+          ],
+          [
+            "Male",
+            "Ref"
+          ],
+          [
+            "Age"
+          ],
+          [
+            "≤60",
+            "Ref"
+          ],
+          [
+            "&gt;60",
+            "0.50 (0.22–1.14)",
+            "0.101"
+          ],
+          [
+            "Pathology"
+          ],
+          [
+            "Squamous cell carcinoma",
+            "0.92 (0.41–2.06)",
+            "0.840"
+          ],
+          [
+            "Adenocarcinoma",
+            "Ref"
+          ],
+          [
+            "Clinical stage"
+          ],
+          [
+            "II-III",
+            "0.58 (0.26–1.30)",
+            "0.184"
+          ],
+          [
+            "IV",
+            "Ref"
+          ],
+          [
+            "Location"
+          ],
+          [
+            "Right",
+            "Ref",
+            "Ref"
+          ],
+          [
+            "Left",
+            "2.73 (1.20–6.25)",
+            "0.017",
+            "1.22",
+            "2.72 (0.32–11.48)",
+            "0.335"
+          ],
+          [
+            "KPS"
+          ],
+          [
+            "≥90",
+            "0.26 (0.09–0.70)",
+            "0.008",
+            "-1.87",
+            "0.11 (0.02–1.45)",
+            "0.117"
+          ],
+          [
+            "&lt;90",
+            "Ref",
+            "Ref"
+          ],
+          [
+            "Number of treatment cycles"
+          ],
+          [
+            "≤2",
+            "0.76 (0.56–0.84)",
+            "0.184"
+          ],
+          [
+            "&gt;2",
+            "Ref"
+          ],
+          [
+            "T"
+          ],
+          [
+            "1",
+            "Ref"
+          ],
+          [
+            "2",
+            "1.06 (1.02–2.45)",
+            "0.941"
+          ],
+          [
+            "3",
+            "1.06 (1.01–3.52)",
+            "0.930"
+          ],
+          [
+            "4",
+            "1.65 (1.40–2.51)",
+            "0.327"
+          ],
+          [
+            "N"
+          ],
+          [
+            "0",
+            "Ref"
+          ],
+          [
+            "1",
+            "1.23 (1.13–2.12)",
+            "0.581"
+          ],
+          [
+            "2",
+            "1.77 (1.33–2.44)",
+            "0.123"
+          ],
+          [
+            "3",
+            "1.01 (1.00–1.32)",
+            "0.980"
+          ],
+          [
+            "Immunotherapy drugs"
+          ],
+          [
+            "PD-L1",
+            "1.62 (0.23–2.76)",
+            "0.595"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.1016/j.heliyon.2024.e31907",
+    "pmcid": "PMC11214466",
+    "pmid": "38947447",
+    "journal": "Heliyon",
+    "pub_year": "2024",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC11214466.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "robust",
+        "count": 1,
+        "ctx": "eased risk of sepsis-related mortality, suggesting that D2 dimer can serve as a robust biomarker for sepsis prognosis [ 51 ]. Studies have demonstrated that inflammatory markers such as CRP, PCT, and IL-6 are commonly utilized"
+      },
+      {
+        "kw": "macro",
+        "count": 1,
+        "ctx": "Xu J. Wang Y. Tu F. Gill P.S. Ha T. Liu L. Williams D.L. Li C. Lactate promotes macrophage HMGB1 lactylation, acetylation, and exosomal release in polymicrobial sepsis Cell Death Differ. 29 1 2022 Jan 133 146 10.1038/s41418-0"
+      },
+      {
+        "kw": "micro",
+        "count": 4,
+        "ctx": "troduction Sepsis is a systemic inflammatory response syndrome (SIRS) caused by microbial infection. Many inflammatory mediators are produced in patients' bodies, which activate coagulation and fibrinolysis systems, and tissu"
+      },
+      {
+        "kw": "logistic regression",
+        "count": 3,
+        "ctx": "y/total hospital stay, and septic shock condition were compared between groups. Logistic regression analysis was performed to assess the impact of various predictive factors on prognosis and to plot the receiver operating characteristic (R"
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Comparison of basic data of included objects.",
+        "footnote": "* P &lt; 0.05, ** P &lt; 0.01, *** P &lt; 0.001 vs. group D.",
+        "rows": [
+          [
+            "Factor",
+            "Group S (n = 407)",
+            "Group D (n = 130)",
+            "χ 2 /t",
+            "P"
+          ],
+          [
+            "Sex [case (%)]",
+            "5.799",
+            "0.016*"
+          ],
+          [
+            "Male",
+            "275 (67.57 %)",
+            "57 (43.80 %)"
+          ],
+          [
+            "Female",
+            "132 (32.43 %)",
+            "73 (56.20 %)"
+          ],
+          [
+            "Age (years old)",
+            "59.76 ± 18.47",
+            "69.72 ± 14.43",
+            "−5.620",
+            "&lt;0.001***"
+          ],
+          [
+            "Mode of admission",
+            "9.618",
+            "0.002**"
+          ],
+          [
+            "By oneself",
+            "235 (57.74 %)",
+            "55 (42.30 %)"
+          ],
+          [
+            "Ambulance",
+            "172 (42.26 %)",
+            "75 (57.70 %)"
+          ],
+          [
+            "Admission disposal methods",
+            "51.766",
+            "&lt;0.001***"
+          ],
+          [
+            "ICU",
+            "153 (37.59 %)",
+            "96 (73.80 %)"
+          ],
+          [
+            "Common",
+            "254 (62.41 %)",
+            "34 (26.20 %)"
+          ],
+          [
+            "Past medical history"
+          ],
+          [
+            "Hypertension",
+            "105 (25.90 %)",
+            "45 (34.60 %)",
+            "3.744",
+            "0.053"
+          ],
+          [
+            "Chronic obstructive pulmonary disease",
+            "13 (3.20 %)",
+            "2 (1.50 %)",
+            "1.002",
+            "0.317"
+          ],
+          [
+            "Diabetes",
+            "56 (13.80 %)",
+            "23 (17.70 %)",
+            "1.191",
+            "0.275"
+          ],
+          [
+            "Heart disease",
+            "50 (12.30 %)",
+            "16 (12.30 %)",
+            "0.000",
+            "0.998"
+          ],
+          [
+            "Emergency ventilator was used",
+            "98.564",
+            "&lt;0.001***"
+          ],
+          [
+            "Invasive",
+            "123 (30.22 %)",
+            "103 (79.23 %)"
+          ],
+          [
+            "Noninvasive",
+            "2 (0.49 %)",
+            "1 (0.77 %)"
+          ],
+          [
+            "No",
+            "282 (69.29 %)",
+            "26 (20.00 %)"
+          ],
+          [
+            "Septic shock",
+            "77.545",
+            "&lt;0.001***"
+          ],
+          [
+            "Yes",
+            "23 (5.65 %)",
+            "46 (35.38 %)"
+          ],
+          [
+            "No",
+            "384 (94.35 %)",
+            "84 (64.62 %)"
+          ],
+          [
+            "Use of vasoactive agents",
+            "102.453",
+            "&lt;0.001***"
+          ],
+          [
+            "Yes",
+            "44 (10.81 %)",
+            "68 (52.31 %)"
+          ],
+          [
+            "No",
+            "363 (89.19 %)",
+            "62 (47.69 %)"
+          ]
+        ]
+      },
+      {
+        "label": "Table 3",
+        "caption": "Comparison of two groups of NEWS scoring system indicators.",
+        "footnote": "*** P &lt; 0.001 vs. group D.",
+        "rows": [
+          [
+            "Factor",
+            "Group S (n = 407)",
+            "Group D (n = 130)",
+            "χ 2 /t",
+            "P"
+          ],
+          [
+            "Body temperature (°C)",
+            "36.87 ± 0.92",
+            "36.97 ± 0.89",
+            "−1.096",
+            "0.273"
+          ],
+          [
+            "Heart rate (beats/min)",
+            "93.29 ± 22.52",
+            "103.00 ± 27.14",
+            "−4.063",
+            "&lt;0.001***"
+          ],
+          [
+            "Respiratory rate (breaths/min)",
+            "23.95 ± 3.16",
+            "25.64 ± 4.45",
+            "−4.758",
+            "&lt;0.001***"
+          ],
+          [
+            "WBC ( × 10 9 /L)",
+            "12.30 ± 6.21",
+            "12.77 ± 6.08",
+            "−0.760",
+            "0.448"
+          ],
+          [
+            "SpO 2 (%)",
+            "95.10 ± 6.98",
+            "91.73 ± 9.75",
+            "3.903",
+            "&lt;0.001***"
+          ],
+          [
+            "Oxygen inhalation",
+            "20.547",
+            "&lt;0.001***"
+          ],
+          [
+            "Yes",
+            "146 (35.87 %)",
+            "76 (58.46 %)"
+          ],
+          [
+            "No",
+            "261 (64.13 %)",
+            "54 (41.54 %)"
+          ],
+          [
+            "SBP (mmHg)",
+            "115.67 ± 37.27",
+            "123.22 ± 49.34",
+            "−1.845",
+            "0.066"
+          ],
+          [
+            "State of consciousness"
+          ],
+          [
+            "U",
+            "60 (14.80 %)",
+            "51 (39.20 %)",
+            "35.856",
+            "&lt;0.001***"
+          ],
+          [
+            "P",
+            "45 (11.10 %)",
+            "16 (12.30 %)",
+            "0.146",
+            "0.702"
+          ],
+          [
+            "V",
+            "104 (25.60 %)",
+            "34 (26.20 %)",
+            "0.015",
+            "0.903"
+          ],
+          [
+            "A",
+            "184 (45.30 %)",
+            "28 (21.50 %)",
+            "23.294",
+            "&lt;0.001***"
+          ],
+          [
+            "NEWS score",
+            "8.61 ± 2.93",
+            "11.10 ± 3.42",
+            "−6.120",
+            "&lt;0.001***"
+          ]
+        ]
+      },
+      {
+        "label": "Table 4",
+        "caption": "Comparison of clinical examination indexes.",
+        "footnote": "** P &lt; 0.01, *** P &lt; 0.001 vs. group D.",
+        "rows": [
+          [
+            "Factor",
+            "Group S (n = 407)",
+            "Group D (n = 130)",
+            "t/Z",
+            "P"
+          ],
+          [
+            "DBP (mmHg)",
+            "69.29 ± 20.22",
+            "71.00 ± 25.50",
+            "−0.786",
+            "0.432"
+          ],
+          [
+            "PO 2 (mmHg)",
+            "100.09 ± 41.40",
+            "98.26 ± 47.21",
+            "0.368",
+            "0.713"
+          ],
+          [
+            "PCO 2 (mmHg)",
+            "34.45 ± 12.34",
+            "35.05 ± 14.22",
+            "0.265",
+            "0.791"
+          ],
+          [
+            "MAP (mmHg)",
+            "84.75 ± 25.35",
+            "88.62 ± 132.30",
+            "−1.414",
+            "0.158"
+          ],
+          [
+            "PaO 2 /PAO 2",
+            "0.75 ± 0.30",
+            "0.64 ± 0.39",
+            "2.625",
+            "0.009**"
+          ],
+          [
+            "A-aDO 2",
+            "29.00 (14.75,70.00)",
+            "49.00 (23.00,127.00)",
+            "−3.581",
+            "&lt;0.001***"
+          ],
+          [
+            "OI (mmHg)",
+            "381.0 (267.00,471.25)",
+            "310.0 (185.00,456.00)",
+            "−3.106",
+            "0.002**"
+          ]
+        ]
+      },
+      {
+        "label": "Table 5",
+        "caption": "Comparison of blood test indexes.",
+        "footnote": "* P &lt; 0.05, ** P &lt; 0.01, *** P &lt; 0.001 vs. group D.",
+        "rows": [
+          [
+            "Factor",
+            "Group S (n = 407)",
+            "Group D (n = 130)",
+            "t/Z",
+            "P"
+          ],
+          [
+            "Hb (g/L)",
+            "112.09 ± 29.72",
+            "107.51 ± 31.56",
+            "1.507",
+            "0.132"
+          ],
+          [
+            "Hct (%)",
+            "33.69 ± 8.45",
+            "32.53 ± 9.42",
+            "1.328",
+            "0.185"
+          ],
+          [
+            "PLT ( × 10 9 /L)",
+            "214.50 (160.75,272.0)",
+            "191.0 (134.25,248.5)",
+            "−2.305",
+            "0.021*"
+          ],
+          [
+            "pH",
+            "7.43 (7.39,7.47)",
+            "7.36 (7.36,7.47)",
+            "−1.791",
+            "0.073"
+          ],
+          [
+            "Base excess (mmol/L)",
+            "−0.80 (−4.30,1.50)",
+            "−1.10 (−8.65,1.80)",
+            "−1.095",
+            "0.274"
+          ],
+          [
+            "SCr (μmol/L)",
+            "79.50 (64.15,111.70)",
+            "93.20 (67.50,173.0)",
+            "−3.510",
+            "&lt;0.001***"
+          ],
+          [
+            "BUN (mg/dL)",
+            "6.25 (4.36,9.90)",
+            "7.67 (4.96,15.92)",
+            "−3.170",
+            "0.002**"
+          ],
+          [
+            "TBIL (μmol/L)",
+            "12.30 (8.30,19.25)",
+            "13.20 (9.00,23.00)",
+            "−1.278",
+            "0.201"
+          ],
+          [
+            "D2 dimer (mg/L)",
+            "1.58 (0.59,4.42)",
+            "2.77 (1.60,5.23)",
+            "−4.621",
+            "&lt;0.001***"
+          ]
+        ]
+      },
+      {
+        "label": "Table 6",
+        "caption": "Comparison of infection markers.",
+        "footnote": "** P &lt; 0.01, *** P &lt; 0.001 vs. group D.",
+        "rows": [
+          [
+            "Factor",
+            "Group S (n = 407)",
+            "Group D (n = 130)",
+            "Z",
+            "P"
+          ],
+          [
+            "CRP (mg/L)",
+            "56.73 (9.07,122.07)",
+            "140.07 (46.18,163.64)",
+            "−4.057",
+            "&lt;0.001***"
+          ],
+          [
+            "PCT (pg/mL)",
+            "0.43 (0.15,1.47)",
+            "2.06 (1.46,4.70)",
+            "−2.783",
+            "0.005**"
+          ],
+          [
+            "IL-6 (pg/mL)",
+            "50.39 (29.39,93.76)",
+            "203.30 (61.67,341.50)",
+            "−5.904",
+            "&lt;0.001***"
+          ],
+          [
+            "NT-proBNP (pg/mL)",
+            "2550 (593.03,6409.75)",
+            "3920 (2359.00,6613.00)",
+            "−1.715",
+            "0.086"
+          ]
+        ]
+      },
+      {
+        "label": "Table 9",
+        "caption": "Analysis of risk factors related to sepsis mortality by binary Logistic regression.",
+        "footnote": "",
+        "rows": [
+          [
+            "Factor",
+            "Β coefficient",
+            "Standard error",
+            "Wald χ 2",
+            "OR",
+            "95%CI",
+            "P"
+          ],
+          [
+            "Age",
+            "0.022",
+            "0.013",
+            "2.748",
+            "1.022",
+            "0.996–1.048",
+            "0.097"
+          ],
+          [
+            "Sex",
+            "21.070",
+            "97.421",
+            "0.104",
+            "14.141",
+            "0.486–25.486",
+            "0.808"
+          ],
+          [
+            "Mode of admission",
+            "19.462",
+            "50.052",
+            "0.087",
+            "23.18",
+            "0.293–41.25",
+            "0.799"
+          ],
+          [
+            "Admission disposal methods",
+            "−1.218",
+            "10.030",
+            "0.724",
+            "0.296",
+            "0.024–20.34",
+            "0.695"
+          ],
+          [
+            "Heart rate",
+            "0.009",
+            "0.008",
+            "1.384",
+            "1.010",
+            "0.994–1.026",
+            "0.239"
+          ],
+          [
+            "Respiratory rate",
+            "0.067",
+            "0.077",
+            "0.750",
+            "1.069",
+            "0.919–1.243",
+            "0.386"
+          ],
+          [
+            "Use of ventilator",
+            "−3.595",
+            "1.097",
+            "10.742",
+            "0.027",
+            "0.003–0.236",
+            "&lt;0.001***"
+          ],
+          [
+            "SPO 2",
+            "0.002",
+            "0.035",
+            "0.002",
+            "1.002",
+            "0.935–1.073",
+            "0.960"
+          ],
+          [
+            "PaO 2 /PAO 2",
+            "0.090",
+            "2.096",
+            "0.002",
+            "1.094",
+            "0.018–66.497",
+            "0.966"
+          ],
+          [
+            "A-aDO 2",
+            "0.002",
+            "0.005",
+            "0.147",
+            "1.002",
+            "0.993–1.011",
+            "0.701"
+          ],
+          [
+            "OI",
+            "0.001",
+            "0.003",
+            "0.045",
+            "1.001",
+            "0.995–1.007",
+            "0.833"
+          ],
+          [
+            "Septic shock",
+            "−1.540",
+            "0.473",
+            "10.596",
+            "0.214",
+            "0.085–0.542",
+            "&lt;0.001***"
+          ],
+          [
+            "Use of vasoactive agents",
+            "−20.037",
+            "38.507",
+            "0.017",
+            "0.751",
+            "0.053–8.576",
+            "0.696"
+          ],
+          [
+            "SCr",
+            "0.003",
+            "0.004",
+            "0.503",
+            "1.003",
+            "0.994–1.012",
+            "0.487"
+          ],
+          [
+            "PLT",
+            "−0.005",
+            "0.004",
+            "1.216",
+            "0.995",
+            "0.995–0.987",
+            "0.270"
+          ],
+          [
+            "BUN",
+            "0.053",
+            "0.065",
+            "0.653",
+            "1.054",
+            "0.928–1.197",
+            "0.419"
+          ],
+          [
+            "D2 dimer",
+            "0.012",
+            "0.105",
+            "0.013",
+            "1.012",
+            "0.824–1.243",
+            "0.910"
+          ],
+          [
+            "CRP",
+            "0.008",
+            "0.008",
+            "0.926",
+            "1.008",
+            "0.992–1.024",
+            "0.336"
+          ],
+          [
+            "PCT",
+            "0.068",
+            "0.079",
+            "9.742",
+            "1.371",
+            "1.016–1.851",
+            "&lt;0.001***"
+          ],
+          [
+            "IL-6",
+            "0.001",
+            "0.002",
+            "0.438",
+            "1.001",
+            "0.998–1.004",
+            "0.508"
+          ],
+          [
+            "ICU stay",
+            "−0.077",
+            "0.193",
+            "0.157",
+            "0.926",
+            "0.634–1.353",
+            "0.692"
+          ],
+          [
+            "Total length of stay",
+            "−0.023",
+            "0.171",
+            "0.018",
+            "0.977",
+            "0.699–1.365",
+            "0.892"
+          ],
+          [
+            "CCU/Total length of stay",
+            "0.038",
+            "0.029",
+            "1.642",
+            "1.038",
+            "0.980–1.100",
+            "1.038"
+          ],
+          [
+            "NEWS score",
+            "0.151",
+            "0.468",
+            "20.376",
+            "1.143",
+            "1.004–1.236",
+            "&lt;0.001***"
+          ],
+          [
+            "NEWS-L score",
+            "0.246",
+            "0.215",
+            "59.26",
+            "1.896",
+            "1.563–2.320",
+            "&lt;0.001***"
+          ],
+          [
+            "GCS score",
+            "0.033",
+            "0.036",
+            "102.53",
+            "1.968",
+            "1.303–3.037",
+            "&lt;0.001***"
+          ],
+          [
+            "SOFA score",
+            "0.067",
+            "0.246",
+            "98.830",
+            "1.936",
+            "1.578–3.016",
+            "&lt;0.001***"
+          ],
+          [
+            "SOFA-L score",
+            "0.508",
+            "0.402",
+            "76.543",
+            "1.602",
+            "1.274–2.363",
+            "&lt;0.001***"
+          ],
+          [
+            "BLA",
+            "0.293",
+            "0.247",
+            "21.252",
+            "1.276",
+            "1.038–3.094",
+            "&lt;0.001***"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.1186/s12885-022-10475-w",
+    "pmcid": "PMC9817372",
+    "pmid": "36609254",
+    "journal": "BMC Cancer",
+    "pub_year": "2023",
+    "source_streams": "method_M8_crosspaper_stat_collision",
+    "xml_path": "/home/auditor/audit_M8_crosspaper_stat_collision/xml/PMC9817372.xml",
+    "stat_methods_hits": [
+      {
+        "kw": "fdr",
+        "count": 2,
+        "ctx": "nrichment pathways with a normal p -value &lt; 0.05 and a false discovery rate (FDR) &lt; 0.25 were selected. Patients, tissue microarray and IHC staining A cohort of 110 patients with confirmed HCC underwent tumor resectio"
+      },
+      {
+        "kw": "false discovery",
+        "count": 1,
+        "ctx": " screened. Then, the enrichment pathways with a normal p -value &lt; 0.05 and a false discovery rate (FDR) &lt; 0.25 were selected. Patients, tissue microarray and IHC staining A cohort of 110 patients with confirmed HCC underwent tumo"
+      },
+      {
+        "kw": "micro",
+        "count": 6,
+        "ctx": " in tumor tissues and adjacent normal tissues were analyzed. HCC-derived tissue microarray (TMA) was used to evaluate and score the expression of CDC7 by immunohistochemistry (IHC) staining. The Kaplan–Meier method and the Co"
+      },
+      {
+        "kw": "logistic regression",
+        "count": 1,
+        "ctx": "(GraphPad, San Diego, CA, USA). The Kruskal–Wallis test, Wilcoxon rank test and logistic regression were used to analyze the relationship between DDK complex members and the clinical characteristics of HCC. Cox regression analysis was then"
+      },
+      {
+        "kw": "cox regression",
+        "count": 4,
+        "ctx": "of CDC7 by immunohistochemistry (IHC) staining. The Kaplan–Meier method and the Cox regression method were used to analyze the relationship between overall survival and clinical characteristics of the patients. Gene set enrichment ana"
+      },
+      {
+        "kw": "proportional hazards",
+        "count": 2,
+        "ctx": "F4 and CDC7 were independent risk factors for HCC patients assessed by multiCox proportional hazards regression analyses (Fig. 3 A, B). Additionally, according to Kaplan–Meier Plotter, HCC patients with higher DBF4 or CDC7 expression had wo"
+      },
+      {
+        "kw": "anova",
+        "count": 1,
+        "ctx": "content/65/5/861.long . 10.1136/gutjnl-2014-308483 25666192 17. Makowska Z, Boldanova T, Adametz D, Quagliata L, Vogt JE, Dill MT, Matter MS, Roth V, Terracciano L, Heim MH. Gene expression analysis of biopsy samples reveals "
+      }
+    ],
+    "tables": [
+      {
+        "label": "Table 2",
+        "caption": "Univariate and multivariate analysis of different prognostic variables influencing OS in HCC",
+        "footnote": "",
+        "rows": [
+          [
+            "Variables",
+            "n",
+            "Univariate analysis",
+            "Multivariate analysis model"
+          ],
+          [
+            "HR (95% CI)",
+            "p",
+            "HR (95% CI)",
+            "p"
+          ],
+          [
+            "Gender",
+            "0.536 (0.642–1.669)",
+            "0.424"
+          ],
+          [
+            "Male",
+            "58"
+          ],
+          [
+            "Female",
+            "52"
+          ],
+          [
+            "Age (year)",
+            "0.517 (0.508–1.604)",
+            "0.401"
+          ],
+          [
+            "&lt; 50",
+            "49"
+          ],
+          [
+            "≥ 50",
+            "61"
+          ],
+          [
+            "Tumor size (cm)",
+            "0.637 (0.663–1.807)",
+            "0.019",
+            "0.544 (0.487–1.339)",
+            "0.011"
+          ],
+          [
+            "≤ 5",
+            "47"
+          ],
+          [
+            "&gt; 5",
+            "63"
+          ],
+          [
+            "AFP(ng/ml)",
+            "1.224 (0.403–1.353)",
+            "0.718"
+          ],
+          [
+            "≤ 20",
+            "45"
+          ],
+          [
+            "&gt; 20",
+            "65"
+          ],
+          [
+            "HBsAg",
+            "0.663 (0.347–1.294)",
+            "0.667"
+          ],
+          [
+            "Positive",
+            "67"
+          ],
+          [
+            "Negative",
+            "43"
+          ],
+          [
+            "TNM stage",
+            "1.408 (0.574–1.397)",
+            "0.021",
+            "1.307(0.610–1.547)",
+            "0.028"
+          ],
+          [
+            "I/II",
+            "49"
+          ],
+          [
+            "III/IV",
+            "61"
+          ],
+          [
+            "Multiplicity",
+            "0.573 (0.607–1.302)",
+            "0.691"
+          ],
+          [
+            "Single",
+            "48"
+          ],
+          [
+            "Multiple (≥ 2)",
+            "62"
+          ],
+          [
+            "Vascular Invasion",
+            "1.003 (0.579–1.861)",
+            "0.842"
+          ],
+          [
+            "Presence",
+            "56"
+          ],
+          [
+            "Absence",
+            "54"
+          ],
+          [
+            "CDC7 expression",
+            "1.324(0.477–1.863)",
+            "0.011",
+            "1.345 (0.518–1.745)",
+            "0.015"
+          ],
+          [
+            "High",
+            "71"
+          ],
+          [
+            "Low",
+            "39"
+          ]
+        ]
+      }
+    ],
+    "legends": []
+  },
+  {
+    "doi": "10.1186/s12974-023-02756-3",
+    "pmcid": "PMC10007818",
+    "pmid": "36906561",
+    "journal": "J Neuroinflammation",
+    "pub_year": "2023",
+    "source_streams": "cluster_C25_ibp_sysucc_zzu",
+    "xml_path": null,
+    "stat_methods_hits": [],
+    "tables": [],
+    "legends": []
+  }
+]

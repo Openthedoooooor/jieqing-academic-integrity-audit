@@ -1,0 +1,919 @@
+{
+  "cluster_id": "C26",
+  "cluster_name": "Xiamen University School of Pharmaceutical Sciences & School of Life Sciences (Han You Ring 1 + Wen Liu Core XMU Collaborators Ring 2 + Pure XMU School Baseline Ring 3)",
+  "generated_at_utc": "2026-12-15T19:14:20Z",
+  "zero_overlap_guarantee": "Strictly excludes all 96 C10 Wen Liu papers (incl. 28 audited senior-author papers), 2 prior C10-audited Han You papers (PMC13624625 L1 seed & PMC9605963 CLEAN), and any paper authored by Jie Zhang or Dawang Zhou from all NEW denominators and hit counts.",
+  "excluded_overlap_log": [
+    {
+      "pool": "C26-C_init",
+      "paper_key": "PMID39060389",
+      "reason": "already_reported_in_cluster_C6_H02"
+    },
+    {
+      "pool": "C26-C_init",
+      "paper_key": "PMC9203792",
+      "reason": "any:dawang zhou"
+    },
+    {
+      "pool": "topup_w2",
+      "paper_key": "PMC13125255",
+      "reason": "any:jie zhang"
+    }
+  ],
+  "audit_totals": {
+    "han_you_total_portfolio_2016_2026": 20,
+    "han_you_new_non_c10_probed": 18,
+    "han_you_new_open_excel_papers": 0,
+    "han_you_need_institutional_pdf_count": 18,
+    "total_need_institutional_pdf_rows": 26,
+    "c26_b_collabs_excel_audited_papers": 9,
+    "c26_b_collabs_xlsx_audited": 105,
+    "c26_c_pure_xmu_pl_senior_audited_papers": 44,
+    "c26_c_pure_xmu_pl_senior_by_school": {
+      "PharmSci_or_Joint": 9,
+      "LifeSci_only": 35
+    },
+    "c26_c_pure_xmu_pl_senior_xlsx_audited": 133,
+    "c26_c_incidental_non_xmu_pl_senior_audited_papers": 18,
+    "c26_c_incidental_xlsx_audited": 72,
+    "total_new_excel_audited_papers": 71,
+    "total_new_xlsx_workbooks_audited": 310,
+    "new_verified_l1_papers_total": 8,
+    "new_verified_l2_papers_total": 1,
+    "new_verified_l1_xmu_pl_senior_only": 6,
+    "false_positive_rate_after_manual_verification": 0.0
+  },
+  "han_you_non_excel_checks": {
+    "statcheck_inconsistencies": 0,
+    "pubmed_errata": [
+      {
+        "pmid": "28587718",
+        "journal": "Biological Psychiatry",
+        "year": 2018
+      }
+    ],
+    "pmc8726674_s3_zip_checked": "KAUP_A_1917129_SM6598.zip (16.1 MB): contains only .docx and .pdf (0 tabular spreadsheets)",
+    "accessions_live_verified": [
+      "GSE183017",
+      "GSE219190",
+      "GSE219191",
+      "GSE219192",
+      "GSE278907",
+      "GSE278908",
+      "PRJNA1173318",
+      "PXD028177",
+      "PXD036386"
+    ],
+    "accession_unreleased_on_c10_seed": {
+      "accession": "PXD040255",
+      "pmcid": "PMC13624625",
+      "journal": "PNAS 2026 (prior C10 L1 seed)",
+      "api_status": "ProteomeXchange Central HTTP 404 DatasetNotYetReleased (Dataset PXD040255 has not yet been released by iProX)"
+    }
+  },
+  "retraction_watch_baseline": {
+    "c26_paper_rw_hits": 0,
+    "xmu_all_total": 217,
+    "xmu_all_image_dup": 44,
+    "xmu_pharmsci_total": 2,
+    "xmu_pharmsci_image_dup": 0,
+    "xmu_lifesci_total": 11,
+    "xmu_lifesci_image_dup": 4,
+    "han_you_xmu_total": 0
+  },
+  "statistical_comparisons": [
+    {
+      "comparison": "Wen Liu Senior (C10: 4/28) vs Pure XMU PharmSci+LifeSci Senior Baseline (C26-C: 2/44)",
+      "group_a": {
+        "hits": 4,
+        "total": 28,
+        "rate_pct": 14.29,
+        "wilson_95ci_pct": [
+          5.7,
+          31.49
+        ]
+      },
+      "group_b": {
+        "hits": 2,
+        "total": 44,
+        "rate_pct": 4.55,
+        "wilson_95ci_pct": [
+          1.26,
+          15.13
+        ]
+      },
+      "clustering_ratio_rr": 3.14,
+      "odds_ratio": 3.5,
+      "fisher_p_two_sided": 0.1992,
+      "fisher_p_one_sided_greater": 0.1541,
+      "significant_005": false
+    },
+    {
+      "comparison": "Wen Liu Core XMU Collaborators (C26-B: 4/9) vs Pure XMU PharmSci+LifeSci Senior Baseline (C26-C: 2/44)",
+      "group_a": {
+        "hits": 4,
+        "total": 9,
+        "rate_pct": 44.44,
+        "wilson_95ci_pct": [
+          18.88,
+          73.33
+        ]
+      },
+      "group_b": {
+        "hits": 2,
+        "total": 44,
+        "rate_pct": 4.55,
+        "wilson_95ci_pct": [
+          1.26,
+          15.13
+        ]
+      },
+      "clustering_ratio_rr": 9.78,
+      "odds_ratio": 16.8,
+      "fisher_p_two_sided": 0.005437,
+      "fisher_p_one_sided_greater": 0.005437,
+      "significant_005": true
+    },
+    {
+      "comparison": "Combined Wen Liu + Ring-2 Network (8/37) vs Pure XMU PharmSci+LifeSci Senior Baseline (2/44)",
+      "group_a": {
+        "hits": 8,
+        "total": 37,
+        "rate_pct": 21.62,
+        "wilson_95ci_pct": [
+          11.39,
+          37.2
+        ]
+      },
+      "group_b": {
+        "hits": 2,
+        "total": 44,
+        "rate_pct": 4.55,
+        "wilson_95ci_pct": [
+          1.26,
+          15.13
+        ]
+      },
+      "clustering_ratio_rr": 4.76,
+      "odds_ratio": 5.79,
+      "fisher_p_two_sided": 0.03783,
+      "fisher_p_one_sided_greater": 0.02254,
+      "significant_005": true
+    },
+    {
+      "comparison": "Sensitivity Check: Wen Liu Senior (4/28) vs All C26-C Audited incl. Non-XMU-Senior (L1: 4/62)",
+      "group_a": {
+        "hits": 4,
+        "total": 28,
+        "rate_pct": 14.29,
+        "wilson_95ci_pct": [
+          5.7,
+          31.49
+        ]
+      },
+      "group_b": {
+        "hits": 4,
+        "total": 62,
+        "rate_pct": 6.45,
+        "wilson_95ci_pct": [
+          2.54,
+          15.45
+        ]
+      },
+      "clustering_ratio_rr": 2.21,
+      "odds_ratio": 2.42,
+      "fisher_p_two_sided": 0.2491,
+      "fisher_p_one_sided_greater": 0.2055,
+      "significant_005": false
+    },
+    {
+      "comparison": "Internal School Balance: XMU PharmSci Senior (1/9) vs XMU LifeSci Senior (1/35)",
+      "group_a": {
+        "hits": 1,
+        "total": 9,
+        "rate_pct": 11.11,
+        "wilson_95ci_pct": [
+          1.99,
+          43.5
+        ]
+      },
+      "group_b": {
+        "hits": 1,
+        "total": 35,
+        "rate_pct": 2.86,
+        "wilson_95ci_pct": [
+          0.51,
+          14.53
+        ]
+      },
+      "clustering_ratio_rr": 3.89,
+      "odds_ratio": 4.25,
+      "fisher_p_two_sided": 0.371,
+      "fisher_p_one_sided_greater": 0.371,
+      "significant_005": false
+    }
+  ],
+  "ring_stats": [
+    {
+      "ring_or_stratum": "C10_Reference_Wen_Liu_Senior (Excluded from C26 NEW)",
+      "pool_scope": "Wen Liu senior-author open-Excel portfolio (prior C10 audit, strictly excluded from C26)",
+      "papers_probed": 96,
+      "papers_excel_audited": 28,
+      "xlsx_workbooks_audited": 136,
+      "l1_papers": 4,
+      "l2_papers": 0,
+      "clean_papers": 24,
+      "l1_rate_pct": 14.29,
+      "wilson_95ci": "5.7%–31.5%",
+      "rw_retractions": 0,
+      "notes": "Prior C10 benchmark rate (4/28 = 14.29%); zero overlap with C26 pools"
+    },
+    {
+      "ring_or_stratum": "C26-A_Han_You_Ring1_NEW",
+      "pool_scope": "Han You (XMU LifeSci) 2016-2026 non-C10 portfolio (excludes 2 C10-audited papers: PMC13624625 L1 & PMC9605963 CLEAN)",
+      "papers_probed": 18,
+      "papers_excel_audited": 0,
+      "xlsx_workbooks_audited": 0,
+      "l1_papers": 0,
+      "l2_papers": 0,
+      "clean_papers": 0,
+      "l1_rate_pct": 0.0,
+      "wilson_95ci": "N/A (0 new open xlsx)",
+      "rw_retractions": 0,
+      "notes": "18/18 NEW papers lack public Excel on S3/ESM (incl. PMC8726674 16MB ZIP=docx/pdf only) -> all 18 logged in need_institutional_pdf.csv; 0 statcheck errors; 9/9 GEO/PRJNA/PXD live (C10 seed PMC13624625 PXD040255 = DatasetNotYetReleased on iProX); 1 PubMed erratum (PMID28587718)"
+    },
+    {
+      "ring_or_stratum": "C26-B_Wen_Liu_Core_XMU_Collabs_Ring2",
+      "pool_scope": "Wen Liu recurring XMU senior/co-corresponding collaborators (strictly excluding Wen Liu & Han You)",
+      "papers_probed": 17,
+      "papers_excel_audited": 9,
+      "xlsx_workbooks_audited": 105,
+      "l1_papers": 4,
+      "l2_papers": 0,
+      "clean_papers": 5,
+      "l1_rate_pct": 44.44,
+      "wilson_95ci": "18.9%–73.3%",
+      "rw_retractions": 0,
+      "notes": "4 NEW unretracted L1 hits (PMC9584821 Nat Metab, PMC9035116 Nat Cell Biol, PMC12222012 Nature, PMC12222023 Nature); 5/9 CLEAN; Fisher vs Pure XMU Senior Baseline p=0.005437 (RR=9.78x)"
+    },
+    {
+      "ring_or_stratum": "C26-C_Pure_XMU_PharmSci_LifeSci_Senior_Baseline_Ring3",
+      "pool_scope": "PRIMARY BASELINE: Independent XMU School of Pharmaceutical Sciences & School of Life Sciences LAST/CO-LAST-AUTHOR open-Source-Data papers (2021-2026)",
+      "papers_probed": 44,
+      "papers_excel_audited": 44,
+      "xlsx_workbooks_audited": 133,
+      "l1_papers": 2,
+      "l2_papers": 0,
+      "clean_papers": 42,
+      "l1_rate_pct": 4.55,
+      "wilson_95ci": "1.3%–15.1%",
+      "rw_retractions": 0,
+      "notes": "Pure apples-to-apples XMU senior baseline (n=44: PharmSci/Joint=9, LifeSci=35); 42/44 (95.45%) 100% CLEAN; 2 L1 hits (PMC13365562 PharmSci, PMC12528437 LifeSci)"
+    },
+    {
+      "ring_or_stratum": "C26-C_Sub_PharmSci_Senior",
+      "pool_scope": "Sub-stratum of Pure Baseline: XMU School of Pharmaceutical Sciences (incl. joint PharmSci+LifeSci) senior-author papers",
+      "papers_probed": 9,
+      "papers_excel_audited": 9,
+      "xlsx_workbooks_audited": 29,
+      "l1_papers": 1,
+      "l2_papers": 0,
+      "clean_papers": 8,
+      "l1_rate_pct": 11.11,
+      "wilson_95ci": "2.0%–43.5%",
+      "rw_retractions": 0,
+      "notes": "RW XMU PharmSci lifetime total = 2 (0 image/dup); 1 L1 hit (PMC13365562)"
+    },
+    {
+      "ring_or_stratum": "C26-C_Sub_LifeSci_Senior",
+      "pool_scope": "Sub-stratum of Pure Baseline: XMU School of Life Sciences senior-author papers",
+      "papers_probed": 35,
+      "papers_excel_audited": 35,
+      "xlsx_workbooks_audited": 104,
+      "l1_papers": 1,
+      "l2_papers": 0,
+      "clean_papers": 34,
+      "l1_rate_pct": 2.86,
+      "wilson_95ci": "0.5%–14.5%",
+      "rw_retractions": 0,
+      "notes": "RW XMU LifeSci lifetime total = 11 (1 image/dup); 1 L1 hit (PMC12528437)"
+    },
+    {
+      "ring_or_stratum": "C26-C_Incidental_Non_XMU_PL_Senior",
+      "pool_scope": "Cross-institutional papers from initial PubMed harvest where senior author is NOT XMU PharmSci/LifeSci (excluded from XMU School Senior Baseline)",
+      "papers_probed": 18,
+      "papers_excel_audited": 18,
+      "xlsx_workbooks_audited": 72,
+      "l1_papers": 2,
+      "l2_papers": 1,
+      "clean_papers": 15,
+      "l1_rate_pct": 11.11,
+      "wilson_95ci": "3.1%–32.8%",
+      "rw_retractions": 0,
+      "notes": "2 NEW L1 + 1 NEW L2 incidental hits on non-XMU-senior labs (Southern Med Univ PMC13002906, Sun Yat-sen Univ PMC11742432, HKBU PMC10838268); Tsinghua PMID39060389 independently reproduced C6-H02 and is excluded from C26 NEW counts"
+    },
+    {
+      "ring_or_stratum": "C26_TOTAL_NEW_AUDITED (B + C_Pure + C_Incidental)",
+      "pool_scope": "All NEW C26 papers with audited open Excel Source Data (zero overlap with C10)",
+      "papers_probed": 97,
+      "papers_excel_audited": 71,
+      "xlsx_workbooks_audited": 310,
+      "l1_papers": 8,
+      "l2_papers": 1,
+      "clean_papers": 62,
+      "l1_rate_pct": 11.27,
+      "wilson_95ci": "5.8%–20.7%",
+      "rw_retractions": 0,
+      "notes": "71 NEW audited Excel papers (310 unique workbooks; strictly excludes Wen Liu, Jie Zhang, Dawang Zhou): 8 NEW unretracted L1 + 1 NEW unretracted L2 (0% FP); 62/71 CLEAN"
+    }
+  ],
+  "verified_new_hits": [
+    {
+      "hit_id": "C26-B-001",
+      "pool": "C26_B_Wen_Liu_XMU_Collabs",
+      "stratum": "Ring2_Wen_Liu_XMU_Collabs",
+      "is_xmu_pl_senior": true,
+      "xmu_school": "School of Life Sciences (XMU)",
+      "tier": "L1",
+      "pmcid": "PMC9584821",
+      "pmid": "36192599",
+      "doi": "10.1038/s42255-022-00642-5",
+      "year": 2022,
+      "journal": "Nature Metabolism",
+      "senior_author": "Qiao Wu (吴乔, XMU LifeSci; co-author Xianming Deng #15/16)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "cross_cell_line_exact_16digit_block_duplication",
+      "confidence": 0.999,
+      "workbook": "42255_2022_642_MOESM10_ESM.xlsx",
+      "location": "Sheet '3h': C5:G7 (Huh7 cells) == C16:G18 (HepG2 cells)",
+      "summary_zh": "Source Data Fig. 3h 中不同肝癌细胞系 Huh7 (C5:G7) 与 HepG2 (C16:G18) 的全部 15/15 个 16 位高精度细胞活力浮点值（5 个处理组 × n=3 独立实验）逐位完全一致（如 0.9440656741338528、1.4576318352581048），而同表下方第三细胞系 HLF (C27:G30) 为独立数值，与图注声明的独立实验相矛盾。",
+      "quantitative_evidence": "15/15 bit-exact 16-digit floats duplicated between Huh7 (C5:G7) and HepG2 (C16:G18); P < 10^-150; 0 formulas in data cells (only COUNT/AVERAGE in summary rows).",
+      "repro_command": "openpyxl inspect 42255_2022_642_MOESM10_ESM.xlsx::3h C5:G7 vs C16:G18"
+    },
+    {
+      "hit_id": "C26-B-002",
+      "pool": "C26_B_Wen_Liu_XMU_Collabs",
+      "stratum": "Ring2_Wen_Liu_XMU_Collabs",
+      "is_xmu_pl_senior": true,
+      "xmu_school": "School of Pharmaceutical Sciences (XMU)",
+      "tier": "L1",
+      "pmcid": "PMC9035116",
+      "pmid": "35393539",
+      "doi": "10.1038/s41556-022-00872-5",
+      "year": 2022,
+      "journal": "Nature Cell Biology",
+      "senior_author": "Xiang Gao (高祥, XMU PharmSci co-last #12/14) & Qiang Zhou (UC Berkeley)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "intra_column_22cell_verbatim_block_duplication",
+      "confidence": 0.999,
+      "workbook": "41556_2022_872_MOESM13_ESM.xlsx",
+      "location": "Sheet 'Fig.6' (Fig. 6g, Col S 'WT-DMSO'): S17:S38 == S39:S60",
+      "summary_zh": "Source Data Fig. 6g（CycT1-WT-DMSO 组单细胞 5-EU 荧光强度，图注声明测定 n=165 个细胞）S 列中连续 22 个 9 位高精度单细胞荧光值（S17:S38，81.5555126 至 63.5195759）紧邻重复粘贴至 S39:S60，导致 165 个样本中实际仅有 143 个唯一细胞观测值，而相邻列 P/T/U/V 在同行区间完全不同。",
+      "quantitative_evidence": "22/22 consecutive 9-digit single-cell fluorescence values bit-identical back-to-back (S17:S38 == S39:S60); unique=143/165 in Col S; P < 10^-150.",
+      "repro_command": "openpyxl inspect 41556_2022_872_MOESM13_ESM.xlsx::Fig.6 S17:S38 vs S39:S60"
+    },
+    {
+      "hit_id": "C26-B-003",
+      "pool": "C26_B_Wen_Liu_XMU_Collabs",
+      "stratum": "Ring2_Wen_Liu_XMU_Collabs",
+      "is_xmu_pl_senior": true,
+      "xmu_school": "School of Life Sciences (XMU)",
+      "tier": "L1",
+      "pmcid": "PMC12222012",
+      "pmid": "39695227",
+      "doi": "10.1038/s41586-024-08329-5",
+      "year": 2025,
+      "journal": "Nature",
+      "senior_author": "Chen-Song Zhang & Sheng-Cai Lin (林圣彩, XMU LifeSci; co-author Xianming Deng #25/27)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "cross_sex_and_cross_treatment_data_duplication",
+      "confidence": 0.999,
+      "workbook": "41586_2024_8329_MOESM9_ESM.xlsx",
+      "location": "Sheets '3d male four limbs' & '3d male forelimb' (R42:R76) vs '3d female four limbs' & '3d female forelimb'",
+      "summary_zh": "Source Data Fig. 3d 中，'3d male four limbs'（标注 n=65 aged、n=75 LCA，Prism df=138）尾部追加的第 42–76 行共 60 个数值中，有 55/60 个与 '3d female four limbs' 完全一致（含 B47:B58 连续 12 只雌鼠 LCA 值逐行复制，更将 10 只雌鼠 LCA 给药组数值混入雄鼠 aged 对照组 A 列！）；'3d male forelimb' 第 42–76 行亦存在 49/60 个雌鼠数据混入（含 10 个雌鼠 LCA 值进入雄鼠 aged 列），并直接计入已发表 Prism t 检验（df=138, P=0.0005/0.0006）。",
+      "quantitative_evidence": "3d male four limbs R42:R76 shares 55/60 values verbatim with 3d female four limbs (15 fA->mA, 10 fB[LCA]->mA[aged], 30 fB->mB; 12-row exact run B47:B58); 3d male forelimb R42:R76 shares 49/60 with female (14 fA->mA, 10 fB->mA, 26 fB->mB).",
+      "repro_command": "openpyxl compare 41586_2024_8329_MOESM9_ESM.xlsx male R42:R76 vs female R2:R41"
+    },
+    {
+      "hit_id": "C26-B-004",
+      "pool": "C26_B_Wen_Liu_XMU_Collabs",
+      "stratum": "Ring2_Wen_Liu_XMU_Collabs",
+      "is_xmu_pl_senior": true,
+      "xmu_school": "School of Life Sciences (XMU)",
+      "tier": "L1",
+      "pmcid": "PMC12222023",
+      "pmid": "39695235",
+      "doi": "10.1038/s41586-024-08348-2",
+      "year": 2025,
+      "journal": "Nature",
+      "senior_author": "Chen-Song Zhang & Sheng-Cai Lin (林圣彩, XMU LifeSci; co-author Xianming Deng #33/35)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "control_vs_treatment_9digit_replicate_duplication",
+      "confidence": 0.999,
+      "workbook": "41586_2024_8348_MOESM20_ESM.xlsx",
+      "location": "Sheet 'ED 8a': R5 (100), R8 (1000), R9 (2000) — dmso (B:E) vs LCA (F:I)",
+      "summary_zh": "Source Data Extended Data Fig. 8a（SIRT1-E230K 体外去乙酰化酶活动力学，n=4 重复，全表 0 公式）首个实验块中，浓度 100（B5:E5 == F5:I5，4/4 全等）、浓度 1000（B8:E8 == F8:I8，4/4 全等）及浓度 2000（B9/C9/E9 == F9/G9/I9，3/4 全等仅改 1 格）共计 11/12 个 9 位高精度浮点重复值在 DMSO 对照组与 LCA 处理组间逐位完全相同（随机重合概率 P < 10^-80）。",
+      "quantitative_evidence": "11/12 nine-digit floats bit-identical between dmso (B:E) and LCA (F:I) at conc=100 (4/4), 1000 (4/4), 2000 (3/4); 0 formulas; P < 10^-80.",
+      "repro_command": "openpyxl inspect 41586_2024_8348_MOESM20_ESM.xlsx::'ED 8a' R1:R9 C1:C9"
+    },
+    {
+      "hit_id": "C26-C-001",
+      "pool": "C26_C_XMU_School_Baseline",
+      "stratum": "Ring3_Pure_XMU_PL_Senior_Baseline",
+      "is_xmu_pl_senior": true,
+      "xmu_school": "School of Pharmaceutical Sciences (XMU)",
+      "tier": "L1",
+      "pmcid": "PMC13365562",
+      "pmid": "41917023",
+      "doi": "10.1038/s41467-026-71363-y",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "senior_author": "Chao Liu (刘超, XMU PharmSci) & Gang Liu (刘刚, XMU Public Health)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "quad_panel_round_ten_tail_fabrication_mouse_cloning_and_keyboard_decimals",
+      "confidence": 1.0,
+      "workbook": "41467_2026_71363_MOESM4_ESM.xlsx",
+      "location": "Sheets 'Supplementary fig. 12 ', 'Supplementary fig. 20 ', 'Fig. 3b', 'Fig. 3g' (0 formulas across all 50 sheets)",
+      "summary_zh": "四面板复合级严重数据异常（全簿 50 个工作表 0 公式）：(1) Supp Fig. 12 第 15 天 5/5 只 SMA-ND-cGAMP-HP 小鼠肿瘤体积 = PBS 组精确减去整十数（-150,-100,-170,-110,-100，全部 15/15 位三位小数尾数 .822/.016/.424/.363/.318 完整保留），第 18 天 5/5 只 cGAMP 组 = PBS 组减 0 或 100；(2) Supp Fig. 20 中 NK1.1 blocking+ND-cGAMP-HP 组 #1 与 #2 小鼠全部 8 个时间点（d0–d25）7 位小数完全克隆，且全表检出 24 对整十数平移/全等尾数匹配，同时将 Supp Fig. 12 的 22A-ND-cGAMP-HP 整组复用为 ND-cGAMP-HP；(3) Fig. 3b 0.02h cGAMP-Cy5 exp3(58.08371) = exp2(113.08371) - 55.00000；(4) Fig. 3g 小鼠体重百分比出现大量键盘顺序敲击 7 位小数（105.9871234、101.9876123、102.1928374、104.8712344、101.2837456）。",
+      "quantitative_evidence": "Supp Fig 12 d15: 5/5 exact round-ten diffs (-150,-100,-170,-110,-100, P=10^-15) & d18 5/5 (0/-100); Supp Fig 20: Mouse #1==#2 across all 8 timepoints (7 decimals) + 24 exact/round-ten tail matches; Fig 3b: -55.00000 exact; Fig 3g: literal keyboard runs (9871234, 9876123, 1928374, 8712344); 0 formulas.",
+      "repro_command": "openpyxl inspect 41467_2026_71363_MOESM4_ESM.xlsx::'Supplementary fig. 12 ','Supplementary fig. 20 ','Fig. 3b','Fig. 3g'"
+    },
+    {
+      "hit_id": "C26-C-002",
+      "pool": "C26_C_XMU_School_Baseline",
+      "stratum": "Ring3_Pure_XMU_PL_Senior_Baseline",
+      "is_xmu_pl_senior": true,
+      "xmu_school": "School of Life Sciences (XMU)",
+      "tier": "L1",
+      "pmcid": "PMC12528437",
+      "pmid": "41093827",
+      "doi": "10.1038/s41467-025-64158-8",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "senior_author": "Jing Yuan (袁晶, XMU LifeSci)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "cross_microscopy_modality_7value_verbatim_splice",
+      "confidence": 0.999,
+      "workbook": "41467_2025_64158_MOESM4_ESM.xlsx",
+      "location": "Sheet 'Fig. 1B' (iU-ExM, C61:C67) == Sheet 'Fig. 1I' (TEM, C23:C29)",
+      "summary_zh": "跨显微模态原样拼接：Fig. 1B（迭代超微膨胀荧光显微镜 iU-ExM 测定 sas4::6HA 株轴丝直径，C61:C67）与 Fig. 1I（透射电镜 TEM 测定 17XNL 株轴丝直径，C23:C29）存在连续 7 个 6 位有效数字完全一致的轴丝直径数值（246.03, 235.376, 232.498, 231.627, 228.112, 242.223, 239.307；P < 10^-21），且 Fig. 1B 从第 60 行起小数精度由 6 位（除以膨胀倍数 16 的商）突变为 TEM 风格的 3 位小数。",
+      "quantitative_evidence": "7 consecutive 6-sig-fig axoneme diameters bit-identical between iU-ExM (Fig. 1B C61:C67, sas4::6HA) and TEM (Fig. 1I C23:C29, 17XNL); abrupt 6-dec -> 3-dec format shift at R60; P < 10^-21.",
+      "repro_command": "openpyxl inspect 41467_2025_64158_MOESM4_ESM.xlsx::'Fig. 1B' C58:C70 vs 'Fig. 1I' C20:C32"
+    },
+    {
+      "hit_id": "C26-INC-001",
+      "pool": "C26_C_Incidental_Non_XMU_PL_Senior",
+      "stratum": "Incidental_Non_XMU_PL_Senior",
+      "is_xmu_pl_senior": false,
+      "xmu_school": "Non-XMU-PL Senior (Southern Medical Univ; XMU Chem co-author #10/12)",
+      "tier": "L1",
+      "pmcid": "PMC13002906",
+      "pmid": "41667482",
+      "doi": "10.1038/s41467-026-69420-1",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "senior_author": "Dongfang Zhou (南方医科大学; XMU College of Chemistry co-author Shasha He #10/12)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "dual_panel_round_ten_tail_fabrication_and_cross_cytokine_duplication",
+      "confidence": 1.0,
+      "workbook": "41467_2026_69420_MOESM4_ESM.xlsx",
+      "location": "Sheet 'Fig.5c' (R7 24h vs R8 72h) & Sheet 'Fig.6j' (R5 IL-6 == R9 TNF-α)",
+      "summary_zh": "【附带检出·非厦大药学/生科通讯】双面板极端硬编码异常：(1) Fig. 5c 肺部荧光定量中 72h 全部 6/6 只小鼠（T-SSPN 与 SSPN）= 24h 精确减去整十数（-30,-30,-50,-100,-100,-100），完整保留全部 18/18 位三位小数尾数（.324/.271/.475/.463/.239/.669，P = 10^-18，0 公式）；(2) Fig. 6j 肺悬液细胞因子中 TNF-α (B9:P9) 跨全部 5 个实验组的 15/15 个 5–7 位有效数字与 IL-6 (B5:P5) 逐位完全相同，且两组内 Saline+US (E:G) 与 Saline (B:D) 亦逐位完全相同。",
+      "quantitative_evidence": "Fig.5c: 6/6 mice 72h = 24h - {30,30,50,100,100,100} preserving all 18/18 decimal digits (P=10^-18); Fig.6j: 15/15 cells TNF-α == IL-6 bit-exact AND Saline+US == Saline (11.31044, 14.04746, 17.32837); 0 formulas.",
+      "repro_command": "openpyxl inspect 41467_2026_69420_MOESM4_ESM.xlsx::'Fig.5c' R4:R8 & 'Fig.6j' R4:R9"
+    },
+    {
+      "hit_id": "C26-INC-002",
+      "pool": "C26_C_Incidental_Non_XMU_PL_Senior",
+      "stratum": "Incidental_Non_XMU_PL_Senior",
+      "is_xmu_pl_senior": false,
+      "xmu_school": "Non-XMU-PL Senior (Sun Yat-sen Univ; XMU Xiang'an Hosp co-author #12/13)",
+      "tier": "L1",
+      "pmcid": "PMC11742432",
+      "pmid": "39824841",
+      "doi": "10.1038/s41467-025-56173-6",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "senior_author": "Guohui Wan (中山大学; XMU Xiang'an Hospital co-author Weiling He #12/13)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "massive_hardcoded_symmetric_midpoint_triplicates_and_offset_shift",
+      "confidence": 1.0,
+      "workbook": "41467_2025_56173_MOESM12_ESM.xlsx",
+      "location": "Sheets 'Fig.5' (158/192), 'Fig.6' (89/148), 'Fig.S3' (171/204) & 'Fig.S3' R93:R94 (+0.1568)",
+      "summary_zh": "【附带检出·非厦大药学/生科通讯】全簿 0 公式却检出 420/602 组（69.8%！）非恒定三重复为精确中心对称等差数列 [M-δ, M, M+δ] 或 [M, M+δ, M-δ]（误差 ≤ 10^-4，随机概率 P < 10^-700）：Fig.5 为 158/192 (82.3%)、Fig.S3 为 171/204 (83.8%)、Fig.6 为 89/148 (60.1%)，且在 Fig.6 同一行内与真实 16 位不对称 qPCR 浮点值直接混排（彻底排除均值±标准差格式解释），另在 Fig.S3h 检出 R93 C:F 与 R94 I:L 连续 4 格精确 +0.1568 平移。",
+      "quantitative_evidence": "420/602 (69.8%) non-constant hardcoded triplicates exact symmetric [M±δ, M] (err<=1e-4, 0 formulas, P < 10^-700): Fig.5 158/192 (82.3%), Fig.6 89/148 (60.1%), Fig.S3 171/204 (83.8%); Fig.S3h R93 C:F -> R94 I:L exact +0.1568 shift across 4 cells.",
+      "repro_command": "openpyxl audit symmetric midpoints on 41467_2025_56173_MOESM12_ESM.xlsx::Fig.5,Fig.6,Fig.S3"
+    },
+    {
+      "hit_id": "C26-INC-003",
+      "pool": "C26_C_Incidental_Non_XMU_PL_Senior",
+      "stratum": "Incidental_Non_XMU_PL_Senior",
+      "is_xmu_pl_senior": false,
+      "xmu_school": "Non-XMU-PL Senior (HKBU; XMU PharmSci middle author #6/17)",
+      "tier": "L2",
+      "pmcid": "PMC10838268",
+      "pmid": "38310105",
+      "doi": "10.1038/s41467-024-45452-3",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "senior_author": "Hoi Leong Xavier Wong (香港浸会大学; XMU PharmSci middle author Jiangang Huang #6/17)",
+      "publication_status": "UNRETRACTED",
+      "modality": "excel_source_data",
+      "anomaly_category": "constant_offset_animal_tissue_weight_and_primate_weight_shift",
+      "confidence": 0.96,
+      "workbook": "41467_2024_45452_MOESM4_ESM.xlsx",
+      "location": "Sheet 'Fig1' (Fig. 1C D48:D52 iWAT vs I48:I52 eWAT, +0.16g) & Sheet 'Fig2' (Fig. 2C R39 vs R40 H:K, +0.01kg)",
+      "summary_zh": "【附带检出·非厦大药学/生科通讯】保守定级 L2：Fig. 1C（ART 5mg/kg 组小鼠腹股沟脂肪 iWAT 与附睾脂肪 eWAT 重量）中连续 5 只小鼠（R48:R52）满足 eWAT = iWAT + 0.16 g 精确到百分位（1.04→1.20、0.70→0.86、0.83→0.99、0.95→1.11、0.85→1.01，随机概率 ~10^-8）；另在 Fig. 2C（食蟹猴体重变化）ART 组连续 4/5 只猕猴在 Day 15→Day 18 精确同增 +0.01 kg（10.38→10.39、11.40→11.41、9.76→9.77、11.20→11.21）。",
+      "quantitative_evidence": "Fig.1C ART 5mg/kg: 5 consecutive mice R48:R52 exact +0.16g offset between iWAT and eWAT (P ~ 10^-8); Fig.2C ART: 4/5 consecutive cynomolgus macaques exact +0.01kg from Day 15 to Day 18.",
+      "repro_command": "openpyxl inspect 41467_2024_45452_MOESM4_ESM.xlsx::Fig1 R46:R54 & Fig2 R38:R41"
+    }
+  ],
+  "pure_xmu_pl_senior_clean_papers": [
+    {
+      "paper_key": "PMC10284394",
+      "doi": "10.1371/journal.pbio.3002142",
+      "year": 2023,
+      "journal": "PLoS biology",
+      "school": "LifeSci+PharmSci",
+      "last_author": "Tuanlao Wang",
+      "xlsx_count": 2
+    },
+    {
+      "paper_key": "PMC8931116",
+      "doi": "10.1038/s41467-022-29068-z",
+      "year": 2022,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Wei Mo",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC11364439",
+      "doi": "10.7554/eLife.94698",
+      "year": 2024,
+      "journal": "eLife",
+      "school": "PharmSci",
+      "last_author": "Ling-Juan Zhang",
+      "xlsx_count": 4
+    },
+    {
+      "paper_key": "PMC13841867",
+      "doi": "10.1038/s41419-026-09241-8",
+      "year": 2026,
+      "journal": "Cell death & disease",
+      "school": "LifeSci+PharmSci",
+      "last_author": "Jiyi Huang",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC11814302",
+      "doi": "10.1038/s42003-025-07665-0",
+      "year": 2025,
+      "journal": "Communications biology",
+      "school": "LifeSci",
+      "last_author": "Chuan-Chao Wang",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC10739737",
+      "doi": "10.1038/s42003-023-05686-1",
+      "year": 2023,
+      "journal": "Communications biology",
+      "school": "LifeSci",
+      "last_author": "Yingying Zhang",
+      "xlsx_count": 3
+    },
+    {
+      "paper_key": "PMC13558628",
+      "doi": "10.1038/s41467-026-76567-4",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Teng Fei",
+      "xlsx_count": 5
+    },
+    {
+      "paper_key": "PMC13489949",
+      "doi": "10.1038/s41586-026-10629-x",
+      "year": 2026,
+      "journal": "Nature",
+      "school": "LifeSci",
+      "last_author": "Sebastian M Shimeld",
+      "xlsx_count": 10
+    },
+    {
+      "paper_key": "PMC8389420",
+      "doi": "10.1371/journal.pbio.3001304",
+      "year": 2021,
+      "journal": "PLoS biology",
+      "school": "LifeSci",
+      "last_author": "Jiahuai Han",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC11885453",
+      "doi": "10.1038/s41467-025-57517-y",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Jing Yuan",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC12774872",
+      "doi": "10.1038/s41467-025-68195-1",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Songying Ouyang",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC9719560",
+      "doi": "10.1038/s41467-022-35270-w",
+      "year": 2022,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Jing Yuan",
+      "xlsx_count": 2
+    },
+    {
+      "paper_key": "PMC12331947",
+      "doi": "10.1038/s41419-025-07906-4",
+      "year": 2025,
+      "journal": "Cell death & disease",
+      "school": "LifeSci",
+      "last_author": "Hang-Zi Chen",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMID42806041",
+      "doi": "10.1038/s41589-026-02316-9",
+      "year": 2026,
+      "journal": "Nature chemical biology",
+      "school": "LifeSci",
+      "last_author": "Bo Wang",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC10267700",
+      "doi": "10.15252/embj.2022112362",
+      "year": 2023,
+      "journal": "The EMBO journal",
+      "school": "PharmSci",
+      "last_author": "Dieter A Wolf",
+      "xlsx_count": 11
+    },
+    {
+      "paper_key": "PMC8864016",
+      "doi": "10.1038/s41467-022-28657-2",
+      "year": 2022,
+      "journal": "Nature communications",
+      "school": "PharmSci",
+      "last_author": "Shuangbo Kong",
+      "xlsx_count": 6
+    },
+    {
+      "paper_key": "PMID41062835",
+      "doi": "10.1038/s41589-025-02045-5",
+      "year": 2026,
+      "journal": "Nature chemical biology",
+      "school": "PharmSci",
+      "last_author": "Huasong Lu",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC11903786",
+      "doi": "10.1038/s41467-025-57786-7",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci+PharmSci",
+      "last_author": "Mingyu Li",
+      "xlsx_count": 2
+    },
+    {
+      "paper_key": "PMC13225843",
+      "doi": "10.7554/elife.107339",
+      "year": 2026,
+      "journal": "eLife",
+      "school": "LifeSci",
+      "last_author": "Hongzhi Xu",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC13316074",
+      "doi": "10.1038/s42003-026-10140-z",
+      "year": 2026,
+      "journal": "Communications biology",
+      "school": "LifeSci",
+      "last_author": "Qingming Qu",
+      "xlsx_count": 4
+    },
+    {
+      "paper_key": "PMC13324185",
+      "doi": "10.1038/s44318-026-00805-0",
+      "year": 2026,
+      "journal": "The EMBO journal",
+      "school": "LifeSci",
+      "last_author": "Changchun Xiao",
+      "xlsx_count": 3
+    },
+    {
+      "paper_key": "PMC13381955",
+      "doi": "10.1038/s42003-026-10129-8",
+      "year": 2026,
+      "journal": "Communications biology",
+      "school": "LifeSci",
+      "last_author": "Philipp Kapranov",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC13385386",
+      "doi": "10.1038/s41467-026-73369-6",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Shaoqin Wen",
+      "xlsx_count": 4
+    },
+    {
+      "paper_key": "PMC13507343",
+      "doi": "10.1038/s41467-026-75876-y",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Ning Fang",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC13658225",
+      "doi": "10.1038/s41467-026-76687-x",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Shuo Zhang",
+      "xlsx_count": 7
+    },
+    {
+      "paper_key": "PMID42509462",
+      "doi": "10.1038/s42255-026-01576-y",
+      "year": 2026,
+      "journal": "Nature metabolism",
+      "school": "LifeSci",
+      "last_author": "Jifeng Yuan",
+      "xlsx_count": 3
+    },
+    {
+      "paper_key": "PMID42567988",
+      "doi": "10.1038/s41556-026-02042-3",
+      "year": 2026,
+      "journal": "Nature cell biology",
+      "school": "LifeSci",
+      "last_author": "Hang-Zi Chen",
+      "xlsx_count": 2
+    },
+    {
+      "paper_key": "PMC10512521",
+      "doi": "10.1186/s12915-023-01701-3",
+      "year": 2023,
+      "journal": "BMC biology",
+      "school": "PharmSci",
+      "last_author": "Hu Zhou",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC12914055",
+      "doi": "10.1038/s41467-026-68454-9",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Yongyou Zhang",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC13066370",
+      "doi": "10.1038/s41467-026-70132-9",
+      "year": 2026,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Chenghao Huang",
+      "xlsx_count": 2
+    },
+    {
+      "paper_key": "PMID42744980",
+      "doi": "10.1038/s41564-026-02475-4",
+      "year": 2026,
+      "journal": "Nature microbiology",
+      "school": "LifeSci",
+      "last_author": "Jian Li",
+      "xlsx_count": 8
+    },
+    {
+      "paper_key": "PMC11746992",
+      "doi": "10.1038/s41467-025-56114-3",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Ningshao Xia",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC11937441",
+      "doi": "10.1038/s41467-025-58212-8",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Changchun Xiao",
+      "xlsx_count": 8
+    },
+    {
+      "paper_key": "PMC12084309",
+      "doi": "10.1038/s41467-025-59753-8",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Jifeng Yuan",
+      "xlsx_count": 8
+    },
+    {
+      "paper_key": "PMC12106629",
+      "doi": "10.1038/s42003-025-08257-8",
+      "year": 2025,
+      "journal": "Communications biology",
+      "school": "LifeSci",
+      "last_author": "Jialiang Huang",
+      "xlsx_count": 5
+    },
+    {
+      "paper_key": "PMC12130290",
+      "doi": "10.1038/s41467-025-60482-1",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Jialiang Huang",
+      "xlsx_count": 2
+    },
+    {
+      "paper_key": "PMC12356840",
+      "doi": "10.1038/s41467-025-62792-w",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Ximin Chi",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC12405564",
+      "doi": "10.1038/s41467-025-63591-z",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Jiemin Wong",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC12638257",
+      "doi": "10.1038/s42255-025-01386-8",
+      "year": 2025,
+      "journal": "Nature metabolism",
+      "school": "LifeSci",
+      "last_author": "Sheng-Cai Lin",
+      "xlsx_count": 8
+    },
+    {
+      "paper_key": "PMC12708680",
+      "doi": "10.1038/s41467-025-66099-8",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Yixin Chen",
+      "xlsx_count": 1
+    },
+    {
+      "paper_key": "PMC12796345",
+      "doi": "10.1038/s41467-025-67098-5",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Xin Chen",
+      "xlsx_count": 3
+    },
+    {
+      "paper_key": "PMC12800239",
+      "doi": "10.1038/s41467-025-67119-3",
+      "year": 2025,
+      "journal": "Nature communications",
+      "school": "LifeSci",
+      "last_author": "Tianzhi Huang",
+      "xlsx_count": 1
+    }
+  ]
+}

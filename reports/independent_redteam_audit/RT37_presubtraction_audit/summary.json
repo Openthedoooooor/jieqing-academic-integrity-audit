@@ -1,0 +1,24 @@
+{
+  "agent_id": "RT-37",
+  "audit_date": "2026-12-21",
+  "cohorts_audited": 13,
+  "pre_subtraction_bias_confirmed": 5,
+  "pre_subtraction_clusters": [
+    {"cluster": "C181", "excluded_dois": 77482, "excluded_pmids": 82156, "excluded_pmcids": 41528, "contaminates_v3_label": "CAS 16 Institutes (4/290) labeled zero-pre-sub"},
+    {"cluster": "C183", "excluded_dois": 43057, "excluded_pmids": 8359, "excluded_pmcids": 22250, "contaminates_v3_label": "Top-4 BasicMed residual rate"},
+    {"cluster": "C190", "excluded_dois": 49439, "excluded_pmids": 22535, "excluded_pmcids": 27793, "contaminates_v3_label": "4 Major 985 Campuses residual rate"},
+    {"cluster": "C200", "excluded_dois": 50663, "excluded_pmids": 44094, "excluded_pmcids": 28910, "contaminates_v3_label": "CAS 16 Institutes (4/290) labeled zero-pre-sub"},
+    {"cluster": "C201", "excluded_dois": 143491, "excluded_pmids": 251545, "excluded_pmcids": 92233, "contaminates_v3_label": "CAS IMR/SIC/DICP residual rate"}
+  ],
+  "zero_pre_sub_confirmed": 8,
+  "cherry_picked_subsets_in_v3": [
+    "C248: v3 shows PKU+THU 0/40, omits CAS_IOP 1/17 (5.88%)",
+    "C259: v3 shows NWPU+BIT 0/30, omits XJTU 2/15 and UESTC 1/15 (cluster total 3/60 = 5.00%)"
+  ],
+  "c257_54_vs_58_resolved": "harvest_manifest.json stale at 54 (BCH_CCMU=9); results/c257_all58_meta.json and downloads/BCH_CCMU/ contain 58 unique DOIs/PMIDs (BCH_CCMU=13) after 4 top-up BCH papers were scanned separately.",
+  "c214_middle_author_dilution_confirmed": "31/80 (38.8%) contributing_aff; strict senior/corresponding denominator = 0/49.",
+  "rt17_false_negatives_adjudicated": {
+    "RT17-FN-01_Xiangya_39462094": "RETRACT_CLAIM_FP (100% benign control-mean normalization: H/mean(NC=0.3871667) and I/mean(YL109=0.4041000), max diff 5.55e-16)",
+    "RT17-FN-02_FAH_USTC_42337255": "QUALIFIED_L1_ALT_POSSIBLE (exact +1.45888 kWh across all 6/6 timepoints incl. t=0 where D4=0.05736; RT-17 misread D4 as 5.736)"
+  }
+}

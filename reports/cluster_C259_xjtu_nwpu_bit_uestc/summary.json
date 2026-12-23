@@ -1,0 +1,86 @@
+{
+  "cluster": "C259",
+  "title": "Final 4 Major 985/C9 Engineering-Materials Giants Clean-Denominator Control (XJTU / NWPU / BIT / UESTC)",
+  "server": "R2",
+  "era": "2023-2026",
+  "journals": [
+    "Nature Communications",
+    "Communications Materials",
+    "Communications Physics",
+    "Communications Chemistry",
+    "Communications Engineering",
+    "Communications Biology"
+  ],
+  "sampling_policy": "ZERO pre-subtraction, 1 paper per distinct last-author PI, strict institutional affiliation lock (excl. XJTLU and BJUT), post-hoc overlap tagging against live_unique_l1_papers_master.csv",
+  "n_total": 60,
+  "api_locked": 60,
+  "live_status_counts": {
+    "CLEAN": 60,
+    "CORRECTION": 0,
+    "RETRACTED": 0
+  },
+  "overall": {
+    "l1_total": 3,
+    "l1_new": 1,
+    "l1_overlap_reverified": 2,
+    "l2_total": 0,
+    "clean_total": 57,
+    "l1_rate_pct": 5.0,
+    "exact_1x_clone": 3,
+    "synthetic_scalar_affine_shift_or_formula": 0
+  },
+  "per_hub": {
+    "XJTU": { "n": 15, "l1_total": 2, "l1_new": 1, "l1_overlap": 1, "l2": 0, "clean": 13, "exact_1x": 2, "synthetic": 0 },
+    "NWPU": { "n": 15, "l1_total": 0, "l1_new": 0, "l1_overlap": 0, "l2": 0, "clean": 15, "exact_1x": 0, "synthetic": 0 },
+    "BIT": { "n": 15, "l1_total": 0, "l1_new": 0, "l1_overlap": 0, "l2": 0, "clean": 15, "exact_1x": 0, "synthetic": 0 },
+    "UESTC": { "n": 15, "l1_total": 1, "l1_new": 0, "l1_overlap": 1, "l2": 0, "clean": 14, "exact_1x": 1, "synthetic": 0 }
+  },
+  "verified_hits": [
+    {
+      "pmcid": "PMC13376943",
+      "pmid": "42106339",
+      "doi": "10.1038/s41467-026-72420-w",
+      "hub": "XJTU",
+      "pi": "Renyi Shi",
+      "tier": "L1",
+      "mechanism": "EXACT_1X_CLONE",
+      "post_hoc_overlap": "NEW",
+      "wb_total_formulas": 0,
+      "target_range_formulas": 0
+    },
+    {
+      "pmcid": "PMC13365428",
+      "pmid": "42098154",
+      "doi": "10.1038/s41467-026-72821-x",
+      "hub": "XJTU",
+      "pi": "Ning Huang",
+      "tier": "L1",
+      "mechanism": "EXACT_1X_CLONE",
+      "post_hoc_overlap": "cluster_C3_xjtu_li",
+      "wb_total_formulas": 10,
+      "target_range_formulas": 0
+    },
+    {
+      "pmcid": "PMC13284245",
+      "pmid": "42014404",
+      "doi": "10.1038/s41467-026-72215-z",
+      "hub": "UESTC",
+      "pi": "Fan Dong",
+      "tier": "L1",
+      "mechanism": "EXACT_1X_CLONE",
+      "post_hoc_overlap": "cluster_C118_ecust_uestc_swu_seu_bnu_r1",
+      "wb_total_formulas": 0,
+      "target_range_formulas": 0
+    }
+  ],
+  "section5_guardrails_enforced": [
+    "1_api_only_doi_pmid_lock",
+    "2_workbook_vs_target_range_formula_separation",
+    "3_verbatim_headers_no_coord_hallucination",
+    "4_all_11_benign_fp_traps_checked",
+    "5_precision_aware_rounding_null",
+    "6_calibrated_investigation_tier_language",
+    "7_partial_group_70pct_delta_sensitivity",
+    "8_zero_pre_subtraction_with_post_hoc_overlap_tagging"
+  ]
+}

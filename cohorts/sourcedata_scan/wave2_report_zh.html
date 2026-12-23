@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Wave-2 Nature Portfolio Source Data 法医筛查核验报告</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f5f7fa; color:#1f2937; margin:0; padding:24px; line-height:1.6; }
+  .container { max-width:1180px; margin:0 auto; }
+  h1 { color:#111827; border-bottom:3px solid #c0392b; padding-bottom:10px; }
+  h2 { color:#1f2937; margin-top:32px; border-left:4px solid #2563eb; padding-left:10px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:14px; margin:18px 0; }
+  .kpi { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 4px rgba(0,0,0,.08); border-top:4px solid #2563eb; }
+  .kpi.red { border-top-color:#c0392b; }
+  .kpi.amber { border-top-color:#d97706; }
+  .kpi .num { font-size:28px; font-weight:800; color:#111827; }
+  .kpi.red .num { color:#c0392b; }
+  .kpi .lbl { font-size:12.5px; color:#6b7280; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:#fff; margin:12px 0; font-size:13px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  th, td { border:1px solid #e5e7eb; padding:7px 10px; text-align:left; }
+  th { background:#f3f4f6; font-weight:700; }
+  .card { background:#fff; border-radius:10px; padding:18px 22px; margin:18px 0; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+  .card-l1 { border-left:6px solid #c0392b; }
+  .card-l2 { border-left:6px solid #d97706; }
+  .card-header { margin-bottom:8px; display:flex; flex-wrap:wrap; gap:8px; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .badge-l1 { background:#fee2e2; color:#991b1b; }
+  .badge-l2 { background:#fef3c7; color:#92400e; }
+  .badge-jq { background:#dbeafe; color:#1e40af; }
+  .badge-nonjq { background:#e5e7eb; color:#374151; }
+  .badge-j { background:#ecfdf5; color:#065f46; }
+  .meta { font-size:13px; color:#4b5563; margin:4px 0; }
+  code { background:#f3f4f6; padding:1px 5px; border-radius:4px; font-family:Consolas,monospace; font-size:12px; }
+  .note-box { background:#eff6ff; border-left:4px solid #2563eb; padding:12px 16px; border-radius:6px; margin:14px 0; font-size:13.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Nature Portfolio Source Data 法医审计报告（Wave-2 扩展队列 + Wave-1/2 累计统计）</h1>
+  <p class="meta">生成时间（UTC）：2026-12-15T17:09:43.834279+00:00 | 审计准则：<b>零假阳性容忍（逐格人工核验 + Nature 官网原文资助与图注交叉验证）</b> | 涵盖检测器：OOXML 原始 XML/RNG/公式/隐藏表/批注、垂直列 &amp; 水平 GraphPad Prism 行精确复制/常数平移/常数比例缩放、4–6位小数尾数复用改数检测、6位循环键盘序列（SEQ6）、对称三重复（SYM_TRIP）与 Copy+Uniform-Jitter。</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">240</div><div class="lbl">Wave-2 核查论文数<br>（含国家杰青 186 篇）</div></div>
+    <div class="kpi"><div class="num">96</div><div class="lbl">Wave-2 含 Source Data 论文<br>（审计 Excel 324 份）</div></div>
+    <div class="kpi red"><div class="num">6 (6.25%)</div><div class="lbl">Wave-2 实锤未撤稿 L1<br>（含原文实锤国家杰青 3 篇）</div></div>
+    <div class="kpi red"><div class="num">10 + 1</div><div class="lbl">W1+W2 累计 L1（5.75% 未撤稿 / 6.32% 总计）<br>分母：174 篇 SD 论文 / 673 份 Excel</div></div>
+    <div class="kpi amber"><div class="num">4 / 5</div><div class="lbl">Wave-2 / 累计 L2 待复核案例</div></div>
+  </div>
+
+  <div class="note-box">
+    <b>OOXML 结构与新增检测器（Wave-2 324 份 + W1/W2 全量 666 份工作簿）：</b>
+    残留随机数公式（RAND/RANDBETWEEN/NORM.INV）：<b>0</b>；公式缓存值篡改（L1 mismatch）：<b>0</b>；冲突隐藏表：<b>0</b>（仅 1 处良性合并底表 <code>s41586-020-2223-y</code>）；可疑批注：<b>0</b>；外部工作簿链接：<b>2 处良性本地路径</b>（<code>s41564-020-0700-6</code>）；SEQ6 6位循环键盘小数：<b>0 新实锤</b>（排除 <code>k/81</code> 等分数后为 0），但 6位尾数改数扫查直接命中 <b>Nature 2024 (<code>s41586-024-07620-9</code>) 48/48 整数偏移 + 键盘乱敲小数位（<code>log10(P) = -104.0</code>）</b>；SYM_TRIP 对称三重复扫查在 Wave-2 为 0 实锤，在 Wave-1 额外发现 1 处温和观察项（<code>10.1038/s41588-025-02415-8</code> 4行连续对称 FACS 重复）。
+  </div>
+
+  <h2>一、Wave-2 实锤 L1 未撤稿案例详情（共 6 篇，零假阳性）</h2>
+  
+    <div class="card card-l1">
+      <div class="card-header">
+        <span class="badge badge-l1">W2-L1-01 · L1 未撤稿实锤</span>
+        <span class='badge badge-nonjq'>NSFC Key Joint / Major International / Genera</span>
+        <span class="badge badge-j">Nature (2024/07/03)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41586-024-07620-9" target="_blank">10.1038/s41586-024-07620-9</a> — NBS1 lactylation is required for efficient DNA repair and chemotherapy resistance</h3>
+      <p class="meta"><b>单位：</b>Sun Yat-sen University (The Seventh Affiliated Hospital, Shenzhen &amp; Sun Yat-sen Memorial Hospital, Guangzhou); ICR London | <b>通讯/资深作者：</b>Changhua Zhang, Dong Yin, Yulong He, Axel Behrens</p>
+      <p class="meta"><b>原文资助核验：</b>Acknowledgements The authors thank R. Greenberg for providing the U2OS-265 reporter cell lines and L. Li for the gift of I-SceI-T2A-dsRed plasmid. We greatly appreciate the gift of I-SceI-T2A-dsRed plasmid from Lin Li (University of Chinese Academy of Sciences). We would like to thank W.-G. Zhu (Shenzhen University) for their kind suggestion on in vitro nuclease activity assay. Mass spectrometry analysis was performe...</p>
+      <p class="meta"><b>涉事文件：</b></p><ul><li><code>41586_2024_7620_MOESM12_ESM.xls (Figure 4a)</code></li><li><code>41586_2024_7620_MOESM14_ESM.xls (Extended Data Fig. 2f)</code></li><li><code>41586_2024_7620_MOESM15_ESM.xls (Extended Data Fig. 3a)</code></li><li><code>41586_2024_7620_MOESM17_ESM.xls (Extended Data Fig. 6l)</code></li></ul>
+      
+        <p><b>核心证据 1（主图 Figure 4a PDO #4 vs PDO #5）：</b>48/48 非100%单元格（100.0%）全部由 PDO #4 经精确整数偏移（±0~±23，保留全部13位小数；47个精确整数偏移 + 1个键盘插入笔误 <code>I10 → I22</code>）篡改生成：</p>
+        <table><tr><th>PDO #4 单元格</th><th>PDO #4 原始值</th><th>PDO #5 单元格</th><th>PDO #5 原始值</th><th>差值</th></tr><tr><td>D4</td><td><code>102.974553740979</code></td><td>D16</td><td><code>99.9745537409799</code></td><td><b>-3</b></td></tr><tr><td>E4</td><td><code>95.3790353209267</code></td><td>E16</td><td><code>94.3790353209267</code></td><td><b>-1</b></td></tr><tr><td>F4</td><td><code>92.5685529813901</code></td><td>F16</td><td><code>91.56855298139006</code></td><td><b>-1</b></td></tr><tr><td>G4</td><td><code>88.782757311052</code></td><td>G16</td><td><code>86.782757311052</code></td><td><b>-2</b></td></tr><tr><td>H4</td><td><code>80.7311052031903</code></td><td>H16</td><td><code>80.7311052031903</code></td><td><b>+0</b></td></tr><tr><td>I4</td><td><code>75.0083554880365</code></td><td>I16</td><td><code>78.0083554880365</code></td><td><b>+3</b></td></tr><tr><td>C5</td><td><code>101.569692366122</code></td><td>C17</td><td><code>100.5696923661223</code></td><td><b>-1</b></td></tr><tr><td>D5</td><td><code>95.2780098746677</code></td><td>D17</td><td><code>96.27800987466769</code></td><td><b>+1</b></td></tr><tr style='background:#fff3cd'><td>I10</td><td><code>12.18078237752</code></td><td>I22</td><td><code>8.2818078237752</code></td><td><b>键盘插入笔误 (8.28+18078237752)</b></td></tr></table>
+        <p><b>核心证据 2（Extended Data Fig. 2f / 3a / 6l 键盘乱敲小数位）：</b>共 306 个 6 位小数单元格，末 6 位数字 0–9 频次分布为 <code>[131, 327, 292, 108, 177, 309, 245, 40, 89, 118]</code>（严重聚集于 0/1/2/5/6、极度匮乏 7/8/9，卡方检验 <b>&chi;&sup2; = 513.12, log<sub>10</sub>(P) = -104.05</b>），且 <code>.012151 / .021251 / .124513 / .124525 / .124563 / .621512 / .801254</code> 跨药物（Adriamycin vs Etoposide）及跨面板高频重复。</p>
+        
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-header">
+        <span class="badge badge-l1">W2-L1-02 · L1 未撤稿实锤</span>
+        <span class='badge badge-jq'>国家杰青 31725021</span>
+        <span class="badge badge-j">Nature Communications (2021/09/14)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-021-25800-3" target="_blank">10.1038/s41467-021-25800-3</a> — Genetic basis and adaptation trajectory of soybean from its temperate origin to tropics</h3>
+      <p class="meta"><b>单位：</b>Guangzhou University &amp; CAS Northeast Institute of Geography and Agroecology | <b>通讯/资深作者：</b>Baohui Liu, Fanjiang Kong, Sijia Lu, James L. Weller</p>
+      <p class="meta"><b>原文资助核验：</b>[Acknowledgements] Acknowledgements This work was supported by the National Natural Science Foundation of China (Grant Nos. 32090064 and 31725021 to F.K., 31930083 to B.L., 31901568 to Q.C., 32022062 to S.L., 32001508 to L.D., 32001567 to K.W., 32001503 to C.F.), and also supported by the Major Program of Guangdong Basic and Applied Research (Grant no. 2019B030302006 to F.K. and B.L.).</p>
+      <p class="meta"><b>涉事文件：</b></p><ul><li><code>41467_2021_25800_MOESM8_ESM.xlsx (Fig 1g, Fig 3e/g, Supp Fig 10a-d, 11, 16, 17, 19, 20c-d)</code></li></ul>
+      
+        <p><b>全工作簿系统性首位手动改数（10+ 主图/附图，逾 1,000 个异常单元格）：</b></p>
+        <table><tr><th>工作表</th><th>5位小数总数</th><th>复用尾数组</th><th>尾数复用单元格 (%)</th></tr><tr><td>Fig 1g</td><td>114</td><td>31</td><td><b>90 (78.9%)</b></td></tr><tr><td>Supplementary Fig. 10a</td><td>114</td><td>35</td><td><b>101 (88.6%)</b></td></tr><tr><td>Supplementary Fig. 10b</td><td>114</td><td>34</td><td><b>106 (93.0%)</b></td></tr><tr><td>Supplementary Fig. 10c</td><td>114</td><td>34</td><td><b>107 (93.9%)</b></td></tr><tr><td>Supplementary Fig. 10d</td><td>114</td><td>35</td><td><b>114 (100.0%)</b></td></tr><tr><td>Supplementary Fig. 11</td><td>114</td><td>19</td><td><b>51 (44.7%)</b></td></tr><tr><td>Supplementary Fig. 16</td><td>48</td><td>9</td><td><b>37 (77.1%)</b></td></tr><tr><td>Supplementary Fig. 17</td><td>336</td><td>52</td><td><b>273 (81.2%)</b></td></tr><tr><td>Supplementary Fig. 19</td><td>334</td><td>53</td><td><b>119 (35.6%)</b></td></tr><tr><td>Supplementary Fig. 20c</td><td>42</td><td>8</td><td><b>17 (40.5%)</b></td></tr></table>
+        <p><b>确凿人工键入笔误（铁证）：</b></p>
+        <table><tr><th>工作表</th><th>源单元格</th><th>篡改后单元格</th><th>笔误机制</th></tr><tr><td>Fig 1g</td><td>G9: <code>0.000326642</code></td><td>G21: <code>0.0002626642</code></td><td>Inserted extra &#x27;6&#x27; while editing 3→2 (0.000326642 → 0.0002626642)</td></tr><tr><td>Fig 1g</td><td>E8: <code>0.000611069</code></td><td>E20: <code>0.00041069</code></td><td>Dropped one &#x27;1&#x27; while editing 6→4 (0.000611069 → 0.00041069)</td></tr><tr><td>Supplementary Fig. 10a</td><td>C6: <code>1.558329</code></td><td>C18: <code>1.3558329</code></td><td>Inserted extra &#x27;5&#x27; (1.558329 → 1.3558329)</td></tr><tr><td>Supplementary Fig. 10b</td><td>D9: <code>0.2206758</code></td><td>D15: <code>0.33206758</code></td><td>Left &#x27;2&#x27; behind when typing &#x27;33&#x27; (0.2206758 → 0.33206758)</td></tr><tr><td>Supplementary Fig. 10c</td><td>D6: <code>0.4569157</code></td><td>D12: <code>0.52569157</code></td><td>Inserted &#x27;2&#x27; when editing 4→5 (0.4569157 → 0.52569157)</td></tr><tr><td>Supplementary Fig. 11</td><td>D9: <code>0.000428311</code></td><td>D21: <code>0.0005528311</code></td><td>Typed &#x27;55&#x27; replacing &#x27;4&#x27; (0.000428311 → 0.0005528311)</td></tr></table>
+        <p>另含两处完整 21/21 基因型区块逐位复制：<code>Supplementary Fig. 17</code>（<code>LHY1b2a == LHY1b2a2b</code>）与 <code>Supplementary Fig. 19</code>（<code>LHY2a2b == LHY1a1b2a</code>）。</p>
+        
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-header">
+        <span class="badge badge-l1">W2-L1-03 · L1 未撤稿实锤</span>
+        <span class='badge badge-nonjq'>NSFC Innovation Research Group (81821001) &amp; K</span>
+        <span class="badge badge-j">Nature Cancer (2021/12/09)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s43018-021-00299-1" target="_blank">10.1038/s43018-021-00299-1</a> — ENO1 suppresses cancer cell ferroptosis by degrading the mRNA of iron regulatory protein 1</h3>
+      <p class="meta"><b>单位：</b>University of Science and Technology of China (USTC), Hefei | <b>通讯/资深作者：</b>Huafeng Zhang, Ping Gao</p>
+      <p class="meta"><b>原文资助核验：</b>[Acknowledgements] Acknowledgements This work is supported in part by the Chinese Academy of Sciences (no. XDB39020100 to H.Z.); the National Key R&amp;D Program of China (nos. 2018YFA0107103 to H.Z. and 2018YFA0800300 and 2017YFA0205600 to P.G.); the National Natural Science Foundation of China (nos. 81821001 and 81930083 to H.Z., 82130087 and 91957203 to P.G. and 81874060 to L.S.); the Program for Guangdong Introducing...</p>
+      <p class="meta"><b>涉事文件：</b></p><ul><li><code>43018_2021_299_MOESM4_ESM.xlsx (Figure 1e, 1i, AF144:AG150)</code></li><li><code>43018_2021_299_MOESM6_ESM.xlsx (Figure 2e)</code></li><li><code>43018_2021_299_MOESM15_ESM.xlsx (Extended Fig. 1a KIF23)</code></li></ul>
+      
+        <ul>
+          <li><b>MOESM4::Figure 1e（RIP-qPCR BioRep 1，精确 +3.000000000000 Ct 偏移）：</b>Input 行 <code>ENO1 (K92:M92)</code> = <code>18s (N92:P92)</code> = <code>17.892864846895637, 17.97929383902787, 17.88167230176478</code>（15位小数完全一致）；IP 行 <code>ENO1 (K93:M93)</code> = <code>25.471731074201696, 24.961787681803592, 25.342558662002524</code>，而 <code>18s (N93:P93)</code> = <code>28.4717310742017, 27.9617876818036, 28.3425586620025</code>，<b>全部精确 +3.000000000000（人为制造 2&sup3;=8 倍富集）</b>！</li>
+          <li><b>MOESM4::Figure 1i（跨突变体复制 + 精确 +0.2 / -0.3 篡改）：</b>BioRep 2 的 <code>EV / ENO1 / ENO1&Delta;&alpha;3&alpha;4 (E151:J153)</code> 18个15位小数原始 Ct 值被整体复制到 BioRep 3 的不同缺失突变体 <code>ENO1&Delta;&beta;4&beta;5 / ENO1&Delta;&alpha;5&alpha;6 / ENO1&Delta;all (E161:J163)</code>，仅手动修改两格：<code>H151 (23.6197338595466) &rarr; H161 (23.819733859546645, 精确 +0.2)</code>、<code>I152 (24.0806048079246) &rarr; I162 (23.78060480792459, 精确 -0.3)</code>；且 <code>AF144:AG150</code> Rep 1 == Rep 2（5/7组 16位小数完全一致）。</li>
+          <li><b>MOESM6::Figure 2e（BioRep 2 &rarr; BioRep 3 复制 + 精确 -0.08 / +0.60）：</b><code>EV/CNOT6 (D10:I11)</code> 12格复制至 <code>D13:I14</code>，仅篡改 <code>D10 (15.0416803333789) &rarr; D13 (14.9616803333789, 精确 -0.08)</code> 与 <code>I11 (21.9627864723718) &rarr; I14 (22.5627864723718, 精确 +0.60)</code>。</li>
+          <li><b>MOESM15::Extended Fig. 1a（33例肝癌患者 KIF23 qPCR）：</b>第 18–33 号共 <b>16/33 例患者（96个单元格）</b>的癌旁及癌组织目的基因 <code>KIF23</code> Ct 值全部被其自身内参 <code>RPL13A</code> Ct 值 15 位小数原样覆盖（如第18例 <code>C24=23.216955041993565 == F24=23.216955041993565</code>，<code>I24=18.504557462458944 == L24=18.504557462458944</code>）。</li>
+        </ul>
+        
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-header">
+        <span class="badge badge-l1">W2-L1-04 · L1 未撤稿实锤</span>
+        <span class='badge badge-jq'>国家杰青 81625015</span>
+        <span class="badge badge-j">Nature Communications (2021/10/15)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-021-26302-y" target="_blank">10.1038/s41467-021-26302-y</a> — Damaged brain accelerates bone healing by releasing small extracellular vesicles that target osteoprogenitors</h3>
+      <p class="meta"><b>单位：</b>Southern Medical University (Guangzhou) | <b>通讯/资深作者：</b>Xiaochun Bai, Qiancheng Song</p>
+      <p class="meta"><b>原文资助核验：</b>[Acknowledgements] Acknowledgements We thank Central Laboratory, Southern Medical University for providing facilities and technical support. This work was supported by grants from the National Natural Science Foundation of China (Grant No. 81991510, 81991511, 81625015), Key Research &amp; Development Program of Guangzhou Regenerative Medicine and Health Guangdong Laboratory (2018GZR110104002), Natural Science Foundation ...</p>
+      <p class="meta"><b>涉事文件：</b></p><ul><li><code>41467_2021_26302_MOESM6_ESM.xls (Figure 3g, Figure 4d/e, Figure S15c/e)</code></li></ul>
+      
+        <ul>
+          <li><b>Figure 3g（人类 TBI 患者 vs 健康对照血浆外泌体 RT-PCR）：</b>对照组 miR-150-5p <code>#1 (B59=1.56949) &rarr; #5 (F59=1.26949, -0.30000)</code>、<code>#3 (D59=0.723374) &rarr; #6 (G59=1.023374, +0.300000)</code>、<code>#4 (E59=0.652227) &rarr; #7 (H59=0.852227, +0.200000)</code>；TBI 组 <code>miR-150-5p #1 (L59) == #3 (N59) == miR-328a-3p #1 (L60) = 4.789915</code>，且 <code>miR-150-5p #7/#9 (R59/T59=2.027919) &rarr; miR-328a-3p #6 (Q60=5.027919, 精确 +3.000000)</code>。</li>
+          <li><b>Figure 4d vs 4e（不同 miRNA <code>miR-328a-3p</code> vs <code>miR-150-5p</code> 荧光素酶实验，42格复用）：</b><code>4d MUT2 NC (B29:F29) == 4e MUT1 NC (B38:F38)</code> 5/5 7位小数完全相同；<code>4e WT NC (B37:G37)</code> 逐格拼凑自 <code>4d</code>，含插入 <code>0</code>（<code>D28=1.14503 &rarr; D37=1.014503</code>；<code>E28=1.09115 &rarr; C37=1.009115</code>）及精确 <code>-0.1</code>（<code>F28=1.175347 &rarr; F37=1.075347</code>）；<code>4d MUT1+2</code> 实验组 vs 对照组 <code>B30=0.957491 &rarr; H30=0.951491 (-0.006)</code>、<code>C30=1.201214 &rarr; I30=1.171214 (-0.030)</code>、<code>G30=0.7795883 &rarr; M30=0.7995883 (+0.020)</code>。</li>
+          <li><b>Figure S15c (OCN) vs S15e (FOXO4，两种不同蛋白染色，25格复用)：</b><code>C15/E15 (0.8412948) &rarr; J23 (0.9412948, +0.1)</code>；<code>G15 (1.130868) &rarr; J15 (1.030868, -0.1) &rarr; E23 (2.030868, +1.0)</code>；<code>M15 (3.543918) &rarr; T15 (4.943918, +1.4) &rarr; C24 (3.43918, 漏打'5')</code>；<code>N15 (2.09005) &rarr; D24 (3.09005, +1.0)</code>。</li>
+        </ul>
+        
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-header">
+        <span class="badge badge-l1">W2-L1-05 · L1 未撤稿实锤</span>
+        <span class='badge badge-nonjq'>NSFC Youqing (32122049) + Shandong Provincial</span>
+        <span class="badge badge-j">Nature Communications (2025/01/17)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-025-55973-0" target="_blank">10.1038/s41467-025-55973-0</a> — Improving polyketide biosynthesis by rescuing the translation of truncated mRNAs into functional polyketide synthase subunits</h3>
+      <p class="meta"><b>单位：</b>Shandong University (Qingdao, State Key Lab of Microbial Technology) | <b>通讯/资深作者：</b>Hailong Wang</p>
+      <p class="meta"><b>原文资助核验：</b>[Acknowledgements] Acknowledgements This work was supported by the National Natural Science Foundation of China (32122049 to H.W.); Natural Science Foundation of Shandong Province (ZR2022JQ11 and ZR2019ZD22 to H.W.); the Fundamental Research Funds of Shandong University (2023QNTD001 to H.W.); National Key Research &amp; Development Programme of China (2021YFC2101000 to J.L.); the Fund for Distinguished Young Scholars of ...</p>
+      <p class="meta"><b>涉事文件：</b></p><ul><li><code>41467_2025_55973_MOESM7_ESM.xlsx (Fig. 5b)</code></li></ul>
+      
+        <p><b>MOESM7::Fig. 5b（全部 3 组构建体 &times; 3 个生物学重复 = 87/87 非零数据全部为精确常数倍缩放）：</b></p>
+        <ul>
+          <li><code>BusA2-1-gusA (B5:D13)</code>：<code>n=2 = 1.1500000 &times; (n=1)</code>（<code>max_rel = 4.78e-8</code>），<code>n=3 = 1.0848000 &times; (n=1)</code>（<code>max_rel = 3.24e-8</code>）。</li>
+          <li><code>BusA1-1-gusA (G4:I13)</code>：<code>n=2 = 1.4000000 &times; (n=1)</code>（<code>max_rel = 1.36e-7</code>），<code>n=3 = 0.7680000 &times; (n=2)</code>（<code>max_rel = 1.45e-16</code>，IEEE-754 浮点精度极限！）。</li>
+          <li><code>BusA-gusA (L4:N13)</code>：<code>n=2 = 1.09000 &times; (n=1)</code>，<code>n=3 = 0.95000 &times; (n=2)</code>（保留 6 位小数）。</li>
+          <li>相邻的 Mean 与 SD 列仍保留实时公式 <code>=AVERAGE(...)</code> / <code>=STDEV(...)</code>，且文件 <code>docProps/core.xml</code> 创建者为 <code>刘焱</code>（第一作者 Yan Liu）。</li>
+        </ul>
+        <table><tr><th>Time</th><th>BusA2-1-gusA (n=1/2/3)</th><th>BusA1-1-gusA (n=1/2/3)</th><th>BusA-gusA (n=1/2/3)</th></tr><tr><td>10</td><td><code>0</code> / <code>0</code> / <code>0</code></td><td><code>0.002971429</code> / <code>0.00416</code> / <code>0.00319488</code></td><td><code>0.003591</code> / <code>0.003914</code> / <code>0.003718</code></td></tr><tr><td>20</td><td><code>0.009447236</code> / <code>0.010864322</code> / <code>0.010248362</code></td><td><code>0.010285714</code> / <code>0.0144</code> / <code>0.0110592</code></td><td><code>0.008016</code> / <code>0.008738</code> / <code>0.008301</code></td></tr><tr><td>30</td><td><code>0.04120603</code> / <code>0.047386935</code> / <code>0.044700302</code></td><td><code>0.017165714</code> / <code>0.024032</code> / <code>0.018456576</code></td><td><code>0.00474</code> / <code>0.005166</code> / <code>0.004908</code></td></tr><tr><td>40</td><td><code>0.112160804</code> / <code>0.128984925</code> / <code>0.12167204</code></td><td><code>0.020868571</code> / <code>0.029216</code> / <code>0.022437888</code></td><td><code>0.004176</code> / <code>0.004552</code> / <code>0.004324</code></td></tr><tr><td>60</td><td><code>0.23879397</code> / <code>0.274613065</code> / <code>0.259043698</code></td><td><code>0.085485714</code> / <code>0.11968</code> / <code>0.09191424</code></td><td><code>0.012476</code> / <code>0.013599</code> / <code>0.012919</code></td></tr><tr><td>80</td><td><code>0.371457286</code> / <code>0.427175879</code> / <code>0.402956864</code></td><td><code>0.1264</code> / <code>0.17696</code> / <code>0.13590528</code></td><td><code>0.046973</code> / <code>0.051201</code> / <code>0.048641</code></td></tr></table>
+        
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-header">
+        <span class="badge badge-l1">W2-L1-06 · L1 未撤稿实锤</span>
+        <span class='badge badge-jq'>国家杰青 32125024</span>
+        <span class="badge badge-j">Nature Communications (2024/05/16)</span>
+      </div>
+      <h3><a href="https://doi.org/10.1038/s41467-024-48575-9" target="_blank">10.1038/s41467-024-48575-9</a> — Zero-shot learning enables instant denoising and super-resolution in optical fluorescence microscopy</h3>
+      <p class="meta"><b>单位：</b>Tsinghua University (Department of Automation &amp; Institute for Brain and Cognitive Sciences) | <b>通讯/资深作者：</b>Qionghai Dai, Dong Li, Jiamin Wu</p>
+      <p class="meta"><b>原文资助核验：</b>[Acknowledgements] Acknowledgements The authors thank T. Kirchhausen for the donor plasmids used for genome editing and help in generating the genome-edited cell lines, and thank the Prof. Xiaochen Wang and Dr. Kangmin He for C. elegans strains and genome-edited SUM159 cell lines. This work was supported by grants from the National Natural Science Foundation of China (32125024, 32271513, 62071271, and 62088102); the ...</p>
+      <p class="meta"><b>涉事文件：</b></p><ul><li><code>41467_2024_48575_MOESM14_ESM.xlsx (Fig. S4c)</code></li></ul>
+      
+        <p><b>MOESM14::Fig. S4c（超参数敏感性 FWHM 分辨率，20/20 单元格精确 +20.00000000 常数平移，<code>max_residual = 0.0</code>）：</b></p>
+        <p><code>beta1</code> 前 8 行（R4–R11）为独立测量值（~105–155 nm），但最后 2 行（<code>P12:Y13</code>，涵盖全部 10 个超参数取值 0.1~5）全部等于 <code>alpha</code> 对应两行（<code>C12:L13</code>）<b>精确加 +20.00000000</b>；且在默认超参数列 <code>beta1=1 (S列)</code> 中，同一 ROI 原始值 <code>F13 = 131.6039115</code> 既原样出现于 <code>S11 = 131.6039115</code>，又在 <code>S13 = 151.6039115</code> 处加 +20 重复使用（文件 <code>lastModifiedBy: qc17</code>）。</p>
+        <table><tr><th>超参数值</th><th>alpha R12</th><th>beta1 R12</th><th>alpha R13</th><th>beta1 R13</th></tr><tr><td>0.1</td><td><code>265.5798598</code></td><td><code>285.5798598</code> (<b>+20.0</b>)</td><td><code>179.5945892</code></td><td><code>199.5945892</code> (<b>+20.0</b>)</td></tr><tr><td>0.5</td><td><code>151.773474</code></td><td><code>171.773474</code> (<b>+20.0</b>)</td><td><code>139.5544373</code></td><td><code>159.5544373</code> (<b>+20.0</b>)</td></tr><tr><td>0.75</td><td><code>134.6797317</code></td><td><code>154.6797317</code> (<b>+20.0</b>)</td><td><code>145.8176015</code></td><td><code>165.8176015</code> (<b>+20.0</b>)</td></tr><tr><td>1.0</td><td><code>115.43310656</code></td><td><code>135.43310656</code> (<b>+20.0</b>)</td><td><code>131.6039115</code></td><td><code>151.6039115</code> (<b>+20.0</b>)</td></tr><tr><td>5.0</td><td><code>169.0978975</code></td><td><code>189.0978975</code> (<b>+20.0</b>)</td><td><code>215.0480115</code></td><td><code>235.0480115</code> (<b>+20.0</b>)</td></tr></table>
+        
+    </div>
+    
+
+  <h2>二、Wave-2 L2 高优先级复核案例（共 4 篇）</h2>
+  
+    <div class="card card-l2">
+      <div class="card-header">
+        <span class="badge badge-l2">W2-L2-01 · L2 待人工复核</span>
+        <span class="badge badge-j">Nature Communications (2022/11/19)</span>
+        <span class="badge badge-nonjq">国家杰青 82025022</span>
+      </div>
+      <h4><a href="https://doi.org/10.1038/s41467-022-34400-8" target="_blank">10.1038/s41467-022-34400-8</a> — Antigenic sin of wild-type SARS-CoV-2 vaccine shapes poor cross-neutralization of BA.4/5/2.75 subvariants in BA.2 breakthrough infections</h4>
+      <p class="meta"><b>单位：</b>Shenzhen Third People&#x27;s Hospital / SUSTech | <b>文件：</b><code>41467_2022_34400_MOESM3_ESM.xlsx (Figure S2c)</code></p>
+      <p>In Figure S2c (BA.2.75 neutralization curves), all 16/16 9-sig-fig values of Donor 22 (W38:X45, 8 dilutions x 2 replicates) are bit-for-bit identical to Donor 32 (AA38:AB45), while WT, BA.2, and BA.4/5 are 0/16 match. Classified L2 because both donors are non-neutralizing (ID50=20 in Fig 2d); warrants raw-plate verification / erratum check.</p>
+    </div>
+    
+    <div class="card card-l2">
+      <div class="card-header">
+        <span class="badge badge-l2">W2-L2-02 · L2 待人工复核</span>
+        <span class="badge badge-j">Nature (2022/06/01)</span>
+        <span class="badge badge-nonjq">国家杰青 31925017</span>
+      </div>
+      <h4><a href="https://doi.org/10.1038/s41586-022-04782-2" target="_blank">10.1038/s41586-022-04782-2</a> — Spatiotemporal dynamics of noradrenaline during learned behaviour</h4>
+      <p class="meta"><b>单位：</b>MIT Picower Institute (experimental &amp; corresponding lab); Peking University (GRAB-NE sensor) | <b>文件：</b><code>41586_2022_4782_MOESM7_ESM.xlsx (5d)</code></p>
+      <p>In Figure 5d, 3 consecutive motor cortex axon columns MC 12, MC 13, MC 14 (AW:AY) are 100% bit-for-bit identical to MC 15, MC 16, MC 17 (AZ:BB) across all 102 timepoints (False Alarms R2:R52 + Hits R55:R105 = 306 identical 15-dec floats), while the text reports n=44 LC:MC axons (&#x27;33/44 LC:MC axons&#x27;). Classified L2 (likely inadvertent adjacent-block indexing/export error inflating n from 41 to 44).</p>
+    </div>
+    
+    <div class="card card-l2">
+      <div class="card-header">
+        <span class="badge badge-l2">W2-L2-03 · L2 待人工复核</span>
+        <span class="badge badge-j">Nature Neuroscience (2022/07/07)</span>
+        <span class="badge badge-nonjq">国家杰青 31925017</span>
+      </div>
+      <h4><a href="https://doi.org/10.1038/s41593-022-01102-9" target="_blank">10.1038/s41593-022-01102-9</a> — Memory-enhancing properties of sleep depend on the oscillatory amplitude of norepinephrine</h4>
+      <p class="meta"><b>单位：</b>University of Copenhagen (experimental &amp; corresponding lab); Peking University (GRAB-NE sensor) | <b>文件：</b><code>41593_2022_1102_MOESM4_ESM.xlsx (2i REM onset vs 2l NREM-IS-REM)</code></p>
+      <p>2l NREM-IS-REM!H2:L72 (sigma power IS-REM, 5 mice, 344 cells) equals 2i REM onset!N13:P83,R13:S83 (time-shifted by 10s, mouse Q omitted) + exact 0.020000 (min=0.0199995, max=0.0200005). Classified L2 (plausibly an undisclosed +0.02 vertical visual display offset or baseline re-centering of the same mice across panels).</p>
+    </div>
+    
+    <div class="card card-l2">
+      <div class="card-header">
+        <span class="badge badge-l2">W2-L2-04 · L2 待人工复核</span>
+        <span class="badge badge-j">Nature Communications (2023/05/27)</span>
+        <span class="badge badge-nonjq">Guangdong Provincial DYS (2020B1515020023) &amp; Shenzhen DYS (RCJC20210609103733073)</span>
+      </div>
+      <h4><a href="https://doi.org/10.1038/s41467-023-38852-4" target="_blank">10.1038/s41467-023-38852-4</a> — Scalable-produced 3D elastic thermoelectric network for body heat harvesting</h4>
+      <p class="meta"><b>单位：</b>Harbin Institute of Technology, Shenzhen (Materials/Physics) | <b>文件：</b><code>41467_2023_38852_MOESM3_ESM.xlsx (figure2d)</code></p>
+      <p>Both Tensile (E416:E451, 36 pts) and Compressive (K3549:...) &#x27;Standard deviation&#x27; columns in figure2d follow the exact deterministic linear equation SD = 0.1 + 0.0007*(R/R0) (r=1.000000, including at open-circuit fracture R/R0=40,100,000 -&gt; SD=28,070.10324). Classified L2 (likely mislabeled multimeter accuracy formula or synthetic formulaic error bars rather than replicate SD).</p>
+    </div>
+    
+
+  <h2>三、Wave-1 + Wave-2 累计 L1 检出率分布（按发表年份与期刊）</h2>
+  <h3>3.1 按发表年份统计（2020–2026）</h3>
+  <table>
+    <tr><th>年份</th><th>W1 SD论文</th><th>W2 SD论文</th><th>累计 SD论文</th><th>未撤稿 L1</th><th>盲测已撤稿 L1</th><th>未撤稿 L1 率 (总 L1 率)</th><th>L2 待复核</th></tr>
+    <tr><td><b>2020</b></td><td>0</td><td>18</td><td><b>18</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>2021</b></td><td>0</td><td>19</td><td><b>19</b></td><td style='color:#c0392b;font-weight:bold'>3</td><td>0</td><td><b>15.79%</b> (15.79%)</td><td>0</td></tr>
+<tr><td><b>2022</b></td><td>2</td><td>25</td><td><b>27</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>0</td><td><b>3.70%</b> (3.70%)</td><td>3</td></tr>
+<tr><td><b>2023</b></td><td>14</td><td>10</td><td><b>24</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>1</td></tr>
+<tr><td><b>2024</b></td><td>16</td><td>12</td><td><b>28</b></td><td style='color:#c0392b;font-weight:bold'>2</td><td>0</td><td><b>7.14%</b> (7.14%)</td><td>0</td></tr>
+<tr><td><b>2025</b></td><td>22</td><td>9</td><td><b>31</b></td><td style='color:#c0392b;font-weight:bold'>3</td><td>1</td><td><b>9.68%</b> (12.90%)</td><td>1</td></tr>
+<tr><td><b>2026</b></td><td>24</td><td>3</td><td><b>27</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>0</td><td><b>3.70%</b> (3.70%)</td><td>0</td></tr>
+
+  </table>
+
+  <h3>3.2 按期刊统计</h3>
+  <table>
+    <tr><th>期刊</th><th>W1 SD论文</th><th>W2 SD论文</th><th>累计 SD论文</th><th>未撤稿 L1</th><th>盲测已撤稿 L1</th><th>未撤稿 L1 率 (总 L1 率)</th><th>L2 待复核</th></tr>
+    <tr><td><b>Nature Communications</b></td><td>15</td><td>33</td><td><b>48</b></td><td style='color:#c0392b;font-weight:bold'>5</td><td>0</td><td><b>10.42%</b> (10.42%)</td><td>2</td></tr>
+<tr><td><b>Nature Cancer</b></td><td>3</td><td>1</td><td><b>4</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>1</td><td><b>25.00%</b> (50.00%)</td><td>0</td></tr>
+<tr><td><b>Nature</b></td><td>19</td><td>21</td><td><b>40</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>0</td><td><b>2.50%</b> (2.50%)</td><td>1</td></tr>
+<tr><td><b>Nature Cell Biology</b></td><td>6</td><td>6</td><td><b>12</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>0</td><td><b>8.33%</b> (8.33%)</td><td>0</td></tr>
+<tr><td><b>Nature Metabolism</b></td><td>11</td><td>1</td><td><b>12</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>0</td><td><b>8.33%</b> (8.33%)</td><td>0</td></tr>
+<tr><td><b>Nature Aging</b></td><td>3</td><td>3</td><td><b>6</b></td><td style='color:#c0392b;font-weight:bold'>1</td><td>0</td><td><b>16.67%</b> (16.67%)</td><td>0</td></tr>
+<tr><td><b>Nature Biotechnology</b></td><td>0</td><td>11</td><td><b>11</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>Nature Immunology</b></td><td>6</td><td>2</td><td><b>8</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>Nature Medicine</b></td><td>1</td><td>6</td><td><b>7</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>1</td></tr>
+<tr><td><b>Nature Chemical Biology</b></td><td>4</td><td>2</td><td><b>6</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>Nature Plants</b></td><td>1</td><td>5</td><td><b>6</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>Nature Genetics</b></td><td>5</td><td>0</td><td><b>5</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>Nature Microbiology</b></td><td>3</td><td>1</td><td><b>4</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+<tr><td><b>Nature Neuroscience</b></td><td>1</td><td>3</td><td><b>4</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>1</td></tr>
+<tr><td><b>Nature Structural &amp; Molecular Biology</b></td><td>0</td><td>1</td><td><b>1</b></td><td style='color:#c0392b;font-weight:bold'>0</td><td>0</td><td><b>0.00%</b> (0.00%)</td><td>0</td></tr>
+
+  </table>
+
+  <h2>四、Wave-2 逐一人工排除的良性假阳性清单（严守零假阳性红线）</h2>
+  <ul style="font-size:13px; color:#374151;"><li>10.1038/s41467-024-50388-9 (fig6 d&#x27;: mathematically proven discrete integer trial-count quantization N=20, k=1,2)</li><li>10.1038/s41556-020-0484-1 (Sheet1 K18:K32 == N18:N32: stray unlabelled copy of row average of E:G next to summary table)</li><li>10.1038/s41467-025-57048-6 (Figure 3 E22:E41 == G22:G41: same 20 patients&#x27; 4h IRF7 fold-change plotted in 3i and correlated in 3j)</li><li>10.1038/s41586-020-2223-y (Hidden sheet &#x27;Extended&#x27;: benign master combined sheet of the 7 drugs split into visible EDF 5a-5g)</li><li>10.1038/s41467-022-31171-0 (Fig 2k vs Fig S7: benign swapped column headers 5*10^7 vs 10^8; 3-dec baseline noise near 0)</li><li>10.1038/s41586-021-03768-w (Figure 4b: live Excel cell references =E5.. linking volume table)</li><li>10.1038/s41467-026-79039-x (adjacent duplicate =_xlfn.T.TEST formula columns)</li><li>10.1038/s41586-020-2316-7 (shared UMAP/t-SNE coordinates across panel_c/d; length-4 z-scored zero-expression genes)</li><li>10.1038/s41586-020-2394-6 (shared 220 no-metastasis patient negative class reused across ROC curves)</li><li>10.1038/s41467-021-21178-4 (shared 1.8mM Ca2+ control across Fig 2d/e/k)</li><li>10.1038/s41586-022-05441-2 (shared B73 wild-type reference across ED 1a/b &amp; ED 7h; Fig 2c genomic coordinate outlier)</li><li>10.1038/s41467-022-28448-9 (log-response-ratio RR to % estimate = 100*(exp(RR)-1); k/81 fractions in Fig 3)</li><li>10.1038/s41556-022-00968-y (CCK-8 exponential growth 48h-&gt;72h)</li><li>10.1038/s41586-022-04431-8 (Prism descriptive statistics table with ns p=0.5652)</li><li>10.1038/s41467-021-23025-y (x-axis header 100..700 included in column regression)</li><li>10.1038/s41467-024-53398-9 (10^5 protein intensity outlier in Fig.S2 row 5)</li><li>10.1038/s42255-022-00643-4 (Original vs Relative Intensity normalization; k/60 time conversions)</li><li>10.1038/s41564-020-0700-6 (k/162 integer ratios; external link to author&#x27;s local Mac desktop path only)</li><li>10.1038/s41587-022-01419-7 (k/525 fractions), s41587-022-01226-0 (log10 powers of 10 + 4-dec loss coincidence), s41586-021-04243-2 (3-dec rounded monotonic curve), s41467-025-65842-5 (binary k/1024 pixel areas), s41467-021-22352-4 (k/806*100%), s41467-025-64212-5 (k/127 8-bit pixel quantization)</li><li>10.1038/s41591-025-03651-5 &amp; s41477-023-01524-8 (p.adjust vs qvalue Storey pi0 factor); s41594-026-01944-y (proportion vs density)</li></ul>
+</div>
+</body>
+</html>

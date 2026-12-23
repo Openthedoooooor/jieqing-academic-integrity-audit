@@ -1,0 +1,239 @@
+{
+  "cluster": "C169",
+  "title": "4 Unaudited National 985/Top-Chem-Bio Universities Ring-3 Benchmarks (HNU, NEU, BUCT, NJTech)",
+  "generated_utc": "2026-12-20T13:45:02.787085+00:00",
+  "server": "R2 (max 6 threads)",
+  "exclusion_set_size": {
+    "dois": 37959,
+    "pmids": 28586,
+    "pmcids": 13153
+  },
+  "overlap_check": {
+    "doi_overlap": 0,
+    "pmid_overlap": 0,
+    "pmcid_overlap": 0
+  },
+  "totals": {
+    "audited_papers": 80,
+    "distinct_primary_last_pis": 80,
+    "spreadsheets_scanned": 236,
+    "xml_tables_scanned": 29,
+    "raw_excel_alert_files": 153,
+    "raw_excel_alert_papers": 70,
+    "iclac_v14_hits_verified": 0,
+    "closedform_xml_hits_verified": 0,
+    "l1_verified": 0,
+    "l2_verified": 0,
+    "clean_papers": 80,
+    "clean_rate_pct": 100.0,
+    "pubmed_retraction_errata_flags": 3
+  },
+  "year_distribution": {
+    "2024": 2,
+    "2025": 19,
+    "2026": 59
+  },
+  "top_journals": [
+    [
+      "Nature Communications",
+      74
+    ],
+    [
+      "Scientific Reports",
+      4
+    ],
+    [
+      "Communications Biology",
+      2
+    ]
+  ],
+  "per_hub": [
+    {
+      "hub": "HNU",
+      "institution_name": "Hunan University (湖南大学, 985)",
+      "pmc_screened": 450,
+      "distinct_pi_candidates": 32,
+      "audited_papers": 20,
+      "distinct_pis": 20,
+      "spreadsheets_scanned": 22,
+      "xml_tables_scanned": 3,
+      "l1_verified": 0,
+      "l2_verified": 0,
+      "clean_papers": 20,
+      "clean_rate_pct": 100.0,
+      "pubmed_errata_or_retraction_flags": 0
+    },
+    {
+      "hub": "NEU",
+      "institution_name": "Northeastern University (东北大学, 985)",
+      "pmc_screened": 317,
+      "distinct_pi_candidates": 32,
+      "audited_papers": 20,
+      "distinct_pis": 20,
+      "spreadsheets_scanned": 86,
+      "xml_tables_scanned": 16,
+      "l1_verified": 0,
+      "l2_verified": 0,
+      "clean_papers": 20,
+      "clean_rate_pct": 100.0,
+      "pubmed_errata_or_retraction_flags": 2
+    },
+    {
+      "hub": "BUCT",
+      "institution_name": "Beijing University of Chemical Technology (北京化工大学)",
+      "pmc_screened": 367,
+      "distinct_pi_candidates": 32,
+      "audited_papers": 20,
+      "distinct_pis": 20,
+      "spreadsheets_scanned": 86,
+      "xml_tables_scanned": 3,
+      "l1_verified": 0,
+      "l2_verified": 0,
+      "clean_papers": 20,
+      "clean_rate_pct": 100.0,
+      "pubmed_errata_or_retraction_flags": 1
+    },
+    {
+      "hub": "NJTech",
+      "institution_name": "Nanjing Tech University (南京工业大学)",
+      "pmc_screened": 341,
+      "distinct_pi_candidates": 32,
+      "audited_papers": 20,
+      "distinct_pis": 20,
+      "spreadsheets_scanned": 42,
+      "xml_tables_scanned": 7,
+      "l1_verified": 0,
+      "l2_verified": 0,
+      "clean_papers": 20,
+      "clean_rate_pct": 100.0,
+      "pubmed_errata_or_retraction_flags": 0
+    }
+  ],
+  "pubmed_flags": [
+    {
+      "hub": "NEU",
+      "pmcid": "PMC13168566",
+      "pmid": "41862466",
+      "doi": "10.1038/s41467-026-70728-1",
+      "flags": [
+        "Erratum in"
+      ]
+    },
+    {
+      "hub": "NEU",
+      "pmcid": "PMC11840071",
+      "pmid": "39972013",
+      "doi": "10.1038/s41598-025-90532-z",
+      "flags": [
+        "Erratum in"
+      ]
+    },
+    {
+      "hub": "BUCT",
+      "pmcid": "PMC12660761",
+      "pmid": "41274887",
+      "doi": "10.1038/s41467-025-65273-2",
+      "flags": [
+        "Erratum in"
+      ]
+    }
+  ],
+  "key_clean_exonerations": [
+    {
+      "hub": "NJTech",
+      "pmcid": "PMC13136414",
+      "doi": "10.1038/s41467-026-70738-z",
+      "pi_name": "Wei Zhou",
+      "detector": "live_formula_constant",
+      "reason": "Benign live Excel averages (`=E2/112`, `=J2/124`, `=P2/59`) computing mean Co-O bond lengths over exact bond counts (112, 124, 59)."
+    },
+    {
+      "hub": "NJTech",
+      "pmcid": "PMC13129103",
+      "doi": "10.1038/s41467-026-70549-2",
+      "pi_name": "Xuehong Gu",
+      "detector": "decimal_tail_lock",
+      "reason": "Benign 7-scan integer-averaged Raman counts (`k/7`: `.571, .286, .714, .429, .143, .857`), yielding integer deltas whenever residues match mod 7."
+    },
+    {
+      "hub": "NJTech",
+      "pmcid": "PMC13328721",
+      "doi": "10.1038/s41467-026-72523-4",
+      "pi_name": "Hong Xu",
+      "detector": "any_position_midpoint",
+      "reason": "Benign instrument/dilution quantization step (`0.000625 = 1/1600`) in Supplementary Fig. 8c ABA content (`0.28, 0.2725, 0.233125, 0.19375, 0.206875`)."
+    },
+    {
+      "hub": "NJTech",
+      "pmcid": "PMC13381932",
+      "doi": "10.1038/s41467-026-73466-6",
+      "pi_name": "Wanqin Jin",
+      "detector": "exact_const_offset",
+      "reason": "Benign GC retention-time axis offset (`+0.0005 min`) between Feed and Permeate chromatograms in Figure 6a."
+    },
+    {
+      "hub": "BUCT",
+      "pmcid": "PMC12855986",
+      "doi": "10.1038/s41467-025-67878-z",
+      "pi_name": "Zhenyu Sun",
+      "detector": "any_position_midpoint",
+      "reason": "Benign UV-Vis Beer-Lambert concentration series (`0.1, 0.2, 0.3... mM` Fe-DTPA) with `n=2` duplicate averaging (`.00005` half-step)."
+    },
+    {
+      "hub": "BUCT",
+      "pmcid": "PMC12905375",
+      "doi": "10.1038/s41467-026-68326-2",
+      "pi_name": "Xue Duan",
+      "detector": "exact_const_offset",
+      "reason": "Benign stacked-curve plotting offset (`-0.5` vertical shift) adjacent to raw `LDO+As/Cd` spectrum in Fig. 4c."
+    },
+    {
+      "hub": "BUCT",
+      "pmcid": "PMC13454444",
+      "doi": "10.1038/s41467-026-74878-0",
+      "pi_name": "Xiaoming Sun",
+      "detector": "exact_const_offset",
+      "reason": "Benign 2D symmetric simulation/potential grid (`c1=1..73`, `R1=1..73`, exact `+36.0` degree/angle step) in Sheet S5."
+    },
+    {
+      "hub": "NEU",
+      "pmcid": "PMC13522509",
+      "doi": "10.1038/s41467-026-76023-3",
+      "pi_name": "Hong-bin Sun",
+      "detector": "exact_const_offset",
+      "reason": "Benign XRD `2Theta` horizontal display offset (`+2.0°`) for visual separation of `DCNQ` vs `DMF-DCNQ` in Figure 1c."
+    },
+    {
+      "hub": "NEU",
+      "pmcid": "PMC13424325",
+      "doi": "10.1038/s41467-026-75746-7",
+      "pi_name": "Zhangrun Xu",
+      "detector": "any_position_midpoint",
+      "reason": "Benign live summary formula `=AVERAGE(B27:E27)` producing `0.0945` in Fig. 3 row 27."
+    },
+    {
+      "hub": "NEU",
+      "pmcid": "PMC13714256",
+      "doi": "10.1038/s41467-026-77648-0",
+      "pi_name": "Peng Zhang",
+      "detector": "seeded_stream_affine",
+      "reason": "Benign uniform cyclic-voltammetry voltage sweep step axis in Figure 2."
+    },
+    {
+      "hub": "HNU",
+      "pmcid": "PMC13458526",
+      "doi": "10.1038/s41467-026-75018-4",
+      "pi_name": "Xidong Duan",
+      "detector": "exact_block_clone",
+      "reason": "Benign shared `Wavelength (nm)` x-axis (`990.45612, 990.42108...`) for `Br-PL` vs `I-PL`; intensity columns are completely distinct."
+    },
+    {
+      "hub": "HNU",
+      "pmcid": "PMC13194868",
+      "doi": "10.1038/s41467-026-71149-w",
+      "pi_name": "Libo Gao",
+      "detector": "seeded_stream_affine",
+      "reason": "Benign Arrhenius linear `Fitting line` column in Fig 3b and cross-column AFM scan coincidence in Fig 2b."
+    }
+  ]
+}

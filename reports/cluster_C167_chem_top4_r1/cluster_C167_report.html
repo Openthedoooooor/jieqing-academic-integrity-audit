@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C167 Audit Report — Chemistry Ring-1 &amp; Top-4 Ring-3</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; color: #1f2937; background: #f9fafb; line-height: 1.5; }
+  h1, h2 { color: #111827; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
+  .kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; }
+  .kpi .val { font-size: 26px; font-weight: 700; color: #111827; }
+  .kpi .lbl { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin: 16px 0; font-size: 13px; border: 1px solid #e5e7eb; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #fff; }
+  .badge.l1 { background: #dc2626; }
+  .badge.l2 { background: #d97706; }
+  .l1 { color: #dc2626; font-weight: 700; }
+  .l2 { color: #d97706; font-weight: 700; }
+  code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin: 16px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Cluster C167 — Flagship Chemistry Ring-1 &amp; Top-4 Ring-3 Audit Report</h1>
+<p><b>Date:</b> 2026-12-20 &nbsp;|&nbsp; <b>Server:</b> R1 (Lu-1, max 6 threads) &nbsp;|&nbsp; <b>Exclusions:</b> 13,308 DOIs (<code>doi_overlap = 0</code>) &nbsp;|&nbsp; <b>Verified FP Rate:</b> 0.0%</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="lbl">Papers w/ Workbooks</div><div class="val">86</div></div>
+  <div class="kpi"><div class="lbl">Total Workbooks Scanned</div><div class="val">509</div></div>
+  <div class="kpi"><div class="lbl">Confirmed L1 (PDF-Verified)</div><div class="val" style="color:#dc2626">4</div></div>
+  <div class="kpi"><div class="lbl">Confirmed L2 (PDF-Verified)</div><div class="val" style="color:#d97706">2</div></div>
+  <div class="kpi"><div class="lbl">Clean Rate</div><div class="val" style="color:#059669">93.02%</div></div>
+</div>
+<div class="note"><b>0% False-Positive Gate:</b> Every hit below passed raw OOXML <code>&lt;f&gt;</code> inspection, live Crossref retraction/errata checks (all unretracted, <code>updated-by=None</code>), and direct visual verification against the published PDF figures.</div>
+<h2>1. Exact Per-Hub Clean Denominators</h2>
+<table>
+<thead><tr><th>Arm</th><th>Hub</th><th>Manifest</th><th>Papers w/ WB</th><th>Total WBs</th><th>Clean</th><th>L1</th><th>L2</th><th>L1 Rate</th><th>Clean Rate</th></tr></thead>
+<tbody><tr><td>arm1_ring1</td><td><code>R1_USTC_ShuHongYu</code></td><td>24</td><td><b>13</b></td><td>18</td><td><b>12</b></td><td class='l1'>1</td><td class='l2'>0</td><td>7.69%</td><td>92.31%</td></tr>
+<tr><td>arm1_ring1</td><td><code>R1_ZJU_QiWu</code></td><td>2</td><td><b>2</b></td><td>4</td><td><b>2</b></td><td class='l1'>0</td><td class='l2'>0</td><td>0.00%</td><td>100.00%</td></tr>
+<tr><td>arm1_ring1</td><td><code>R1_Guizhou_FineChem</code></td><td>19</td><td><b>14</b></td><td>79</td><td><b>12</b></td><td class='l1'>1</td><td class='l2'>1</td><td>7.14%</td><td>85.71%</td></tr>
+<tr><td>arm2_ring3</td><td><code>R3_USTC_Chem_HFNL</code></td><td>24</td><td><b>14</b></td><td>101</td><td><b>13</b></td><td class='l1'>0</td><td class='l2'>1</td><td>0.00%</td><td>92.86%</td></tr>
+<tr><td>arm2_ring3</td><td><code>R3_ZJU_Chem</code></td><td>24</td><td><b>9</b></td><td>34</td><td><b>9</b></td><td class='l1'>0</td><td class='l2'>0</td><td>0.00%</td><td>100.00%</td></tr>
+<tr><td>arm2_ring3</td><td><code>R3_Nankai_Chem</code></td><td>24</td><td><b>16</b></td><td>119</td><td><b>15</b></td><td class='l1'>1</td><td class='l2'>0</td><td>6.25%</td><td>93.75%</td></tr>
+<tr><td>arm2_ring3</td><td><code>R3_Fudan_Chem_LAM</code></td><td>24</td><td><b>18</b></td><td>154</td><td><b>17</b></td><td class='l1'>1</td><td class='l2'>0</td><td>5.56%</td><td>94.44%</td></tr></tbody>
+</table>
+<h2>2. Verified Unretracted Hits</h2>
+<table>
+<thead><tr><th>Tier</th><th>DOI / Journal</th><th>Arm / Hub</th><th>PI &amp; Role</th><th>Mechanism</th><th>Forensic Summary</th><th>PDF Evidence</th></tr></thead>
+<tbody><tr><td><span class='badge l1'>L1</span></td><td><a href='https://doi.org/10.1038/s41467-026-73953-w' target='_blank'>10.1038/s41467-026-73953-w</a><br><small>2026 <i>Nature Communications</i></small></td><td><code>arm2_ring3 (R3_Fudan_Chem_LAM)</code></td><td>Dongliang Chao<br><small>last/corresponding</small></td><td><code>constant_offset_shift_w_noise</code></td><td>Published 2026-06-02 (unretracted, updated-by=None). MOESM5_ESM.xlsx (<f>=0), sheet 'Supplementary Fig. 32' (panel a, HW XRD): C8 ('200h (Plotting data (offset))') equals C6 ('100h') + 10,107.59253 EXACT across ALL 3,700/3,700 rows (std=4.23e-14), including identical random Poisson counting noise (100h: [496, 481, 505, 455, 476]; 200h: [10603.59253, 10588.59253, 10612.59253, 10562.59253, 10583.59253]). Visually verified on MOESM1_ESM.pdf p.40 Supplementary Fig. 32a, where both HW 100h and 200h curves are visibly identical parallel traces (in contrast to LW beside it). Secondary alert: sheet 'Supplementary Fig. 9' also shows HW/LW ratio=0.8059381 (CV=1.83e-5, n=1,000).</td><td><a href='evidence/ev_73953_FigS32.jpg'><code>ev_73953_FigS32.jpg</code></a></td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><a href='https://doi.org/10.1038/s41467-025-66970-8' target='_blank'>10.1038/s41467-025-66970-8</a><br><small>2025 <i>Nature Communications</i></small></td><td><code>arm2_ring3 (R3_Nankai_Chem)</code></td><td>Tingwei He<br><small>last/corresponding</small></td><td><code>constant_ratio_multi_sheet</code></td><td>Published 2025-12-02 (unretracted, updated-by=None). Unpacked from ZIP Source Data ('Figure 1-5.xlsx' & 'Supplementary Information.xlsx', <f>=0 in both): 5 independent sheets display exact constant-ratio / affine scaling! In 's8' (in-situ GIWAXS, 2.5-9.5 nm^-1), panel b ('AD-treated', C25) === 1.25000000 * panel a ('Control', C2) across ALL 1,374/1,374 rows (CV=8.23e-17, IEEE-754 machine-epsilon exact!). Also 'Figure 1a' (C3/C2 === 1.02040816 = 1/0.98, CV=7.78e-9, n=1,427), 'Figure 2f' (r=1.02034174, CV=1.31e-5, n=1,429), 'Figure 5b' (r=0.93071065, CV=6.57e-5, n=1,201), and 's17' (y=0.9x+4.2, r=1.00000000, n=101). Visually verified on MOESM1_ESM.pdf p.10 Supplementary Fig. 8.</td><td><a href='evidence/ev_66970_FigS8.jpg'><code>ev_66970_FigS8.jpg</code></a></td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><a href='https://doi.org/10.1038/s41467-025-63839-8' target='_blank'>10.1038/s41467-025-63839-8</a><br><small>2025 <i>Nature Communications</i></small></td><td><code>arm1_ring1 (R1_Guizhou_FineChem)</code></td><td>Heng Zhang (#8/14, co-corr); Song Yang (#13/14, co-corr); Tianyi Ma (last, RMIT)<br><small>co-corresponding (Heng Zhang & Song Yang); Tianyi Ma last</small></td><td><code>constant_offset_shift_w_noise</code></td><td>Published 2025-10-02 (unretracted, updated-by=None). MOESM5_ESM.xlsx (<f>=0) across THREE overlaid quantitative UV-vis NH3 calibration/assay figures (500-800 nm, 301 wavelengths each, shared 0.00-0.20/1.2/1.5 a.u. y-axis — NOT stacked offset plots!): 'Supplementary Fig. 31' (-0.5 V minus -0.6 V === +0.00150000 a.u., std=3.20e-18, n=301), 'Supplementary Fig. 32' (-1.0 V minus -0.7 V === +0.00300000 a.u., std=1.50e-17, n=301), and 'Supplementary Fig. 34' (-1.0 V minus -0.6 V === -0.03000000 a.u., std=4.43e-17, n=301). Visually verified on MOESM1_ESM.pdf p.40/41/43. Third independent Nature Communications L1 from Guizhou Univ Center for R&D of Fine Chemicals (joining M5 80057-y & C153 80194-4).</td><td><a href='evidence/ev_63839_FigS31_p40.jpg'><code>ev_63839_FigS31_p40.jpg</code></a></td></tr>
+<tr><td><span class='badge l1'>L1</span></td><td><a href='https://doi.org/10.1038/s44160-022-00167-5' target='_blank'>10.1038/s44160-022-00167-5</a><br><small>2022 <i>Nature Synthesis</i></small></td><td><code>arm1_ring1 (R1_USTC_ShuHongYu)</code></td><td>Shu-Hong Yu (last, co-corr); Huai-Ping Cong (co-corr)<br><small>last/corresponding</small></td><td><code>constant_ratio</code></td><td>Published 2022-10-03 (unretracted, updated-by=None). MOESM3_ESM.xlsx (<f>=0), sheet 'fig.4b' (deltaR/R0 compressive strain cycling across 5 cycles): C16 ('30% strain') === 1.22000013 * C14 ('20% strain') across ALL 136/136 points (CV=8.82e-6; e.g., [0.12885, 10.80559, 20.01366] vs [0.15719, 13.183, 24.417]). Visually verified on published PDF p.7 Fig. 4b, where the green 30% curve matches the magenta 20% curve scaled vertically by 1.22x across all 5 cycles. Second independent Nature-portfolio L1 from Academician Shu-Hong Yu's USTC lab (joining C153 Nature Chemistry 2026 10.1038/s41557-026-02283-7).</td><td><a href='evidence/ev_00167_Fig4_p7.jpg'><code>ev_00167_Fig4_p7.jpg</code></a></td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><a href='https://doi.org/10.1038/s41467-026-78320-3' target='_blank'>10.1038/s41467-026-78320-3</a><br><small>2026 <i>Nature Communications</i></small></td><td><code>arm1_ring1 (R1_Guizhou_FineChem)</code></td><td>Ali Dai (first, Guizhou FineChem); Weiming Tan (last/corr, China Agric Univ)<br><small>first_author_hub (Guizhou FineChem); Weiming Tan last/corr</small></td><td><code>source_data_copy_paste_overwrite</code></td><td>Published 2026-10-09 (unretracted, updated-by=None). MOESM10_ESM.xlsx (<f>=0), sheet 'Fig. 4F' (XRD patterns): C6 ('DK6') and C8 ('CMCS-DK6') are bit-identical across ALL 4,251/4,251 rows ([0, 221.4515, 312.9033, 299.3548, 335.8064]). Visually verified against published PDF p.7 Fig. 4F, which displays distinct crystalline DK6 peaks (~14,000 a.u.) vs mostly amorphous CMCS-DK6 (<2,000 a.u.). Strictly graded L2 (Source Data copy-paste overwrite, NOT L1 fabrication).</td><td><a href='evidence/ev_78320_Fig4_p7.jpg'><code>ev_78320_Fig4_p7.jpg</code></a></td></tr>
+<tr><td><span class='badge l2'>L2</span></td><td><a href='https://doi.org/10.1038/s41467-026-76427-1' target='_blank'>10.1038/s41467-026-76427-1</a><br><small>2026 <i>Nature Communications</i></small></td><td><code>arm2_ring3 (R3_USTC_Chem_HFNL)</code></td><td>Bo Liu (last/corr); Yue Lin (co-corr); Qun Jie Xu (co-corr)<br><small>last/corresponding</small></td><td><code>exact_block_copy_equilibrium_noise</code></td><td>Published 2026-08-06 (unretracted, updated-by=None). MOESM5_ESM.xlsx (<f>=0 in target cols), sheet 'Fig4a' (in-situ DRIFTS under dark conditions): 'dark-20' (C4) and 'dark-30' (C5) are bit-identical across 2,801/2,801 wavenumbers including random detector shot noise ([0.74342, 0.73595, 0.73313, 0.73096, 0.73565]). Visually inspected on published PDF p.7 Fig. 4a; because manuscript explicitly states the catalyst reached adsorption equilibrium at 30 min dark, conservatively graded L2 (duplicated equilibrium scan including noise) rather than L1 fabrication.</td><td><a href='evidence/cap_10.1038_s41467-026-76427-1_p7.jpg'><code>cap_10.1038_s41467-026-76427-1_p7.jpg</code></a></td></tr></tbody>
+</table>
+</body>
+</html>

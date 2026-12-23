@@ -1,0 +1,448 @@
+{
+  "cluster": "C254",
+  "title": "Ring-1 Same-PI Escalation on C251 Hits (Weishan Wang IMCAS & Changjiang Weng HVRI-CAAS) + HVRI-CAAS Ring-2 Control",
+  "compute_node": "R2 (~/audit_C254_imcas_wang_caas_weng_r1/)",
+  "generated_at": "2026-12-21T04:26:57Z",
+  "seed_exclusions": {
+    "pmcids": [
+      "PMC11847002",
+      "PMC13507083"
+    ],
+    "pmids": [
+      "39987186",
+      "42642414"
+    ],
+    "dois": [
+      "10.1038/s41467-025-57073-5",
+      "10.1038/s41467-026-75900-1"
+    ]
+  },
+  "totals": {
+    "papers_scanned": 22,
+    "workbooks_scanned": 83,
+    "l1_new": 0,
+    "l2_new": 0,
+    "clean_papers": 22,
+    "auto_flags_adjudicated_benign": 5,
+    "post_hoc_overlap_papers": 1,
+    "post_hoc_overlap_hits": 0
+  },
+  "hub_stats": [
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "description": "Weishan Wang (IMCAS, Beijing, 2019-2026 OA, excl seed PMC11847002)",
+      "epmc_raw_hits": 43,
+      "affiliated_oa_candidates": 18,
+      "papers_with_excel": 6,
+      "workbooks_scanned": 27,
+      "auto_flagged_papers": 0,
+      "l1_new": 0,
+      "l2_new": 0,
+      "clean_papers": 6,
+      "clean_pct": 100.0,
+      "post_hoc_overlap": 1
+    },
+    {
+      "hub_id": "Changjiang_Weng_R1",
+      "description": "Changjiang Weng (HVRI-CAAS, 2019-2026 OA, excl seed PMC13507083)",
+      "epmc_raw_hits": 34,
+      "affiliated_oa_candidates": 32,
+      "papers_with_excel": 3,
+      "workbooks_scanned": 24,
+      "auto_flagged_papers": 1,
+      "l1_new": 0,
+      "l2_new": 0,
+      "clean_papers": 3,
+      "clean_pct": 100.0,
+      "post_hoc_overlap": 0
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "description": "HVRI-CAAS Ring-2 Control (distinct non-Weng last authors, 2022-2026 OA)",
+      "epmc_raw_hits": 121,
+      "affiliated_oa_candidates": 25,
+      "papers_with_excel": 13,
+      "workbooks_scanned": 32,
+      "auto_flagged_papers": 4,
+      "l1_new": 0,
+      "l2_new": 0,
+      "clean_papers": 13,
+      "clean_pct": 100.0,
+      "post_hoc_overlap": 0
+    }
+  ],
+  "post_hoc_overlap_detail": [
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC10551041",
+      "pmid": "37794017",
+      "doi": "10.1038/s41467-023-41973-5",
+      "prior_clusters": [
+        "audit_C225_c219_ecust_scnu_njtech_r1"
+      ]
+    }
+  ],
+  "benign_adjudications": [
+    {
+      "hub_id": "Changjiang_Weng_R1",
+      "pmcid": "PMC10914938",
+      "doi": "10.3389/fimmu.2024.1339510",
+      "detector": "PARTIAL_GROUP_FIXED_DELTA (13 .xls files)",
+      "reason": "Raw ABI StepOnePlus/QuantStudio 96-well qPCR exports (Block Type: Fast 96-Well Block (0.1mL)); col S (Delta Ct) -> col U (Delta-Delta Ct = Delta Ct - calibrator constant)."
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC12827466",
+      "doi": "10.1038/s41467-025-67550-6",
+      "detector": "PARTIAL_OR_EXACT_COL_CLONE (49 flags)",
+      "reason": "SPR/BLI sensorgram 'Time' x-axis columns (-37.9, -37.8, -37.7...) below ELISA OD table (Fig. 1 r15='Time'; Fig. 2 r15='Time') and SEC elution volume ('ml') x-axis columns (Supplementary Fig. 1)."
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13340040",
+      "doi": "10.1128/spectrum.01201-26",
+      "detector": "PARTIAL_OR_EXACT_COL_CLONE (12 flags)",
+      "reason": "Identical duplicated metabolomics table block inside same sheet with identical headers (WT1<=>WT1, M1<=>M1, cols B:M vs AF:AQ; 1,942 metabolites)."
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13096511",
+      "doi": "10.1038/s41467-026-70430-x",
+      "detector": "CONST_RATIO_COL (2 flags)",
+      "reason": "Standard KEGG enrichment output (Fig. S8B) where FoldEnrichment = RichFactor * (9199/147) (exact constant ratio 62.57823129...)."
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13660984",
+      "doi": "10.1371/journal.ppat.1014675",
+      "detector": "SINGLE_EXACT_MIDPOINT_6DP (2 flags)",
+      "reason": "Log10-transformed integer viral titers (FFU/mL): {40000, 30000, 22500} and {25000, 20000, 16000} happen to form exact geometric triples (30000=sqrt(40000*22500), 20000=sqrt(25000*16000))."
+    }
+  ],
+  "papers": [
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC13031421",
+      "pmid": "41714629",
+      "doi": "10.1038/s41467-026-69723-3",
+      "year": "2026",
+      "journal": "Nature communications",
+      "last_author": "Fei Xu",
+      "target_role": "last_and_corresponding_author",
+      "author_pos": "16/17",
+      "workbooks": 10,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC12713090",
+      "pmid": "40999912",
+      "doi": "10.1002/advs.202511411",
+      "year": "2025",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "last_author": "Gao‐Yi Tan",
+      "target_role": "senior_or_co_last_author",
+      "author_pos": "8/10",
+      "workbooks": 5,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC11137367",
+      "pmid": "38817825",
+      "doi": "10.1016/j.synbio.2024.05.009",
+      "year": "2024",
+      "journal": "Synthetic and systems biotechnology",
+      "last_author": "Weishan Wang",
+      "target_role": "last_and_corresponding_author",
+      "author_pos": "8/8",
+      "workbooks": 3,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC10551041",
+      "pmid": "37794017",
+      "doi": "10.1038/s41467-023-41973-5",
+      "year": "2023",
+      "journal": "Nature communications",
+      "last_author": "Weishan Wang",
+      "target_role": "last_and_corresponding_author",
+      "author_pos": "13/13",
+      "workbooks": 5,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC9732521",
+      "pmid": "36504789",
+      "doi": "10.3389/fmicb.2022.1078293",
+      "year": "2022",
+      "journal": "Frontiers in microbiology",
+      "last_author": "Keqiang Fan",
+      "target_role": "middle_author",
+      "author_pos": "4/7",
+      "workbooks": 3,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Weishan_Wang_R1",
+      "pmcid": "PMC6694116",
+      "pmid": "31413315",
+      "doi": "10.1038/s41467-019-11648-1",
+      "year": "2019",
+      "journal": "Nature communications",
+      "last_author": "Li-Xin Zhang",
+      "target_role": "middle_author",
+      "author_pos": "3/34",
+      "workbooks": 1,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Changjiang_Weng_R1",
+      "pmcid": "PMC12817904",
+      "pmid": "41395975",
+      "doi": "10.1128/jvi.01252-25",
+      "year": "2026",
+      "journal": "Journal of virology",
+      "last_author": "Zhao X",
+      "target_role": "senior_or_co_last_author",
+      "author_pos": "14/16",
+      "workbooks": 1,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Changjiang_Weng_R1",
+      "pmcid": "PMC12543117",
+      "pmid": "41124215",
+      "doi": "10.1371/journal.ppat.1013558",
+      "year": "2025",
+      "journal": "PLoS pathogens",
+      "last_author": "Li Huang",
+      "target_role": "last_and_corresponding_author",
+      "author_pos": "11/12",
+      "workbooks": 1,
+      "crossref_updated_by": [
+        "correction:10.1371/journal.ppat.1014792"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "Changjiang_Weng_R1",
+      "pmcid": "PMC10914938",
+      "pmid": "38449860",
+      "doi": "10.3389/fimmu.2024.1339510",
+      "year": "2024",
+      "journal": "Frontiers in immunology",
+      "last_author": "Wen-hai Feng",
+      "target_role": "senior_or_co_last_author",
+      "author_pos": "7/8",
+      "workbooks": 22,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13847307",
+      "pmid": "43118254",
+      "doi": "10.1371/journal.ppat.1014842",
+      "year": "2026",
+      "journal": "PLoS pathogens",
+      "last_author": "Yulong Gao",
+      "target_role": "last_author",
+      "author_pos": "17/17",
+      "workbooks": 2,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1014842"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13734580",
+      "pmid": "42950003",
+      "doi": "10.1371/journal.ppat.1014755",
+      "year": "2026",
+      "journal": "PLoS pathogens",
+      "last_author": "Tongqing An",
+      "target_role": "last_author",
+      "author_pos": "8/8",
+      "workbooks": 4,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1014755"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13660984",
+      "pmid": "42837418",
+      "doi": "10.1371/journal.ppat.1014675",
+      "year": "2026",
+      "journal": "PLoS pathogens",
+      "last_author": "Jinliang Wang",
+      "target_role": "last_author",
+      "author_pos": "19/19",
+      "workbooks": 2,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1014675"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13561426",
+      "pmid": "42678995",
+      "doi": "10.1371/journal.ppat.1014569",
+      "year": "2026",
+      "journal": "PLoS pathogens",
+      "last_author": "Li Feng",
+      "target_role": "last_author",
+      "author_pos": "14/14",
+      "workbooks": 3,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1014569"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13340040",
+      "pmid": "42171528",
+      "doi": "10.1128/spectrum.01201-26",
+      "year": "2026",
+      "journal": "Microbiology Spectrum",
+      "last_author": "Gang Li",
+      "target_role": "last_author",
+      "author_pos": "10/10",
+      "workbooks": 6,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13211412",
+      "pmid": "42198776",
+      "doi": "10.3390/v18050575",
+      "year": "2026",
+      "journal": "Viruses",
+      "last_author": "Huihui Kong",
+      "target_role": "last_author",
+      "author_pos": "9/9",
+      "workbooks": 3,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC13096511",
+      "pmid": "41794866",
+      "doi": "10.1038/s41467-026-70430-2",
+      "year": "2026",
+      "journal": "Nature communications",
+      "last_author": "Dongming Zhao",
+      "target_role": "last_author",
+      "author_pos": "13/13",
+      "workbooks": 6,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC12911885",
+      "pmid": "41467836",
+      "doi": "10.1128/jvi.01799-25",
+      "year": "2026",
+      "journal": "Journal of Virology",
+      "last_author": "Shengwang Liu",
+      "target_role": "last_author",
+      "author_pos": "6/6",
+      "workbooks": 1,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC12827466",
+      "pmid": "41419770",
+      "doi": "10.1038/s41467-025-67550-6",
+      "year": "2025",
+      "journal": "Nature communications",
+      "last_author": "Jingfei Wang",
+      "target_role": "last_author",
+      "author_pos": "11/11",
+      "workbooks": 1,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC12618582",
+      "pmid": "41238896",
+      "doi": "10.1038/s42003-025-08950-8",
+      "year": "2025",
+      "journal": "Communications biology",
+      "last_author": "Qiao Pan",
+      "target_role": "last_author",
+      "author_pos": "9/9",
+      "workbooks": 1,
+      "crossref_updated_by": [],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC12578348",
+      "pmid": "41129599",
+      "doi": "10.1371/journal.ppat.1013630",
+      "year": "2025",
+      "journal": "PLoS pathogens",
+      "last_author": "Chengjun Li",
+      "target_role": "last_author",
+      "author_pos": "13/13",
+      "workbooks": 1,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1013630"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC11957393",
+      "pmid": "40067802",
+      "doi": "10.1371/journal.ppat.1012985",
+      "year": "2025",
+      "journal": "PLoS pathogens",
+      "last_author": "Xiaole Qi",
+      "target_role": "last_author",
+      "author_pos": "19/19",
+      "workbooks": 1,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1012985"
+      ],
+      "crossref_status": "ok"
+    },
+    {
+      "hub_id": "HVRI_CAAS_R2",
+      "pmcid": "PMC11156438",
+      "pmid": "38787906",
+      "doi": "10.1371/journal.ppat.1012266",
+      "year": "2024",
+      "journal": "PLoS pathogens",
+      "last_author": "Jiuqing Xin",
+      "target_role": "last_author",
+      "author_pos": "7/7",
+      "workbooks": 1,
+      "crossref_updated_by": [
+        "new_version:10.1371/journal.ppat.1012266"
+      ],
+      "crossref_status": "ok"
+    }
+  ]
+}

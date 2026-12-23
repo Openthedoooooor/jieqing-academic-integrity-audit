@@ -1,0 +1,169 @@
+{
+  "audit_id": "ADV-11",
+  "date": "2026-12-21",
+  "seed": 20261211,
+  "population_total_pure_omics_l1": 206,
+  "population_by_repo": {
+    "MTBLS": 188,
+    "PXD/IPX": 8,
+    "GSE/PRJNA": 10,
+    "GSA/OMIX": 0
+  },
+  "sample_total": 50,
+  "sample_design": "Stratified census of GSE/PRJNA (10/10) and PXD/IPX (8/8) + simple random sample of MTBLS (32/188, SEED=20261211); GSA/OMIX has 0 rows in Pure Omics L1 pool.",
+  "live_retraction_or_erratum_count": 0,
+  "overall_sample_unweighted": {
+    "n": 50,
+    "confirmed_unavailable": {
+      "count": 10,
+      "pct": 20.0,
+      "wilson_95ci": [
+        0.1124,
+        0.3304
+      ]
+    },
+    "controlled_or_embargoed": {
+      "count": 32,
+      "pct": 64.0,
+      "wilson_95ci": [
+        0.5014,
+        0.7586
+      ]
+    },
+    "retract_now_public_or_fp": {
+      "count": 8,
+      "pct": 16.0,
+      "wilson_95ci": [
+        0.0834,
+        0.2851
+      ]
+    }
+  },
+  "by_repo_group": {
+    "MTBLS": {
+      "n": 32,
+      "confirmed_unavailable": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.1072
+        ]
+      },
+      "controlled_or_embargoed": {
+        "count": 32,
+        "pct": 100.0,
+        "wilson_95ci": [
+          0.8928,
+          1.0
+        ]
+      },
+      "retract_now_public_or_fp": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.1072
+        ]
+      }
+    },
+    "PXD/IPX": {
+      "n": 8,
+      "confirmed_unavailable": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.3244
+        ]
+      },
+      "controlled_or_embargoed": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.3244
+        ]
+      },
+      "retract_now_public_or_fp": {
+        "count": 8,
+        "pct": 100.0,
+        "wilson_95ci": [
+          0.6756,
+          1.0
+        ]
+      }
+    },
+    "GSE/PRJNA": {
+      "n": 10,
+      "confirmed_unavailable": {
+        "count": 10,
+        "pct": 100.0,
+        "wilson_95ci": [
+          0.7225,
+          1.0
+        ]
+      },
+      "controlled_or_embargoed": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.2775
+        ]
+      },
+      "retract_now_public_or_fp": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.2775
+        ]
+      }
+    },
+    "GSA/OMIX": {
+      "n": 0,
+      "confirmed_unavailable": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "controlled_or_embargoed": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "retract_now_public_or_fp": {
+        "count": 0,
+        "pct": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "post_stratified_projection_to_206": {
+    "confirmed_unavailable": {
+      "est_papers_of_206": 10.0,
+      "est_pct_of_206": 4.9
+    },
+    "controlled_or_embargoed": {
+      "est_papers_of_206": 188.0,
+      "est_pct_of_206": 91.3
+    },
+    "retract_now_public_or_fp": {
+      "est_papers_of_206": 8.0,
+      "est_pct_of_206": 3.9
+    }
+  },
+  "metabolights_api_note": "https://www.ebi.ac.uk/metabolights/ws/studies/public returned HTTP 400 ('There is no study'); per-study /ws/studies/{ID} and /ws/studies/{ID}/meta-info were used for all 32 MTBLS studies.",
+  "iprox_negative_control": "PXD99999999 returned HTTP 200 with all-null JSON fields ({'accession':null,'title':null,...}), whereas all 8 sampled PXD* IDs returned full real study titles, contacts, and accession metadata.",
+  "policy_recommendation": "STRICTLY SEPARATE Pure Omics Repository Lockouts from L1 Data Fabrication counts. Report them exclusively as an Open-Science Compliance metric, AND patch the proteomics scanner to always query iProX ProXI (validating non-null 'accession'/'title' fields) to eliminate 100% of PRIDE/ProteomeCentral sync-lag false positives."
+}

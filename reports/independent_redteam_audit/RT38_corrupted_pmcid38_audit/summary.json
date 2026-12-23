@@ -1,0 +1,46 @@
+{
+  "audit_id": "RT38_corrupted_pmcid38_audit",
+  "date_utc": "2026-12-21",
+  "total_corrupted_pmcid_rows_audited": 38,
+  "verdict_counts_pmcid38": {
+    "METADATA_PMCID_CORRUPTION_ONLY — EVIDENCE MATCHES DOI": 38,
+    "CRITICAL_WRONG_PAPER_ATTRIBUTION — RETRACT_CLAIM_FP": 0
+  },
+  "false_positive_rate_wrong_paper": 0.0,
+  "evidence_verification_breakdown": {
+    "live_nature_moesm_xlsx_exact_match": 34,
+    "live_nature_zip_plus_fulltext_keyword_match": 4,
+    "origin_json_recovered": 38
+  },
+  "root_cause_breakdown": {
+    "wrong_pmcid_present_in_origin_cluster_report": 37,
+    "wrong_pmcid_introduced_during_merge": 1
+  },
+  "live_true_pmcid_backfill": {
+    "has_true_live_pmcid": 36,
+    "no_pmcid_yet": 2,
+    "no_pmcid_dois": [
+      "10.1038/s41418-026-01927-y",
+      "10.1038/s41556-026-01926-8"
+    ]
+  },
+  "top100_affected_rows": [
+    {
+      "rank": "74",
+      "doi": "10.1038/s41467-022-28611-2",
+      "wrong_pmcid": "PMC8854659",
+      "true_pmcid": "PMC8854395"
+    },
+    {
+      "rank": "24",
+      "doi": "10.1038/s41467-019-10004-7",
+      "wrong_pmcid": "PMC6517386",
+      "true_pmcid": "PMC6517429"
+    }
+  ],
+  "llm_drifted_titles_audited": 10,
+  "verdict_counts_title10": {
+    "METADATA_TITLE_DRIFT_ONLY — EVIDENCE MATCHES DOI": 10,
+    "CRITICAL_WRONG_PAPER_ATTRIBUTION — RETRACT_CLAIM_FP": 0
+  }
+}

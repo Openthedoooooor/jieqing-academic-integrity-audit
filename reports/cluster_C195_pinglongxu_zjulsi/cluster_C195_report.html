@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C195 Audit Report — Pinglong Xu &amp; ZJU LSI</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px auto; max-width: 1180px; color: #1f2937; line-height: 1.5; background: #f8fafc; }
+  h1 { margin-bottom: 4px; color: #0f172a; }
+  .sub { color: #475569; margin-bottom: 20px; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 24px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .card .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+  .card .val { font-size: 26px; font-weight: 700; color: #0f172a; margin-top: 4px; }
+  .card .note { font-size: 12px; color: #475569; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; margin: 12px 0 24px; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge.l2 { background: #fef3c7; color: #92400e; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+  h2 { border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-top: 28px; color: #0f172a; }
+</style>
+</head>
+<body>
+<h1>Cluster C195 Audit Report</h1>
+<div class="sub">ZJU LSI <strong>Pinglong Xu (徐平龙)</strong> Ring-1 Escalation + 20 ZJU LSI Sister PIs Ring-2 Baseline | Server: R1 (Lu-1, <code>max_workers=6</code>) | Zero-Overlap Shield: 50,110 DOIs / 43,416 PMIDs / 28,442 PMCIDs (0 overlap)</div>
+
+<div class="cards">
+  <div class="card"><div class="lbl">Cohort Audited</div><div class="val">114</div><div class="note">26 Arm 1 + 88 Arm 2 papers</div></div>
+  <div class="card"><div class="lbl">Excel / XML</div><div class="val">30 / 79</div><div class="note">130 workbooks + 34 Arm 1 ESM files</div></div>
+  <div class="card"><div class="lbl">NEW Hard L1</div><div class="val">0 / 30</div><div class="note">Arm 1: 0/7 | Arm 2: 0/23 (0.0% FP)</div></div>
+  <div class="card"><div class="lbl">NEW Verified L2</div><div class="val">3</div><div class="note">2 Arm 1 (Xu) + 1 Arm 2 (Qing Zhou)</div></div>
+</div>
+
+<h2>Verified New Findings (L2)</h2>
+<table>
+<thead><tr><th>ID</th><th>Tier</th><th>Arm</th><th>PI (Role)</th><th>Journal</th><th>PMID / DOI</th><th>Verified Forensic Evidence</th></tr></thead>
+<tbody><tr><td><code>C195-L2-01</code></td><td><span class='badge l2'>L2</span></td><td>R1_ZJU_PinglongXu</td><td>Pinglong Xu (last)</td><td><em>Nat Cell Biol</em> 2022</td><td><code>35501370</code><br><small>10.1038/s41556-022-00894-z</small></td><td>(1) Table S3_Oligos (41556_2022_894_MOESM3_ESM.xlsx, formulas=0, lastModifiedBy=Pinglong Xu): siSEC24C-1 (5&#x27;-ACUUAUGUUAUCGAGUCAAUG-3&#x27;, R49) and siSEC24C-2 (5&#x27;-UUGAUGUAAAGCGACUAAUAU-3&#x27;, R50) both match Homo sapiens SEC24A (NM_021982.3) 21/21 (100.0%, 0 mm, 0 gap) with ZERO hit to SEC24C (siSEC24C-1 also 21/21 Mus musculus Sec24a NM_175255.3). (2) SourceData_Extended Fig4 (41556_2022_894_MOESM19_ESM.xlsx, formulas=0, lastModifiedBy=Pinglong Xu): S4D (B4:E10) and S4E (J4:M10) are identical across ALL 21/21 numeric cells (7 conditions x 3 replicates) to 6 decimals (Ctrl 1.009073/1.008529/0.982398; DmSTING 1.88058/1.82712/1.911765; NvSTING 1.715453/1.754806/1.699461; etc.). Paywalled body/legend prevents confirming whether Table S3 has a gene-suffix typo (C vs A) or whether S4D/S4E intentionally share one experiment; classified conservatively as L2 pending raw-data/editorial clarification.</td></tr>
+<tr><td><code>C195-L2-02</code></td><td><span class='badge l2'>L2</span></td><td>R1_ZJU_PinglongXu</td><td>Pinglong Xu (mid_9_of_11)</td><td><em>Nat Commun</em> 2020</td><td><code>33188184</code><br><small>10.1038/s41467-020-19627-7</small></td><td>Body text uses BGC-823 as &#x27;human gastric carcinoma cell lines BGC-823 (Supplementary Fig. S8a-c) and HGC-27&#x27; without disclosing that BGC-823 is an ICLAC v14 Table-1 misidentified cell line (HeLa-contaminated; no authentic stock).</td></tr>
+<tr><td><code>C195-L2-03</code></td><td><span class='badge l2'>L2</span></td><td>R2_ZJU_LSI_Sisters</td><td>Qing Zhou (last)</td><td><em>Nat Commun</em> 2026</td><td><code>41813671</code><br><small>10.1038/s41467-026-70317-2</small></td><td>41467_2026_70317_MOESM4_ESM.xlsx, sheet &#x27;Supplementary Figure.6&#x27;: Row 37 (TS, Time=6 h) and Row 39 (TSZ, Time=6 h) are identical across ALL 27/27 numeric columns to 5-7 decimals (93.39399, 91.97165, 88.68200, 88.98695, 87.45394, 88.99962, 81.88114, 74.80069, 76.11555, 82.68105, ...), whereas Time=3 h rows (R36 TS vs R38 TSZ) differ. Note: Fig. 1h t=0 h row equality (R181 vs R188) is benign shared baseline. Classified conservatively as L2 (likely copy-paste duplication requiring correction/raw-data check).</td></tr></tbody>
+</table>
+
+<h2>Per-Hub Denominators</h2>
+<table>
+<thead><tr><th>Arm</th><th>Hub / PI</th><th class="num">Papers</th><th class="num">XMLs</th><th class="num">Excel (WBs)</th><th class="num">L1</th><th class="num">L2</th></tr></thead>
+<tbody><tr><td>R1_ZJU_PinglongXu</td><td>Pinglong Xu (徐平龙)</td><td class='num'>26</td><td class='num'>19</td><td class='num'>7 (32)</td><td class='num'>0</td><td class='num'>2</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Aiming Ren</td><td class='num'>7</td><td class='num'>6</td><td class='num'>1 (9)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Bin Zhao</td><td class='num'>2</td><td class='num'>1</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Bing Yang</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2 (4)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Chao Jiang</td><td class='num'>11</td><td class='num'>8</td><td class='num'>3 (4)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Chao Tong</td><td class='num'>12</td><td class='num'>4</td><td class='num'>1 (4)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Dong Fang</td><td class='num'>9</td><td class='num'>8</td><td class='num'>4 (13)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Fangwei Wang</td><td class='num'>5</td><td class='num'>2</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Haiwei Song</td><td class='num'>1</td><td class='num'>1</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Heng Ru</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Heng-Yu Fan</td><td class='num'>5</td><td class='num'>5</td><td class='num'>3 (17)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Huasong Lu</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Jianping Jin</td><td class='num'>2</td><td class='num'>2</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Jun Huang</td><td class='num'>4</td><td class='num'>3</td><td class='num'>1 (16)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Lei Li</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Li Shen</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Qing Zhou</td><td class='num'>13</td><td class='num'>9</td><td class='num'>2 (2)</td><td class='num'>0</td><td class='num'>1</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Shixian Lin</td><td class='num'>3</td><td class='num'>1</td><td class='num'>3 (21)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Xiangwei He</td><td class='num'>2</td><td class='num'>1</td><td class='num'>0 (0)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Xing Guo</td><td class='num'>5</td><td class='num'>4</td><td class='num'>2 (7)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters</td><td>Yongqun Zhu</td><td class='num'>5</td><td class='num'>3</td><td class='num'>1 (1)</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>R2_ZJU_LSI_Sisters_TOTAL</td><td>ALL 20 ZJU LSI Sister PIs (15 with primary-last)</td><td class='num'>88</td><td class='num'>60</td><td class='num'>23 (98)</td><td class='num'>0</td><td class='num'>1</td></tr></tbody>
+</table>
+
+<h2>Notable False-Positive Rejections (0.0% FP Gate)</h2>
+<table>
+<thead><tr><th>PMID</th><th>Arm / PI</th><th>Rejection Reason (Raw OOXML / XML Verified)</th></tr></thead>
+<tbody><tr><td><code>40229581</code></td><td>R1_ZJU_PinglongXu</td><td>81-point moving-average quantization (77.87654321*81=6308.000) + 3-sig-fig lipidomics export + explicit shared WT reference trace</td></tr>
+<tr><td><code>40579572</code></td><td>R2_ZJU_LSI_Sisters (Jun Huang)</td><td>Random 3-dec tail collisions in n=332 (1/332 vs exp 0.33) and n=370 (2/370 vs exp 0.37) fluorescence intensity columns</td></tr>
+<tr><td><code>36333315</code></td><td>R2_ZJU_LSI_Sisters (Heng-Yu Fan)</td><td>Exact N/49 integer division quantization (12.897959=632/49, 15.89796=779/49) producing 1/49 natural fractional-tail matches</td></tr>
+<tr><td><code>36593310</code></td><td>R2_ZJU_LSI_Sisters (Shixian Lin)</td><td>LC-MS/MS MaxQuant PEP/Score &amp; Metascape GO enrichment derivative columns</td></tr>
+<tr><td><code>41826677</code></td><td>R2_ZJU_LSI_Sisters (Shixian Lin)</td><td>Calibrated retention time &amp; mass-spec m/z intensity columns across panels</td></tr>
+<tr><td><code>42481497</code></td><td>R2_ZJU_LSI_Sisters (Aiming Ren)</td><td>Shared ITC/fluorescence Fitted_X axes &amp; molar-ratio grids</td></tr>
+<tr><td><code>39303711</code></td><td>R1_ZJU_PinglongXu</td><td>ICLAC regex matched &#x27;McCoy’s 5A Medium&#x27; (culture medium, not McCoy cell line)</td></tr>
+<tr><td><code>41813671</code></td><td>R2_ZJU_LSI_Sisters (Qing Zhou)</td><td>ICLAC regex matched &#x27;McCoy’s 5 A medium&#x27; (culture medium); note TS 6h = TSZ 6h Excel row clone IS retained as C195-L2-03</td></tr>
+<tr><td><code>34904664</code></td><td>R2_ZJU_LSI_Sisters (Heng-Yu Fan)</td><td>Prose word &#x27;placeholder&#x27; used biologically (&#x27;acting as a placeholder of mRNA polyA tails&#x27;)</td></tr>
+<tr><td><code>33188184</code></td><td>R1_ZJU_PinglongXu</td><td>BLAST O20 (&#x27;FAM&#x27; probe) and O21 (Cas9 genomic DNA identification primer) rejected as BLAST FPs; paper retained as C195-L2-02 for BGC-823</td></tr></tbody>
+</table>
+</body>
+</html>

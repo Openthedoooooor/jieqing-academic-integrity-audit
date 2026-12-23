@@ -1,0 +1,76 @@
+{
+  "cluster": "C234",
+  "title": "2025-2026 Nature Communications / Communications Biology Chinese ESM-BLAST Primer Wave-10",
+  "server": "R1 (Lu-1, 48 CPUs, 250G RAM)",
+  "blast_db": "~/audit_M10_blast_w7/db/hm_refseq_rna",
+  "gene_info": [
+    "Homo_sapiens.gene_info.gz (194,059 officials, 270,071 aliases)",
+    "Mus_musculus.gene_info.gz (111,971 officials, 187,862 aliases)"
+  ],
+  "exclusion_shield": {
+    "sources": ["M10", "M19", "M20", "M25", "C209", "C210", "C215", "C221", "BH-1..12"],
+    "excluded_dois": 60458,
+    "excluded_pmids": 53585,
+    "excluded_pmcids": 31003,
+    "overlap_dois": 0,
+    "overlap_pmids": 0,
+    "overlap_pmcids": 0
+  },
+  "denominators": {
+    "papers_audited": 120,
+    "nat_commun_audited": 80,
+    "commun_biol_audited": 40,
+    "papers_with_moesm_links": 119,
+    "moesm_links_total": 589,
+    "moesm_xlsx_docx_downloaded": "259/259",
+    "moesm_pdf_downloaded": "138/139",
+    "papers_with_primers": 66,
+    "primer_coverage_pct": 55.0,
+    "total_oligo_units": 1310,
+    "total_oligos_verified": 1729,
+    "testable_units_blasted": 1257,
+    "skipped_special_genomic_units": 53,
+    "unique_oligos_blasted": 1612,
+    "oligo_instances_blasted": 1668,
+    "oligos_with_refseq_hits": 1376,
+    "L1_papers": 0,
+    "L2_papers": 0
+  },
+  "units_by_channel": {
+    "ESM_pdf_layout": 545,
+    "ESM_xlsx": 540,
+    "PMC_XML": 167,
+    "ESM_docx": 56,
+    "PMC_XML_TEXT": 2
+  },
+  "units_by_assay": {
+    "qPCR": 1215,
+    "siRNA": 42,
+    "sgRNA": 34,
+    "cloning": 7,
+    "mutagenesis": 7,
+    "bisulfite": 2,
+    "genomic_other": 2,
+    "ChIP": 1
+  },
+  "independent_checks": {
+    "verbatim_F_eq_R_pairs": 0,
+    "wrong_species_both_FR": 0,
+    "chimeric_cross_gene_pairs": 0
+  },
+  "automated_candidates_refuted_fp": 11,
+  "refuted_fp_breakdown": [
+    {"source": "04_blast_and_verify.py", "count": 5, "reason": "Trailing-digit regex strip bug (FKBP5->FKBP, RAB28->RAB2, CD200->CD20); exact mm=0/0 match to claimed gene"},
+    {"source": "04_blast_and_verify.py", "count": 2, "reason": "Official HGNC alias C1orf43 -> LTAP1 (GeneID=25912, NM_001098616, mm=0/0)"},
+    {"source": "04_blast_and_verify.py", "count": 1, "reason": "Official MGI renamed symbol March2 -> Marchf2 (GeneID=224703, NM_145486, mm=0/0)"},
+    {"source": "independent_blind_sweep", "count": 1, "reason": "PMC13444121 Greek beta symbol ('Il1 β' -> IL1B exact match)"},
+    {"source": "independent_blind_sweep", "count": 1, "reason": "PMC12824270 non-human/non-mouse model organism (Gekko japonicus fgf20 siRNA matching conserved FGF9/FGF20 motif)"},
+    {"source": "independent_blind_sweep", "count": 1, "reason": "PMC13066215 ACTB regex miss on '(ACTB), mRNA'; exact 22/22 mm=0/0 match to human ACTB (NM_001101)"}
+  ],
+  "pubmed_status": {
+    "checked_pmids": 120,
+    "retracted_count": 0,
+    "erratum_count": 3,
+    "erratum_pmids": ["42020402", "41813687", "41587979"]
+  }
+}

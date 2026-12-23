@@ -1,0 +1,701 @@
+{
+  "wave": "M9_provincial_hosp_closedform",
+  "overlap_assertions": {
+    "m1_overlap": 0,
+    "m6_overlap": 0,
+    "master_csv_overlap": 0,
+    "internal_dup": 0
+  },
+  "erratum_retraction_gate": {
+    "raw_flagged_papers": 144,
+    "retracted_segregated": 1,
+    "retracted_pmcids": [
+      "PMC8970852"
+    ],
+    "erratum_linked_segregated": 1,
+    "erratum_pmcids": [
+      "PMC13151372"
+    ]
+  },
+  "cohort_totals_all_8_rules": {
+    "n_scanned": 1200,
+    "L1": 21,
+    "L2": 43,
+    "total_verified": 64,
+    "scanned_clean": 1136,
+    "clean_pct": 94.67,
+    "hit_pct": 5.33,
+    "L1_pct": 1.75,
+    "L2_pct": 3.58
+  },
+  "cohort_totals_exact_7_m1_rules": {
+    "n_scanned": 1200,
+    "L1": 19,
+    "L2": 36,
+    "total_verified": 55,
+    "scanned_clean": 1145,
+    "clean_pct": 95.42,
+    "hit_pct": 4.58,
+    "L1_pct": 1.58,
+    "L2_pct": 3.0
+  },
+  "m1_benchmarks": {
+    "china_top12": {
+      "n_scanned": 900,
+      "L1": 12,
+      "L2": 25,
+      "total_verified": 37,
+      "L1_pct": 1.33,
+      "L2_pct": 2.78,
+      "hit_pct": 4.11
+    },
+    "useu_top12": {
+      "n_scanned": 456,
+      "L1": 0,
+      "L2": 11,
+      "total_verified": 11,
+      "L1_pct": 0.0,
+      "L2_pct": 2.41,
+      "hit_pct": 2.41
+    }
+  },
+  "fisher_exact_tests_all_8_rules": {
+    "m9_vs_useu_L1": {
+      "a": "21/1200 (1.75%)",
+      "b": "0/456 (0.00%)",
+      "odds_ratio": "inf",
+      "fisher_p_two_sided": 0.0020483
+    },
+    "m9_vs_useu_L2": {
+      "a": "43/1200 (3.58%)",
+      "b": "11/456 (2.41%)",
+      "odds_ratio": 1.503,
+      "fisher_p_two_sided": 0.278982
+    },
+    "m9_vs_useu_total": {
+      "a": "64/1200 (5.33%)",
+      "b": "11/456 (2.41%)",
+      "odds_ratio": 2.279,
+      "fisher_p_two_sided": 0.011333
+    },
+    "m9_vs_cn_top12_L1": {
+      "a": "21/1200 (1.75%)",
+      "b": "12/900 (1.33%)",
+      "odds_ratio": 1.318,
+      "fisher_p_two_sided": 0.4834411
+    },
+    "m9_vs_cn_top12_L2": {
+      "a": "43/1200 (3.58%)",
+      "b": "25/900 (2.78%)",
+      "odds_ratio": 1.301,
+      "fisher_p_two_sided": 0.3214114
+    },
+    "m9_vs_cn_top12_total": {
+      "a": "64/1200 (5.33%)",
+      "b": "37/900 (4.11%)",
+      "odds_ratio": 1.314,
+      "fisher_p_two_sided": 0.2166446
+    }
+  },
+  "fisher_exact_tests_exact_7_m1_rules": {
+    "m9_vs_useu_L1": {
+      "a": "19/1200 (1.58%)",
+      "b": "0/456 (0.00%)",
+      "odds_ratio": "inf",
+      "fisher_p_two_sided": 0.003284
+    },
+    "m9_vs_useu_L2": {
+      "a": "36/1200 (3.00%)",
+      "b": "11/456 (2.41%)",
+      "odds_ratio": 1.251,
+      "fisher_p_two_sided": 0.6203762
+    },
+    "m9_vs_useu_total": {
+      "a": "55/1200 (4.58%)",
+      "b": "11/456 (2.41%)",
+      "odds_ratio": 1.943,
+      "fisher_p_two_sided": 0.0484081
+    },
+    "m9_vs_cn_top12_L1": {
+      "a": "19/1200 (1.58%)",
+      "b": "12/900 (1.33%)",
+      "odds_ratio": 1.191,
+      "fisher_p_two_sided": 0.7166403
+    },
+    "m9_vs_cn_top12_L2": {
+      "a": "36/1200 (3.00%)",
+      "b": "25/900 (2.78%)",
+      "odds_ratio": 1.082,
+      "fisher_p_two_sided": 0.7943446
+    },
+    "m9_vs_cn_top12_total": {
+      "a": "55/1200 (4.58%)",
+      "b": "37/900 (4.11%)",
+      "odds_ratio": 1.12,
+      "fisher_p_two_sided": 0.6668682
+    }
+  },
+  "primary_rule_counts": {
+    "accuracy_outside_sens_spec": {
+      "total": 9,
+      "L1": 2
+    },
+    "effect_outside_ci": {
+      "total": 31,
+      "L1": 4
+    },
+    "fraction_pct_mismatch": {
+      "total": 5,
+      "L1": 4
+    },
+    "regression_exp_beta": {
+      "total": 8,
+      "L1": 5
+    },
+    "statcheck_p": {
+      "total": 2,
+      "L1": 2
+    },
+    "youden_mismatch": {
+      "total": 9,
+      "L1": 4
+    }
+  },
+  "province_breakdown": [
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Guangdong",
+      "n_scanned": 150,
+      "L1": 1,
+      "L2": 3,
+      "total_verified": 4,
+      "scanned_clean": 146,
+      "clean_pct": 97.33,
+      "hit_pct": 2.67,
+      "L1_pct": 0.67
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Hebei",
+      "n_scanned": 150,
+      "L1": 3,
+      "L2": 6,
+      "total_verified": 9,
+      "scanned_clean": 141,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 2.0
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Henan",
+      "n_scanned": 150,
+      "L1": 4,
+      "L2": 5,
+      "total_verified": 9,
+      "scanned_clean": 141,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 2.67
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Hunan",
+      "n_scanned": 150,
+      "L1": 2,
+      "L2": 7,
+      "total_verified": 9,
+      "scanned_clean": 141,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 1.33
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Jiangsu",
+      "n_scanned": 150,
+      "L1": 2,
+      "L2": 4,
+      "total_verified": 6,
+      "scanned_clean": 144,
+      "clean_pct": 96.0,
+      "hit_pct": 4.0,
+      "L1_pct": 1.33
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Shandong",
+      "n_scanned": 150,
+      "L1": 3,
+      "L2": 6,
+      "total_verified": 9,
+      "scanned_clean": 141,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 2.0
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Sichuan",
+      "n_scanned": 150,
+      "L1": 4,
+      "L2": 5,
+      "total_verified": 9,
+      "scanned_clean": 141,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 2.67
+    },
+    {
+      "level": "province",
+      "arm": "China_Provincial_Municipal",
+      "group": "Zhejiang",
+      "n_scanned": 150,
+      "L1": 2,
+      "L2": 7,
+      "total_verified": 9,
+      "scanned_clean": 141,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 1.33
+    }
+  ],
+  "year_breakdown": [
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2020",
+      "n_scanned": 145,
+      "L1": 2,
+      "L2": 4,
+      "total_verified": 6,
+      "scanned_clean": 139,
+      "clean_pct": 95.86,
+      "hit_pct": 4.14,
+      "L1_pct": 1.38
+    },
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2021",
+      "n_scanned": 164,
+      "L1": 3,
+      "L2": 4,
+      "total_verified": 7,
+      "scanned_clean": 157,
+      "clean_pct": 95.73,
+      "hit_pct": 4.27,
+      "L1_pct": 1.83
+    },
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2022",
+      "n_scanned": 174,
+      "L1": 1,
+      "L2": 8,
+      "total_verified": 9,
+      "scanned_clean": 165,
+      "clean_pct": 94.83,
+      "hit_pct": 5.17,
+      "L1_pct": 0.57
+    },
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2023",
+      "n_scanned": 171,
+      "L1": 5,
+      "L2": 2,
+      "total_verified": 7,
+      "scanned_clean": 164,
+      "clean_pct": 95.91,
+      "hit_pct": 4.09,
+      "L1_pct": 2.92
+    },
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2024",
+      "n_scanned": 163,
+      "L1": 6,
+      "L2": 6,
+      "total_verified": 12,
+      "scanned_clean": 151,
+      "clean_pct": 92.64,
+      "hit_pct": 7.36,
+      "L1_pct": 3.68
+    },
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2025",
+      "n_scanned": 183,
+      "L1": 2,
+      "L2": 9,
+      "total_verified": 11,
+      "scanned_clean": 172,
+      "clean_pct": 93.99,
+      "hit_pct": 6.01,
+      "L1_pct": 1.09
+    },
+    {
+      "level": "year",
+      "arm": "China_Provincial_Municipal",
+      "group": "2026",
+      "n_scanned": 200,
+      "L1": 2,
+      "L2": 10,
+      "total_verified": 12,
+      "scanned_clean": 188,
+      "clean_pct": 94.0,
+      "hit_pct": 6.0,
+      "L1_pct": 1.0
+    }
+  ],
+  "top_verified_L1": [
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "37408729",
+      "pmcid": "PMC10319347",
+      "doi": "10.2147/dmso.s406695",
+      "year": "2023",
+      "journal": "Diabetes, Metabolic Syndrome and Obesity",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Cangzhou Central Hospital [Hebei]",
+      "province": "Hebei",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "accuracy_outside_sens_spec",
+      "all_rules": "accuracy_outside_sens_spec",
+      "summary_en": "Table 3 ML validation comparison reports 2 models with Accuracy strictly below both Sens and Spec (AdaBoost: Sens=0.765, Spec=0.686, Acc=0.667; SVM: Sens=0.655, Spec=0.655, Acc=0.621)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "38059492",
+      "pmcid": "PMC11001318",
+      "doi": "10.1080/0886022x.2023.2290179",
+      "year": "2023",
+      "journal": "Renal Failure",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Chengde Shuangluan District People’s Hospital [Hebei]",
+      "province": "Hebei",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "accuracy_outside_sens_spec",
+      "all_rules": "accuracy_outside_sens_spec",
+      "summary_en": "Table 2 CXR diagnostic table contains 2 rows where Accuracy lies far outside [Sensitivity, Specificity] (Position 2: Sens=83.72%, Spec=83.72%, Acc=71.25%, gap=12.47 pp; Position 3: Sens=38.18%, Spec=72.38%, Acc=88.18%, gap=15.80 pp)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "41696084",
+      "pmcid": "PMC12905076",
+      "doi": "10.1177/20552076261418844",
+      "year": "2026",
+      "journal": "Digital Health",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Hunan Provincial People's Hospital [Hunan]",
+      "province": "Hunan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "effect_outside_ci",
+      "all_rules": "effect_outside_ci",
+      "summary_en": "Table 2 single-factor logistic regression has 2 OR estimates wildly outside their own 95% CIs (NLR q1: OR=1.15 [0.06-0.21], gap=0.94, p<0.001; ESR q2: OR=1.03 [0.02-0.04], gap=0.99, p<0.001)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "33061602",
+      "pmcid": "PMC7524199",
+      "doi": "10.2147/cmar.s267731",
+      "year": "2020",
+      "journal": "Cancer Management and Research",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "People’s Hospital of Deyang City [Sichuan]",
+      "province": "Sichuan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "effect_outside_ci",
+      "all_rules": "effect_outside_ci",
+      "summary_en": "Table 4 Univariate Cox regression has 4 separate HR estimates strictly outside their own 95% CIs (TNM stage: 3.343 [2.009-2.163]; Invasion depth: 0.001 [2.321-4.125]; Distant metastasis: 3.877 [1.491-3.462]; miR-210: 2.879 [1.340-2.714])."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "34059762",
+      "pmcid": "PMC8166888",
+      "doi": "10.1038/s41598-021-90811-5",
+      "year": "2021",
+      "journal": "Scientific Reports",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Suining Central Hospital [Sichuan]",
+      "province": "Sichuan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "effect_outside_ci",
+      "all_rules": "effect_outside_ci",
+      "summary_en": "Table 2 d-Dimer row reports OR strictly outside its own 95% CI in BOTH Univariate (1.941 [1.23-1.892], p<0.000) and Multivariate (1.276 [1.034-1.133], p=0.005) models."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "36510493",
+      "pmcid": "PMC9739063",
+      "doi": "10.2147/jir.s383903",
+      "year": "2022",
+      "journal": "Journal of Inflammation Research",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Liaocheng People’s Hospital [Shandong]",
+      "province": "Shandong",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "effect_outside_ci",
+      "all_rules": "effect_outside_ci",
+      "summary_en": "Table 5 logistic regression uric acid row reports OR=0.338 (95% CI 0.999-1.003) strictly outside its CI alongside an impossible p-value of 1.001 (>1.0, structural table-shift corruption)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "38774623",
+      "pmcid": "PMC11106916",
+      "doi": "10.2147/jmdh.s462297",
+      "year": "2024",
+      "journal": "Journal of Multidisciplinary Healthcare",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "The Sixth People’s Hospital of Hengshui [Hebei]",
+      "province": "Hebei",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "fraction_pct_mismatch",
+      "all_rules": "fraction_pct_mismatch",
+      "summary_en": "Table 2 (Total n=75, ICU-AW n=35, Non-ICU-AW n=40) has 12 count-percentage contradictions (e.g., Male: 22+30=52 != 49, 30 [67.5%] vs exact 75.0%; Sepsis: 27 [84.3%] vs 77.1%, 7 [16.2%] vs 17.5%; Operation history: 20 [62.5%] vs 57.1%)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "38866951",
+      "pmcid": "PMC11169322",
+      "doi": "10.1186/s13244-024-01687-8",
+      "year": "2024",
+      "journal": "Insights into Imaging",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Zhengzhou University People’s Hospital [Henan]",
+      "province": "Henan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "fraction_pct_mismatch",
+      "all_rules": "fraction_pct_mismatch",
+      "summary_en": "Table 1 contains 17 explicit k/N (p%) contradictions in clinical baseline distributions (e.g., Female: 14/29 [42.3%] vs exact 48.28%; age >=30: 14/29 [42.3%] vs 48.28%; tumor size 5-10 cm: 9/29 [38.1%] vs 31.03%; >=10 cm: 8/29 [19.0%] vs 27.59%)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "39171326",
+      "pmcid": "PMC11335481",
+      "doi": "10.3389/fcvm.2024.1425621",
+      "year": "2024",
+      "journal": "Frontiers in Cardiovascular Medicine",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "North Jiangsu people's Hospital [Jiangsu]",
+      "province": "Jiangsu",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "fraction_pct_mismatch",
+      "all_rules": "fraction_pct_mismatch",
+      "summary_en": "Table 1 POD (n=32) abruptly switches percentage denominator mid-table across 4 comorbidity rows (Hypertension: 24 [24.7%] vs exact 75.0%, 50.3 pp off; Hyperlipidemia: 9 [6.9%] vs 28.1%; Diabetes: 11 [8.5%] vs 34.4%; Cerebrovascular disease: 19 [14.6%] vs 59.4%)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "34476006",
+      "pmcid": "PMC8408113",
+      "doi": "10.7150/jca.62090",
+      "year": "2021",
+      "journal": "Journal of Cancer",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "The Affiliated Nanchong Central Hospital of North Sichuan Medical College [Sichuan]",
+      "province": "Sichuan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "fraction_pct_mismatch",
+      "all_rules": "fraction_pct_mismatch",
+      "summary_en": "Table 2 has 12 count-percentage contradictions across both groups (Early BMI>=24: 46/85 [65.1%] vs exact 54.1%, sum=111.0%; Advanced G1: 123/140 [54.7%] vs exact 87.9%; G2/G3: 17/140 [45.3%] vs exact 12.1%)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "37139241",
+      "pmcid": "PMC10149777",
+      "doi": "10.2147/bctt.s402109",
+      "year": "2023",
+      "journal": "Breast Cancer : Targets and Therapy",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "The First People’s Hospital of Lianyungang [Jiangsu]",
+      "province": "Jiangsu",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "regression_exp_beta",
+      "all_rules": "regression_exp_beta",
+      "summary_en": "Table 2 Cox regression contains 2 exp(beta)!=OR contradictions consistent with factor-of-10 decimal shifts in beta (Age: beta=-0.13, OR=0.987 vs exp=0.878; MRM: beta=-0.26, OR=0.974 vs exp=0.771)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "38157103",
+      "pmcid": "PMC11081976",
+      "doi": "10.1007/s10072-023-07276-9",
+      "year": "2023",
+      "journal": "Neurological Sciences",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Zhejiang People’s Hospital [Zhejiang]",
+      "province": "Zhejiang",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "regression_exp_beta",
+      "all_rules": "regression_exp_beta;effect_outside_ci",
+      "summary_en": "Table 4 multivariate logistic regression is mathematically broken across ALL 5 rows: 4 exp(beta)!=OR contradictions AND 4 ORs strictly outside their own 95% CIs (Stent diameter: beta=0.061, OR=2.067 [0.032-1.102]; Stent length: beta=0.067, OR=1.899 [1.116-2.237], p=0.000; LDL: OR=0.768 [1.228-3.337]; TG: beta=0.051, OR=0.882 [0.147-0.450]; ET-1: beta=0.007, OR=1.502 [0.042-0.212])."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "40051668",
+      "pmcid": "PMC11882235",
+      "doi": "10.14740/cr2006",
+      "year": "2025",
+      "journal": "Cardiology Research",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Neijiang Dongxing District People’s Hospital [Sichuan]",
+      "province": "Sichuan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "regression_exp_beta",
+      "all_rules": "regression_exp_beta;effect_outside_ci",
+      "summary_en": "Table 3 multivariate logistic regression FPG row simultaneously violates exp(beta)=OR (beta=0.89, exp=2.435 vs reported OR=1.12) AND places OR strictly outside its own 95% CI (1.12 [1.61-3.67], p=0.015*)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "42181768",
+      "pmcid": "PMC13193851",
+      "doi": "10.3389/fmolb.2026.1811738",
+      "year": "2026",
+      "journal": "Frontiers in Molecular Biosciences",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Henan Provincial People’s Hospital [Henan]",
+      "province": "Henan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "regression_exp_beta",
+      "all_rules": "regression_exp_beta;youden_mismatch",
+      "summary_en": "TABLE 5 reports 2 sign-flipped exp(B)!=HR contradictions (APACHE II: B=0.061, HR=0.941 vs exp=1.063; GDF-15: B=1.021, HR=0.360 vs exp=2.776, 7.7x opposite direction!) plus TABLE 3 GDF-15 Youden mismatch (Sens=80.75%, Spec=81.82%, reported 0.569 vs exact 0.626)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "33902502",
+      "pmcid": "PMC8077841",
+      "doi": "10.1186/s12885-021-08178-9",
+      "year": "2021",
+      "journal": "BMC Cancer",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Henan Provincial People’s Hospital [Henan]",
+      "province": "Henan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "regression_exp_beta",
+      "all_rules": "regression_exp_beta",
+      "summary_en": "Table 2 reports 3 exp(beta)!=OR contradictions across Models 1 and 2 (No. of positive SLN M1: beta=1.342, OR=2.740 vs exp=3.827; M2: beta=1.376, OR=2.786 vs exp=3.959; CEA M2: beta=0.898, OR=2.128 vs exp=2.455)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "39619420",
+      "pmcid": "PMC11605276",
+      "doi": "10.3892/ol.2024.14814",
+      "year": "2025",
+      "journal": "Oncology Letters",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Xinxiang Central Hospital [Henan]",
+      "province": "Henan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "statcheck_p",
+      "all_rules": "statcheck_p",
+      "summary_en": "Main text reports Kep AUC comparison Z=1.340, P<0.05 (exact two-tailed p=0.180, one-tailed p=0.090 — decision-flipping statcheck error)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "32626736",
+      "pmcid": "PMC7315287",
+      "doi": "10.1155/2020/2576563",
+      "year": "2020",
+      "journal": "BioMed Research International",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Changzhou Second People's Hospital [Shandong]",
+      "province": "Shandong",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "statcheck_p",
+      "all_rules": "statcheck_p",
+      "summary_en": "Main text contains 2 severe statcheck contradictions: Z=0.841, P=0.037 (exact two-tailed p=0.400, decision flip!) and Z=5.133, P=0.029 (exact two-tailed p=2.85e-7, 5 orders of magnitude off)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "36967760",
+      "pmcid": "PMC10034315",
+      "doi": "10.3389/fendo.2023.1105062",
+      "year": "2023",
+      "journal": "Frontiers in Endocrinology",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Yantian District People's Hospital [Guangdong]",
+      "province": "Guangdong",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "youden_mismatch",
+      "all_rules": "youden_mismatch",
+      "summary_en": "Table 4 reports severely inconsistent Youden Index on both XGBoost ML rows (Training N=735: Sens=0.408, Spec=0.992, reported Youden=0.783 vs exact 0.400, d=0.383; Testing N=190: Sens=0.250, Spec=0.974, reported 0.697 vs exact 0.224, d=0.473)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "39309070",
+      "pmcid": "PMC11416771",
+      "doi": "10.2147/idr.s479580",
+      "year": "2024",
+      "journal": "Infection and Drug Resistance",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Qingzhou People’s Hospital [Shandong]",
+      "province": "Shandong",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "youden_mismatch",
+      "all_rules": "youden_mismatch",
+      "summary_en": "Table 4 miscomputes Youden Index as Sens - Spec (instead of Sens + Spec - 1) across ALL 8 biomarker rows (e.g., Lactate: Sens=64.70%, Spec=0.00%, reported Youden=0.647 vs exact -0.353; Procalcitonin: Sens=100.00%, Spec=5.90%, reported 0.941 vs exact 0.059)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "39331897",
+      "pmcid": "PMC11441861",
+      "doi": "10.1097/md.0000000000039736",
+      "year": "2024",
+      "journal": "Medicine",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "The Second Haining People’s Hospital [Zhejiang]",
+      "province": "Zhejiang",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "youden_mismatch",
+      "all_rules": "youden_mismatch",
+      "summary_en": "Table 4 contains 4 severe Youden Index violations across both sexes (e.g., Males MCHC: Sens=1.00, Spec=0.86, reported Youden=0.09 vs exact 0.86; Males RDW-CV: Sens=0.57, Spec=1.00, reported 0.06 vs exact 0.57; Females RET#: 0.42+0.58-1=0.00 vs reported 0.49)."
+    },
+    {
+      "tier": "L1",
+      "modality": "Closed-Form Clinical Table/Stat",
+      "pmid": "39516393",
+      "pmcid": "PMC11549067",
+      "doi": "10.1007/s12672-024-01463-6",
+      "year": "2024",
+      "journal": "Discover Oncology",
+      "pi_name": "N/A (cohort-level table audit)",
+      "institution": "Hunan Provincial People’s Hospital [Hunan]",
+      "province": "Hunan",
+      "author_role": "institutional_affiliation_matched",
+      "primary_rule": "youden_mismatch",
+      "all_rules": "youden_mismatch",
+      "summary_en": "Table 2 reports 3 Youden Index contradictions in the Healthy-Benign panel (MAR-AA: Sens=0.697, Spec=0.580, reported 0.301 vs exact 0.277; AAR-AA: 0.287 vs 0.232; MAR-ADP: 0.206 vs 0.139)."
+    }
+  ]
+}

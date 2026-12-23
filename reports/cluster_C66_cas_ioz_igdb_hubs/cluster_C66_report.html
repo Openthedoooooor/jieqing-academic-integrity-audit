@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>集群 C66 法证审计报告 — 中科院动物所 &amp; 遗传发育所</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1200px;margin:26px auto;padding:0 20px;color:#0f172a;background:#f8fafc;line-height:1.55}
+h1{font-size:23px;border-bottom:3px solid #1d4ed8;padding-bottom:10px}
+h2{font-size:18px;color:#1e3a8a;margin-top:28px;border-left:4px solid #2563eb;padding-left:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.kpi .v{font-size:22px;font-weight:700;color:#0f172a}
+.kpi .l{font-size:12px;color:#64748b}
+.kpi.alert .v{color:#dc2626}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #cbd5e1;font-size:13px;margin:12px 0}
+th,td{border:1px solid #e2e8f0;padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#15803d} .bad{color:#dc2626}
+.card{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #dc2626;border-radius:8px;padding:14px 16px;margin:14px 0}
+.card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.tag-l1{background:#dc2626;color:#fff;font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px}
+.tag-j{background:#1e3a8a;color:#fff;font-weight:600;font-size:12px;padding:2px 8px;border-radius:4px}
+.meta,.meta-line{font-size:13px;color:#334155;margin:4px 0}
+.title{margin:6px 0;font-size:14px}
+.ev{margin:8px 0 0;font-size:13px;background:#fef2f2;padding:10px 12px;border-radius:6px;color:#1e293b}
+code{background:#f1f5f9;padding:1px 4px;border-radius:3px;font-size:12px}
+footer{margin-top:28px;font-size:12px;color:#64748b;border-top:1px solid #cbd5e1;padding-top:10px}
+</style></head><body>
+<h1>集群 C66 深度法证审计报告：中科院动物所（康乐院士 + 器官再生与智造国重室）与中科院遗传发育所（李家洋/余泓 + 纯北京 IGDB 独立 Ring-3 基线）</h1>
+<div class="kpis">
+  <div class="kpi"><div class="v">101 篇 / 467 文件</div><div class="l">非重叠开放 Excel 审计 (18.13M 单元格, 0 错)</div></div>
+  <div class="kpi alert"><div class="v">8 篇 L1 (7.92%)</div><div class="l">含 2 篇 Nature 主刊 + 1 篇 Nat Genet (0% FP)</div></div>
+  <div class="kpi"><div class="v">93 / 101 CLEAN</div><div class="l">92.08% 严格洁净 · 零重叠 C1–C65 PASSED</div></div>
+  <div class="kpi alert"><div class="v">16.00% (4/25)</div><div class="l">纯北京 CAS IGDB 独立 Ring-3 基线 (25 PI)</div></div>
+  <div class="kpi"><div class="v">75 / 75 PUBLIC</div><div class="l">NCBI 组学 100% 公开 · 270 XML 0 误判</div></div>
+</div>
+<h2>一、各 Hub 量化审计与洁净分母总表</h2>
+<table><thead><tr><th>Hub / 队列</th><th>消歧/宏观</th><th>勘误 (%) / Fisher p</th><th>XML</th><th>Excel (文件)</th><th>单元格数</th><th>CLEAN</th><th>新确证 L1</th><th>需机构 PDF</th></tr></thead>
+<tbody><tr><td><b>Hub C66-A: Le Kang (康乐)</b><br><small>Institute of Zoology, CAS (Beijing) / BIOLS / Hebei Univ</small></td><td class='num'>98</td><td class='num'>2 (2.04%)<br><small>p=0.67510702</small></td><td class='num'>53</td><td class='num'>12 (70f)</td><td class='num'>1,970,282</td><td class='num ok'>10/12</td><td class='num bad'><b>2 (16.67%)</b></td><td class='num'>74</td></tr><tr><td><b>Hub C66-B1: Moshi Song (宋默识)</b><br><small>SKL of Organ Regeneration &amp; Reconstruction, CAS IOZ (Beijing)</small></td><td class='num'>95</td><td class='num'>14 (14.74%)<br><small>p=1.524e-09</small></td><td class='num'>52</td><td class='num'>20 (84f)</td><td class='num'>1,659,112</td><td class='num ok'>20/20</td><td class='num ok'><b>0 (0.0%)</b></td><td class='num'>60</td></tr><tr><td><b>Hub C66-B2: Ng Shyh-Chang (黄仕强)</b><br><small>SKL of Organ Regeneration &amp; Reconstruction, CAS IOZ (Beijing)</small></td><td class='num'>44</td><td class='num'>1 (2.27%)<br><small>p=0.51726379</small></td><td class='num'>27</td><td class='num'>7 (17f)</td><td class='num'>719,580</td><td class='num ok'>7/7</td><td class='num ok'><b>0 (0.0%)</b></td><td class='num'>32</td></tr><tr><td><b>Hub C66-B3: Guang-Hui Liu / Jing Qu (刘光慧/曲静, SKL Control)</b><br><small>SKL of Organ Regeneration &amp; Reconstruction, CAS IOZ (Beijing)</small></td><td class='num'>217</td><td class='num'>29 (13.36%)<br><small>p=2.986e-16</small></td><td class='num'>79</td><td class='num'>23 (149f)</td><td class='num'>6,863,956</td><td class='num ok'>22/23</td><td class='num bad'><b>1 (4.35%)</b></td><td class='num'>107</td></tr><tr><td><b>Hub C66-C1: Jiayang Li / Hong Yu (李家洋/余泓)</b><br><small>Institute of Genetics and Developmental Biology, CAS (Beijing)</small></td><td class='num'>169</td><td class='num'>7 (4.14%)<br><small>p=0.10762605</small></td><td class='num'>49</td><td class='num'>14 (43f)</td><td class='num'>2,898,844</td><td class='num ok'>13/14</td><td class='num bad'><b>1 (7.14%)</b></td><td class='num'>146</td></tr><tr><td><b>Hub C66-C2: Pure Beijing CAS IGDB Ring-3 Baseline (25 distinct PIs)</b><br><small>Institute of Genetics and Developmental Biology, CAS (Beijing, excl. Jiayang Li/Hong Yu &amp; C1-C65)</small></td><td class='num'>3285</td><td class='num'>72 (2.19%)<br><small>p=1.0</small></td><td class='num'>10</td><td class='num'>25 (104f)</td><td class='num'>4,020,659</td><td class='num ok'>21/25</td><td class='num bad'><b>4 (16.0%)</b></td><td class='num'>0</td></tr></tbody></table>
+<h2>二、8 例 100% 原始 XML 逐单元格核验确证的新未撤稿 L1 命中</h2>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-A-L1-01 · L1</span>
+            <span class="tag-j">eLife (2022)</span>
+            <span class="meta">PI: <b>Le Kang (康乐)</b> (PI_LAST) · PMID <code>36039636</code> · DOI <code>10.7554/elife.74554</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>Non-canonical function of an Hif-1α splice variant contributes to the sustained flight of locusts.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Exact 8.0x Cross-Gene &amp; Cross-RNAi Scalar Clone (BNIP3 == 8x PDK) + Cross-Workbook 0.5x Halving &amp; Recycling</p>
+          <p class="meta-line"><b>源数据</b>：<code>elife-74554-fig2-figsupp1-data1.xlsx &amp; elife-74554-fig2-figsupp3-data1.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>created=2006-09-16T00:00:00Z; modified=2022-05-06T07:01:28Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>Fig2-S1!G4:G8 (BNIP3 dsGFP) == 8.0 * A4:A8 (PDK dsGFP); Fig2-S1!H4:H8 (BNIP3 dsHif-1a1) == 8.0 * C4:C8 (PDK dsHif-1a2); Fig2-S1!S6:V10 -&gt; Fig2-S3!W4:Y8 (Y5=V7/2, Y6=V8/2)</code></p>
+          <p class="ev">Two independent formula-free L1 fabrications: (1) In Fig. 2—fig. supp. 1A (qPCR of two distinct genes PDK vs BNIP3 under normoxia, n=5), ALL 5/5 replicates of BNIP3 dsGFP (60.96883, 29.04061, 54.94819, 25.45717, 60.54769) equal exactly 8.000000 x PDK dsGFP (7.621104, 3.630077, 6.868524, 3.182146, 7.568461), AND ALL 5/5 replicates of BNIP3 dsHif-1a1 (47.83517, 22.94328, 34.29675, 43.11147, 38.31932) equal exactly 8.000000 x PDK dsHif-1a2 (5.979397, 2.867910, 4.287094, 5.388934, 4.789915 — crossing BOTH genes AND RNAi treatments!), while BNIP3 dsHif-1a2 internally repeats I7=25.45717==G7 and I8=36.00187==I5. (2) Across workbooks, Fig. 2—fig. supp. 3 BNIP3 (W4:Y8) recycles 10/15 values from Fig. 2—fig. supp. 1B hypoxia (T6:V10) while exactly halving two dsHif-1a2 values (V7=42.7565 -&gt; Y5=21.37825; V8=58.4071 -&gt; Y6=29.20355).</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-A-L1-02 · L1</span>
+            <span class="tag-j">Nature Communications (2024)</span>
+            <span class="meta">PI: <b>Le Kang (康乐)</b> (PI_LAST) · PMID <code>38773155</code> · DOI <code>10.1038/s41467-024-48658-7</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>Parental experiences orchestrate locust egg hatching synchrony by regulating nuclear export of precursor miRNA.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Cross-RNA-Species Exact Duplication (Fig. 2d pre-miR-276 == Fig. 2e mature miR-276 contradicting Fig. 2f ratios) + 16-Digit Mean-Normalized Copy (SFig 14f -&gt; 14h)</p>
+          <p class="meta-line"><b>源数据</b>：<code>41467_2024_48658_MOESM8_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>creator=hp; lastModifiedBy=雅男 朱; modified=2024-04-20T02:20:22Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>Fig. 2!AB3:AC7 (Fig.2d pre-miR-276 dsGfp &amp; dshnRNP M) == Fig. 2!AQ3:AR7 (Fig.2e mature miR-276 dsGfp &amp; dshnRNP M); Supplementary Fig. 14!Q4:Q8 (SFig 14f dsHEPH) == V3:V7 * 0.27199259 (SFig 14h dsPtpb1+agomir-NC)</code></p>
+          <p class="ev">Two formula-free anomalies in official Source Data: (1) In Fig. 2, ALL 10/10 values (n=5 dsGfp + n=5 dshnRNP M) of precursor pre-miR-276 (Fig. 2d, AB3:AC7: 1.06351551, 0.598227474, ... / 0.904726736, 0.420974889, ...) are 100% identical to 9-10 significant digits to mature miR-276 (Fig. 2e, AQ3:AR7), whereas all other 4 RNAi knockdowns differ completely AND the plotted Fig. 2f miR-276/pre-miR-276 ratios (BF3:BG7: 0.988, 1.117, 0.905... / 0.481, 1.402, 1.010...) directly contradict identity (which would force every ratio = 1.000). (2) In Supplementary Fig. 14, SFig. 14f dsHEPH (Q4:Q8: 0.24220534..., 0.28210470..., mean=0.27199259) divided by its own mean matches SFig. 14h dsPtpb1+agomir-NC (V3:V7: 0.89048508..., 1.03717788...) to 16 significant digits (r = 1.000000000000000) across two distinct experimental setups.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-B3-L1-01 · L1</span>
+            <span class="tag-j">MAIN NATURE (2018)</span>
+            <span class="meta">PI: <b>Guang-Hui Liu / Jing Qu (刘光慧/曲静)</b> (PI_CO_SENIOR) · PMID <code>30135584</code> · DOI <code>10.1038/s41586-018-0437-z</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>SIRT6 deficiency results in developmental retardation in cynomolgus monkeys.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Exact 16-Significant-Digit Constant-Ratio Scalar Fabrication Across Monkey Genotypes (SIRT6-/- == 0.3913538455798606 x SIRT6+/+)</p>
+          <p class="meta-line"><b>源数据</b>：<code>41586_2018_437_MOESM14_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>creator=Q; lastModifiedBy=lenovo; created=2018-06-08T02:59:47Z; modified=2018-06-17T14:37:01Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>extended fig. 5f!C6:C11 (SIRT6+/+, n=6) vs D6:D11 (SIRT6-/-, n=6)</code></p>
+          <p class="ev">In Extended Data Fig. 5f (&#x27;the thickness of the molecular layer of the cerebellum (fold)&#x27;, formula-free Source Data), ALL 6/6 individual knockout cynomolgus monkey measurements in SIRT6-/- (D6:D11: 0.44611660278245885, 0.3713186058331165, 0.3413995295796455, 0.44665097045987734, 0.3761271491407212, 0.36651021568334413) equal the wild-type SIRT6+/+ measurements (C6:C11: 1.139931567866562, 0.9488053075930344, 0.8723551165666998, 1.14129700143379, 0.9610922529288597, 0.9365187536110546) multiplied by the EXACT constant 0.3913538455798606 to full 16-digit IEEE-754 double precision (D/C = 0.3913538455798606 across all 6 rows). Mathematically impossible for two independent sets of wild-type vs knockout primate histological sections.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-C1-L1-01 · L1</span>
+            <span class="tag-j">Nature Communications (2020)</span>
+            <span class="meta">PI: <b>Jiayang Li / Hong Yu (李家洋/余泓)</b> (PI_CO_SENIOR) · PMID <code>33203832</code> · DOI <code>10.1038/s41467-020-19705-w</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>FIS1 encodes a GA2-oxidase that regulates fruit firmness in tomato.</i></p>
+          <p class="meta-line"><b>异常类型</b>：66/66 Exact Fixed-Multiplier Fabrication (G == trunc_3dec(F * 1.05)) + 45/69 Shifted Fixed-Multiplier Clone (C == trunc_3dec(B * 0.99))</p>
+          <p class="meta-line"><b>源数据</b>：<code>41467_2020_19705_MOESM5_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>creator=heshan du; lastModifiedBy=孙帅; modified=2020-10-19T01:07:43Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>Sup. Fig. 8c!F3:F68 -&gt; G3:G68 (Degree of invagination, 66/66 exact x1.05); Sup. Fig. 8c!B3:B71 -&gt; C3:C71 (Cutinization, 45/69 exact x0.99 incl. 1-row shift)</code></p>
+          <p class="ev">In Supplementary Fig. 8c (tomato fruit epidermal histology comparing two CRISPR knockout lines, formula-free Source Data): (1) For Degree of invagination (μm), ALL 66/66 values in Column G (G3:G68: 18.513, 17.676, 19.280, 23.182, 14.116, 21.413, ...) equal Column F (F3:F68: 17.632, 16.835, 18.362, 22.079, 13.444, 20.394, ...) multiplied by 1.05 and truncated to 3 decimal places with ZERO exceptions (66/66). (2) In the exact same sheet for Cutinization of epidermal cells, 45/69 values in Column C equal Column B multiplied by 0.99 and truncated to 3 decimal places (12 direct rows R3-R13 e.g. 5.516-&gt;5.460, 4.563-&gt;4.517, 9.356-&gt;9.262 + 33 rows shifted by 1 row from R15 onward e.g. B16=8.407-&gt;C15=8.322, B17=6.515-&gt;C16=6.449).</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-C2-L1-01 · L1</span>
+            <span class="tag-j">MAIN NATURE (2026)</span>
+            <span class="meta">PI: <b>Cao Xu (许操)</b> (CAS_IGDB_PI_LAST) · PMID <code>42236938</code> · DOI <code>10.1038/s41586-026-10603-7</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>Cold-induced peptide signalling secures pollen resilience and crop yield.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Exact 17-Significant-Digit Biological Replicate Column Duplication (SlRGF6 Replicate 2 == Replicate 3 across 6/6 floral organs)</p>
+          <p class="meta-line"><b>源数据</b>：<code>41586_2026_10603_MOESM5_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>creator=lenovo; lastModifiedBy=csdsdau@outlook.com; modified=2026-04-14T10:58:34Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>Extended Data Fig 2!AD4:AD9 (Extended Data Fig.2f SlRGF6 Replicate 2) == Extended Data Fig 2!AE4:AE9 (SlRGF6 Replicate 3)</code></p>
+          <p class="ev">In Extended Data Fig. 2f (tissue expression of tomato SlRGF peptides across 6 floral organs: Pollen, Style, Stamen, Petal, Calyx, Pedicel; formula-free Source Data), ALL 6/6 17-significant-digit floating-point values of SlRGF6 Replicate 2 (AD4:AD9: 5.931988346929536e-05, 0.0040299765571243295, 0.00036734584638874564, 0.9881059360825054, 0.1535102712670088, 0.05481624618483863) are 100% byte-for-byte identical to Replicate 3 (AE4:AE9), while Replicate 1 (AC4:AC9) and adjacent SlRGF1 Replicates 1-3 (Z4:AB9) are completely distinct.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-C2-L1-02 · L1</span>
+            <span class="tag-j">Nature Genetics (2025)</span>
+            <span class="meta">PI: <b>Xiangdong Fu (傅向东)</b> (CAS_IGDB_PI_LAST) · PMID <code>41162789</code> · DOI <code>10.1038/s41588-025-02376-y</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>Precise control of chromatin loop extrusion enhances sustainable green revolution yield in rice.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Synthetic Sample-Size Inflation (n=3-&gt;5 via R10=mean3+1.1123645 &amp; R11=mean3-1.1123645 across 8/8 arms) + Exact Integer Shifts (+1.0/+2.0/+3.0/+10.0) in 2 Main Figures</p>
+          <p class="meta-line"><b>源数据</b>：<code>41588_2025_2376_MOESM8_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>creator=郭程程; lastModifiedBy=刘倩; created=2025-06-12T02:02:00Z; modified=2025-06-13T22:55:59Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>fig1b,c!A7:H11 (all 8 cols: R10=mean(R7:R9)+1.1123645 &amp; R11=mean(R7:R9)-1.1123645 + R7:R9 integer shifts); fig4b-k!L5:L8 (9311-OE) + 1.00000000 == M5:M8 (9311-c1)</code></p>
+          <p class="ev">Three independent formula-free mathematical fabrications across two Main Figures of Nitrate Reductase (NR) activity: (1) In fig1b,c (8 genotype x nitrogen arms 1N-4N x 9311-SD1/9311, n=5), across ALL 8/8 columns A:H, Replicate 4 (Row 10) equals exactly mean(Row 7:9) + 1.1123645000 AND Replicate 5 (Row 11) equals exactly mean(Row 7:9) - 1.1123645000 to 13 decimal places (Row 10 - Row 11 = 2.2247290000 across all 8 independent groups — textbook mean-preserving synthetic n=3-&gt;n=5 inflation!). (2) Inside Rows 7-9 of fig1b,c themselves, 4 pairs share exact 8-decimal tails shifted by integers (A9-A8=+3.00000000, B9-B8=+2.00000000, D8-D7=+2.00000000, E9-E7=+10.00000000). (3) In fig4b-k (NR across 9311, 9311-OE, 9311-c1, 9311-c2), ALL 4/4 replicates of 9311-c1 (M5:M8: 83.34258642, 81.97453526, 82.83257954, 81.65893264) equal 9311-OE (L5:L8) + 1.00000000 exactly to 8 decimal places.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-C2-L1-03 · L1</span>
+            <span class="tag-j">Nature Communications (2025)</span>
+            <span class="meta">PI: <b>Chuanyou Li (李传友)</b> (CAS_IGDB_PI_LAST) · PMID <code>39824838</code> · DOI <code>10.1038/s41467-025-56041-3</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>A multiprotein regulatory module, MED16-MBR1&amp;2, controls MED25 homeostasis during jasmonate signaling.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Exact 25/25 Cross-Genotype Seedling Root-Length Vector Duplication (WT Control == med25-4 mbr1-1 mbr2-1 Control)</p>
+          <p class="meta-line"><b>源数据</b>：<code>41467_2025_56041_MOESM7_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>created=2015-06-05T18:19:34Z; modified=2025-01-03T11:32:19Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>Fig. 4!C5:AA5 (WT Control, n=25) == Fig. 4!C14:AA14 (med25-4 mbr1-1 mbr2-1 Control, n=25)</code></p>
+          <p class="ev">In Main Figure 4a (root growth inhibition assay of 10-day-old Arabidopsis seedlings, n=25 per genotype; formula-free Source Data), ALL 25/25 individual seedling root lengths of the triple mutant med25-4 mbr1-1 mbr2-1 under Control medium (C14:AA14: 5.3, 5.1, 4.8, 4.9, 4.9, 4.8, 4.6, 4.2, 4.1, 4.1, 4.8, 5.6, 5.8, 5.2, 4.8, 4.7, 4.7, 4.6, 4.9, 4.8, 5.3, 5.4, 4.8, 4.9, 4.6) are 100% identical in exact left-to-right order to Wild-Type WT Control (C5:AA5; p &lt; 10^-25 by chance), while med25-4 and mbr1-1 mbr2-1 controls differ completely.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="tag-l1">C66-C2-L1-04 · L1</span>
+            <span class="tag-j">Nature Communications (2025)</span>
+            <span class="meta">PI: <b>Wei-Cai Yang (杨维才)</b> (CAS_IGDB_PI_LAST) · PMID <code>40738881</code> · DOI <code>10.1038/s41467-025-62067-4</code></span>
+          </div>
+          <p class="title"><b>论文</b>：<i>Phosphatidylinositides regulate the cell plate morphology transition during cytokinesis in Arabidopsis.</i></p>
+          <p class="meta-line"><b>异常类型</b>：Exact 92/92 Dual-Channel Confocal Line-Scan Duplication Across Distinct ROI Panels (Fig. S8h == Fig. S8i)</p>
+          <p class="meta-line"><b>源数据</b>：<code>41467_2025_62067_MOESM10_ESM.xlsx (has_formula=False)</code> ｜ <b>core.xml</b>：<code>created=2015-06-05T18:17:20Z; modified=2025-06-19T03:34:46Z</code></p>
+          <p class="meta-line"><b>坐标</b>：<code>Fig. S8!P5:Q50 (Fig. S8h mChe-2xPHPLC &amp; mNeonGreen-P4M, 46x2=92 cells) == Fig. S8!S5:T50 (Fig. S8i, 92 cells)</code></p>
+          <p class="ev">In Supplementary Fig. 8g-m (confocal fluorescence intensity profiles of mChe-2xPHPLC and mNeonGreen-P4M(DrrA) across 6 distinct cell-plate ROI panels S8h-S8m; formula-free Source Data), ALL 92/92 intensity measurements across BOTH fluorescence channels (46/46 mChe-2xPHPLC + 46/46 mNeonGreen-P4M) of Fig. S8h (P5:Q50: 2126.5/2979.5, 1918/2897, ..., 2429.5/2637.5) are 100% byte-for-byte identical to Fig. S8i (S5:T50), whereas Fig. S8j-S8m all have distinct lengths (48-50 px), completely distinct intensities, and even a distinct header spelling (&#x27;mNeoGreen&#x27;).</p>
+        </div>
+<h2>三、跨组与跨所两尾 Fisher 精确检验</h2>
+<table><thead><tr><th>检验对照</th><th>p-value (two-sided)</th><th>Odds Ratio</th><th>解读</th></tr></thead>
+<tbody><tr><td><code>igdb_r3_4_25_vs_ioz_r3_3_25</code></td><td class='num'><code>1.0</code></td><td class='num'><code>1.397</code></td><td>CAS IGDB R3 (16.0%) vs CAS IOZ R3 (12.0%) — statistically indistinguishable</td></tr><tr><td><code>igdb_r3_4_25_vs_thu_cemps_4_30</code></td><td class='num'><code>1.0</code></td><td class='num'><code>1.238</code></td><td>CAS IGDB R3 (16.0%) vs Tsinghua SLS / CAS CEMPS (13.3%) — cross-institute convergence</td></tr><tr><td><code>lekang_new_2_12_vs_skl_ctrl_1_23</code></td><td class='num'><code>0.26554622</code></td><td class='num'><code>4.4</code></td><td>Le Kang non-overlapping (16.7%) vs SKL Control Liu/Qu (4.35%)</td></tr><tr><td><code>lekang_combined_3_13_vs_ioz_other_2_24</code></td><td class='num'><code>0.32091756</code></td><td class='num'><code>3.3</code></td><td>Le Kang incl. C48 seed (23.1%) vs other Beijing IOZ PIs (8.3%)</td></tr><tr><td><code>combined_cas_r3_7_50_vs_skl_excel_1_50</code></td><td class='num'><code>0.05944609</code></td><td class='num'><code>7.977</code></td><td>Combined Beijing CAS R3 (IOZ+IGDB: 14.0%) vs C66-B SKL open Excel (2.0%)</td></tr><tr><td><code>moshi_song_errata_14_95_vs_ioz_macro</code></td><td class='num'><code>1.524e-09</code></td><td class='num'><code>10.441</code></td><td>Moshi Song errata (14.74%) vs Pure Beijing CAS IOZ (1.63%)</td></tr><tr><td><code>ghliu_jqu_errata_29_217_vs_ioz_macro</code></td><td class='num'><code>2.986e-16</code></td><td class='num'><code>9.319</code></td><td>Guang-Hui Liu / Jing Qu errata (13.36%) vs Pure Beijing CAS IOZ (1.63%)</td></tr><tr><td><code>jiayang_li_errata_7_169_vs_igdb_macro</code></td><td class='num'><code>0.10762605</code></td><td class='num'><code>1.928</code></td><td>Jiayang Li / Hong Yu errata (4.14%) vs Pure Beijing CAS IGDB (2.19%)</td></tr></tbody></table>
+<h2>四、中科院动物所 SKL（宋默识 + 刘光慧/曲静）2024–2026 集中图像/源数据勘误实录</h2>
+<table><thead><tr><th>原文 PMID</th><th>年份 / 期刊</th><th>PI</th><th>勘误 PMID (日期)</th><th>官方勘误内容</th></tr></thead>
+<tbody><tr><td><code>37117743</code></td><td>2022 <i>Nature Aging</i></td><td>Moshi Song (co-senior) &amp; Guang-Hui Liu / Jing Qu (last)</td><td><code>42706344 &amp; 42811123</code> (2026-10 &amp; 2026-11)</td><td>TWO separate 2026 Author Corrections: (1) discrepancies between raw data and published data; (2) irrelevant dataset inadvertently included in Source Data for Fig. 3f and Extended Data Fig. 7.</td></tr><tr><td><code>32504224</code></td><td>2020 <i>Protein &amp; Cell</i></td><td>Moshi Song &amp; Guang-Hui Liu / Jing Qu</td><td><code>37452701 &amp; 40391739</code> (2024-01 &amp; 2025-12)</td><td>TWO separate image corrections: (1) Supp. Fig. S1F Ki67 top image copied &amp; pasted as bottom image; (2) Fig. S5D inaccurate image. (Also flagged for primer L1 in sweep_seq_2019_2020.)</td></tr><tr><td><code>32371953</code></td><td>2020 <i>Nature Communications</i></td><td>Moshi Song &amp; Guang-Hui Liu / Jing Qu</td><td><code>40000689</code> (2025-02)</td><td>Author Correction: Phospho-H3 (Ser10) EV image in Supp. Fig. 10g switched with another group.</td></tr><tr><td><code>31642032</code></td><td>2019 <i>Protein &amp; Cell</i></td><td>Moshi Song &amp; Guang-Hui Liu / Jing Qu</td><td><code>40391743</code> (2025-08)</td><td>Correction: Fig. 1I PAX6 immunofluorescence images for DJ-1+/+ and DJ-1-/- swapped.</td></tr><tr><td><code>30069858</code></td><td>2019 <i>Protein &amp; Cell</i></td><td>Moshi Song &amp; Guang-Hui Liu / Jing Qu</td><td><code>40156914</code> (2025-11)</td><td>Correction: Fig. 2C image in 200 nmol/L group inadvertently sourced from a different experimental group.</td></tr><tr><td><code>29968158</code></td><td>2018 <i>Protein &amp; Cell</i></td><td>Moshi Song &amp; Guang-Hui Liu / Jing Qu</td><td><code>39977441</code> (2025-11)</td><td>Correction: Incorrect image in Fig. 2G (corrected 7 years post-publication).</td></tr></tbody></table>
+<footer>Cluster C66 · Generated 2026-12-15T20:53:15Z · Zero overlap with C1–C65 verified · 100% cell-by-cell raw-XML verified (0% FP)</footer>
+</body></html>

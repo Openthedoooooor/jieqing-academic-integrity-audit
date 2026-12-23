@@ -1,0 +1,1202 @@
+{
+  "audit_id": "RT25_hallucinated_doi_census",
+  "date_utc": "2026-12-21",
+  "bo_huang_paper_17_deep_check": {
+    "doi_in_master": "10.1016/j.immuni.2019.09.006",
+    "in_master": true,
+    "in_graded_s_tier": true,
+    "graded_citations": 183,
+    "in_top100_csv": false,
+    "note_on_top100": "Present in all_l1_impact_graded_summary.csv as Tier S (183 citations); NOT present in top100_highest_impact_unretracted_l1.csv.",
+    "redteam_source": "ADV-5",
+    "source_stream": "special_BH9_primers_w2_moesm",
+    "why_missed_by_crossfield_script": "All metadata columns (pmid, pmcid, journal, title, pi_or_corresponding, institution) are BLANK in live_unique_l1_papers_master.csv.",
+    "fake_doi_resolves_to": {
+      "pmid": "31628053",
+      "title": "Butyrophilin-like 3 Directly Binds a Human Vγ4+ T Cell Receptor Using a Modality Distinct from Clonally-Restricted Antigen.",
+      "authors": [
+        "Carrie R Willcox",
+        "Pierre Vantourout",
+        "Mahboob Salim",
+        "Fiyaz Mohammed",
+        "Adrian C Hayday",
+        "Benjamin E Willcox"
+      ],
+      "affiliations": "King's College London / University of Birmingham / Francis Crick Institute, UK"
+    },
+    "real_paper": {
+      "doi": "10.1016/j.immuni.2019.06.014",
+      "pmid": "31471107",
+      "title": "Targeting Degradation of the Transcription Factor C/EBPβ Reduces Lung Fibrosis by Restoring Activity of the Ubiquitin-Editing Enzyme A20 in Macrophages.",
+      "last_authors": [
+        "Xia Li",
+        "Bo Huang",
+        "Zhuo-Wei Hu"
+      ],
+      "affiliations": "CAMS & PUMC, Beijing, China",
+      "audited_claim": "Table S2 (mmc1_2.pdf p.17): Human TGFB1 primers match Homo sapiens BMP7 (NM_001719.3, 160 bp, 0/0-mm)."
+    },
+    "erratum_2025": {
+      "doi": "10.1016/j.immuni.2025.06.015",
+      "pmid": "40562039",
+      "pii": "S1074-7613(25)00284-5",
+      "citation": "Immunity. 2025 Jul 8;58(7):1869 (Epub 2025 Jun 24)",
+      "ref_type_pubmed": "ErratumFor -> PMID 31471107",
+      "crossref_update_to": [
+        {
+          "DOI": "10.1016/j.immuni.2019.06.014",
+          "type": "erratum",
+          "label": "Erratum",
+          "source": "publisher",
+          "updated": {
+            "date-parts": [
+              [
+                2025,
+                7,
+                8
+              ]
+            ],
+            "date-time": "2025-07-08T00:00:00Z",
+            "timestamp": 1751932800000
+          }
+        }
+      ],
+      "pubmed_abstract": "",
+      "epmc_pmcid": null,
+      "epmc_is_oa": "N",
+      "openalex_oa_status": "bronze",
+      "openalex_oa_url": "https://www.cell.com/action/showPdf?pii=S1074761325002845",
+      "cell_direct_http_status": 403,
+      "fulltext_accessible_without_bypass": false
+    },
+    "verdict_for_fake_doi": "NON_MAINLAND_LEAK",
+    "verdict_for_real_paper_17": "ALREADY_CORRECTED_OR_EOC",
+    "erratum_scope_qualifier": "ERRATUM_SCOPE_UNVERIFIABLE_CELL_403 — Official 2025-07-08 Published Erratum confirmed, but verbatim 1-page PDF text (Immunity 58(7):1869) is unavailable in PubMed/EuropePMC/Crossref and returns HTTP 403 on Cell.com (no paywall/bot bypass attempted). Cannot confirm from public APIs whether Table S2 (TGFB1 -> BMP7) was corrected or whether this is a HALF_PATCHED_ERRATUM. Manual human browser check of OpenAlex bronze PDF URL required."
+  },
+  "blank_metadata_blind_spot_4_rows": {
+    "note": "Exact 4 rows in live_unique_l1_papers_master.csv where pmid, pmcid, title, and pi_or_corresponding are ALL blank. All 4 are Bo Huang special-stream papers; 3 resolve to genuine Bo Huang papers, 1 (10.1016/j.immuni.2019.09.006) is the confirmed hallucinated/swapped UK DOI.",
+    "verified_details": {
+      "10.1016/j.immuni.2025.07.018": {
+        "pmid": "40782798",
+        "pmcid": null,
+        "title": "Mechanical signaling via β2 integrin decouples T cell proliferation and differentiation for generating stem cell-like CAR T cells.",
+        "journal": "Immunity",
+        "pubYear": "2025",
+        "n_authors": 18,
+        "last_3_authors": [
+          {
+            "name": "Tang K",
+            "aff": "Department of Biochemistry & Molecular Biology, Tongji Medical College, Huazhong University of Science & Technology, Wuhan 430030, China."
+          },
+          {
+            "name": "Cao X",
+            "aff": "Department of Immunology & State Key Laboratory of Common Mechanism Research for Major Diseases, Institute of Basic Medical Sciences, Chinese Academy of Medical Sciences (CAMS) & Peking Union Medical College, Beijing 100005, China."
+          },
+          {
+            "name": "Huang B",
+            "aff": "Department of Immunology & State Key Laboratory of Common Mechanism Research for Major Diseases, Institute of Basic Medical Sciences, Chinese Academy of Medical Sciences (CAMS) & Peking Union Medical College, Beijing 100005, China; Department of Biochemistry & Molecular Biology, Tongji Medical College, Huazhong University of Science & Technology, Wuhan 430030, China. Electronic address: tjhuangbo@hotmail.com."
+          }
+        ],
+        "commentCorrectionList": null
+      },
+      "10.1158/0008-5472.can-21-0753": {
+        "pmid": "34348966",
+        "pmcid": null,
+        "title": "Hypoxia Promotes Breast Cancer Cell Growth by Activating a Glycogen Metabolic Program.",
+        "journal": "Cancer research",
+        "pubYear": "2021",
+        "n_authors": 15,
+        "last_3_authors": [
+          {
+            "name": "Zhang H",
+            "aff": "Department of Pathology, Tongji Medical College, Huazhong University of Science & Technology, Wuhan, China."
+          },
+          {
+            "name": "Ma J",
+            "aff": "Department of Immunology, Tongji Medical College, Huazhong University of Science & Technology, Wuhan, China."
+          },
+          {
+            "name": "Huang B",
+            "aff": "Department of Biochemistry and Molecular Biology, Tongji Medical College, Huazhong University of Science & Technology, Wuhan, China. tjhuangbo@hotmail.com."
+          }
+        ],
+        "commentCorrectionList": null
+      },
+      "10.1016/j.immuni.2019.09.006": {
+        "pmid": "31628053",
+        "pmcid": "PMC6868513",
+        "title": "Butyrophilin-like 3 Directly Binds a Human Vγ4&lt;sup&gt;+&lt;/sup&gt; T Cell Receptor Using a Modality Distinct from Clonally-Restricted Antigen.",
+        "journal": "Immunity",
+        "pubYear": "2019",
+        "n_authors": 12,
+        "last_3_authors": [
+          {
+            "name": "Mohammed F",
+            "aff": "Institute of Immunology and Immunotherapy, University of Birmingham, Birmingham, UK; Cancer Immunology and Immunotherapy Centre, University of Birmingham, Birmingham, UK."
+          },
+          {
+            "name": "Hayday AC",
+            "aff": "Peter Gorer Department of Immunobiology, School of Immunology and Microbial Sciences, King's College London, London, UK; Immunosurveillance Laboratory, The Francis Crick Institute, London, UK. Electronic address: adrian.hayday@kcl.ac.uk."
+          },
+          {
+            "name": "Willcox BE",
+            "aff": "Institute of Immunology and Immunotherapy, University of Birmingham, Birmingham, UK; Cancer Immunology and Immunotherapy Centre, University of Birmingham, Birmingham, UK. Electronic address: b.willcox@bham.ac.uk."
+          }
+        ],
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "31747576",
+              "reference": "Immunity. 2019 Nov 19;51(5):781-783. doi: 10.1016/j.immuni.2019.10.013.",
+              "type": "Comment in",
+              "orderIn": 1
+            }
+          ]
+        }
+      },
+      "10.1158/0008-5472.can-17-3719": {
+        "pmid": "29764867",
+        "pmcid": null,
+        "title": "Fibrin Stiffness Mediates Dormancy of Tumor-Repopulating Cells via a Cdc42-Driven Tet2 Epigenetic Program.",
+        "journal": "Cancer research",
+        "pubYear": "2018",
+        "n_authors": 19,
+        "last_3_authors": [
+          {
+            "name": "Xie J",
+            "aff": "National Key Laboratory of Medical Molecular Biology and Department of Immunology, Institute of Basic Medical Sciences, Clinical Immunology Center, Chinese Academy of Medical Sciences, Beijing, China."
+          },
+          {
+            "name": "Wang N",
+            "aff": "Department of Mechanical Science and Engineering, College of Engineering, University of Illinois at Urbana-Champaign, Urbana, Illinois."
+          },
+          {
+            "name": "Huang B",
+            "aff": "National Key Laboratory of Medical Molecular Biology and Department of Immunology, Institute of Basic Medical Sciences, Clinical Immunology Center, Chinese Academy of Medical Sciences, Beijing, China. tjhuangbo@hotmail.com."
+          }
+        ],
+        "commentCorrectionList": null
+      }
+    }
+  },
+  "doi_404_checkdigit_hallucinations_4": [
+    {
+      "doi": "10.1038/s41551-024-01208-0",
+      "in_master": false,
+      "in_graded": true,
+      "verdict": "RETRACT_CLAIM_FP",
+      "issue": "DOI_404_UNRESOLVABLE_IN_GRADED_CSV",
+      "details": {
+        "cr_status": 404,
+        "pmid_graded": "38714892",
+        "pmid_real_doi_graded": "10.1038/s41551-024-01208-4",
+        "pmid_real_title_graded": "Dendritic-cell-targeting virus-like particles as potent mRNA vaccine carriers."
+      }
+    },
+    {
+      "doi": "10.1038/s41392-026-02577-y",
+      "in_master": false,
+      "in_graded": true,
+      "verdict": "RETRACT_CLAIM_FP",
+      "issue": "DOI_404_UNRESOLVABLE_IN_GRADED_CSV",
+      "details": {
+        "cr_status": 404,
+        "pmid_graded": "41714596",
+        "pmid_real_doi_graded": "10.1038/s41392-026-02577-9",
+        "pmid_real_title_graded": "The consensus molecular subtypes of esophageal squamous cell carcinoma."
+      }
+    },
+    {
+      "doi": "10.1038/s41467-025-66078-8",
+      "in_master": false,
+      "in_graded": true,
+      "verdict": "RETRACT_CLAIM_FP",
+      "issue": "DOI_404_UNRESOLVABLE_IN_GRADED_CSV",
+      "details": {
+        "cr_status": 404,
+        "pmid_graded": "41402284",
+        "pmid_real_doi_graded": "10.1038/s41467-025-66078-z",
+        "pmid_real_title_graded": "A cis-regulatory element of the PHYTOCHROME A gene confers the submergence escape capacity for amphibious plants."
+      }
+    },
+    {
+      "doi": "10.3389/fimmu.2024.1476479",
+      "in_master": false,
+      "in_graded": true,
+      "verdict": "RETRACT_CLAIM_FP",
+      "issue": "DOI_404_UNRESOLVABLE_IN_GRADED_CSV",
+      "details": {
+        "cr_status": 404,
+        "pmid_graded": "39659769",
+        "pmid_real_doi_graded": "10.1002/geo2.159",
+        "pmid_real_title_graded": "The conceptual potential of 'more-than-human care': A reflection with an artisanal fishing village in Brazil."
+      }
+    }
+  ],
+  "title_mismatch_paraphrased_or_wrong_10": [
+    {
+      "doi": "10.1038/s41419-025-07438-x",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "A",
+      "redteam_source": "ADV-5",
+      "pi_ledger": "Lili Zhou (Nanfang Hospital SMU, 82225010)",
+      "ledger_title": "CD44 drives renal fibrosis / tubular injury (PMID 39979265; previously flagged with 2 L1s: 21.8m private MTBLS10954 + rat Cd44 primer in human cells)",
+      "canon_title": "Tubular CD44 plays a key role in aggravating AKI through NF-κB p65-mediated mitochondrial dysfunction",
+      "seq_ratio": 0.2241,
+      "jaccard": 0.0857,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.2337/db24-0701",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "B",
+      "redteam_source": "ADV-6",
+      "pi_ledger": "Sifan Chen* (陈思凡) & Li Yan* (严励) & Weijie Lin*",
+      "ledger_title": "AGEs-Induced Hepatocyte-Derived Extracellular Vesicles Impede Diabetic Wound Healing Through miR-ERIA/HELZ2-Mediated Inhibition of Angiogenesis.",
+      "canon_title": "Extracellular Vesicle–Associated miR-ERIA Exerts the Antiangiogenic Effect of Macrophages in Diabetic Wound Healing",
+      "seq_ratio": 0.3643,
+      "jaccard": 0.2692,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s41551-024-01208-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "",
+      "redteam_source": "ADV-17",
+      "pi_ledger": "Jiaxu Hong* (洪佳旭, NSFC Jieqing 82425015, Fudan Eye & ENT Hosp)",
+      "ledger_title": "Transient delivery of CRISPR-Cas9 ribonucleoprotein via engineered virus-like particles for SARS-CoV-2 vaccination",
+      "canon_title": "Dendritic-cell-targeting virus-like particles as potent mRNA vaccine carriers",
+      "seq_ratio": 0.4921,
+      "jaccard": 0.125,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s41467-025-60677-6",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "B",
+      "redteam_source": "ADV-18/Live",
+      "pi_ledger": "",
+      "ledger_title": "CFAP100 couples microtubule glutamylation to spindle pole integrity and acts as a tumor suppressor in breast cancer",
+      "canon_title": "CFAP100 couples microtubule glutamylation to spindle pole integrity in keratinocytes to promote epidermal development",
+      "seq_ratio": 0.6293,
+      "jaccard": 0.4286,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s44319-024-00092-y",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "B",
+      "redteam_source": "ADV-15",
+      "pi_ledger": "Yunfan Yang; Jun Zhou",
+      "ledger_title": "Loss of HDAC6 protects against liver ischemia/reperfusion injury via modulating microtubule dynamics",
+      "canon_title": "XIAP-mediated degradation of IFT88 disrupts HSC cilia to stimulate HSC activation and liver fibrosis",
+      "seq_ratio": 0.22,
+      "jaccard": 0.08,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s41467-023-41609-8",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "A",
+      "redteam_source": "ADV-18/Live",
+      "pi_ledger": "Peng Shi (SCUT School of Biomedical Sciences and Engineering, pxs301@scut.edu.cn); First Author Tenghui Ye (SCUT)",
+      "ledger_title": "Engineered apoptotic bodies for enhanced colitis therapy (via macrophage-derived apoptotic vesicles)",
+      "canon_title": "Nongenetic surface engineering of mesenchymal stromal cells with polyvalent antibodies to enhance targeting efficiency",
+      "seq_ratio": 0.3519,
+      "jaccard": 0.0,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s41467-021-21963-1",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "A",
+      "redteam_source": "ADV-5",
+      "pi_ledger": "Wen Liu (刘文)",
+      "ledger_title": "PRMT7-mediated arginine methylation of hnRNPA1 suppresses alternative splicing",
+      "canon_title": "Profiling PRMT methylome reveals roles of hnRNPA1 arginine methylation in RNA splicing and cell growth",
+      "seq_ratio": 0.4889,
+      "jaccard": 0.2632,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s42255-020-00289-0",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "S",
+      "redteam_source": "ADV-9",
+      "pi_ledger": "Sunan Li (1st), ..., Ning Huang (3/4, NIH/NINDS postdoc), Zu-Hang Sheng (Senior, NIH/NINDS)",
+      "ledger_title": "AMPK–PAK–myosin VI axis recruits axonal mitochondria to presynaptic terminals to sustain synaptic transmission",
+      "canon_title": "The cross-talk of energy sensing and mitochondrial anchoring sustains synaptic efficacy by maintaining presynaptic metabolism",
+      "seq_ratio": 0.383,
+      "jaccard": 0.0714,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s41467-019-12145-1",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "tier": "A",
+      "redteam_source": "ADV-18/Live",
+      "pi_ledger": "Xin Wu ... Hong-Bing Shu*",
+      "ledger_title": "USP19 negatively regulates TLR3/4-mediated signaling by promoting autophagic degradation of TRIF",
+      "canon_title": "Regulation of TRIF-mediated innate immune response by K27-linked polyubiquitination and deubiquitination",
+      "seq_ratio": 0.18,
+      "jaccard": 0.1818,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    },
+    {
+      "doi": "10.1038/s41586-025-08656-1",
+      "in_master": false,
+      "in_top100": true,
+      "top100_rank": "64",
+      "tier": "S",
+      "redteam_source": "",
+      "pi_ledger": "Aibin He* (何爱彬, NSFC Jieqing 32025015, Peking University IMM)",
+      "ledger_title": "Single-cell multi-omic CoTACIT epigenome profiling in mouse early embryos (Wave-4 BLAST-L1 Seed)",
+      "canon_title": "Genome-coverage single-cell histone modifications for embryo lineage tracing",
+      "seq_ratio": 0.3882,
+      "jaccard": 0.0833,
+      "note": "PI matches canonical author list; ledger title appears paraphrased/LLM-reconstructed or semantically drifted from actual published title."
+    }
+  ],
+  "pmcid_doi_mismatch_master_38": [
+    {
+      "doi": "10.1038/s41418-026-01927-y",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13786416",
+      "pmcid_real_doi": "10.1002/pd.70278",
+      "pmcid_real_title": "Transplacental Flecainide and/or Digoxin for Fetal Tachyarrhythmias: Therapeutic Efficacy and Clinical Experience.",
+      "canon_pmcid_correct": "",
+      "canon_title": "FKBP10 dictates RAD51 stability to drive resistance of DNA-damaging therapies in breast cancer"
+    },
+    {
+      "doi": "10.1038/s42003-026-10332-7",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13479370",
+      "pmcid_real_doi": "10.1098/rsbl.2026.0211",
+      "pmcid_real_title": "Crossing experiments suggest a simple genetic basis of complex male self-sacrifice phenotypes in widow spiders.",
+      "canon_pmcid_correct": "PMC13554194",
+      "canon_title": "Cardiac-derived extracellular vesicles carrying miR-4433b-3p accelerate cognitive decline and brain aging by suppressing TP53INP2-mediated neuronal autophagy in mice"
+    },
+    {
+      "doi": "10.1038/s41592-025-02962-2",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC12904789",
+      "pmcid_real_doi": "10.1038/s41592-025-02909-7",
+      "pmcid_real_title": "Pertpy: an end-to-end framework for perturbation analysis.",
+      "canon_pmcid_correct": "PMC12791016",
+      "canon_title": "A highly photostable monomeric red fluorescent protein for dual-color 3D STED and time-lapse 3D SIM imaging"
+    },
+    {
+      "doi": "10.1038/s41556-026-01926-8",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC8650955",
+      "pmcid_real_doi": "10.1038/s41556-021-00796-6",
+      "pmcid_real_title": "A single-cell transcriptomic landscape of the lungs of patients with COVID-19.",
+      "canon_pmcid_correct": "",
+      "canon_title": "Aberrant amino acid-sensing promotes immunotherapy resistance via the inflammatory cytokine–ZBTB5–mTORC1 axis"
+    },
+    {
+      "doi": "10.1038/s41467-026-71189-2",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13022878",
+      "pmcid_real_doi": "10.1021/jacs.6c00565",
+      "pmcid_real_title": "Beyond-Kasha Photochemistry in a Heteroleptic Platinum-Dithiolene Complex.",
+      "canon_pmcid_correct": "PMC13219654",
+      "canon_title": "Targeting REV-ERBα/BNIP3 axis attenuates pulmonary arterial hypertension by repressing mitophagy in mice"
+    },
+    {
+      "doi": "10.1038/s41467-026-73071-7",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13063400",
+      "pmcid_real_doi": "10.1007/s10803-025-06960-3",
+      "pmcid_real_title": "Associations Between Audiovisual Integration and Reading Comprehension in Autistic and Non-autistic School-Aged Children.",
+      "canon_pmcid_correct": "PMC13389195",
+      "canon_title": "Brain maintenance biomarkers from structural and functional interactions in aging and neurodegeneration"
+    },
+    {
+      "doi": "10.1038/s41467-026-75772-5",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13433754",
+      "pmcid_real_doi": "10.3389/fimmu.2026.1815122",
+      "pmcid_real_title": "Targeting CD47-mediated cancer senescence, a novel strategy for cancer immunotherapy.",
+      "canon_pmcid_correct": "PMC13493974",
+      "canon_title": "Chemotherapy-induced senescence promotes stroma stiffness and antioxidant adaptation to promote chemoresistance in pancreatic ductal adenocarcinoma"
+    },
+    {
+      "doi": "10.1038/s41467-026-76664-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13549659",
+      "pmcid_real_doi": "10.21142/2523-2754-1403-2026-294",
+      "pmcid_real_title": "Oral Health in Extreme Environments: A Global Health Challenge.",
+      "canon_pmcid_correct": "PMC13598132",
+      "canon_title": "Eradication of MRSA biofilm-associated implant infections by low-immunogenic sustained-release lysostaphin fused to thermosensitive polypeptides"
+    },
+    {
+      "doi": "10.1038/s41467-026-77785-6",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC13548891",
+      "pmcid_real_doi": "10.1002/smll.74550",
+      "pmcid_real_title": "Upcycling Fungal Mycelium Into Hard Carbon With Zn-Engineered Graphitic Nanodomains for Ultrafast Sodium Storage.",
+      "canon_pmcid_correct": "PMC13680509",
+      "canon_title": "Divergent genome fractionation and adaptation following polyploidy in the Araliaceae"
+    },
+    {
+      "doi": "10.1038/s42003-025-07997-x",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11965239",
+      "pmcid_real_doi": "10.1007/s11065-024-09631-9",
+      "pmcid_real_title": "Neural Correlates of Semantic Interference and Phonological Facilitation in Picture Naming: A Systematic Review and Coordinate-Based Meta-analysis.",
+      "canon_pmcid_correct": "PMC11965370",
+      "canon_title": "Structure-based modeling and engineering of Corynebacterium glutamicum LysE transporter for efficient extrusion of L-arginine"
+    },
+    {
+      "doi": "10.1038/s41467-025-64149-9",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC12518414",
+      "pmcid_real_doi": "10.1007/s10539-025-09998-w",
+      "pmcid_real_title": "A bounded hierarchy framework for the evolution of syntax.",
+      "canon_pmcid_correct": "PMC12518824",
+      "canon_title": "Munc13-4 mediates tumor immune evasion by regulating the sorting and secretion of PD-L1 via exosomes"
+    },
+    {
+      "doi": "10.1038/s41586-024-08307-x",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11711092",
+      "pmcid_real_doi": "10.1038/s41586-024-08169-3",
+      "pmcid_real_title": "Foundation models for fast, label-free detection of glioma infiltration.",
+      "canon_pmcid_correct": "PMC11711094",
+      "canon_title": "Fetal hepatocytes protect the HSPC genome via fetuin-A"
+    },
+    {
+      "doi": "10.1038/s41586-024-08540-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC12158756",
+      "pmcid_real_doi": "10.1038/s41586-025-08866-7",
+      "pmcid_real_title": "Towards conversational diagnostic artificial intelligence.",
+      "canon_pmcid_correct": "PMC11946885",
+      "canon_title": "A crucial role for the cortical amygdala in shaping social encounters"
+    },
+    {
+      "doi": "10.1038/s41556-025-01760-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC12527942",
+      "pmcid_real_doi": "10.1038/s41586-025-09376-2",
+      "pmcid_real_title": "Network synchrony creates neural filters promoting quiescence in Drosophila.",
+      "canon_pmcid_correct": "PMC12527916",
+      "canon_title": "Phase separation of ERCC6L2–CtIP regulates the extent of DNA end resection"
+    },
+    {
+      "doi": "10.1038/s41467-025-56147-8",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11742856",
+      "pmcid_real_doi": "10.1007/s10911-025-09574-8",
+      "pmcid_real_title": "Defective Mammary Epithelial Outgrowth in Transgenic EKAREV-NLS Mice: Correction via Estrogen Supplementation and Genetic Background Modification.",
+      "canon_pmcid_correct": "PMC11742876",
+      "canon_title": "Lymphatic platelet thrombosis limits bone repair by precluding lymphatic transporting DAMPs"
+    },
+    {
+      "doi": "10.1038/s41467-025-61199-x",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC12255873",
+      "pmcid_real_doi": "10.7759/cureus.85889",
+      "pmcid_real_title": "Chronic Nipple Sinus Secondary to Demodex folliculorum Infestation: A Case Report.",
+      "canon_pmcid_correct": "PMC12267439",
+      "canon_title": "Mechanically robust neuroprotective stent by sequential Mg ions release for ischemic stroke therapy"
+    },
+    {
+      "doi": "10.1038/s41467-025-65692-1",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC12657682",
+      "pmcid_real_doi": "10.1007/s12672-025-04023-8",
+      "pmcid_real_title": "Evaluating the carcinogenic potential and molecular mechanisms of 2,3,7,8-tetrachlorodibenzo-p-dioxin in the human stomach using organoids and bulk sequencing data: a multi-machine learning approach combined with computational simulation.",
+      "canon_pmcid_correct": "PMC12660754",
+      "canon_title": "Odoribacter splanchnicus rescues aging-related intestinal P-glycoprotein damage via GDP-L-fucose secretion"
+    },
+    {
+      "doi": "10.1038/s41467-024-44714-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10796953",
+      "pmcid_real_doi": "10.1016/j.jacig.2023.100199",
+      "pmcid_real_title": "Lung sound analysis for predicting recurrent wheezing in preschool children.",
+      "canon_pmcid_correct": "PMC10805922",
+      "canon_title": "Exosomal secreted SCIMP regulates communication between macrophages and neutrophils in pneumonia"
+    },
+    {
+      "doi": "10.1038/s41467-024-45222-1",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10828070",
+      "pmcid_real_doi": "10.1016/j.heliyon.2024.e24557",
+      "pmcid_real_title": "Longitudinal analysis of T2 relaxation time variations following radiotherapy for prostate cancer.",
+      "canon_pmcid_correct": "PMC10827748",
+      "canon_title": "Molecular mechanisms underlying the BIRC6-mediated regulation of apoptosis and autophagy"
+    },
+    {
+      "doi": "10.1038/s41467-024-48418-7",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11111777",
+      "pmcid_real_doi": "10.1038/s41598-024-62338-y",
+      "pmcid_real_title": "How different text display patterns affect cybersickness in augmented reality.",
+      "canon_pmcid_correct": "PMC11109203",
+      "canon_title": "The SUN-family protein Sad1 mediates heterochromatin spatial organization through interaction with histone H2A-H2B"
+    },
+    {
+      "doi": "10.1038/s41467-024-49549-7",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11164935",
+      "pmcid_real_doi": "10.1038/s41398-024-02958-0",
+      "pmcid_real_title": "Hippocampal transcriptome-wide association study and pathway analysis of mitochondrial solute carriers in Alzheimer's disease.",
+      "canon_pmcid_correct": "PMC11183137",
+      "canon_title": "NCF4 attenuates colorectal cancer progression by modulating inflammasome activation and immune surveillance"
+    },
+    {
+      "doi": "10.1038/s41467-024-50464-0",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11258283",
+      "pmcid_real_doi": "10.1038/s41467-024-50385-y",
+      "pmcid_real_title": "A robust cis-Mendelian randomization method with application to drug target discovery.",
+      "canon_pmcid_correct": "PMC11271479",
+      "canon_title": "Ca2+ transients on the T cell surface trigger rapid integrin activation in a timescale of seconds"
+    },
+    {
+      "doi": "10.1038/s41467-024-52678-8",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11443052",
+      "pmcid_real_doi": "10.1038/s41531-024-00793-0",
+      "pmcid_real_title": "TMS-evoked potentials unveil occipital network involvement in patients diagnosed with Parkinson's disease within 5 years of inclusion.",
+      "canon_pmcid_correct": "PMC11442894",
+      "canon_title": "Robust differentiation of human pluripotent stem cells into mural progenitor cells via transient activation of NKX3.1"
+    },
+    {
+      "doi": "10.1038/s41467-024-54488-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11584716",
+      "pmcid_real_doi": "10.1038/s41467-024-54513-6",
+      "pmcid_real_title": "Twin-distortion modulated ultra-low coordination PtRuNi-O<sub>x</sub> catalyst for enhanced hydrogen production from chemical wastewater.",
+      "canon_pmcid_correct": "PMC11584794",
+      "canon_title": "Histone lactylation mediated by Fam172a in POMC neurons regulates energy balance"
+    },
+    {
+      "doi": "10.1038/s41467-024-55033-z",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC11655644",
+      "pmcid_real_doi": "10.1038/s41420-024-02265-z",
+      "pmcid_real_title": "Cardiocutaneous syndrome is caused by aggregation of iASPP mutants.",
+      "canon_pmcid_correct": "PMC11652630",
+      "canon_title": "Apicomplexan mitoribosome from highly fragmented rRNAs to a functional machine"
+    },
+    {
+      "doi": "10.1038/s42003-023-04735-z",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10066202",
+      "pmcid_real_doi": "10.1038/s41598-023-32347-4",
+      "pmcid_real_title": "Mathematical analysis and molecular descriptors of two novel metal-organic models with chemical applications.",
+      "canon_pmcid_correct": "PMC10070494",
+      "canon_title": "WSSV exploits AMPK to activate mTORC2 signaling for proliferation by enhancing aerobic glycolysis"
+    },
+    {
+      "doi": "10.1038/s42003-023-04830-1",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10121599",
+      "pmcid_real_doi": "10.1038/s42003-023-04769-3",
+      "pmcid_real_title": "Lunar gravity prevents skeletal muscle atrophy but not myofiber type shift in mice.",
+      "canon_pmcid_correct": "PMC10124930",
+      "canon_title": "RT-IVT method allows multiplex real-time quantification of in vitro transcriptional mRNA production"
+    },
+    {
+      "doi": "10.1038/s41467-023-39009-z",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10287708",
+      "pmcid_real_doi": "10.1038/s41392-023-01446-z",
+      "pmcid_real_title": "Integrated genetic and epigenetic analysis reveals DNA repair alterations in multifocal hepatocellular carcinoma.",
+      "canon_pmcid_correct": "PMC10290143",
+      "canon_title": "The role of mechano-regulated YAP/TAZ in erectile dysfunction"
+    },
+    {
+      "doi": "10.1038/s41467-023-39958-5",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10359471",
+      "pmcid_real_doi": "10.3389/fphys.2023.1239219",
+      "pmcid_real_title": "Editorial: Discovery of digital biomarkers in the background of big data and advanced machine learning.",
+      "canon_pmcid_correct": "PMC10359415",
+      "canon_title": "Multi-omics analysis of human mesenchymal stem cells shows cell aging that alters immunomodulatory activity through the downregulation of PD-L1"
+    },
+    {
+      "doi": "10.1038/s41467-023-42341-z",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC10575948",
+      "pmcid_real_doi": "10.1038/s41467-023-41948-6",
+      "pmcid_real_title": "A systematic study of key elements underlying molecular property prediction.",
+      "canon_pmcid_correct": "PMC10576099",
+      "canon_title": "Endothelial discoidin domain receptor 1 senses flow to modulate YAP activation"
+    },
+    {
+      "doi": "10.1038/s41467-022-28611-2",
+      "in_master": true,
+      "in_top100": true,
+      "top100_rank": "74",
+      "wrong_pmcid_in_master": "PMC8854659",
+      "pmcid_real_doi": "10.1038/s42003-022-03089-2",
+      "pmcid_real_title": "The Antarctic Weddell seal genome reveals evidence of selection on cardiovascular phenotype and lipid handling.",
+      "canon_pmcid_correct": "PMC8854395",
+      "canon_title": "TrkB agonist antibody ameliorates fertility deficits in aged and cyclophosphamide-induced premature ovarian failure model mice"
+    },
+    {
+      "doi": "10.1038/s41467-021-23823-4",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC8211709",
+      "pmcid_real_doi": "10.1038/s41467-021-24087-8",
+      "pmcid_real_title": "Vpr counteracts the restriction of LAPTM5 to promote HIV-1 infection in macrophages.",
+      "canon_pmcid_correct": "PMC8213717",
+      "canon_title": "Coordination of two enhancers drives expression of olfactory trace amine-associated receptors"
+    },
+    {
+      "doi": "10.1038/s41467-021-21964-0",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC7955079",
+      "pmcid_real_doi": "10.1038/s41598-021-85297-0",
+      "pmcid_real_title": "The impact of atmospheric rivers on rainfall in New Zealand.",
+      "canon_pmcid_correct": "PMC7960722",
+      "canon_title": "A pulsatile release platform based on photo-induced imine-crosslinking hydrogel promotes scarless wound healing"
+    },
+    {
+      "doi": "10.1038/s41467-019-14027-y",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC6954241",
+      "pmcid_real_doi": "10.1038/s41419-019-2212-y",
+      "pmcid_real_title": "Piperlongumine regulates epigenetic modulation and alleviates psoriasis-like skin inflammation via inhibition of hyperproliferation and inflammation.",
+      "canon_pmcid_correct": "PMC6954252",
+      "canon_title": "Natural variation of an EF-hand Ca2+-binding-protein coding gene confers saline-alkaline tolerance in maize"
+    },
+    {
+      "doi": "10.1038/s41467-019-14186-y",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC6981140",
+      "pmcid_real_doi": "10.1038/s41598-020-58055-x",
+      "pmcid_real_title": "Hypoxic environment may enhance migration/penetration of endocrine resistant MCF7- derived breast cancer cells through monolayers of other non-invasive cancer cells in vitro.",
+      "canon_pmcid_correct": "PMC6981167",
+      "canon_title": "Kindlin-2 modulates MafA and β-catenin expression to regulate β-cell function and mass in mice"
+    },
+    {
+      "doi": "10.1038/s41467-020-17525-6",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC7381629",
+      "pmcid_real_doi": "10.1038/s41467-020-17544-3",
+      "pmcid_real_title": "Differential expression of tissue-restricted antigens among mTEC is associated with distinct autoreactive T cell fates.",
+      "canon_pmcid_correct": "PMC7382445",
+      "canon_title": "Therapeutic paradigm of dual targeting VEGF and PDGF for effectively treating FGF-2 off-target tumors"
+    },
+    {
+      "doi": "10.1038/s41467-020-19691-z",
+      "in_master": true,
+      "in_top100": false,
+      "top100_rank": "",
+      "wrong_pmcid_in_master": "PMC7680119",
+      "pmcid_real_doi": "10.2147/ijn.s281976",
+      "pmcid_real_title": "Carbon Dots from <i>Paeoniae Radix Alba</i> Carbonisata: Hepatoprotective Effect.",
+      "canon_pmcid_correct": "PMC7679402",
+      "canon_title": "FAM3D is essential for colon homeostasis and host defense against inflammation associated carcinogenesis"
+    },
+    {
+      "doi": "10.1038/s41467-019-10004-7",
+      "in_master": true,
+      "in_top100": true,
+      "top100_rank": "24",
+      "wrong_pmcid_in_master": "PMC6517386",
+      "pmcid_real_doi": "10.1038/s41598-019-43708-3",
+      "pmcid_real_title": "DEEPred: Automated Protein Function Prediction with Multi-task Feed-forward Deep Neural Networks.",
+      "canon_pmcid_correct": "PMC6517429",
+      "canon_title": "A strongly adhesive hemostatic hydrogel for the repair of arterial and heart bleeds"
+    }
+  ],
+  "pmid_doi_mismatch_graded_csv_34": [
+    {
+      "doi": "10.1038/s41418-026-01838-y",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "42560065",
+      "pmid_real_doi": "10.1177/01461672261462978",
+      "pmid_real_title": "Riding Solo: The Associations Between Singlehood Self-Expansion Potential, Self-Expansion Experiences, and Singlehood Outcomes.",
+      "canon_pmid_correct": "42552397",
+      "canon_title": "The RAB32-USP13 axis facilitates TOM40 mitochondrial localization to promote non-small cell lung cancer progression"
+    },
+    {
+      "doi": "10.1038/s43856-026-01598-3",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41925343",
+      "pmid_real_doi": "10.1097/olq.0000000000002325",
+      "pmid_real_title": "Expedited Partner Therapy Provision for Chlamydia at US College Health Centers, 2023.",
+      "canon_pmid_correct": "42014876",
+      "canon_title": "Chidamide synergizes with cisplatin-etoposide to trigger pyroptosis and anti-tumor immunity in diffuse large B-cell lymphoma"
+    },
+    {
+      "doi": "10.1038/s41467-025-68033-4",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41577781",
+      "pmid_real_doi": "10.1038/s41415-025-9201-6",
+      "pmid_real_title": "Reducing the environmental impact of nitrous oxide in dentistry: a national quality improvement project.",
+      "canon_pmid_correct": "41688427",
+      "canon_title": "Viscoelastic hydrogel primed CAR-macrophage for pulmonary fibrosis treatment"
+    },
+    {
+      "doi": "10.1038/s41467-025-68276-1",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41495186",
+      "pmid_real_doi": "10.1038/s41598-025-32577-8",
+      "pmid_real_title": "A new method based on AVOA-optimized support vector machine for predicting performance characterisitcs during turning aluminium 7068 under graphene nanofluid.",
+      "canon_pmid_correct": "41513664",
+      "canon_title": "Endothelial IRE1α promotes thrombospondin-1 mRNA decay and supports metabolic stress adaptation of pancreatic islets"
+    },
+    {
+      "doi": "10.1038/s41467-026-69539-1",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41663414",
+      "pmid_real_doi": "10.1038/s41467-026-69289-0",
+      "pmid_real_title": "Recombinant zoster vaccine is associated with a reduced risk of dementia.",
+      "canon_pmid_correct": "41720766",
+      "canon_title": "Phosphoglycerate dehydrogenase-mediated serine reprogramming aggravates macrophage hyperinflammation in murine Pseudomonas aeruginosa pneumonia"
+    },
+    {
+      "doi": "10.1038/s41419-025-07807-6",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "40651962",
+      "pmid_real_doi": "10.1038/s41598-025-08421-4",
+      "pmid_real_title": "XPS study and electronic structure of non-doped and Cr&lt;sup&gt;+&lt;/sup&gt; ion implanted CuO thin films.",
+      "canon_pmid_correct": "40595451",
+      "canon_title": "Targeting the TRIM14/USP14 axis enhances radiotherapy efficacy by inducing GPX4 degradation and disrupting ferroptotic defense in HCC"
+    },
+    {
+      "doi": "10.1038/s41422-025-01195-4",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41174208",
+      "pmid_real_doi": "10.1007/978-1-0716-4670-0_15",
+      "pmid_real_title": "Identification and Sequence Characterization of Semi-extractable RNAs.",
+      "canon_pmid_correct": "41286115",
+      "canon_title": "Glucose starvation mimetic aldometanib removes immune barriers permitting mice with hepatocellular carcinoma to live to normal ages"
+    },
+    {
+      "doi": "10.1186/s13073-025-01578-7",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41402904",
+      "pmid_real_doi": "10.1186/s13293-025-00804-6",
+      "pmid_real_title": "Sex differences in cognitive decline and impairment: a scoping review in informatics literature.",
+      "canon_pmid_correct": "41275212",
+      "canon_title": "Genetic atlas of plasma metabolome across 40 human common diseases: mapping causal metabolites to disease risk"
+    },
+    {
+      "doi": "10.1172/jci188872",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "40627456",
+      "pmid_real_doi": "10.1172/jci172198",
+      "pmid_real_title": "Caloric restriction promotes resolution of atherosclerosis in obese mice, while weight regain accelerates its progression.",
+      "canon_pmid_correct": "40663398",
+      "canon_title": "cGAS activation converges with intracellular acidification to promote STING aggregation and pyroptosis in tumor models"
+    },
+    {
+      "doi": "10.1038/s41467-025-59621-5",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "40355422",
+      "pmid_real_doi": "10.1038/s41467-025-59745-8",
+      "pmid_real_title": "Multi-omic analysis reveals a CAF-stemness-governed classification in HCC liver transplant recipients beyond the Milan criteria.",
+      "canon_pmid_correct": "40379682",
+      "canon_title": "USP2 inhibition unleashes CD47-restrained phagocytosis and enhances anti-tumor immunity"
+    },
+    {
+      "doi": "10.1038/s41467-025-62826-3",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "40796547",
+      "pmid_real_doi": "10.1038/s41467-025-62761-3",
+      "pmid_real_title": "Skillful subseasonal soil moisture drought forecasts with deep learning-dynamic models.",
+      "canon_pmid_correct": "40796918",
+      "canon_title": "Genetic architecture of bone marrow fat fraction implies its involvement in osteoporosis risk"
+    },
+    {
+      "doi": "10.1038/s41467-025-63348-8",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "40885735",
+      "pmid_real_doi": "10.1038/s41467-025-63484-1",
+      "pmid_real_title": "Non-invasive action potential recordings using printed electrolyte-gated polymer field-effect transistors.",
+      "canon_pmid_correct": "40897707",
+      "canon_title": "Defective neutrophil-derived exosomes facilitate macrophage activation through miR-122-5p in Behçet’s disease"
+    },
+    {
+      "doi": "10.1038/s41467-025-67238-x",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41402344",
+      "pmid_real_doi": "10.1038/s41467-025-67203-8",
+      "pmid_real_title": "A general framework for nitrogen deposition effects on soil respiration in global forests.",
+      "canon_pmid_correct": "41387722",
+      "canon_title": "Genetic profiling of the circulating proteome in common diseases suggests causal proteins and improves risk prediction"
+    },
+    {
+      "doi": "10.1038/s41423-024-01131-3",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "38291326",
+      "pmid_real_doi": "10.1038/d41586-024-00261-y",
+      "pmid_real_title": "'Like a moth to a flame' - this strange insect behaviour is finally explained.",
+      "canon_pmid_correct": "38267694",
+      "canon_title": "Disulfiram ameliorates STING/MITA-dependent inflammation and autoimmunity by targeting RNF115"
+    },
+    {
+      "doi": "10.1038/s41467-024-46025-0",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "38409280",
+      "pmid_real_doi": "10.1038/s41467-024-46224-9",
+      "pmid_real_title": "Author Correction: The mechanism of low blue light-induced leaf senescence mediated by GmCRY1s in soybean.",
+      "canon_pmid_correct": "38396052",
+      "canon_title": "Targeted delivery of Fc-fused PD-L1 for effective management of acute and chronic colitis"
+    },
+    {
+      "doi": "10.1016/j.apsb.2023.05.017",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "37655320",
+      "pmid_real_doi": "10.1016/j.apsb.2022.12.022",
+      "pmid_real_title": "Plant-derived nanovesicles: Further exploration of biomedical function and application potential.",
+      "canon_pmid_correct": "37655321",
+      "canon_title": "Pharmacological inhibition of BAP1 recruits HERC2 to competitively dissociate BRCA1–BARD1, suppresses DNA repair and sensitizes CRC to radiotherapy"
+    },
+    {
+      "doi": "10.1186/s12929-023-00912-8",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "36973802",
+      "pmid_real_doi": "10.1186/s12894-023-01220-x",
+      "pmid_real_title": "Perineal ultrasound to assess the urethral spatial movement in stress urinary incontinence in women.",
+      "canon_pmid_correct": "36959575",
+      "canon_title": "PES1 reduces CD8+ T cell infiltration and immunotherapy sensitivity via interrupting ILF3-IL15 complex in esophageal squamous cell carcinoma"
+    },
+    {
+      "doi": "10.1038/s41467-023-41690-z",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "37749139",
+      "pmid_real_doi": "10.1038/s41598-023-42733-7",
+      "pmid_real_title": "Electronic correlations in epitaxial CrN thin film.",
+      "canon_pmid_correct": "37749132",
+      "canon_title": "Genome-wide enhancer-gene regulatory maps link causal variants\nto target genes underlying human cancer risk"
+    },
+    {
+      "doi": "10.1038/s41467-022-33932-3",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "36307419",
+      "pmid_real_doi": "10.1038/s41467-022-33863-z",
+      "pmid_real_title": "A doxycycline- and light-inducible Cre recombinase mouse model for optogenetic genome editing.",
+      "canon_pmid_correct": "36280666",
+      "canon_title": "Microglial debris is cleared by astrocytes via C4b-facilitated phagocytosis and degraded via RUBICON-dependent noncanonical autophagy in mice"
+    },
+    {
+      "doi": "10.1007/s11427-021-2099-7",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "35507200",
+      "pmid_real_doi": "10.1007/s11274-022-03259-8",
+      "pmid_real_title": "Evaluation of different bacterial honey isolates as probiotics and their efficient roles in cholesterol reduction.",
+      "canon_pmid_correct": "35508791",
+      "canon_title": "Identification of serum metabolites enhancing inflammatory responses in COVID-19"
+    },
+    {
+      "doi": "10.1083/jcb.202108015",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "35157011",
+      "pmid_real_doi": "10.1001/jamapediatrics.2021.6398",
+      "pmid_real_title": "Higher Risk of Mortality for Individuals Diagnosed With Autism Spectrum Disorder or Attention-Deficit/Hyperactivity Disorder Demands a Public Health Prevention Strategy.",
+      "canon_pmid_correct": "35674692",
+      "canon_title": "SARS-CoV-2 ORF10 impairs cilia by enhancing CUL2ZYG11B activity"
+    },
+    {
+      "doi": "10.1038/s41467-021-24352-w",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "34210975",
+      "pmid_real_doi": "10.1038/s41467-021-24324-0",
+      "pmid_real_title": "High-resolution characterization of gene function using single-cell CRISPR tiling screen.",
+      "canon_pmid_correct": "34215755",
+      "canon_title": "The RNase MCPIP3 promotes skin inflammation by orchestrating myeloid cytokine response"
+    },
+    {
+      "doi": "10.1038/s43018-020-0089-4",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "35121853",
+      "pmid_real_doi": "10.1038/s41596-021-00665-4",
+      "pmid_real_title": "Synthesis of siRNA nanoparticles to silence plaque-destabilizing gene in atherosclerotic lesional macrophages.",
+      "canon_pmid_correct": "35122046",
+      "canon_title": "The deubiquitinase USP25 supports colonic inflammation and bacterial infection and promotes colorectal cancer"
+    },
+    {
+      "doi": "10.1038/s41467-020-19318-3",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "33116125",
+      "pmid_real_doi": "10.1038/s41419-020-03108-2",
+      "pmid_real_title": "Indole hydrazide compound ZJQ-24 inhibits angiogenesis and induces apoptosis cell death through abrogation of AKT/mTOR pathway in hepatocellular carcinoma.",
+      "canon_pmid_correct": "33139700",
+      "canon_title": "RNF115 plays dual roles in innate antiviral responses by catalyzing distinct ubiquitination of MAVS and MITA"
+    },
+    {
+      "doi": "10.1038/s41467-020-19941-0",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "33230129",
+      "pmid_real_doi": "10.1038/s41598-020-77211-x",
+      "pmid_real_title": "Analysis of the three dimensional structure of the kidney glomerulus capillary network.",
+      "canon_pmid_correct": "33273464",
+      "canon_title": "DNA-PK deficiency potentiates cGAS-mediated antiviral innate immunity"
+    },
+    {
+      "doi": "10.1038/s41467-020-19973-6",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "33239620",
+      "pmid_real_doi": "10.1038/s41398-020-01096-7",
+      "pmid_real_title": "Gestational diabetes induces behavioral and brain gene transcription dysregulation in adult offspring.",
+      "canon_pmid_correct": "33257678",
+      "canon_title": "CCL7 recruits cDC1 to promote antitumor immunity and facilitate checkpoint immunotherapy to non-small cell lung cancer"
+    },
+    {
+      "doi": "10.1038/s41467-019-11839-w",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "31451691",
+      "pmid_real_doi": "10.1038/s41467-019-11722-8",
+      "pmid_real_title": "Molecular profiling of tissue biopsies reveals unique signatures associated with streptococcal necrotizing soft tissue infections.",
+      "canon_pmid_correct": "31519886",
+      "canon_title": "Ubiquitination of RIPK1 suppresses programmed cell death by regulating RIPK1 kinase activation during embryogenesis"
+    },
+    {
+      "doi": "10.1038/s41467-019-12145-1",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "31515482",
+      "pmid_real_doi": "10.1038/s41467-019-12056-1",
+      "pmid_real_title": "Carrier lifetime enhancement in halide perovskite via remote epitaxy.",
+      "canon_pmid_correct": "31511519",
+      "canon_title": "Regulation of TRIF-mediated innate immune response by K27-linked polyubiquitination and deubiquitination"
+    },
+    {
+      "doi": "10.1371/journal.pbio.3000525",
+      "in_master": true,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "31774814",
+      "pmid_real_doi": "10.1371/journal.pone.0218690",
+      "pmid_real_title": "Re-modeling of foliar membrane lipids in a seagrass allows for growth in phosphorus-deplete conditions.",
+      "canon_pmid_correct": "31841517",
+      "canon_title": "The deubiquitinase USP6 affects memory and synaptic plasticity through modulating NMDA receptor stability"
+    },
+    {
+      "doi": "10.1038/s41551-024-01208-0",
+      "in_master": false,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "38714892",
+      "pmid_real_doi": "10.1038/s41551-024-01208-4",
+      "pmid_real_title": "Dendritic-cell-targeting virus-like particles as potent mRNA vaccine carriers.",
+      "canon_pmid_correct": "",
+      "canon_title": ""
+    },
+    {
+      "doi": "10.1038/s41392-026-02577-y",
+      "in_master": false,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41714596",
+      "pmid_real_doi": "10.1038/s41392-026-02577-9",
+      "pmid_real_title": "The consensus molecular subtypes of esophageal squamous cell carcinoma.",
+      "canon_pmid_correct": "",
+      "canon_title": ""
+    },
+    {
+      "doi": "10.1186/s12916-025-04046-6",
+      "in_master": false,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "40312349",
+      "pmid_real_doi": "10.1186/s12891-025-08680-2",
+      "pmid_real_title": "The experience and need of patients with cauda equina syndrome caused by lumbar disc herniation: a phenomenological qualitative study.",
+      "canon_pmid_correct": "40223078",
+      "canon_title": "Comforting styles of serious illness conversations: a Swiss wide factorial survey study."
+    },
+    {
+      "doi": "10.1038/s41467-025-66078-8",
+      "in_master": false,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "41402284",
+      "pmid_real_doi": "10.1038/s41467-025-66078-z",
+      "pmid_real_title": "A cis-regulatory element of the PHYTOCHROME A gene confers the submergence escape capacity for amphibious plants.",
+      "canon_pmid_correct": "",
+      "canon_title": ""
+    },
+    {
+      "doi": "10.3389/fimmu.2024.1476479",
+      "in_master": false,
+      "in_top100": false,
+      "wrong_pmid_in_graded_csv": "39659769",
+      "pmid_real_doi": "10.1002/geo2.159",
+      "pmid_real_title": "The conceptual potential of 'more-than-human care': A reflection with an artisanal fishing village in Brazil.",
+      "canon_pmid_correct": "",
+      "canon_title": ""
+    }
+  ],
+  "top100_affiliation_audit": {
+    "top100_matched_epmc_core": 100,
+    "suspect_last2_non_mainland": [
+      {
+        "rank": "9",
+        "tier": "S",
+        "doi": "10.1038/s41556-020-0562-4",
+        "citations": "402",
+        "pi_ledger": "",
+        "inst_ledger": "",
+        "last_affs": [
+          "Department of Medical Oncology, Dana-Farber Cancer Institute, Harvard Medical School, Boston, MA, USA. gordon_freeman@dfci.harvard.edu.",
+          "Department of Pathology, Beth Israel Deaconess Medical Center, Harvard Medical School, Boston, MA, USA. wwei2@bidmc.harvard.edu."
+        ],
+        "hk_tw_mo": false
+      },
+      {
+        "rank": "34",
+        "tier": "S",
+        "doi": "10.1038/s41556-020-0485-0",
+        "citations": "391",
+        "pi_ledger": "",
+        "inst_ledger": "",
+        "last_affs": [
+          "Department of Neurobiology, George S. Wise Faculty of Life Sciences, Tel Aviv University, Tel Aviv, Israel.",
+          "Department of Molecular and Cell Biology, University of California, Berkeley, Berkeley, CA, USA. kluo@berkeley.edu."
+        ],
+        "hk_tw_mo": false
+      },
+      {
+        "rank": "52",
+        "tier": "S",
+        "doi": "10.1038/s41586-022-04888-7",
+        "citations": "91",
+        "pi_ledger": "Yulong He, Changhua Zhang, Anguraj Sadanandam, Axel Behrens",
+        "inst_ledger": "",
+        "last_affs": [
+          "Systems and Precision Cancer Medicine Laboratory, Division of Molecular Pathology, The Institute of Cancer Research, Sutton, UK.",
+          "Centre for Global Oncology, Division of Molecular Pathology, The Institute of Cancer Research, Sutton, UK.",
+          "Cancer Stem Cell Laboratory, The Breast Cancer Now Toby Robins Research Centre, The Institute of Cancer Research, London, UK. Axel.Behrens@icr.ac.uk."
+        ],
+        "hk_tw_mo": false
+      },
+      {
+        "rank": "63",
+        "tier": "S",
+        "doi": "10.1038/s41586-023-06519-1",
+        "citations": "98",
+        "pi_ledger": "",
+        "inst_ledger": "",
+        "last_affs": [
+          "Department of Spine Surgery, Hospital for Special Surgery, New York, NY, USA.",
+          "Department of Pathology and Laboratory Medicine, Weill Cornell Medicine, New York, NY, USA. mag3003@med.cornell.edu.",
+          "Research Division, Hospital for Special Surgery, New York, NY, USA. mag3003@med.cornell.edu."
+        ],
+        "hk_tw_mo": false
+      }
+    ],
+    "manual_followup_note": "Rank 52 (10.1038/s41586-022-04888-7) lists Chinese co-corresponding authors (Yulong He, Changhua Zhang) alongside UK co-corresponding authors. Rank 9 (10.1038/s41556-020-0562-4, Tier S, 402 cites) confirmed all 4 corresponding authors with email are non-Mainland (Japan/US: Miki Y, Sicinski P, Freeman GJ, Wei W) — NON_MAINLAND_LEAK candidate! Ranks 34 and 63 require full corresponding-author check (EuropePMC returned transient HTTP 503 on second query)."
+  },
+  "benign_placeholder_pi_excluded": 27
+}

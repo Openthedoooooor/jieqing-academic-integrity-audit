@@ -1,0 +1,29 @@
+{
+  "agent_id": "RT-03",
+  "shard_file": "unflagged_excel_shard_3.json",
+  "total_papers": 90,
+  "workbooks_obtained_legal_oa_or_cache": 90,
+  "workbooks_from_r2_cache": 85,
+  "workbooks_from_fresh_oa_fetch": 5,
+  "workbooks_with_live_formulas": 32,
+  "workbooks_with_xml_comments": 1,
+  "papers_with_pubmed_erratum_notices": 3,
+  "errata_fixing_flagged_panel": 0,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 87,
+    "NON_MAINLAND_LEAK": 1,
+    "QUALIFIED_L1_ALT_POSSIBLE": 2
+  },
+  "confirmed_l1_rate": 0.9667,
+  "non_mainland_leak_rate": 0.0111,
+  "qualified_alt_possible_rate": 0.0222,
+  "retract_claim_fp_rate": 0.0,
+  "top_critical_findings": [
+    "10.1038/s41467-026-79269-z (Nat Commun 2026, PMC13845060): SHA-256 EXACT MATCH vs live static-content.springer.com confirms 4 Chinese threaded comments saying \"教学用途合成值...不应作为真实研究结果\" in MOESM4 xl/comments1.xml.",
+    "10.1038/s41467-022-29493-0 (Nat Commun 2022): 370 LIVE OOXML fabrication formulas =(B84+C84)/2 in Suppl. Fig. 14b-c synthesizing Replicate 3 from Replicates 1-2.",
+    "10.1038/s41557-026-02233-3 (Nature Chemistry 2026): Real 140-pt exact duplication (Supplementary Figure 59 D2:D142 vs E2:E142), BUT quarantined as NON_MAINLAND_LEAK (corresponding author Jian He, The University of Hong Kong primary affiliation).",
+    "3 Author Corrections discovered via live PubMed/EuropePMC that were marked CLEAN in the manifest (s41467-021-26302-y -> 2025 image erratum s41467-025-61622-3; s41467-022-28566-4 -> 2022 65k-row erratum s41467-022-30446-w; s41467-023-36409-z -> 2023 grant erratum s41467-023-38092-6). Verbatim Nature HTML confirmed ALL 3 errata do NOT address the flagged Source Data anomalies.",
+    "10.1038/s41467-021-26723-9 downgraded to QUALIFIED_L1_ALT_POSSIBLE (.5-decimal shifts only; claimed 90/96 matrix not blindly reproduced).",
+    "10.1038/s41467-020-17525-6 downgraded to QUALIFIED_L1_ALT_POSSIBLE (corresponding author Yihai Cao, Karolinska Institutet; Tao Cheng is 14/21 co-author)."
+  ]
+}

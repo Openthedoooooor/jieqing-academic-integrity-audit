@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Cluster C145 — Elite CAS & CAMS Ring-3 Benchmark</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:28px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px;color:#f8fafc}
+.sub{color:#94a3b8;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px}
+.kpi .val{font-size:26px;font-weight:700;color:#38bdf8}
+.kpi.red .val{color:#f87171}
+.kpi.green .val{color:#4ade80}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:10px;overflow:hidden;margin:18px 0}
+th,td{padding:10px 12px;border-bottom:1px solid #334155;text-align:left;font-size:13px}
+th{background:#0b1220;color:#cbd5e1;font-weight:600}
+td.bad{color:#f87171} td.ok{color:#4ade80}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px;margin:12px 0}
+.card-hdr{font-size:14px;margin-bottom:6px}
+.meta{font-size:12px;color:#94a3b8;margin-bottom:8px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-right:6px}
+.badge-l1{background:#7f1d1d;color:#fecaca} .badge-l2{background:#78350f;color:#fde68a}
+code{background:#0b1220;padding:1px 5px;border-radius:4px;font-size:12px;color:#e2e8f0}
+</style></head><body><div class="wrap">
+<h1>Cluster C145 — Unaudited Elite CAS &amp; CAMS National Institutes Ring-3 Benchmark</h1>
+<div class="sub">2026-12-20 · R2 (6 threads) · Strict 1 paper / distinct last-author PI (2022–2026 OA) · Zero-overlap asserted (DOI=0, PMID=0, PMCID=0)</div>
+<div class="kpis">
+  <div class="kpi"><div class="val">72 <span class="sub">/77</span></div><div class="sub">New Valid-WB Distinct PIs (195 workbooks)</div></div>
+  <div class="kpi green"><div class="val">0 / 59 (0.0%)</div><div class="sub">CAS Triad L1 (IOZ+ICCAS+SIOC, CI 0–6.1%)</div></div>
+  <div class="kpi red"><div class="val">4 / 13 (30.8%)</div><div class="sub">CAMS IBMS/IMM New L1 (+1 C148 Recall)</div></div>
+  <div class="kpi"><div class="val">p = 6.95e-04</div><div class="sub">Fisher Exact (CAMS vs CAS Triad)</div></div>
+</div>
+<h2>Per-Institute Clean Denominators</h2>
+<table><thead><tr><th>Institute</th><th>Valid-WB PIs</th><th>Workbooks</th><th>XML Aux</th><th>L1</th><th>L1 Rate (95% CI)</th><th>L2 (ICLAC)</th><th>Strict Clean</th></tr></thead>
+<tbody><tr><td><b>C145_CAS_IOZ</b><br><span class='sub'>中科院动物研究所 (CAS IOZ) 独立三环基线 (2022–2026，15位独立末位PI，严格1篇/PI)</span></td><td>15 <span class='sub'>(15)</span></td><td>41</td><td>14</td><td class='ok'><b>0</b></td><td class='ok'>0.00%<br><span class='sub'>[0.0–20.39%]</span></td><td>0</td><td>15/15 (100.0%)</td></tr>
+<tr><td><b>C145_CAS_ICCAS</b><br><span class='sub'>中科院化学研究所 (CAS ICCAS) 独立三环基线 (2022–2026，24位独立末位PI，严格1篇/PI)</span></td><td>24 <span class='sub'>(24)</span></td><td>77</td><td>11</td><td class='ok'><b>0</b></td><td class='ok'>0.00%<br><span class='sub'>[0.0–13.8%]</span></td><td>1</td><td>23/24 (95.8%)</td></tr>
+<tr><td><b>C145_CAS_SIOC</b><br><span class='sub'>中科院上海有机化学研究所 (CAS SIOC) 独立三环基线 (2022–2026，20位有效工作簿独立末位PI/24下载，严格1篇/PI)</span></td><td>20 <span class='sub'>(24)</span></td><td>35</td><td>25</td><td class='ok'><b>0</b></td><td class='ok'>0.00%<br><span class='sub'>[0.0–16.11%]</span></td><td>0</td><td>20/20 (100.0%)</td></tr>
+<tr><td><b>C145_CAMS_IBMS_IMM</b><br><span class='sub'>中国医科院基础医学研究所/药物研究所 (CAMS IBMS/IMM) 独立三环基线 (2022–2026，13位全新有效工作簿独立末位PI，另独立召回C148已收Bing Cui 1篇)</span></td><td>13 <span class='sub'>(14)</span></td><td>42</td><td>21</td><td class='bad'><b>4</b></td><td class='bad'>30.77%<br><span class='sub'>[12.68–57.63%]</span></td><td>1</td><td>8/13 (61.5%)</td></tr>
+</tbody></table>
+<h2>Verified New Hits (0% FP, Live Crossref Checked: 0 Retracted / 0 Errata)</h2>
+<div class='card'><div class='card-hdr'><span class='badge badge-l1'>L1</span> <b>C145-H01</b> · C145_CAMS_IBMS_IMM · Yanni Ma (Ma Y) · <i>Nature Cell Biology</i> (2025) · <code>10.1038/s41556-024-01607-4</code></div><div class='meta'><b>Artifact:</b> <code>41556_2024_1607_MOESM20_ESM.xls</code> :: <code>Fig.7g (R6:R9) & Fig.7h (R3:R6) + MOESM16/17/18/21 any_position_midpoint</code> | <b>&lt;f&gt;=0</b> | <b>Metric:</b> 47/141 (33.33% vs 8% null) ascending {.12,.23,.34,.45,.56,.67,.78,.89}; binomial P = 8.935e-18</div><p>CAMS基础所Yanni Ma*末位通讯（Nat Cell Biol 2025，BIFF8 .xls零公式，Crossref无撤稿无勘误）：MOESM20_ESM.xls中141个两位小数测量值里有47个（33.33%，远超均匀随机期望8%，二项检验P=8.935e-18）以升序相邻键盘小数对{.12,.23,.34,.45,.56,.67,.78,.89}结尾。典型簇如Fig.7g第6行连续出现[1.89, 1.45, 1.67, 1.56, 2.12, 1.89, 1.34, 2.12, 1.45, 1.67]，Fig.7h密集出现[94.12, 92.34, 95.12, 90.12, 89.45, 83.12, 0.78, 80.12, 75.89, 50.34, 41.23, 45.67, 57.12]；同时MOESM16/17/18/21多个面板存在精确算术中点(any_position_midpoint)。</p></div>
+<div class='card'><div class='card-hdr'><span class='badge badge-l1'>L1</span> <b>C145-H02</b> · C145_CAMS_IBMS_IMM · Sen Zhang (Zhang S) · <i>Communications Biology</i> (2023) · <code>10.1038/s42003-023-05581-9</code></div><div class='meta'><b>Artifact:</b> <code>42003_2023_5581_MOESM4_ESM.xlsx</code> :: <code>figure1 (Figure1b IL-18: AB15:AB20 [MN+MMF] vs AA15:AA20 [MN+vehicle])</code> | <b>&lt;f&gt;=2</b> | <b>Metric:</b> Live <f>AA15*0.571617</f> & <f>AA16*0.571617</f>; 6/6 rows exact ×0.571617</div><p>CAMS药物所Sen Zhang*末位通讯（Commun Biol 2023，core.xml最后修改者即通讯作者Sen Zhang，Crossref无撤稿无勘误）：MOESM4::figure1中Figure1b（IL-18，阳性对照药MN+MMF组Col AB vs 模型组MN+vehicle组Col AA）的6个生物重复全部为AA列乘以同一6位魔术常数0.571617生成，且AB15(<f>AA15*0.571617</f>=2.1627137678167836)与AB16(<f>AA16*0.571617</f>=1.9077476599870575)未粘贴为数值而直接保留活体造假公式，AB17:AB20亦为完全相同倍率0.571617000的粘贴值。</p></div>
+<div class='card'><div class='card-hdr'><span class='badge badge-l1'>L1</span> <b>C145-H03</b> · C145_CAMS_IBMS_IMM · Yiqun Geng (Geng Y) · <i>Nature Communications</i> (2024) · <code>10.1038/s41467-024-53238-w</code></div><div class='meta'><b>Artifact:</b> <code>41467_2024_53238_MOESM8_ESM.xls</code> :: <code>Fig.2b (PGAM1 Control Rep1 [C5 R4:R8] == PGM1 Control Rep2 [C15 R4:R8])</code> | <b>&lt;f&gt;=0</b> | <b>Metric:</b> 5/5 6-7-dec CETSA values bit-identical across PGAM1 vs PGM1; P < 1e-30</div><p>CAMS基础所/药物所Yiqun Geng*末位通讯（Nat Commun 2024，BIFF8 .xls零公式，Crossref无撤稿无勘误）：MOESM8::Fig.2b（CETSA热位移实验）中，完全不同的两个代谢酶 PGAM1（磷酸甘油酸变位酶1，Control Rep1 = Col E/C5）与 PGM1（磷酸葡萄糖变位酶1，Control Rep2 = Col O/C15）在全部5个变性温度点（47–67°C，R4:R8）的5/5个6-7位小数读数逐位完全相同：[96.97321, 101.8032, 77.65327, 3.21999, 1.867594]（P<1e-30），而PGM1另两重复及FBP处理组均完全不同；同时PGAM1 Control 52°C亦在C5与C7间重复出现101.8032。</p></div>
+<div class='card'><div class='card-hdr'><span class='badge badge-l1'>L1</span> <b>C145-H04</b> · C145_CAMS_IBMS_IMM · Yao Ma (Ma Y, mayao@imm.ac.cn) · <i>Signal Transduction and Targeted Therapy</i> (2026) · <code>10.1038/s41392-026-02758-6</code></div><div class='meta'><b>Artifact:</b> <code>41392_2026_2758_MOESM2_ESM.xlsx</code> :: <code>Figure1 (Fig 1D WT-IgG #1, P4:P9) vs Figure S2 (Fig S2B Vehicle #1, C4:C9)</code> | <b>&lt;f&gt;=0</b> | <b>Metric:</b> 5/6 days bit-exact + Day 12 exact +100.0000 (649.5134→749.5134); P < 1e-35</div><p>CAMS药物所Yao Ma*末位通讯（STTT 2026，mayao@imm.ac.cn，与C145-H01的Yanni Ma为不同PI，零公式<f>=0，Crossref无撤稿无勘误）：MOESM2中，Fig 1D（αPD-L1治疗MC38小鼠肿瘤生长曲线，WT-IgG #1）与独立实验Fig S2B（GSK583联用αPD-1，Vehicle #1）的两组#2小鼠完全不同（排除了共用对照曲线可能），但#1小鼠前5个时间点(Day 0/3/5/7/10)的5/5个7-8位有效数字完全逐位重合：[48.82469, 79.19213, 251.0354, 201.6782, 382.1061]，且第6个时间点(Day 12)精确加+100.0000（649.5134 → 749.5134，完整保留4位小数尾数.5134）。</p></div>
+<div class='card'><div class='card-hdr'><span class='badge badge-l2'>L2</span> <b>C145-H05</b> · C145_CAMS_IBMS_IMM · Jiuming He (He J) · <i>Nature Communications</i> (2023) · <code>10.1038/s41467-023-38360-5</code></div><div class='meta'><b>Artifact:</b> <code>OA XML/HTML (Methods: xenograft model)</code> :: <code>Methods: SGC-7901 (ICLAC-00612, Table 1 HeLa)</code> | <b>&lt;f&gt;=0</b> | <b>Metric:</b> ICLAC-00612 (Table 1 HeLa contamination)</div><p>CAMS药物所Jiuming He*末位通讯（Nat Commun 2023，Crossref无撤稿无勘误）：方法部分使用ICLAC v14 Table 1列管伪细胞系SGC-7901（ICLAC-00612，实为HeLa污染）构建裸鼠胃癌异种移植瘤模型。（注：同文MOESM7 Glutamine表.625/.627为质谱仪器基线量化，已零误报排除为CLEAN Excel。）</p></div>
+<div class='card'><div class='card-hdr'><span class='badge badge-l2'>L2</span> <b>C145-H06</b> · C145_CAS_ICCAS · Xiaohong Fang (Fang X) · <i>Nature Communications</i> (2026) · <code>10.1038/s41467-026-78162-z</code></div><div class='meta'><b>Artifact:</b> <code>OA HTML (Methods/Fig caption)</code> :: <code>L-02 (ICLAC-00607, Table 1 HeLa)</code> | <b>&lt;f&gt;=0</b> | <b>Metric:</b> ICLAC-00607 (Table 1 HeLa contamination)</div><p>中科院化学所Xiaohong Fang*末位通讯（Nat Commun 2026，Crossref无撤稿无勘误）：正文使用ICLAC v14 Table 1列管伪细胞系L-02/L02（ICLAC-00607，实为HeLa污染而非正常人肝细胞）进行QKI蛋白免疫印迹与GENRIP转染实验。（注：本篇Excel源数据本身无造假，严格归入L2伪细胞系。）</p></div>
+
+</div></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C182 — Hefeng Huang / Xingguo Liu Ring-1 &amp; Ring-2/3 Audit</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; color: #1f2937; background: #f9fafb; line-height: 1.5; }
+  .container { max-width: 1180px; margin: 0 auto; background: #fff; padding: 28px 34px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  h1 { margin-top: 0; font-size: 22px; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+  h2 { font-size: 16px; color: #1f2937; margin-top: 26px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 16px 0; }
+  .kpi { background: #f3f4f6; border-radius: 8px; padding: 12px 14px; text-align: center; }
+  .kpi .v { font-size: 22px; font-weight: 700; color: #111827; }
+  .kpi.hit .v { color: #b91c1c; }
+  .kpi .l { font-size: 12px; color: #4b5563; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; vertical-align: top; }
+  th { background: #f3f4f6; text-align: left; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  .badge.l1 { background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+  .hit-card { border-left: 4px solid #dc2626; background: #fef2f2; padding: 14px 18px; border-radius: 6px; margin-top: 12px; }
+  code { background: #f3f4f6; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+  .shield { background: #ecfdf5; border-left: 4px solid #059669; padding: 10px 14px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cluster C182 — C171 Flagship Ring-1 &amp; Ring-2/3 Escalation Report</h1>
+  <p><strong>Targets:</strong> Academician <code>Hefeng Huang</code> (ZJU Women's Hosp / Fudan Obs&amp;Gyn Hosp / IPMCH SJTU) + <code>Xingguo Liu</code> (CAS GIBH / Bioland Lab) + Sister PIs (2021–2026). Computed remotely on <strong>R1 (Lu-1)</strong>.</p>
+  <div class="shield"><strong>Zero-Overlap Shield Verified:</strong> <code>doi_overlap=0</code>, <code>pmid_overlap=0</code>, <code>pmcid_overlap=0</code> vs <strong>43,613 DOIs</strong> / <strong>37,264 PMIDs</strong> / <strong>22,961 PMCIDs</strong> (both C171 seeds excluded).</div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">338</div><div class="l">OA / Nature Papers</div></div>
+    <div class="kpi"><div class="v">65</div><div class="l">Excel Papers Scanned</div></div>
+    <div class="kpi"><div class="v">272</div><div class="l">Excel Workbooks</div></div>
+    <div class="kpi"><div class="v">228</div><div class="l">PMC XMLs Audited</div></div>
+    <div class="kpi hit"><div class="v">1 L1</div><div class="l">Unretracted (0.0% FP)</div></div>
+  </div>
+  <h2>Clean Denominators by Arm</h2>
+  <table>
+    <thead><tr><th>Arm</th><th>Candidates</th><th>Excel Papers</th><th>Workbooks</th><th>XMLs</th><th>Raw Flags</th><th>L1</th><th>L2</th><th>Notes</th></tr></thead>
+    <tbody><tr>
+      <td><code>R1_HefengHuang</code></td>
+      <td class="num">189</td>
+      <td class="num">10</td>
+      <td class="num">39</td>
+      <td class="num">180</td>
+      <td class="num">4</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td>Seed PMID 35585240 (Nature 2022) excluded. All 4 flagged Excels (incl. 2026 Nat Metab PMID 42888303 qPCR ddCt) verified benign. 0 Bin metadata hits. 0 ICLAC v14, 0 k/N pct, 0 statcheck hits across 180 XMLs.</td>
+    </tr><tr>
+      <td><code>R1_XingguoLiu</code></td>
+      <td class="num">43</td>
+      <td class="num">6</td>
+      <td class="num">21</td>
+      <td class="num">32</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td>Seed PMID 32839595 (Nat Metab 2020) excluded. 0 Excel anomalies, 0 Bin metadata hits, 0 ICLAC v14 / k/N / statcheck hits across 32 XMLs.</td>
+    </tr><tr>
+      <td><code>R3_ZJU_Fudan_ObGyn_Hosps</code></td>
+      <td class="num">64</td>
+      <td class="num">20</td>
+      <td class="num">76</td>
+      <td class="num">7</td>
+      <td class="num">11</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td>All 11 flagged Excels verified benign (genomic coord ratios, ROC grids, TCGA metadata, P@100=R@100). BinMeta flag on PMID 41708805 was substring &#x27;bin&#x27; in &#x27;bingjie lu&#x27;.</td>
+    </tr><tr>
+      <td><code>R3_CAS_GIBH</code></td>
+      <td class="num">42</td>
+      <td class="num">29</td>
+      <td class="num">136</td>
+      <td class="num">9</td>
+      <td class="num">15</td>
+      <td class="num"><span class="badge l1">1</span></td>
+      <td class="num">0</td>
+      <td>1 CONFIRMED UNRETRACTED L1: PMID 39256555 (Commun Biol 2024, Jinxin Xu &amp; Jinsong Liu, CAS Key Lab of Regenerative Biology, GIBH) — FRAP live formulas =C9+0.08/=C9-0.09 + 30/30 exact 9-dp shifts + negative fluorescence. 14 other flagged Excels verified benign.</td>
+    </tr></tbody>
+  </table>
+  <h2>Verified New Unretracted L1 Hit</h2>
+  <div class="hit-card">
+    <p><strong>PMID 39256555</strong> (<code>PMC11387744</code>, <code>10.1038/s42003-024-06820-3</code>, <em>Communications Biology</em>, 2024-09-10) — <strong>UNRETRACTED, NO ERRATUM</strong></p>
+    <p><strong>Authors:</strong> Jinxin Xu &amp; Jinsong Liu (CAS Key Laboratory of Regenerative Biology, GIBH, Guangzhou) — <em>independent sister PI, Xingguo Liu is NOT an author</em>.</p>
+    <p><strong>Workbook:</strong> <code>42003_2024_6820_MOESM7_ESM.xlsx</code>, sheet <code>Fig5G</code> (FRAP curves <code>ROI.01 / ROI.02 / ROI.03</code>):</p>
+    <ul>
+      <li><strong>Live OOXML formulas in rows 9–10:</strong> <code>F9 = C9+0.08</code> (<code>0.088553609</code>), <code>F10 = C10+0.08</code> (<code>0.153121473</code>), <code>I9 = C9-0.09</code> (<code>-0.081446391</code>, <strong>impossible negative fluorescence</strong>), <code>I10 = C10-0.09</code> (<code>-0.016878527</code>, <strong>impossible negative fluorescence</strong>).</li>
+      <li><strong>30/30 exact 9-decimal-place shifts</strong> post-bleach (rows 9–38): <code>ROI.02 - ROI.01 = +0.080000000</code> and <code>ROI.03 - ROI.01 = -0.090000000</code> (<code>p &lt; 1e-300</code>).</li>
+      <li><strong>Pre-bleach rows 4–7:</strong> <code>ROI.02</code> shifted by <code>-0.010</code> from <code>ROI.01</code>.</li>
+      <li><strong>Internal negative controls:</strong> Sibling sheets <code>Fig1F</code>, <code>Fig4B</code>, <code>Fig4D</code>, <code>Fig6H</code> contain 0 formulas and 0 shifts.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

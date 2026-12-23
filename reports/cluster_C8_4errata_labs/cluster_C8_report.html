@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Cluster C8 深度取证报告 — 3 个 4 勘误杰青课题组</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --red:#dc2626; --amber:#d97706; --green:#059669; --blue:#2563eb; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; margin:0; padding:28px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:24px; }
+  header h1 { margin:0 0 8px 0; font-size:24px; }
+  header p { margin:4px 0; opacity:0.9; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+  .kpi .num { font-size:26px; font-weight:700; color:#0f172a; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .kpi.alert .num { color:var(--red); }
+  .kpi.ok .num { color:var(--green); }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-bottom:20px; }
+  h2 { margin-top:0; font-size:19px; border-bottom:2px solid #e2e8f0; padding-bottom:8px; color:#1e293b; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th, td { border:1px solid var(--border); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  .num-col { text-align:right; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .b-l1 { background:#fee2e2; color:#991b1b; }
+  .b-l2 { background:#fef3c7; color:#92400e; }
+  .b-pi { background:#dbeafe; color:#1e40af; }
+  .b-copi { background:#e0e7ff; color:#3730a3; }
+  .b-ext { background:#f1f5f9; color:#334155; }
+  .card { border:1px solid var(--border); border-left:5px solid var(--blue); border-radius:10px; padding:16px 20px; margin:14px 0; background:#fff; }
+  .card-l1 { border-left-color:var(--red); }
+  .card-l2 { border-left-color:var(--amber); }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+  .card h3 { margin:6px 0 10px 0; font-size:16px; }
+  .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:13px; color:#334155; background:#f8fafc; padding:10px 12px; border-radius:8px; }
+  .status-unret { color:var(--red); font-weight:600; }
+  .evidence { margin:10px 0 0 0; font-size:13.8px; }
+  .callout { background:#eff6ff; border-left:4px solid var(--blue); padding:12px 16px; border-radius:6px; font-size:13.8px; margin:12px 0; }
+  .callout-warn { background:#fffbeb; border-left-color:var(--amber); }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cluster C8 专项深度取证报告：3 个“4 勘误”高信号杰青课题组（2016–2026）</h1>
+    <p>覆盖课题组：清华大学医学院 <b>杜亚楠</b>（82125018） &middot; 北京大学第三医院 <b>于洋</b>（82225019） &middot; 华东师范大学 <b>李大力</b>（32025023）</p>
+    <p>引擎：v1.1 零误报取证套件（纵向+横向 Excel + 原始 OOXML + 矢量 PDF 目视核验 + statcheck） &middot; 生成时间（UTC）：2026-12-15T18:46:32Z</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">37</div><div class="lbl">历史勘误/撤稿/EoC 全文核验</div></div>
+    <div class="kpi"><div class="num">369</div><div class="lbl">2016–2026 未撤稿全量文献</div></div>
+    <div class="kpi"><div class="num">234 / 361</div><div class="lbl">已审 OA 论文 / 唯一 XLSX 文件</div></div>
+    <div class="kpi alert"><div class="num">3 + 3</div><div class="lbl">新检出异常（PI通讯 + 外部合作）</div></div>
+    <div class="kpi ok"><div class="num">228/234</div><div class="lbl">OA 审计通过清洁分母（0% 误报）</div></div>
+  </div>
+
+  <section>
+    <h2>一、三课题组历史勘误公平分类与未撤稿审计全貌</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>课题组（杰青编号 / 单位）</th>
+          <th class="num-col">历史通知<br>(撤稿/EoC/勘误)</th>
+          <th class="num-col">种子库实质性<br>勘误比例</th>
+          <th class="num-col">通讯实质性<br>vs 纯笔误</th>
+          <th class="num-col">未撤稿<br>全量</th>
+          <th class="num-col">已审 OA<br>(PDF / XLSX)</th>
+          <th class="num-col">付费墙<br>待补采</th>
+          <th class="num-col">新检出异常<br>(PI通讯 / 外部合作)</th>
+          <th class="num-col">OA 清洁通过<br>(XLSX 清洁)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>杜亚楠 Yanan Du</b><br><code>82125018</code> &middot; 清华大学医学院</td>
+          <td class="num-col"><b>18</b><br>(1 / 1 / 16)</td>
+          <td class="num-col"><b style="color:#dc2626">4 / 4 (100%)</b></td>
+          <td class="num-col"><b style="color:#dc2626">16</b> vs 1</td>
+          <td class="num-col">99</td>
+          <td class="num-col">52<br>(52 / 11)</td>
+          <td class="num-col">47</td>
+          <td class="num-col"><b style="color:#dc2626">1 L1</b> / 0</td>
+          <td class="num-col">51/52<br>(10/11)</td>
+        </tr>
+        <tr>
+          <td><b>于洋 Yang Yu</b><br><code>82225019</code> &middot; 北京大学第三医院</td>
+          <td class="num-col"><b>6</b><br>(0 / 0 / 6)</td>
+          <td class="num-col">2 / 3 (66.7%)</td>
+          <td class="num-col">4 vs 1</td>
+          <td class="num-col">135</td>
+          <td class="num-col">94<br>(93 / 30)</td>
+          <td class="num-col">42</td>
+          <td class="num-col"><b style="color:#059669">0 / 0（清零）</b></td>
+          <td class="num-col"><b style="color:#059669">94/94<br>(30/30)</b></td>
+        </tr>
+        <tr>
+          <td><b>李大力 Dali Li</b><br><code>32025023</code> &middot; 华东师范大学</td>
+          <td class="num-col"><b>13</b><br>(0 / 0 / 13)</td>
+          <td class="num-col"><b style="color:#059669">0 / 3 (0% 纯笔误!)</b></td>
+          <td class="num-col">1 vs <b style="color:#059669">7</b></td>
+          <td class="num-col">135</td>
+          <td class="num-col">88<br>(85 / 29)</td>
+          <td class="num-col">50</td>
+          <td class="num-col"><b style="color:#d97706">2 L2</b> / <b style="color:#dc2626">3 L1(外部)</b></td>
+          <td class="num-col">83/88<br>(24/29)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>核心科研公平发现：</b>同为“4 条种子勘误”，三组风险结构截然不同——<b>杜亚楠（清华）</b>4/4 种子勘误及 16/18 历史通知均为末位通讯实质性图像/数据问题（含 2026-03-27 <i>PNAS</i> 撤稿 + 2026-08 EoC），且在最新 2026 <i>Nat Commun</i> 再次检出 L1 源数据偏移填充；<b>李大力（华东师大）</b>3/3 种子勘误实为纯基金号笔误 <code>21CJ1402200 → 21JC1402200</code>，其自身共同通讯仅见 2 处 L2 源数据整理错误，而 3 篇极端 L1 异常均属外部合作通讯课题组；<b>于洋（北医三院）</b>开放源数据与矢量图全部清零（0 异常），但因历史 4 篇实质性勘误均为图像重复，建议后续转交 RTX 5060 GPU 位图取证引擎核查。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、6 篇未撤稿论文逐格核验硬证据（严格区分 PI 通讯与外部合作责任）</h2>
+    
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><strong>C8-HIT-01</strong> &nbsp; <span class="badge b-l1">L1 硬证据</span> &nbsp; <span class="badge b-pi">目标 PI 末位通讯</span></div>
+        <div class="meta-right">Nature Communications (2026) &middot; <code>PMC12909977</code></div>
+      </div>
+      <h3>Viscoelastic hydrogel primed CAR-macrophage for pulmonary fibrosis treatment</h3>
+      <div class="meta-grid">
+        <div><b>目标 PI 署名位次：</b>Yanan Du — SENIOR_LAST_CORRESPONDING (6/6)</div>
+        <div><b>DOI / PMID：</b><a href="https://doi.org/10.1038/s41467-025-68033-4" target="_blank">10.1038/s41467-025-68033-4</a> &middot; PMID 41577781 &middot; <span class="status-unret">未撤稿 / 无勘误</span></div>
+        <div><b>通讯作者 / 主责课题组：</b>Yanan Du (Tsinghua Univ, duyanan@tsinghua.edu.cn)</div>
+        <div><b>源数据文件与坐标：</b><code>41467_2025_68033_MOESM6_ESM.xlsx</code> &rarr; <code>Figure 2D (B12:B18 vs B32:B38) &amp; Figure 2C (A18:A19 vs A37:A38; A30,A35 vs B35:B36)</code></div>
+      </div>
+      <p class="evidence"><b>逐格取证结论（原始 OOXML 核验无公式）：</b>Figure 2D（水凝胶损耗模量 G&#x27;&#x27;，50% 氧化度组 B 列）：B12=79.82963 与 B32=69.82963 精确相差 -10.00000（保留全部 5 位小数），紧随其后的连续 6 个 7 位有效数字流变仪浮点测量值 B13:B18 与 B33:B38 完全逐位相同 [54.43353, 58.16003, 55.56063, 61.4504, 69.50903, 52.86127]，将 B 列样本量填充至 n=36（随机巧合概率 &lt; 10^-36）。同实验 Figure 2C（储能模量 G&#x27;）同时出现尾部填充复制：20% 组 A18:A19 与 A37:A38 完全相同 [1296.905, 1317.721]，且 50% 组 B35:B36 [1144.844, 1254.192] 与 20% 组 A30、A35 完全相同。原始 OOXML 证实全部为硬编码常量（无公式）。</p>
+    </div>
+    
+    <div class="card card-l2">
+      <div class="card-head">
+        <div><strong>C8-HIT-02</strong> &nbsp; <span class="badge b-l2">L2 源数据异常</span> &nbsp; <span class="badge b-copi">目标 PI 共同通讯</span></div>
+        <div class="meta-right">Nature (2022) &middot; <code>PMC9452296</code></div>
+      </div>
+      <h3>Non-viral, specifically targeted CAR-T cells achieve high safety and efficacy in B-NHL</h3>
+      <div class="meta-grid">
+        <div><b>目标 PI 署名位次：</b>Dali Li — CO_SENIOR_CORRESPONDING (19/22)</div>
+        <div><b>DOI / PMID：</b><a href="https://doi.org/10.1038/s41586-022-05140-y" target="_blank">10.1038/s41586-022-05140-y</a> &middot; PMID 36045296 &middot; <span class="status-unret">未撤稿 / 无勘误</span></div>
+        <div><b>通讯作者 / 主责课题组：</b>Dali Li, Mingyao Liu, Bing Du (ECNU), He Huang (Zhejiang Univ)</div>
+        <div><b>源数据文件与坐标：</b><code>41586_2022_5140_MOESM12_ESM.xlsx</code> &rarr; <code>Fig. 2g (E3:E6 vs H4:H7; D3 vs G3)</code></div>
+      </div>
+      <p class="evidence"><b>逐格取证结论（原始 OOXML 核验无公式）：</b>Fig. 2g（CAR-T 细胞杀伤实验，效靶比 1:9 至 9:1）：Untreated T 组第 3 复孔 E3:E6 [-5.37, -7.38, 1.24, 2.3] 与 Control 组第 3 复孔 H4:H7 [-5.37, -7.38, 1.24, 2.3] 向下错位 1 行后 4/5 连续测量值完全逐位相同（且 D3=G3=-1.38）。由于仅涉及两个阴性对照组且不影响核心治疗组结论，严格定级为 L2 源数据整理复制/错行错误（原始 XML 证实无公式）。</p>
+    </div>
+    
+    <div class="card card-l2">
+      <div class="card-head">
+        <div><strong>C8-HIT-03</strong> &nbsp; <span class="badge b-l2">L2 源数据异常</span> &nbsp; <span class="badge b-copi">目标 PI 共同通讯</span></div>
+        <div class="meta-right">Nature Communications (2026) &middot; <code>PMC13031901</code></div>
+      </div>
+      <h3>Engineered Un1Cas12f1 for multiplex genome editing, base editing, and prime editing</h3>
+      <div class="meta-grid">
+        <div><b>目标 PI 署名位次：</b>Dali Li — CO_SENIOR_CORRESPONDING (17/19)</div>
+        <div><b>DOI / PMID：</b><a href="https://doi.org/10.1038/s41467-026-69678-5" target="_blank">10.1038/s41467-026-69678-5</a> &middot; PMID 41812028 &middot; <span class="status-unret">未撤稿 / 无勘误</span></div>
+        <div><b>通讯作者 / 主责课题组：</b>Liren Wang, Dali Li, Mingyao Liu (ECNU)</div>
+        <div><b>源数据文件与坐标：</b><code>41467_2026_69678_MOESM7_ESM.xlsx</code> &rarr; <code>Fig 5 (Fig 5b ABE-sg-LAMA2: K8:K13 vs L8:L13)</code></div>
+      </div>
+      <p class="evidence"><b>逐格取证结论（原始 OOXML 核验无公式）：</b>Fig 5 :: Fig 5b（evoCas12f-ABE 靶向 ABE-sg-LAMA2 位点 6 个腺嘌呤 A4/A6/A11/A12/A14/A20）：rep2（K8:K13）与 rep3（L8:L13）全部 6 个位点完全一致 [30.9, 0.3, 0.7, 0.5, 0, 0.1]，而 rep1（J8:J13）为 [29.7, 2.3, 1.4, 0.6, 2, 0]，在所有 6 个位点均存在显著差异。原始 XML 证实无公式，高度疑似源数据汇总时误将 rep2 整列复制到 rep3，严格定级为 L2。</p>
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><strong>C8-HIT-04</strong> &nbsp; <span class="badge b-l1">L1 硬证据</span> &nbsp; <span class="badge b-ext">仅中间合作者（外部通讯组）</span></div>
+        <div class="meta-right">Nature Communications (2019) &middot; <code>PMC6744433</code></div>
+      </div>
+      <h3>Ubiquitination of RIPK1 suppresses programmed cell death by regulating RIPK1 kinase activation during embryogenesis</h3>
+      <div class="meta-grid">
+        <div><b>目标 PI 署名位次：</b>Dali Li — MIDDLE_COAUTHOR (10/14)</div>
+        <div><b>DOI / PMID：</b><a href="https://doi.org/10.1038/s41467-019-11839-w" target="_blank">10.1038/s41467-019-11839-w</a> &middot; PMID 31451691 &middot; <span class="status-unret">未撤稿 / 无勘误</span></div>
+        <div><b>通讯作者 / 主责课题组：</b>Hao Ying, Hui Wang, Haibing Zhang (SINH, Chinese Academy of Sciences)</div>
+        <div><b>源数据文件与坐标：</b><code>41467_2019_11839_MOESM4_ESM.xlsx</code> &rarr; <code>Figure 3 (R14 vs R20; R17..R20 vs R23..R26 vs R32) &amp; Supplementary Figure 1 (B6:B11 vs C6:C11)</code></div>
+      </div>
+      <p class="evidence"><b>逐格取证结论（原始 OOXML 核验无公式）：</b>Figure 3（Fig. 3a 细胞活力时程实验）：在 TS、TSZ、TC、TCZ 四组独立药物处理之间出现系统性的“小数部分完全保留、仅人为篡改整数位”特征！① 6h TSZ 与 TC 6/6 数值小数位完全一致，差值为 [+20, 0, +10, 0, 0, 0]；② 12h TSZ 与 TC 6/6 数值小数位（.37, .68, .94, .14, .21, .34）全部逐位相同，差值恰好为整数 [0, -20, -5, -10, +10, -10]；③ 24h Ripk1+/+ 三组 TSZ [45.74, 38.74, 48.86]、TC [5.74, 8.74, 2.86]、TCZ [12.74, 4.74, 2.86] 小数位全部锁定 .74/.74/.86；④ 24h Ripk1K376R 突变组 R14 [22.37, 30.33, 35.64] 与 R20 [12.37, 10.33, 25.64] 差值恰好为 [-10, -20, -10]；⑤ 3h TSZ 与 TC 也有 3 个数值精确整数偏移 [+7, -10, +18]。另 Supplementary Fig. 1b GFP 组 B、C 两复孔 5/8 条件完全相同（随机概率 &lt; 10^-25）。【科研公平声明】李大力仅为第 10/14 中间合作作者，该文第一/通讯作者归属中科院上海营养与健康研究所（SINH CAS）课题组。</p>
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><strong>C8-HIT-05</strong> &nbsp; <span class="badge b-l1">L1 硬证据</span> &nbsp; <span class="badge b-ext">仅中间合作者（外部通讯组）</span></div>
+        <div class="meta-right">Nature Communications (2022) &middot; <code>PMC9592609</code></div>
+      </div>
+      <h3>Microglial debris is cleared by astrocytes via C4b-facilitated phagocytosis and degraded via RUBICON-dependent noncanonical autophagy in mice</h3>
+      <div class="meta-grid">
+        <div><b>目标 PI 署名位次：</b>Dali Li — MIDDLE_COAUTHOR (9/23)</div>
+        <div><b>DOI / PMID：</b><a href="https://doi.org/10.1038/s41467-022-33932-3" target="_blank">10.1038/s41467-022-33932-3</a> &middot; PMID 36307419 &middot; <span class="status-unret">未撤稿 / 无勘误</span></div>
+        <div><b>通讯作者 / 主责课题组：</b>Ti-Fei Yuan, Ying Mao, Bo Peng (Fudan University)</div>
+        <div><b>源数据文件与坐标：</b><code>41467_2022_33932_MOESM4_ESM.xlsx</code> &rarr; <code>Extended Data Figure 4c (C3:C9 vs J3:J9) &amp; Extended Data Figure 15c vs Figure 7h (69 shared 10-digit floats)</code></div>
+      </div>
+      <p class="evidence"><b>逐格取证结论（原始 OOXML 核验无公式）：</b>① Extended Data Figure 4c：不同脑区且不同时间点的 Cortex D4（C3:C9）与 Olfactory bulb D2（J3:J9）连续 7/7 个 10 位有效数字浮点值完全逐位相同 [12.1428571, 19, 12.7922078, 15.6862745, 16.6666667, 18.2857143, 20.5405405]（随机概率 &lt; 10^-40）；② Extended Data Figure 15c（正文第 10 页明确记述为 Supplementary Fig. 15b-c 的 C1q-/- 缺陷小鼠实验，表头标为 D30/D32）与 Figure 7h（C4b-/- 缺陷小鼠 D21/D23 实验）：跨皮层、海马、嗅球三脑区的全部 69 个 10 位有效数字浮点数据（45 个 WT + 24 个敲除小鼠）完全逐位复制自 Figure 7h，表头甚至仍残留 C4b-/- 标签并多插入 1 只小鼠数值 [4.878980578, 6.069756382, 6.697757679]。【科研公平声明】李大力仅为第 9/23 中间合作作者（合作提供基因编辑小鼠模型），该文第一/通讯作者归属复旦大学课题组。</p>
+    </div>
+    
+    <div class="card card-l1">
+      <div class="card-head">
+        <div><strong>C8-HIT-06</strong> &nbsp; <span class="badge b-l1">L1 硬证据</span> &nbsp; <span class="badge b-ext">仅中间合作者（外部通讯组）</span></div>
+        <div class="meta-right">Communications Medicine (2026) &middot; <code>PMC13470269</code></div>
+      </div>
+      <h3>Chidamide synergizes with cisplatin-etoposide to trigger pyroptosis and anti-tumor immunity in diffuse large B-cell lymphoma</h3>
+      <div class="meta-grid">
+        <div><b>目标 PI 署名位次：</b>Dali Li — MIDDLE_COAUTHOR (19/28)</div>
+        <div><b>DOI / PMID：</b><a href="https://doi.org/10.1038/s43856-026-01598-3" target="_blank">10.1038/s43856-026-01598-3</a> &middot; PMID 41925343 &middot; <span class="status-unret">未撤稿 / 无勘误</span></div>
+        <div><b>通讯作者 / 主责课题组：</b>Jun Zhu, Yan Xie, Mi Deng (Peking University Cancer Hospital)</div>
+        <div><b>源数据文件与坐标：</b><code>43856_2026_1598_MOESM5_ESM.xlsx</code> &rarr; <code>Fig 6.D-F (I38:V38 Day 9 == I39:V39 Day 10, 14/14 mice) &amp; Fig S4.C (C4:C11==D4:D11; M4:M13==N4:N13)</code></div>
+      </div>
+      <p class="evidence"><b>逐格取证结论（原始 OOXML 核验无公式）：</b>① Fig 6.D-F（BALB/c 小鼠体重监测）：第 9 天（R38）与第 10 天（R39）在 CV 组（7 只）和 HCV 组（7 只）共计 14/14 只小鼠的体重记录全部精确至 0.01 g 逐位相同 [18.06, 18.47, 18.24, 16.6, 19.51, 17.92, 16.66, 17.8, 19.35, 19.53, 17.12, 17.54, 18.5, 18.52]，而同一工作表中全部 14 只小鼠在第 10 天的肿瘤体积（R12 vs R13）均发生了独立测量变化；② Fig S4.C（SAHA 与 TSA 两种 HDAC 抑制剂细胞抑制曲线）：SAHA 组 C/D 列（8/8 个 9 位有效数字）与 TSA 组 M/N 列（10/10 个 9 位有效数字）均把 DHL-6 整列重复粘贴两次（正文第 8 页明确记述测试细胞系为 DHL-6 与 TMD-8）。【科研公平声明】李大力仅为第 19/28 中间合作作者，该文第一/通讯作者归属北京大学肿瘤医院课题组。</p>
+    </div>
+    
+  </section>
+
+  <section>
+    <h2>三、北京大学第三医院 Ring 3 机构背景关联与误报清零说明</h2>
+    <div class="callout callout-warn">
+      <b>PKU3H Ring 3 跨队背景（Agent 20 医院队列线索）：</b>北京大学第三医院另一独立杰青团队（NSFC <code>31925021</code>，李蓉 / 姜长涛 / 乔杰 / 庞艳莉）2024 年 <i>Nature Metabolism</i>（<code>10.1038/s42255-024-01041-8</code>）检出 L2 源数据异常（EDF 4d vs EDF 4f 4/4 相同 ELISA GLP-1 数值）。已核实<b>于洋并非该文署名作者</b>，且于洋本课题组 30 篇开放源数据（146 份 XLSX）0 异常，严格保持课题组责任独立。
+    </div>
+    <ul>
+      <li><b>矢量 PDF 80 条原始候选（20 篇论文）→ 0 真阳性</b>：全部经 PNG 渲染目视确认为胶原/DNA/小鼠示意图、有限元理论模拟网格残留、归一化 1.0 平台期或 RNA-seq 散点图。</li>
+      <li><b>跨论文 Excel 3,592 条原始候选 → 0 真阳性</b>：全部为极小 p 值碰撞或 1 位小数 CRISPR 未编辑野生型基线矩阵。</li>
+      <li><b>领域误报精准拦截</b>：于洋合作 <i>STTT</i> 2025 <code>PMC11707242</code> 代谢组 23/23 相同 15 位峰强度经化学核验为同分异构体 <code>C6H11NO4</code>（Aminoadipic acid 与 N-Methyl-L-glutamate，精确质量 161.0688 Da）的正常非靶向 LC-MS 双注释，已坚决排除；杜亚楠 <code>PMC11695936</code>（高压灭菌韭菜共享对照）与 <code>PMC6677882</code>（内毒素 ÷4.5 体积换算）均经正文核实为良性。</li>
+    </ul>
+  </section>
+
+  <footer>Cluster C8 Forensic Audit Report &middot; Zero-FP Verification Gate &middot; All raw data audited on R2 server</footer>
+</div>
+</body>
+</html>

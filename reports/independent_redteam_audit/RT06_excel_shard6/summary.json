@@ -1,0 +1,30 @@
+{
+  "agent_id": "RT-06",
+  "shard": "unflagged_excel_shard_6.json",
+  "total_papers": 90,
+  "verdict_counts": {
+    "CONFIRMED_PRIORITY_L1": 88,
+    "ALREADY_CORRECTED_OR_EOC": 2
+  },
+  "confirmed_l1_rate": 0.9778,
+  "already_corrected_fixing_target": 2,
+  "unrelated_correction_still_unaddressed_l1": 4,
+  "clean_no_notice": 84,
+  "retracted_count": 0,
+  "non_mainland_leak_count": 0,
+  "false_positive_retract_count": 0,
+  "unverifiable_no_raw_artifact_count": 0,
+  "raw_ooxml_coverage": "89/90 direct .xlsx/.rar/.zip extracted & inspected (1 remaining, 68119-z, already replaced by Author Correction s41467-026-75190-7)",
+  "pubmed_live_coverage": "90/90 (resolved missing PMID for 10.1038/s41467-025-68270-7 -> 41605919)",
+  "methodology_flaw_wb_formulas_gt_0": 24,
+  "methodology_flaw_wb_formulas_pct": 0.2667,
+  "key_redteam_findings": [
+    "2/6 Author Corrections (10.1038/s41467-025-65355-1 & 10.1038/s41467-025-68119-z) EXPLICITLY fix/replace the exact flagged Source Data panel -> reclassified to ALREADY_CORRECTED_OR_EOC (FP-9).",
+    "4/6 Author Corrections (64597-3, 65333-7, 65527-z, 66078-z) fix unrelated legend typos/panels and leave the flagged L1 Source Data anomaly unaddressed.",
+    "24/86 (27.9%) audited workbooks have workbook_total_formulas > 0 (systematic conflation of target_range_formulas==0 with workbook_total_formulas==0 in originating cluster reports).",
+    "10.1038/s41467-026-68813-6 (Qinghua Zhou) contains live +6 fabrication formulas in raw OOXML (Fig. 4!AI81=AH81+6, Fig. 5!AI76=AH76+6, Fig. 5!AI77=AH77+6...).",
+    "10.1038/s41467-025-68104-6 Figure 2h formulas (=F4-0.24225) confirmed benign ELISA blank subtraction + quadratic standard curve (FP-1 cleared on that sheet).",
+    "10.1038/s41467-025-66293-8 attribution bug caught: manifest/C204 labeled Hao Yu @ TJU, actual PI is Hongwei Yu @ TJUT, and manifest evidence_brief pasted text from control paper PMC11271512.",
+    "10.1038/s41467-025-68270-7 missing PMID resolved to 41605919; Table-S24-Figure 5f.xlsx Protein C_4..6==B_4..6 reproduced 20,310/20,310 bit-identically."
+  ]
+}

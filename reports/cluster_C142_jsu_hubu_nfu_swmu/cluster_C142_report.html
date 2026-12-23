@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cluster C142 Integrity Audit Report</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px; color: #1f2937; background: #f8fafc; }
+h1 { color: #0f172a; margin-bottom: 6px; }
+.meta { color: #475569; margin-bottom: 20px; font-size: 14px; }
+.cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; min-width: 150px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card .val { font-size: 26px; font-weight: 700; color: #0f172a; }
+.card .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 24px; font-size: 13px; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; font-weight: 600; color: #334155; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+.badge.l1 { background: #fee2e2; color: #991b1b; }
+.badge.l2 { background: #fef3c7; color: #92400e; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Cluster C142 — JSU Ring-1 + Stratified Defu Zeng + HUBU / NFU / SWMU Ring-3</h1>
+<div class="meta">Generated 2026-12-20T11:37:06.325187+00:00 · Server R2 (max 6 threads) · Zero-overlap verified (`doi=0, pmid=0, pmcid=0, us_leak=0`)</div>
+<div class="cards">
+  <div class="card"><div class="val">154</div><div class="lbl">Screened OA Papers</div></div>
+  <div class="card"><div class="val">44 / 95</div><div class="lbl">Excel Papers / Workbooks</div></div>
+  <div class="card"><div class="val" style="color:#991b1b">3</div><div class="lbl">New Unretracted L1</div></div>
+  <div class="card"><div class="val" style="color:#92400e">1</div><div class="lbl">New Unretracted L2</div></div>
+  <div class="card"><div class="val">0</div><div class="lbl">US-Only Hits (Quarantined)</div></div>
+</div>
+<h2>1. Clean Denominators per Hub</h2>
+<table>
+<thead><tr><th>Arm</th><th>Hub</th><th>Scope</th><th>Screened OA</th><th>Excel Papers</th><th>Workbooks</th><th>L1</th><th>L2</th><th>Clean</th><th>L1 Rate</th></tr></thead>
+<tbody><tr><td>Ring1_JSU_Escalation</td><td><code>JSU_Zhongqun_Wang</code></td><td>Mainland_China</td><td class='num'>43</td><td class='num'>2</td><td class='num'>2</td><td class='num'><b>0</b></td><td class='num'>0</td><td class='num'>2</td><td class='num'><b>0.00%</b></td></tr>
+<tr><td>Ring1_JSU_Escalation</td><td><code>JSU_Xiaolan_Zhu</code></td><td>Mainland_China</td><td class='num'>35</td><td class='num'>6</td><td class='num'>15</td><td class='num'><b>0</b></td><td class='num'>0</td><td class='num'>6</td><td class='num'><b>0.00%</b></td></tr>
+<tr><td>Ring1_JSU_Escalation</td><td><code>JSU_Pengwei_Huo_Yan_Yan</code></td><td>Mainland_China</td><td class='num'>8</td><td class='num'>2</td><td class='num'>2</td><td class='num'><b>1</b></td><td class='num'>0</td><td class='num'>1</td><td class='num'><b>50.00%</b></td></tr>
+<tr><td>Ring1_JSU_Subtotal</td><td><code>JSU_R1_SUBTOTAL</code></td><td>Mainland_China</td><td class='num'>86</td><td class='num'>10</td><td class='num'>19</td><td class='num'><b>1</b></td><td class='num'>0</td><td class='num'>9</td><td class='num'><b>10.00%</b></td></tr>
+<tr><td>DefuZeng_Stratified</td><td><code>Defu_Zeng_US_ONLY</code></td><td>US_Only_Quarantined</td><td class='num'>5</td><td class='num'>0</td><td class='num'>0</td><td class='num'><b>0</b></td><td class='num'>0</td><td class='num'>0</td><td class='num'><b>N/A</b></td></tr>
+<tr><td>DefuZeng_Stratified</td><td><code>Defu_Zeng_CHINA_COAUTH</code></td><td>US_China_Coauthored</td><td class='num'>10</td><td class='num'>1</td><td class='num'>2</td><td class='num'><b>0</b></td><td class='num'>1</td><td class='num'>0</td><td class='num'><b>0.00%</b></td></tr>
+<tr><td>Ring3_Baselines</td><td><code>HUBU_R3</code></td><td>Mainland_China</td><td class='num'>26</td><td class='num'>17</td><td class='num'>30</td><td class='num'><b>1</b></td><td class='num'>0</td><td class='num'>16</td><td class='num'><b>5.88%</b></td></tr>
+<tr><td>Ring3_Baselines</td><td><code>NFU_R3</code></td><td>Mainland_China</td><td class='num'>20</td><td class='num'>14</td><td class='num'>42</td><td class='num'><b>1</b></td><td class='num'>0</td><td class='num'>13</td><td class='num'><b>7.14%</b></td></tr>
+<tr><td>Ring3_Baselines</td><td><code>SWMU_R3</code></td><td>Mainland_China</td><td class='num'>7</td><td class='num'>2</td><td class='num'>2</td><td class='num'><b>0</b></td><td class='num'>0</td><td class='num'>2</td><td class='num'><b>0.00%</b></td></tr>
+<tr><td>Ring3_Subtotal</td><td><code>C142_R3_SUBTOTAL</code></td><td>Mainland_China</td><td class='num'>53</td><td class='num'>33</td><td class='num'>74</td><td class='num'><b>2</b></td><td class='num'>0</td><td class='num'>31</td><td class='num'><b>6.06%</b></td></tr>
+</tbody>
+</table>
+<h2>2. Verified New Hits (China / China-Coauthored Only)</h2>
+<table>
+<thead><tr><th>ID</th><th>Hub</th><th>Tier</th><th>PMCID / DOI</th><th>Year / Journal</th><th>Senior PI</th><th>Raw-XML Proof</th></tr></thead>
+<tbody><tr><td><code>C142-L1-01</code></td><td><code>HUBU_R3</code></td><td><span class='badge l1'>L1</span></td><td><code>PMC11880562</code><br><a href='https://doi.org/10.1038/s42003-025-07806-5'>10.1038/s42003-025-07806-5</a></td><td>2025 <i>Communications Biology</i></td><td>Yi Liu*</td><td>Decimal-tail-locked -20.0000 integer offset cloning in 42003_2025_7806_MOESM4_ESM.xlsx (0 live formulas, lastModifiedBy='yi liu'): in Figure S2 (SARS-CoV-2 Cas13a fluorescence assay, 90 timepoints), Cas13a-F12 (Col U) has 52/90 rows == Cas13a-F1 (Col O) - 20.0000 EXACTLY and negative control Cas13a-NTC (Col X) has 53/90 rows == Cas13a-F1 (Col O) - 20.0000 EXACTLY, preserving all 4 decimal digits (.6005, .5270, .7523, .445); plus Figure S2 Cas13a-F10 has 4 exact 4-dp tail matches (-20/-29/-26/-34) and Figure 3b vs 3c overlap 84/84 numeric cells identically.</td></tr>
+<tr><td><code>C142-L1-02</code></td><td><code>NFU_R3</code></td><td><span class='badge l1'>L1</span></td><td><code>PMC13376423</code><br><a href='https://doi.org/10.1038/s41467-026-73187-w'>10.1038/s41467-026-73187-w</a></td><td>2026 <i>Nature Communications</i></td><td>Xiaofei Yang*</td><td>Zero-formula 1D affine synthesis across two independent optical experiments in 41467_2026_73187_MOESM7_ESM.xlsx (0 formulas on both sheets; creator='myding', lastModifiedBy='丁明烨'): Supplementary Fig. 27 Col D (UV irradiation for 9 s) vs Supplementary Fig. 30 Col D (1532 nm excitation for 10 min) across all n=601 wavelengths (800-200 nm) satisfy y = 1.05285734*x - 0.28446923 with r=0.9999999999 and max_abs_resid=1.01e-5 (rel_resid=2.61e-5), scaling even point-to-point random spectrophotometer noise linearly.</td></tr>
+<tr><td><code>C142-L1-03</code></td><td><code>JSU_Pengwei_Huo_Yan_Yan</code></td><td><span class='badge l1'>L1</span></td><td><code>PMC11176302</code><br><a href='https://doi.org/10.1038/s41467-024-49511-7'>10.1038/s41467-024-49511-7</a></td><td>2024 <i>Nature Communications</i></td><td>Pengwei Huo* / Yan Yan*</td><td>Same-lab repeat offender (same JSU lab & year as C128 seed PMC10781958 / s41467-024-44753-x): in 41467_2024_49511_MOESM3_ESM.xlsx (0 live formulas, lastModifiedBy='研 闫'), sheet Fig 2e Col F vs Col H (n=2,601) exhibits 82/2,601 exact 5-decimal-place fractional mantissa locks shifted exclusively by even integers (82/82 even: +8x10, +10x8, +4x8, 0x7, +6x6, +22x5, +12x5, -6x4, +2x4, -2x4; binomial p=4.97e-172 vs 1e-4 null). Internal negative controls on the exact same sheet show 0/2,500 (F vs J), 0/2,500 (H vs J), and 0/1,790 (B vs D), ruling out instrument quantization.</td></tr>
+<tr><td><code>C142-L2-01</code></td><td><code>Defu_Zeng_CHINA_COAUTH</code></td><td><span class='badge l2'>L2</span></td><td><code>PMC13043700</code><br><a href='https://doi.org/10.1038/s41467-026-69975-z'>10.1038/s41467-026-69975-z</a></td><td>2026 <i>Nature Communications</i></td><td>Defu Zeng* (City of Hope) w/ China co-authors</td><td>Live complement-formula error (L2, non-fabrication) in 41467_2026_69975_MOESM6_ESM.xlsx (creator/lastModifiedBy='Xiaohui Kong PhD'): Fig.4!N95 contains live formula '=N65*100/22' referencing lost-count N65=3.0 and outputs 13.6364% right inside a survival-percentage sequence (N94=100%, N95=13.6364%, N96=81.8182%, N97=81.8182%, N98=86.3636%), instead of the surviving 86.3636% (19/22). Classified strictly as L2 (formula typo / table error, zero fabrication intent).</td></tr></tbody>
+</table>
+</body>
+</html>

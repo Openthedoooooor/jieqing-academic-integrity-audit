@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wave M30 — 7th-Modality Blinded Visual Image Forensics Benchmark (CN vs US/EU)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f6f8fa; color: #1f2328; line-height: 1.55; }
+  .wrap { max-width: 1080px; margin: 28px auto; padding: 0 22px 48px; }
+  header { background: #161b22; color: #f0f6fc; padding: 26px 30px; border-radius: 10px; margin-bottom: 22px; }
+  header h1 { margin: 0 0 8px; font-size: 23px; }
+  header p { margin: 0; color: #9ea7b3; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 24px; }
+  .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 16px; }
+  .card .lbl { font-size: 12px; color: #57606a; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: #0f172a; }
+  .card .sub { font-size: 12px; color: #57606a; margin-top: 2px; }
+  section { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 20px 24px; margin-bottom: 18px; }
+  h2 { margin: 0 0 12px; font-size: 18px; border-bottom: 1px solid #eaeef2; padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #eaeef2; text-align: left; }
+  th { background: #f6f8fa; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f6f8fa; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 14px; border-radius: 4px; font-size: 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .fig { border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; background: #fafbfc; }
+  .fig img { width: 100%; display: block; }
+  .fig .cap { padding: 8px 10px; font-size: 12.5px; color: #374151; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Wave M30: 7th-Modality International Control — Blinded Visual Image Forensics</h1>
+    <p>Strictly zero-pre-subtraction • 1:1 journal-matched • 2023–2026 PMC OA AWS S3 • Seed 20261227 • R1 Exhaustive Tight-Grid + RootSIFT/SGEMM + D4 Dihedral</p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="lbl">Mainland China (n=60)</div><div class="val">0 / 60 (0.0%)</div><div class="sub">95% Wilson CI: [0.00%, 6.02%] • 465 figs</div></div>
+    <div class="card"><div class="lbl">US/EU+UK/CH (n=60)</div><div class="val">0 / 60 (0.0%)</div><div class="sub">95% Wilson CI: [0.00%, 6.02%] • 467 figs</div></div>
+    <div class="card"><div class="lbl">Fisher Exact Test</div><div class="val">p = 1.000</div><div class="sub">L1 &amp; L1+L2 (0.0% FP gate)</div></div>
+    <div class="card"><div class="lbl">Pairs Checked</div><div class="val">600,616</div><div class="sub">9,829 atomic tiles • 105 visual checks</div></div>
+  </div>
+
+  <section>
+    <h2>Primary Results &amp; Trigger Diagnostics</h2>
+    <p class="note"><strong>Key Finding:</strong> Across 120 strictly blinded, 1:1 journal-matched 2023–2026 high-impact oncology OA papers, <strong>zero confirmed L1 or L2 intra-paper raw image duplications</strong> were detected in either arm (0/60 vs 0/60; Fisher <em>p</em> = 1.000), closing the 7th-modality international control and demonstrating an effective pre-publication automated image-screening firewall across modern Springer Nature/BMC oncology OA journals.</p>
+    <p style="font-size:13px;color:#57606a;">Blind-Lock SHA-256 (<code>blind_grades_locked.json</code>, locked strictly before reading <code>manifest_region_key.json</code>):<br><span class="mono">4166c22a7cf69b708b92978fb9204fe4a727cc14e74917292107bce5ddcdd6f7</span></p>
+    <table>
+      <thead><tr><th>Metric</th><th class="num">Mainland China (n=60)</th><th class="num">US/EU+UK/CH (n=60)</th><th class="num">Two-sided Fisher p</th></tr></thead>
+      <tbody>
+        <tr><td>High-res AWS S3 figures</td><td class="num">465 (7.75/paper)</td><td class="num">467 (7.78/paper)</td><td class="num">—</td></tr>
+        <tr><td>Confirmed L1 duplications</td><td class="num">0 (0.0%, [0.00%, 6.02%])</td><td class="num">0 (0.0%, [0.00%, 6.02%])</td><td class="num">1.0000</td></tr>
+        <tr><td>Confirmed L2 concerns</td><td class="num">0 (0.0%)</td><td class="num">0 (0.0%)</td><td class="num">1.0000</td></tr>
+        <tr><td>Papers with ≥1 raw non-aligned candidate</td><td class="num">31 (51.7%, 83 cands)</td><td class="num">24 (40.0%, 64 cands)</td><td class="num">0.2716</td></tr>
+        <tr><td>Papers with ≥1 cross-figure (B_diff_fig) cand</td><td class="num">7 (11.7%, 11 cands)</td><td class="num">4 (6.7%, 7 cands)</td><td class="num">0.5289</td></tr>
+        <tr><td>Post-hoc overlap with local master</td><td class="num">0 / 60</td><td class="num">0 / 60</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Per-Journal Matched Breakdown</h2>
+    <table>
+      <thead><tr><th>Journal</th><th class="num">CN n (Figs)</th><th class="num">CN L1/L2</th><th class="num">CN Raw-Cand</th><th class="num">US/EU n (Figs)</th><th class="num">US/EU L1/L2</th><th class="num">US/EU Raw-Cand</th></tr></thead>
+      <tbody>
+        <tr><td>Cell Death &amp; Disease</td><td class="num">25 (198)</td><td class="num">0 / 0</td><td class="num">15</td><td class="num">25 (203)</td><td class="num">0 / 0</td><td class="num">12</td></tr>
+        <tr><td>J Exp Clin Cancer Res</td><td class="num">15 (122)</td><td class="num">0 / 0</td><td class="num">7</td><td class="num">15 (114)</td><td class="num">0 / 0</td><td class="num">4</td></tr>
+        <tr><td>Molecular Cancer</td><td class="num">10 (69)</td><td class="num">0 / 0</td><td class="num">4</td><td class="num">10 (68)</td><td class="num">0 / 0</td><td class="num">7</td></tr>
+        <tr><td>Oncogene</td><td class="num">10 (76)</td><td class="num">0 / 0</td><td class="num">5</td><td class="num">10 (82)</td><td class="num">0 / 0</td><td class="num">1</td></tr>
+        <tr><th>Total</th><th class="num">60 (465)</th><th class="num">0 / 0</th><th class="num">31</th><th class="num">60 (467)</th><th class="num">0 / 0</th><th class="num">24</th></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Representative 0.0% FP Gate Proof Plates (Blind Full-Res Zooms)</h2>
+    <div class="gallery">
+      <div class="fig"><img src="evidence/fp_gate_C009_M30-072.jpg" alt="C009"><div class="cap"><strong>C009 (M30-072):</strong> Fig.10 vs Fig.9 — rejected; matched TSP50/GAPDH text &amp; MW template only, blot bands completely distinct.</div></div>
+      <div class="fig"><img src="evidence/fp_gate_C006_M30-092.jpg" alt="C006"><div class="cap"><strong>C006 (M30-092):</strong> PDF p.2 vs p.3 — rejected; adjacent retinal sections stained for S-opsin/PNA vs M-opsin/PNA.</div></div>
+      <div class="fig"><img src="evidence/fp_gate_C059_M30-008.jpg" alt="C059"><div class="cap"><strong>C059 (M30-008):</strong> Fig.6 — rejected; MDA-MB-231 vs HEK293T IP/WCL label-template match, distinct bands.</div></div>
+      <div class="fig"><img src="evidence/fp_gate_C064_M30-111.jpg" alt="C064"><div class="cap"><strong>C064 (M30-111):</strong> Fig.4B vs Fig.4C — rejected; RBMS3/GAPDH label match, distinct double vs single band shapes.</div></div>
+      <div class="fig"><img src="evidence/fp_gate_C146_M30-044.jpg" alt="C146"><div class="cap"><strong>C146 (M30-044):</strong> Fig.3 — rejected; wound healing shRNA1 vs shRNA3, distinct scratch gaps &amp; 24h fields.</div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

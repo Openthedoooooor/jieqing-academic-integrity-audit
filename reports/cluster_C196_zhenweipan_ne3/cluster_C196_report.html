@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cluster C196 Forensic Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; line-height: 1.55; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 26px; margin-bottom: 6px; color: #f8fafc; }
+  h2 { font-size: 19px; margin-top: 28px; border-bottom: 1px solid #334155; padding-bottom: 6px; color: #38bdf8; }
+  .meta { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; }
+  .card .num { font-size: 24px; font-weight: 700; color: #f8fafc; }
+  .card .lbl { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .card.hit .num { color: #fbbf24; }
+  .card.ok .num { color: #34d399; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #334155; text-align: left; }
+  th { background: #0b1220; color: #94a3b8; font-weight: 600; }
+  tr:last-child td { border-bottom: none; font-weight: 600; background: #172033; }
+  .finding { background: #1e293b; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 16px; margin: 14px 0; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-right: 6px; }
+  .b-l2 { background: #f59e0b22; color: #fbbf24; border: 1px solid #f59e0b66; }
+  .b-unret { background: #ef444422; color: #f87171; border: 1px solid #ef444466; }
+  code { background: #0b1220; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #7dd3fc; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  .note { font-size: 12.5px; color: #cbd5e1; background: #172033; border: 1px solid #334155; border-radius: 6px; padding: 10px 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cluster C196 Forensic Audit Report</h1>
+  <div class="meta">Arm 1: Harbin Medical University <strong>Zhenwei Pan</strong> (2018–2026 non-seed OA, excl. PMC13473089) &bull; Arm 2: <strong>CMU1</strong>, <strong>JLU1</strong>, <strong>HMU2</strong> (2022–2026, 20+ distinct-PI Excel papers each) &bull; Executed on R2 (max_workers=6)</div>
+
+  <div class="cards">
+    <div class="card"><div class="num">422</div><div class="lbl">XML Papers Scanned</div></div>
+    <div class="card"><div class="num">62</div><div class="lbl">Excel Papers (62 Distinct PIs)</div></div>
+    <div class="card"><div class="num">106</div><div class="lbl">SHA256-Unique Workbooks</div></div>
+    <div class="card ok"><div class="num">0 / 0 / 0</div><div class="lbl">DOI / PMID / PMCID Overlap</div></div>
+    <div class="card ok"><div class="num">0</div><div class="lbl">core.xml '张英姿'/'Mie'</div></div>
+    <div class="card hit"><div class="num">1 L2 / 0 L1</div><div class="lbl">Verified New Hits (0% FP Gate)</div></div>
+  </div>
+
+  <h2>1. Per-Hub Summary (SHA256-Deduplicated)</h2>
+  <table>
+    <thead>
+      <tr><th>Hub</th><th>Arm</th><th>XML Papers</th><th>Excel Papers</th><th>Distinct PIs</th><th>Unique WBs</th><th>Triage Flagged (EX/XML)</th><th>core.xml Sig</th><th>Verified L1 / L2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>R1_HMU_ZhenweiPan</td><td>Arm 1 (Ring-1)</td><td>27</td><td>1</td><td>1</td><td>2</td><td>1 / 2</td><td>0</td><td>0 / 1</td></tr>
+      <tr><td>CMU1</td><td>Arm 2 (Ring-3)</td><td>161</td><td>20</td><td>20</td><td>42</td><td>10 / 16</td><td>0</td><td>0 / 0</td></tr>
+      <tr><td>JLU1</td><td>Arm 2 (Ring-3)</td><td>72</td><td>21</td><td>21</td><td>32</td><td>8 / 9</td><td>0</td><td>0 / 0</td></tr>
+      <tr><td>HMU2</td><td>Arm 2 (Ring-3)</td><td>162</td><td>20</td><td>20</td><td>30</td><td>7 / 13</td><td>0</td><td>0 / 0</td></tr>
+      <tr><td>TOTAL</td><td>C196 Combined</td><td>422</td><td>62</td><td>62</td><td>106</td><td>26 / 40</td><td>0</td><td>0 / 1</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Verified New Finding</h2>
+  <div class="finding">
+    <div><span class="badge b-l2">TIER L2</span><span class="badge b-unret">UNRETRACTED</span><strong>C196-L2-001 &mdash; PMC7822959</strong> (<code>10.1038/s41467-020-20844-3</code>, <em>Nature Communications</em> 2021, PI: Pan Z / Zhenwei Pan, HMU)</div>
+    <p><em>The long noncoding RNA lncCIRBIL disrupts the nuclear translocation of Bclaf1 alleviating cardiac ischemia-reperfusion injury.</em></p>
+    <ul>
+      <li><strong>Workbook</strong>: <code>41467_2020_20844_MOESM5_ESM.xlsx</code> (<code>&lt;f&gt;=0</code>, <code>creator='MM7692'</code>, <code>lastModBy='MM7692'</code>, created 2020-09-24, modified 2020-11-26)</li>
+      <li><strong>Cross-Model Control Relabeling (<code>WT</code> &rarr; <code>NC</code>)</strong>: <code>fig4!Q17:Q25</code> (Fig. 4F <code>WT</code>) == <code>fig5!Q17:Q25</code> (Fig. 5F <code>NC</code>) &mdash; <strong>9/9 consecutive cells identical to 12–15 dp</strong>; <code>fig4!S17:S25</code> (Fig. 4F <code>WT-IR</code>) == <code>fig5!S17:S25</code> (Fig. 5F <code>NC-IR</code>) &mdash; <strong>9/9 consecutive cells identical</strong>.</li>
+      <li><strong>Cross-Figure Control Reuse (<code>Fig. 1I</code> vs <code>Fig. 2F</code>)</strong>: <code>fig1!Y27:Y35</code> == <code>fig2!N36:N44</code> (<code>WT</code>, 9/9); <code>fig1!AA27:AA35</code> == <code>fig2!P36:P44</code> (<code>WT-IR</code>, 9/9); <code>fig1!AA49:AA57</code> == <code>fig2!P60:P68</code> (9/9).</li>
+      <li><strong>Supplementary Control Reuse (<code>sfig4E</code> vs <code>sfig5A</code>)</strong>: <code>sfig4!B57:B67</code> (<code>NC</code> vs <code>CIRBIL-OE</code>) == <code>sfig6!B2:B12</code> (<code>NC</code> vs <code>CIRBIL-SI</code>) &mdash; <strong>11/11 consecutive cells identical</strong>.</li>
+      <li><strong>Disclosure Check</strong>: Zero matches in PMC XML for <code>same control</code>, <code>shared control</code>, <code>reused</code>, <code>re-used</code>, <code>same data</code>, or <code>identical</code>. Crossref: <code>retracted=False | eoc=False | corr=False</code>.</li>
+    </ul>
+    <div class="note"><strong>Fair Attribution:</strong> Classified conservatively as <strong>Tier L2</strong> (undisclosed cross-figure control reuse and relabeling of transgenic <code>WT</code> controls as AAV9-Cas9 <code>NC</code> negative controls), NOT L1 synthetic fabrication.</div>
+  </div>
+
+  <h2>3. Key False Positives Rejected (0.0% FP Gate)</h2>
+  <ul>
+    <li><code>PMC11814266</code> (JLU1, <em>Sci Rep</em> 2025): <code>keyboard_walk_decimal</code> (.67) triggered by 3-rater averages of integer scores (<code>1.00, 1.33, 1.67...</code>).</li>
+    <li><code>PMC12015331</code> (CMU1, <em>Sci Rep</em> 2025): <code>AR_SCORE</code> merges assay scores; GO enrichment BH tail lock.</li>
+    <li><code>PMC11467427</code> (JLU1) &amp; <code>PMC10838437</code> (HMU2): Two-Sample MR reusing exposure SNP instruments across outcome tabs.</li>
+    <li><code>PMC10959922</code> (CMU1), <code>PMC12092795</code> (JLU1), <code>PMC13681949</code> (HMU2), <code>PMC13782063</code> (HMU2): Standard BH-adjusted enrichment tables.</li>
+    <li><code>PMC11312373</code> (HMU2): Actuarial life-table scaling (<code>IRao = HR &times; qx</code>).</li>
+    <li><code>PMC9925750</code> (CMU1): Single 4-cell probability summary duplicated across comparison tabs (<code>f_tags=246</code>).</li>
+    <li><code>PMC12015256</code> (JLU1): MR Egger summary repeated across 4 MR methods.</li>
+  </ul>
+</div>
+</body>
+</html>
