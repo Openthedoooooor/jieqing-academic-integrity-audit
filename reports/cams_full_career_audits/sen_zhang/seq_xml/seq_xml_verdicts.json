@@ -1,0 +1,245 @@
+{
+  "agent_id": "CAMS-SZ-2",
+  "target_profile": "Sen Zhang (CAMS Institute of Materia Medica / PUMC, pharmacology/oncology/nephrology/metabolomics)",
+  "protocol": "REDTEAM_PROTOCOL.md (0% FP, legal OA only, no personal contact info, no SSH hostnames)",
+  "audit_date": "2026-12-23",
+  "denominators": {
+    "union_candidate_pmids": 183,
+    "excluded_non_exact_name": 88,
+    "excluded_non_imm_homonyms": 5,
+    "strict_cams_imm_total_pmids": 90,
+    "strict_cams_imm_published_errata": 5,
+    "strict_cams_imm_retractions": 0,
+    "strict_cams_imm_primary_and_review_articles": 85,
+    "author_roles_all_90": {
+      "First": 11,
+      "Middle": 64,
+      "Last": 15
+    },
+    "author_roles_oa_pmcid_50": {
+      "First": 8,
+      "Middle": 36,
+      "Last": 6
+    },
+    "oa_pmcid_xml_downloaded": 50,
+    "oa_xml_with_full_body": 36,
+    "oa_xml_stub_without_body": 14,
+    "xml_papers_with_oligos": 8,
+    "xml_oligo_occurrences": 98,
+    "xml_unique_oligo_sequences": 96,
+    "papers_with_linked_supp_files": 17,
+    "total_linked_supp_files": 79,
+    "candidate_tabular_or_doc_supp_files_not_parsed": 52
+  },
+  "verdicts": [
+    {
+      "pmcid": "PMC5735979",
+      "pmid": "29311915",
+      "doi": "10.3389/fphar.2017.00872",
+      "year": "2017",
+      "journal": "Front Pharmacol",
+      "title": "Total Coumarins from Hydrangea paniculata Show Renal Protective Effects in Lipopolysaccharide-Induced Acute Kidney Injury via Anti-inflammatory and Antioxidant Activities.",
+      "sen_zhang_role": "First",
+      "retracted_or_erratum": "None",
+      "domain": "PRIMER_BLAST",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "summary": "Both Caspase 9 qPCR primers in Table 1 form an exact amplicon-forming primer pair matching Mus musculus Casp12 (Caspase-12) at 100.0% identity (0 mismatches, 0 gaps) rather than Casp9.",
+      "evidence": [
+        {
+          "table": "Table 1",
+          "labeled_gene": "Caspase 9 forward",
+          "seq": "AGGAGGGACGAACACGTCT",
+          "len": 19,
+          "best_hit": "Mus musculus caspase 12 (Casp12), NM_009808.5 (100.0%, 19/19, mm=0, plus)",
+          "expected_gene_hit": "NONE in top 50 RefSeq RNA hits"
+        },
+        {
+          "table": "Table 1",
+          "labeled_gene": "Caspase 9 reverse",
+          "seq": "CAAAGAAGGTTGCCCCAATCT",
+          "len": 21,
+          "best_hit": "Mus musculus Casp12 (RIKEN clone B430309C06 / chr9 / Casp12:tm1a(KOMP)Wtsi, 100.0%, 21/21, mm=0, minus)",
+          "expected_gene_hit": "NONE in top 50 RefSeq RNA hits"
+        }
+      ],
+      "secondary_minor_notes": [
+        "IL-1beta reverse (GTCGTTGCTTGTCTCTCCTTGTA, 23 nt) matches Rattus norvegicus Il1b at 100.0% (23/23, mm=0, minus) and Mus musculus Il1b at 91.3% (23/23, mm=2), consistent with a rat-vs-mouse cross-species primer choice (treated as minor/FP-7-adjacent, not primary L1).",
+        "TNF-alpha forward (CCCAGACCCTCACACTCCAGAT, 22 nt) matches Mus musculus Tnf at 17/22 (100.0%, 0 mm) at the core/3' end, consistent with minor sequence mismatch/typo (benign FP-7)."
+      ],
+      "fp_traps_checked": {
+        "FP-7_typo_isoform_paralog_species_gDNA_chrMT": "RULED_OUT for Caspase 9 -> Casp12 (both F and R independently match Casp12 at 100.0% with 0 mismatches in full NCBI nt).",
+        "FP-9_retraction_erratum": "RULED_OUT (no retraction or erratum in PubMed)."
+      }
+    },
+    {
+      "pmcid": "PMC11135856",
+      "pmid": "38796830",
+      "doi": "10.1080/15476278.2024.2356339",
+      "year": "2024",
+      "journal": "Organogenesis",
+      "title": "Human Adipose Tissue-Derived Stromal Cells Ameliorate Adriamycin-Induced Nephropathy by Promoting Angiogenesis.",
+      "sen_zhang_role": "Middle(5/6)",
+      "retracted_or_erratum": "None",
+      "domain": "PRIMER_BLAST",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "summary": "Both TGF-beta (printed 'TGF-') qPCR primers in Table 1 form an exact amplicon-forming primer pair matching Rattus norvegicus Cyp3a1 / Cyp3a23-3a1 (cytochrome P450 3A1) at 100.0% identity (0 mismatches, 0 gaps) in full NCBI nt, while all other rat primers in Table 1 (Vegfa, Fn1, Nphs1, Il12b) match their labeled rat genes at 100.0%.",
+      "evidence": [
+        {
+          "table": "Table 1",
+          "labeled_gene": "TGF--Forward",
+          "seq": "TCTAAGGATGAGGAGTGGAAGA",
+          "len": 22,
+          "best_hit": "Rattus norvegicus CYP3A1 / Cyp3a23-3a1 mRNA (100.0%, 22/22, mm=0, plus)",
+          "expected_gene_hit": "NONE (TGFB1 not matched)"
+        },
+        {
+          "table": "Table 1",
+          "labeled_gene": "TGF--Reverse",
+          "seq": "CTCCATACTGTTCGATGACAGG",
+          "len": 22,
+          "best_hit": "Rattus norvegicus CYP3A1 / Cyp3a23-3a1 mRNA (100.0%, 22/22, mm=0, minus)",
+          "expected_gene_hit": "NONE (TGFB1 not matched)"
+        }
+      ],
+      "species_controls_verified_clean": [
+        "Vegfa F/R -> 100.0% Rattus norvegicus Vegfa",
+        "Fn1 F -> 100.0% Rattus norvegicus Fn1",
+        "Nphs1 (Nephrin) R -> 100.0% Rattus norvegicus Nphs1",
+        "Il12b (IL-12p40) R -> 100.0% Rattus norvegicus Il12b"
+      ],
+      "fp_traps_checked": {
+        "FP-7_species_trap": "RULED_OUT (confirmed rat model with 32 mentions of 'rats' and Sprague-Dawley; verified against full NCBI nt including Rattus norvegicus).",
+        "FP-9_retraction_erratum": "RULED_OUT (no retraction or erratum in PubMed)."
+      }
+    },
+    {
+      "pmcid": "PMC9937007",
+      "pmid": "36794657",
+      "doi": "10.1080/0886022X.2023.2173950",
+      "year": "2023",
+      "journal": "Ren Fail",
+      "title": "LncTUG1 ameliorates renal tubular fibrosis in experimental diabetic nephropathy through the miR-145-5p/dual-specificity phosphatase 6 axis.",
+      "sen_zhang_role": "Middle(7/8)",
+      "retracted_or_erratum": "None",
+      "domain": "PRIMER_BLAST",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "summary": "Confirmed Table 1 primer duplication / row-shift defect: DUSP6 reverse primer duplicates COL4A2 reverse primer (100.0% human COL4A2), and beta-actin forward primer is actually the human DUSP6 reverse primer (100.0% human DUSP6, minus strand). Classified QUALIFIED_L1_ALT_POSSIBLE because the exact pattern reflects a 3-row copy-paste / shift error in Table 1 assembly rather than necessarily synthetic data fabrication.",
+      "evidence": [
+        {
+          "table": "Table 1",
+          "labeled_gene": "DUSP6 (human) R",
+          "seq": "CTTTGCCACCAGGCAGTCCAAT",
+          "len": 22,
+          "best_hit": "Homo sapiens COL4A2, NM_001846.4 (100.0%, 22/22, mm=0, minus) — identical to COL4A2 R row immediately above",
+          "expected_gene_hit": "NONE in top 50 RefSeq RNA hits"
+        },
+        {
+          "table": "Table 1",
+          "labeled_gene": "beta-actin F",
+          "seq": "GTCACAGTGACTGAGCGGCTAA",
+          "len": 22,
+          "best_hit": "Homo sapiens DUSP6, NM_001946.4 (100.0%, 22/22, mm=0, minus)",
+          "expected_gene_hit": "NONE in top 50 RefSeq RNA hits"
+        },
+        {
+          "table": "Table 1",
+          "labeled_gene": "beta-actin R",
+          "seq": "CAACTAAGTCTAGTCCGCCTAGA",
+          "len": 23,
+          "best_hit": "Homo sapiens ACTB, NM_001101.5 (95.8%, 24/23, 1-nt gap/deletion, minus)"
+        }
+      ],
+      "fp_traps_checked": {
+        "FP-7_miRNA_trap": "miR-145-5p primers excluded as benign mature/stem-loop miRNA primers.",
+        "FP-7_DUSP6_ACTB": "RULED_OUT (exact 22/22 cross-gene match to COL4A2 and DUSP6 respectively).",
+        "FP-9_retraction_erratum": "RULED_OUT (no retraction or erratum in PubMed)."
+      }
+    },
+    {
+      "pmcid": "PMC10138966",
+      "pmid": "37108312",
+      "doi": "10.3390/ijms24087150",
+      "year": "2023",
+      "journal": "Int J Mol Sci",
+      "title": "SHMT2 Promotes Gastric Cancer Development through Regulation of HIF1alpha/VEGF/STAT3 Signaling.",
+      "sen_zhang_role": "Middle(6/9)",
+      "retracted_or_erratum": "None",
+      "domain": "ICLAC_V14",
+      "verdict": "DEMOTE_TO_L2",
+      "summary": "Undisclosed active wet-lab use of TWO ICLAC v14 Table-1 misidentified/cross-contaminated gastric cancer cell lines in both Methods and Results: MGC-803 (ICLAC-00588, Hybrid HeLa / unknown, 7 wet-lab mentions) and SGC-7901 (ICLAC-00577, HeLa contaminant, 19 wet-lab mentions). All 9 extracted shRNA/qPCR primers (SHMT2, HIF1A, VEGFA) verified 100.0% on-target (0 mismatches).",
+      "evidence": [
+        {
+          "reg_id": "ICLAC-00588",
+          "cell_line": "MGC-803",
+          "contaminant": "Hybrid, HeLa / unknown",
+          "wetlab_mentions": 7,
+          "in_methods": true,
+          "in_results": true,
+          "disclosed": false
+        },
+        {
+          "reg_id": "ICLAC-00577",
+          "cell_line": "SGC-7901",
+          "contaminant": "HeLa",
+          "wetlab_mentions": 19,
+          "in_methods": true,
+          "in_results": true,
+          "disclosed": false
+        }
+      ],
+      "primer_audit_status": "CLEAN (9/9 oligos 100.0% on-target: 3 SHMT2 shRNAs + SHMT2/HIF1A/VEGFA F/R pairs)",
+      "fp_traps_checked": {
+        "FP-9_retraction_erratum": "RULED_OUT (no retraction or erratum in PubMed)."
+      }
+    },
+    {
+      "pmcid": "PMC10478442",
+      "pmid": "37667329",
+      "doi": "10.1186/s13046-023-02806-x",
+      "year": "2023",
+      "journal": "J Exp Clin Cancer Res",
+      "title": "ERCC6L facilitates the onset of mammary neoplasia and promotes the high malignance of breast cancer by accelerating the cell cycle.",
+      "sen_zhang_role": "Middle(5/11)",
+      "retracted_or_erratum": "None",
+      "domain": "ICLAC_V14",
+      "verdict": "DEMOTE_TO_L2",
+      "summary": "Undisclosed wet-lab inclusion of ICLAC v14 Table-1 misidentified cell line MDA-MB-435 (ICLAC-00235, M14 melanoma origin, 2 wet-lab mentions in Materials and Methods as a 'BC [breast cancer] cell line' stated to be 'purchased from American Type Culture Collection (ATCC)').",
+      "evidence": [
+        {
+          "reg_id": "ICLAC-00235",
+          "cell_line": "MDA-MB-435",
+          "contaminant": "M14 (melanoma)",
+          "wetlab_mentions": 2,
+          "in_methods": true,
+          "in_results": false,
+          "disclosed": false,
+          "note": "Methods explicitly states breast cancer cell lines including MDA-MB-435 were purchased from ATCC and cultured in DMEM/10% FBS."
+        }
+      ],
+      "fp_traps_checked": {
+        "FP-9_retraction_erratum": "RULED_OUT (no retraction or erratum in PubMed)."
+      }
+    }
+  ],
+  "clean_primer_papers": [
+    "PMC10138966",
+    "PMC12171013",
+    "PMC12613079",
+    "PMC7732279",
+    "PMC9528181"
+  ],
+  "excluded_homonyms": [
+    {"pmid": "22572936", "pmcid": "PMC6268169", "year": "2012", "journal": "Molecules", "reason": "excluded_non_imm_aff"},
+    {"pmid": "37311353", "pmcid": "", "year": "2023", "journal": "Int Immunopharmacol", "reason": "University of Illinois Chicago"},
+    {"pmid": "39483465", "pmcid": "PMC11524850", "year": "2024", "journal": "Front Immunol", "reason": "State Key Laboratory of Experimental Hematology"},
+    {"pmid": "41837153", "pmcid": "PMC12983367", "year": "2026", "journal": "RSC Adv", "reason": "Fuzhou Second General Hospital"},
+    {"pmid": "42101162", "pmcid": "", "year": "2026", "journal": "J Med Chem", "reason": "Ruijin Hospital, Shanghai Jiao Tong University"}
+  ],
+  "published_errata_in_career": [
+    {"erratum_pmid": "33514856", "target_pmid": "33303991", "journal": "Acta Pharmacol Sin", "year": "2021"},
+    {"erratum_pmid": "35970923", "target_pmid": "34433903", "journal": "Acta Pharmacol Sin", "year": "2023"},
+    {"erratum_pmid": "36865916", "target_pmid": "36778026", "journal": "Front Pharmacol", "year": "2023"},
+    {"erratum_pmid": "38876906", "target_pmid": "35914680", "journal": "Pharmacol Res", "year": "2024"},
+    {"erratum_pmid": "39153985", "target_pmid": "38341584", "journal": "Cancer Cell Int", "year": "2024"}
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "audit_id": "CAMS-YW-2",
+  "target_pi": "Yan Wang (State Key Laboratory of Molecular Oncology, National Cancer Center / Cancer Hospital, CAMS & PUMC)",
+  "orcid_verified": "0000-0003-2563-255X",
+  "openalex_id_primary": "A5100322938 (note: merged profile; strictly filtered by raw SKLMO/CAMS affiliation and Shang-group career history)",
+  "homonym_excluded": {
+    "department": "Department of Medical Oncology, Cancer Hospital CAMS & PUMC (clinical lung cancer)",
+    "orcid": "0000-0002-1743-6383",
+    "openalex_id": "A5115695483",
+    "purged_count": 25,
+    "explicit_check_doi": "10.1038/s41392-022-01127-3",
+    "explicit_check_pmid": "36068203",
+    "verdict": "NON_TARGET_HOMONYM_PURGED"
+  },
+  "verdicts": [
+    {
+      "doi": "10.3389/fonc.2023.1112020",
+      "pmid": "37197420",
+      "pmcid": "PMC10183566",
+      "year": 2023,
+      "journal": "Frontiers in Oncology",
+      "author_role": "last_corresponding",
+      "affiliation_verified": "Key Laboratory of Cancer and Microbiome, State Key Laboratory of Molecular Oncology, Cancer Hospital CAMS & PUMC",
+      "modality": "primer_blast_xml",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "subcategory": "F_EQ_R_VERBATIM_BROKEN_PAIR",
+      "retraction_or_erratum_status": "CLEAN_UNRETRACTED",
+      "evidence": {
+        "source": "PMC10183566.xml Table 1 ('The primers of select genes.')",
+        "verbatim_row": ["GAPDH", "GTCAACGGATTTGGTCGTAT", "GTCAACGGATTTGGTCGTAT"],
+        "blast_hit": "Human GAPDH (0/20 mm, identical same-strand sequence; physically incapable of exponential PCR amplification)",
+        "other_rows_in_table": "13 other primer pairs distinct (Vimentin->VIM and beta-catenin->CTNNB1 confirmed benign aliases)",
+        "prior_audit_crossref": "Independently re-verified from raw PMC JATS XML (previously listed in ADV15 #123)."
+      },
+      "fp_traps_ruled_out": ["FP-7 (not alias/typo/isoform/genomic; verbatim F==R identical string)", "FP-9 (no erratum or retraction in PubMed CommentsCorrections)"]
+    },
+    {
+      "doi": "10.1038/s41392-022-01127-3",
+      "pmid": "36068203",
+      "pmcid": null,
+      "year": 2022,
+      "journal": "Signal Transduction and Targeted Therapy",
+      "author_role": "middle_non_target_homonym",
+      "affiliation_verified": "Department of Medical Oncology, Cancer Hospital CAMS & PUMC (NOT State Key Laboratory of Molecular Oncology)",
+      "modality": "disambiguation_exclusion",
+      "verdict": "RETRACT_CLAIM_FP",
+      "subcategory": "HOMONYM_LEAK_NON_TARGET_AUTHOR",
+      "retraction_or_erratum_status": "NOT_APPLICABLE_EXCLUDED",
+      "evidence": {
+        "reason": "Author on this paper is the clinical Medical Oncology Yan Wang (ORCID 0000-0002-1743-6383, OpenAlex A5115695483), NOT SKLMO Yan Wang (ORCID 0000-0003-2563-255X, OpenAlex A5100322938).",
+        "note": "Excluded from SKLMO Yan Wang's career counts and denominators to prevent guilt-by-association."
+      },
+      "fp_traps_ruled_out": ["Strict author disambiguation (exact department + ORCID verification)"]
+    },
+    {
+      "doi": "10.1038/s41418-022-01010-2",
+      "pmid": "35739234",
+      "pmcid": "PMC9613664",
+      "year": 2022,
+      "journal": "Cell Death & Differentiation",
+      "author_role": "last_corresponding",
+      "affiliation_verified": "Key Laboratory of Cancer and Microbiome, State Key Laboratory of Molecular Oncology, Cancer Hospital CAMS & PUMC",
+      "modality": "primer_blast_esm_docx",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "subcategory": "CROSS_SPECIES_AMPLICON_MISMATCH",
+      "retraction_or_erratum_status": "CLEAN_UNRETRACTED",
+      "evidence": {
+        "source": "41418_2022_1010_MOESM2_ESM.docx tbl2",
+        "verbatim_row": ["Mouse Actin", "GTACGCCAACACAGTGCT", "CGTCATACTCCTGCTTGCTG"],
+        "human_target_alignment": "Human ACTB (NM_001101.5): F 18/18 (0 mm, 963-980+), R 20/20 (0 mm, 1174-1155-) => exact 212 bp Human ACTB amplicon",
+        "mouse_target_alignment": "Mouse Actb (NM_007393.5): F 14/18 (4-nt 5' mismatch), R 15/20 (5-nt 5' mismatch)",
+        "adjacent_rows_checked": "tbl2 also contains human Actin pair; other raw hits (shCULB, GAM1, CAPS7, alpha/gamma-catenin, Fibronectin, Vimentin, Mouse cathepsinK) confirmed benign aliases/typos.",
+        "alternative_explanation": "Paper uses both human and mouse models; row could reflect a mislabeled species header or human primer pasted into the Mouse Actin row."
+      },
+      "fp_traps_ruled_out": ["FP-7 (not conserved region: 4-nt and 5-nt 5' mismatches to Mouse Actb vs 0/0 mm to Human ACTB)", "FP-9 (no erratum or retraction in PubMed)"]
+    },
+    {
+      "doi": "10.3389/fphar.2024.1445321",
+      "pmid": null,
+      "pmcid": "PMC11341457",
+      "year": 2024,
+      "journal": "Frontiers in Pharmacology",
+      "author_role": "last_corresponding",
+      "affiliation_verified": "State Key Laboratory of Molecular Oncology, Cancer Hospital CAMS & PUMC",
+      "modality": "iclac_v14_table1",
+      "verdict": "DEMOTE_TO_L2",
+      "subcategory": "UNDISCLOSED_ICLAC_V14_TABLE1_CELL_LINES",
+      "retraction_or_erratum_status": "CLEAN_UNRETRACTED",
+      "evidence": {
+        "cell_lines": [
+          {"name": "BGC-823", "reg_id": "ICLAC-00570", "contaminant": "HeLa", "claimed_type": "Gastric carcinoma"},
+          {"name": "MGC-803", "reg_id": "ICLAC-00588", "contaminant": "Hybrid, HeLa / unknown", "claimed_type": "Gastric carcinoma"},
+          {"name": "SGC-7901", "reg_id": "ICLAC-00577", "contaminant": "HeLa", "claimed_type": "Gastric carcinoma"}
+        ],
+        "active_use_section": "Methods (Section 2.8 Cell culture and transfection) and Results (qPCR assay)",
+        "atcc_claim": false,
+        "str_or_iclac_disclosure": false,
+        "no_iclac_claim": false,
+        "note": "Harmonized strictly as L2 per scientific-integrity-forensics policy."
+      },
+      "fp_traps_ruled_out": ["Verified active culture/assay in Methods & Results (not passing citation in Intro/Discussion)", "No disclosure of HeLa contamination or STR authentication found in XML"]
+    },
+    {
+      "doi": "10.7150/thno.48314",
+      "pmid": null,
+      "pmcid": "PMC7797697",
+      "year": 2021,
+      "journal": "Theranostics",
+      "author_role": "last_corresponding",
+      "affiliation_verified": "State Key Laboratory of Molecular Oncology, Cancer Hospital CAMS & PUMC",
+      "modality": "iclac_v14_table1",
+      "verdict": "DEMOTE_TO_L2",
+      "subcategory": "UNDISCLOSED_ICLAC_V14_TABLE1_CELL_LINE",
+      "retraction_or_erratum_status": "CLEAN_UNRETRACTED",
+      "evidence": {
+        "cell_lines": [
+          {"name": "SMMC-7721", "reg_id": "ICLAC-00554", "contaminant": "HeLa", "claimed_type": "Liver, hepatocellular carcinoma"}
+        ],
+        "active_use_section": "Methods (Cell lines)",
+        "atcc_claim_for_this_line": false,
+        "source_stated": "Chinese Academy of Sciences cell bank (ATCC mentioned earlier in same paragraph for different lines)",
+        "str_or_iclac_disclosure": false,
+        "no_iclac_claim": false,
+        "note": "Harmonized strictly as L2 per scientific-integrity-forensics policy."
+      },
+      "fp_traps_ruled_out": ["Verified active culture in Methods", "Carefully verified SMMC-7721 was NOT claimed from ATCC", "No disclosure found in XML"]
+    },
+    {
+      "doi": "10.3389/fonc.2023.1145303",
+      "pmid": null,
+      "pmcid": "PMC10098217",
+      "year": 2023,
+      "journal": "Frontiers in Oncology",
+      "author_role": "middle_dual_aff_med_onc_sklmo",
+      "affiliation_verified": "Dual affiliation listed (SKLMO + Department of Medical Oncology); clinical NSCLC retrospective cohort",
+      "modality": "closed_form_table_math",
+      "verdict": "RETRACT_CLAIM_FP",
+      "subcategory": "COLSPAN_HEADER_SHIFT_PLUS_MINOR_HEADER_TYPO",
+      "retraction_or_erratum_status": "CLEAN_UNRETRACTED",
+      "evidence": {
+        "table1_2_6": "Colspan header shift caused parser to divide NCT percentages by wrong column N (e.g., Table 6: 10/88 = 11.36%, exact match to printed 11.4%).",
+        "table5_minor_note": "Table 5 header prints 'NICT n=44 (%), NCT n=44 (%)' whereas Table 2 PSM cohort is n=42 per arm; percentages match n=42 (2/42=4.76%, 5/42=11.90%, 21/42=50.0%, 32/42=76.2%, 22/42=52.38%, 19/42=45.24%). Benign minor header typo, NOT data fabrication."
+      },
+      "fp_traps_ruled_out": ["FP-6 (merged XML colspan header cell misread by automated table parser)"]
+    }
+  ],
+  "clean_seq_papers_verified": [
+    {"pmcid": "PMC11330498", "doi": "10.1038/s41419-024-06942-w", "year": 2024, "author_role": "last", "xml_rows": 0, "esm_rows": 110, "status": "CLEAN"},
+    {"pmcid": "PMC12420805", "doi": "10.1038/s41392-025-02378-6", "year": 2025, "author_role": "middle", "xml_rows": 0, "esm_rows": 185, "status": "CLEAN (13 raw flags verified as benign aliases FAK->PTK2, beta-Actin->ACTB, and parser column-label shift)"},
+    {"pmcid": "PMC12604410", "doi": "10.1186/s12935-025-03934-4", "year": 2025, "author_role": "middle", "xml_rows": 7, "esm_rows": 0, "status": "CLEAN"},
+    {"pmcid": "PMC12894857", "doi": "10.1038/s41419-026-08438-1", "year": 2026, "author_role": "last", "xml_rows": 0, "esm_rows": 57, "status": "CLEAN (1 raw flag HSPB8->small verified benign)"},
+    {"pmcid": "PMC13247160", "doi": "10.1038/s41418-025-01642-0", "year": 2026, "author_role": "last", "xml_rows": 0, "esm_rows": 123, "status": "CLEAN"},
+    {"pmcid": "PMC13713549", "doi": "10.1038/s41388-026-03972-w", "year": 2026, "author_role": "last", "xml_rows": 0, "esm_rows": 88, "status": "CLEAN"},
+    {"pmcid": "PMC8408166", "doi": "10.1038/s41418-021-00786-z", "year": 2021, "author_role": "last", "xml_rows": 0, "esm_rows": 56, "status": "CLEAN"},
+    {"pmcid": "PMC8630059", "doi": "10.1038/s41418-021-00821-z", "year": 2021, "author_role": "last", "xml_rows": 0, "esm_rows": 57, "status": "CLEAN (13 raw flags verified benign numeric-suffix/merged-cell aliases)"}
+  ]
+}

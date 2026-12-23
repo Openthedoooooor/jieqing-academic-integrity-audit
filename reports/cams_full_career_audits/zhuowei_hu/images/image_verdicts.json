@@ -1,0 +1,266 @@
+{
+  "agent_id": "CAMS-HU-3",
+  "scope": "Full-career legal OA image forensics (CV + 300-DPI-equivalent visual verification) for Zhuo-Wei Hu (CAMS Institute of Materia Medica)",
+  "denominator": {
+    "disambiguated_career_total_europepmc": 113,
+    "pmcid_papers_found": 49,
+    "legal_oa_pdfs_downloaded": 24,
+    "oa_image_papers_scanned": 22,
+    "unretracted_uncorrected_image_papers_scanned": 17,
+    "embedded_images_extracted": 369,
+    "images_sift_phash_screened": 363,
+    "images_cross_paper_flann_screened": 272
+  },
+  "cv_raw_candidates": {
+    "intra_image_hits_total": 127,
+    "intra_image_strictly_non_overlapping_iou_lt_005": 59,
+    "intra_paper_hits_total": 24,
+    "cross_paper_hits_total": 2,
+    "contact_sheets_visually_inspected": 11,
+    "high_res_closeups_inspected": 6,
+    "full_pdf_pages_inspected": 4
+  },
+  "verdicts": [
+    {
+      "pmcid": "PMC5436221",
+      "pmid": "28488695",
+      "doi": "10.1038/ncomms15207",
+      "year": 2017,
+      "journal": "Nature Communications",
+      "verdict": "ALREADY_RETRACTED",
+      "positive_control": true,
+      "figure_panel": "Fig. 3e (PBS vs Kyn flow cytometry dot plots)",
+      "embedded_objects": ["PMC5436221_p05_x411", "PMC5436221_p05_x473"],
+      "cv_metrics": {
+        "mode": "intra_paper_affine",
+        "sift_inliers": 18,
+        "bbox_ncc": 0.824,
+        "full_image_pearson_r": 0.70096,
+        "full_image_mae_255": 7.26
+      },
+      "retraction_notice": {
+        "doi": "10.1038/s41467-025-64654-x",
+        "pmcid": "PMC12504444",
+        "pmid": "41057331",
+        "date": "2025-10-07",
+        "source": "Crossref updated-by + PubMed Retracted Publication"
+      },
+      "notes": "Two separate embedded image objects show matching outlier dots and highly similar dot-cloud geometry despite different printed quadrant labels (S:42%, G0/G1:49% vs S:21%, G0/G1:65%). Excluded from unaddressed L1 per FP-9 because Nature Communications already retracted the article in Oct 2025. Evidence plate: plates/EVIDENCE_PMC5436221_Fig3e_Flow.jpg.",
+      "fp_traps_checked": ["FP-8", "FP-9"]
+    },
+    {
+      "pmcid": "PMC2716531",
+      "pmid": "19654875",
+      "doi": "10.1371/journal.pone.0006520",
+      "year": 2009,
+      "journal": "PLoS ONE",
+      "verdict": "ALREADY_RETRACTED",
+      "positive_control": false,
+      "retraction_notice": {
+        "doi": "10.1371/journal.pone.0326513",
+        "date": "2025-06-18",
+        "source": "Crossref updated-by + PubMed Retracted Publication"
+      },
+      "notes": "Already retracted prior to audit. Only CV hit in downloaded PDF was the 'RETRACTED' watermark letter R (PMC2716531_p01_x44). Excluded from unaddressed L1 per FP-9.",
+      "fp_traps_checked": ["FP-8", "FP-9"]
+    },
+    {
+      "pmcid": "PMC3396603",
+      "pmid": "22808256",
+      "doi": "10.1371/journal.pone.0040763",
+      "year": 2012,
+      "journal": "PLoS ONE",
+      "verdict": "ALREADY_CORRECTED_OR_EOC",
+      "correction_notice": {
+        "doi": "10.1371/annotation/e82f77a8-3d29-44be-a9ef-7abc6c7e584a",
+        "date": "2012",
+        "source": "Crossref updated-by + PubMed Erratum in"
+      },
+      "notes": "CV scan yielded only benign repeated experimental timeline labels (PMC3396603_p04_x12 hflip). Tracked under ALREADY_CORRECTED_OR_EOC per live notice check.",
+      "fp_traps_checked": ["FP-8", "FP-9"]
+    },
+    {
+      "pmcid": "PMC6915745",
+      "pmid": null,
+      "doi": "10.1038/s41467-019-13700-6",
+      "year": 2019,
+      "journal": "Nature Communications",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "Fig. 5g Input: His (PMC6915745_p07_x307) & Fig. 5d (PMC6915745_p07_x305)",
+      "live_notice_check": {
+        "crossref_updated_by": 0,
+        "nature_live_status": 200,
+        "notice_keyword_found": false
+      },
+      "notes": "CRITICAL RED-TEAM ACQUITTAL: Initial intra-image hit I11 (inliers=17, ncc=0.934) matched box1=[49,284,240,554] vs box2=[0,285,194,552] inside the same 5-lane blot image (width=244 px). Visual verification of FULLBOX_I11 confirmed a 145-px self-overlap caused by a 1-lane horizontal shift (dx=49 px) on a periodic 5-lane gel, causing the same lane-3 dust speck to appear in both boxes. Hit I13 (PMC6915745_p07_x305) showed clear intensity/shape differences in the 4x Inferno diffmap. No physical duplication confirmed.",
+      "fp_traps_checked": ["FP-5", "FP-8", "FP-9"]
+    },
+    {
+      "pmcid": "PMC7374170",
+      "pmid": null,
+      "doi": "10.1038/s41467-020-17385-0",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "Fig. 2a (p04_x135), Fig. 2c (p06_x236), Fig. 4a/c/g (p07_x256/x258/x260), Fig. 6 (p11_x409/x411)",
+      "notes": "All CV candidates visually inspected at high resolution: p04_x135, p07_x256 vs x258, and p07_x260 show distinct Western blot bands in Inferno diffmaps; p06_x236 is a fluorescence channel overlay; p11_x409/x411 are schematic mouse icons. Zero duplication confirmed.",
+      "fp_traps_checked": ["FP-8", "FP-9"]
+    },
+    {
+      "pmcid": "PMC4557121",
+      "pmid": null,
+      "doi": "10.1038/ncomms8951",
+      "year": 2015,
+      "journal": "Nature Communications",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p07_x156, p08_x169/x180/x182, p09_x199/x207/x209/x211",
+      "notes": "All CV hits are benign fluorescence channel splits/merges (GFP/RFP/DAPI/Merge of the same tissue field). Acquitted under FP-8.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC4897183",
+      "pmid": "27167569",
+      "doi": "10.1038/cr.2016.53",
+      "year": 2016,
+      "journal": "Cell Research",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p09_x36, p10_x41",
+      "notes": "p09_x36 is Merge vs beta-tubulin-FITC single channel (FP-8); p10_x41 is repeated bar-chart axes/labels. Zero duplication confirmed.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC5301500",
+      "pmid": null,
+      "doi": "10.1038/srep42194",
+      "year": 2017,
+      "journal": "Scientific Reports",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p02_x12, p08_x265, p10_x301",
+      "notes": "p02_x12 chemical structures; p08_x265 flow cytometry plots with distinct quadrant percentages (4.25% vs 4.49% vs 18.95% vs 7.54%); p10_x301 repeated 'Control / JP8 25 mg/kg' text labels over distinct Tumor vs Liver micrographs.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC10132857",
+      "pmid": null,
+      "doi": "10.3389/fphar.2023.1118017",
+      "year": 2023,
+      "journal": "Frontiers in Pharmacology",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p04_x734, p06_x736, p09_x743 (cross-paper X01)",
+      "notes": "Repeated y-axis text labels, fluorescence channel grid, and cross-paper word match ('Mitophagy' vs 'Autophagy' against PMC3172290). Zero duplication confirmed.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC4002530",
+      "pmid": null,
+      "doi": "10.1038/aps.2011.67",
+      "year": 2011,
+      "journal": "Acta Pharmacologica Sinica",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p06_x24 (hflip)",
+      "notes": "Symmetric Western blot layout across two separate panels with distinct labels and bands.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC4003031",
+      "pmid": null,
+      "doi": "10.1038/aps.2013.75",
+      "year": 2013,
+      "journal": "Acta Pharmacologica Sinica",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p03_x15, p04_x20, p05_x30, p08_x45 (incl. cross-paper X02 vs PMC4003363)",
+      "notes": "All hits are repeated chart axis labels ('Triglyceride (mg/dL)', 'Maximum necrotic core/plaque (%)', 'Mac-3/plaque (%)').",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC4003363",
+      "pmid": null,
+      "doi": "10.1038/aps.2011.193",
+      "year": 2012,
+      "journal": "Acta Pharmacologica Sinica",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p04_x11, p06_x21, p07_x26, p08_x31",
+      "notes": "All hits are repeated bar-chart axes/x-tick labels.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC3711902",
+      "pmid": null,
+      "doi": "10.1371/journal.pone.0068631",
+      "year": 2013,
+      "journal": "PLoS ONE",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p08_x50, p09_x57",
+      "notes": "Repeated chart legend ('Sham / BLM / BLM+Rupa') and symmetric Western blot grid layout.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC3788783",
+      "pmid": null,
+      "doi": "10.1371/journal.pone.0074130",
+      "year": 2013,
+      "journal": "PLoS ONE",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p04_x12, p05_x16, p06_x20/x21, p07_x25",
+      "notes": "Repeated y-axis text labels ('Relative folds (/beta-actin)') and 'WT-DEN' / 'TLR2-/-' panel titles.",
+      "fp_traps_checked": ["FP-8"]
+    },
+    {
+      "pmcid": "PMC3172290",
+      "pmid": null,
+      "doi": "10.1371/journal.pone.0024705",
+      "year": 2011,
+      "journal": "PLoS ONE",
+      "verdict": "RETRACT_CLAIM_FP",
+      "figure_panel": "p07_x117, p09_x82, p10_x63, p12_x10",
+      "notes": "Repeated chart/panel text labels ('CpG + Ec-LPS', 'B16 cells', 'Autophagy').",
+      "fp_traps_checked": ["FP-8"]
+    }
+  ],
+  "unflagged_clean_oa_image_papers": [
+    "PMC10764960",
+    "PMC12504444",
+    "PMC4002953",
+    "PMC4011158",
+    "PMC4011609",
+    "PMC7391765",
+    "PMC7725785"
+  ],
+  "unverifiable_no_raw_pdf_pmcids": [
+    "PMC8897021",
+    "PMC8546892",
+    "PMC7996087",
+    "PMC7144866",
+    "PMC6818050",
+    "PMC6804450",
+    "PMC6281278",
+    "PMC6103717",
+    "PMC5925395",
+    "PMC5824876",
+    "PMC5650374",
+    "PMC5581007",
+    "PMC5540211",
+    "PMC5464927",
+    "PMC5384362",
+    "PMC5354781",
+    "PMC4944892",
+    "PMC4835977",
+    "PMC4824605",
+    "PMC4741432",
+    "PMC4629243",
+    "PMC3672303",
+    "PMC3669182",
+    "PMC3541305",
+    "PMC3494596"
+  ],
+  "note_on_non_pdf_corrections": [
+    {
+      "pmcid": "PMC4835977",
+      "pmid": "26799652",
+      "doi": "10.1080/15548627.2015.1100356",
+      "year": 2016,
+      "journal": "Autophagy",
+      "notice": "Erratum 10.1080/15548627.2016.1147886 (guideline article; PDF not legally downloadable via direct OA endpoint)"
+    }
+  ]
+}

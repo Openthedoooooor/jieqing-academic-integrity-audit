@@ -1,3 +1,5 @@
+**简体中文 | [English](jieqing_triage_report_en.md)**
+
 # NSFC 杰青生命科学及医学交叉学部既往诚信信号扫描与 Phase 4 Top-32 高优先级目标实验室分诊报告
 
 > **生成时间 (UTC)**：2026-12-15  

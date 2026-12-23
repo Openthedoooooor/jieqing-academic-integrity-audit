@@ -1,3 +1,5 @@
+**简体中文 | [English](macro_integrity_trends_report_en.md)**
+
 # 科研诚信宏观趋势、造假手法演变与中国机构特征画像实证报告
 
 > **数据源**：Crossref 官方 Retraction Watch Live SQLite（全库 **74,615** 条记录，175,708 条机构署名，数据截止 **2026-11-27**）。所有数值均为 SQLite 确定性实证计算结果，零捏造、零外推。

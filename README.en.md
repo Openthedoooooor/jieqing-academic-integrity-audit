@@ -1,0 +1,168 @@
+**[简体中文](README.md) | English**
+
+# Empirical Investigation of Data Integrity in Leading Chinese Life-Sciences and Interdisciplinary Research (2010–2026)
+
+> **A cross-modal, double-blind controlled empirical report grounded in public primary files: Source Data workbooks, open full-text XML, high-resolution plates, nucleic-acid reagent sequences, and PDF vector streams.**
+
+Over the past decade, global academic publishing has built an increasingly formidable perimeter against image duplication and cell-line contamination. Crude blot splices and textbook cross-contamination events are retreating quickly. Yet when scrutiny moves beneath the surface of the printed page—into the Source Data spreadsheets journals now require authors to deposit, the primer and knockdown sequences tucked inside supplementary files, and the arithmetic closure of clinical regression tables—a far more complex, and more troubling, picture emerges.
+
+Drawing on open-access literature from mainland China across the life sciences, clinical medicine, and chemistry and materials (2010–2026), anchored by strict double-blind international controls from Europe, North America, and East Asia, and subjected to comprehensive independent cross-verification and falsification, this investigation addresses four central questions: **How pervasive are hidden data anomalies in unretracted top-tier journals? How have they evolved over 17 years? Where, precisely, do China and Western peers diverge? And how do patterns fracture across institutional tiers and disciplines?**
+
+---
+
+## 1. The Scale of the Problem: Hidden Anomalies Are Penetrating Peer Review
+
+Conventional research-integrity surveillance relies heavily on retraction notices—a lagging indicator that typically trails publication by three to six years. Worse, mainstream editorial screening still concentrates on text plagiarism and static image comparison. Almost no journal audits the underlying XML formulas inside author-supplied Source Data workbooks, nor runs automated target alignment on primer and RNA-interference sequences buried in supplementary attachments.
+
+Across **259 research cohorts and methodological sampling waves**, tens of thousands of raw workbooks, and thousands of full-text XML articles, we compiled an initial master ledger of **1,539 candidate primary priority anomalies**. Of those, **`1,533` papers (99.61%)** underwent item-by-item independent re-computation against original public files and live bibliographic verification (Crossref, PubMed, OpenAlex). The calibrated global distribution is as follows:
+
+| Verification Category | Unique Papers | Share | Operational Definition & Disposition |
+|---|---:|---:|---|
+| **Confirmed priority anomalies (mainland China corr. author)** | **`1,234`** | 80.18% | Independently reproduced from primary files with 13 benign-explanation traps excluded; spans *Nature*, flagship *Nature* portfolio titles, *Nature Communications*, *JCI*, *Science Advances*, *PLOS Biology*, *eLife*, and peers, nearly all currently unretracted and uncorrected |
+| **Qualified / caveat retained (alternative explanations)** | **`195`** | 12.67% | Quantitative anomaly is real, but plausible alternatives remain (e.g., undisclosed shared controls, local rounding, formatting flaws); reported separately and never conflated with deliberate manipulation |
+| **Downgraded to secondary procedural defects** | **`34`** | 2.21% | Packaging overwrites, statistical notation slips, or single-nucleotide (`1-nt`) typographical errors; removed from the priority list |
+| **Non-mainland corresponding author (quarantined)** | **`28`** | 1.82% | Verified via publisher corresponding-author lines as led by overseas or HK/MO/TW laboratories; excluded from mainland totals |
+| **Targeted correction or Expression of Concern issued** | **`27`** | 1.75% | Journal has already published a formal notice addressing the specific figure or table; removed from unresolved counts |
+| **Retracted false positives** | **`11`** | 0.71% | Independent falsification confirmed a benign origin (e.g., 5-fold cross-validation means, discrete field-area cell-count quantization); permanently removed |
+| **Missing public raw file (held pending retrieval)** | **`10`** | 0.65% | Cross-archive trace-back reduced unavailable primary files to 0.65% of candidates |
+| **Retracted papers remaining in active ledger** | **`0`** | 0.00% | Live bibliographic checks confirm zero retracted articles remain |
+
+Separately, the database logs **`1,083` papers** with secondary procedural defects (including `331` featuring misidentified cell lines; full-text spot checks confirm `98.1%` were actually used in the reported experiments). A further **`198` pure omics records** with restricted database accessions are quarantined strictly as an open-science compliance metric: live API verification of `220/220` MetaboLights accessions confirmed that every `HTTP 401` status stemmed from curation-queue backlogs at the European Bioinformatics Institute (EBI), not data manipulation.
+
+> **How should these numbers be read?** First, a necessary caveat: **even in higher-risk cohorts, 85% to 98% of open Source Data papers are clean.** This is not a story of universal fraud. What makes the finding urgent is *penetration*: the **1,234 confirmed unresolved priority anomalies** include **24 flagship *Nature* articles** and more than a hundred papers in flagship *Nature* portfolio journals with strictly mainland corresponding authors. Several workbooks retain formula-free constant multipliers, integer-shifted columns with locked trailing decimals, and even undeleted synthetic formulas or drafting comments—uncorrected years after publication.
+
+---
+
+## 2. Seventeen-Year Trajectory: Visible Errors Vanished; Hidden Ones Did Not
+
+![17-year temporal trends and disciplinary split](docs/figures_en/fig2_17yr_temporal_trends.png)
+
+Longitudinal tracking across 17 years (2010–2026) in a unified, unbiased Chinese life-sciences and clinical-medicine cohort of **1,184 full-text articles** (**512** containing alignable primer/shRNA sequences, with zero cross-wave duplication) reveals a striking two-track divergence:
+
+1. **Visible errors governed by enforceable rules fell sharply.** Usage of ICLAC Table-1 misidentified or cross-contaminated cell lines plunged from **`8.14%` (`21/258`)** in 2010–2019 to **`1.62%` (`15/926`)** in 2020–2026—a **5.0-fold decline** (Fisher's exact `p = 1.42×10⁻⁶`), reaching **`0.63%`** in 2026 alone. Where journals enforce STR authentication as a hard gate, the research community corrects rapidly.
+2. **Unchecked, hidden errors showed zero improvement over 17 years.** Over the same window, primary sequence anomalies—primers or shRNAs mapping to the wrong gene or even the wrong species—remained flat: **`8.88%` (`15/169`)** in 2010–2019 versus **`9.33%` (`32/343`)** in 2020–2026 (17-year mean **`9.18%`, `47/512`**; trend `p = 0.79`). Crucially, **67%–79% of off-target sequences sit inside supplementary attachments** (`.docx`, `.xlsx`, `.pdf`) rather than the main text, leaving standard peer review virtually blind.
+3. **A 4.7-fold gap separates clinical medicine from basic life sciences.** Within the same longitudinal sample, off-target primer/shRNA rates hit **`13.42%` (`40/298`)** in clinical medicine—**4.7 times** the **`2.88%` (`6/208`)** observed in basic life sciences (`p = 2.79×10⁻⁵`).
+4. **"Partial-repair" corrections suggest post-publication triage is often superficial.** Retrieving the full text of all 60 journal notices linked to ledger papers showed that **`37`** published corrections amended only an affiliation number, an author spelling, or an unrelated panel—leaving co-occurring Source Data or sequence anomalies untouched.
+
+---
+
+## 3. Double-Blind International Controls: A Global Mechanistic Bifurcation
+
+![Global double-blind comparison: exact copy-paste vs. mathematical synthesis](docs/figures_en/fig1_global_mechanistic_bifurcation.png)
+
+To test a long-debated question—whether anomaly rates in top-tier journals are systematically higher in China than in Western institutions—this study employed a **SHA-256 blinded cross-regional control design** and re-scanned all **`1,228` international control workbooks** under a unified high-sensitivity detector covering legacy `.xls` files and partial-group shifts (all international controls remain strictly isolated from the mainland ledger). The data dismantle simplistic narratives:
+
+- **In `1.0×` exact copy-paste duplication (assembly and spreadsheet hygiene errors), China, Europe, and North America are indistinguishable.** Across double-blind controls in *Nature Communications* (mainland `2/100` vs. West `3/100`, `p = 1.00`), seven flagship biomedical *Nature* portfolio titles (`1/40` vs. `1/40`, `p = 1.00`), and *Science Advances / PNAS* (`1/60` vs. `1/60`, `p = 1.00`), elite Western laboratories exhibit roughly **2%–3.5%** confirmed exact-block duplication (pooled Western *Nature*-family baseline: `8/240 = 3.33%`).
+- **In non-trivial mathematical synthesis and clinical regression arithmetic closure, a sharp asymmetry emerges.** Among 240 purely Western *Nature*-family papers (`1,035` workbooks), formula-free constant scaling (`k ≠ 1`), decimal-locked integer shifts, exact symmetric midpoints, and residual synthetic formulas stood at **`0/240` (`0.00%`**, 95% CI upper bound `1.57%`). Only a single Western case emerged in *Science Advances*—a 7,882-row Raman spectrum scaled by a constant (`1/300 = 0.33%`). In the locked 10-year clinical regression XML control, mainland China posted **`15/700` (`2.14%`)** versus **`0/350` (`0.00%`, `p = 0.00385**`)** in Western controls. Even after matching for SPSS column-exposure differences in the broader open-regression control (`M22`) and stripping benign-trap artifacts, mainland rates remained significantly above six developed-economy peers (`5.92%` vs. `1.43%`, `OR = 4.34`, `p = 2.08×10⁻¹⁰`). By contrast, medical-AI classification metrics showed no significant regional gap (`1.00%` vs. `2.67%`, `p = 0.229`).
+- **East Asian controls point beyond nationality to disciplinary ecology.** In East Asian chemistry and materials controls (`M40`) explicitly purged of mainland China and HK/MO/TW co-authorship, Japan (`0/20`) and South Korea (`0/20`) recorded zero hits, yet **Singapore (`2/20 = 10.0%`) produced two cases—both formula-free `k ≠ 1` synthetic scalings.** The finding undercuts crude geographic stereotyping: synthetic manipulation appears tightly coupled to competitive incentive structures and characterization norms in specific electrocatalysis, COF, and nanomaterials niches.
+
+---
+
+## 4. Institutional Tiers & Disciplinary Structure
+
+![Institution tier and discipline clean-denominator baselines](docs/figures_en/fig3_institution_discipline_comparison.png)
+
+Institutional comparisons are easily distorted by two statistical traps: pre-excluding previously flagged papers from the denominator (creating artificially low "zero rates") or leaving discovery-seed papers inside the denominator (inflating local rates). **Every benchmark below uses independently cross-verified, clean denominators and strict same-institution corresponding-author attribution:**
+
+1. **Elite university core schools and national flagship hospitals maintain low baselines (`0.0%–1.7%`).** Independent baselines for elite university basic-science schools stand at **`0/58` (`0.00%`)**. National top-10 general flagship hospitals (deduplicated **`4/240 = 1.67%`**; supplementary zero-exclusion **`1/80 = 1.25%`**), four national top cancer centers (**`1/78 = 1.28%`**), and four national top specialty hospitals (**`1/58 = 1.72%`**) all cluster cleanly in the 1.3%–1.7% range—meaning **more than 98% of their open clinical Source Data papers passed inspection**.
+2. **Selected provincial mega-hospitals show elevated baselines (`7%–10%`).** In contrast to national flagships, independent departmental baselines at several large provincial affiliated hospitals remain at **`7/96` (`7.29%`)** under strict same-institution corresponding-author rules (vs. core university schools `0/58`, `p = 0.0454`; deduplicated union with sister hospitals `10/102 = 9.80%`, `p = 0.0142`), with one leading provincial hospital at **`3/30` (`10.00%`)**. Where top universities tend to exhibit isolated single-lab outbreaks, several large provincial hospitals display broader cross-departmental elevation.
+3. **Chemistry, materials, and engineering erase university prestige tiers (`6%–10%` convergence).** In chemistry and materials characterization data, institutional prestige confers no measurable moat: **C9 League STEM departments (deduplicated `10/158 = 6.33%`) and Project 211 STEM universities (`10/156 = 6.41%`) are statistically identical (`p = 1.00`)**. Provincial university chemistry/materials samples (deduplicated `3/29 = 10.34%`) and the flagship journal *Nature Chemistry* (omission-adjusted `3/39 = 7.69%`) sit in the same elevated band.
+
+---
+
+## 5. Anatomy of Contemporary Data Anomalies
+
+![Eight Source Data anomaly mechanisms and verification funnel](docs/figures_en/fig4_mechanisms_and_verification_funnel.png)
+
+Dissecting **1,037 unretracted top-tier Source Data Excel anomaly papers** (a single paper may exhibit multiple mechanisms) shows how scientific data irregularities have evolved far beyond visible image doctoring into structured spreadsheet manipulation:
+
+| Mechanism | Share (Papers) | Signature Mathematical & File-Level Features |
+|---|---:|---|
+| **1. Exact block / cross-group / cross-gene cloning** | 86.0% (892) | High-precision floating-point values identical digit-for-digit across distinct treatments, organs, genes, or species, after excluding caption-disclosed shared controls |
+| **2. Constant shift + locked high-precision decimals** | 22.2% (230) | Exact integer addition or subtraction across timepoints or groups (e.g., tumor volumes shifted by `+90` or `+300 mm³`, or 7 of 8 mice shifted by `+60`) while preserving 4–9 random trailing decimals |
+| **3. Formula-free constant scaling (`B = k × A`) / 1D affine** | 10.9% (113) | Target cells contain zero Excel formulas, yet entire columns or spectra exhibit exact constant scaling (e.g., `1.138×`, `1.155×`, `5/6`) |
+| **4. Sequential keyboard runs / stepped decimals** | 8.4% (87) | Patterns such as `.1234/.5678/.54321` or constant arithmetic progressions entered manually (`p < 10⁻¹⁰` by chance) |
+| **5. Clinical patient-row / multi-metric cloning** | 7.0% (73) | Distinct clinical subjects sharing identical values across multiple continuous lab or imaging variables |
+| **6. Hard-coded symmetric midpoints `[M − δ, M, M + δ]`** | 6.4% (66) | Triplicates labeled as independent measurements where one value equals the exact mean of the other two without a formula; checked for discrete-grid quantization to prevent false positives |
+| **7. Residual live synthetic formulas / leaked comments** | 2.0% (21) | Underlying XML retains `=AH81+6`, `=3*MEAN-rep1-rep2`, or `=(B84+C84)/2`, or `xl/comments*.xml` retains notes marking values as synthetic placeholders |
+| **8. Sort breaks / PRNG streams / conservation failures** | 1.5% (16) | Includes 151 values matching a fixed-seed pseudo-random stream (e.g., `NumPy RandomState(42)`) and `ImageJ` integrated-density conservation contradictions |
+
+Outside spreadsheets, cross-modal checks also uncovered **cross-gene and cross-species off-target primers** (including identical forward/reverse sequences incapable of amplification, primers targeting neighboring or antagonistic genes, and universal negative controls mislabeled as target siRNAs), **high-resolution rotated/translated/scaled image reuse**, **clinical regression contradictions** (`exp(β) ≠ OR` or point estimates lying outside their 95% confidence intervals), and rare **PDF vector curves translated by `0.0014 pt`** to impersonate a distinct physiological trace.
+
+---
+
+## 6. Methodology & Falsification Controls
+
+```mermaid
+flowchart LR
+    A["1. Lawful Open Collection<br/>EuropePMC / PMC XML / Publisher OA<br/>Cross-ID union-find deduplication<br/>Recursive .zip / .rar / .xls unpacking"] --> B["2. Six-Modal Deterministic Checks<br/>(1) OOXML underlying XML parsing<br/>(2) RefSeq + gDNA + chrMT alignment<br/>(3) High-res image registration & diff<br/>(4) Full-text XML arithmetic closure<br/>(5) Stat recomputation · (6) PDF vectors"]
+    B --> C["3. 13 Benign-Explanation Traps<br/>Workbook vs. target-zone &lt;f&gt; tags<br/>Shared controls / isotope base / 5-fold CV<br/>Discrete field-area midpoint illusion<br/>Quarantine MetaboLights 401 backlog"]
+    C --> D["4. Independent Cross-Verification<br/>99.6% ledger re-checked on raw files<br/>Live API bibliographic & author audit<br/>Source-code audit + control re-scan"]
+    D --> E["5. Calibrated Disclosure<br/>1,234 priority · 195 qualified<br/>100 removed/reclassified (0.71% FP)<br/>Clean denominators & full patch log"]
+```
+
+Automated screening easily generates high false-positive noise and confirmation bias. Four methodological rules govern this repository:
+
+1. **Primary underlying files first, never abstracts alone.** Spreadsheet inspection parses `xl/worksheets/sheet*.xml`, `xl/comments*.xml`, and `docProps/core.xml` directly, separating **workbook-level formula counts** from **target-region formula counts** and fixing legacy parsers that misread dragged shared formulas (`<f t="shared"/>`) as zero-formula values. Sequence verification checks RefSeq RNA, flanking genomic DNA (±10 kb), and mitochondrial genomes. Visual screening executes lossless native-resolution rendering, keypoint registration, and human review—necessary because raw automated visual screening yields >99% false positives prior to high-resolution confirmation.
+2. **Defense before prosecution: 13 mandatory benign-explanation traps.** Every candidate anomaly must clear 13 falsification tests: benign normalization or TPM/FPKM formulas; caption-disclosed shared controls; shared baseline peaks in stable-isotope tracing; low-precision rounding collisions; cell-coordinate misreads; Z-values printed as Wald statistics or asymmetric profile-likelihood intervals; 5-fold cross-validation means; 1-nt typographical slips; serial sections or fluorescence-channel overlays; existing journal corrections; non-mainland corresponding authorship; repository curation queues; and the **13th trap identified during independent verification—discrete-grid midpoint illusions created by dividing integer cell counts by fixed microscopic field area.**
+3. **Clean denominators and strict corresponding-author attribution.** Results never display positive counts without matched, unbiased denominators. Corresponding and senior authors are strictly separated from middle co-authors to avoid guilt by association, and ORCID/OpenAlex IDs resolve Chinese-name homonyms.
+4. **Full publication of every falsification adjustment.** The repository preserves side-by-side comparisons between initial screening entries and final independent cross-verification rulings, openly listing all retracted false positives (11), quarantined non-mainland papers (28), downgrades (34), pre-existing corrections (27), and code fixes for independent replication.
+
+---
+
+## 7. Repository Structure & Core Data Navigation
+
+```text
+.
+├── README.en.md                                     # Main English report & key figures
+├── docs/
+│   ├── figures_en/                                  # Four publication-grade English figures
+│   ├── generate_readme_figures_en.py                # One-command reproduction script
+│   └── fraud_taxonomy_and_detection_methodology_en.md # Anomaly taxonomy & detection methodology
+├── reports/
+│   ├── INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md  # Full independent cross-verification report (English)
+│   ├── independent_redteam_audit/                   # Full independent verification data & rulings
+│   │   ├── master_redteam_reconciled_1539.csv       # Item-by-item calibrated dispositions (N = 1,539)
+│   │   └── redteam_actionable_patch_manifest.json   # Machine-readable log of 100 removed/reclassified items
+│   ├── grand_synthesis/                             # Comprehensive synthesis & high-impact checks
+│   ├── cluster_C1..C259/                            # 259 institutional and regional cohort reports
+│   └── method_M1..M41/                              # 41 blinded control, trend & methodology reports
+├── ledger/macro_analysis/                           # Global deduplicated ledger, 17-yr series & compliance table
+├── case_studies/                                    # 8 CAMS/PUMC full-career dossiers (incl. 1 clean control)
+│   ├── Bo_Huang_IBMS_CAMS/                          # 01. IBMS · 259 papers · multi-modal dossier
+│   ├── Zhuo-Wei_Hu_IMM_CAMS/                        # 02. IMM · 165 papers · Source Data & retraction audit
+│   ├── Yanni_Ma_IBMS_CAMS/                          # 03. IBMS · 70 papers · stratified roles & clean controls
+│   ├── Fang_Hua_IMM_CAMS/                           # 04. IMM · 69 papers · split career & partial-patch correction
+│   ├── Sen_Zhang_IMM_CAMS/                          # 05. IMM · 93 papers · MOESM4 triple-defect workbook
+│   ├── Pingping_Li_IMM_CAMS/                        # 06. IMM · 68 papers · sole-last vs. middle-author split
+│   ├── CAMS_IMM_IBMS_Source_Data_Cluster/           # 07. Yao Ma / Ye Zhang / Yiqun Geng Source Data cluster
+│   └── Yan_Wang_CHCAMS_CAMS_Control/                # 08. SKLMO Cancer Hospital · 116 papers · 0/11 Excel · 0/29 Images
+├── src/ · cohorts/ · benchmarks/ · configs/         # Analysis pipelines, cohort definitions & configs
+└── .gitignore                                       # Excludes copyrighted PDFs, raw media, caches & private files
+```
+
+> **Cross-Institute Case Studies Library (`case_studies/`)**: To avoid viewing any single paper outside its career context, this repository archives **8 full-career CAMS/PUMC dossiers** spanning the Institute of Basic Medical Sciences (IBMS), the Institute of Materia Medica (IMM), and the Cancer Hospital (CHCAMS/SKLMO). The library covers **Bo Huang, Zhuo-Wei Hu, Yanni Ma, Fang Hua, Sen Zhang, Pingping Li**, the **IMM/IBMS Three-Lab Source-Data Cluster (Yao Ma / Ye Zhang / Yiqun Geng)**, and a full-career **same-institution clean-control contrast — Yan Wang (SKLMO, Cancer Hospital: `0/11` OA Excel, `0/29` OA Images, `0` retractions)** — empirically validating the pipeline's zero-false-positive discipline inside the same parent institution.
+
+### Key Entry Points (English Documentation & Datasets)
+
+| Resource | Link | Scope |
+|---|---|---|
+| **8 CAMS/PUMC Full-Career Case Studies** | [`case_studies/README.md`](case_studies/README.md) | 7 anomaly dossiers + Yan Wang clean-control contrast (`0/11` Excel, `0/29` Images, `0` retractions) |
+| **Independent Cross-Verification Report** | [`reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md`](reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md) | Full calibrated disposition of 1,539 candidate anomalies & survival of core findings |
+| **Fraud Taxonomy & Detection Methodology** | [`docs/fraud_taxonomy_and_detection_methodology_en.md`](docs/fraud_taxonomy_and_detection_methodology_en.md) | Six-modal forensic framework, Source Data XML checks & 13 benign-trap controls |
+| **NSFC Life Sciences Triage Strategy** | [`docs/02_target1_nsfc_lifesci_jieqing_strategy_en.md`](docs/02_target1_nsfc_lifesci_jieqing_strategy_en.md) | Sampling design & stratification strategy for the longitudinal elite-researcher cohort |
+| **Macro Integrity Trends Report** | [`ledger/macro_analysis/macro_integrity_trends_report_en.md`](ledger/macro_analysis/macro_integrity_trends_report_en.md) | 17-year trends (2010–2026), ICLAC decline & persistent primer off-target rates |
+| **Elite-Researcher Cohort Triage Report** | [`cohorts/jieqing_triage/jieqing_triage_report_en.md`](cohorts/jieqing_triage/jieqing_triage_report_en.md) | Cohort-level screening summary & cross-modal triage outcomes |
+| **GEO / SRA Accession Audit Report** | [`cohorts/geo_sra_hunt/geo_sra_hunt_report_en.md`](cohorts/geo_sra_hunt/geo_sra_hunt_report_en.md) | Public omics repository availability checks & curation-backlog separation |
+| **Phase 3 Validation & Reproduction Progress** | [`benchmarks/phase3_validation/phase3_repro_progress_en.md`](benchmarks/phase3_validation/phase3_repro_progress_en.md) | Benchmark reproduction log & cross-verification milestones |
+| **Item-by-Item Calibrated Ledger (`N = 1,539`, CSV)** | [`reports/independent_redteam_audit/master_redteam_reconciled_1539.csv`](reports/independent_redteam_audit/master_redteam_reconciled_1539.csv) | Machine-readable final verification status for every candidate paper |
+| **17-Year Longitudinal Dataset (CSV)** | [`ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv`](ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv) | Underlying annual series for the 1,184-article longitudinal analysis |
+| **Open-Science Compliance Quarantine (CSV)** | [`ledger/macro_analysis/pure_omics_open_science_compliance.csv`](ledger/macro_analysis/pure_omics_open_science_compliance.csv) | 198 pure omics accession records isolated from data-manipulation counts |
+
+---
+
+## 8. Disclaimers & Compliance
+
+1. **Restrained attribution.** Absent laboratory notebooks, raw instrument files, and formal author responses, every quantitative, imaging, and sequence finding in this repository strictly represents an **independently reproducible data anomaly and investigative-priority classification**—not a final administrative, ethical, or legal finding against any individual or institution.
+2. **Copyright & lawful access.** All analyzed materials derive from lawful open-access channels (PMC, EuropePMC, publisher open Source Data deposits, and official public APIs). This repository contains zero copyrighted article PDFs.
+3. **Privacy.** Documentation, scripts, and commit history have been scrubbed of all personal identifying information and private computing-environment details belonging to the project maintainers.

@@ -1,3 +1,5 @@
+**简体中文 | [English](../INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md)**
+
 # 独立外部红队 40 路全栈对抗复核终局裁决报告
 **Independent External Red Team Audit — Final Master Verdict (`RT-01` through `RT-40`)**
 

@@ -1,0 +1,350 @@
+{
+  "agent_id": "CAMS-EXTRA-1",
+  "audit_date_utc": "2026-12-23",
+  "protocol": "REDTEAM_PROTOCOL.md (0% FP, FP-1..FP-12 actively tested, legal OA only, zero personal info/hostnames)",
+  "blast_verdicts": [
+    {
+      "category": "EXACT_REFSEQ_RNA_MATCH",
+      "unique_pmcid_seq_pairs": 1342,
+      "verdict": "CLEAN_EXACT_MATCH",
+      "evidence": "100% exact full-length alignment to human/mouse RefSeq RNA (hm_refseq_rna, blastn-short word_size=11)."
+    },
+    {
+      "category": "NEAR_EXACT_REFSEQ_RNA_1_2MM_OR_OVERHANG_FP7",
+      "unique_pmcid_seq_pairs": 47,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "1-2 nt mismatch, isoform/paralog, SNP, or 5'/3' overhang (e.g., CAT, NOX1, iNOS, NF-κB, Nrg4, Cyp27b1, Scrg1, Akap5, CXCL11)."
+    },
+    {
+      "category": "CHIP_OR_GENOTYPING_GDNA_FP7",
+      "unique_pmcid_seq_pairs": 20,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "ChIP/promoter/genotyping primers hitting hg38 genomic DNA context."
+    },
+    {
+      "category": "EXACT_GDNA_INTRONIC_OR_CHIP_FP7",
+      "unique_pmcid_seq_pairs": 8,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "Exact/near-exact hg38 genomic DNA match (intronic, promoter, or genotyping)."
+    },
+    {
+      "pmcid": "PMC12145428",
+      "pmid": "40481082",
+      "doi": "10.1038/s42003-025-08309-z",
+      "pis": ["ye_zhang"],
+      "author_role": {"ye_zhang": "last"},
+      "artifact": "42003_2025_8309_MOESM3_ESM.xlsx + MOESM1/PDF",
+      "unique_review_oligos": 1382,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "1,380 BbsI sgRNA cloning oligos bearing 5'-CACCG/AAAC overhangs across 4 CRISPR library sheets (DNA and RNA Modifications: 722, Kmt and Kdm: 333, Hat and Hdacs: 178, Prmt: 147) plus 2 MRG15 cloning primers bearing BamHI/SalI restriction sites (ATTAAGGATCC..., TATATGTCGAC...)."
+    },
+    {
+      "pmcid": "PMC8887470",
+      "pis": ["ye_zhang"],
+      "unique_review_oligos": 12,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "All 12 XML prose oligos are BbsI sgRNA cloning oligos (5'-CACCG/AAAC overhangs) targeting PRMT1 Exons 3-6 plus control1/control2 non-targeting sgRNAs."
+    },
+    {
+      "pmcid": "PMC3276442",
+      "pis": ["ye_zhang"],
+      "unique_review_oligos": 15,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "All 15 XML table oligos are mouse ChIP promoter genomic primers (nanog -1524/-1373, -951/-782, -545/-365, +1079/+1317; oct3/4 -2063/-1894, -1377/-1129, -620/-378, -237/+22, +1310/+1513)."
+    },
+    {
+      "pmcid": "PMC10289017",
+      "pmid": "37359004",
+      "doi": "10.3389/fmed.2023.1164242",
+      "pis": ["pingping_li"],
+      "unique_review_oligos": 11,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "Rat (Rattus norvegicus) study (57 rat mentions vs 8 mouse, 5 human in XML); primers absent from human/mouse RefSeq RNA DB."
+    },
+    {
+      "pmcid": "PMC5925395",
+      "pmid": "29719778",
+      "doi": "10.1016/j.apsb.2018.01.001",
+      "pis": ["fang_hua", "pingping_li"],
+      "unique_review_oligos": 2,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "Rat (Rattus norvegicus) study (80 rat mentions vs 14 mouse, 4 human); prose explicitly labels both oligos 'rat Irs-1' and 'rat Il-6'."
+    },
+    {
+      "pmcid": "PMC10859387",
+      "doi": "10.1038/s41467-024-45520-8",
+      "pis": ["pingping_li"],
+      "unique_review_oligos": 2,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-7",
+      "evidence": "Universal non-targeting scramble siRNA negative control pair (TTCTCCGAACGTGTCACGTTT / ACGTGACACGTTCGGAGAATT)."
+    },
+    {
+      "pmcid": "PMC6915745",
+      "pis": ["fang_hua"],
+      "unique_review_oligos": 2,
+      "verdict": "QUALIFIED_UNRESOLVED_GENOMIC_OR_ISOFORM",
+      "fp_trap": "FP-7_PENDING_MM_GDNA",
+      "evidence": "Mouse Trib3 primers (CCATTTGGTCCTGACGGAAAGTCG / AGCCTTGAAGTCACAAGCCGTTTC) extracted from supp_pdf:p23 without exact hm_refseq_rna or hg38 match; requires direct mouse mm39 gDNA/isoform verification before any L1/L2 claim."
+    },
+    {
+      "pmcid": "PMC10957989",
+      "pis": ["pingping_li"],
+      "unique_review_oligos": 1,
+      "verdict": "QUALIFIED_UNRESOLVED_GENOMIC_OR_ISOFORM",
+      "fp_trap": "FP-7_PENDING_MM_GDNA",
+      "evidence": "Mouse 'Serca2 all' reverse primer (AAACTGAATTCAACTCACCAGC) from supp_docx without exact hm_refseq_rna or hg38 match; likely exon-junction/isoform/mm39 primer requiring direct mouse Transcript/gDNA check."
+    }
+  ],
+  "image_forensics_verdicts": [
+    {
+      "rank": 1,
+      "pmcid": "PMC7513847",
+      "doi": "10.1080/15384101.2020.1796036",
+      "pis": ["pingping_li"],
+      "plate": "plate_01_PMC7513847_cross_figure.jpg",
+      "ncc": 0.9888,
+      "inliers": 159,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Online-color (_OC) vs print-black-and-white (_PB) copy of the exact same pathway schematic diagram."
+    },
+    {
+      "rank": 2,
+      "pmcid": "PMC5301500",
+      "doi": "10.1038/srep42194",
+      "pis": ["fang_hua"],
+      "plate": "plate_02_PMC5301500_intra_figure.jpg",
+      "ncc": 0.9814,
+      "inliers": 17,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Identical x-axis tick labels (control/NAC/JP8/JP8+NAC) across two adjacent bar charts."
+    },
+    {
+      "rank": 3,
+      "pmcid": "PMC5925395",
+      "doi": "10.1016/j.apsb.2018.01.001",
+      "pis": ["fang_hua", "pingping_li"],
+      "plate": "plate_03_PMC5925395_intra_figure.jpg",
+      "ncc": 0.9532,
+      "inliers": 22,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated flowchart text box ('Blood sample assays')."
+    },
+    {
+      "rank": 4,
+      "pmcid": "PMC3203945",
+      "doi": "10.1371/journal.pone.0027026",
+      "pis": ["ye_zhang"],
+      "plate": "plate_04_PMC3203945_intra_figure.jpg",
+      "ncc": 0.9473,
+      "inliers": 18,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Bar-chart outlines with visually distinct bar heights and error bars (Inferno diffmap highlights differences)."
+    },
+    {
+      "rank": 5,
+      "pmcid": "PMC5301500",
+      "doi": "10.1038/srep42194",
+      "pis": ["fang_hua"],
+      "plate": "plate_05_PMC5301500_intra_figure.jpg",
+      "ncc": 0.9427,
+      "inliers": 22,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated word 'autophagy' in cartoon schematic."
+    },
+    {
+      "rank": 6,
+      "pmcid": "PMC5659012",
+      "doi": "10.1186/s12985-017-0872-8",
+      "pis": ["ye_zhang"],
+      "plate": "plate_06_PMC5659012_intra_figure.jpg",
+      "ncc": 0.9374,
+      "inliers": 14,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Multiple sequence alignment (MSA) conserved motif columns."
+    },
+    {
+      "rank": 7,
+      "pmcid": "PMC5301500",
+      "doi": "10.1038/srep42194",
+      "pis": ["fang_hua"],
+      "plate": "plate_07_PMC5301500_intra_figure.jpg",
+      "ncc": 0.9345,
+      "inliers": 30,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Chemical reaction schematic sharing flavonoid scaffold."
+    },
+    {
+      "rank": 8,
+      "pmcid": "PMC3203945",
+      "doi": "10.1371/journal.pone.0027026",
+      "pis": ["ye_zhang"],
+      "plate": "plate_08_PMC3203945_cross_figure.jpg",
+      "ncc": 0.9042,
+      "inliers": 34,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Shared protein domain schematic ('HMG box(aa40-120)')."
+    },
+    {
+      "rank": 9,
+      "pmcid": "PMC10116706",
+      "doi": "10.1186/s12864-023-09285-6",
+      "pis": ["ye_zhang"],
+      "plate": "plate_09_PMC10116706_intra_figure.jpg",
+      "ncc": 0.8973,
+      "inliers": 16,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated IF grid headers ('DAPI / Merge / 100um'); cell colony morphologies are visually distinct."
+    },
+    {
+      "rank": 10,
+      "pmcid": "PMC4000217",
+      "doi": "10.1371/journal.pone.0095684",
+      "pis": ["pingping_li"],
+      "author_role": {"pingping_li": "middle (6/10)"},
+      "plate": "plate_10_PMC4000217_cross_figure.jpg",
+      "ncc": 0.8923,
+      "inliers": 72,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Exact same MARS-depleted control serum 2-DE gel displayed in Fig. 1B (illustrating MARS serum depletion vs whole serum) and again in Fig. 2A (representative MARS-depleted control serum gel). Caption-consistent same-sample reference reuse."
+    },
+    {
+      "rank": 11,
+      "pmcid": "PMC4557121",
+      "doi": "10.1038/ncomms8951",
+      "pis": ["fang_hua"],
+      "plate": "plate_11_PMC4557121_intra_figure.jpg",
+      "ncc": 0.8801,
+      "inliers": 17,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated Western/IF panel headers ('LC3-GFP / LC3-RFP / Merge'); underlying blots and fluorescence puncta are distinct."
+    },
+    {
+      "rank": 12,
+      "pmcid": "PMC12479795",
+      "doi": "10.1038/s41467-025-63529-5",
+      "pis": ["pingping_li"],
+      "plate": "plate_12_PMC12479795_intra_figure.jpg",
+      "ncc": 0.8792,
+      "inliers": 21,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated MALDI-MSI layout labels ('Control / Ctr shRNA / Gcgr shRNA') displaying distinct fatty-acid m/z ions (FA 14:0/14:1 vs FA 18:0/16:1)."
+    },
+    {
+      "rank": 13,
+      "pmcid": "PMC11252382",
+      "doi": "10.1016/j.apsb.2024.02.026",
+      "pis": ["pingping_li"],
+      "plate": "plate_13_PMC11252382_intra_figure.jpg",
+      "ncc": 0.8731,
+      "inliers": 18,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Chemical structure analog diagram."
+    },
+    {
+      "rank": 14,
+      "pmcid": "PMC9761655",
+      "doi": "10.1186/s43556-022-00109-9",
+      "pis": ["ye_zhang"],
+      "plate": "plate_14_PMC9761655_cross_figure.jpg",
+      "ncc": 0.8648,
+      "inliers": 20,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated schematic icons ('Endothelial cells / Tumor cells / Mesenchymal stem cells')."
+    },
+    {
+      "rank": 15,
+      "pmcid": "PMC4000217",
+      "doi": "10.1371/journal.pone.0095684",
+      "pis": ["pingping_li"],
+      "plate": "plate_15_PMC4000217_intra_figure.jpg",
+      "ncc": 0.8527,
+      "inliers": 32,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Patient-panel Western blots (samples 5-20) showing distinct target band intensities above saturated loading controls (bright yellow in Inferno diffmap)."
+    },
+    {
+      "rank": 16,
+      "pmcid": "PMC10859387",
+      "doi": "10.1038/s41467-024-45520-8",
+      "pis": ["pingping_li"],
+      "plate": "plate_16_PMC10859387_intra_figure.jpg",
+      "ncc": 0.8461,
+      "inliers": 24,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Side-by-side IP Western panels (Smo siRNA vs Usp31 siRNA) sharing identical text template; Inferno diffmap shows distinct ubiquitin smears, Myc-HSP90β bands, and HA-Ub lysates."
+    },
+    {
+      "rank": 17,
+      "pmcid": "PMC8897021",
+      "doi": "10.1016/j.apsb.2021.07.015",
+      "pis": ["fang_hua"],
+      "plate": "plate_17_PMC8897021_intra_figure.jpg",
+      "ncc": 0.8443,
+      "inliers": 26,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Repeated x-axis tick labels ('sPBS / sBLM / mPBS / mBLM') across bar charts."
+    },
+    {
+      "rank": 18,
+      "pmcid": "PMC7302384",
+      "doi": "10.1186/s12967-020-02409-6",
+      "pis": ["ye_zhang"],
+      "plate": "plate_18_PMC7302384_intra_figure.jpg",
+      "ncc": 0.8398,
+      "inliers": 17,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Bar charts with clearly distinct bar heights and x-axis labels."
+    },
+    {
+      "rank": 19,
+      "pmcid": "PMC7302384",
+      "doi": "10.1186/s12967-020-02409-6",
+      "pis": ["ye_zhang"],
+      "plate": "plate_19_PMC7302384_intra_figure.jpg",
+      "ncc": 0.8389,
+      "inliers": 27,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Bar charts ('hECR / mECR' vs '+pcDNA3.1 / +HOXA2') with distinct y-scales and values."
+    },
+    {
+      "rank": 20,
+      "pmcid": "PMC7513847",
+      "doi": "10.1080/15384101.2020.1796036",
+      "pis": ["pingping_li"],
+      "plate": "plate_20_PMC7513847_intra_figure.jpg",
+      "ncc": 0.8388,
+      "inliers": 63,
+      "verdict": "RETRACT_CLAIM_FP",
+      "fp_trap": "FP-8",
+      "evidence": "Left/right halves of the same glycolysis pathway schematic."
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+[
+  {
+    "doi": "10.1038/s41556-024-01607-4",
+    "journal": "Nature Cell Biology",
+    "year": 2025,
+    "role": "corresponding_last (22/22)",
+    "n_workbooks_audited": 15,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "prior_cluster": "C145-H01",
+    "verdict": "CONFIRMED_PRIORITY_L1",
+    "primary_artifact": "41556_2024_1607_MOESM20_ESM.xls :: Fig.7g (R6, R9) & Fig.7h (R3-R16)",
+    "workbook_format": "BIFF8_xls",
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "key_metrics": {
+      "n_2dp_exact": 141,
+      "n_asc_pairs": 47,
+      "pct_asc_pairs": 33.33,
+      "p_asc_vs_8_100": 8.935e-18,
+      "p_asc_vs_exact_8_90": 5.2021e-16,
+      "asc_pair_counts": {
+        "12": 14,
+        "23": 5,
+        "34": 8,
+        "45": 5,
+        "56": 5,
+        "67": 3,
+        "78": 2,
+        "89": 5
+      },
+      "n_desc_pairs": 13,
+      "pct_desc_pairs": 9.22,
+      "p_desc_vs_8_90": 0.4876,
+      "fig7h_asc": "35/111 (31.53%, p=7.940e-13 vs 8%)",
+      "fig7g_asc": "12/30 (40.00%, R6 BMC counts 10/15 shown ascending pairs)",
+      "hundredths_digit_chi2_1_to_9": {
+        "chi2": 32.3,
+        "p": 8.2365e-05
+      },
+      "tenths_digit_chi2": {
+        "chi2": 46.16,
+        "p": 5.616e-07
+      }
+    },
+    "fp_checks": {
+      "FP-1_formula": "PASS (BIFF8 .xls, General format, zero formulas)",
+      "FP-4_quantization": "PASS (122 unique values / 141 cells, min_diff=0.01, no pixel/grid step; exact 8/90 null still p=5.20e-16)",
+      "FP-9_retraction_errata": "PASS (unretracted, zero errata on Crossref/PubMed)",
+      "FP-13_rounding_drop_check": "PASS (exact 8/90 null excludes .x0; hundredths 1..9 chi2 p=8.24e-05; MOESM16/17/18 midpoint claim from C145 dropped as non-reproduced; MOESM26 (21+22)/2=21.5 acquitted as integer average; MOESM26 dilution grid & MOESM3 p-value floor acquitted)"
+    },
+    "note": "Reproduced C145-H01 cell-by-cell with stricter exact 8/90 null; conservatively dropped secondary MOESM16/17/18 midpoint claim."
+  },
+  {
+    "doi": "10.1038/s41467-025-63700-y",
+    "journal": "Nature Communications",
+    "year": 2025,
+    "role": "co_corresponding (6/7)",
+    "n_workbooks_audited": 14,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "prior_cluster": "NEW (C163 only checked MOESM7 Fig.2l pixel step and missed Fig.2e & MOESM11 Fig.6l)",
+    "verdict": "CONFIRMED_PRIORITY_L1",
+    "primary_artifact": "41467_2025_63700_MOESM7_ESM.xlsx :: Fig.2e (R7, R8, R11, R12) + 41467_2025_63700_MOESM11_ESM.xlsx :: Fig.6l (R31)",
+    "workbook_format": "OOXML_xlsx",
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "key_metrics": {
+      "midpoints_found": [
+        {
+          "sheet": "MOESM7::Fig.2e",
+          "row": 11,
+          "gene": "GSTCD",
+          "group": "NC",
+          "a": 1.105814,
+          "b": 0.9897311,
+          "midpoint_c": 1.04777255,
+          "parity_leak": true,
+          "dp": "6,7->8"
+        },
+        {
+          "sheet": "MOESM7::Fig.2e",
+          "row": 12,
+          "gene": "HIST1H4H",
+          "group": "NC",
+          "a": 1.018541,
+          "b": 0.9838451,
+          "midpoint_c": 1.00119305,
+          "parity_leak": true,
+          "dp": "6,7->8"
+        },
+        {
+          "sheet": "MOESM7::Fig.2e",
+          "row": 8,
+          "gene": "MDFI",
+          "group": "FXR1 KD-1",
+          "a": 8.296195,
+          "b": 9.136099,
+          "midpoint_c": 8.716147,
+          "parity_leak": false,
+          "dp": "6,6->6"
+        },
+        {
+          "sheet": "MOESM11::Fig.6l",
+          "row": 31,
+          "gene": "AHCTF1",
+          "group": "experimental",
+          "a": 4.242751,
+          "b": 5.04551,
+          "midpoint_c": 4.6441305,
+          "parity_leak": true,
+          "dp": "6,5->7"
+        }
+      ],
+      "note_extra": "MOESM7::Fig.2e R7 (MRPS23, FXR1 KD-1) also has (2.141058+2.195817)/2=2.1684375 vs 2.168437 (truncated/rounded 6dp)."
+    },
+    "fp_checks": {
+      "FP-1_formula": "PASS (workbook_total_formulas=0 in both MOESM7 and MOESM11)",
+      "FP-2_normalization_to_1": "PASS (GSTCD mean=1.047773, HIST1H4H mean=1.001193, MDFI is FXR1 KD-1 group mean=8.716147, AHCTF1 is experimental group)",
+      "FP-4_pixel_step": "PASS (MOESM14 0.184 um pixel step acquitted separately; Fig.2e and Fig.6l are continuous qRT-PCR/normalized ratios with impossible 7th/8th-dp ...5/...05/...55 parity leaks)",
+      "FP-9_retraction_errata": "PASS (unretracted, zero errata)"
+    },
+    "note": "Textbook undisclosed n=2->n=3 hardcoded arithmetic-midpoint imputation across 2 separate Source Data workbooks (3/4 with impossible half-unit parity leaks)."
+  },
+  {
+    "doi": "10.1038/s41556-022-00968-y",
+    "journal": "Nature Cell Biology",
+    "year": 2022,
+    "role": "middle_coauthor (20/25)",
+    "n_workbooks_audited": 11,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "prior_cluster": "NEW (C145 only checked ED Fig 1a list and acquitted it)",
+    "verdict": "CONFIRMED_PRIORITY_L1",
+    "primary_artifact": "41556_2022_968_MOESM12_ESM.xlsx :: Fig.6f (MGC-803 & HGC-27, 7/7 consecutive 9-dp columns)",
+    "workbook_format": "OOXML_xlsx",
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "key_metrics": {
+      "exact_9dp_midpoint_columns": [
+        {
+          "panel": "MGC-803",
+          "col": "SETD1A-IgG",
+          "r1": 0.96007612,
+          "r2": 1.041584078,
+          "r3_midpoint": 1.000830099,
+          "diff": 0.0
+        },
+        {
+          "panel": "MGC-803",
+          "col": "SETD1A-m6A",
+          "r1": 1.123226049,
+          "r2": 0.990577469,
+          "r3_midpoint": 1.056901759,
+          "diff": 0.0
+        },
+        {
+          "panel": "MGC-803",
+          "col": "SETD1B-IgG",
+          "r1": 0.975686905,
+          "r2": 1.041960664,
+          "r3_midpoint": 1.008823785,
+          "diff": 0.0
+        },
+        {
+          "panel": "MGC-803",
+          "col": "SETD1B-m6A",
+          "r1": 1.016480379,
+          "r2": 1.016530267,
+          "r3_midpoint": 1.016505323,
+          "diff": 0.0
+        },
+        {
+          "panel": "HGC-27",
+          "col": "SETD1A-IgG",
+          "r1": 0.957797799,
+          "r2": 1.044061702,
+          "r3_midpoint": 1.00092975,
+          "diff": 5e-10
+        },
+        {
+          "panel": "HGC-27",
+          "col": "SETD1A-m6A",
+          "r1": 0.97763562,
+          "r2": 0.806518306,
+          "r3_midpoint": 0.892076963,
+          "diff": 0.0
+        },
+        {
+          "panel": "HGC-27",
+          "col": "SETD1B-IgG",
+          "r1": 1.08119733,
+          "r2": 0.924900545,
+          "r3_midpoint": 1.003048938,
+          "diff": 0.0
+        }
+      ],
+      "note_secondary": "Fig.6f also uses MGC-803 (ICLAC v14 Table 1 HeLa-contaminated line)."
+    },
+    "fp_checks": {
+      "FP-1_formula": "PASS (workbook_total_formulas=0)",
+      "FP-2_shared_control": "PASS (affects experimental m6A groups SETD1A-m6A and SETD1B-m6A, not just IgG controls)",
+      "FP-4_rounding": "PASS (exact to 9 decimal places, diff=0.0 on 6/7 columns)",
+      "FP-9_retraction_errata": "PASS (unretracted, zero errata)"
+    },
+    "note": "7/7 consecutive 9-decimal columns hardcoded to exact (R1+R2)/2 as a 3rd replicate (undisclosed n=2->n=3 imputation). Middle coauthor role (20/25) clearly distinguished from corresponding-author papers."
+  },
+  {
+    "doi": "10.1038/s41592-024-02360-0",
+    "journal": "Nature Methods",
+    "year": 2024,
+    "role": "middle_coauthor (9/12)",
+    "n_workbooks_audited": 3,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "verdict": "CLEAN_EXCEL",
+    "note": "Zero automated or manual anomalies across all 3 workbooks."
+  },
+  {
+    "doi": "10.1186/s13059-021-02508-7",
+    "journal": "Genome Biology",
+    "year": 2021,
+    "role": "middle_coauthor (14/17)",
+    "n_workbooks_audited": 9,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "verdict": "CLEAN_EXCEL",
+    "fp_checks": {
+      "MOESM3_KW": "ACQUITTED (n=71,775 2dp floats; asc=8.59%, desc=9.28%, both near exact 8/90=8.89% null; top endings 33,05,15,43,19)",
+      "MOESM5_7_RATIO": "ACQUITTED (p.adjust vs qvalue BH/Storey scaling)",
+      "MOESM4_6_8_CLONE": "ACQUITTED (GO term p-value floor [0,0,0,1e-6])"
+    },
+    "note": "All automated alerts acquitted as benign (FP-4 / statistical output columns)."
+  },
+  {
+    "doi": "10.1038/s41467-019-12292-5",
+    "journal": "Nature Communications",
+    "year": 2019,
+    "role": "co_corresponding (13/14)",
+    "n_workbooks_audited": 5,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "verdict": "CLEAN_EXCEL_PRIOR_L2_ICLAC",
+    "fp_checks": {
+      "MOESM8_MIDPOINTS": "ACQUITTED (FP-4: public TCGA miRNA RPM normalized discrete integer counts, exact multiples of sample scaling factor e.g. 0.402065)"
+    },
+    "note": "Excel workbooks clean; prior C163-H04 L2 ICLAC finding (MGC-803 HeLa contamination, 39 body mentions) remains valid as a non-Excel L2 issue."
+  },
+  {
+    "doi": "10.1038/s41467-017-01425-3",
+    "journal": "Nature Communications",
+    "year": 2017,
+    "role": "middle_coauthor",
+    "n_workbooks_audited": 7,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "verdict": "CLEAN_EXCEL",
+    "note": "Zero automated or manual anomalies across all 7 workbooks."
+  },
+  {
+    "doi": "10.1007/s11010-013-1726-3",
+    "journal": "Molecular and Cellular Biochemistry",
+    "year": 2013,
+    "role": "first_author (1/7)",
+    "n_workbooks_audited": 3,
+    "official_notice_status": "UNRETRACTED_NO_ERRATA",
+    "verdict": "CLEAN_EXCEL",
+    "fp_checks": {
+      "MOESM1_3_MIDPOINTS": "ACQUITTED (FP-4 summary column trap: C6/C7 are explicitly labeled 'Average of NC' and 'Average of KE' of duplicates NC1/NC2 and KE1/KE2)",
+      "MOESM2_CLONE": "ACQUITTED (p-value floor [0,0,0.00063,0])"
+    },
+    "note": "All automated alerts acquitted cleanly as benign summary-Mean columns and p-value floor."
+  }
+]

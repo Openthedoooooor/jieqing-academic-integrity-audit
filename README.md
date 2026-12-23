@@ -1,5 +1,7 @@
 # 中国顶尖生命科学与跨学科研究的数据完整性实证调查（2010–2026）
 
+**简体中文 | [English](README.en.md)**
+
 > **一项基于公开原始数据（Source Data 工作簿、开放全文 XML、高分辨率图版、试剂序列与 PDF 矢量流）的跨模态、双盲对照实证报告**
 
 在过去十年里，全球学术出版界建立了一套越来越严密的图像查重与细胞系鉴定防线。低级的图片拼接和明显的细胞系交叉污染正在迅速退场。然而，当我们把检验的目光从论文表面移向期刊近年来强制公开的底层源数据（Source Data Excel）、补充材料中的核酸试剂序列以及临床回归表格的算术闭合关系时，一幅远比传统撤稿统计更为复杂、也更具警示意义的图景浮出水面。
@@ -126,17 +128,27 @@ flowchart LR
 │   ├── cluster_C1..C259/                            # 259 个机构与三环聚类队列报告
 │   └── method_M1..M41/                              # 41 个国际盲测、纵向趋势与方法学对照报告
 ├── ledger/macro_analysis/                           # 全局去重台账、17 年时序数据与开放合规剥离表
-├── 具体案例/                                        # 深度个案专题目录（含总说明及各学者独立子目录）
+├── 具体案例/                                        # 8 份医科院/协和跨所全生涯个案专题（含 1 份洁净对照）
+│   ├── 黄波_中国医学科学院基础医学研究所/           # 01. 基础所（IBMS）259 篇 · 多模态档案
+│   ├── 胡卓伟_中国医学科学院药物研究所/             # 02. 药物所（IMM）165 篇 · 源数据与撤稿核查
+│   ├── 马艳妮_中国医学科学院基础医学研究所/         # 03. 基础所（IBMS）70 篇 · 分层归因与洁净对照
+│   ├── 花芳_中国医学科学院药物研究所/               # 04. 药物所（IMM）69 篇 · 独立/合作分层与半修补勘误
+│   ├── 张森_中国医学科学院药物研究所/               # 05. 药物所（IMM）93 篇 · MOESM4 三重缺陷
+│   ├── 李平平_中国医学科学院药物研究所/             # 06. 药物所（IMM）68 篇 · 独立末位与重叠剥离
+│   ├── 中国医学科学院药物所与基础所多课题组源数据案例/ # 07. 马瑶 / 张业 / 耿轶群三课题组源数据集群
+│   └── 王艳_中国医学科学院肿瘤医院_低异常对照/       # 08. 肿瘤医院（SKLMO）116 篇 · 0/11 Excel · 0/29 图像洁净对照
 ├── src/ · cohorts/ · benchmarks/ · configs/         # 完整分析代码、队列定义与策略配置
 └── .gitignore                                       # 严格排除原论文 PDF、原始视频、超大缓存与隐私文件
 ```
+
+> **跨所全生涯个案专题库（`具体案例/`）**：为避免“只见单篇论文、不见职业全貌”，本仓库同步收录了面向中国医学科学院／北京协和医学院（CAMS/PUMC）基础医学研究所（IBMS）、药物研究所（IMM）与肿瘤医院（CHCAMS/SKLMO）的 **8 份全生涯独立专题档案**——涵盖 **黄波、胡卓伟、马艳妮、花芳、张森、李平平**、**药物所与基础所三课题组源数据集群（马瑶 / 张业 / 耿轶群）**，以及同机构全生涯低异常洁净对照 **王艳（SKLMO 肿瘤医院：开放 Excel `0/11`、开放图像 `0/29`、`0` 撤稿）**。该对照实验室在同一套自动化与人工复核管线下实现零误报，为全库结论提供了关键的机构内阴性基准。
 
 ### 核心数据与报告入口
 - **全量独立交叉复核终局报告**：[`reports/independent_redteam_audit/INDEPENDENT_REDTEAM_FINAL_REPORT.md`](reports/independent_redteam_audit/INDEPENDENT_REDTEAM_FINAL_REPORT.md)
 - **1,539 篇逐篇复核分级明细（CSV）**：[`reports/independent_redteam_audit/master_redteam_reconciled_1539.csv`](reports/independent_redteam_audit/master_redteam_reconciled_1539.csv)
 - **17 年纵向追踪原始数据（CSV）**：[`ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv`](ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv)
 - **开放科学合规剥离清单（198 篇纯组学）**：[`ledger/macro_analysis/pure_omics_open_science_compliance.csv`](ledger/macro_analysis/pure_omics_open_science_compliance.csv)
-- **具体案例专题目录**：[`具体案例/README.md`](具体案例/README.md)
+- **8 份跨所全生涯个案专题总览（含王艳洁净对照）**：[`具体案例/README.md`](具体案例/README.md)
 
 ---
 

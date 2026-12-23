@@ -1,0 +1,223 @@
+{
+  "investigator": "Sen Zhang (CAMS Institute of Materia Medica, Beijing, China)",
+  "orcid": "0000-0003-1409-5795",
+  "openalex_author_id": "A5100378899",
+  "total_oa_candidates_checked": 62,
+  "papers_with_downloaded_excel": 3,
+  "total_workbooks_audited": 4,
+  "papers_excel_url_seen_but_blocked_or_timeout": 2,
+  "verdicts": [
+    {
+      "paper_tag": "PMC10665342",
+      "doi": "10.1038/s42003-023-05581-9",
+      "pmid": "37993541",
+      "pmcid": "PMC10665342",
+      "year": 2023,
+      "journal": "Communications Biology",
+      "title": "Hydrangea paniculata coumarins attenuate experimental membranous nephritis by bidirectional interactions with the gut microbiota",
+      "author_role": "last_corresponding",
+      "official_notice_status": "CLEAN_NO_NOTICE",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "workbooks_audited": [
+        {
+          "workbook": "42003_2023_5581_MOESM4_ESM.xlsx",
+          "size_bytes": 1169589,
+          "sheets_count": 14,
+          "core_xml": {
+            "creator": "治玲 小",
+            "lastModifiedBy": "Sen Zhang",
+            "created": "2023-10-08T07:51:44Z",
+            "modified": "2023-10-20T13:52:00Z"
+          },
+          "workbook_total_formulas": 6,
+          "nonempty_formula_tags": 2,
+          "shared_formula_slave_tags": 4,
+          "findings": [
+            {
+              "finding_id": "SZ-E1",
+              "origin": "C145_REVERIFIED_AND_STRENGTHENED",
+              "severity": "L1_SMOKING_GUN",
+              "location": "figure1!AA15:AA20 (MN+vehicle) vs AB15:AB20 (MN+MMF), Fig. 1b IL-18",
+              "signature": "live_ooxml_shared_fabrication_formula",
+              "detail": "ALL 6/6 biological replicates of positive-control drug group MN+MMF are LIVE OOXML formulas multiplying MN+vehicle by arbitrary 6-decimal constant 0.571617. C145 reported only 2 formulas (AB15, AB16) and treated AB17:AB20 as pasted values; raw XML inspection proves AB16 has t='shared' ref='AB16:AB20' si='0' and AB17:AB20 are live shared formula slaves referencing =AA*0.571617. Workbook contains 0 other formulas.",
+              "raw_formula_ab15": "<f>AA15*0.571617</f>",
+              "raw_formula_ab16": "<f t=\"shared\" ref=\"AB16:AB20\" si=\"0\">AA16*0.571617</f>",
+              "ratio_mean": 0.571617,
+              "ratio_cv": 1.94e-16,
+              "fp_traps_ruled_out": "FP-1..FP-13 ruled out: arbitrary 6-decimal multiplier across independent biological replicates of a positive-control drug group (mycophenolate mofetil) vs disease model (MN+vehicle); not a normalization, unit conversion, shared control, or rounding artifact; lastModifiedBy='Sen Zhang'; unretracted; unaddressed by any correction notice; Mainland China CAMS IMM corresponding last author."
+            },
+            {
+              "finding_id": "SZ-E2",
+              "origin": "NEW_DISCOVERY_IN_SZ_CAREER_AUDIT",
+              "severity": "L1_SMOKING_GUN",
+              "location": "figure2!FC3:FC12 (MN+vehicle) vs FE3:FE12 (MN+HP(30mg/kg)), Fig. 2h Acetic acid ('Acefic acid')",
+              "signature": "exact_constant_multiplier_pasted_values",
+              "detail": "ALL 10/10 biological replicates of the high-dose experimental drug group MN+HP(30mg/kg) are MN+vehicle multiplied by EXACT 1.250000 (+25% synthetic scaling), pasted as 6-decimal values (0 formulas in figure2). Ratio FE/FC = 1.250000110, CV = 3.16e-7.",
+              "examples": [
+                {
+                  "row": 3,
+                  "MN+vehicle": 0.836844,
+                  "MN+HP30": 1.046055,
+                  "ratio": 1.25
+                },
+                {
+                  "row": 4,
+                  "MN+vehicle": 0.839079,
+                  "MN+HP30": 1.048849,
+                  "ratio": 1.250000298
+                },
+                {
+                  "row": 5,
+                  "MN+vehicle": 0.795808,
+                  "MN+HP30": 0.99476,
+                  "ratio": 1.25
+                },
+                {
+                  "row": 6,
+                  "MN+vehicle": 0.81081,
+                  "MN+HP30": 1.013512,
+                  "ratio": 1.249999383
+                },
+                {
+                  "row": 7,
+                  "MN+vehicle": 0.883092,
+                  "MN+HP30": 1.103865,
+                  "ratio": 1.25
+                },
+                {
+                  "row": 8,
+                  "MN+vehicle": 0.922405,
+                  "MN+HP30": 1.153007,
+                  "ratio": 1.250000813
+                },
+                {
+                  "row": 9,
+                  "MN+vehicle": 0.838857,
+                  "MN+HP30": 1.048571,
+                  "ratio": 1.249999702
+                },
+                {
+                  "row": 10,
+                  "MN+vehicle": 0.817206,
+                  "MN+HP30": 1.021508,
+                  "ratio": 1.250000612
+                },
+                {
+                  "row": 11,
+                  "MN+vehicle": 0.867319,
+                  "MN+HP30": 1.084149,
+                  "ratio": 1.250000288
+                },
+                {
+                  "row": 12,
+                  "MN+vehicle": 0.783516,
+                  "MN+HP30": 0.979395,
+                  "ratio": 1.25
+                }
+              ],
+              "fp_traps_ruled_out": "Not a unit conversion, dilution factor, or normalization: Sham (FB), MN+vehicle (FC), and MN+MMF(20mg/kg) (FD) are independent; only MN+HP(30mg/kg) (FE) is exactly 1.25x MN+vehicle across 10/10 mice."
+            },
+            {
+              "finding_id": "SZ-E3",
+              "origin": "NEW_DISCOVERY_IN_SZ_CAREER_AUDIT",
+              "severity": "L1_OR_QUALIFIED_CROSS_GROUP_DUPLICATION",
+              "location": "Supplementary figureS10!AM3:AM8 (MN+Vehicle) == AO3:AO8 (MN+HP30mg/kg), 5-Hydroxyindoleacetaldehyde",
+              "signature": "exact_cross_group_block_clone",
+              "detail": "ALL 6/6 multi-decimal biological replicate values are bit-identical between MN+Vehicle and MN+HP30mg/kg: [222.383, 147.2, 208.149, 183.04, 155.419, 126.68], while MN+MMF20mg/kg (AN3:AN8) and Sham (AL3:AL8) are completely distinct.",
+              "fp_traps_ruled_out": "Not a whole-panel duplication or disclosed shared control. Note fair-attribution caveat: standalone, exact copy-paste could theoretically reflect an accidental compilation error; in context with SZ-E1 and SZ-E2 in the same workbook, it reinforces systematic Source Data integrity failure."
+            },
+            {
+              "finding_id": "SZ-E4_SUPPORTING",
+              "origin": "NEW_SUPPORTING_SIGNAL",
+              "severity": "SUPPORTING_SECONDARY_ONLY",
+              "location": "Global MOESM4 2-decimal measurements",
+              "signature": "keyboard_walk_ascending_2dec_endings_mild",
+              "detail": "129/1167 (11.05% vs 8.00% uniform null; binomial p=1.486e-4) strictly 2-decimal numbers end in ascending adjacent pairs {.12,.23,.34,.45,.56,.67,.78,.89}. Treated strictly as secondary corroborative context, NOT standalone evidence."
+            }
+          ]
+        },
+        {
+          "workbook": "42003_2023_5581_MOESM5_ESM.xlsx",
+          "size_bytes": 6810165,
+          "sheets_count": 1,
+          "core_xml": {
+            "creator": "Pioneer",
+            "lastModifiedBy": "Sen Zhang",
+            "created": "2019-07-10T15:10:00Z",
+            "modified": "2023-10-17T02:38:35Z"
+          },
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN",
+          "detail": "0 formulas, 2-dec ascending endings 74/1141 (6.49% vs 8% null), no duplicate/ratio/offset/midpoint anomalies detected."
+        }
+      ]
+    },
+    {
+      "paper_tag": "PMC8724275",
+      "doi": "10.1038/s41401-021-00752-y",
+      "pmid": "34433903",
+      "pmcid": "PMC8724275",
+      "year": 2022,
+      "journal": "Acta Pharmacologica Sinica",
+      "author_role": "middle",
+      "official_notice_status": "CORRECTION_OR_ERRATUM (10.1038/s41401-022-00971-x, PMID 35970923)",
+      "verdict": "CLEAN_EXCEL_ALREADY_CORRECTED_OTHER",
+      "workbooks_audited": [
+        {
+          "workbook": "41401_2021_752_MOESM5_ESM.xlsx",
+          "size_bytes": 9600,
+          "sheets_count": 1,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN",
+          "detail": "Small 10x5 summary table of 9 compounds' % inhibition rates in U87/U251 cells; 0 formulas; no anomalies."
+        }
+      ]
+    },
+    {
+      "paper_tag": "PMC8276423",
+      "doi": "10.1186/s12935-021-02068-7",
+      "pmid": "34256777",
+      "pmcid": "PMC8276423",
+      "year": 2021,
+      "journal": "Cancer Cell International",
+      "author_role": "middle",
+      "official_notice_status": "CLEAN_NO_NOTICE",
+      "verdict": "CLEAN_EXCEL",
+      "workbooks_audited": [
+        {
+          "workbook": "12935_2021_2068_MOESM4_ESM.xlsx",
+          "size_bytes": 30771,
+          "sheets_count": 3,
+          "core_xml": {
+            "lastModifiedBy": "Zhang Sen"
+          },
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN",
+          "detail": "GO enrichment gene-list tables (bone vs lung, bone vs liver, the common); 0 formulas; no numeric replicate data."
+        }
+      ]
+    },
+    {
+      "paper_tag": "PMC9914184",
+      "doi": "10.3389/fphar.2023.1108518",
+      "pmid": "36778026",
+      "pmcid": "PMC9914184",
+      "year": 2023,
+      "journal": "Frontiers in Pharmacology",
+      "official_notice_status": "CORRECTION_OR_ERRATUM (10.3389/fphar.2023.1155574, PMID 36865916)",
+      "verdict": "UNVERIFIABLE_NO_RAW_ARTIFACT",
+      "detail": "Table1.xlsx linked in PMC XML, but PMC /bin/ returned HTML interstitial and EuropePMC supplementaryFiles timed out from R2."
+    },
+    {
+      "paper_tag": "PMC10138966",
+      "doi": "10.3390/ijms24087150",
+      "pmid": "37108312",
+      "pmcid": "PMC10138966",
+      "year": 2023,
+      "journal": "International Journal of Molecular Sciences",
+      "official_notice_status": "CLEAN_NO_NOTICE",
+      "verdict": "UNVERIFIABLE_NO_RAW_ARTIFACT",
+      "detail": "ijms-24-07150-s001.zip URL seen, but MDPI returned HTML challenge page (not bypassed per legal OA rule). Note: C163 previously flagged 2 ICLAC L2 misidentified cell lines (SGC-7901, MGC-803) in full text."
+    }
+  ]
+}

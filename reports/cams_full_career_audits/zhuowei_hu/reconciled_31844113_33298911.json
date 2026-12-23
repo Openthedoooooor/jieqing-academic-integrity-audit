@@ -1,0 +1,151 @@
+{
+  "reconciliation_date_utc": "2026-12-23",
+  "scope": "Independent zero-false-positive OOXML and PMC JATS XML cross-verification reconciling CAMS-HU-1, CAMS-FH-1, and CAMS-PL-1 audit streams on two Nature Communications workbooks from the Zhuo-Wei Hu laboratory (CAMS IMM).",
+  "papers": {
+    "31844113": {
+      "pmid": "31844113",
+      "pmcid": "PMC6915745",
+      "doi": "10.1038/s41467-019-13700-6",
+      "journal": "Nature Communications",
+      "year": 2019,
+      "hu_role": "last_author (20/20)",
+      "prior_stream_verdicts": {
+        "CAMS-HU-1": "CONFIRMED_PRIORITY_L1 (cross-sheet 6/6 clone Fig.3f vs Fig.S10 Data2)",
+        "CAMS-FH-1": "RETRACT_CLAIM_FP (acquitted within-sheet Mean/Mean±SD columns in Fig.6 Data & Fig.3 Data F/G/H + asc2dp 16/292 p=0.9612)",
+        "CAMS-PL-1": "RETRACT_CLAIM_FP (acquitted within-sheet n=2 replicate + Mean triplets in Fig.8 Data R26, R27, R29)"
+      },
+      "unified_verdict": "CONFIRMED_PRIORITY_L1",
+      "workbook": "41467_2019_13700_MOESM3_ESM.xlsx",
+      "workbook_sha256": "a4d4c782d666797684f616f73d48c039e8f9fc170e880fd6517a4390ca22ebcf",
+      "sheet_count": 33,
+      "workbook_total_formulas": 0,
+      "workbook_shared_formulas": 0,
+      "target_range_formulas": 0,
+      "primary_evidence": {
+        "type": "exact_cross_sheet_replicate_clone_7sigfig",
+        "source_sheet": "Fig.3 Data",
+        "source_panel_header": "A50='Fig.3f', B50='Relative SOX2  Luc (R.L.A)'",
+        "source_cells": {
+          "CTRL-shRNA (B52:B54)": ["1.06003", "1.009687", "0.93028310000000003"],
+          "TRIB3-shRNA1 (C52:C54)": ["0.66206160000000003", "0.64098140000000003", "0.581623"]
+        },
+        "target_sheet": "Fig.S10 Data",
+        "target_panel_header": "B31='Data2', C32='MCF7', C33=' SOX2 Luc (R.L.A)'",
+        "target_cells": {
+          "Pep2-con (C35:C37)": ["1.06003", "1.009687", "0.93028310000000003"],
+          "Pep2-Ae (D35:D37)": ["0.66206160000000003", "0.64098140000000003", "0.581623"]
+        },
+        "workbook_wide_uniqueness": "All 6 floats occur exclusively in Fig.3 Data!B52:C54 and Fig.S10 Data!C35:D37 across all 33 sheets."
+      },
+      "xml_legend_verification": {
+        "source": "PMC6915745 fullTextXML",
+        "fig_3f": "Silencing TRIB3 inhibited the SOX2 transcription activity in MCF7 cells, as determined by a luciferase reporter assay (TRIB3-shRNA1 vs CTRL-shRNA).",
+        "fig_s10c": "Pep2-Ae (fused cell-penetrating peptide interrupting TRIB3/AKT1 interaction) inhibited FOXO1 and SOX2 transcriptional activity in MCF7 and MDA-MB-231 cells (Pep2-Ae vs Pep2-con).",
+        "shared_control_ruled_out": true,
+        "reason": "Two distinct experimental perturbations (genetic shRNA knockdown vs synthetic fused cell-penetrating peptide Pep2-Ae). Even if a control arm were hypothetically shared, identical 7-significant-digit replicates across the TREATMENT arms (TRIB3-shRNA1 == Pep2-Ae) cannot be explained by shared control."
+      },
+      "reconciliation_explanation": "CAMS-FH-1 and CAMS-PL-1 correctly acquitted separate within-sheet Mean/Mean±SD summary columns (Fig.3 F:H, Fig.6 C:K, Fig.8 R26/R27/R29), but neither stream evaluated the cross-sheet clone (Fig.3 Data!B52:C54 == Fig.S10 Data!C35:D37) flagged by CAMS-HU-1."
+    },
+    "33298911": {
+      "pmid": "33298911",
+      "pmcid": "PMC7725785",
+      "doi": "10.1038/s41467-020-20107-1",
+      "journal": "Nature Communications",
+      "year": 2020,
+      "hu_role": "last_author (17/17)",
+      "prior_stream_verdicts": {
+        "CAMS-HU-1": "QUALIFIED_L1_ALT_POSSIBLE (Fig 1h R4:R6 -> Fig 7c PCON F4:F6 & F7:F9)",
+        "CAMS-PL-1": "CONFIRMED_PRIORITY_L1 (Fig 1.data WT J==Q + MycEmCrelckTrib3F/+ L vs S tenth-gram offsets)",
+        "CAMS-FH-1": "CONFIRMED_PRIORITY_L1 (Fig 1.data + Fig 8 PDX cross-cohort cloning/offsets + asc2dp 92/660)"
+      },
+      "unified_verdict": "CONFIRMED_PRIORITY_L1",
+      "workbook": "41467_2020_20107_MOESM4_ESM.xlsx",
+      "workbook_sha256": "1bf2ed0d1df4b16bd97dbb4f336e88f9ebfb26bd72f601ddd2dcb3c0c4bdf276",
+      "sheet_count": 26,
+      "workbook_total_formulas": 29,
+      "workbook_shared_formulas": 5,
+      "workbook_formula_note": "All 29 formulas are TTEST(...) cells outside every target block.",
+      "target_range_formulas": 0,
+      "verified_defects": [
+        {
+          "id": "i",
+          "status": "CONFIRMED_OOXML_NO_F",
+          "sheet": "Fig 1.data",
+          "description": "WT Spleen (Fig 1g, J4:J10) vs WT Lymph Nodes (Fig 1h, Q4:Q10): 6/7 exact 4-decimal matches, plus within-column shifts in J11:J13.",
+          "exact_pairs": [
+            {"row": 4, "J_spleen": "0.0906", "Q_LN": "0.0906"},
+            {"row": 6, "J_spleen": "0.0211", "Q_LN": "0.0211"},
+            {"row": 7, "J_spleen": "0.0944", "Q_LN": "0.0944"},
+            {"row": 8, "J_spleen": "0.0865", "Q_LN": "0.0865"},
+            {"row": 9, "J_spleen": "0.0496", "Q_LN": "0.0496"},
+            {"row": 10, "J_spleen": "0.0965", "Q_LN": "0.0965"}
+          ],
+          "within_col_shifts": "J11:J13 = [0.1865, 0.1496, 0.1765] == J8:J10 + [+0.1000, +0.1000, +0.0800]"
+        },
+        {
+          "id": "ii",
+          "status": "CONFIRMED_OOXML_NO_F",
+          "sheet": "Fig 1.data",
+          "description": "MycEmCrelckTrib3F/+ Spleen (L5:L10) vs LN (S5:S10): 6/6 exact tenth-gram offsets preserving 3-4 trailing decimals verbatim.",
+          "exact_pairs": [
+            {"row": 5, "L_spleen": "0.9412", "S_LN": "0.2412", "diff": "+0.7000"},
+            {"row": 6, "L_spleen": "0.8780", "S_LN": "0.1780", "diff": "+0.7000"},
+            {"row": 7, "L_spleen": "0.1651", "S_LN": "0.2651", "diff": "-0.1000"},
+            {"row": 8, "L_spleen": "0.5710", "S_LN": "0.2710", "diff": "+0.3000"},
+            {"row": 9, "L_spleen": "1.1312", "S_LN": "0.2312", "diff": "+0.9000"},
+            {"row": 10, "L_spleen": "0.7478", "S_LN": "0.1478", "diff": "+0.6000"}
+          ],
+          "within_col_shifts": "L11=0.871 (L8+0.3000); L12=1.2312 (L9+0.1000)"
+        },
+        {
+          "id": "iii",
+          "status": "CONFIRMED_OOXML_NO_F",
+          "sheets": ["Fig 1.data", "Fig 7 and 8.data"],
+          "description": "Fig 1h MycEm LN weight (Fig 1.data!R4:R6) cloned verbatim to Fig 7c PCON (F4:F6) and repeated immediately below in F7:F9 with single-digit edit 0.1005 -> 0.2005.",
+          "values": {
+            "Fig 1.data!R4:R6": ["0.1005", "0.1179", "0.1493"],
+            "Fig 7 and 8.data!F4:F6": ["0.1005", "0.1179", "0.1493"],
+            "Fig 7 and 8.data!F7:F9": ["0.2005", "0.1179", "0.1493"]
+          }
+        },
+        {
+          "id": "iv",
+          "status": "CONFIRMED_OOXML_NO_F",
+          "sheet": "Fig 7 and 8.data",
+          "description": "Fig. 8 Tumor weight (g), rows 82-87: systematic cross-PDX cloning and exact +/-0.1, +/-0.2, +/-0.3 g decimal-preserving edits across 4 distinct patient-derived lymphoma xenograft models spanning all 4 treatment arms (PCON, PCM4, DOX, DOX+PCM4).",
+          "cohorts": {
+            "DLBCLT64 (AD82:AG87) -> FLT151 (BF82:BI87)": {
+              "PCON (AD->BF)": ["0.2991->0.2991 (0)", "0.4061->0.3061 (-0.1)", "0.3464->0.3464 (0)", "0.4284->0.4284 (0)", "0.2177->0.2177 (0)", "0.5464->0.3464 (-0.2)"],
+              "PCM4 (AE->BG)": ["0.2413->0.2413 (0)", "0.1157->0.3357 (+0.22)", "0.3246->0.3246 (0)", "0.2210->0.2210 (0)", "0.2580->0.2580 (0)", "0.2442->0.1442 (-0.1)"],
+              "DOX (AF->BH)": ["0.2610->0.2610 (0)", "0.3008->0.2008 (-0.1)", "0.2577->0.2577 (0)", "0.3598->0.2598 (-0.1)", "0.1610->0.1610 (0)", "0.1008->0.1008 (0)"],
+              "DOX+PCM4 (AG->BI)": ["0.1798->0.2798 (+0.1)", "0.1984->0.1984 (0)", "0.0942->0.2942 (+0.2)", "0.2250->0.2250 (0)", "0.0798->0.1798 (+0.1)", "0.1984->0.1984 (0)"]
+            },
+            "FLT174 (AT82:AW87) -> TCLT3 (BN82:BQ87)": {
+              "PCON (AT->BN)": ["0.0672->0.2672 (+0.2)", "0.3500->0.3500 (0)", "0.8552->0.5552 (-0.3)", "0.4270->0.4270 (0)", "0.2177->0.2177 (0)", "0.5464->0.4464 (-0.1)"],
+              "PCM4 (AU->BO)": ["0.2336->0.2336 (0)", "0.4451->0.4451 (0)", "0.0000->0.3000 (+0.3)", "0.2019->0.2019 (0)", "0.6584->0.2584 (-0.4)", "0.1442->0.3442 (+0.2)"],
+              "DOX (AV->BP)": ["0.7124->0.1240 (digit drop/edit)", "0.4697->0.2697 (-0.2)", "0.3947->0.1947 (-0.2)", "0.0000->0.1000 (+0.1)", "0.1610->0.2610 (+0.1)", "0.1008->0.1008 (0)"],
+              "DOX+PCM4 (AW->BQ)": ["0.0881->0.2881 (+0.2)", "0.0403->0.1403 (+0.1)", "0.0000->0.2000 (+0.2)", "0.0462->0.0462 (0)", "0.0798->0.0798 (0)", "0.0984->0.1984 (+0.1)"]
+            }
+          },
+          "asc2dp_reverification_note": {
+            "CAMS-FH-1_reported": "92/660 (13.94%, p=1.779e-7)",
+            "independent_check_on_Fig_7_and_8_data": {
+              "exact2dp": "81/587 (13.80%)",
+              "round2dp_non_int": "117/1009 (11.60%)",
+              "strip_trailing_zero_last2": "90/898 (10.02%, p=0.0172)",
+              "first2_after_decimal": "104/898 (11.58%, p=1.13e-4)"
+            },
+            "note": "All definitions show elevation above the 8% uniform null, though exact counts vary by numeric-cell filter."
+          }
+        }
+      ],
+      "xml_legend_verification": {
+        "source": "PMC7725785 fullTextXML (EuropePMC REST)",
+        "fig_1g_h": "Spleen (g) and LN (h) weights of WT, MycEμ, MycEμCreLckTrib3F/+, etc. (4.5 months old) — distinct organs.",
+        "fig_7b_c": "Spleen (b) and LN (c) weights in MycEμ mice (5 months old; n=7 per group) — different age cohort from Fig. 1; cannot explain F7:F9 duplicating F4:F6 within the same PCON column.",
+        "fig_8d_h": "Distinct lymphoma PDX models (DLBCLT64 n=8, FLT174 n=6, FLT151 n=6, TCLT3 n=6) from separate patients/subtypes (DLBCL, FL, TCL) — shared tissue control biologically impossible.",
+        "shared_control_ruled_out": true
+      }
+    }
+  }
+}

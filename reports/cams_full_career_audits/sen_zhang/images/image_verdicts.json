@@ -1,0 +1,149 @@
+{
+  "auditor_mission": "CAMS-SZ-3",
+  "subject": "Sen Zhang (CAMS Institute of Materia Medica / PUMC)",
+  "audit_date": "2026-12-23",
+  "disambiguation_method": "Strict PubMed XML <ForeName>Sen</ForeName> + <LastName>Zhang</LastName> + author-level CAMS IMM / PUMC / SKL Bioactive Substance affiliation check",
+  "denominator": {
+    "pubmed_europepmc_union_candidates": 271,
+    "rejected_other_s_zhang_authors": 127,
+    "rejected_non_imm_sen_zhang": 57,
+    "verified_sen_zhang_cams_imm_total_records": 87,
+    "notice_articles_excluded": 5,
+    "verified_research_review_papers": 82,
+    "papers_with_pmcid": 46,
+    "oa_papers_harvested_and_screened": 34,
+    "oa_papers_source": "PMC Open Data S3 (33 hi-res figure packages, 1 PDF)",
+    "total_images_harvested": 247,
+    "total_images_cv_screened": 246,
+    "raw_geometric_candidates": 447,
+    "ncc_verified_plates_rendered": 40,
+    "plates_visually_inspected_read_file": 17,
+    "triad_deepdive_plates_inspected": 2
+  },
+  "confirmed_findings": [
+    {
+      "finding_id": "SZ-IMG-001",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "category": "CROSS_PAPER_WOUND_PHOTO_REUSE_UNDISCLOSED",
+      "severity": "HIGH (undisclosed cross-paper reuse of 6/6 experimental animal wound photographs)",
+      "sen_zhang_role": "Middle co-author on BOTH papers (pos 4/11 on PMC12171013; pos 4/9 on PMC12635780); NOT first or corresponding author",
+      "paper_a": {
+        "pmcid": "PMC12171013",
+        "pmid": "40529896",
+        "doi": "10.2147/JIR.S519713",
+        "journal": "Journal of Inflammation Research",
+        "pub_date": "2025-06-12",
+        "figure": "Fig. 8B",
+        "file": "JIR-18-7749-g0008.jpg",
+        "panels": ["Control Day 0", "Control Day 7", "Model Day 0", "Model Day 7", "ADSCs Day 0", "ADSCs Day 7"]
+      },
+      "paper_b": {
+        "pmcid": "PMC12635780",
+        "pmid": "41278441",
+        "doi": "10.4239/wjd.v16.i11.109859",
+        "journal": "World Journal of Diabetes",
+        "pub_date": "2025-11-15",
+        "figure": "Fig. 2B (Subcutaneous injection)",
+        "file": "wjd-16-11-109859-g002.jpg",
+        "panels": ["Control Day 0", "Control Day 7", "Model Day 0", "Model Day 7", "Low Day 0", "Low Day 7"]
+      },
+      "cv_metrics": {
+        "inliers": 71,
+        "matches": 146,
+        "ncc": 0.7828,
+        "rotation_deg": 89.5,
+        "scale_ratio": 0.596
+      },
+      "evidence_plates": [
+        "plates/cand_02_PMC12171013_vs_PMC12635780.jpg",
+        "plates/TRIAD_01_WOUND_PHOTOS.jpg"
+      ],
+      "fp_checks": {
+        "FP2_disclosed_shared_control": "FAILED (neither paper cites the other; zero disclosure of shared wound images or shared cohort in XML/captions/Methods)",
+        "FP8_visual_verification": "CONFIRMED IDENTICAL across all 6 wound images (Control Day 0/7, Model Day 0/7, ADSCs/Low Day 0/7) via high-res read_file inspection",
+        "FP9_erratum_or_retraction": "NONE (live PubMed XML shows 0 RetractionIn/ErratumIn notices)"
+      },
+      "fair_attribution_note": "Both papers share the same lead/corresponding team at PUMCH studying ADSCs in DFU mouse models. Unannotated reuse of the same cohort/images is confirmed; however, because it originates from a shared-team experimental series where Sen Zhang is a middle co-author (4/11 and 4/9), it is conservatively classified QUALIFIED_L1_ALT_POSSIBLE rather than ironclad fabrication."
+    },
+    {
+      "finding_id": "SZ-IMG-002",
+      "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+      "category": "CROSS_PAPER_HISTOLOGY_REUSE_UNDISCLOSED_3WAY",
+      "severity": "HIGH (undisclosed 3-way cross-paper reuse of Masson trichrome histology micrographs)",
+      "sen_zhang_role": "Middle co-author on ALL THREE papers (pos 4/11 on PMC12171013; pos 8/10 on PMC12613079; pos 4/9 on PMC12635780); NOT first or corresponding author",
+      "papers": [
+        {
+          "pmcid": "PMC12171013",
+          "pmid": "40529896",
+          "doi": "10.2147/JIR.S519713",
+          "journal": "Journal of Inflammation Research",
+          "pub_date": "2025-06-12",
+          "figure": "Fig. 8D (Masson)",
+          "file": "JIR-18-7749-g0008.jpg"
+        },
+        {
+          "pmcid": "PMC12613079",
+          "pmid": "41230809",
+          "doi": "10.1111/jcmm.70942",
+          "journal": "Journal of Cellular and Molecular Medicine",
+          "pub_date": "2025-11-13",
+          "figure": "Fig. 8E (Masson)",
+          "file": "JCMM-29-e70942-g008.jpg"
+        },
+        {
+          "pmcid": "PMC12635780",
+          "pmid": "41278441",
+          "doi": "10.4239/wjd.v16.i11.109859",
+          "journal": "World Journal of Diabetes",
+          "pub_date": "2025-11-15",
+          "figure": "Fig. 6A (Masson)",
+          "file": "wjd-16-11-109859-g006.jpg"
+        }
+      ],
+      "exact_matches": [
+        "PMC12171013 Fig. 8D Control == PMC12613079 Fig. 8E Control (cand_03: inliers=48/274, NCC=0.570; identical follicles/dermis, different green thickness arrow)",
+        "PMC12171013 Fig. 8D Model == PMC12613079 Fig. 8E Model (cand_03: pitch-black Inferno |A-B| diffmap — near-pixel-identical)",
+        "PMC12613079 Fig. 8E ADSCs == PMC12635780 Fig. 6A Low (cand_05: inliers=24/53, NCC=0.546; identical tissue AND identical green thickness measurement arrow)"
+      ],
+      "non_matching_controls_noted": [
+        "PMC12613079 Fig. 8C wound photos are DISTINCT from PMC12171013 Fig. 8B / PMC12635780 Fig. 2B",
+        "PMC12171013 Fig. 8D ADSCs Masson panel is DISTINCT from PMC12613079 Fig. 8E ADSCs Masson panel"
+      ],
+      "evidence_plates": [
+        "plates/cand_03_PMC12171013_vs_PMC12613079.jpg",
+        "plates/cand_05_PMC12613079_vs_PMC12635780.jpg",
+        "plates/TRIAD_02_MASSON_HISTOLOGY.jpg"
+      ],
+      "fp_checks": {
+        "FP2_disclosed_shared_control": "FAILED (zero cross-citations between any of the three 2025 papers; zero disclosure of reused histology micrographs)",
+        "FP8_visual_verification": "CONFIRMED IDENTICAL via high-res read_file inspection of both pairwise Inferno diffmaps and 3-way side-by-side triad plate",
+        "FP9_erratum_or_retraction": "NONE (live PubMed XML shows 0 RetractionIn/ErratumIn notices for all three papers)"
+      }
+    }
+  ],
+  "benign_ruled_out_candidates": [
+    {"plate": "cand_24..29_PMC11135856_vs_PMC11135856.jpg", "reason": "PMC S3 archive stores both online-color (_OC.jpg) and print-BW (_PB.jpg) versions of Figs 1-6 (NCC=0.985-0.998)"},
+    {"plate": "cand_30_PMC13464069_vs_PMC13464069.jpg", "reason": "Graphical abstract (ga1.jpg) legitimately mirrors Fig. 7 schematic (gr7.jpg)"},
+    {"plate": "cand_37_PMC9528181_vs_PMC9528181.jpg", "reason": "Matched header text 'Supplementary Figure'"},
+    {"plate": "cand_01_PMC12171013_vs_PMC12613079.jpg", "reason": "Shared bioinformatics study-design flowchart template (no experimental image data)"},
+    {"plate": "cand_17_PMC12171013_vs_PMC12613079.jpg", "reason": "Shared Venn diagram visual template with distinct gene counts"},
+    {"plate": "cand_08_PMC12171013_vs_PMC12613079.jpg", "reason": "Shared UpSet/ROC chart style with distinct data"},
+    {"plate": "cand_07_PMC10478442_vs_PMC12407369.jpg", "reason": "Shared BioRender-style breast anatomy illustration icon"},
+    {"plate": "cand_31_PMC12171013_vs_PMC12171013.jpg", "reason": "Distinct immune-cell dot plots (EREG vs CSTA) sharing axis labels"},
+    {"plate": "cand_33_PMC12613079_vs_PMC12613079.jpg", "reason": "Distinct DEG/GSEA plot rows sharing axis labels/layout"},
+    {"plate": "cand_34_PMC9854573_vs_PMC9854573.jpg", "reason": "Same ACO1 protein cartoon icon reused between results diagram and summary schematic"},
+    {"plate": "cand_35_PMC9914184_vs_PMC9914184.jpg", "reason": "Distinct bar charts (ADP/AA/THR) sharing x-axis drug labels"},
+    {"plate": "cand_38_PMC3748779_vs_PMC3748779.jpg", "reason": "Distinct bar charts (IL-1beta vs IL-6) sharing x-axis group labels"},
+    {"plate": "cand_39_PMC10859026_vs_PMC10859026.jpg", "reason": "Distinct Western blots (U251 vs LN229) matched on headers; note separate Erratum PMC11329994 already corrected Fig 1A/4F/6K"},
+    {"plate": "cand_40_PMC10614122_vs_PMC10614122.jpg", "reason": "GEPIA Kaplan-Meier plot template (distinct OS/DFS curves)"},
+    {"plate": "cand_04_PMC10859026_vs_PMC5735979.jpg", "reason": "Matched text label 'concentration(uM)'"},
+    {"plate": "cand_14_PMC12407369_vs_PMC9937007.jpg", "reason": "Matched panel letters 'A'/'B'"}
+  ],
+  "existing_linked_notices_fp9": [
+    {"paper_pmcid": "PMC10859026", "paper_pmid": "38341584", "notice_pmcid": "PMC11329994", "notice_pmid": "39153985", "summary": "Correction: replaced wrong figures in Fig. 1A, Fig. 4F, Fig. 6K"},
+    {"paper_pmcid": "PMC9914184", "paper_pmid": "36778026", "notice_pmcid": "PMC9971587", "notice_pmid": "36865916", "summary": "Corrigendum: added missing Fig. 6 work scheme"},
+    {"paper_pmcid": "PMC8724275", "paper_pmid": "34433903", "notice_pmcid": "PMC9889779", "notice_pmid": "35970923", "summary": "Author Correction (Acta Pharmacol Sin 2023)"},
+    {"paper_pmcid": "PMC8027612", "paper_pmid": "33303991", "notice_pmcid": "PMC8149382", "notice_pmid": "33514856", "summary": "Author Correction (Acta Pharmacol Sin 2021)"},
+    {"paper_pmcid": null, "paper_pmid": "35914680", "notice_pmcid": null, "notice_pmid": "38876906", "summary": "Corrigendum (Pharmacol Res 2024)"}
+  ]
+}

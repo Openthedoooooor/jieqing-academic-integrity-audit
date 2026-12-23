@@ -1,0 +1,150 @@
+{
+  "agent_id": "CAMS-HU-2",
+  "subject": "Zhuo-Wei Hu (CAMS Institute of Materia Medica, strictly disambiguated 2000-2026 career)",
+  "compute_node": "R1 (4 threads cap)",
+  "databases": {
+    "human_rna": "human_transcripts (local Ensembl/GENCODE BLAST DB)",
+    "mouse_rna": "mouse_transcripts (local Ensembl/GENCODE BLAST DB)",
+    "human_gdna_and_chrmt": "Homo_sapiens_assembly38_HBV.fasta (includes chrM, 16569 bp)",
+    "gene_aliases": "gene_aliases.sqlite (HGNC + MGI + NCBI + orthologs)",
+    "iclac": "ICLAC v14 register (560 Table-1 no_authentic_stock + 48 Table-2 authentic_stock_known)"
+  },
+  "verdicts": [
+    {
+      "id": "HU-SEQ-01",
+      "doi": "10.1016/j.immuni.2019.06.014",
+      "pmid": "31471107",
+      "pmcid": null,
+      "journal": "Immunity",
+      "year": 2019,
+      "role": "last (corresponding)",
+      "co_senior_note": "2nd-last co-author from collaborating group",
+      "source_artifact": "Key Resources Table / Table S2 (mmc1_2.pdf, p.17; non-OA, independently re-BLASTed exact reported sequences)",
+      "modality": "RT-qPCR Primer BLAST",
+      "verdict": "CONFIRMED_PRIORITY_L1",
+      "claimed_gene": "Human TGFB1",
+      "forward_seq": "ACGCCGCCTACTACTGTGAGGG",
+      "reverse_seq": "AGGACGGAGATGGCATTGAGCTGCG",
+      "actual_target_gene": "Homo sapiens BMP7 (ENSG00000101144.13)",
+      "actual_transcript": "ENST00000395863.8 (BMP7-201)",
+      "blast_evidence": {
+        "forward_human_rna": "22/22 (100.000%, 0 mm, e=1.39e-04, plus strand, nt 1580..1601)",
+        "reverse_human_rna": "25/25 (100.000%, 0 mm, e=3.39e-06, minus strand, nt 1739..1715)",
+        "forward_human_gdna": "22/22 (100.000%, 0 mm, e=8.50e-04, chr20:57173285-57173264 minus)",
+        "reverse_human_gdna": "25/25 (100.000%, 0 mm, e=2.21e-05, chr20:57171035-57171059 plus)",
+        "mature_mrna_amplicon_bp": 160,
+        "gdna_span_bp": 2251,
+        "exon_spanning": true,
+        "claimed_tgfb1_hits": 0
+      },
+      "fp_traps_checked": {
+        "FP7_isoform_paralog": "Ruled out (TGFB1 chr19q13.2 vs BMP7 chr20q13.31; functionally antagonistic ligands)",
+        "FP7_1nt_typo": "Ruled out (full-length 22/22 + 25/25 0-mm)",
+        "FP7_genomic_chip": "Ruled out (exon-spanning 160 bp mRNA amplicon vs 2251 bp gDNA)",
+        "FP7_species_ortholog": "Ruled out (human RNA 0-mm exact)"
+      },
+      "prior_ledger_corrections": [
+        "Corrected wrong DOI in prior adv5_verdicts.csv (was 10.1016/j.immuni.2019.09.006; true DOI is 10.1016/j.immuni.2019.06.014, PMID 31471107).",
+        "Corrected wrong PMID 31315035 in prior dossier prose (verified PMID is 31471107).",
+        "Upgraded prior BH9 match length (reported 19/19 of 22 + 20/20 of 25) to verified full-length 22/22 + 25/25 (0 mm)."
+      ],
+      "notice_status": "Prior June 2025 Erratum documented in dossier did not patch Table S2 primer sequence."
+    },
+    {
+      "id": "HU-ICLAC-01",
+      "doi": "10.1038/s41467-020-17385-0",
+      "pmid": "32694521",
+      "pmcid": "PMC7374170",
+      "journal": "Nature communications",
+      "year": 2020,
+      "role": "last",
+      "source_artifact": "PMC JATS XML (Methods & Results)",
+      "modality": "ICLAC v14 Table-1 Cell Line",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_line": "NCI-H157",
+      "registration_id": "ICLAC-00412",
+      "iclac_table": "Table 1 (no_authentic_stock)",
+      "contamination_note": "Synonymous with NCI-H1264 (donor origin unknown); same-tissue human lung carcinoma (NSCLC).",
+      "disclosed_in_methods": false,
+      "wet_lab_use_evidence": "Used in Fig. 1a EGFR protein stability comparison, EGFR half-life (3.7 h, Supplementary Fig. 1g), CCK-8 proliferation, and invasion assays."
+    },
+    {
+      "id": "HU-ICLAC-02",
+      "doi": "10.1038/s41467-019-13700-6",
+      "pmid": "31844113",
+      "pmcid": "PMC6915745",
+      "journal": "Nature communications",
+      "year": 2019,
+      "role": "last",
+      "source_artifact": "PMC JATS XML (Methods: Cell culture)",
+      "modality": "ICLAC v14 Table-1 Cell Line (Disclosed Exception)",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_line": "MDA-MB-435S",
+      "registration_id": "ICLAC-00565",
+      "iclac_table": "Table 1 (no_authentic_stock)",
+      "contamination_note": "Claimed breast carcinoma; actually M14 human melanoma.",
+      "disclosed_in_methods": true,
+      "disclosure_quote": "No cells lines used here appear in the database of commonly misidentified cell lines (the International Cell Line Authentication Committee) except MDA-MB-435s, which was only used for the detection of TRIB3 expression in Fig. 1c."
+    },
+    {
+      "id": "HU-ICLAC-FP-01",
+      "doi": "10.1038/s41467-020-20107-1",
+      "pmid": "33298911",
+      "pmcid": "PMC7725785",
+      "journal": "Nature communications",
+      "year": 2020,
+      "role": "last",
+      "modality": "ICLAC v14 Regex Screen",
+      "verdict": "RETRACT_CLAIM_FP",
+      "reason": "Regex matched 'HEK' inside authentic 'HEK 293T' cell line (not historical HeLa-contaminated HEK CVCL_M624)."
+    },
+    {
+      "id": "HU-ICLAC-FP-02",
+      "doi": "10.1038/s41467-020-17385-0",
+      "pmid": "32694521",
+      "pmcid": "PMC7374170",
+      "journal": "Nature communications",
+      "year": 2020,
+      "role": "last",
+      "modality": "ICLAC v14 Regex Screen",
+      "verdict": "RETRACT_CLAIM_FP",
+      "reason": "Regex matched 'HEK' inside authentic 'HEK 293T' cell line (separate from the real NCI-H157 hit in the same paper)."
+    },
+    {
+      "id": "HU-ICLAC-FP-03",
+      "doi": "10.1038/ncomms15207",
+      "pmid": "28488695",
+      "pmcid": "PMC5436221",
+      "journal": "Nature communications",
+      "year": 2017,
+      "role": "middle(18/21)",
+      "modality": "ICLAC v14 Regex Screen",
+      "verdict": "RETRACT_CLAIM_FP",
+      "reason": "Regex matched 'HEK' inside authentic 'HEK-293T' cell line."
+    },
+    {
+      "id": "HU-EXTRA-SEQ-01",
+      "doi": "10.1038/cr.2016.53",
+      "pmid": "27167569",
+      "pmcid": "PMC4897183",
+      "journal": "Cell research",
+      "year": 2016,
+      "role": "middle(10/14)",
+      "modality": "siRNA BLAST (extra OA PDF)",
+      "verdict": "CLEAN",
+      "detail": "All 3 human dynein siRNAs (siRNA#1 GCAAGAATGTCGCTAAATT, siRNA#2 GGATGACAATAAGCTCCTA, siRNA#3 GACCCATCTTGTACAGCAA) hit DYNC1H1 (ENSG00000197102.14) at 19/19 (100.000%, 0 mm, plus strand)."
+    },
+    {
+      "id": "HU-EXTRA-SEQ-02",
+      "doi": "10.1038/aps.2012.36",
+      "pmid": "22659623",
+      "pmcid": "PMC4011158",
+      "journal": "Acta pharmacologica Sinica",
+      "year": 2012,
+      "role": "last",
+      "modality": "RT-qPCR Primer BLAST (extra OA PDF, rat VSMCs)",
+      "verdict": "CLEAN",
+      "detail": "4 reconstructed line-wrapped rat primer pairs (IL-6, beta-actin, TGFB1, GAPDH): ACTB_F matches ACTB 25/25 0-mm; TGFB1 F+R match mouse Tgfb1 22/22+22/22 0-mm; GAPDH F+R match conserved GAPDH pseudogenes. No gene swap."
+    }
+  ]
+}

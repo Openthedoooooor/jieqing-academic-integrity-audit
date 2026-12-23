@@ -1,0 +1,94 @@
+[
+  {
+    "pmid": "31844113",
+    "doi": "10.1038/s41467-019-13700-6",
+    "year": 2019,
+    "journal": "Nature Communications",
+    "hu_role": "last_author (20/20)",
+    "workbooks_audited": [
+      "41467_2019_13700_MOESM3_ESM.xlsx"
+    ],
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "total_numeric_cells": 3422,
+    "verdict": "CONFIRMED_PRIORITY_L1",
+    "newly_discovered": true,
+    "anomaly_summary": "MOESM3 (<f>=0 across all 33 sheets): Exact 6/6-cell 7-significant-digit duplication across two DISTINCT experimental modalities (shRNA knockdown vs stapled peptide): Fig.3 Data (Fig.3f, MCF7 SOX2 Luc RLA) CTRL-shRNA B52:B54 [1.06003, 1.009687, 0.9302831] & TRIB3-shRNA1 C52:C54 [0.6620616, 0.6409814, 0.581623] == Fig.S10 Data (Data2, MCF7 SOX2 Luc RLA) Pep2-con C35:C37 [1.06003, 1.009687, 0.9302831] & Pep2-Ae D35:D37 [0.6620616, 0.6409814, 0.581623]. Separate benign FP-4 hits (8 midpoint blocks in Fig.2/3/6 Data) were verified to be Mean/Mean+SD/Mean-SD triplets and EXCLUDED.",
+    "fp_traps_checked": {
+      "FP-1_formulas": "PASS (0 formulas in workbook and target range)",
+      "FP-2_shared_control": "RULED_OUT_FOR_TREATMENT_ARM (Pep2-Ae stapled peptide != TRIB3-shRNA1 knockdown)",
+      "FP-4_midpoint_mean_sd": "EXONERATED_SEPARATELY (Fig.2/3/6 midpoints are Mean, Mean+SD, Mean-SD)",
+      "FP-9_retracted_or_corrected": "PASS (unretracted, zero errata on PubMed/Crossref)",
+      "FP-10_non_mainland": "PASS (CAMS Institute of Materia Medica, Beijing)",
+      "FP-13_lattice_collision": "PASS (7-significant-digit continuous luciferase floats)"
+    },
+    "caveat": "Inadvertent copy-paste during Source Data assembly would require raw luminometer files to definitively distinguish from intentional reuse."
+  },
+  {
+    "pmid": "32694521",
+    "doi": "10.1038/s41467-020-17385-0",
+    "year": 2020,
+    "journal": "Nature Communications",
+    "hu_role": "last_author (17/17)",
+    "workbooks_audited": [
+      "41467_2020_17385_MOESM4_ESM.xlsx"
+    ],
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "total_numeric_cells": 9746,
+    "verdict": "CLEAN",
+    "newly_discovered": false,
+    "anomaly_summary": "CLEAN after FP-trap filtering. 0 cross-sheet 3-replicate vector clones, 0 row/col clones, 0 midpoints, 0 offsets/ratios. 5+-digit keyboard runs: obs=1 vs exp=0.482 (Poisson p=0.3826; F119=-0.501235 sits inside a smooth spectral curve). Repeated decimals in Fig.8 Data (.19382, .49485, .79588) are a legitimate log10(2)=0.30103 2-fold dilution grid (FP-2). Fig.1 Data vs Fig.S1 Data is the same raw dataset shifted by 1 row (FP-2).",
+    "fp_traps_checked": {
+      "FP-2_dilution_grid": "EXONERATED (log10(2) dose grid in Fig.8 Data; shared dataset in Fig.1/S1)",
+      "FP-4_random_base_rate": "EXONERATED (5+-digit walk Poisson p=0.3826; 4-digit runs mildly elevated p=0.01275, insufficient alone)",
+      "FP-9_retracted_or_corrected": "PASS (unretracted, zero errata)"
+    }
+  },
+  {
+    "pmid": "33298911",
+    "doi": "10.1038/s41467-020-20107-1",
+    "year": 2020,
+    "journal": "Nature Communications",
+    "hu_role": "last_author (17/17)",
+    "workbooks_audited": [
+      "41467_2020_20107_MOESM4_ESM.xlsx"
+    ],
+    "workbook_total_formulas": 29,
+    "target_range_formulas": 0,
+    "total_numeric_cells": 3912,
+    "verdict": "QUALIFIED_L1_ALT_POSSIBLE",
+    "newly_discovered": true,
+    "anomaly_summary": "MOESM4 (29 formulas elsewhere in workbook, 0 in target range): Two-part lymph node weight duplication: (a) Fig 1.data (Fig 1h MycEm, R4:R6) = [0.1005, 0.1179, 0.1493] identically matches Fig 7 and 8.data (Fig. 7c PCON, F4:F6) = [0.1005, 0.1179, 0.1493]; (b) immediately below inside the SAME Fig. 7c PCON column, F7:F9 = [0.2005, 0.1179, 0.1493] — repeating 0.1179 and 0.1493 to 4 decimal places alongside a single-digit edit (0.1005 -> 0.2005). Keyboard runs clean (obs=1 vs exp=1.21, p=0.7008).",
+    "fp_traps_checked": {
+      "FP-1_formulas": "PASS (0 formulas in target cells; 29 formulas elsewhere incl. 2 shared roots/3 shared refs)",
+      "FP-2_shared_control": "PARTIAL (MycEm vs PCON reuse might explain F4:F6 alone, but NOT F7:F9=[0.2005, 0.1179, 0.1493] duplicating F4:F6)",
+      "FP-9_retracted_or_corrected": "PASS (unretracted, zero errata)",
+      "FP-10_non_mainland": "PASS (CAMS Institute of Materia Medica, Beijing)"
+    },
+    "caveat": "Assigned QUALIFIED_L1_ALT_POSSIBLE pending verification of whether F4:F9 represent pooled/edited raw balance entries or accidental drag/paste in Source Data preparation."
+  },
+  {
+    "pmid": "38172124",
+    "doi": "10.1038/s41467-023-44270-3",
+    "year": 2024,
+    "journal": "Nature Communications",
+    "hu_role": "middle_coauthor (17/20)",
+    "workbooks_audited": [
+      "41467_2023_44270_MOESM4_ESM.xlsx",
+      "41467_2023_44270_MOESM6_ESM.xlsx"
+    ],
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "total_numeric_cells": 3542,
+    "verdict": "CONFIRMED_PRIORITY_L1",
+    "newly_discovered": false,
+    "anomaly_summary": "MOESM4 is CLEAN (110 nums, 0 formulas, 0 hits). MOESM6 (<f>=0 across all 13 sheets, 3,432 nums): Hardcoded keyboard walks across two panels: (a) Supplementary Fig. 5 graphs!B20=94.567891 and C22=34.567891 share the IDENTICAL 6-digit ascending tail .567891 across two distinct experimental groups, alongside B18=128.145675 (4567) and B19=108.76589; (b) Fig. 5 graphs!J6=6.543216468 (654321). 5+-digit keyboard runs: obs=3 vs exp=0.502 (Poisson p=0.01452), compounded by exact .567891 collision across columns B and C. Separate CON column clones in Fig. 5 graphs (1.094743666, 0.995025071, 0.990041312) are legitimate FP-2 shared controls and EXCLUDED.",
+    "fp_traps_checked": {
+      "FP-1_formulas": "PASS (0 formulas in MOESM6)",
+      "FP-2_shared_control": "EXONERATED_FOR_FIG5_CON_COLS; NOT APPLICABLE to B20/C22/J6 keyboard walks",
+      "FP-9_retracted_or_corrected": "PASS (unretracted, zero errata)",
+      "FP-10_author_role": "MIDDLE_COAUTHOR (17/20) — separate lead corresponding lab; do NOT attribute primary lab control to Zhuo-Wei Hu."
+    }
+  }
+]

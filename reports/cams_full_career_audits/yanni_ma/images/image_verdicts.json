@@ -1,0 +1,61 @@
+{
+  "mission_id": "CAMS-YM-3",
+  "researcher_label": "Yanni Ma (CAMS IBMS / PUMC)",
+  "audit_date": "2026-12-24",
+  "protocol": "REDTEAM_PROTOCOL.md (0% FP, legal OA only, visual verification via read_file)",
+  "methodology": {
+    "disambiguation": "EuropePMC + PubMed E-utilities cross-query with strict CAMS Institute of Basic Medical Sciences / PUMC / State Key Laboratory of Medical Molecular Biology affiliation and co-author/topic verification; excluded Yi-Nan Ma (PMID:38740543) and 137 other-person/other-institution hits.",
+    "oa_harvest": "Legal OA only via OpenAlex best_oa_location, EuropePMC OA PDF links, and NCBI PMC XML. Never bypassed HTTP 403 / Cloudflare / paywalls.",
+    "cv_screening": "Exact MD5 hashing, 64x64 normalized cross-correlation (orig/hflip/vflip/rot180), SIFT intra-figure clone detection (translation bucket + affine RANSAC), SIFT cross-figure & cross-paper matching across 364 extracted valid figure objects.",
+    "visual_verification": "All 28 top candidate comparison plates (with Inferno |A-B| diffmaps) plus 4 published correction notice pages and 4 full-page context renders were directly inspected using read_file."
+  },
+  "verdicts": [
+    {
+      "group": "UNRETRACTED_OA_PDF_SCREENED",
+      "count": 14,
+      "confirmed_new_l1_image_duplications": 0,
+      "note": "All 14 unretracted original research OA PDFs had 0 visually confirmed unaddressed image duplications/manipulations after inspecting all 28 top CV candidate plates (100% acquitted as benign text/axis/legend, chart motif, clipart icon, or FP-8 split-channel IF overlays).",
+      "papers": [
+        {"pmid": "41022782", "year": "2025", "journal": "Nat Commun", "doi": "10.1038/s41467-025-63700-y", "author_pos": "6/7", "verdict": "CLEAN_NO_DUPLICATION_FOUND"},
+        {"pmid": "39025969", "year": "2024", "journal": "Nat Methods", "doi": "10.1038/s41592-024-02360-0", "author_pos": "9/12", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_diffpg_04_39025969.jpg (ChIPseeker legend text)", "plate_diffpg_10_39025969.jpg (ChIPseeker legend text)"]},
+        {"pmid": "34649616", "year": "2021", "journal": "Genome Biol", "doi": "10.1186/s13059-021-02508-7", "author_pos": "14/17", "verdict": "CLEAN_NO_DUPLICATION_FOUND"},
+        {"pmid": "34388251", "year": "2021", "journal": "Blood", "doi": "10.1182/blood.2021011314", "author_pos": "16/19", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_intra_08_34388251_p9.jpg (FP-8 IF channel split)", "plate_intra_09_34388251_p9.jpg (FP-8 IF channel split)", "plate_intra_12_34388251_p9.jpg (FP-8 IF channel split)"]},
+        {"pmid": "33349972", "year": "2021", "journal": "EMBO J", "doi": "10.15252/embj.2020104729", "author_pos": "17/18", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_diffpg_08_33349972.jpg (Y-axis text 'Relative expression')"]},
+        {"pmid": "31562301", "year": "2019", "journal": "Nat Commun", "doi": "10.1038/s41467-019-12292-5", "author_pos": "13/14", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_intra_01_31562301_p8.jpg (bar chart)", "plate_intra_02_31562301_p8.jpg (bar chart)", "plate_intra_04_31562301_p8.jpg (bar chart)", "plate_intra_07_31562301_p8.jpg (bar chart)"]},
+        {"pmid": "29127290", "year": "2017", "journal": "Nat Commun", "doi": "10.1038/s41467-017-01425-3", "author_pos": "9/13", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_intra_03_29127290_p6.jpg (petri dish icon)", "plate_intra_05_29127290_p14.jpg (mouse clipart icon)", "plate_intra_06_29127290_p10.jpg (FP-8 IF channel split)", "plate_intra_10_29127290_p4.jpg (stacked bar chart)", "plate_intra_11_29127290_p7.jpg (bar chart motif)"]},
+        {"pmid": "27446362", "year": "2016", "journal": "Oncol Lett", "doi": "10.3892/ol.2016.4707", "author_pos": "3/5", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_diffpg_02_27446362.jpg (Y-axis text)", "plate_diffpg_03_27446362.jpg (Y-axis text)", "plate_diffpg_06_27446362.jpg (Y-axis text)", "plate_xpaper_02_27446362_23637748.jpg (miRNA label text)"]},
+        {"pmid": "27279541", "year": "2016", "journal": "Sci Rep", "doi": "10.1038/srep27641", "author_pos": "10/12", "verdict": "CLEAN_NO_DUPLICATION_FOUND"},
+        {"pmid": "26729612", "year": "2016", "journal": "Sci Rep", "doi": "10.1038/srep18824", "author_pos": "12/15", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_xpaper_01_26729612_24498243.jpg (label text)", "plate_xpaper_03_26729612_24076586.jpg (H&E/Ki-67 labels)", "plate_xpaper_04_26729612_24049083.jpg (Y-axis text)", "plate_xpaper_05_26729612_20932329.jpg (distinct blots c-Myc vs CTDSPL2)"]},
+        {"pmid": "26542173", "year": "2015", "journal": "Sci Rep", "doi": "10.1038/srep16229", "author_pos": "10/14", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_diffpg_07_26542173.jpg (axis text; CDK6/GAPDH lanes visually distinct)", "plate_diffpg_09_26542173.jpg (axis/legend style; distinct shZFP36L1 vs CDK6 data)"]},
+        {"pmid": "24076586", "year": "2014", "journal": "Cell Death Differ", "doi": "10.1038/cdd.2013.133", "author_pos": "12/13", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_xpaper_03_26729612_24076586.jpg (H&E/Ki-67 labels)"]},
+        {"pmid": "24049083", "year": "2014", "journal": "Nucleic Acids Res", "doi": "10.1093/nar/gkt848", "author_pos": "10/17", "verdict": "ALREADY_CORRECTED_OR_EOC", "notice_pmid": "40087890", "notice_detail": "ErratumIn: PMID=40087890 (Nucleic Acids Res. 2025 Feb 27;53(5)). No new unaddressed image duplication found in screened PDF.", "cv_candidates_acquitted": ["plate_xpaper_04_26729612_24049083.jpg (Y-axis text)", "plate_xpaper_06_24498243_24049083.jpg (Y-axis text)"]},
+        {"pmid": "20932329", "year": "2010", "journal": "BMC Cell Biol", "doi": "10.1186/1471-2121-11-75", "author_pos": "1/4", "verdict": "CLEAN_NO_DUPLICATION_FOUND", "cv_candidates_acquitted": ["plate_xpaper_05_26729612_20932329.jpg (distinct blots CTDSPL2 vs c-Myc)"]}
+      ]
+    },
+    {
+      "group": "ALREADY_RETRACTED_FP9",
+      "count": 3,
+      "papers": [
+        {"pmid": "27617961", "year": "2016", "journal": "PLoS Genet", "doi": "10.1371/journal.pgen.1006259", "author_pos": "10/13", "verdict": "ALREADY_RETRACTED", "notice_pmid": "42424268", "notice_detail": "RetractionIn: PMID=42424268 (PLoS Genet. 2026 Jul 9;22(7):e10122)."},
+        {"pmid": "24498243", "year": "2014", "journal": "PLoS One", "doi": "10.1371/journal.pone.0088057", "author_pos": "14/18", "verdict": "ALREADY_RETRACTED", "notice_pmid": "36989263", "notice_detail": "RetractionIn: PMID=36989263 (PLoS One. 2023 Mar 29;18(3):e028312). Red RETRACTED watermark verified in ctx_24498243_p5.jpg."},
+        {"pmid": "23637748", "year": "2013", "journal": "PLoS One", "doi": "10.1371/journal.pone.0060369", "author_pos": "8/13", "verdict": "ALREADY_RETRACTED", "notice_pmid": "36989265", "notice_detail": "RetractionIn: PMID=36989265 (PLoS One. 2023 Mar 29;18(3):e028298). Red RETRACTED watermark verified in ctx_23637748_p5.jpg."}
+      ]
+    },
+    {
+      "group": "PUBLISHED_CORRECTION_NOTICES_FP9",
+      "count": 3,
+      "papers": [
+        {"notice_pmid": "42469446", "parent_pmid": "25519956", "year": "2026", "journal": "EMBO J", "parent_year": "2015", "parent_author_pos": "1/16", "verdict": "ALREADY_CORRECTED_OR_EOC", "detail": "Author Correction (EMBO J 2026 Aug;45(16):5976-5978). Visually verified in notice_42469446_p2.jpg & p3.jpg: Supp Fig 6E overlap corrected; Supp Fig 8B duplicate KO teratoma H&E tile removed (10 -> 9 tiles); Supp Figs S3/S4/S8 legends updated to disclose intentional reuse from Figs 2D/2E/2F/7G/7H."},
+        {"notice_pmid": "40184279", "parent_pmid": "35315911", "year": "2025", "journal": "J Exp Med", "parent_year": "2022", "parent_author_pos": "22/29", "verdict": "ALREADY_CORRECTED_OR_EOC", "detail": "Correction (J Exp Med 2025 May 5;222(5)). Visually verified in notice_40184279_p2.jpg & p3.jpg: Fig 9 stamped CORRECTED 28 MAY 2025."},
+        {"notice_pmid": "36136226", "parent_pmid": "24481854", "year": "2022", "journal": "Gastric Cancer", "parent_year": "2015", "parent_author_pos": "6/12", "verdict": "ALREADY_CORRECTED_OR_EOC", "detail": "Published correction to DNA methylation downregulated mir-10b in gastric cancer."}
+      ]
+    },
+    {
+      "group": "ADDITIONAL_CORRECTED_PARENT_NO_PDF",
+      "count": 1,
+      "papers": [
+        {"pmid": "33476555", "year": "2021", "journal": "Dev Cell", "author_pos": "1/36", "verdict": "ALREADY_CORRECTED_OR_EOC", "notice_pmid": "40485187", "notice_detail": "ErratumIn: PMID=40485187 (Dev Cell. 2025 Jun 23;60(12):1807). PDF unavailable (non-OA)."}
+      ]
+    }
+  ]
+}

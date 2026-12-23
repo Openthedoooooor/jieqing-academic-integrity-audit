@@ -1,3 +1,5 @@
+**简体中文 | [English](fraud_taxonomy_and_detection_methodology_en.md)**
+
 # 论文数据完整性审查项目（第一阶段）
 # 学术数据违规手法全景图谱、多模态检测技术与项目总体架构规划
 

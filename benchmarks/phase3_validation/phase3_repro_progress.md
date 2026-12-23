@@ -1,3 +1,5 @@
+**简体中文 | [English](phase3_repro_progress_en.md)**
+
 # Phase 3 Public Real-World Benchmark Curation & Live Reproduction Report
 
 **Generated:** 2026-12-15 (UTC)  
