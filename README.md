@@ -126,8 +126,7 @@ flowchart LR
 │   ├── cluster_C1..C259/                            # 259 个机构与三环聚类队列报告
 │   └── method_M1..M41/                              # 41 个国际盲测、纵向趋势与方法学对照报告
 ├── ledger/macro_analysis/                           # 全局去重台账、17 年时序数据与开放合规剥离表
-├── 具体案例/                                        # 深度个案专项调查报告（含完整 PDF 转 Markdown 全文）
-│   └── 黄波_中国医学科学院基础医学研究所/           # 317 篇署名学术论文数据与图像完整性专项调查
+├── 具体案例/                                        # 深度个案专题目录（含总说明及各学者独立子目录）
 ├── src/ · cohorts/ · benchmarks/ · configs/         # 完整分析代码、队列定义与策略配置
 └── .gitignore                                       # 严格排除原论文 PDF、原始视频、超大缓存与隐私文件
 ```
@@ -137,7 +136,7 @@ flowchart LR
 - **1,539 篇逐篇复核分级明细（CSV）**：[`reports/independent_redteam_audit/master_redteam_reconciled_1539.csv`](reports/independent_redteam_audit/master_redteam_reconciled_1539.csv)
 - **17 年纵向追踪原始数据（CSV）**：[`ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv`](ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv)
 - **开放科学合规剥离清单（198 篇纯组学）**：[`ledger/macro_analysis/pure_omics_open_science_compliance.csv`](ledger/macro_analysis/pure_omics_open_science_compliance.csv)
-- **典型个案专项调查**：[`具体案例/黄波_中国医学科学院基础医学研究所/README.md`](具体案例/黄波_中国医学科学院基础医学研究所/README.md)
+- **具体案例专题目录**：[`具体案例/README.md`](具体案例/README.md)
 
 ---
 
