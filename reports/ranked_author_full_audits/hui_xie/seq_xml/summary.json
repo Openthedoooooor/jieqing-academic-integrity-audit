@@ -1,0 +1,72 @@
+{
+  "rank": 70,
+  "author": "Hui Xie (谢辉, Xiangya Hospital, Central South University / 中南大学湘雅医院)",
+  "orcid": "0000-0002-8526-2637",
+  "openalex_id": "A5100625912",
+  "modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM .docx/.xlsx + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+  "homonym_guardrail": {
+    "status": "ENFORCED",
+    "anchor": "ORCID 0000-0002-8526-2637 + Central South University / Xiangya Hospital",
+    "epmc_orcid_hits": 149,
+    "epmc_name_aff_hits": 721,
+    "verified_epmc_corpus": 139,
+    "rejected_homonyms_purged": 588
+  },
+  "denominators": {
+    "verified_oa_pmcids_targeted": 71,
+    "jats_xml_harvested": 71,
+    "jats_xml_coverage_pct": 100.0,
+    "extracted_esm_files": 28,
+    "papers_with_extracted_oligos": 33,
+    "total_dedup_oligos_extracted": 259,
+    "unique_oligos_blasted_clean": 258,
+    "statcheck_exact_tests_found": 0,
+    "rat_refseq_db_available": false
+  },
+  "blast_verdict_counts_clean_pipeline": {
+    "MATCH_EXACT_OR_ISOFORM": 206,
+    "MATCH_NEAR_1_2MM": 5,
+    "MATCH_PARALOG_OR_FAMILY": 4,
+    "WEAK_OR_AMBIGUOUS_OFFTARGET": 9,
+    "NO_HIT_IN_HUMAN_MOUSE_MRNA": 3,
+    "SKIPPED_NON_MRNA_OR_CONTROL": 1,
+    "MISMATCH_WRONG_GENE_RAW": 31
+  },
+  "adjudicated_counts": {
+    "verified_L1_wrong_gene_primer_papers": 4,
+    "verified_L1_wrong_gene_primer_sequences": 8,
+    "purged_false_positive_raw_mismatches": 23,
+    "verified_L2_iclac_v14_table1_papers": 1,
+    "purged_false_positive_iclac_hits": 3,
+    "statcheck_anomalies": 0,
+    "ratio_pct_anomalies": 0
+  },
+  "seed_reverification": {
+    "10.1186/s10020-024-00900-0": {
+      "pmcid": "PMC11344439",
+      "year": 2024,
+      "xml_harvested": true,
+      "esm_files": ["10020_2024_900_MOESM1_ESM.docx", "10020_2024_900_MOESM2_ESM.docx"],
+      "modality2_status": "CLEAN_NO_OLIGO_TABLES_FOUND"
+    },
+    "10.1186/s12951-025-03948-0": {
+      "pmcid": "PMC12781770",
+      "year": 2026,
+      "xml_harvested": true,
+      "esm_files": ["12951_2025_3948_MOESM1_ESM.docx"],
+      "modality2_status": "CLEAN_8_OF_8_MAMMALIAN_PRIMERS_EXACT_MATCH"
+    },
+    "10.3389/fimmu.2018.02647": {
+      "pmcid": "PMC6251386",
+      "year": 2018,
+      "xml_harvested": true,
+      "esm_files": [],
+      "modality2_status": "CONFIRMED_L1_WRONG_GENE_PRIMERS",
+      "verified_hits": [
+        "h-GAPDH R -> human ACTB (20/20, mm=0, minus)",
+        "h-TNF-alpha F -> human TGFA (20/20, mm=0, plus)",
+        "h-TNF-alpha R -> human TGFA (19/19, mm=0, minus)"
+      ]
+    }
+  }
+}

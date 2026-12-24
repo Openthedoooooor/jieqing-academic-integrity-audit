@@ -1,0 +1,72 @@
+{
+  "rank": 67,
+  "author": "Yuxia Zhang (张玉霞)",
+  "orcid": "0000-0003-2715-0925",
+  "overall_modality2_verdict": "CLEAN_L1_ZERO_ONE_MINOR_CLERICAL_L2",
+  "confirmed_l1_hits": [],
+  "confirmed_l2_hits": [
+    {
+      "pmcid": "PMC7169892",
+      "doi": "10.1016/j.apsb.2020.04.008",
+      "year": 2020,
+      "journal": "Acta pharmaceutica Sinica. B",
+      "yz_role": "middle",
+      "category": "CLOSED_FORM_MATH_CLERICAL_TYPO",
+      "severity": "L2",
+      "location": "Table 3, Outcome -> Death rate -> no. of severe cases (%), Control group (n = 17)",
+      "reported": "2/12 (8.3%)",
+      "computed": "2/12 = 16.7%",
+      "forensic_note": "Exact denominator consistency holds: Death rate Control total is 4/17 (23.5%), matching 2 severe + 2 critical deaths. Two rows above, '1/12 (8.3%)' appears under Progression rate (severe cases), and '2/12 (16.7%)' appears accurately under Remission rate (severe cases). Indicates a benign copy-paste percentage typo rather than data fabrication. Yuxia Zhang is a middle author."
+    }
+  ],
+  "adjudicated_false_positives_and_benign": {
+    "iclac_t1_fp": [
+      {
+        "pmcid": "PMC13011034",
+        "doi": "10.1016/j.gendis.2025.101791",
+        "year": 2026,
+        "journal": "Genes & diseases",
+        "yz_role": "middle",
+        "raw_match": "HEK (ICLAC-00063 -> HeLa)",
+        "actual_cell_line": "HEK 293T",
+        "disposition": "FALSE_POSITIVE_SUBSTRING_MATCH"
+      },
+      {
+        "pmcid": "PMC13562710",
+        "doi": "10.1038/s44321-026-00494-6",
+        "year": 2026,
+        "journal": "EMBO molecular medicine",
+        "yz_role": "last_or_corr",
+        "raw_match": "HEK (ICLAC-00063 -> HeLa)",
+        "actual_cell_line": "HEK 293T",
+        "disposition": "FALSE_POSITIVE_SUBSTRING_MATCH"
+      }
+    ],
+    "blast_review_candidates_adjudicated_benign": [
+      {
+        "pmcid": "PMC12873431",
+        "year": 2026,
+        "yz_role": "middle",
+        "count": 5,
+        "sequences_group": "Igf1r-Flox F/R and Scgb1a1-IRES-Cre F/R-Common/R-Mutant",
+        "disposition": "BENIGN_MOUSE_GENOTYPING_INTRONIC_OR_TRANSGENE_PRIMERS"
+      },
+      {
+        "pmcid": "PMC13562710",
+        "year": 2026,
+        "yz_role": "last_or_corr",
+        "count": 5,
+        "sequences_group": "si-CGAS-Anti-sense, si-IFI16-Sense, si-ATM-Sense, si-ATM-Anti-sense, si-STING-Sense",
+        "disposition": "BENIGN_STANDARD_SIRNA_19_19_EXACT_CORE_PLUS_3PRIME_TT_OVERHANG"
+      },
+      {
+        "pmcid": "PMC6281029",
+        "year": 2018,
+        "yz_role": "middle",
+        "count": 8,
+        "sequences_group": "Lenti_blast F/R (2 cloning primers w/ BamHI/AgeI/XbaI/Kozak), Exon 2_1 (2 CRISPR sgRNA oligos w/ 4-nt BsmBI overhangs), p.W655A & p.Q657A (4 site-directed mutagenesis primers w/ intentional 2-nt codon changes)",
+        "disposition": "BENIGN_CLONING_CRISPR_AND_MUTAGENESIS_OLIGOS"
+      }
+    ]
+  }
+}

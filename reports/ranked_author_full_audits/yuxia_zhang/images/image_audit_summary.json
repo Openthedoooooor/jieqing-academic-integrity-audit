@@ -1,0 +1,100 @@
+{
+  "rank": 67,
+  "author": "Yuxia Zhang (Guangzhou Women and Children's Medical Center)",
+  "orcid": "0000-0003-2715-0925",
+  "openalex_id_flagged_polluted": "A5101439500",
+  "homonym_guardrail": "Anchored strictly on ORCID 0000-0003-2715-0925 + GWCMC / Guangzhou Institute of Paediatrics / WEHI / Cambridge Pathology; JATS XML verified 30/30 papers with 0 homonyms leaked. OpenAlex A5101439500 was excluded from direct ingestion after detecting unrelated homonym affiliations (Hunan Institute of Science and Technology, Inner Mongolia University, Jiangnan University, etc.).",
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage RootSIFT + D4 + Partial Affine + Bio-HP-NCC + Sub-pixel ECC + High-Res Visual read_file Gate)",
+  "denominators": {
+    "orcid_works": 27,
+    "europepmc_orcid": 25,
+    "merged_unique_before_expansion": 34,
+    "excluded_homonyms_discovery": 2,
+    "expanded_pmc_research_candidates": 30,
+    "xml_verified_papers": 30,
+    "xml_excluded_homonyms": 0,
+    "existing_pmc_notices": 1,
+    "papers_with_legal_oa_figures": 23,
+    "papers_with_pdf": 22,
+    "papers_no_figs_available": 7,
+    "total_figs_downloaded_and_indexed": 141,
+    "total_panels_extracted": 633,
+    "figure_pairs_compared": 9870,
+    "intra_same_fig_candidates": 25,
+    "intra_cross_fig_candidates": 5,
+    "cross_paper_candidates": 0,
+    "total_cv_candidates": 30,
+    "evidence_plates_rendered_and_visually_inspected": 28,
+    "visually_verified_benign_plates": 27,
+    "visually_verified_priority_hits": 1,
+    "clean_papers_out_of_audited_with_figs": "22/23 (95.7% CLEAN)"
+  },
+  "existing_notices": [
+    {
+      "pmcid": "PMC11436375",
+      "pmid": "39251802",
+      "doi": "10.1038/s41590-024-01969-9",
+      "target_pmcid": "PMC11147776",
+      "target_doi": "10.1038/s41590-024-01846-5",
+      "year": 2024,
+      "journal": "Nature Immunology",
+      "type": "Author Correction (missing references only — refs. 36 and 37 added; NOT an image correction)"
+    }
+  ],
+  "verified_hits": [
+    {
+      "investigation_tier": "Priority Investigation (L1 pending raw .ab1 trace files & author response)",
+      "match_type": "intra_same_fig_duplicated_chromatogram",
+      "pmcid": "PMC11303720",
+      "pmid": "39107301",
+      "doi": "10.1038/s41467-024-50878-w",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "title": "Heterozygous de novo dominant negative mutation of REXO2 results in interferonopathy",
+      "author_role": "corresponding",
+      "author_position": "14/15",
+      "orcid_verified": true,
+      "live_status": "UNRETRACTED, no erratum/corrigendum (PubMed esummary references=[])",
+      "figure_and_panel": "Fig. 1E (41467_2024_50878_Fig1_HTML.jpg, 772x1217)",
+      "finding_summary": "The two parental Sanger sequencing chromatograms labeled as distinct individuals — Father (left square, WT/WT) and Mother (right circle, WT/WT) — for REXO2 Q131-T132-P133 (CAGACTCCT) are duplicated copies of the same chromatogram trace image, including identical peak heights, peak shapes, and low-amplitude baseline dye-noise ripples.",
+      "cv_metrics_initial_rootsift": {
+        "inliers": 65,
+        "hp_ncc": 0.7960,
+        "raw_ncc": 0.8591,
+        "mad": 8.07,
+        "transform": "orig"
+      },
+      "subpixel_ecc_peak_only_metrics": {
+        "shift_px": [-1.659, 0.007],
+        "ecc_score": 0.9971,
+        "peak_only_rgb_ncc": 0.9876,
+        "per_channel_ncc": {
+          "B": 0.9857,
+          "G": 0.9884,
+          "R": 0.9885
+        },
+        "baseline_only_ncc": 0.9922,
+        "baseline_only_mad": 3.34,
+        "mad_all": 3.88,
+        "pixels_within_3_pct": 64.7,
+        "pixels_within_8_pct": 84.4,
+        "pixels_within_15_pct": 95.1
+      },
+      "alternative_explanations": "Possible inadvertent copy-paste/template duplication during figure assembly rather than intentional fabrication; however, independent Sanger traces from both parents are the primary evidence establishing de novo inheritance in this case report. Raw .ab1 trace files should be requested.",
+      "evidence_plates": [
+        "plates/plate_12_intra_same_fig_PMC11303720_vs_PMC11303720.jpg",
+        "plates/verify_PMC11303720_Fig1E_full.jpg",
+        "plates/verify_PMC11303720_Fig1E_subpx.jpg"
+      ]
+    }
+  ],
+  "benign_triage_breakdown": {
+    "s3_lowres_vs_lrg_duplicate_files": "4 (Plates 01-04, PMC7169892)",
+    "graphical_abstract_legitimate_reuse": "1 (Plate 05, PMC6281029)",
+    "same_fov_single_channel_vs_merge": "1 (Plate 08, PMC5996926)",
+    "structural_wt_vs_mutant_comparison": "1 (Plate 09, PMC11147776)",
+    "repeated_text_labels_or_msa_or_axes": "10 (Plates 07, 10, 13, 14, 15, 19, 20, 22, 24, 26)",
+    "layout_plot_grid_or_hflip_self_symmetry": "10 (Plates 06, 11, 16, 17, 18, 21, 23, 25, 27, 28)",
+    "below_plate_cutoff_low_hp_or_high_mad": "2 (Ranks 29-30: PMC13011034 hflip MAD=41.1, PMC12891528 hp_ncc=0.15)"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "rank": 63,
+  "author": "Shengxi Wu",
+  "author_zh": "武胜昔",
+  "institution": "Air Force Medical University (Fourth Military Medical University)",
+  "orcid": "0000-0002-3210-9567",
+  "openalex_id": "A5100770373",
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage CV + Visual read_file Gate)",
+  "corpus_denominators": {
+    "total_disambiguated_papers": 249,
+    "legal_oa_with_pmcid": 132,
+    "s3_oa_downloaded_and_screened": 99,
+    "not_in_pmc_oa_s3": 33,
+    "figure_images_screened": 804,
+    "sub_panels_extracted": 5556,
+    "intra_paper_pairs_checked": 244313,
+    "cross_paper_bow_candidates_checked": 16762,
+    "evidence_plates_rendered_and_visually_inspected": 22,
+    "clean_papers_among_screened": 96,
+    "papers_with_verified_anomalies": 3,
+    "anomaly_pairs_verified": 2,
+    "clean_rate_pct": 96.97,
+    "erratum_correction_notices_in_corpus": 3
+  },
+  "prior_erratum_notices_segregated": [
+    {
+      "year": 2021,
+      "pmcid": "PMC11072363",
+      "pmid": "34156491",
+      "doi": "10.1007/s00018-021-03870-2",
+      "note": "Published Erratum (Correction to: Olig2 regulates terminal differentiation...)"
+    },
+    {
+      "year": 2023,
+      "pmcid": "PMC10602978",
+      "pmid": "37639184",
+      "doi": "10.1007/s12264-023-01105-x",
+      "note": "Published Erratum (Correction: Spatial Distribution of Parvalbumin-Positive Fibers...)"
+    },
+    {
+      "year": 2019,
+      "pmcid": "",
+      "pmid": "29982541",
+      "doi": "10.1093/cercor/bhy147",
+      "note": "Corrigendum (Chronic Inflammatory Pain Impairs mGluR5-Mediated...)"
+    }
+  ],
+  "visually_verified_hits": [
+    {
+      "id": "SW-IMG-01",
+      "tier": "L1_priority_investigation",
+      "type": "intra_paper_panel_duplication",
+      "pmcid": "PMC13801280",
+      "pmid": "43088310",
+      "doi": "10.3390/brainsci16111194",
+      "year": 2026,
+      "journal": "Brain Sciences",
+      "title": "Viral-fMOST Reveals Region-Specific and Lateralized Remodeling of Whole-Brain GABAergic Neurons in Shank3 KO Mice",
+      "author_position": "11/11 (last, corresponding)",
+      "live_status": "UNRETRACTED, no erratum (PubMed verified)",
+      "panels_involved": "Figure 2B: WT (60 um 3D confocal z-stack) vs Shank3 KO (60 um 3D confocal z-stack)",
+      "cv_metrics": {
+        "inliers": 128,
+        "hp_ncc": 0.974,
+        "raw_ncc": 0.996,
+        "overlap_frac": 0.69,
+        "flipped": false,
+        "angle_deg": 0.0,
+        "scale": 1.0
+      },
+      "evidence_plates": [
+        "plates/plate_15_intra_same_figure_PMC13801280_vs_PMC13801280.jpg",
+        "plates/extra_03_PMC13801280_Fig2_full.jpg"
+      ],
+      "note": "Panel 2B WT and Shank3 KO 3D confocal z-stacks are visually identical across all somata, dendritic arbors, and puncta (Inferno diffmap shows only faint compression noise). Panel 2A sagittal whole-brain images are distinct brains and benign."
+    },
+    {
+      "id": "SW-IMG-02",
+      "tier": "L1_priority_investigation",
+      "type": "cross_paper_figure_reuse",
+      "paper_a": {
+        "pmcid": "PMC6379301",
+        "pmid": "30809159",
+        "doi": "10.3389/fpsyt.2019.00038",
+        "year": 2019,
+        "journal": "Frontiers in Psychiatry",
+        "title": "Brain mGluR5 in Shank3B-/- Mice Studied With in vivo [18F]FPEB PET Imaging and ex vivo Immunoblotting",
+        "author_position": "13/13 (last, corresponding)",
+        "panel": "Figure 1C (KO: Empty / Milddle Chamber / Stranger)",
+        "live_status": "UNRETRACTED, no erratum (PubMed verified)"
+      },
+      "paper_b": {
+        "pmcid": "PMC6843030",
+        "pmid": "31749684",
+        "doi": "10.3389/fncel.2019.00447",
+        "year": 2019,
+        "journal": "Frontiers in Cellular Neuroscience",
+        "title": "Decrease of GSK-3beta Activity in the Anterior Cingulate Cortex of Shank3b-/- Mice Contributes to Synaptic and Social Deficiency",
+        "author_position": "11/11 (last, corresponding)",
+        "panel": "Figure 5A (Shank3b-/- Con: Non-social / Social, 3 weeks post-viral injection from 4-week-old mice)",
+        "live_status": "UNRETRACTED, no erratum (PubMed verified)"
+      },
+      "cv_metrics": {
+        "inliers": 15,
+        "hp_ncc": 0.745,
+        "raw_ncc": 0.768,
+        "overlap_frac": 0.76,
+        "flipped": false,
+        "angle_deg": 0.1,
+        "scale": 1.3
+      },
+      "evidence_plates": [
+        "plates/plate_04_cross_paper_PMC6379301_vs_PMC6843030.jpg",
+        "plates/extra_04_PMC6379301_g001_vs_PMC6843030_g005_full.jpg"
+      ],
+      "note": "Identical three-chamber mouse tracking trajectory reused across two separate 2019 Frontiers papers (both Shengxi Wu last/corresponding author) describing distinct cohorts/experiments (adult Shank3B-/- PET study vs Shank3b-/- viral-control cohort at 3 weeks post-injection). Text label 'Milddle Chamber' from PMC6379301 was removed in PMC6843030 while keeping the identical underlying arena trajectory."
+    }
+  ],
+  "benign_rejected_candidates": [
+    "plates/plate_01..03,05..06,extra_02: Shared bar-chart axes/rectangles/y-axis text labels",
+    "plates/plate_07..12: Shared experimental timeline cartoon schematics (distinct brain slices across GAD2/PV/SST/VIP-Cre groups)",
+    "plates/plate_13: Distinct bar charts (Arg1 vs IL-4)",
+    "plates/plate_14 (PMC9389418 Fig. 8D vs 8F): Same-brain RSP analysis views",
+    "plates/plate_16,18: Single-channel fluorescence vs Merge of the same field",
+    "plates/plate_17 (PMC13538097 Fig. 6): Same hub gene TMEM107 plotted across two separate cohorts (PV vs AD)",
+    "plates/extra_01 (PMC13801280 Fig. 4A vs 5A): Shared coronal brain reference plane highlighting distinct ROIs (PIR vs RSP)"
+  ]
+}

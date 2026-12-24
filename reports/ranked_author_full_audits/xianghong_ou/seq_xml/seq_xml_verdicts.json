@@ -1,0 +1,217 @@
+{
+  "summary": {
+    "audit_modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+    "author": "Xiang-Hong Ou (欧湘红)",
+    "rank": 65,
+    "affiliations": [
+      "Guangdong Provincial People's Hospital",
+      "Guangdong Second Provincial General Hospital"
+    ],
+    "orcid": "0000-0001-9047-1612",
+    "openalex_id": "A5057799757",
+    "audited_at_utc": "2026-12-24T09:20:44.043704+00:00",
+    "denominators": {
+      "openalex_total_works_count": 112,
+      "epmc_candidates_screened": 107,
+      "verified_corpus_total": 88,
+      "rejected_homonyms_or_unverified": 19,
+      "verified_with_pmcid": 53,
+      "verified_oa_with_pmcid": 46,
+      "jats_xml_fetched_and_audited": 43,
+      "jats_xml_unavailable": 10,
+      "esm_table_hrefs_identified": 48,
+      "esm_table_papers_with_hrefs": 18,
+      "esm_binary_files_retrieved": 0,
+      "esm_access_note": "48 .xlsx/.docx/.csv/.doc hrefs identified across 18 XMLs; direct PMC instance URLs return ~1.8KB HTML gate pages, EuropePMC bin URLs return HTTP 403, and EBI supplementaryFiles timed out. Access controls were strictly respected (no bypassing).",
+      "papers_with_extracted_oligos": 15,
+      "total_oligos_harvested": 62,
+      "unique_oligos_blasted": 56,
+      "iclac_v14_table1_patterns_scanned": 684,
+      "direct_frac_pct_pairs_checked": 0,
+      "or_ci_expressions_checked": 2,
+      "statcheck_apa_strings_detected": 0
+    },
+    "verified_findings": {
+      "verified_oligo_sequence_defects": 0,
+      "initial_blast_mismatch_flags_adjudicated_clean": 21,
+      "initial_near_offtarget_flags_adjudicated_clean": 5,
+      "shared_seq_different_gene_adjudicated_clean": 1,
+      "iclac_v14_l2_verified_hits": 0,
+      "iclac_v14_raw_regex_hits_adjudicated_fp": 5,
+      "statcheck_gross_errors": 0,
+      "statcheck_total_errors": 0,
+      "clinical_math_issues": 0
+    },
+    "overall_verdict": "CLEAN_NO_VERIFIED_MODALITY2_DEFECTS (with transparent ESM download limitation noted)"
+  },
+  "disambiguation_by_reason": {
+    "orcid_verified": 16,
+    "pubmed_name_strong_aff": 58,
+    "exact_name_strong_aff": 14
+  },
+  "oa_pmc_by_year": {
+    "2026": 13,
+    "2025": 8,
+    "2024": 4,
+    "2023": 4,
+    "2022": 2,
+    "2021": 5,
+    "2020": 7,
+    "2019": 2,
+    "2018": 6,
+    "2017": 2
+  },
+  "blast_raw_verdict_counts": {
+    "GENE_MISMATCH_CANDIDATE": 21,
+    "NEAR_OFFTARGET_OR_ISOFORM_REVIEW": 5,
+    "NO_TRANSCRIPT_HIT": 17,
+    "UNMAPPED_NO_GENE_LABEL": 6,
+    "VERIFIED_EXACT_OR_1MM_HUMAN": 3,
+    "VERIFIED_EXACT_OR_1MM_MOUSE": 8,
+    "VERIFIED_RC_CONVENTION_MOUSE": 2
+  },
+  "adjudicated_blast_mismatches": [
+    {
+      "pmcid": "PMC12573825",
+      "year": 2025,
+      "count": 2,
+      "initial_flag": "claimed=FAST",
+      "adjacent_xml_label": "ms-Star F/R",
+      "blast_top_hit": "mouse:STAR (plus/minus, mm=0)",
+      "adjudication": "CLEAN_VERIFIED_EXACT_MATCH",
+      "note": "Paragraph-level gene-token extraction artifact ('FAST' from reagent/prose)."
+    },
+    {
+      "pmcid": "PMC11831433",
+      "year": 2025,
+      "count": 2,
+      "initial_flag": "claimed=CDH1/WAS",
+      "adjacent_xml_label": "NUSAP1-MO / CDH1-MO",
+      "blast_top_hit": "mouse:NUSAP1 (minus, mm=0); mouse:FZR1 (minus, mm=0)",
+      "adjudication": "CLEAN_VERIFIED_EXACT_MATCH",
+      "note": "Fzr1 is the official mouse symbol for Cdh1; adjacent morpholino labels match BLAST hits."
+    },
+    {
+      "pmcid": "PMC10520637",
+      "year": 2023,
+      "count": 1,
+      "initial_flag": "claimed=PROTEINASE",
+      "adjacent_xml_label": "mtB6 reverse",
+      "blast_top_hit": "mouse:MT-ND5 (minus, mm=0)",
+      "adjudication": "CLEAN_VERIFIED_EXACT_MATCH",
+      "note": "Classic mouse B6 mtDNA copy-number primer ('PROTEINASE' from proteinase K prose)."
+    },
+    {
+      "pmcid": "PMC9705293",
+      "year": 2022,
+      "count": 8,
+      "initial_flag": "claimed=ACTB",
+      "adjacent_xml_label": "ms-Tjp1, ms-Gja1, ms-Ncam1, ms-Cldn11 F/R",
+      "blast_top_hit": "mouse:TJP1, GJA1, NCAM1 (and human ortholog), CLDN11 (all mm=0)",
+      "adjudication": "CLEAN_VERIFIED_EXACT_MATCH",
+      "note": "Paragraph-level extraction assigned reference gene ACTB to all 4 BTB primer pairs."
+    },
+    {
+      "pmcid": "PMC9295060",
+      "year": 2022,
+      "count": 6,
+      "initial_flag": "claimed=CCNB3",
+      "adjacent_xml_label": "Ehmt2-qF1/qR1, Ehmt2-qF2/qR2, Gapdh-qF/qR",
+      "blast_top_hit": "mouse:EHMT2 (4/4 mm=0), mouse:GAPDH-PS15/GM16470 (2/2 mm=0)",
+      "adjudication": "CLEAN_VERIFIED_EXACT_MATCH",
+      "note": "Paragraph-level extraction assigned neighboring Ccnb3 to Ehmt2 and Gapdh qPCR primers."
+    },
+    {
+      "pmcid": "PMC5764387",
+      "year": 2017,
+      "count": 2,
+      "initial_flag": "claimed=IGHER",
+      "adjacent_xml_label": "B6 forward / B6 reverse",
+      "blast_top_hit": "mouse:MT-ND5 (plus/minus, mm=0)",
+      "adjudication": "CLEAN_VERIFIED_EXACT_MATCH",
+      "note": "Classic mouse B6 mtDNA primer pair ('IGHER' truncated from 'higher')."
+    }
+  ],
+  "adjudicated_near_offtarget": [
+    {
+      "pmcid": "PMC11803938",
+      "seq_label": "vector/LTR primer",
+      "adjudication": "CLEAN_NON_GENE_VECTOR_PRIMER"
+    },
+    {
+      "pmcid": "PMC10520637",
+      "seq_label": "mtB6 forward (mouse mt-Nd5)",
+      "adjudication": "CLEAN_VERIFIED_MT_ND5_MM1"
+    },
+    {
+      "pmcid": "PMC6954448",
+      "seq_label": "P1 universal anchored oligo(dT) adapter",
+      "adjudication": "CLEAN_UNIVERSAL_ADAPTER"
+    },
+    {
+      "pmcid": "PMC12985659",
+      "seq_label": "prose token artifact ('WAS')",
+      "adjudication": "CLEAN_EXTRACTION_ARTIFACT"
+    },
+    {
+      "pmcid": "PMC11831433",
+      "seq_label": "prose token artifact ('WAS')",
+      "adjudication": "CLEAN_EXTRACTION_ARTIFACT"
+    }
+  ],
+  "adjudicated_shared_seq": [
+    {
+      "seq": "TTCTCCGAACGTGTCACGTTT",
+      "papers": [
+        "PMC11289097",
+        "PMC11095938"
+      ],
+      "adjudication": "CLEAN_STANDARD_NEGATIVE_CONTROL_SIRNA",
+      "note": "Worldwide standard GenePharma scramble/negative-control siRNA sequence."
+    }
+  ],
+  "adjudicated_iclac_v14": [
+    {
+      "pmcid": "PMC13212896",
+      "year": 2026,
+      "matched": "C16",
+      "iclac_entry": "C16 (contam: HeLa)",
+      "adjudication": "FALSE_POSITIVE_LIPID",
+      "reason": "Fatty acid notation C16:0 (palmitic acid)."
+    },
+    {
+      "pmcid": "PMC13212896",
+      "year": 2026,
+      "matched": "d11",
+      "iclac_entry": "D-11 (contam: Unknown)",
+      "adjudication": "FALSE_POSITIVE_ISOTOPE",
+      "reason": "Deuterated metabolite standard d11-bataine."
+    },
+    {
+      "pmcid": "PMC13212896",
+      "year": 2026,
+      "matched": "d17",
+      "iclac_entry": "D-17 (contam: Moresco)",
+      "adjudication": "FALSE_POSITIVE_LIPID",
+      "reason": "Sphingolipid standard d17:1 Sph."
+    },
+    {
+      "pmcid": "PMC13554399",
+      "year": 2026,
+      "matched": "183",
+      "iclac_entry": "183 (contam: Tu-138 etc.)",
+      "adjudication": "FALSE_POSITIVE_CITATION",
+      "reason": "Journal volume number 'Cell 183, no. 6 (2020)'."
+    },
+    {
+      "pmcid": "PMC9705293",
+      "year": 2022,
+      "matched": "BTB",
+      "iclac_entry": "BT-B (contam: HeLa)",
+      "adjudication": "FALSE_POSITIVE_ANATOMY",
+      "reason": "Blood-Testis Barrier (BTB) in Sertoli cells."
+    }
+  ],
+  "statcheck_hits": [],
+  "clinical_math_issues": []
+}

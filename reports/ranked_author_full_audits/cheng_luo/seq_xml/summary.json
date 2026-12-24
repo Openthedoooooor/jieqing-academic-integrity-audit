@@ -1,0 +1,72 @@
+{
+  "author": "Cheng Luo (罗成)",
+  "rank": 69,
+  "affiliation_anchor": "Shanghai Institute of Materia Medica (SIMM), Chinese Academy of Sciences",
+  "orcid": "0000-0003-3864-8382",
+  "openalex_id": "A5024637740",
+  "modality": "Modality 2 — Primer/siRNA/sgRNA BLAST + ESM + PMC JATS XML ICLAC v14 & Clinical/ML Math",
+  "known_seeds": [
+    "10.1038/s41467-022-30338-z",
+    "10.1038/s41467-023-41435-y",
+    "10.7150/thno.30707"
+  ],
+  "homonym_guardrail": {
+    "status": "PASSED",
+    "uestc_neuroimaging_leaked": 0,
+    "notes": "Strictly anchored on ORCID 0000-0003-3864-8382 + SIMM/CAS drug discovery affiliations. Zero UESTC neuroimaging Cheng Luo homonyms in verified corpus (379 papers; 1 keyword flag PMC13521195 verified as genuine ORCID-matched AS-TLC drug screening paper)."
+  },
+  "denominators": {
+    "raw_unique_records": 379,
+    "verified_simm_corpus_total": 379,
+    "verified_reasons": {
+      "strong_simm_affiliation": 266,
+      "orcid_match": 90,
+      "epmc_simm_query_match": 20,
+      "seed_doi": 3
+    },
+    "verified_with_pmcid": 145,
+    "xml_fetched_and_audited": 114,
+    "xml_unavailable_non_oa": 31,
+    "papers_with_esm_downloaded": 13,
+    "total_esm_files_downloaded": 18,
+    "papers_with_oligos_harvested": 28,
+    "total_oligos_harvested": 251,
+    "unique_oligos_blasted": 234,
+    "oligos_from_esm": 43,
+    "oligos_from_xml": 208,
+    "iclac_v14_table1_entries_scanned": 560,
+    "iclac_v14_ci_patterns": 546,
+    "iclac_v14_cs_patterns": 106
+  },
+  "blast_results": {
+    "raw_verdict_counts": {
+      "GENE_MISMATCH_CANDIDATE": 47,
+      "NEAR_OFFTARGET_OR_ISOFORM_REVIEW": 9,
+      "NO_TRANSCRIPT_HIT": 68,
+      "UNMAPPED_NO_GENE_LABEL": 89,
+      "VERIFIED_EXACT_OR_1MM_HUMAN": 14,
+      "VERIFIED_EXACT_OR_1MM_MOUSE": 8,
+      "VERIFIED_RC_CONVENTION_HUMAN": 10,
+      "VERIFIED_RC_CONVENTION_MOUSE": 6
+    },
+    "raw_gene_mismatch_candidates": 47,
+    "raw_shared_seq_different_gene": 8,
+    "adjudicated_true_gene_mismatches": 0,
+    "adjudicated_true_shared_seq_anomalies": 0,
+    "adjudication_summary": "All 47 raw mismatch candidates and 8 raw shared-seq flags adjudicated as false positives (inline prose label regex grabs, pseudogene GAPDH-PS15, RNA U-to-T context). All 3 seed papers confirmed clean on BLAST (PMC9085743 ACTB primers correctly match ACTB; PMC10522591 and PMC6857059 had no mismatched oligos)."
+  },
+  "iclac_v14_results": {
+    "tier_harmonization": "L2",
+    "verified_l2_papers": 7,
+    "verified_l2_occurrences": 8,
+    "seed_paper_iclac_hit": "PMC6857059 (10.7150/thno.30707) — L02 (ICLAC-00575, HeLa)",
+    "rejected_methods_false_positives": 10
+  },
+  "statcheck_and_math": {
+    "statcheck_total_errors": 0,
+    "statcheck_gross_decision_errors": 0,
+    "raw_clinical_ml_math_flags": 2,
+    "adjudicated_true_math_errors": 0,
+    "notes": "Both raw IMPOSSIBLE_AUC flags in PMC9186373 (AUC of 867.2 ± 15.9 h ng/mL; AUC of 427.2 ± 60.0 h ng/mL) are pharmacokinetic area-under-the-curve values, not ROC AUC."
+  }
+}

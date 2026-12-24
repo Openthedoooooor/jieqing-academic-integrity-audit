@@ -1,0 +1,496 @@
+{
+  "author": {
+    "name": "Lige Leng (冷历歌)",
+    "orcid": "0000-0002-4288-4743",
+    "openalex_id": "A5041284688",
+    "institution": "Fujian Provincial Key Laboratory of Neurodegenerative Disease and Aging Research, Institute of Neuroscience, School of Medicine, Xiamen University",
+    "career_span": "2018-2026",
+    "disambiguation": {
+      "openalex_note": "HTTP 429 rate-limited during run; compensated via EuropePMC ORCID + EuropePMC name/Xiamen + PubMed E-utilities + R11 Jie Zhang ledger cross-check (0 missed Lige Leng papers in EPMC AUTH:'Leng L' AND AFF:'Xiamen').",
+      "epmc_orcid_raw_candidates": 9,
+      "epmc_name_raw_candidates": 32,
+      "pubmed_raw_ids": 28,
+      "purged_homonyms": 14,
+      "total_verified_papers": 23,
+      "shared_with_jie_zhang_r11": 21,
+      "independent_papers": 2
+    }
+  },
+  "audit_date": "2026-12-24",
+  "overlap_separation": {
+    "shared_with_jie_zhang_r11_count": 21,
+    "independent_count": 2,
+    "independent_papers": [
+      {
+        "year": 2018,
+        "doi": "10.5137/1019-5149.jtn.19696-16.2",
+        "pmid": "29165744",
+        "pmcid": "",
+        "journal": "Turkish neurosurgery",
+        "title": "Hypothermia Therapy After Traumatic Brain Injury: A Systematic Review and Meta-Analysis."
+      },
+      {
+        "year": 2024,
+        "doi": "10.1080/10872981.2024.2304973",
+        "pmid": "38217884",
+        "pmcid": "PMC10791098",
+        "journal": "Medical education online",
+        "title": "Challenge, integration, and change: ChatGPT and future anatomical education."
+      }
+    ],
+    "jz_hits_excluded_not_coauthored": [
+      {
+        "pmcid": "PMC12602357",
+        "doi": "10.1038/s41380-025-03217-4",
+        "jz_id": "JZ-SEQ-L1-002",
+        "reason": "Lige Leng NOT in author list (verified via EuropePMC core metadata)"
+      },
+      {
+        "pmcid": "PMC6610961",
+        "doi": "10.1186/s13046-019-1297-6",
+        "jz_id": "JZ-ICLAC-L2-001",
+        "reason": "Lige Leng NOT in author list (verified via EuropePMC core metadata)"
+      }
+    ]
+  },
+  "protocol_notes": {
+    "zero_fp_enforced": true,
+    "blast_command": "blastn -task blastn-short -num_threads 4 against local human_transcripts (254,065 tx) and mouse_transcripts (142,361 tx) RefSeq RNA databases",
+    "rat_db_limitation": "No local rat RefSeq BLAST DB on R1; all extracted oligos mapped cleanly to human/mouse targets or genomic ChIP/promoter loci.",
+    "iclac_v14_table1_entries_loaded": 571,
+    "iclac_v14_patterns_scanned": 864,
+    "rowspan_fix_note": "Initial table parser skipped rowspan-merged reverse primer rows in PMC10019680; caught and re-verified with dedicated rowspan-aware parser across all 10 JATS XMLs.",
+    "unavailable_pmcids": [
+      "PMC9751129 (10.1038/s41418-022-01027-7, Cell Death Differ 2022; Nature ESMs checked separately)",
+      "PMC13020865 (10.1080/15548627.2026.2615978, Autophagy 2026; not yet live in EPMC/NCBI XML)"
+    ]
+  },
+  "l1_seq_blast_verdicts": [
+    {
+      "finding_id": "LL-SEQ-L1-001",
+      "overlap_group": "SHARED_WITH_JIE_ZHANG_R11",
+      "linked_r11_id": "JZ-SEQ-L1-001",
+      "tier": "L1",
+      "sub_tier": "L1_HARD",
+      "category": "WRONG_GENE_TARGET",
+      "reagent_type": "qPCR_primer_pair",
+      "doi": "10.1371/journal.pbio.3002033",
+      "pmcid": "PMC10019680",
+      "pmid": "36928253",
+      "year": 2023,
+      "journal": "PLoS Biology",
+      "title": "Hypothalamic Menin regulates systemic aging and cognitive decline.",
+      "lige_leng_author_pos": "1/16",
+      "lige_leng_author_role": "first",
+      "location": "Main-text Table 2 (pbio.3002033.t002), row 'Menin'",
+      "claimed_target": "Mouse Menin (Men1)",
+      "seq_forward": "TGCCATGCGGCTCTCTGATG",
+      "seq_reverse": "CTTGACGGAGGCCGTTGGGTT",
+      "actual_target": "Mouse Hk1 (hexokinase 1)",
+      "proof": {
+        "local_blastn_human_mouse": {
+          "forward": "20/20 exact mouse:Hk1 (0 mismatches, 0 gaps); human:HK1 mm=1 (20/20); 0 hit to Men1/MEN1",
+          "reverse": "21/21 exact mouse:Hk1 (0 mismatches, 0 gaps); 0 hit to Men1/MEN1"
+        },
+        "cross_ref_r11": "Previously confirmed by NCBI QBLAST core_nt + Ensembl cDNA 106 bp amplicon on 6 mouse Hk1 transcripts in JZ-SEQ-L1-001 (0 hits to mouse/human/rat Men1)."
+      },
+      "verbatim_quote": "Menin | Forward 5′-TGCCATGCGGCTCTCTGATG-3′ | Reverse 5′-CTTGACGGAGGCCGTTGGGTT-3′",
+      "live_status": "CLEAN_LIVE"
+    }
+  ],
+  "iclac_v14_l2_verdicts": [],
+  "acquitted_and_clean_oligos": [
+    {
+      "pmcid": "PMC10019680",
+      "doi": "10.1371/journal.pbio.3002033",
+      "overlap": "SHARED_JZ",
+      "items": "PHGDH F/R (mouse:Phgdh), PSAT F/R (mouse:Psat1), PSPH F/R (mouse:Psph), SSR F/R (mouse:Srr spelling variant), β-actin F/R (mouse:Actb; R shares seq with Lrrc58/Gm15725)",
+      "verdict": "ACQUITTED_CLEAN"
+    },
+    {
+      "pmcid": "PMC11884605",
+      "doi": "10.1002/advs.202409105",
+      "overlap": "SHARED_JZ",
+      "items": "BACE1 F/R (mouse:Bace1), Ncstn F/R (mouse:Ncstn), Actin F/R (mouse:Actb)",
+      "verdict": "ACQUITTED_CLEAN"
+    },
+    {
+      "pmcid": "PMC10837338",
+      "doi": "10.1002/advs.202305659",
+      "overlap": "SHARED_JZ",
+      "items": "Men1 gRNA1 (TTGGACAAGGGCCCGGGCTCAGG, 23/23 exact mouse:Men1)",
+      "verdict": "ACQUITTED_CLEAN"
+    },
+    {
+      "pmcid": "PMC12436194",
+      "doi": "10.1038/s41380-025-03061-6",
+      "overlap": "SHARED_JZ",
+      "items": "Men1 gRNA1 (23/23 exact mouse:Men1) + MOESM1_ESM.docx (22 primers: Men1, Gapdh, Slc6a1/11/12/13 exact mouse targets; remaining genomic ChIP/promoter/cloning primers excluded as non-transcriptomic)",
+      "verdict": "ACQUITTED_CLEAN"
+    }
+  ],
+  "closed_form_math_and_statcheck": {
+    "ci_rows_checked": 0,
+    "ci_flagged": 0,
+    "statcheck_tests_checked": 0,
+    "statcheck_errors": 0,
+    "note": "Basic/translational neuroscience corpus contained 0 OR/HR/RR 95% CI regression rows and 0 APA-formatted t(df)/F(df1,df2)/r(df) inline statcheck tuples."
+  },
+  "scanned_xml_corpus": [
+    {
+      "pmcid": "PMC10019680",
+      "doi": "10.1371/journal.pbio.3002033",
+      "year": 2023,
+      "shared_with_jie_zhang": true,
+      "ll_role": "first",
+      "ll_pos": "1/16",
+      "is_corr": false,
+      "title": "Hypothalamic Menin regulates systemic aging and cognitive decline."
+    },
+    {
+      "pmcid": "PMC10233783",
+      "doi": "10.4103/1673-5374.367842",
+      "year": 2023,
+      "shared_with_jie_zhang": true,
+      "ll_role": "first",
+      "ll_pos": "1/2",
+      "is_corr": true,
+      "title": "Microglial metabolic reconfiguration provides a new strategy for the treatment of Alzheimer's disease."
+    },
+    {
+      "pmcid": "PMC10791098",
+      "doi": "10.1080/10872981.2024.2304973",
+      "year": 2024,
+      "shared_with_jie_zhang": false,
+      "ll_role": "first",
+      "ll_pos": "1/1",
+      "is_corr": true,
+      "title": "Challenge, integration, and change: ChatGPT and future anatomical education."
+    },
+    {
+      "pmcid": "PMC10837338",
+      "doi": "10.1002/advs.202305659",
+      "year": 2024,
+      "shared_with_jie_zhang": true,
+      "ll_role": "first",
+      "ll_pos": "1/18",
+      "is_corr": true,
+      "title": "Menin Reduces Parvalbumin Expression and is Required for the Anti-Depressant Function of Ketamine."
+    },
+    {
+      "pmcid": "PMC11167441",
+      "doi": "10.1016/j.isci.2024.110006",
+      "year": 2024,
+      "shared_with_jie_zhang": true,
+      "ll_role": "middle",
+      "ll_pos": "14/22",
+      "is_corr": false,
+      "title": "Microglial apolipoprotein E particles contribute to neuronal senescence and synaptotoxicity."
+    },
+    {
+      "pmcid": "PMC11200012",
+      "doi": "10.1002/advs.202307953",
+      "year": 2024,
+      "shared_with_jie_zhang": true,
+      "ll_role": "middle",
+      "ll_pos": "2/17",
+      "is_corr": false,
+      "title": "Menin Deficiency Induces Autism-Like Behaviors by Regulating Foxg1 Transcription and Participates in Foxg1-Related Encep"
+    },
+    {
+      "pmcid": "PMC11884605",
+      "doi": "10.1002/advs.202409105",
+      "year": 2025,
+      "shared_with_jie_zhang": true,
+      "ll_role": "co_corr_nonlast",
+      "ll_pos": "9/10",
+      "is_corr": true,
+      "title": "Mannose Promotes β-Amyloid Pathology by Regulating BACE1 Glycosylation in Alzheimer's Disease."
+    },
+    {
+      "pmcid": "PMC12436194",
+      "doi": "10.1038/s41380-025-03061-6",
+      "year": 2025,
+      "shared_with_jie_zhang": true,
+      "ll_role": "co_corr_nonlast",
+      "ll_pos": "3/12",
+      "is_corr": true,
+      "title": "A neural substrate of comorbid depressive symptoms in alcohol use."
+    },
+    {
+      "pmcid": "PMC6434950",
+      "doi": "10.1016/j.celrep.2018.06.055",
+      "year": 2018,
+      "shared_with_jie_zhang": true,
+      "ll_role": "middle",
+      "ll_pos": "3/19",
+      "is_corr": false,
+      "title": "Neuron-Specific Menin Deletion Leads to Synaptic Dysfunction and Cognitive Impairment by Modulating p35 Expression."
+    },
+    {
+      "pmcid": "PMC9804080",
+      "doi": "10.1111/cns.13982",
+      "year": 2023,
+      "shared_with_jie_zhang": true,
+      "ll_role": "last_unknown_corr",
+      "ll_pos": "7/7",
+      "is_corr": false,
+      "title": "Brain Energy Metabolism: Astrocytes in Neurodegenerative Diseases."
+    }
+  ],
+  "full_corpus_manifest": [
+    {
+      "year": 2018,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC6434950",
+      "pmid": "30021166",
+      "doi": "10.1016/j.celrep.2018.06.055",
+      "journal": "Cell reports",
+      "title": "Neuron-Specific Menin Deletion Leads to Synaptic Dysfunction and Cognitive Impairment by Modulating p35 Expression.",
+      "ll_pos_xml": "3/19",
+      "ll_role_xml": "middle"
+    },
+    {
+      "year": 2018,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "30220511",
+      "doi": "10.1016/j.neuron.2018.08.031",
+      "journal": "Neuron",
+      "title": "Menin Deficiency Leads to Depressive-like Behaviors in Mice by Modulating Astrocyte-Mediated Neuroinflammation.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2018,
+      "overlap": "INDEPENDENT",
+      "pmcid": "",
+      "pmid": "29165744",
+      "doi": "10.5137/1019-5149.jtn.19696-16.2",
+      "journal": "Turkish neurosurgery",
+      "title": "Hypothermia Therapy After Traumatic Brain Injury: A Systematic Review and Meta-Analysis.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2020,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "31955914",
+      "doi": "10.1016/j.biopsych.2019.11.013",
+      "journal": "Biological psychiatry",
+      "title": "Cyclin-Dependent Kinase 5-Dependent BAG3 Degradation Modulates Synaptic Protein Turnover.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2020,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "33099342",
+      "doi": "10.1016/j.jocn.2020.08.013",
+      "journal": "Journal of clinical neuroscience : official journal of the Neurosurgical Society of Australasia",
+      "title": "Application of antidepressants in depression: A systematic review and meta-analysis.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2022,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC9751129",
+      "pmid": "35732922",
+      "doi": "10.1038/s41418-022-01027-7",
+      "journal": "Cell death and differentiation",
+      "title": "CEND1 deficiency induces mitochondrial dysfunction and cognitive impairment in Alzheimer's disease.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2022,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "36203054",
+      "doi": "10.1038/s42255-022-00643-4",
+      "journal": "Nature metabolism",
+      "title": "Microglial hexokinase 2 deficiency increases ATP generation through lipid metabolism leading to β-amyloid clearance.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2022,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "36241712",
+      "doi": "10.1038/s42255-022-00682-x",
+      "journal": "Nature metabolism",
+      "title": "Author Correction: Microglial hexokinase 2 deficiency increases ATP generation through lipid metabolism leading to β-amyloid clearance.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2023,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC9804080",
+      "pmid": "36193573",
+      "doi": "10.1111/cns.13982",
+      "journal": "CNS neuroscience & therapeutics",
+      "title": "Brain Energy Metabolism: Astrocytes in Neurodegenerative Diseases.",
+      "ll_pos_xml": "7/7",
+      "ll_role_xml": "last_unknown_corr"
+    },
+    {
+      "year": 2023,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC10019680",
+      "pmid": "36928253",
+      "doi": "10.1371/journal.pbio.3002033",
+      "journal": "PLoS biology",
+      "title": "Hypothalamic Menin regulates systemic aging and cognitive decline.",
+      "ll_pos_xml": "1/16",
+      "ll_role_xml": "first"
+    },
+    {
+      "year": 2023,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC10233783",
+      "pmid": "36926714",
+      "doi": "10.4103/1673-5374.367842",
+      "journal": "Neural regeneration research",
+      "title": "Microglial metabolic reconfiguration provides a new strategy for the treatment of Alzheimer's disease.",
+      "ll_pos_xml": "1/2",
+      "ll_role_xml": "first"
+    },
+    {
+      "year": 2024,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC10837338",
+      "pmid": "38044302",
+      "doi": "10.1002/advs.202305659",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "title": "Menin Reduces Parvalbumin Expression and is Required for the Anti-Depressant Function of Ketamine.",
+      "ll_pos_xml": "1/18",
+      "ll_role_xml": "first"
+    },
+    {
+      "year": 2024,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC11200012",
+      "pmid": "38582517",
+      "doi": "10.1002/advs.202307953",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "title": "Menin Deficiency Induces Autism-Like Behaviors by Regulating Foxg1 Transcription and Participates in Foxg1-Related Encephalopathy.",
+      "ll_pos_xml": "2/17",
+      "ll_role_xml": "middle"
+    },
+    {
+      "year": 2024,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "38215888",
+      "doi": "10.1016/j.bbi.2024.01.009",
+      "journal": "Brain, behavior, and immunity",
+      "title": "Multi-omics analysis reveals GAPDH posttranscriptional regulation of IFN-γ and PHGDH as a metabolic checkpoint of microglia polarization.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2024,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC11167441",
+      "pmid": "38868202",
+      "doi": "10.1016/j.isci.2024.110006",
+      "journal": "iScience",
+      "title": "Microglial apolipoprotein E particles contribute to neuronal senescence and synaptotoxicity.",
+      "ll_pos_xml": "14/22",
+      "ll_role_xml": "middle"
+    },
+    {
+      "year": 2024,
+      "overlap": "INDEPENDENT",
+      "pmcid": "PMC10791098",
+      "pmid": "38217884",
+      "doi": "10.1080/10872981.2024.2304973",
+      "journal": "Medical education online",
+      "title": "Challenge, integration, and change: ChatGPT and future anatomical education.",
+      "ll_pos_xml": "1/1",
+      "ll_role_xml": "first"
+    },
+    {
+      "year": 2025,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC11884605",
+      "pmid": "39807036",
+      "doi": "10.1002/advs.202409105",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "title": "Mannose Promotes β-Amyloid Pathology by Regulating BACE1 Glycosylation in Alzheimer's Disease.",
+      "ll_pos_xml": "9/10",
+      "ll_role_xml": "co_corr_nonlast"
+    },
+    {
+      "year": 2025,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC12436194",
+      "pmid": "40425852",
+      "doi": "10.1038/s41380-025-03061-6",
+      "journal": "Molecular psychiatry",
+      "title": "A neural substrate of comorbid depressive symptoms in alcohol use.",
+      "ll_pos_xml": "3/12",
+      "ll_role_xml": "co_corr_nonlast"
+    },
+    {
+      "year": 2026,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "41935525",
+      "doi": "10.1016/j.cmet.2026.03.006",
+      "journal": "Cell metabolism",
+      "title": "Amygdala astrocyte senescence drives stress-induced anxiety and hyperglycemia.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2026,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "41072413",
+      "doi": "10.1016/j.devcel.2025.09.012",
+      "journal": "Developmental cell",
+      "title": "The p75 neurotrophin receptor controls the skeletal stem cell niche through sensory innervation.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2026,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "42192197",
+      "doi": "10.1038/s41593-026-02317-w",
+      "journal": "Nature neuroscience",
+      "title": "Microglial mitochondria transfer to astrocytes via GPNMB-enriched extracellular vesicles alleviates cognitive deficits in tauopathy mice.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2026,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "",
+      "pmid": "41419666",
+      "doi": "10.1038/s43587-025-01026-6",
+      "journal": "Nature aging",
+      "title": "CDK3 induces neuronal death and brain atrophy in Alzheimer's disease.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    },
+    {
+      "year": 2026,
+      "overlap": "SHARED_WITH_JIE_ZHANG_R11",
+      "pmcid": "PMC13020865",
+      "pmid": "41518198",
+      "doi": "10.1080/15548627.2026.2615978",
+      "journal": "Autophagy",
+      "title": "Metabolites released from apoptotic cells in central nervous system orchestrates the pathological process of Alzheimer disease through improving autophagy.",
+      "ll_pos_xml": null,
+      "ll_role_xml": null
+    }
+  ]
+}

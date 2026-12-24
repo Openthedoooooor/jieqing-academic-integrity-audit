@@ -1,0 +1,115 @@
+{
+  "modality": "Modality 3 — Legal OA Image Forensics (2-Stage CV + Native-DPI Verification + Visual read_file Gate)",
+  "rank": 66,
+  "target_author": "Yan Lü",
+  "orcid": "0000-0003-3468-2241",
+  "openalex_ids": [
+    "A5002413682",
+    "A5126971140"
+  ],
+  "career_affiliation_timeline": [
+    "2013-2018: Shanghai Institute of Endocrinology and Metabolism, Ruijin Hospital, Shanghai Jiao Tong University School of Medicine",
+    "2018-2022: Department of Endocrinology and Metabolism, Zhongshan Hospital, Fudan University / Key Laboratory of Metabolism and Molecular Medicine (MOE)",
+    "2022-2026: Institute of Metabolism and Regenerative Medicine / Digestive Endoscopic Center, Shanghai Sixth People's Hospital Affiliated to Shanghai Jiao Tong University School of Medicine"
+  ],
+  "disambiguation_denominators": {
+    "raw_europepmc_merged_unique": 718,
+    "orcid_api_works": 0,
+    "openalex_api_status": "HTTP 429 rate-limited (supplemented with EuropePMC ORCID tags and strict affiliation anchors)",
+    "stage1_rejected_homonyms": 515,
+    "stage1_verified": 203,
+    "stage1_orcid_verified": 14,
+    "stage2_strict_homonym_purge": 96,
+    "total_homonyms_purged": 611,
+    "final_strict_verified_papers": 107,
+    "final_strict_verified_pmcid": 69,
+    "final_strict_verified_pmcid_non_review": 62
+  },
+  "download_and_extraction": {
+    "source": "AWS pmc-oa-opendata S3 bucket (legal OA)",
+    "queried_pmcids": 69,
+    "downloaded_ok_papers": 63,
+    "pmc_oa_s3_native_figures_papers": 57,
+    "pmc_oa_s3_pdf_papers": 6,
+    "not_in_pmc_oa_s3": 6,
+    "total_figures_extracted": 428,
+    "total_panels_extracted": 2987,
+    "bio_image_panels": 1137,
+    "panels_by_type": {
+      "histology_color": 468,
+      "western_blot": 565,
+      "fluorescence": 104,
+      "chart_or_other": 1850
+    }
+  },
+  "cv_screening": {
+    "compute": "Remote R2, OMP_NUM_THREADS=4, 4 workers",
+    "runtime_sec": 225.1,
+    "intra_paper_candidates_total": 733,
+    "cross_paper_candidates_total": 15,
+    "cross_paper_global_dihedral": 14,
+    "cross_paper_rootsift_lsh": 1,
+    "plates_rendered_total": 47,
+    "plates_visually_inspected_high_res": 18
+  },
+  "visual_verification_outcomes": {
+    "confirmed_suspicious_image_duplications": 0,
+    "confirmed_image_manipulations": 0,
+    "neutral_cross_paper_cohort_chart_reuse": [
+      {
+        "plate_id": "CROSS_03",
+        "plate_file": "plates/CROSS_03_PMC7219269_vs_PMC7332195.jpg",
+        "paper_a": {
+          "pmcid": "PMC7219269",
+          "year": 2020,
+          "journal": "Oncoimmunology",
+          "doi": "10.1080/2162402x.2020.1746573",
+          "pmid": "32426177",
+          "figure": "Figure 1a"
+        },
+        "paper_b": {
+          "pmcid": "PMC7332195",
+          "year": 2020,
+          "journal": "Journal for ImmunoTherapy of Cancer",
+          "doi": "10.1136/jitc-2019-000501",
+          "pmid": "32611686",
+          "figure": "Figure 6a"
+        },
+        "metrics": {
+          "method": "rootsift_lsh_ransac",
+          "inliers": 63,
+          "raw_ncc": 0.769,
+          "hp_ncc": 0.12,
+          "scale": 0.97
+        },
+        "verdict": "BENIGN / NEUTRAL COHORT-SUMMARY CHART REUSE",
+        "notes": "Identical HCC patient demographics/clinical characteristics bar chart (Age, Sex, HBsAg, Liver cirrhosis, BCLC/TNM, Tumor size, TB, ALT, ALB, AFP) reused across two companion 2020 tumor-immunometabolism papers. Recommend routine cross-citation/disclosure verification rather than classifying as data fabrication."
+      }
+    ],
+    "known_prior_publisher_notices": [
+      {
+        "notice_pmcid": "PMC9979082",
+        "notice_year": 2023,
+        "journal": "Acta Pharmaceutica Sinica B",
+        "doi": "10.1016/j.apsb.2022.12.015",
+        "pmid": "36873171",
+        "original_pmcid": "PMC8642450",
+        "original_year": 2021,
+        "original_doi": "10.1016/j.apsb.2021.07.006",
+        "original_pmid": "34900533",
+        "type": "Author Correction / Erratum",
+        "notes": "Prior published author correction for 'Ablation of Akt2 and AMPKalpha2 rescues high fat diet-induced obesity and hepatic steatosis through Parkin-mediated mitophagy'. No new unaddressed image duplication was found in PMC8642450 during visual inspection."
+      }
+    ],
+    "false_positives_cleared_by_visual_gate": [
+      "CROSS_01/02/04/09/10/12/13 (plates/CROSS_01_PMC13692983_vs_PMC10755488.jpg etc.): global 20x20 high-pass thumbnail triggered on white-header/dark-fluorescence boundaries; completely distinct images.",
+      "INTRA_01 (plates/INTRA_01_PMC8642450.jpg): benign reproduction of Graphical Abstract (ga1) matching Figure 1h schematic.",
+      "INTRA_02/03 (plates/INTRA_02_PMC8642450.jpg, plates/INTRA_03_PMC8642450.jpg): repeated 8-group bar-chart axis/label templates showing distinct phenotypes (Food intake vs Liver weight; Lean mass vs Liver weight).",
+      "DIV_01 (plates/DIV_01_PMC5321461.jpg): shared bar-chart legend template across Fig. 3 and Fig. 4.",
+      "DIV_03 (plates/DIV_03_PMC11749640.jpg): distinct Sirius Red liver histology sections sharing the identical 'Sirius Red' text header label.",
+      "DIV_04/05 (plates/DIV_04_PMC11749464.jpg, plates/DIV_05_PMC11749464.jpg): shared Venn diagram graphical template with distinct numeric counts.",
+      "DIV_06/08 (plates/DIV_06_PMC13692983.jpg, plates/DIV_08_PMC13692983.jpg): rotated group text label collision between mouse photo and chart.",
+      "DIV_07 (plates/DIV_07_PMC6046442.jpg): shared 'Ad-STC2' bar-chart label across distinct figures."
+    ]
+  }
+}

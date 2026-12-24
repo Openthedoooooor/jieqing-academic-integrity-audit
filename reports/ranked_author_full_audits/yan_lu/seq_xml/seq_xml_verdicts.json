@@ -1,0 +1,158 @@
+{
+  "author": "Yan Lü",
+  "orcid": "0000-0003-3468-2241",
+  "openalex_id": "A5002413682;A5126971140",
+  "confirmed_l1_findings": [
+    {
+      "severity": "L1",
+      "category": "wrong_target_primer_pair_subunit_swap",
+      "pmcid": "PMC13692983",
+      "pmid": "42919384",
+      "doi": "10.1186/s12974-026-03988-9",
+      "year": 2026,
+      "journal": "Journal of Neuroinflammation",
+      "title": "Hepatic Orosomucoid 2 aggravates demyelination and drives microglial DAM-like activation.",
+      "author_role": "co_corresponding (8/10, corresp=yes; co-corresponding with #9 Wenjing Shi and #10 Qian Wang)",
+      "source_location": "ESM 12974_2026_3988_MOESM9_ESM.docx, Supplementary Table 1 (rows 53-54)",
+      "declared_gene": "Nfkb1 (mouse; NF-kB p105/p50 subunit, chr3)",
+      "actual_target_gene": "Rela (mouse; NF-kB p65 subunit, chr19)",
+      "sequences": [
+        {
+          "label": "Nfkb1 Forward Primer",
+          "seq": "GGCGGCACGTTTTACTCTTT",
+          "len_nt": 20,
+          "top_hit": "mouse Rela (ENSMUST00000238000:1994-2013+, ENSMUST00000025867:2125-2144+)",
+          "identity": "20/20 (100.0%, 0 mm)"
+        },
+        {
+          "label": "Nfkb1 Reverse Primer",
+          "seq": "CCGTCTCCAGGAGGTTAATGC",
+          "len_nt": 21,
+          "top_hit": "mouse Rela (ENSMUST00000238000:2063-2043-, ENSMUST00000025867:2194-2174-)",
+          "identity": "21/21 (100.0%, 0 mm)"
+        }
+      ],
+      "amplicon_verification": "Both primers map at 100.0% identity (0 mismatches) to mouse Rela transcripts ENSMUST00000238000 (1994-2063, 70 bp) and ENSMUST00000025867 (2125-2194, 70 bp) on convergent strands, with 0 hits to mouse Nfkb1 or human NFKB1.",
+      "adjacent_row_context": "Immediately below (rows 55-56), Supplementary Table 1 lists a distinct valid Rela primer pair (F: GGCCTCATCCACATGAACTT, R: CACTGTCACCTGGAAGCAGA). Thus both rows target Rela (p65) and neither amplifies Nfkb1 (p50/p105).",
+      "existing_erratum": "None found via EuropePMC DOI search (1 record)."
+    }
+  ],
+  "confirmed_l2_iclac_findings": [],
+  "confirmed_statcheck_findings": [],
+  "confirmed_ratio_ci_findings": [],
+  "ruled_out_stage1_false_positives": {
+    "xml_table_alias_truncation_fps": [
+      {
+        "pmcid": "PMC6046442",
+        "declared": "SREBP-1c",
+        "hit": "mouse Srebf1 (20/20 & 22/22, 100%)",
+        "reason": "Gene symbol truncation ('SREBP') + canonical alias Srebf1"
+      },
+      {
+        "pmcid": "PMC6046442",
+        "declared": "IL-6",
+        "hit": "mouse Il6 (20/20 & 20/20, 100%)",
+        "reason": "Gene symbol truncation ('IL') + canonical alias Il6"
+      }
+    ],
+    "docx_alias_ortholog_cloning_fps": [
+      {
+        "pmcid": "PMC13692983",
+        "declared": "Fgf19 (F/R)",
+        "hit": "mouse Fgf15 (19/19 & 24/24, 100%)",
+        "reason": "Mouse ortholog of human FGF19"
+      },
+      {
+        "pmcid": "PMC13692983",
+        "declared": "Sepp1 (F/R)",
+        "hit": "mouse Selenop (20/20 & 21/21, 100%)",
+        "reason": "Renamed HGNC/MGI alias Selenop"
+      },
+      {
+        "pmcid": "PMC13692983",
+        "declared": "ApoJ (F/R)",
+        "hit": "mouse Clu (20/20 & 21/21, 100%)",
+        "reason": "Canonical alias Clu"
+      },
+      {
+        "pmcid": "PMC13692983",
+        "declared": "Cd206 (F/R)",
+        "hit": "mouse Mrc1 (23/23 & 22/22, 100%)",
+        "reason": "Canonical alias Mrc1"
+      },
+      {
+        "pmcid": "PMC13692983",
+        "declared": "Manf (F/R)",
+        "hit": "mouse Manf (3' 16 nt 100%)",
+        "reason": "Cloning primers with 5' BamHI (ATGGATCC) and EcoRI (ATGAATTC) restriction tails"
+      }
+    ],
+    "iclac_v14_fps": [
+      {
+        "pmcid": "PMC10020372",
+        "token": "grey",
+        "canonical_name": "Grey",
+        "reason": "Gene/protein or common English word, not cell line",
+        "context_snippet": "pregulated in the Fed–Fast–Refed cycle. The node size shows the degree of connection. The grey line shows interaction between proteins encoded by these mRNAs. ("
+      },
+      {
+        "pmcid": "PMC12369747",
+        "token": "grey",
+        "canonical_name": "Grey",
+        "reason": "Gene/protein or common English word, not cell line",
+        "context_snippet": "ing designated as core modules [Figure 2C]. Subsequently, we intersected genes within the grey and salmon modules with DEGs identified in T2DM. This overlap yie"
+      },
+      {
+        "pmcid": "PMC6079209",
+        "token": "ACC2",
+        "canonical_name": "ACC2",
+        "reason": "Gene/protein or common English word, not cell line",
+        "context_snippet": " et al., 2009). In addition, AMPK could phosphorylate acetyl-CoA carboxylase 1 (ACC1) and ACC2 to inhibit the conversion of acetyl-CoA to malonyl-CoA. As a resu"
+      },
+      {
+        "pmcid": "PMC8720708",
+        "token": "grey",
+        "canonical_name": "Grey",
+        "reason": "Gene/protein or common English word, not cell line",
+        "context_snippet": "transcriptomic analysis of NAFLD models on a single gene (lower triangle of the table, in grey) and pathway-level (upper triangle, in white). The column “regula"
+      }
+    ]
+  },
+  "inconclusive_unhit_docx_oligos": [
+    {
+      "pmcid": "PMC13692983",
+      "declared": "Fgf1 (F/R)",
+      "seqs": [
+        "AAGTCCGAGCCCAGTGGACTAAT",
+        "ACCAGTTGTTTCCCTGGTGACAGA"
+      ],
+      "note": "No full-length hit in human/mouse RefSeq transcripts; not upgraded to L1"
+    },
+    {
+      "pmcid": "PMC13692983",
+      "declared": "Fgf2 (F)",
+      "seqs": [
+        "AGGCCACTTCAAGGCCC"
+      ],
+      "note": "17 nt; no full-length hit in human/mouse RefSeq transcripts; not upgraded to L1"
+    },
+    {
+      "pmcid": "PMC13692983",
+      "declared": "Cebpb (R)",
+      "seqs": [
+        "GTTGCGTAGTCCCGTGTCCA"
+      ],
+      "note": "No full-length hit in human/mouse RefSeq transcripts; not upgraded to L1"
+    },
+    {
+      "pmcid": "PMC13692983",
+      "declared": "Traf2 (F/R)",
+      "seqs": [
+        "CCTACAGTCAAGGCTCAGTGACAA",
+        "GCAAGCACGTGGGGCAGAAGGTA"
+      ],
+      "note": "No full-length hit in human/mouse RefSeq transcripts; not upgraded to L1"
+    }
+  ],
+  "excluded_homonym_sample_count": 339
+}
