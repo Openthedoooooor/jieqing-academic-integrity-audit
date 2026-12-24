@@ -1,0 +1,93 @@
+{
+  "author": "Jinsong Liu (刘劲松)",
+  "rank": 59,
+  "orcid": "0000-0003-2317-0558",
+  "openalex_id": "A5100611766",
+  "affiliations": [
+    "Guangzhou Institutes of Biomedicine and Health (GIBH), Chinese Academy of Sciences",
+    "University of Science and Technology of China (USTC)",
+    "State Key Laboratory of Respiratory Disease / Center for Chemical Biology and Drug Discovery"
+  ],
+  "homonym_guardrail": "Strictly anchored on GIBH CAS / USTC structural biology & medicinal chemistry (ORCID 0000-0003-2317-0558). Strictly purged MD Anderson pathologist Jinsong Liu and HUST gastroenterologist Jinsong Liu.",
+  "audit_date": "2026-12-24",
+  "modality": "Modality 2: Primer/siRNA/sgRNA BLAST + ESM (.docx/.xlsx/.csv/.txt) + PMC JATS XML ICLAC v14 & Clinical/ML Math/statcheck",
+  "corpus_coverage": {
+    "europepmc_raw_hits": 97,
+    "homonyms_rejected_initial": 2,
+    "pubmed_gibh_backfill_added": 1,
+    "disambiguated_works_kept": 96,
+    "openalex_author_works_count_note": 311,
+    "works_with_pmcid": 35,
+    "verified_pmcid_after_purge": 35,
+    "purged_pmcid_homonyms": 0,
+    "jats_xml_audited": 33,
+    "jats_xml_unavailable_non_oa": 2,
+    "jats_xml_unavailable_pmcids": ["PMC3034614", "PMC12373922"],
+    "years_covered": "2008-2026",
+    "supp_files_discovered_in_xml": 63,
+    "supp_files_downloaded_and_parsed": 58,
+    "supp_files_missing_legacy_or_blocked": ["PMC13272390 Table_1.docx", "PMC3375297 pone.0038939.s002.doc"]
+  },
+  "oligo_audit_totals": {
+    "xml_and_supp_oligos_deduped": 24,
+    "unique_sequences_blasted_local": 23,
+    "blast_dbs": ["human_transcripts (RefSeq)", "mouse_transcripts (RefSeq)"],
+    "xml_files_with_15plus_acgt_runs_spot_checked": 12,
+    "note": "Structural biology & medicinal chemistry corpus predominantly uses cloning/restriction primers (XhoI, EcoRI, BamHI, NdeI, NotI, NheI, SalI), pLKO.1 shRNA hairpins, and viral RT-qPCR primers rather than large qPCR tables."
+  },
+  "confirmed_blast_l1_papers": 0,
+  "iclac_v14_l2_papers": 1,
+  "iclac_v14_caution_conditional_cell_lines": 1,
+  "closed_form_math_l1_papers": 0,
+  "statcheck_summary": {
+    "expressions_tested": 0,
+    "decision_or_value_errors": 0,
+    "pct_kn_expressions_tested": 5,
+    "pct_kn_mismatches_gt_2pct": 0
+  },
+  "confirmed_l2_papers": [
+    {
+      "pmcid": "PMC9249674",
+      "doi": "10.1016/j.isci.2022.104591",
+      "year": 2022,
+      "journal": "iScience",
+      "title": "A small-molecule Skp1 inhibitor elicits cell death by p53-dependent mechanism.",
+      "role": "last (9/9), ORCID 0000-0003-2317-0558",
+      "tier": "L2",
+      "cell_line": "MGC-803",
+      "iclac_id": "ICLAC-00588",
+      "cellosaurus_ac": "CVCL_5334",
+      "iclac_category": "no_authentic_stock",
+      "claimed_identity": "Human gastric carcinoma",
+      "actual_identity": "Hybrid, HeLa / unknown (Human)",
+      "context": "Listed in Materials & Methods cell culture section (RPMI-1640, 1 occurrence; no separate STR authentication note)."
+    }
+  ],
+  "conditional_caution_notes": [
+    {
+      "pmcid": "PMC9249674",
+      "doi": "10.1016/j.isci.2022.104591",
+      "cell_line": "MKN-7",
+      "iclac_id": "ICLAC-00166",
+      "cellosaurus_ac": "CVCL_1417",
+      "iclac_category": "authentic_stock_known",
+      "reason": "ICLAC notes stocks obtained from Dr Suzuki (JCRB0082) are misidentified, but authentic stocks exist. Without repository/STR citation in Methods, recorded as a conditional caution rather than a standalone misidentification defect."
+    }
+  ],
+  "rejected_false_positives": [
+    {
+      "pmcid": "PMC11259961",
+      "doi": "10.1016/j.redox.2024.103253",
+      "modality": "BLAST_XML",
+      "candidate": "beta-actin -> ACTB / Actg1; mSNX25 -> Snx25; orward -> SNX25",
+      "reason": "Benign actin alias / mouse species match / parser truncation of 'Forward' prefix."
+    },
+    {
+      "pmcid": "PMC11387744",
+      "doi": "10.1038/s42003-024-06820-3",
+      "modality": "BLAST_XML",
+      "candidate": "orward -> BCOR",
+      "reason": "Valid human BCOR primer; parser truncation of 'Forward' prefix."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "author": "Xuliang Deng (邓旭亮)",
+  "rank": 52,
+  "orcid": "0000-0003-1838-6274",
+  "openalex_id": "A5083899273",
+  "institution": "School and Hospital of Stomatology, Peking University",
+  "audit_type": "FULL_CAREER_LEGAL_OA_IMAGE_FORENSICS",
+  "date_utc": "2026-12-24",
+  "disambiguation_notes": "Merged ORCID public JSON (221 DOIs), EuropePMC AUTHORID ('0000-0003-1838-6274', 164 records), and targeted PKU/Stomatology affiliation queries (231 total unique EuropePMC records). Verified OpenAlex author profile A5083899273 (works_count=391, cited_by_count=13697; note OpenAlex /works filter endpoint returned empty responses during this session). Retained 218 canonical verified EuropePMC/ORCID-linked works (2006-2026) and rejected 13 homonyms/noise records. Identified 93 unique PMCID papers for legal OA harvesting.",
+  "metrics": {
+    "career_total_canonical_epmc_merged": 218,
+    "orcid_dois_found": 221,
+    "career_years": "2006-2026",
+    "rejected_homonyms_total": 13,
+    "pmcid_count": 93,
+    "retracted_flagged": 0,
+    "oa_papers_harvested": 85,
+    "oa_figures_direct_s3_papers": 80,
+    "oa_native_figure_files": 534,
+    "oa_pdfs_harvested_s3": 5,
+    "oa_papers_with_xml_captions": 84,
+    "oa_no_media_skipped": 8,
+    "total_panels_extracted": 3781,
+    "continuous_tone_panels": 2553,
+    "panels_with_rootsift": 3766,
+    "exact_sha256_pairs": 1,
+    "publisher_oc_pb_pairs_filtered": 31,
+    "intra_pairs_checked": 57842,
+    "intra_raw_hits": 2921,
+    "intra_high_conf": 1157,
+    "cross_pairs_checked_bovw_topk": 4000,
+    "cross_raw_hits": 106,
+    "cross_high_conf": 54,
+    "inspected_plates_retained": 47,
+    "plates_total_mb": 4.55,
+    "confirmed_image_duplications": 0,
+    "confirmed_cross_paper_duplications": 0,
+    "confirmed_splices": 0,
+    "suspected_unresolved": 0,
+    "fp_rate_target": "0%"
+  },
+  "methodology": {
+    "oa_sources": [
+      "AWS S3 pmc-oa-opendata public HTTPS bucket (native high-resolution figures and PDFs; zero paywall/403/Cloudflare bypass)",
+      "EuropePMC fullTextXML API for figure captions (84/93 papers)"
+    ],
+    "cv_pipeline": [
+      "Recursive white/black gutter compound sub-panel splitting with exact parent bounding-box tracking (3,781 atomic sub-panels)",
+      "Continuous-tone scoring tuned for biomaterials SEM, micro-CT, histology, fluorescence, and Western blots (2,553 continuous-tone panels)",
+      "Exact pixel SHA-256 across all 3,781 panels with IoA >= 0.25 same-source self-overlap suppression",
+      "Taylor & Francis _OC (online color) vs _PB (print B/W) dual-rendition filtering (31 pairs filtered)",
+      "Exhaustive intra-paper RootSIFT + RANSAC (orig + hflip NCC + rotation) + Pearson NCC + high-pass residual NCC (57,842 pairs)",
+      "Cross-paper BoVW (128-word TF-IDF) top-K retrieval (K = 4,000 cross-paper pairs) with geometric & HP_NCC verification",
+      "Manual high-resolution visual read_file inspection of all 47 Inferno diffmap evidence plates (4.55 MB total)"
+    ]
+  }
+}

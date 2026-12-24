@@ -1,0 +1,153 @@
+{
+  "rank": 59,
+  "author": "Jinsong Liu (GIBH CAS / USTC)",
+  "orcid": "0000-0003-2317-0558",
+  "openalex_id": "A5100611766",
+  "modality": "Modality 3 - Legal OA Image Forensics (2-Stage CV + Native-DPI + Visual read_file Gate)",
+  "homonym_guardrail": {
+    "anchor": "GIBH CAS / USTC structural biology (ORCID 0000-0003-2317-0558)",
+    "purged_md_anderson_hust_unanchored": 94,
+    "clean_corpus_jl_aff_neg_check_hits": 0
+  },
+  "denominators": {
+    "orcid_works": 14,
+    "openalex_works_total_note": "A5100611766 profile lists 311 works (API rate-limited during pagination; anchored via ORCID + EuropePMC)",
+    "europepmc_raw_unique": 281,
+    "merged_unique_before_purge": 278,
+    "homonyms_and_unanchored_purged": 94,
+    "clean_corpus_total": 184,
+    "clean_with_pmcid": 79,
+    "s3_oa_papers_downloaded": 55,
+    "s3_oa_not_in_bucket": 24,
+    "s3_oa_download_errors": 0,
+    "native_publisher_figures_scanned": 382,
+    "subpanels_extracted_total": 2506,
+    "subpanels_excluded_structure_or_blank": 40,
+    "subpanels_kept_for_general_cv": 2466,
+    "intra_paper_pairs_checked": 80111,
+    "cross_paper_dhash_prefilter_hits": 858,
+    "general_cv_verified_candidates": 579,
+    "dedicated_cross_paper_dense_panels": 2366,
+    "dedicated_cross_paper_dhash_le7": 213,
+    "dedicated_cross_paper_ncc_ge_078": 1,
+    "continuous_tone_blot_gel_panels": 910,
+    "continuous_tone_dhash_le10_pairs": 675,
+    "continuous_tone_ncc_ge_078": 86,
+    "plates_visually_inspected_high_res": 17
+  },
+  "findings": {
+    "confirmed_l1_image_duplications": 0,
+    "confirmed_l2_image_anomalies": 0,
+    "false_positive_rate_after_visual_gate": "0% (17/17 visually inspected plates resolved as benign)",
+    "verdict": "CLEAN on legally accessible PMC OA figure corpus (0 confirmed intra-paper or cross-paper image duplications/manipulations across 55 OA papers, 382 native figures, 2,466 screened panels)."
+  },
+  "visual_gate_log": [
+    {
+      "plate": "div_01",
+      "paper": "PMC3735612 (2013)",
+      "verdict": "BENIGN",
+      "reason": "Repeated text label '2 mM CdCl2'"
+    },
+    {
+      "plate": "div_02",
+      "paper": "PMC9519457 (2022)",
+      "verdict": "BENIGN",
+      "reason": "Header text 'SourceData_Fig. 4a' vs '4b'"
+    },
+    {
+      "plate": "div_03",
+      "paper": "PMC3735612 (2013)",
+      "verdict": "BENIGN",
+      "reason": "Repeated text label 'zfP2X4R'"
+    },
+    {
+      "plate": "div_04",
+      "paper": "PMC13555463 (2026)",
+      "verdict": "BENIGN",
+      "reason": "Repeated chart legend"
+    },
+    {
+      "plate": "div_05",
+      "paper": "PMC13848473 (2026)",
+      "verdict": "BENIGN",
+      "reason": "PyMOL/Chimera LBD/PGC1a ribbon structure comparison"
+    },
+    {
+      "plate": "div_06",
+      "paper": "PMC9120449 (2022)",
+      "verdict": "BENIGN",
+      "reason": "Shared 2,423-cell t-SNE embedding (different genes)"
+    },
+    {
+      "plate": "div_07",
+      "paper": "PMC9057199 (2020)",
+      "verdict": "BENIGN",
+      "reason": "Graphical abstract reusing Fig. 7 homology model"
+    },
+    {
+      "plate": "div_08",
+      "paper": "PMC13083791 (2026)",
+      "verdict": "BENIGN",
+      "reason": "Explicitly shared OKS+ Ctrl bar group plotted beside IFN-g and Chir99021"
+    },
+    {
+      "plate": "div_09",
+      "paper": "PMC10792782 (2024)",
+      "verdict": "BENIGN",
+      "reason": "Circos plots sharing chromosome ring (different internal tracks)"
+    },
+    {
+      "plate": "div_10",
+      "paper": "PMC3735612 (2013)",
+      "verdict": "BENIGN",
+      "reason": "Repeated axis label 'ATP concentration (uM)'"
+    },
+    {
+      "plate": "div_11",
+      "paper": "PMC13079937 (2026)",
+      "verdict": "BENIGN",
+      "reason": "Distinct chemical analogs (-F vs -OMe)"
+    },
+    {
+      "plate": "div_12",
+      "paper": "PMC13848473 (2026)",
+      "verdict": "BENIGN",
+      "reason": "Graphical abstract schematic (unbound vs ligand-bound)"
+    },
+    {
+      "plate": "cross_01",
+      "paper": "PMC13083791 (2026) vs PMC9249674 (2022)",
+      "verdict": "BENIGN",
+      "reason": "Different 5-panel fluorescence micrograph strips sharing grid layout only"
+    },
+    {
+      "plate": "blot_01",
+      "paper": "PMC9120449 (2022)",
+      "verdict": "BENIGN",
+      "reason": "Shared t-SNE embedding (different gene expression overlays)"
+    },
+    {
+      "plate": "blot_02",
+      "paper": "PMC13079937 (2026)",
+      "verdict": "BENIGN",
+      "reason": "Repeated BioRender petri-dish workflow icon"
+    },
+    {
+      "plate": "blot_03",
+      "paper": "PMC11864139 (2025)",
+      "verdict": "BENIGN",
+      "reason": "Multi-channel fluorescence split of same tissue FOV (red vs cyan)"
+    },
+    {
+      "plate": "blot_08",
+      "paper": "PMC13083791 (2026)",
+      "verdict": "BENIGN",
+      "reason": "Different ChIP/ATAC peak heatmaps (n=2002 vs n=321; scale 0-8000 vs 0-4000)"
+    }
+  ],
+  "notes": [
+    "EuropePMC ptpmcrender.fcgi returned Cloudflare 403 challenge; bypassed zero challenges and instead used the official anonymous NCBI PMC Open Access AWS S3 bucket (pmc-oa-opendata.s3.amazonaws.com), which delivered native publisher high-resolution figures cleanly.",
+    "24/79 PMCIDs were absent from the pmc-oa-opendata S3 bucket (non-OA or embargoed/author-manuscript subset) and were recorded cleanly in denominators rather than omitted.",
+    "Zero raw emails and zero server home paths are included in synced deliverables."
+  ]
+}

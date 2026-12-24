@@ -1,0 +1,164 @@
+{
+  "author": "Lei Zheng",
+  "orcid": "0000-0003-2576-8780",
+  "openalex_id": "A5087284408",
+  "confirmed_findings": [
+    {
+      "id": "R60-ICLAC-L2-001",
+      "severity": "L2",
+      "modality": "iclac_v14_table1",
+      "pmcid": "PMC5987644",
+      "doi": "10.1186/s13046-018-0727-1",
+      "year": 2018,
+      "journal": "Journal of Experimental & Clinical Cancer Research",
+      "title": "Long non-coding RNA UBE2CP3 enhances HCC cell secretion of VEGFA and promotes angiogenesis by activating ERK1/2/HIF-1alpha/VEGFA signalling in hepatocellular carcinoma.",
+      "author_role": "corresponding_last",
+      "author_position": "11/11",
+      "affiliation_verified": "Department of Laboratory Medicine Center, Nanfang Hospital, Southern Medical University, Guangzhou, Guangdong, China",
+      "matched_lines": [
+        {
+          "name": "SMMC-7721",
+          "iclac_id": "ICLAC-00554",
+          "claimed": "Human Hepatocellular carcinoma",
+          "actual": "HeLa (Human Cervical adenocarcinoma)",
+          "evidence_snippet": "HepG2 and SMMC-7721 cells were transfected with Lv-UBE2CP3 or Sh-UBE2CP3 virus to obtain stably over-expressing..."
+        }
+      ],
+      "str_or_contamination_disclosed": false
+    },
+    {
+      "id": "R60-ICLAC-L2-002",
+      "severity": "L2",
+      "modality": "iclac_v14_table1",
+      "pmcid": "PMC4741803",
+      "doi": "10.18632/oncotarget.5667",
+      "year": 2015,
+      "journal": "Oncotarget",
+      "title": "HBx-related long non-coding RNA DBH-AS1 promotes cell proliferation and survival by activating MAPK signaling in hepatocellular carcinoma.",
+      "author_role": "middle",
+      "author_position": "9/10",
+      "affiliation_verified": "Laboratory Medicine Center, Nanfang Hospital, Southern Medical University, Guangzhou, Guangdong, China",
+      "matched_lines": [
+        {
+          "name": "SMMC-7721",
+          "iclac_id": "ICLAC-00554",
+          "claimed": "Human Hepatocellular carcinoma",
+          "actual": "HeLa (Human Cervical adenocarcinoma)",
+          "evidence_snippet": "we constructed HepG2 and SMMC-7721 cell lines with stably overexpressed DBH-AS1"
+        },
+        {
+          "name": "LO2 (L-O2)",
+          "iclac_id": "ICLAC-00575",
+          "claimed": "Human Liver",
+          "actual": "HeLa (Human Cervical adenocarcinoma)",
+          "evidence_snippet": "than in the hepatic immortal cell line LO2 and QSG7701 (Supplementary Figure S1A)"
+        },
+        {
+          "name": "QSG7701 (QSG-7701)",
+          "iclac_id": "ICLAC-00553",
+          "claimed": "Human Hepatocellular carcinoma",
+          "actual": "HeLa (Human Cervical adenocarcinoma)",
+          "evidence_snippet": "than in the hepatic immortal cell line LO2 and QSG7701 (Supplementary Figure S1A)"
+        }
+      ],
+      "str_or_contamination_disclosed": false
+    },
+    {
+      "id": "R60-BLAST-L1-001",
+      "severity": "L1",
+      "modality": "blastn_short_local",
+      "pmcid": "PMC7052121",
+      "doi": "10.3389/fgene.2020.00009",
+      "year": 2020,
+      "journal": "Frontiers in Genetics",
+      "title": "Hsa_Circ_0007843 Acts as a mIR-518c-5p Sponge to Regulate the Migration and Invasion of Colon Cancer SW480 Cells.",
+      "author_role": "middle",
+      "author_position": "9/11",
+      "affiliation_verified": "Department of Laboratory Medicine, Nanfang Hospital, Southern Medical University, Guangzhou, China",
+      "declared_target": "MMP2 (Table 3 siRNA duplex)",
+      "sequences": [
+        {
+          "strand": "sense",
+          "seq_rna": "ACUUUUCUCCUCUUUUUUCCU",
+          "seq_dna": "ACTTTTCTCCTCTTTTTTCCT",
+          "length": 21,
+          "human_mmp2_hits": 0,
+          "mouse_mmp2_hits": 0,
+          "top_human_transcript_hits": "USP13 (19/20, 95.0%), ENSG00000285354 (19/20, 95.0%)"
+        },
+        {
+          "strand": "antisense",
+          "seq_rna": "GAAAAAAGAGGAGAAAAGUGG",
+          "seq_dna": "GAAAAAAGAGGAGAAAAGTGG",
+          "length": 21,
+          "human_mmp2_hits": 0,
+          "mouse_mmp2_hits": 0,
+          "top_human_transcript_hits": "OPA3 (17/18, 94.4%), ARSH (17/17, 100.0%), DMD (17/17, 100.0%)"
+        }
+      ],
+      "internal_control": {
+        "table": "Table 2",
+        "gene": "MMP2 qPCR primers",
+        "forward": "GATGCCGCCTTTAACTGG (18/18, 100% human MMP2)",
+        "reverse": "TCAGCAGCCTAGCCAGTCG (19/19, 100% human MMP2)"
+      },
+      "caveat": "Deep local blastn-short (-word_size 7 -evalue 100 -dust no) tested human and mouse GENCODE/RefSeq transcripts including UTRs, plus sense revcomp and 19-nt core; online NCBI QBLAST was unreachable from R1 during audit."
+    }
+  ],
+  "ruled_out_stage1_candidates": {
+    "iclac_false_positives": [
+      {
+        "pmcid": "PMC12356129",
+        "token": "NCI",
+        "reason": "Substring prefix of NCI-H1975 / NCI-H226"
+      },
+      {
+        "pmcid": "PMC4679757",
+        "token": "NCI",
+        "reason": "Substring prefix of NCI-N87"
+      },
+      {
+        "pmcid": "PMC7003411",
+        "token": "HES",
+        "reason": "Notch1/HES-1 signaling pathway protein, not a cell line"
+      },
+      {
+        "pmcid": "PMC8602930",
+        "token": "HEK",
+        "reason": "Substring prefix of HEK-293T"
+      },
+      {
+        "pmcid": "PMC9634529",
+        "token": "ACN",
+        "reason": "Acetonitrile (ACN) chemical solvent, not a cell line"
+      }
+    ],
+    "blast_false_positives": [
+      {
+        "pmcid": "PMC4289273",
+        "oligos": "HNF-3beta (FOXA2) F/R + siRNA, beta-actin F/R",
+        "reason": "Deep local BLAST confirmed HNF-3b F matches FOXA2 17/18 (94.4%), R matches FOXA2 22/22 (100%), siRNA matches FOXA2 19/19 (100%), beta-actin matches ACTB 21/21 (100%)"
+      },
+      {
+        "pmcid": "PMC7003365",
+        "oligos": "6 ChIP-qPCR PD-L1 promoter primers (-1178 to -32 bp)",
+        "reason": "Genomic DNA promoter amplicons, outside mRNA transcript database"
+      },
+      {
+        "pmcid": "PMC7052121",
+        "oligos": "6 hsa_circ_* divergent primer pairs + universal RT(miRNAs) + 2 siRNA duplexes",
+        "reason": "Carryover row-label artifact (B-actin) on circRNA primers; universal stem-loop miRNA RT primer; sense/antisense siRNA duplexes flagged as revcomp F==R"
+      },
+      {
+        "pmcid": "PMC7307364",
+        "oligos": "PD-1 (PDCD1) F/R + beta-Actin F/R",
+        "reason": "Exact matches to PDCD1 (22/22, 21/21) and ACTB/ACTG1 family; parser truncated gene symbols"
+      },
+      {
+        "pmcid": "PMC8602930",
+        "oligos": "TSPAN8 54-nt shRNA hairpin + 20-nt target",
+        "reason": "Exact 20/20 match to human TSPAN8 mRNA"
+      }
+    ]
+  }
+}

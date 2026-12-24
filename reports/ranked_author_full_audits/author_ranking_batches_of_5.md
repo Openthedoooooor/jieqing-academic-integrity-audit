@@ -3,12 +3,12 @@
 - **Universe:** `1,234` confirmed priority L1 papers (`1,228` `CONFIRMED_PRIORITY_L1` + `6` `INHERITED_ADV_PRIORITY_API_VERIFIED`) + `195` `QUALIFIED_L1_ALT_POSSIBLE` secondary papers (`1,429` total unique DOIs).
 - **Metadata Coverage:** `1,429 / 1,429` (`100.0%`) resolved via OpenAlex batch API (`1,410`) + PubMed XML fallback (`19`); `1,387 / 1,429` (`97.1%`) carry an ORCID on the last/corresponding author; `354 / 354` blank-PI confirmed L1 DOIs fully backfilled (`backfilled_354_metadata.json`).
 - **Disambiguation Rule:** Strict entity-level deduplication by `ORCID` first (catching multi-OpenAlex-ID splits for the same researcher such as Wen Liu, Haiming Wei, and Ying Zhu), then `OpenAlex Author ID`, then `(normalized_name, ROR/institution)`. Homonymous researchers at different institutions (e.g., `Wen Liu` Xiamen Univ vs Shandong Univ; `Yong Xu` Liaocheng Univ vs NMU; `Yong Liu` Wuhan Univ vs Nankai Univ; `Yan Wang` CAMS & PUMC vs AMU) are NEVER merged.
-- **Total Disambiguated Senior Authors (`>= 2` confirmed L1 papers):** `237` (`2` `COMPLETED_CAMS`, `50` `COMPLETED_BATCH_1..10` [Top-50 complete], `185` `UNAUDITED` remaining).
+- **Total Disambiguated Senior Authors (`>= 2` confirmed L1 papers):** `237` (`2` `COMPLETED_CAMS`, `60` `COMPLETED_BATCH_1..12` [Top-60 complete], `175` `UNAUDITED` remaining).
 - **Sorting Key:** Descending `(confirmed_l1_count, qualified_count, last_author_l1_count)`.
 
-## Completed CAMS Cohort & Top-50 National Ranked Full-Career Audits (Batches 1–10 Complete)
+## Completed CAMS Cohort & Top-60 National Ranked Full-Career Audits (Batches 1–12 Complete)
 
-> **Status Update (2026-12-24):** All **50 national ranked investigators** (overall queue ranks `1, 3–51`, excluding Bo Huang `#2` already completed under `COMPLETED_CAMS`) have completed full-career three-modal audits and are published as bilingual dossiers in `具体案例/` and `case_studies/` (**Rolling Release #4 Final: 58 total dossiers = Top-50 + 8 CAMS/PUMC**). See `author_ranking_batches_of_5.csv` for per-author `COMPLETED_BATCH_1..10` status tags.
+> **Status Update (2026-12-24):** All **60 national ranked investigators** (overall queue ranks `1, 3–61`, excluding Bo Huang `#2` already completed under `COMPLETED_CAMS`) have completed full-career three-modal audits and are published as bilingual dossiers in `具体案例/` and `case_studies/` (**Rolling Release #5 Final: 68 total dossiers = Top-60 + 8 CAMS/PUMC**). See `author_ranking_batches_of_5.csv` for per-author `COMPLETED_BATCH_1..12` status tags.
 
 | Status | Overall Rank | Author (EN / CJK) | Institution | ORCID | Conf L1 | Qual L1 | Last-Author L1 | Backfilled | Modalities |
 |---|---:|---|---|---|---:|---:|---:|---:|---|
@@ -20,7 +20,7 @@
 | `COMPLETED_BATCH_1` | 8 | Zusen Fan | CAS | `0000-0002-7866-8217` | **5** | 1 | 5 | 0 | Source Data Excel(4); Primer/shRNA BLAST (R1)(1) |
 | `COMPLETED_BATCH_1` | 15 | Xiaoping Miao | Wuhan University | `0000-0002-6818-9722` | **5** | 0 | 2 | 0 | Source Data Excel(5) |
 
-## Queue Archive — Batches 1 through 9 (`COMPLETED_BATCH_2..10`: Overall Ranks `1, 3–51`) & Remaining Batches 10–12
+## Queue Archive — Batches 1 through 11 (`COMPLETED_BATCH_2..12`: Overall Ranks `1, 3–61`) & Remaining Batch 12+
 
 > **Important Backfill Alert:** Several authors jumped to `>= 4` confirmed L1 papers after backfilling the `354` blank-PI DOIs, notably **`Zhi Zhang` (USTC, `7` confirmed L1, `4` previously blank!)**, **`Jun Yu Zhou` (Nankai Univ, `5` confirmed L1, `4` previously blank!)**, **`Weiguo Zou` (CAS, `4`, `3` blank)**, **`Jihui Hao` (TMUCIH, `4`, `3` blank)**, **`Fanjiang Kong` (CAS, `4`, `3` blank)**, **`Jie Zhang` (Xiamen Univ, `5`, `3` blank)**, and **`Sheng-Cai Lin` (Xiamen Univ, `5`, `2` blank)**.
 
@@ -114,7 +114,7 @@
 | 50 | Xiaofeng Fang | Tsinghua University | `0000-0003-1161-9186` | **3** | 0 | 2 | 1 | Source Data Excel(3) | `10.1038/s41467-025-61528-0`; `10.1038/s41586-026-10591-8`; `10.1038/s41589-022-01196-z` |
 | 51 | Xiaoying Bian | SDU | `0000-0002-1356-3211` | **3** | 0 | 2 | 0 | Source Data Excel(3) | `10.1038/s41467-021-24645-0`; `10.1038/s41467-023-42387-z`; `10.1038/s41467-024-54191-4` |
 
-### Batch 10 (Unaudited Ranks 46–50)
+### Batch 10 (`COMPLETED_BATCH_11` — Overall Ranks 52–56)
 
 | Rank | Author (EN / CJK) | Institution | ORCID | Conf L1 | Qual L1 | Last L1 | Blank-PI Backfilled | Modalities | Sample DOIs |
 |---:|---|---|---|---:|---:|---:|---:|---|---|
@@ -124,7 +124,7 @@
 | 55 | Zhiqiang Liu | Shandong Tumor Hospital | `0000-0002-0677-8097` | **3** | 0 | 2 | 0 | Source Data Excel(3) | `10.1038/s41467-021-21386-y`; `10.1038/s41467-023-37013-x`; `10.1038/s41467-025-56506-5` |
 | 56 | Baohua Liu | Shenzhen University | `0000-0002-1599-8059` | **3** | 0 | 1 | 1 | Source Data Excel(2); Primer/shRNA BLAST (R1)(1) | `10.1038/s41467-026-76351-4`; `10.1038/s42255-024-01184-8`; `10.1093/cvr/cvae011` |
 
-### Batch 11 (Unaudited Ranks 51–55)
+### Batch 11 (`COMPLETED_BATCH_12` — Overall Ranks 57–61)
 
 | Rank | Author (EN / CJK) | Institution | ORCID | Conf L1 | Qual L1 | Last L1 | Blank-PI Backfilled | Modalities | Sample DOIs |
 |---:|---|---|---|---:|---:|---:|---:|---|---|

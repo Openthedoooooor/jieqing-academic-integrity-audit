@@ -1,0 +1,289 @@
+{
+  "author": "Xuliang Deng",
+  "orcid": "0000-0003-1838-6274",
+  "openalex_id": "A5083899273",
+  "overall_modality2_verdict": "1 confirmed L1 wrong-gene primer paper (PMC8132063, corresponding last author) + 1 non-fabricated Table 1 row-shift (PMC7255019, middle author) + 1 unverified GAPDH primer discrepancy (PMC8655180, corresponding last author); 0 ICLAC v14 Table-1 (L2) hits; 0 closed-form math/statcheck errors; all 3 known seeds CLEAN.",
+  "findings": [
+    {
+      "severity": "L1",
+      "category": "wrong_gene_primer_with_tail_and_strand_inversion",
+      "pmcid": "PMC8132063",
+      "doi": "10.1002/advs.202004000",
+      "year": 2021,
+      "journal": "Advanced Science",
+      "title": "The Dynamic Counterbalance of RAC1-YAP/OB-Cadherin Coordinates Tissue Spreading with Stem Cell Fate Patterning",
+      "author_role": "corresponding_last (9/9, co-corresponding with Yan Wei 8/9)",
+      "table_location": "Table 1 (column header mislabeled 'Reward sequence')",
+      "gene_declared": "BMP2",
+      "primer_flagged": "CAGACGGGAGTTTCTCCTCGGACGT (25 nt, listed as Reverse)",
+      "partner_primer": "AACAATGGCATGATTAGTGG (20 nt, listed as Forward; exact 20/20 minus-strand match to NM_001200 BMP2, E=0.0384)",
+      "qblast_hit": "21/25 (exact 21/21 contiguous prefix q=1-21, plus strand, E=0.0110) to COL1A1 (NM_000088 human / NM_007742 mouse), with extra 4-nt 3' tail ACGT; 0 significant hits to BMP2 in human/mouse/rat RefSeq RNA",
+      "verdict": "Confirmed L1 wrong-gene primer sequence"
+    },
+    {
+      "severity": "L3_editorial_row_shift",
+      "category": "table_row_label_shift_non_fabricated",
+      "pmcid": "PMC7255019",
+      "doi": "10.7150/thno.44113",
+      "year": 2020,
+      "journal": "Theranostics",
+      "title": "Depletion of the diabetic gut microbiota resistance enhances stem cells therapy in type 1 diabetes mellitus",
+      "author_role": "middle (5/11, non-corresponding; co-corresponding: E Xiao 10/11, Yi Zhang 11/11)",
+      "table_location": "Table 1",
+      "detail": "Label 'm-TRPM4' is shifted 1 row up onto m-C1GalT1 Reverse (CAACATAGTGAAAAGAAACTGCGATA, 25/26 minus-strand mouse C1galt1 NM_052993, E=0.00090). The actual m-TRPM4 F (ACCGAGTGGAACAGTGATGAG, 21/21 plus Trpm4) and R (CCAAGAGCGGGTAACGAGAC, 20/20 minus NM_175130 mouse Trpm4) appear directly below with blank gene cells. m-Mucin2 also lists 'Reverse' twice.",
+      "verdict": "Non-fabricated formatting/row-label shift error (excluded from L1 count)"
+    },
+    {
+      "severity": "unverified_sequence_discrepancy",
+      "category": "housekeeping_gapdh_primer_unverified_possible_typo",
+      "pmcid": "PMC8655180",
+      "doi": "10.1002/advs.202101562",
+      "year": 2021,
+      "journal": "Advanced Science",
+      "title": "Cell Membrane Vesicles with Enriched CXCR4 Display Enhances Their Targeted Delivery as Drug Carriers to Inflammatory Sites",
+      "author_role": "corresponding_last (13/13, co-corresponding with Bin Xia 12/13)",
+      "table_location": "Table 1",
+      "gene_declared": "GAPDH",
+      "primers": [
+        "CCTCGTCCCGTAGACAATG (19 nt, F)",
+        "TGAGGTCGAAGGGGTCGT (18 nt, R)"
+      ],
+      "qblast_hit": "F hits mouse Gapdh NM_001289726 at 17/19 (q=1-17 plus, E=1.63, likely 2-nt 3' typo/truncation); R has 0 significant hits to human/mouse/rat GAPDH (best HMR hit 16/18 to rat Speg, E=5.69). Excluded from L1 wrong-species count because internal transcription typo/truncation cannot be ruled out.",
+      "verdict": "Confirmed sequence discrepancy (conservative: non-L1, warrants corrigendum)"
+    }
+  ],
+  "ruled_out_candidates": [
+    {
+      "pmcid": "PMC10333320",
+      "doi": "10.1038/s41467-023-39744-3",
+      "item": "Gapdh R & Sp7 R",
+      "reason": "Confirmed exact 21/21 (NM_017008) and 22/22 rat RefSeq RNA matches via QBLAST"
+    },
+    {
+      "pmcid": "PMC4466496",
+      "doi": "10.1155/2015/507154",
+      "item": "BMP-2 F (20/21) & OCN R (21/21)",
+      "reason": "OCN R is 21/21 exact rat Bglap NM_013414; BMP-2 F is 20/21 mouse/rat Bmp2 (single internal mismatch, benign SNP/typo)"
+    },
+    {
+      "pmcid": "PMC12442636",
+      "item": "Rat-Gapdh / Rat-Bmp-2 / Rat-Runx-2",
+      "reason": "Confirmed exact rat RefSeq RNA matches (19/19, 17/17, 18/18)"
+    },
+    {
+      "pmcid": "PMC8132063",
+      "doi": "10.1002/advs.202004000",
+      "item": "YAP F (GTCTTCCTTTGAGATCCCTGA)",
+      "reason": "Confirmed exact 21/21 rat Yap1 match via QBLAST"
+    },
+    {
+      "pmcid": "PMC11003965",
+      "item": "EFNB2 shRNA hairpin",
+      "reason": "21-nt stem CGACAACAAGTCCCTTTGTAA is exact 21/21 EFNB2 match"
+    },
+    {
+      "pmcid": "PMC11107107",
+      "item": "HTRA3 shRNA hairpin",
+      "reason": "21-nt stem CATCAAGATCCATCCCAAGAA is exact 21/21 HTRA3 match"
+    },
+    {
+      "pmcid": "PMC13351030",
+      "item": "44 DOCX ESM primers (41368_2026_451_MOESM1_ESM.docx)",
+      "reason": "44/44 exact human/mouse transcript matches (4 flagged only for IL-6/IL-1B hyphenation)"
+    },
+    {
+      "pmcid": "multiple (14 raw hits)",
+      "item": "ICLAC v14 Table-1",
+      "reason": "11x YAP Hippo-pathway protein, 1x CMP (common myeloid progenitors), 1x HEK (authentic HEK 293T), 1x HCE (cited in References title)"
+    }
+  ],
+  "seed_verification": {
+    "10.1038/s41392-026-02912-0": {
+      "pmcid": "PMC13429629",
+      "xml_audited": true,
+      "oligo_verdict": "CLEAN",
+      "iclac_v14_l2": 0,
+      "math_issues": 0
+    },
+    "10.1038/s41467-023-39744-3": {
+      "pmcid": "PMC10333320",
+      "xml_audited": true,
+      "oligo_verdict": "CLEAN (rat Gapdh R 21/21 NM_017008 & Sp7 R 22/22 confirmed via QBLAST)",
+      "iclac_v14_l2": 0,
+      "math_issues": 0
+    },
+    "10.1038/s41467-024-54576-5": {
+      "pmcid": "PMC11585591",
+      "xml_audited": true,
+      "oligo_verdict": "CLEAN",
+      "iclac_v14_l2": 0,
+      "math_issues": 0
+    }
+  },
+  "iclac_candidates_all": [
+    {
+      "pmcid": "PMC10393040",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "23 19033363PMC2615629 JiangS.LiH.ZengQ.XiaoZ.ZhangX.XuM. (2021). The dynamic counterbalance of RAC1-YAP/OB-cadherin coordinates tissue spreading with stem cell fate patterning. Adv. Sci. (Weinh) 8, 20040"
+    },
+    {
+      "pmcid": "PMC10777628",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "nding of tip cell formation, involving cooperative interaction of cell rearrangement with Notch and YAP/TAZ signaling. Various mechanical and chemical signaling cues are integrated to ensure the right nu"
+    },
+    {
+      "pmcid": "PMC11107107",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "on enhanced stress fiber formation, as well as the expression and cytoplasm-to-nuclear transport of YAP. Mechanotransduction blockade by neutralizing Itgβ1 antibody treatment reduced the formation of str"
+    },
+    {
+      "pmcid": "PMC11294424",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "4 Mei F , Guo Y , Wang Y , et al. Matrix stiffness regulates macrophage polarisation via the Piezo1‐YAP signalling axis. Cell Prolif. 2024;57(8):e13640. doi:10.1111/cpr.13640 PMC1129442438556840 Feng Mei"
+    },
+    {
+      "pmcid": "PMC11532911",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "nvironment not only through biochemical cues but also through some physical and mechanical signals. YAP/TAZ are identified as sensors of mechanical cues instructed by ECM stiffness and cell geometry to i"
+    },
+    {
+      "pmcid": "PMC11834751",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "no.8475937351163PMC1028305492. KegelmanCD MasonDE DawahareJH HoranDJ VigilGD HowardSS Skeletal cell YAP and TAZ combinatorially promote bone developmentFaseb J20183227062110.1096/fj.201700872r29401582PMC"
+    },
+    {
+      "pmcid": "PMC12159751",
+      "matched_name": "CMP",
+      "canonical_name": "CMP",
+      "registration_id": "ICLAC-00003",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Rectal adenocarcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "context": "rs (CLP), progenitor B cells (pro_B), progenitor NK/T cells (pro_NK/T), common myeloid progenitors (CMP), granulocyte-monocyte progenitors (GMP), neutrophil progenitors (NeuP), monocyte progenitors (cMoP"
+    },
+    {
+      "pmcid": "PMC12159751",
+      "matched_name": "HEK",
+      "canonical_name": "HEK",
+      "registration_id": "ICLAC-00063",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Kidney, embryonic renal cells",
+      "contaminating_cell_line": "HeLa",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "context": " technology. The resulting reporter plasmid was co-transfected with pSPAX2 and pMD2.G plasmids into HEK 293T cells at a ratio of 5:3:2. Lentivirus present in the supernatant was collected 3 d post-transf"
+    },
+    {
+      "pmcid": "PMC12805306",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "017.01.0392813195946Elosegui-ArtolaA.AndreuI.BeedleA.E.M.LezamizA.UrozM.KosmalskaA.J.Force triggers YAP nuclear entry by regulating transport across nuclear poresCell171620171397141010.1016/j.cell.2017.1"
+    },
+    {
+      "pmcid": "PMC13325922",
+      "matched_name": "HCE",
+      "canonical_name": "HCE",
+      "registration_id": "ICLAC-00055",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Cervical carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "context": "0.1016/j.jid.2022.12.009.36642403 PMC1024028433 A. K. Rubelowski , L. Latta , P. Katiyar , et al., “HCE‐T Cell Line Lacks Cornea‐specific Differentiation Markers Compared to Primary Limbal Epithelial Cel"
+    },
+    {
+      "pmcid": "PMC7406690",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "7406690.1740669074066903285084710.3389/fcell.2020.007351Cell and Developmental BiologyReviewRole of YAP/TAZ in Cell Lineage Fate Determination and Related Signaling PathwaysHengBoon C.12†ZhangXuehui34†Au"
+    },
+    {
+      "pmcid": "PMC8132063",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "402644810.1002/advs.202004000ADVS24891CommunicationCommunicationsThe Dynamic Counterbalance of RAC1‐YAP/OB‐Cadherin Coordinates Tissue Spreading with Stem Cell Fate PatterningJiangShengjie 1 LiHui 2 3 Ze"
+    },
+    {
+      "pmcid": "PMC8379356",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "33S2452-199X(21)00253-X1ArticleMatrix stiffness modulates tip cell formation through the p-PXN-Rac1-YAP signaling axisGuoYaruaMeiFengbcHuangYingaMaSiqinaWeiYanaZhangXuehuidefXuMingmingaHeYingaHengBoon Ch"
+    },
+    {
+      "pmcid": "PMC9131252",
+      "matched_name": "YAP",
+      "canonical_name": "YAP",
+      "registration_id": "ICLAC-00287",
+      "claimed_species": "Human",
+      "claimed_cell_type": "Monocytes",
+      "contaminating_cell_line": "U-937",
+      "actual_cell_type": "Lymphoma, histiocytic",
+      "context": "oY.MeiF.HuangY.MaS.WeiY.ZhangX.Matrix stiffness modulates tip cell formation through the p-PXN-Rac1-YAP signaling axisBioact. Mater.7202236437610.1016/j.bioactmat.2021.05.033e-pub ahead of print 2021/09/"
+    }
+  ],
+  "math_audit": {
+    "xml_scanned": 82,
+    "scipy_enabled": true,
+    "stats_checked": 0,
+    "stat_issues": [],
+    "ratios_checked": 6,
+    "ratio_issues": [],
+    "pcts_checked": 0,
+    "pct_issues": []
+  }
+}

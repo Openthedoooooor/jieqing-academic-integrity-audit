@@ -1,0 +1,141 @@
+{
+  "author": "Changtao Jiang",
+  "orcid": "0000-0002-5206-2372",
+  "openalex_id": "A5004463159",
+  "confirmed_l1_findings": [
+    {
+      "severity": "L1",
+      "category": "wrong_target_primer_pair_and_overlapping_oligo_row_shift",
+      "pmcid": "PMC11070703",
+      "pmid": "38642891",
+      "doi": "10.1016/j.molmet.2024.101944",
+      "year": 2024,
+      "journal": "Molecular Metabolism",
+      "title": "Microbial metabolite deoxycholic acid-mediated ferroptosis exacerbates high-fat diet-induced colonic inflammation",
+      "author_role": "co_corresponding (11/12, co-corresponding with #9 Tianyu Liu, #10 Weilong Zhong, #12 Hailong Cao)",
+      "source_location": "Table 1 (tbl1), Human primers",
+      "declared_gene": "ACSL4 (human)",
+      "actual_target_gene": "GPX4 (human)",
+      "sequences": [
+        {
+          "label": "Human ACSL4 Forward",
+          "seq": "CGATACGCTGAGTGTGGTTTGC",
+          "len_nt": 22,
+          "top_hit": "human GPX4 (ENST00000354171.13:315-336+, ENST00000587932.2:199-220+)",
+          "identity": "22/22 (100.0%, 0 mm)"
+        },
+        {
+          "label": "Human ACSL4 Reverse",
+          "seq": "CATTTCCCAGGATGCCCTTG",
+          "len_nt": 20,
+          "top_hit": "human GPX4 (ENST00000354171.13:528-509-, ENST00000585480.1:211-192-)",
+          "identity": "20/20 (100.0%, 0 mm)"
+        }
+      ],
+      "amplicon_verification": "Both primers map at 100% identity to 7 shared human GPX4 transcripts producing a canonical 214 bp amplicon (e.g., ENST00000354171.13: 315-528 bp); 0 significant hits to human ACSL4.",
+      "adjacent_table_defect": "Immediately above in the same table, the Human GPX4 row lists overlapping, nearly reverse-complementary oligos (F: AGCTGCAAGGGCATCCTGGGAAA [19/23 to GPX4 plus], R: GATCTTTCCCAGGATGCCCTTGC [21/23 to GPX4 minus]), consistent with a table-shift/copy-paste error involving a GPX4 oligo/siRNA duplex that displaced the true GPX4 primer pair into the ACSL4 row.",
+      "biological_impact": "In ferroptosis assays, GPX4 is an anti-ferroptotic marker whereas ACSL4 is a pro-ferroptotic marker (opposite directional interpretation).",
+      "existing_erratum": "None found via EuropePMC DOI search."
+    },
+    {
+      "severity": "L1",
+      "category": "chimeric_wrong_target_primer_pair",
+      "pmcid": "PMC5708799",
+      "pmid": "29190746",
+      "doi": "10.1371/journal.pone.0186543",
+      "year": 2017,
+      "journal": "PLoS ONE",
+      "title": "Hepatic Aryl hydrocarbon Receptor Nuclear Translocator (ARNT) regulates metabolism in mice",
+      "author_role": "middle (4/10; corresponding author #10 Jenny E. Gunton)",
+      "source_location": "Table 1 (pone.0186543.t001)",
+      "declared_gene": "Chrebp (Mlxipl, mouse)",
+      "actual_target_gene": "Chimeric: F=Mlxipl (Chrebp, mouse), R=Cebpa (mouse) / CEBPA (human)",
+      "sequences": [
+        {
+          "label": "Chrebp Forward",
+          "seq": "GCATCCTCATCCGACCTTTA",
+          "len_nt": 20,
+          "top_hit": "mouse Mlxipl (ENSMUST00000123370:406-425+)",
+          "identity": "20/20 (100.0%, 0 mm)"
+        },
+        {
+          "label": "Chrebp Reverse",
+          "seq": "CAAGAACAGCAACGAGTACCG",
+          "len_nt": 21,
+          "top_hit": "mouse Cebpa (ENSMUST00000042985:956-976+) and human CEBPA (ENST00000498907.3:957-977+)",
+          "identity": "21/21 (100.0%, 0 mm)"
+        }
+      ],
+      "amplicon_verification": "The reverse primer matches Cebpa/CEBPA at 21/21 (100.0%, 0 mm) with 0 hits to Mlxipl/Chrebp, creating a chimeric cross-gene primer pair incapable of amplifying Mlxipl transcripts.",
+      "existing_erratum": "None found via EuropePMC DOI search."
+    }
+  ],
+  "confirmed_l2_iclac_findings": [],
+  "confirmed_statcheck_findings": [],
+  "confirmed_ratio_ci_findings": [],
+  "ruled_out_stage1_false_positives": {
+    "iclac_medium_fp": [
+      {
+        "pmcid": "PMC4164778",
+        "token": "McCoy",
+        "reason": "Culture medium ('McCoy’s 5A medium (GIBCO)'), not McCoy cell line."
+      }
+    ],
+    "oligo_alias_and_label_fps": [
+      {
+        "pmcid": "PMC11070703",
+        "gene_hint": "Occludin",
+        "hit": "OCLN",
+        "reason": "Official HGNC/MGI symbol for Occludin."
+      },
+      {
+        "pmcid": "PMC5708799",
+        "gene_hint": "F16bp",
+        "hit": "FBP1",
+        "reason": "Legacy abbreviation (2 primers)."
+      },
+      {
+        "pmcid": "PMC5708799",
+        "gene_hint": "Hmgs",
+        "hit": "HMGCS1",
+        "reason": "Legacy abbreviation (2 primers)."
+      },
+      {
+        "pmcid": "PMC5708799",
+        "gene_hint": "Hmgr",
+        "hit": "HMGCR",
+        "reason": "Legacy abbreviation (2 primers)."
+      },
+      {
+        "pmcid": "PMC5708799",
+        "gene_hint": "Srebp1-c",
+        "hit": "SREBF1",
+        "reason": "Legacy abbreviation (2 primers)."
+      },
+      {
+        "pmcid": "PMC5708799",
+        "gene_hint": "Cpt-1",
+        "hit": "CPT1A",
+        "reason": "Legacy abbreviation (2 primers)."
+      },
+      {
+        "pmcid": "PMC8850333",
+        "gene_hint": "Human/Mouse",
+        "hit": "ACTB",
+        "reason": "Parser captured Species column instead of Gene column (2 primers)."
+      },
+      {
+        "pmcid": "PMC8850333",
+        "gene_hint": "ELOVL2/SCD1 peak*",
+        "hit": "intergenic/promoter",
+        "reason": "ChIP-qPCR promoter/enhancer genomic primers, not cDNA primers (6 primers)."
+      }
+    ],
+    "non_mammalian_and_cloning_excluded_in_no_hit": {
+      "plasmid_cloning_with_re_sites": "PMC7298042 (11 primers)",
+      "non_mammalian_celegans_drosophila_and_gdna": "PMC12222012 (7 primers), PMC12216831 (1 primer)",
+      "negative_control_sirna": "PMC5427523 (2 oligos: si-NC duplex)",
+      "chip_qpcr_enhancer": "PMC8850333 (1 primer: SCD1 peak3138-R2)"
+    }
+  }
+}

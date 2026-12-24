@@ -1,0 +1,121 @@
+{
+  "rank": 57,
+  "author": "Chaojun Li (李朝军)",
+  "orcid": "0000-0001-9474-7321",
+  "openalex_id": "A5101543927",
+  "modality": "Modality 2: Primer/siRNA/sgRNA BLAST + ESM + PMC JATS XML ICLAC v14 & Clinical/ML Math",
+  "elapsed_seconds": 684.6,
+  "denominators": {
+    "disambiguated_total_corpus": 145,
+    "oa_pmc_candidates": 71,
+    "xml_fetched_and_scanned": 52,
+    "xml_missing": 19,
+    "papers_with_wanted_esm_links": 23,
+    "esm_files_downloaded_and_scanned": 40,
+    "esm_by_ext": {
+      ".docx": 9,
+      ".xlsx": 29,
+      ".xls": 1,
+      ".doc": 1
+    },
+    "papers_with_extracted_sequences": 7,
+    "total_sequences_extracted": 475,
+    "total_sequences_blasted": 475,
+    "total_statcheck_tests_extracted": 5,
+    "total_clinical_ml_metrics_checked": 0
+  },
+  "blast_status_breakdown": {
+    "VALID": 259,
+    "WRONG_GENE": 53,
+    "UNVERIFIED_GENOMIC": 152,
+    "NO_MATCH_NONSENSE": 3,
+    "SPECIES_MISMATCH": 6,
+    "SKIPPED_EXOGENOUS": 2
+  },
+  "raw_counts": {
+    "blast_actionable_flags": 62,
+    "iclac_v14_L2_hits_undisclosed": 12,
+    "iclac_v14_disclosed_mentions": 0,
+    "statcheck_inconsistencies": 0,
+    "statcheck_gross_decision_errors": 0,
+    "clinical_ml_math_flags": 0
+  },
+  "unique_papers_with_iclac_L2": [
+    "PMC10081785",
+    "PMC10104465",
+    "PMC10534227",
+    "PMC11947120",
+    "PMC3727317",
+    "PMC6150963",
+    "PMC6554403",
+    "PMC7373874",
+    "PMC9254463"
+  ],
+  "unique_papers_with_blast_flags": [
+    "PMC10849791",
+    "PMC13128262",
+    "PMC13847309",
+    "PMC8733232",
+    "PMC9421584"
+  ],
+  "triage_verdict": {
+    "blast_raw_flags": 62,
+    "blast_false_positives_ruled_out": 59,
+    "blast_fp_breakdown": {
+      "PMC10849791_merged_docx_table_cell_parser_artifact": 18,
+      "PMC13847309_crispr_spacer_offtarget_adapter_naming": 31,
+      "PMC8733232_valid_mtdna_and_human_mouse_default_species": 6,
+      "PMC9421584_valid_mouse_primers_mislabeled_human_by_parser": 4
+    },
+    "blast_verified_discrepancies": 3,
+    "blast_verified_papers": [
+      {
+        "pmcid": "PMC13128262",
+        "year": 2026,
+        "journal": "Life Metabolism (Oxford University Press)",
+        "file": "loag004_supplementary_data.docx (Table S1)",
+        "tier": "L2 (likely table-compilation/species/copy-paste error; fair attribution)",
+        "findings": [
+          {
+            "primer": "mCYP19a1-F",
+            "seq": "TGTCCAGTGCTCTCACCTATCA",
+            "len": 22,
+            "claimed": "mouse Cyp19a1",
+            "evidence": "No match in mouse/rat/human Ensembl genomic or RefSeq transcriptome (best genomic 16/22 mouse ENSMUSG00000032274; best mouse transcript 90% Gm25860). Mate mCYP19a1-R (TCCAGACTCGCATGAATTCTCC) is 22/22 EXACT to human CYP19A1 (ENSG00000137869.16) vs 20/22 (2 mismatches) to mouse Cyp19a1."
+          },
+          {
+            "primer": "mCYP11a1-R",
+            "seq": "TCATACGAATGTCCATCAGCACC",
+            "len": 23,
+            "claimed": "mouse Cyp11a1",
+            "evidence": "No match in mouse/rat/human Ensembl genomic or RefSeq transcriptome (best genomic 17/23 mouse ENSMUSG00000032323; best mouse transcript 94.1% Krt33a)."
+          },
+          {
+            "primer": "mHSD3B1-F",
+            "seq": "CTGAGGTGGAGGCACTTGTG",
+            "len": 20,
+            "claimed": "mouse Hsd3b1",
+            "evidence": "No match to mouse Hsd3b1 (best genomic 14/20 ENSMUSG00000027871); matches mouse Gtf3c2 (100% in mouse_transcripts) and human ZNF534 (95.2%)."
+          }
+        ]
+      }
+    ],
+    "iclac_v14_raw_flags": 12,
+    "iclac_v14_false_positives_ruled_out": 12,
+    "iclac_v14_verified_L2_hits": 0,
+    "iclac_v14_fp_breakdown": {
+      "BTB_blood_testis_barrier": 3,
+      "U937_authentic_stock_known_ATCC_or_HPA_mention": 2,
+      "ND1_mitochondrial_gene_or_mtDNA": 2,
+      "SH3_protein_domain": 1,
+      "DAPT_gamma_secretase_inhibitor": 1,
+      "CCL3_chemokine": 1,
+      "McCoy_5A_culture_medium": 1,
+      "L02_literature_citation_only_not_experimental": 1
+    },
+    "statcheck_tests_checked": 5,
+    "statcheck_inconsistencies": 0,
+    "clinical_ml_math_metrics_checked": 0,
+    "clinical_ml_math_flags": 0
+  }
+}

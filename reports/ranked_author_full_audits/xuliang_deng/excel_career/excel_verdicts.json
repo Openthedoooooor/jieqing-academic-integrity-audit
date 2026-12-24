@@ -1,0 +1,177 @@
+{
+  "author": "Xuliang Deng (邓旭亮)",
+  "rank": 52,
+  "papers_scanned_n": 8,
+  "valid_workbooks_scanned_n": 36,
+  "verdicts": [
+    {
+      "doi": "10.1038/s41467-023-39744-3",
+      "pmcid": "PMC10333320",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "shared_with_lili_chen_r22": true,
+      "is_seed": true,
+      "workbook": "41467_2023_39744_MOESM4_ESM.xlsx",
+      "ooxml_total_formulas": 0,
+      "ooxml_comment_files": 0,
+      "core_creator": "webuser",
+      "core_last_modified_by": "菡子",
+      "core_modified": "2023-03-11T01:53:47Z",
+      "verdict": "CONFIRMED_L1_REVERIFIED",
+      "anomaly_type": "constant_ratio_scaling_machine_epsilon",
+      "evidence": [
+        {
+          "sheet": "Fig. S10d",
+          "assay": "ALRS-21d-Absorbance at 562 nm (8 groups)",
+          "comparison": "CCM-M (R9:C2-C10) vs PVDF-M (R10:C2-C10)",
+          "n": 9,
+          "k": 0.9423,
+          "max_rel_err": 1.18e-16,
+          "sheet_formulas": 0,
+          "sample_source": [
+            0.1943,
+            0.1946,
+            0.1949,
+            0.1957,
+            0.203,
+            0.2021,
+            0.1853,
+            0.1863,
+            0.1854
+          ],
+          "sample_derived": [
+            0.18308889,
+            0.18337158,
+            0.18365427,
+            0.18440811,
+            0.1912869,
+            0.19043883,
+            0.17460819,
+            0.17555049,
+            0.17470242
+          ]
+        },
+        {
+          "sheet": "Fig. S10d",
+          "assay": "ALRS-21d-Absorbance at 562 nm (8 groups)",
+          "comparison": "PVDF-M (R10:C2-C10) vs PVDF (R14:C2-C10)",
+          "n": 9,
+          "k": 0.9744,
+          "max_rel_err": 2.28e-16,
+          "sheet_formulas": 0
+        },
+        {
+          "sheet": "Fig. S10d",
+          "assay": "ALRS-21d-Absorbance at 562 nm (8 groups)",
+          "comparison": "CCM-M (R9:C2-C10) vs PVDF (R14:C2-C10)",
+          "n": 9,
+          "k": 0.91817712,
+          "max_rel_err": 1.21e-16,
+          "sheet_formulas": 0,
+          "note": "0.9423 * 0.9744 = 0.91817712 exact to IEEE-754 float64 precision (12 decimal digits stored as hardcoded constants)"
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-024-54576-5",
+      "pmcid": "PMC11585591",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "shared_with_lili_chen_r22": false,
+      "is_seed": true,
+      "workbook": "41467_2024_54576_MOESM4_ESM.xlsx",
+      "ooxml_total_formulas": 0,
+      "ooxml_comment_files": 0,
+      "core_creator": "大龙猫爱绿毛龟",
+      "core_last_modified_by": "Junfeng Lu",
+      "core_modified": "2024-10-31T07:27:00Z",
+      "verdict": "CONFIRMED_L1_REVERIFIED",
+      "anomaly_type": "multi_sheet_constant_ratio_scaling_plus_decimal_shifts_and_trailing_digit_cloning",
+      "evidence": [
+        {
+          "sheet": "Fig.2a vs Supplementary Fig. 12a-b",
+          "metric": "contact depth (nm)",
+          "comparison": "Fig.2a C2:R4-R15 vs Supp. Fig. 12a-b tip-200nm (C7:R4-R15)",
+          "n": 12,
+          "k": 0.85207349,
+          "max_rel_err": 3.44e-08,
+          "sheet_formulas": 0
+        },
+        {
+          "sheet": "Fig.2a vs Supplementary Fig. 12a-b",
+          "metric": "contact depth (nm)",
+          "comparison": "Fig.2a C2:R4-R15 vs Supp. Fig. 12a-b tip-500nm (C10:R4-R15)",
+          "n": 12,
+          "k": 0.77054805,
+          "max_rel_err": 4.4e-08,
+          "sheet_formulas": 0
+        },
+        {
+          "sheet": "Fig.2a vs Supplementary Fig. 12a-b",
+          "metric": "contact depth (nm)",
+          "comparison": "Fig.2a C2:R4-R15 vs Supp. Fig. 12a-b tip-1um (C13:R4-R15)",
+          "n": 12,
+          "k": 0.69739481,
+          "max_rel_err": 3.68e-08,
+          "sheet_formulas": 0
+        },
+        {
+          "sheet": "Supplementary Fig. 12a-b",
+          "metric": "hardness (GPa)",
+          "comparison": "tip-100nm vs tip-200nm vs tip-500nm vs tip-1um (R4-R15)",
+          "n": 12,
+          "note": "Exact decimal shifts and shared trailing digits across 4 independent tip diameters, e.g., R4: 3.81044 vs 3.49044 (-0.32000), R5: 3.9364 vs 3.3364 (-0.6000), R13: 3.92934 vs 3.47934 (-0.45000), R14: 3.97146 vs 3.39146 (-0.58000), R15: 3.82178 vs 3.56178 (-0.26000), R11: 3.63979/3.70179/3.63079/3.42979 (all ...79)."
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-56858-y",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "workbooks_scanned": 2,
+      "ooxml_total_formulas": 0,
+      "verdict": "CLEAN_CONTROL_FP_RULED_OUT",
+      "note": "1 raw hit: evenly spaced Time (min) x-axis [1.31, 7.77, 14.23, 20.79, 27.25, 33.71] shared between Fig. 6 and Extended Data Fig. 8 — benign instrument axis."
+    },
+    {
+      "doi": "10.1038/s41586-024-08067-8",
+      "year": 2024,
+      "journal": "Nature",
+      "workbooks_scanned": 1,
+      "ooxml_total_formulas": 0,
+      "verdict": "CLEAN_CONTROL"
+    },
+    {
+      "doi": "10.1038/s41467-025-68038-z",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "workbooks_scanned": 1,
+      "ooxml_total_formulas": 0,
+      "verdict": "CLEAN_CONTROL"
+    },
+    {
+      "doi": "10.1038/s41413-024-00325-9",
+      "year": 2024,
+      "journal": "Bone Research",
+      "workbooks_scanned": 2,
+      "ooxml_total_formulas": 0,
+      "verdict": "CLEAN_CONTROL"
+    },
+    {
+      "doi": "10.1038/s41467-022-32132-3",
+      "year": 2022,
+      "journal": "Nature Communications",
+      "workbooks_scanned": 23,
+      "ooxml_total_formulas": 0,
+      "verdict": "CLEAN_CONTROL"
+    },
+    {
+      "doi": "10.1038/s41467-022-34885-3",
+      "year": 2022,
+      "journal": "Nature Communications",
+      "workbooks_scanned": 5,
+      "ooxml_total_formulas": 0,
+      "verdict": "CLEAN_CONTROL"
+    }
+  ]
+}

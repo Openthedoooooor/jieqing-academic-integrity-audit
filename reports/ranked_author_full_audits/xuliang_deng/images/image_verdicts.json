@@ -1,0 +1,63 @@
+{
+  "author": "Xuliang Deng (邓旭亮)",
+  "rank": 52,
+  "orcid": "0000-0003-1838-6274",
+  "openalex_id": "A5083899273",
+  "date_utc": "2026-12-24",
+  "total_plates_inspected": 47,
+  "visual_inspection_tool": "read_file (MediaResolution=high)",
+  "overall_verdict": "CLEAN",
+  "confirmed_hits": 0,
+  "suspected_unresolved": 0,
+  "category_verdicts": [
+    {
+      "category": "EXACT_SHA256",
+      "plates": ["exact_01.jpg"],
+      "count": 1,
+      "verdict": "BENIGN_PUBLISHER_DUPLICATE",
+      "explanation": "PMC12381715 (ACS) au5c00569_0006.jpg vs au5c00569_0007.jpg — identical 536x372 graphical abstract / Table of Contents (TOC) schematic (GOX-PDEGMA / Protein-polymer conjugates)."
+    },
+    {
+      "category": "INTRA_DIFF_FIG",
+      "plates": ["intra_diff_01.jpg", "intra_diff_02.jpg", "intra_diff_03.jpg", "intra_diff_04.jpg", "intra_diff_05.jpg", "intra_diff_06.jpg", "intra_diff_07.jpg", "intra_diff_08.jpg", "intra_diff_09.jpg", "intra_diff_13.jpg"],
+      "count": 10,
+      "verdict": "BENIGN_GRAPHICAL_ABSTRACT_OR_SCHEMATIC",
+      "explanation": "Graphical abstracts (ga1/fx1) matching main scheme diagrams (gr1/sc1), resized flowchart thumbnails (PMC9839869 g003/g007, PMC13336118 g002/g005), summary schematics (PMC13325498, PMC11294424), and a before/after bone-defect tooth illustration (PMC12805306 ga1 vs gr7)."
+    },
+    {
+      "category": "INTRA_DIFF_FIG_FALSE_POSITIVE",
+      "plates": ["intra_diff_10.jpg", "intra_diff_11.jpg", "intra_diff_12.jpg", "intra_diff_14.jpg"],
+      "count": 4,
+      "verdict": "FALSE_POSITIVE_LAYOUT_OR_VIGNETTE",
+      "explanation": "PMC9816927 circular microscope eyepiece vignette borders (different cells/organoids and scale bars: 20 um, 40 um, 100 um) and PMC11294424 2x3 dark fluorescence grid alignment (Soft/Medium/Stiff vs shControl/ShPiezo1#1/#2)."
+    },
+    {
+      "category": "INTRA_SAME_FIG",
+      "plates": ["intra_same_04.jpg", "intra_same_06.jpg", "intra_same_08.jpg", "intra_same_09.jpg", "intra_same_10.jpg"],
+      "count": 5,
+      "verdict": "LEGITIMATE_SINGLE_CHANNEL_VS_MERGE",
+      "explanation": "Single-channel fluorescence images paired with their corresponding merged multi-channel+DAPI overlays of the same field (PMC12805306 gr5, PMC7318752 Fig1 C vs G, PMC9816927 g002)."
+    },
+    {
+      "category": "INTRA_SAME_FIG_FALSE_POSITIVE",
+      "plates": ["intra_same_01.jpg", "intra_same_02.jpg", "intra_same_03.jpg", "intra_same_05.jpg", "intra_same_07.jpg"],
+      "count": 5,
+      "verdict": "FALSE_POSITIVE_TEMPLATE_OR_GRID",
+      "explanation": "Distinct Day 6 vs Day 12 organoids (PMC13325922), UMAP feature plots sharing gray background cluster shape (PMC13336053), distinct fluorescence tissue fields (PMC11425904), OCN vs OPN bar charts sharing axis labels (PMC11107107), and distinct 4-channel IF rows (PMC11294424)."
+    },
+    {
+      "category": "INTRA_ROT_FLIP",
+      "plates": ["intra_rf_01.jpg", "intra_rf_02.jpg", "intra_rf_03.jpg", "intra_rf_04.jpg", "intra_rf_05.jpg", "intra_rf_06.jpg", "intra_rf_07.jpg", "intra_rf_08.jpg"],
+      "count": 8,
+      "verdict": "BENIGN_OR_FALSE_POSITIVE",
+      "explanation": "Single-channel vs merge (PMC12805306), circular eyepiece vignettes (PMC9816927), before/after IR thermal imaging of oral temperature (PMC9338087), and distinct fluorescence grids/fields (PMC11848552, PMC11107107, PMC11294424, PMC11431296)."
+    },
+    {
+      "category": "CROSS_PAPER",
+      "plates": ["cross_01.jpg", "cross_02.jpg", "cross_03.jpg", "cross_04.jpg", "cross_05.jpg", "cross_06.jpg", "cross_07.jpg", "cross_08.jpg", "cross_09.jpg", "cross_10.jpg", "cross_11.jpg", "cross_12.jpg", "cross_13.jpg", "cross_14.jpg"],
+      "count": 14,
+      "verdict": "FALSE_POSITIVE_TEMPLATE_OR_GRID",
+      "explanation": "All 14 top cross-paper hits are false positives caused either by standard GSEA enrichment plot templates (cross_05, 06, 08, 09, 11, 12, 13, 14) or dark-background fluorescence grid/cell borders (cross_01, 02, 03, 04, 07, 10). Zero shared biological micrographs."
+    }
+  ]
+}

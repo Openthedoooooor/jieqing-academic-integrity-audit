@@ -1,0 +1,100 @@
+{
+  "author": "Changtao Jiang (姜长涛)",
+  "rank": 56,
+  "institution": "Peking University Health Science Center",
+  "orcid": "0000-0002-5206-2372",
+  "openalex_id": "A5004463159",
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage CV + Native-DPI Verification + read_file Visual Gate)",
+  "corpus_disambiguation": {
+    "sources": {
+      "orcid_groups": 145,
+      "openalex_works": 0,
+      "openalex_note": "HTTP 429 rate-limited during run; disambiguated strictly via ORCID + EuropePMC + PubMed efetch XML",
+      "europepmc_unique_records": 796,
+      "pubmed_efetch_verified": 792,
+      "merged_unique": 800
+    },
+    "disambiguated_primary_articles": 164,
+    "rejected_or_notice_records": 636,
+    "by_role": {
+      "first": 6,
+      "last": 42,
+      "middle": 110,
+      "unknown": 6
+    },
+    "total_with_pmcid": 93,
+    "by_era_pmcid": {
+      "pre_proofig_2010_2021": 61,
+      "post_proofig_2022_2026": 32
+    },
+    "pubmed_retracted_count": 0,
+    "pubmed_erratum_notice_count": 8,
+    "erratum_papers_with_pmcid": 4
+  },
+  "legal_oa_download": {
+    "source": "Official AWS pmc-oa-opendata S3 bucket (native publisher figure JPG/PNG/TIF + XML)",
+    "selected_pmc_papers": 93,
+    "downloaded_ok_papers": 51,
+    "not_in_pmc_oa_s3": 24,
+    "s3_no_loose_figures_or_pdf": 18,
+    "notice_papers_downloaded": 3,
+    "notice_papers_downloaded_pmcids": ["PMC11628856", "PMC11199146", "PMC12222012"],
+    "total_figures_extracted": 357,
+    "total_panels_extracted": 2491,
+    "panels_by_type": {
+      "histology_color": 335,
+      "western_blot": 488,
+      "fluorescence": 68,
+      "chart_or_other": 1600
+    }
+  },
+  "cv_screening": {
+    "stage_1": "Global 8-dihedral high-pass NCC matrix (Orig, HFlip, Rot90/180/270, HFlip+Rot)",
+    "stage_2": "Exhaustive intra-paper RootSIFT + RANSAC (Orig + HFlip) with Bio-HP-NCC & spatial spread",
+    "stage_3": "Cross-paper partial-overlap RootSIFT 22-bit LSH + RANSAC (histology/IF/WB, 1,200 pairs verified)",
+    "total_panels_screened": 2491,
+    "bio_panels_screened": 891,
+    "intra_paper_raw_hits": 778,
+    "cross_paper_raw_hits": 4,
+    "runtime_sec": 167.8
+  },
+  "visual_verification_gate": {
+    "tool": "read_file (MediaResolution=high)",
+    "plates_generated": 22,
+    "plates_visually_inspected": 22,
+    "cross_paper_plates_inspected": 4,
+    "intra_paper_distinct_fig_pair_plates_inspected": 18,
+    "new_unretracted_L1_hits": 0,
+    "new_unretracted_L2_hits": 0,
+    "clean_denominator_new_unretracted": "51/51 (100.0% CLEAN of new unretracted image duplication)",
+    "ground_truth_recall_existing_notice": [
+      {
+        "tier": "BLUE_EXISTING_JOURNAL_NOTICE",
+        "pmcid": "PMC11628856",
+        "pmid": "39664433",
+        "doi": "10.1016/j.apsb.2024.09.010",
+        "year": 2024,
+        "journal": "Acta Pharmaceutica Sinica B",
+        "author_role": "middle",
+        "title": "Adipose ADM2 ameliorates NAFLD via promotion of ceramide catabolism",
+        "detected_pair": "PMC11628856_gr5.jpg vs PMC11628856_gr7.jpg (full composite Figure 5 vs Figure 7)",
+        "metrics": {
+          "inliers": 421,
+          "hp_ncc": 1.0,
+          "raw_ncc": 1.0,
+          "diffmap": "pure solid black (pixel-identical)"
+        },
+        "erratum_pmcid": "PMC12069109",
+        "erratum_pmid": "40370555",
+        "erratum_doi": "10.1016/j.apsb.2024.12.022",
+        "erratum_date": "2025-03",
+        "assessment": "Publisher HTML delivery swap of Figure 5 (plus author update of aADM2-tg representative liver staining image in Fig 5) already formally acknowledged and corrected in Erratum PMC12069109; excluded from new unretracted L1 counts."
+      }
+    ]
+  },
+  "caveats": [
+    "42 of 93 PMCID papers did not provide loose native figures or PDFs in official AWS pmc-oa-opendata S3 (24 absent from bucket; 18 XML/metadata-only).",
+    "71 of 164 disambiguated primary articles have no PMCID (subscription journals).",
+    "Only legally accessible Open Access figures were downloaded and audited; no paywalls, CAPTCHAs, or anti-bot gates were bypassed."
+  ]
+}

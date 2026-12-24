@@ -1,0 +1,142 @@
+{
+  "author": "Changtao Jiang",
+  "author_cn": "姜长涛",
+  "batch_rank": "Rank 56",
+  "orcid": "0000-0002-5206-2372",
+  "openalex_id": "A5004463159",
+  "primary_affiliation": "Peking University Health Science Center (School of Basic Medical Sciences)",
+  "audit_scope": "Modality 2: Legal OA Primer/siRNA/sgRNA BLAST + ESM (.docx/.xlsx/.csv) + PMC JATS XML (ICLAC v14 Table 1 + Closed-Form Statcheck & OR/HR/RR CI Math)",
+  "domain_guardrail": "Bacterial 16S/microbial gene primers explicitly excluded from mammalian mismatch flagging.",
+  "corpus_stats": {
+    "raw_merged_candidates": 167,
+    "verified_career_works": 162,
+    "excluded_homonyms_or_unverified": 5,
+    "pubmed_esearch_hits": 131,
+    "year_range": "2007-2026",
+    "verified_with_pmcid": 95,
+    "xml_fetched_total": 95,
+    "xml_fetch_sources": {
+      "ncbi_retry": 33,
+      "ncbi": 61,
+      "europepmc": 1
+    },
+    "xml_unavailable": 0,
+    "esm_papers_with_files": 22,
+    "esm_files_downloaded": 47,
+    "roles_all_verified": {
+      "middle": 114,
+      "corresponding_last": 41,
+      "first": 7
+    },
+    "roles_xml_audited": {
+      "middle": 61,
+      "co_corresponding": 12,
+      "corresponding_last": 17,
+      "first": 5
+    }
+  },
+  "oligo_blast_stats": {
+    "papers_with_oligos": 12,
+    "unique_paper_seq_oligos": 259,
+    "excluded_bacterial_or_nonmammalian": 9,
+    "excluded_nonmam_or_cloning_or_control_in_no_hit": 22,
+    "verified_mammalian_oligos_exact_or_alias_match": 215,
+    "chip_genomic_primers_ruled_out_as_fp": 6,
+    "stage1_raw_mismatch_candidates": 22,
+    "stage1_raw_mismatch_ruled_out_as_fp": 19,
+    "confirmed_l1_wrong_target_oligos": 3,
+    "confirmed_l1_adjacent_overlapping_oligos": 2,
+    "confirmed_l1_papers": 2,
+    "confirmed_l1_by_target_role": {
+      "corresponding_last": 0,
+      "co_corresponding": 1,
+      "first": 0,
+      "middle": 1
+    },
+    "f_r_identical_in_row": 0,
+    "local_db": "human_transcripts (254,065 tx) + mouse_transcripts (142,361 tx), blastn-short (-num_threads 4)"
+  },
+  "iclac_v14_stats": {
+    "xml_scanned": 95,
+    "register_rows_loaded": 608,
+    "patterns_loaded": 629,
+    "stage1_raw_candidates": 1,
+    "stage1_ruled_out_as_fp": 1,
+    "fp_note": "PMC4164778 matched 'McCoy' inside \"McCoy's 5A medium (GIBCO)\" (culture medium, not McCoy cell line).",
+    "confirmed_l2_papers": 0
+  },
+  "closed_form_math_stats": {
+    "xml_scanned": 95,
+    "statcheck_inconsistent_papers": 0,
+    "ratio_ci_invalid_or_asymmetric_papers": 0,
+    "scipy_enabled": true
+  },
+  "key_confirmed_findings": [
+    {
+      "severity": "L1",
+      "category": "wrong_target_primer_pair_and_overlapping_oligo_row_shift",
+      "pmcid": "PMC11070703",
+      "pmid": "38642891",
+      "doi": "10.1016/j.molmet.2024.101944",
+      "year": 2024,
+      "journal": "Molecular Metabolism",
+      "title": "Microbial metabolite deoxycholic acid-mediated ferroptosis exacerbates high-fat diet-induced colonic inflammation",
+      "author_role": "co_corresponding (11/12, co-corresponding with #9 Tianyu Liu, #10 Weilong Zhong, #12 Hailong Cao)",
+      "source_location": "Table 1 (tbl1), Human primers",
+      "declared_gene": "ACSL4 (human)",
+      "actual_target_gene": "GPX4 (human)",
+      "sequences": [
+        {
+          "label": "Human ACSL4 Forward",
+          "seq": "CGATACGCTGAGTGTGGTTTGC",
+          "len_nt": 22,
+          "top_hit": "human GPX4 (ENST00000354171.13:315-336+, ENST00000587932.2:199-220+)",
+          "identity": "22/22 (100.0%, 0 mm)"
+        },
+        {
+          "label": "Human ACSL4 Reverse",
+          "seq": "CATTTCCCAGGATGCCCTTG",
+          "len_nt": 20,
+          "top_hit": "human GPX4 (ENST00000354171.13:528-509-, ENST00000585480.1:211-192-)",
+          "identity": "20/20 (100.0%, 0 mm)"
+        }
+      ],
+      "amplicon_verification": "Both primers map at 100% identity to 7 shared human GPX4 transcripts producing a canonical 214 bp amplicon (e.g., ENST00000354171.13: 315-528 bp); 0 significant hits to human ACSL4.",
+      "adjacent_table_defect": "Immediately above in the same table, the Human GPX4 row lists overlapping, nearly reverse-complementary oligos (F: AGCTGCAAGGGCATCCTGGGAAA [19/23 to GPX4 plus], R: GATCTTTCCCAGGATGCCCTTGC [21/23 to GPX4 minus]), consistent with a table-shift/copy-paste error involving a GPX4 oligo/siRNA duplex that displaced the true GPX4 primer pair into the ACSL4 row.",
+      "biological_impact": "In ferroptosis assays, GPX4 is an anti-ferroptotic marker whereas ACSL4 is a pro-ferroptotic marker (opposite directional interpretation).",
+      "existing_erratum": "None found via EuropePMC DOI search."
+    },
+    {
+      "severity": "L1",
+      "category": "chimeric_wrong_target_primer_pair",
+      "pmcid": "PMC5708799",
+      "pmid": "29190746",
+      "doi": "10.1371/journal.pone.0186543",
+      "year": 2017,
+      "journal": "PLoS ONE",
+      "title": "Hepatic Aryl hydrocarbon Receptor Nuclear Translocator (ARNT) regulates metabolism in mice",
+      "author_role": "middle (4/10; corresponding author #10 Jenny E. Gunton)",
+      "source_location": "Table 1 (pone.0186543.t001)",
+      "declared_gene": "Chrebp (Mlxipl, mouse)",
+      "actual_target_gene": "Chimeric: F=Mlxipl (Chrebp, mouse), R=Cebpa (mouse) / CEBPA (human)",
+      "sequences": [
+        {
+          "label": "Chrebp Forward",
+          "seq": "GCATCCTCATCCGACCTTTA",
+          "len_nt": 20,
+          "top_hit": "mouse Mlxipl (ENSMUST00000123370:406-425+)",
+          "identity": "20/20 (100.0%, 0 mm)"
+        },
+        {
+          "label": "Chrebp Reverse",
+          "seq": "CAAGAACAGCAACGAGTACCG",
+          "len_nt": 21,
+          "top_hit": "mouse Cebpa (ENSMUST00000042985:956-976+) and human CEBPA (ENST00000498907.3:957-977+)",
+          "identity": "21/21 (100.0%, 0 mm)"
+        }
+      ],
+      "amplicon_verification": "The reverse primer matches Cebpa/CEBPA at 21/21 (100.0%, 0 mm) with 0 hits to Mlxipl/Chrebp, creating a chimeric cross-gene primer pair incapable of amplifying Mlxipl transcripts.",
+      "existing_erratum": "None found via EuropePMC DOI search."
+    }
+  ]
+}

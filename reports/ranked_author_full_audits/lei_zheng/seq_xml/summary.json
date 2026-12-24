@@ -1,0 +1,159 @@
+{
+  "author": "Lei Zheng",
+  "author_cn": "郑磊",
+  "batch_rank": "Rank 60",
+  "orcid": "0000-0003-2576-8780",
+  "openalex_id": "A5087284408",
+  "primary_affiliation": "Department of Laboratory Medicine, Nanfang Hospital, Southern Medical University, Guangzhou, China",
+  "audit_scope": "Modality 2: Primer/siRNA/shRNA/sgRNA BLAST + ESM (.docx/.xlsx/.csv) + PMC JATS XML (ICLAC v14 Table-1 + Closed-Form Clinical/ML Math & Statcheck)",
+  "homonym_guardrail": {
+    "target_anchor": "Nanfang Hospital / Southern Medical University (Laboratory Medicine / EVs / biosensing)",
+    "excluded_homonyms_metadata_stage": 8,
+    "excluded_homonym_detail": "7 target-affiliation Johns Hopkins / UT Health + 1 paper-affiliation Johns Hopkins / UT Health",
+    "purged_after_xml_check": 168,
+    "purged_after_xml_reason": "no_lei_or_l_zheng_in_xml (initial Zheng L collisions such as Li/Lina Zheng)",
+    "xml_confirmed_smu_nanfang_count": 170,
+    "xml_confirmed_smu_nanfang_pct": 100.0
+  },
+  "corpus_stats": {
+    "raw_source_counts": {
+      "openalex_a5087284408": 0,
+      "openalex_note": "Timed out / returned 0 from R1 during harvest; supplemented via ORCID + EuropePMC + PubMed",
+      "orcid_0000_0003_2576_8780": 51,
+      "europepmc_orcid": 74,
+      "europepmc_name_smu": 660,
+      "pubmed_esearch_pmids": 620,
+      "raw_merged_candidates": 674
+    },
+    "verified_career_works_pre_xml": 666,
+    "verified_with_pmcid": 348,
+    "xml_fetched_total": 338,
+    "xml_unavailable": 10,
+    "xml_audited_verified_lei_zheng": 170,
+    "xml_sources_audited": {
+      "europepmc": 39,
+      "ncbi": 131
+    },
+    "errata_in_xml_audited": 2,
+    "year_range_audited_xml": "2010-2027",
+    "roles_xml_audited": {
+      "corresponding_last": 40,
+      "co_corresponding": 46,
+      "last_unconfirmed": 11,
+      "first": 1,
+      "middle": 72
+    },
+    "esm_harvest_note": "101 ESM files (.docx/.xlsx/.xls/.csv/.tsv) identified in verified JATS XMLs; 0 downloadable from R1 (EuropePMC /bin returned HTTP 403; PMC /bin returned HTTP 200 HTML challenge; EuropePMC REST supplementaryFiles timed out)."
+  },
+  "oligo_blast_stats": {
+    "papers_with_oligos": 7,
+    "unique_oligos_extracted": 54,
+    "excluded_biosensor_aptamer_probes": 2,
+    "excluded_mirna_oligos": 2,
+    "declared_mammalian_target_oligos_blasted": 50,
+    "local_blast_exact_match_initial": 16,
+    "local_blast_deep_verified_clean_ruled_out": 32,
+    "confirmed_l1_papers": 1,
+    "confirmed_l1_oligos": 2,
+    "confirmed_l1_by_target_role": {
+      "corresponding_last": 0,
+      "co_corresponding": 0,
+      "first": 0,
+      "middle": 1
+    },
+    "local_db": "human_transcripts + mouse_transcripts (blastn-short, -num_threads 4)",
+    "online_qblast_status": "Intermittent Network is unreachable from R1 during follow-up; local deep blastn-short (-word_size 7 -evalue 100 -dust no) confirmed 0 MMP2/Mmp2 hits"
+  },
+  "iclac_v14_stats": {
+    "xml_scanned": 170,
+    "table1_patterns_loaded": 602,
+    "stage1_raw_candidates": 12,
+    "stage1_false_positives_ruled_out": 6,
+    "confirmed_l2_papers": 2,
+    "confirmed_l2_unique_cell_lines": 3,
+    "confirmed_l2_by_target_role": {
+      "corresponding_last": 1,
+      "co_corresponding": 0,
+      "first": 0,
+      "middle": 1
+    }
+  },
+  "closed_form_math_stats": {
+    "xml_scanned": 170,
+    "statcheck_inconsistent_papers": 0,
+    "table_pct_mismatch_papers": 0,
+    "ratio_ci_invalid_or_asymmetric_papers": 0,
+    "scipy_enabled": true
+  },
+  "key_confirmed_findings": [
+    {
+      "id": "R60-ICLAC-L2-001",
+      "severity": "L2",
+      "category": "misidentified_cell_line_iclac_v14_table1",
+      "pmcid": "PMC5987644",
+      "doi": "10.1186/s13046-018-0727-1",
+      "year": 2018,
+      "journal": "Journal of Experimental & Clinical Cancer Research",
+      "author_role": "corresponding_last (11/11)",
+      "cell_lines": [
+        {
+          "reported": "SMMC-7721",
+          "iclac_id": "ICLAC-00554",
+          "actual_contaminant": "HeLa (Human Cervical adenocarcinoma)",
+          "xml_mentions": 14
+        }
+      ],
+      "disclosure_check": "0 mentions of HeLa, STR authentication, or contamination in JATS XML"
+    },
+    {
+      "id": "R60-ICLAC-L2-002",
+      "severity": "L2",
+      "category": "misidentified_cell_line_iclac_v14_table1",
+      "pmcid": "PMC4741803",
+      "doi": "10.18632/oncotarget.5667",
+      "year": 2015,
+      "journal": "Oncotarget",
+      "author_role": "middle (9/10)",
+      "cell_lines": [
+        {
+          "reported": "SMMC-7721",
+          "iclac_id": "ICLAC-00554",
+          "actual_contaminant": "HeLa (Human Cervical adenocarcinoma)",
+          "xml_mentions": 19
+        },
+        {
+          "reported": "LO2 (L-O2)",
+          "iclac_id": "ICLAC-00575",
+          "actual_contaminant": "HeLa (Human Cervical adenocarcinoma)",
+          "xml_mentions": 12
+        },
+        {
+          "reported": "QSG7701 (QSG-7701)",
+          "iclac_id": "ICLAC-00553",
+          "actual_contaminant": "HeLa (Human Cervical adenocarcinoma)",
+          "xml_mentions": 2
+        }
+      ],
+      "disclosure_check": "0 mentions of HeLa, STR authentication, or contamination in JATS XML"
+    },
+    {
+      "id": "R60-BLAST-L1-001",
+      "severity": "L1",
+      "category": "sirna_target_mismatch_local_blast",
+      "pmcid": "PMC7052121",
+      "doi": "10.3389/fgene.2020.00009",
+      "year": 2020,
+      "journal": "Frontiers in Genetics",
+      "author_role": "middle (9/11, non-corresponding)",
+      "gene_declared": "MMP2 (Table 3 siRNA duplex)",
+      "oligo_count": 2,
+      "sequences": [
+        "ACUUUUCUCCUCUUUUUUCCU",
+        "GAAAAAAGAGGAGAAAAGUGG"
+      ],
+      "local_blast_result": "0 hits to human MMP2 or mouse Mmp2 transcripts (blastn-short -word_size 7 -evalue 100 -dust no), including revcomp and 19-nt core; top unrelated hits: USP13 (19/20), OPA3 (17/18), ARSH (17/17), DMD (17/17)",
+      "internal_control": "Same paper Table 2 MMP2 qPCR primers match human MMP2 100% (F: 18/18, R: 19/19)",
+      "online_qblast_verification": "Pending/unavailable from R1 (intermittent Network is unreachable)"
+    }
+  ]
+}

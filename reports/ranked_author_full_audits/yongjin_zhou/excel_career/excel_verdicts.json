@@ -1,0 +1,175 @@
+{
+  "papers": [
+    {
+      "doi": "10.1038/s42255-022-00601-0",
+      "year": 2022,
+      "journal": "Nature Metabolism",
+      "title": "Rescuing yeast from cell death enables overproduction of fatty acids from sole methanol",
+      "author_role": "Last & sole corresponding author (Yongjin J. Zhou, 4/4)",
+      "is_seed": true,
+      "workbooks_scanned": 15,
+      "workbook_total_formulas": 5112,
+      "existing_notice": "None (0 retractions, 0 EoCs, 0 corrections in Crossref/PubMed)",
+      "verdict": "ANOMALIES_VERIFIED_PRIORITY_AND_QUALIFIED",
+      "findings": [
+        {
+          "id": "YJZ-01",
+          "tier": "L1_PRIORITY_INVESTIGATION",
+          "file": "42255_2022_601_MOESM13_ESM.xlsx",
+          "sheet": "d",
+          "workbook_total_formulas": 279,
+          "target_sheet_formulas": 69,
+          "detector": "exact_column_clone_in_formula_linked_gcms_quantification",
+          "summary": "All 9/9 sample rows (HpFA10-1..3, DAS1-1..3, DAS2-1..3) have bit-identical 4-dp peak areas in col G ('C16 | Peak area') and col I ('C18-2&C18-1 | Peak area') (e.g. 1.2173, 1.5014, 0.8926, 1.4748, 1.2173, 1.216, 2.0247, 2.3996, 4.2376). Each column is then divided by a different response factor (=G/0.186 vs =I/0.183) and both are summed into Total FFA (=(F+H+J+L)*D*2). The duplicated C18-2&C18-1 term accounts for 46.0%-47.3% of reported Total FFA across all 9 samples. No other sheet in this paper shows this clone (e.g., MOESM3 1e has distinct C16 vs C18-2&C18-1 values). Consistent with a severe column copy-paste duplication error requiring raw GC-MS chromatograms to correct.",
+          "impact_pct_of_total_ffa": "46.0% - 47.3%",
+          "rows_affected": "9/9 (R3:R11)"
+        },
+        {
+          "id": "YJZ-02",
+          "tier": "L2_QUALIFIED_ALTERNATIVE_POSSIBLE",
+          "file": "42255_2022_601_MOESM8_ESM.xlsx",
+          "sheet": "6a & 6b",
+          "workbook_total_formulas": 0,
+          "target_sheet_formulas": 0,
+          "detector": "hardcoded_constant_ratio_std_0.05_x_ave",
+          "summary": "In sheet 6a (56/56 = 100.0% non-zero Ave/Std pairs) and sheet 6b (53/54 = 98.1% non-zero Ave/Std pairs; exception Final FFA 13.2490 +/- 1.6787, ratio 0.1267), every 'Std' cell is hardcoded (<f>=0) to exact 0.05000000 x Ave (5% of mean). By stark contrast, sheet 6c in the same workbook has 0/58 pairs at 0.05 (ratios 0.0002 to 1.0000). Because Nature Metabolism is paywalled, the full Fig. 6 caption was not accessible via OA HTML; if the caption discloses an assumed +/-5% error for single-bioreactor fed-batch runs, this is benign (mislabeled header); if it claims mean +/- s.d. of independent replicates, those error bars are synthetic placeholders.",
+          "exact_005_counts": "6a: 56/56 (100.0%); 6b: 53/54 (98.1%); combined 109/110 (99.1%); internal control 6c: 0/58 (0.0%)"
+        }
+      ],
+      "fp_traps_rejected": [
+        "MOESM15_ESM.xls FPKM decimal_tail_lock: 14, 14, 16 matches across ~4,830 non-zero genes matches exact 1/300 uniform collision null (expected 16.10).",
+        "MOESM9_ESM.xlsx sheets f & g exact_clone: t=0h baseline where all 3 replicates equal 8.6364 / 8.5211 with live =AVERAGE(C2:C4) and STDEV=0.",
+        "MOESM3/7/9/11/13/17 constant_ratio: standard GC-MS calibration response-factor conversions (Peak area -> mg/L) and Formaldehyde -> uM (MOESM4).",
+        "MOESM8 sheet 6c DCW = 0.2 * OD: standard empirical biomass-to-OD600 conversion factor."
+      ]
+    },
+    {
+      "doi": "10.1038/s41589-022-01014-6",
+      "year": 2022,
+      "journal": "Nature Chemical Biology",
+      "title": "Engineering cofactor supply and recycling to drive phenolic acid biosynthesis in yeast",
+      "author_role": "Last & co-corresponding author (Yongjin J. Zhou, 8/8; with Lei Zhang)",
+      "is_seed": true,
+      "workbooks_scanned": 15,
+      "workbook_total_formulas": 0,
+      "existing_notice": "Author Correction 10.1038/s41589-022-01129-w (2022): MET6/EcMET6 mislabel, MET2 arrow, 3 gene sequences, SeHPAC source, Supp Data renumbering",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": []
+    },
+    {
+      "doi": "10.1038/s41467-026-72163-8",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "title": "Toward sustainable food preservatives: high-level production of sorbic acid in engineered yeast",
+      "author_role": "Co-corresponding author (11/12; with Mingliang Zhang & Li Li)",
+      "is_seed": true,
+      "workbooks_scanned": 6,
+      "workbook_total_formulas": 0,
+      "existing_notice": "None",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": [
+        "Supplementary Fig. 14 SA(mM) exact_clone: serial 2-fold dilution concentrations (8.0, 4.0, 2.0 mM) across conditions."
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-026-71681-9",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "title": "A microbial platform for selective biosynthesis of monoterpene esters",
+      "author_role": "Last/corresponding author",
+      "is_seed": false,
+      "workbooks_scanned": 11,
+      "workbook_total_formulas": 1878108,
+      "existing_notice": "Author Correction 10.1038/s41467-026-78589-4 (2026): chemical terminology & scope wording",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": [
+        "MOESM13/MOESM16 constant_offset_shift (+1000, +3000, +5000, +10000, +20000, +30000) and affine_1d (slope=1e-5, int=4,8,12,...): standard stacked LC-MS/GC-MS chromatogram vertical plotting offsets."
+      ]
+    },
+    {
+      "doi": "10.1038/s41589-023-01402-6",
+      "year": 2023,
+      "journal": "Nature Chemical Biology",
+      "author_role": "DICP_CAS_PI",
+      "is_seed": false,
+      "workbooks_scanned": 11,
+      "workbook_total_formulas": 2167,
+      "existing_notice": "None",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": [
+        "MOESM4 sheet d affine_1d (slope=-0.01388889 = -1/72): xylose consumption rate formula over 72 h.",
+        "MOESM5 sheet d!A12 (=A11+24): 24 h time-axis increment.",
+        "MOESM12 sheet e&f constant_offset_shift (delta=-12.653195 vs 23.0): constant baseline/residual subtraction."
+      ]
+    },
+    {
+      "doi": "10.1038/ncomms2112",
+      "year": 2012,
+      "journal": "Nature Communications",
+      "author_role": "DICP_PhD_or_early",
+      "is_seed": false,
+      "workbooks_scanned": 1,
+      "workbook_total_formulas": null,
+      "existing_notice": "Corrigendum 10.1038/ncomms2901 (2013)",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": []
+    },
+    {
+      "doi": "10.1038/s41467-023-44654-5",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "author_role": "DICP_CAS_PI",
+      "is_seed": false,
+      "workbooks_scanned": 6,
+      "workbook_total_formulas": 0,
+      "existing_notice": "None",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": []
+    },
+    {
+      "doi": "10.1038/s41467-025-65793-x",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "author_role": "DICP_CAS_PI",
+      "is_seed": false,
+      "workbooks_scanned": 10,
+      "workbook_total_formulas": 277,
+      "existing_notice": "None",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": []
+    },
+    {
+      "doi": "10.1038/s41589-025-01861-z",
+      "year": 2025,
+      "journal": "Nature Chemical Biology",
+      "author_role": "DICP_CAS_PI",
+      "is_seed": false,
+      "workbooks_scanned": 10,
+      "workbook_total_formulas": 55,
+      "existing_notice": "None",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": []
+    },
+    {
+      "doi": "10.1038/s41589-025-02105-w",
+      "year": 2026,
+      "journal": "Nature Chemical Biology",
+      "author_role": "DICP_CAS_PI",
+      "is_seed": false,
+      "workbooks_scanned": 6,
+      "workbook_total_formulas": 289,
+      "existing_notice": "None",
+      "verdict": "CLEAN",
+      "findings": [],
+      "fp_traps_rejected": []
+    }
+  ]
+}

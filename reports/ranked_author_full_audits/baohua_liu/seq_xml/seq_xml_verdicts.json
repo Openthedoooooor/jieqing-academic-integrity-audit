@@ -1,0 +1,81 @@
+{
+  "author": "Baohua Liu",
+  "rank": 55,
+  "orcid": "0000-0002-1599-8059",
+  "openalex_id": "A5100700999",
+  "xml_denominator": 67,
+  "papers_with_oligos": 28,
+  "confirmed_verdicts": [
+    {
+      "id": "BL-SEQ-L1-001",
+      "tier": "L1",
+      "modality": "primer_blast_esm_xlsx",
+      "pmcid": "PMC10645602",
+      "doi": "10.1038/s43587-023-00512-z",
+      "year": 2023,
+      "journal": "Nature Aging",
+      "title": "CD133+ endothelial-like stem cells restore neovascularization and promote longevity in progeroid and naturally aged mice",
+      "author_role": "corresponding_last (10/10)",
+      "source_file": "43587_2023_512_MOESM3_ESM.xlsx (sheet: table2, row: 8)",
+      "header_row": "Targets (Homo) | Forward | Reverse",
+      "verbatim_row": "P21 | CCTGGTGATGTCCGACCTG | CCTGGTGATGTCCGACCTG",
+      "defect": "Identical Forward and Reverse primer sequence (F == R). Cannot amplify CDKN1A/Cdkn1a in qRT-PCR.",
+      "internal_controls": "7 other primer pairs in table2 (Tspo, Anxa1, FDPS, Ceacam1, Prominin-1, Ki67, Ccnd1) are distinct F/R pairs.",
+      "correction_status": "UNCORRECTED — Author Correction PMC10798879 / 10.1038/s43587-023-00543-6 (2023-12-11) amended ArrayExpress/GEO accessions only."
+    },
+    {
+      "id": "BL-SEQ-L1-002",
+      "tier": "L1",
+      "modality": "sirna_blast_xml",
+      "pmcid": "PMC13582914",
+      "doi": "10.1038/s41467-026-76351-4",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "title": "CK2α restriction of STING accumulation underlies systemic aging",
+      "author_role": "author 9/11 (senior/co-author)",
+      "source_file": "Main-text JATS XML Methods",
+      "verbatim_quote": "siRNA sequences targeting the mouse CK2α gene (siCK2α−1: sense, 5′-UGGACAAGCUGCUUCGAUAU-3′; antisense, 5′-AUAUCGAAGCAGCUUGUCCA-3′; siCK2α−2: sense, 5′-UAGGUCAAUAACUUCAUCUUU-3′; antisense, 5′-AUAUCGAAGCAGCUUGUCCA-3′)",
+      "defect": "Mouse siCK2α-2 antisense strand is duplicated from siCK2α-1 antisense (expected RC of siCK2α-2 sense is AAAGAUGAAGUUAUUGACCUA). Additionally, siCK2α-2 sense has 0 exact/1-mm/2-mm hits to mouse Csnk2a1 (nearest H/M RefSeq hit: mouse Mepe at 3 mm).",
+      "internal_controls": "Mouse siCK2α-1 sense & antisense match Csnk2a1 (20/20, 0 mm). Human siCK2α-1 & siCK2α-2 (all 4 strands) match CSNK2A1 (0 mm).",
+      "correction_status": "UNCORRECTED — unretracted, updated=0."
+    },
+    {
+      "id": "BL-ICLAC-L2-001",
+      "tier": "L2",
+      "modality": "iclac_v14_table1",
+      "pmcid": "PMC8668973",
+      "doi": "10.1038/s42003-021-02906-4",
+      "year": 2021,
+      "journal": "Communications Biology",
+      "title": "A small-molecule compound D6 overcomes EGFR-T790M-mediated resistance in non-small cell lung cancer",
+      "author_role": "corresponding_last (12/12, corresp=yes)",
+      "cell_line": "LO2",
+      "iclac_registration_id": "ICLAC-00575",
+      "cellosaurus_ac": "CVCL_6926",
+      "actual_identity": "HeLa-contaminated / derived (Table 1: no authentic stock)",
+      "verbatim_quotes": [
+        "Importantly, noncancerous cells, such as MRC5 (normal lung fibroblasts), HEK293, and LO2, were less sensitive to D6 in comparison with NCI-H1975 cells, suggesting a lower toxicity (Fig. 1h)",
+        "Methods > Cell culture: HCC827, PC9, A549, H1299, LO2, and HEK293 cells were obtained from ATCC (American Type Culture Collection)."
+      ],
+      "defect": "Undisclosed ICLAC v14 Table-1 misidentified cell line used as a 'noncancerous' toxicity control and stated as obtained from ATCC; no STR/ICLAC authentication disclosed.",
+      "correction_status": "UNCORRECTED — unretracted."
+    }
+  ],
+  "ruled_out_iclac_false_positives": [
+    {"pmcid": "PMC10645602", "token": "EPC", "reason": "endothelial progenitor cells (not Fathead minnow EPC line)"},
+    {"pmcid": "PMC10970066", "token": "DAPT", "reason": "gamma-secretase inhibitor compound (not cell line)"},
+    {"pmcid": "PMC11879419", "token": "EPC", "reason": "endothelial progenitor cells"},
+    {"pmcid": "PMC3468886", "token": "222", "reason": "reference citation number [222]"},
+    {"pmcid": "PMC5399598", "token": "McCoy", "reason": "McCoy's 5A culture medium"},
+    {"pmcid": "PMC6426468", "token": "HEK", "reason": "HEK 293 cells (prefix match on HEK)"},
+    {"pmcid": "PMC6436926", "token": "HEK, McCoy", "reason": "HEK 293T cells and McCoy's 5A medium"},
+    {"pmcid": "PMC6868394", "token": "McCoy", "reason": "McCoy's 5a culture medium"},
+    {"pmcid": "PMC7102950", "token": "HEK", "reason": "HEK 293 cells"},
+    {"pmcid": "PMC7251110", "token": "McCoy", "reason": "McCoy's 5A culture medium"},
+    {"pmcid": "PMC7507325", "token": "HEK", "reason": "HEK 293T cells"},
+    {"pmcid": "PMC8718147", "token": "HEK", "reason": "HEK 293T cells"},
+    {"pmcid": "PMC9269893", "token": "HEK", "reason": "HEK 293T cells"},
+    {"pmcid": "PMC9954792", "token": "HEK", "reason": "HEK 293 cells"},
+    {"pmcid": "PMC9956228", "token": "YAP", "reason": "yes-associated protein 1 (gene/protein)"}
+  ]
+}

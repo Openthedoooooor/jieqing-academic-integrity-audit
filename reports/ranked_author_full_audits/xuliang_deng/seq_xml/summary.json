@@ -1,0 +1,148 @@
+{
+  "author": "Xuliang Deng",
+  "author_cn": "邓旭亮",
+  "rank": "R52",
+  "orcid": "0000-0003-1838-6274",
+  "openalex_id": "A5083899273",
+  "primary_affiliation": "School and Hospital of Stomatology, Peking University",
+  "audit_scope": "Modality 2: Primer/siRNA/shRNA/sgRNA BLAST (local human+mouse + NCBI refseq_rna QBLAST incl. rat) + ESM (.docx/.xlsx) + PMC JATS XML ICLAC v14 Table-1 (harmonized L2) & Closed-Form Math/statcheck",
+  "corpus_stats": {
+    "verified_career_works": 211,
+    "excluded_homonyms_or_unverified": 0,
+    "year_range": "2005-2026",
+    "verified_with_pmcid": 92,
+    "xml_fetched_total": 84,
+    "xml_unavailable": 8,
+    "esm_candidates_discovered": 40,
+    "esm_files_downloaded_and_scanned": 11,
+    "roles_all_verified": {
+      "last": 95,
+      "middle": 111,
+      "first": 5
+    },
+    "roles_xml_audited": {
+      "last": 50,
+      "middle": 34
+    }
+  },
+  "oligo_blast_stats": {
+    "papers_with_oligos": 21,
+    "paper_oligo_pairs_xml_and_xlsx": 313,
+    "unique_oligos_xml_and_xlsx": 311,
+    "docx_esm_oligos_extracted_and_blasted": 44,
+    "total_oligo_instances_audited": 357,
+    "source_breakdown": {
+      "xml_table": 168,
+      "xml_text": 61,
+      "esm_xlsx": 84,
+      "esm_docx": 44
+    },
+    "confirmed_l1_wrong_gene_papers": 1,
+    "confirmed_l1_wrong_gene_oligos": 1,
+    "confirmed_l1_by_target_role": {
+      "corresponding_last": 1,
+      "co_corresponding": 0,
+      "first": 0,
+      "middle": 0
+    },
+    "non_fabricated_table_rowshift_papers": 1,
+    "unverified_housekeeping_primer_typo_papers": 1,
+    "benign_1nt_mismatch_ruled_out_papers": 1,
+    "local_dbs": [
+      "human_transcripts",
+      "mouse_transcripts"
+    ],
+    "ncbi_qblast_db": "refseq_rna (human/mouse/rat + pan-taxonomic)",
+    "ncbi_qblast_oligos_verified": 17
+  },
+  "iclac_v14_stats": {
+    "xml_scanned": 84,
+    "table1_records_loaded": 560,
+    "patterns_compiled": 677,
+    "raw_candidates": 14,
+    "false_positives_ruled_out": 14,
+    "confirmed_l2_papers": 0
+  },
+  "closed_form_math_stats": {
+    "xml_scanned": 82,
+    "scipy_enabled": true,
+    "stats_checked": 0,
+    "statcheck_inconsistent_papers": 0,
+    "ratios_checked": 6,
+    "ratio_ci_invalid_or_asymmetric_papers": 0,
+    "pcts_checked": 0,
+    "table_pct_mismatch_papers": 0
+  },
+  "seed_verification": {
+    "10.1038/s41392-026-02912-0": {
+      "pmcid": "PMC13429629",
+      "xml_audited": true,
+      "oligo_verdict": "CLEAN",
+      "iclac_v14_l2": 0,
+      "math_issues": 0
+    },
+    "10.1038/s41467-023-39744-3": {
+      "pmcid": "PMC10333320",
+      "xml_audited": true,
+      "oligo_verdict": "CLEAN (rat Gapdh R 21/21 NM_017008 & Sp7 R 22/22 confirmed via QBLAST)",
+      "iclac_v14_l2": 0,
+      "math_issues": 0
+    },
+    "10.1038/s41467-024-54576-5": {
+      "pmcid": "PMC11585591",
+      "xml_audited": true,
+      "oligo_verdict": "CLEAN",
+      "iclac_v14_l2": 0,
+      "math_issues": 0
+    }
+  },
+  "key_confirmed_findings": [
+    {
+      "severity": "L1",
+      "category": "wrong_gene_primer_with_tail_and_strand_inversion",
+      "pmcid": "PMC8132063",
+      "doi": "10.1002/advs.202004000",
+      "year": 2021,
+      "journal": "Advanced Science",
+      "title": "The Dynamic Counterbalance of RAC1-YAP/OB-Cadherin Coordinates Tissue Spreading with Stem Cell Fate Patterning",
+      "author_role": "corresponding_last (9/9, co-corresponding with Yan Wei 8/9)",
+      "table_location": "Table 1 (column header mislabeled 'Reward sequence')",
+      "gene_declared": "BMP2",
+      "primer_flagged": "CAGACGGGAGTTTCTCCTCGGACGT (25 nt, listed as Reverse)",
+      "partner_primer": "AACAATGGCATGATTAGTGG (20 nt, listed as Forward; exact 20/20 minus-strand match to NM_001200 BMP2, E=0.0384)",
+      "qblast_hit": "21/25 (exact 21/21 contiguous prefix q=1-21, plus strand, E=0.0110) to COL1A1 (NM_000088 human / NM_007742 mouse), with extra 4-nt 3' tail ACGT; 0 significant hits to BMP2 in human/mouse/rat RefSeq RNA",
+      "verdict": "Confirmed L1 wrong-gene primer sequence"
+    },
+    {
+      "severity": "L3_editorial_row_shift",
+      "category": "table_row_label_shift_non_fabricated",
+      "pmcid": "PMC7255019",
+      "doi": "10.7150/thno.44113",
+      "year": 2020,
+      "journal": "Theranostics",
+      "title": "Depletion of the diabetic gut microbiota resistance enhances stem cells therapy in type 1 diabetes mellitus",
+      "author_role": "middle (5/11, non-corresponding; co-corresponding: E Xiao 10/11, Yi Zhang 11/11)",
+      "table_location": "Table 1",
+      "detail": "Label 'm-TRPM4' is shifted 1 row up onto m-C1GalT1 Reverse (CAACATAGTGAAAAGAAACTGCGATA, 25/26 minus-strand mouse C1galt1 NM_052993, E=0.00090). The actual m-TRPM4 F (ACCGAGTGGAACAGTGATGAG, 21/21 plus Trpm4) and R (CCAAGAGCGGGTAACGAGAC, 20/20 minus NM_175130 mouse Trpm4) appear directly below with blank gene cells. m-Mucin2 also lists 'Reverse' twice.",
+      "verdict": "Non-fabricated formatting/row-label shift error (excluded from L1 count)"
+    },
+    {
+      "severity": "unverified_sequence_discrepancy",
+      "category": "housekeeping_gapdh_primer_unverified_possible_typo",
+      "pmcid": "PMC8655180",
+      "doi": "10.1002/advs.202101562",
+      "year": 2021,
+      "journal": "Advanced Science",
+      "title": "Cell Membrane Vesicles with Enriched CXCR4 Display Enhances Their Targeted Delivery as Drug Carriers to Inflammatory Sites",
+      "author_role": "corresponding_last (13/13, co-corresponding with Bin Xia 12/13)",
+      "table_location": "Table 1",
+      "gene_declared": "GAPDH",
+      "primers": [
+        "CCTCGTCCCGTAGACAATG (19 nt, F)",
+        "TGAGGTCGAAGGGGTCGT (18 nt, R)"
+      ],
+      "qblast_hit": "F hits mouse Gapdh NM_001289726 at 17/19 (q=1-17 plus, E=1.63, likely 2-nt 3' typo/truncation); R has 0 significant hits to human/mouse/rat GAPDH (best HMR hit 16/18 to rat Speg, E=5.69). Excluded from L1 wrong-species count because internal transcription typo/truncation cannot be ruled out.",
+      "verdict": "Confirmed sequence discrepancy (conservative: non-L1, warrants corrigendum)"
+    }
+  ]
+}
