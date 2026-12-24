@@ -1,0 +1,122 @@
+{
+  "rank": 115,
+  "author": "Keqiang Ye",
+  "author_zh": "叶克强",
+  "orcid": "0000-0002-7657-8154",
+  "openalex_id": "A5073266870",
+  "modality": "Modality 3 - Legal OA Image Forensics (2-stage RootSIFT+RANSAC + hflip + Bio-HP-NCC + high-res local visual gate)",
+  "seeds": [
+    "10.1016/j.isci.2026.117990",
+    "10.1038/s41467-026-76209-9"
+  ],
+  "seeds_matched_in_corpus": [
+    "10.1016/j.isci.2026.117990",
+    "10.1038/s41467-026-76209-9"
+  ],
+  "corpus_denominators": {
+    "total_clean_corpus": 283,
+    "purged_homonyms": 6,
+    "oa_pmcid_research_probed": 210,
+    "papers_with_legal_oa_images": 78,
+    "total_native_dpi_figures_scanned": 479,
+    "source_modes": {
+      "s3_direct_img": 77,
+      "s3_pdf_raster": 1
+    }
+  },
+  "era_split_all_corpus": {
+    "Emory_US": 160,
+    "US_China_collab": 70,
+    "SIAT_CAS_China": 50,
+    "Other_US_training": 3
+  },
+  "role_split_all_corpus": {
+    "corresponding_last": 174,
+    "middle": 68,
+    "co_corresponding": 38,
+    "first": 3
+  },
+  "era_split_scanned_images": {
+    "Emory_US": 28,
+    "US_China_collab": 28,
+    "SIAT_CAS_China": 22
+  },
+  "role_split_scanned_images": {
+    "corresponding_last": 49,
+    "co_corresponding": 12,
+    "middle": 17
+  },
+  "cv_and_visual_gate_results": {
+    "total_cv_candidates": 12,
+    "plates_rendered": 12,
+    "plates_visually_inspected_high_res": 12,
+    "confirmed_net_new_unretracted_duplications": 0,
+    "confirmed_retracted_or_corrected_duplications": 0,
+    "rejected_as_benign_fp": 12,
+    "clean_rate_scanned_papers": "78/78 = 100.0% CLEAN (net-new unretracted image duplication)",
+    "batch1_extra_rejected_s3_duplicate_filenames": [
+      {
+        "pmcid": "PMC6943888",
+        "doi": "10.1186/s40035-019-0179-3",
+        "reason": "Same exact S3 schematic file (40035_2019_179_Fig1_HTML.jpg) listed twice before MD5 dedup upgrade."
+      },
+      {
+        "pmcid": "PMC3733165",
+        "doi": "10.1038/aps.2013.71",
+        "reason": "Same exact S3 PIKE domain schematic file (aps201371f1.jpg) listed twice before MD5 dedup upgrade."
+      }
+    ]
+  },
+  "preexisting_journal_notices_segregated": [
+    {
+      "doi": "10.1038/s41419-025-07700-2",
+      "pmid": "40506436",
+      "pmcid": "PMC12162815",
+      "journal": "Cell death & disease",
+      "year": 2025,
+      "type": "correction_notice",
+      "era": "US_China_collab",
+      "role": "corresponding_last",
+      "title": "Correction to: Cellular energy stress induces AMPK-mediated regulation of glioblastoma cell proliferation by PIKE-A phosphorylation."
+    },
+    {
+      "doi": "10.1016/j.neuron.2025.09.015",
+      "pmid": "40992370",
+      "pmcid": "",
+      "journal": "Neuron",
+      "year": 2025,
+      "type": "correction_notice",
+      "era": "SIAT_CAS_China",
+      "role": "corresponding_last",
+      "title": "Gut-induced alpha-Synuclein and Tau propagation initiate Parkinson's and Alzheimer's disease co-pathology and behavior impairments."
+    },
+    {
+      "doi": "10.1038/s41467-019-13553-z",
+      "pmid": "31772180",
+      "pmcid": "PMC6879502",
+      "journal": "Nature communications",
+      "year": 2019,
+      "type": "correction_notice",
+      "era": "US_China_collab",
+      "role": "corresponding_last",
+      "title": "Author Correction: C/EBPβ regulates delta-secretase expression and mediates pathogenesis in mouse models of Alzheimer's disease."
+    },
+    {
+      "doi": "10.1038/s41401-021-00762-w",
+      "pmid": "34480114",
+      "pmcid": "PMC8975914",
+      "journal": "Acta pharmacologica Sinica",
+      "year": 2022,
+      "type": "correction_notice",
+      "era": "Emory_US",
+      "role": "corresponding_last",
+      "title": "Author Correction: Synergistic suppression of noscapine and conventional chemotherapeutics on human glioblastoma cell growth."
+    }
+  ],
+  "overall_verdict": "CLEAN (0 net-new confirmed image duplications across 78/210 legal OA PMCID papers / 479 native-DPI figures; 4 pre-existing journal correction notices segregated separately)",
+  "hygiene": {
+    "home_path_leaks": 0,
+    "raw_emails": 0,
+    "r2_temp_figures_deleted": true
+  }
+}

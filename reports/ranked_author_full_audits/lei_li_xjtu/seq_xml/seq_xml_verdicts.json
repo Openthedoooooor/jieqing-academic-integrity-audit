@@ -1,0 +1,106 @@
+[
+  {
+    "id": "LL-XJTU-SEQ-SEED-01",
+    "status": "SEED_REVERIFIED",
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation",
+    "defect_type": "WRONG_GENE",
+    "oligo_type": "shRNA",
+    "doi": "10.1002/advs.77298",
+    "pmid": "42627676",
+    "pmcid": "PMC13496282",
+    "year": 2026,
+    "journal": "Advanced Science",
+    "title": "Loss of CYLD on Chromosome 16q Impairs Homologous Recombination and Genomic Stability Through TIRR Degradation",
+    "author_role": "corresponding_last (15/15, corresp=true, ORCID 0000-0003-4928-8722; also listed at pos 5 non-corresp)",
+    "crossref_live_status": "UNRETRACTED (updated_by: [])",
+    "source_artifact": "PMC13496282 JATS XML, Methods Section 4.4",
+    "declared_target": "Human CYLD (shRNA #1)",
+    "sequence": "GGCGCGAGCTGCTCTTCAACG",
+    "full_hairpin": "GGCGCGAGCTGCTCTTCAACGCTCGAGCGTTGAAGAGCAGCTCGCGCC",
+    "blast_verification": {
+      "human_best_hit": "PAK4 (ENST00000599386.5, protein_coding, plus strand, 21/21, 0 mm)",
+      "human_declared_target": "CYLD: no hit (shRNA #2 and #3 both match CYLD ENST00000568704.2 at 21/21, 0 mm)",
+      "mouse_best_hit": "NDUFC1 (ENSMUST00000193279, 5 eff_mm, 16/21)"
+    },
+    "evidence_note": "Independently re-verified prior seed finding: CYLD shRNA #1 21-nt targeting stem matches Human PAK4 with 0 mismatches, whereas shRNA #2 and #3 accurately target Human CYLD."
+  },
+  {
+    "id": "LL-XJTU-SEQ-NEW-01",
+    "status": "NET_NEW",
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation",
+    "defect_type": "IDENTICAL_F_R",
+    "oligo_type": "primer",
+    "doi": "10.1038/s41418-022-00951-y",
+    "pmid": "",
+    "pmcid": "PMC9345960",
+    "year": 2022,
+    "journal": "Cell Death & Differentiation",
+    "title": "ERK1/2 inhibits Cullin 3/SPOP-mediated PrLZ ubiquitination and degradation to modulate prostate cancer progression",
+    "author_role": "corresponding_last (10/10, corresp=true, ORCID 0000-0003-4928-8722)",
+    "crossref_live_status": "UNRETRACTED (updated_by: [])",
+    "source_artifact": "PMC9345960 JATS XML, Materials and Methods",
+    "declared_target": "Human beta-actin (ACTB) qRT-PCR primer pair",
+    "sequence_forward": "TAATCTTCGCCTTAATACTT",
+    "sequence_reverse": "TAATCTTCGCCTTAATACTT",
+    "blast_verification": {
+      "human_best_hit": "ACTB (ENST00000675515.1, protein_coding, plus strand, 20/20, 0 mm) for BOTH Forward and Reverse",
+      "defect": "Forward and Reverse primers are 100% identical (same strand, cannot amplify dsDNA target)."
+    },
+    "verbatim_excerpt": "β-actin (forward primer, 5ʹ-TAATCTTCGCCTTAATACTT-3ʹ; reverse primer, 5ʹ-TAATCTTCGCCTTAATACTT-3ʹ). Relative changes in gene expression were normalized against β-actin.",
+    "evidence_note": "Clear reporting/copy-paste error in internal normalization primer pair; does not by itself prove data fabrication without lab records."
+  },
+  {
+    "id": "LL-XJTU-SEQ-NEW-02",
+    "status": "NET_NEW",
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation (Middle Author — Separate Attribution)",
+    "defect_type": "WRONG_GENE_AND_CROSS_SPECIES",
+    "oligo_type": "primer",
+    "doi": "10.1038/s41556-020-0562-4",
+    "pmid": "",
+    "pmcid": "PMC7484128",
+    "year": 2020,
+    "journal": "Nature Cell Biology",
+    "title": "Acetylation-dependent regulation of PD-L1 nuclear translocation dictates the efficacy of anti-PD-1 immunotherapy",
+    "author_role": "middle (23/27, non-corresponding)",
+    "crossref_live_status": "UNRETRACTED (updated_by: [])",
+    "source_artifact": "ESM: NIHMS1613951-supplement-1613951_Supp_Tab1-9.xlsx, sheet 'Supplementary Table 9'",
+    "defects": [
+      {
+        "rows": "R12-R13",
+        "declared_target": "HLA-A (human)",
+        "forward": "GGACGAAGGAATTTACACCTGC",
+        "reverse": "ACGCTGCATATTAAGAAGCTGT",
+        "blast_result": "Both match Human HHLA2 (ENST00000482099.1, protein_coding, plus/minus, 22/22, 0 mm); NO hit to HLA-A."
+      },
+      {
+        "rows": "R21-R22",
+        "declared_target": "PD-L1 / CD274 (human)",
+        "forward": "CCAAGGCGCAGATCAAAGAGA",
+        "reverse": "AGGACCCAGACTAGCAGCA",
+        "blast_result": "Both match Human PDCD1 / PD-1 (ENST00000343705.3 plus 21/21, ENST00000334409.10 minus 19/19, protein_coding, 0 mm); NO hit to CD274."
+      },
+      {
+        "rows": "R36-R37",
+        "declared_target": "mouse Pd-l2 / Pdcd1lg2",
+        "forward": "GTCTTGGGAGCCAGGGTGAC",
+        "reverse": "TGAAAAGTGCAAATGGCAAGC",
+        "blast_result": "Both match Human PDCD1LG2 (ENST00000397747.5, protein_coding, plus/minus, 20/20 & 21/21, 0 mm); mouse Pdcd1lg2 is 5 mm (Reverse) / no hit (Forward)."
+      }
+    ],
+    "secondary_note": "ICLAC Table 2 (L3 informational): BT-20 (ICLAC-00104, authentic_stock_known) mentioned in cell culture Methods. Not counted as L2.",
+    "evidence_note": "Strictly separated attribution: Lei Li is middle author 23/27 (non-corresponding). All 3 primer-pair mismatches reside in Supplementary Table 9 (.xlsx)."
+  },
+  {
+    "id": "LL-XJTU-ICLAC-FP-01",
+    "status": "CLEARED_FP",
+    "tier": "CLEAN",
+    "doi": "10.1172/jci189048",
+    "pmcid": "PMC12259254",
+    "year": 2025,
+    "token": "SBC2",
+    "reason": "False positive: refers to SPOP-binding consensus (SBC) motifs SBC1 and SBC2 on LMNB2, NOT the SBC-2 bladder cell line."
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "pmid": "31974378",
+    "pmcid": "PMC6978340",
+    "doi": "10.1038/s41467-020-14332-x",
+    "year": 2020,
+    "journal": "Nat Commun",
+    "era": "USTC_China",
+    "author_role": "corresponding_last",
+    "is_seed": true,
+    "audit_status": "LIVE_OOXML_REVERIFIED",
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation",
+    "workbook": "41467_2020_14332_MOESM4_ESM.xlsx",
+    "bytes": 743567,
+    "n_sheets": 108,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "creator": "DELL",
+    "findings": [
+      {
+        "detector": "intra_col_constant_shift",
+        "sheet": "fig4o",
+        "header_labels": [
+          "g.V.",
+          "PLZF.V.",
+          "g.V.+PLZF.V.",
+          "g1+PLZF.V.",
+          "g2+PLZF.V.",
+          "PLZF+g.V.",
+          "g1+PLZF",
+          "g2+PLZF"
+        ],
+        "ranges": "R4 == R2 + 14 and R5 == R3 + 14 across all 8 columns (16/16 cells)",
+        "delta": 14,
+        "target_range_formulas": 0,
+        "sample_R2": [
+          229,
+          237,
+          326,
+          285,
+          258,
+          224,
+          285,
+          1082
+        ],
+        "sample_R4": [
+          243,
+          251,
+          340,
+          299,
+          272,
+          238,
+          299,
+          1096
+        ],
+        "sample_R3": [
+          150,
+          205,
+          226,
+          175,
+          187,
+          238,
+          160,
+          952
+        ],
+        "sample_R5": [
+          164,
+          219,
+          240,
+          189,
+          201,
+          252,
+          174,
+          966
+        ]
+      },
+      {
+        "detector": "intra_col_block_clone",
+        "sheet": "fig4l",
+        "header_labels": [
+          "R1:Activated+T007"
+        ],
+        "range_a": "C2:C66",
+        "range_b": "C67:C131",
+        "exact_matches": "65/65",
+        "target_range_formulas": 0,
+        "sample_a": [
+          0.814,
+          0.886,
+          0.815,
+          0.793,
+          0.896
+        ],
+        "sample_b": [
+          0.814,
+          0.886,
+          0.815,
+          0.793,
+          0.896
+        ]
+      }
+    ],
+    "notes": "Live re-downloaded from AWS S3 pmc-oa-opendata and verified directly in raw OOXML; matches prior master ledger record (cluster_C73_hust_qkwang_chem_gzlab_taoxu)."
+  },
+  {
+    "pmid": "38332012",
+    "pmcid": "PMC10853287",
+    "doi": "10.1038/s41467-024-45208-z",
+    "year": 2024,
+    "journal": "Nat Commun",
+    "era": "USTC_China",
+    "author_role": "corresponding_last",
+    "is_seed": true,
+    "audit_status": "MASTER_LEDGER_CONFIRMED_PARTIAL_S3_REDOWNLOAD",
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation",
+    "workbook": "41467_2024_45208_MOESM11_ESM.zip",
+    "s3_total_bytes": 32502463,
+    "redownloaded_bytes": 12582912,
+    "notes": "Confirmed in live_unique_l1_papers_master.csv (cluster_C90_libai_cas_ion_ahmu): 5 main-figure panels across 4 workbooks including Fig.1_source_data::v (Periphery) A112:A151 == A152:A191 (40 consecutive 10-digit floats) and Fig.3_source_data::j (Lyz2cre Cd1d1fl/fl) B70:B84 == B93:B107 (15 floats). Live S3 key verified (PMC10853287.1/41467_2024_45208_MOESM11_ESM.zip, 32.5 MB); partial transfer stopped at ~12 MB due to transient S3 throughput throttling."
+  },
+  {
+    "pmid": "41620436",
+    "pmcid": "PMC12963607",
+    "doi": "10.1038/s41467-026-69000-3",
+    "year": 2026,
+    "journal": "Nat Commun",
+    "era": "USTC_China",
+    "author_role": "corresponding_last",
+    "is_seed": false,
+    "audit_status": "LIVE_OOXML_AUDITED_CLEAN",
+    "tier": "CLEAN",
+    "investigation_tier": "No Anomaly Detected",
+    "workbook": "41467_2026_69000_MOESM4_ESM.xlsx",
+    "bytes": 3296254,
+    "n_sheets": 82,
+    "n_numeric_vecs": 333,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "creator": "Mint",
+    "findings": [],
+    "deep_scan_results": {
+      "exact_block_clones_len3_plus": 0,
+      "constant_offset_shifts": 0,
+      "partial_group_shifts_70pct": 0,
+      "symmetric_midpoints_3dp": 0
+    },
+    "notes": "Net-new mandatory-Excel Nat Commun paper live downloaded from AWS S3 pmc-oa-opendata and audited with both primary 12-detector OOXML scanner and deep second-pass scan. 0 anomalies detected."
+  }
+]

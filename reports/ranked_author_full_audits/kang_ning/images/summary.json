@@ -1,0 +1,73 @@
+{
+  "author_rank": 114,
+  "author_name": "Kang Ning",
+  "author_name_zh": "宁康",
+  "affiliation": "College of Life Science and Technology, Huazhong University of Science and Technology (HUST) [earlier QIBEBT CAS]",
+  "orcid": "0000-0003-3325-5387",
+  "openalex_id": "A5076346443",
+  "seeds": [
+    "10.1038/s41564-026-02351-1",
+    "10.1186/s12915-021-01070-9"
+  ],
+  "modality": "Modality 3: Legal OA Image Forensics (2-stage CV + SHA256 + Mandatory Local High-Res Visual Gate)",
+  "corpus_denominators": {
+    "europepmc_orcid_total": 204,
+    "europepmc_aff_fullname_added": 12,
+    "target_oa_pmcids_non_preprint_non_correction": 143,
+    "s3_papers_downloaded": 128,
+    "s3_figures_downloaded": 777,
+    "s3_figures_valid_cv_scanned": 762,
+    "s3_figures_raster_rich": 618,
+    "intra_paper_cross_fig_pairs_checked": 2517,
+    "cross_paper_global_pairs_over_thr": 22,
+    "cross_paper_sift_verified": 22,
+    "sha256_exact_duplicate_groups": 1
+  },
+  "triage_and_visual_gate": {
+    "raw_cv_candidates": 194,
+    "raw_raster_rich_candidates": 160,
+    "plates_rendered_and_visually_inspected": 26,
+    "plates_confirmed_benign_fp": 25,
+    "plates_confirmed_anomaly": 1
+  },
+  "clean_denominators": {
+    "papers_scanned": 128,
+    "papers_clean": 127,
+    "papers_with_verified_duplicate_figure": 1,
+    "clean_rate_pct": 99.22,
+    "raster_microscopy_blot_duplications_found": 0,
+    "vector_or_plot_byte_identical_duplications_found": 1
+  },
+  "verified_hits": [
+    {
+      "tier": "L1 (Priority Investigation — Accidental Upload vs Reuse Pending Author Response)",
+      "modality": "image_duplicate_figure",
+      "pmcid": "PMC4512773",
+      "pmid": "26213658",
+      "doi": "10.7717/peerj.993",
+      "year": 2015,
+      "journal": "PeerJ",
+      "title": "MetaBoot: a machine learning framework of taxonomical biomarker discovery for different microbial communities based on metagenomic data.",
+      "author_role": "last (4/4, senior author, QIBEBT CAS)",
+      "duplicate_pair": "Figure 7 (peerj-03-993-g007.jpg) vs Figure 9 (peerj-03-993-g009.jpg)",
+      "sha256_both_identical": "00889e78a8fe7ede3260c4e0b483bf7b41761d9469fcd1ca65b331fa2d339bfe",
+      "file_size_bytes": 24349,
+      "cv_metrics": {
+        "inliers": 275,
+        "hp_ncc": 1.0,
+        "diffmap_zero_pixel_diff": true
+      },
+      "caption_mismatch": {
+        "fig_7": "synthetic dataset S3",
+        "fig_9": "oral dataset1"
+      },
+      "crossref_live_status": "UNRETRACTED (updated-by: None, update-to: None)",
+      "plate_path": "plates/plate_17_intra_paper_cross_fig_PMC4512773.jpg"
+    }
+  ],
+  "hygiene": {
+    "home_path_leaks": 0,
+    "raw_emails": 0,
+    "r2_temp_cleaned": true
+  }
+}

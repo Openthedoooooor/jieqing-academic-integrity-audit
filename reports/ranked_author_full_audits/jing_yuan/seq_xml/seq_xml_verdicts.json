@@ -1,0 +1,46 @@
+{
+  "verdicts": [
+    {
+      "verdict_id": "JY-SEQ-001",
+      "status": "VERIFIED_L1_COPY_PASTE",
+      "severity_tier": "L1 (pure F==R copy-paste; primer-table reporting defect)",
+      "investigation_tier": "Orange — Qualified (primer-table documentation copy-paste; does not by itself imply data fabrication)",
+      "modality": "ESM .xlsx Oligo Table (parasite-safe)",
+      "pmcid": "PMC9293000",
+      "pmid": "35775739",
+      "doi": "10.7554/elife.77447",
+      "year": 2022,
+      "journal": "eLife",
+      "author_role": "corr_or_last",
+      "era_aff": "XMU_China",
+      "title": "Inner membrane complex proteomics reveals a palmitoylation regulation critical for intraerythrocytic development of malaria parasite.",
+      "artifact": "elife-77447-supp3.xlsx (Sheet2, cells D84 & F84)",
+      "section": "Oligos for PCR-based site mutagenesis",
+      "label": "cdpk1_C252A — VWSCGVI (249-255 residues) replaced with VWSAGVI",
+      "forward_seq_44nt": "AATGAAAAATGTGATGTCTGGTCAGCTGGTGTAATTATGTATAT",
+      "reverse_seq_44nt": "AATGAAAAATGTGATGTCTGGTCAGCTGGTGTAATTATGTATAT",
+      "evidence_summary": "Exact verbatim 44-nt copy-paste: Forward primer (cell D84) and Reverse primer (cell F84) are 100% identical same-strand sequences rather than reverse-complementary mutagenesis primers. All other 6 mutagenesis rows in the same section (R077-R083: dhhc2_C128A, humanized dhhc2_C128A, gap45_C5A, gap45_C140A, gap45_C156A/C158A, gap45_C169A/C172A, cdpk1_C3A) are properly reverse-complementary.",
+      "species_class": "parasite_or_vector (Plasmodium yoelii 17XNL)",
+      "blast_against_human_mouse_used": false,
+      "crossref_live_retracted": false,
+      "crossref_live_correction": false,
+      "crossref_updated_by": []
+    }
+  ],
+  "cleared_alerts": [
+    {
+      "alert_id": "JY-CLR-001",
+      "status": "CLEARED_BENIGN_0FP",
+      "pmcid": "PMC9293000",
+      "doi": "10.7554/elife.77447",
+      "artifact": "elife-77447-supp3.xlsx (Sheet2, rows R044, R045, R047, R048)",
+      "labels": [
+        "Pisp3-BirA*-Cyto",
+        "Pisp3-Tb-Cyto",
+        "Pisp1-BirA*-Cyto",
+        "Pisp1-Tb-Cyto"
+      ],
+      "reason_cleared": "Intentional shared cytoplasmic control HA-tag duplex oligo (NheI+ATG+HA-tag F and NcoI+HA-tag-RC R) used across both isp3- and isp1-promoter BioID/TurboID cytoplasmic control plasmids (contrasted against the IMC localization signal peptide in row R046)."
+    }
+  ]
+}

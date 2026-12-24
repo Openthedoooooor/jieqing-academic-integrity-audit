@@ -1,0 +1,81 @@
+{
+  "author": "Lei Li (李磊)",
+  "institution": "Department of Urology, First Affiliated Hospital of Xi'an Jiaotong University",
+  "orcid": "0000-0003-4928-8722",
+  "openalex_id": "A5100754578",
+  "ranking_csv_note": "Prompt referred to Rank 116; current author_ranking_batches_of_5.csv lists Lei Li at overall_rank=117, batch_number=23 (Rank 116 is Keqiang Ye).",
+  "modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM .docx/.xlsx + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+  "seeds": [
+    "10.1002/advs.77298",
+    "10.1038/s41556-025-01610-3"
+  ],
+  "corpus": {
+    "union_candidates_initial": 86,
+    "expanded_epmc_unseen_candidates": 320,
+    "verified_total": 143,
+    "verified_with_pmcid": 64,
+    "purged_homonyms_total": 263,
+    "purged_reasons": {
+      "not_exact_lei_li_name": 238,
+      "failed_strict_firewall": 14,
+      "xjtu_non_urology_department": 9,
+      "non_xjtu_homonym": 2
+    },
+    "keep_reasons": {
+      "exact_name_xjtu_urology": 105,
+      "orcid_plus_xjtu_or_uro": 18,
+      "exact_name_paper_xjtu_uro_topic": 17,
+      "seed": 2,
+      "exact_name_xjtu_first_hosp_uro_or_collab": 1
+    },
+    "openalex_note": "OpenAlex API returned HTTP 429 during corpus pull; EuropePMC ORCID + strict XJTU/Urology + Dalin He/Chawnshang Chang queries were used instead."
+  },
+  "harvest": {
+    "xml_downloaded_ok": 64,
+    "xml_failed": 0,
+    "esm_listed_total": 48,
+    "esm_downloaded_files": 43,
+    "esm_papers_with_files": 26,
+    "esm_failed_files": 5,
+    "seed_xml_status": {
+      "10.1002/advs.77298": true,
+      "10.1038/s41556-025-01610-3": false
+    }
+  },
+  "screening_denominators": {
+    "xml_papers_audited": 64,
+    "esm_files_parsed": 43,
+    "seq_bearing_papers": 28,
+    "total_oligos_extracted": 311,
+    "unique_oligos_blasted": 288,
+    "stage1_blast_candidates": 123,
+    "stage1_blast_candidate_papers": 20,
+    "iclac_v14_entries_loaded": 608,
+    "math_checks_evaluated": {
+      "statcheck_n": 0,
+      "fraction_pct_n": 2,
+      "effect_ci_n": 18
+    }
+  },
+  "verified_findings_summary": {
+    "seed_reverified_l1_papers": 1,
+    "net_new_l1_papers_corresponding_last": 1,
+    "net_new_l1_papers_middle_author": 1,
+    "net_new_l1_total_papers": 2,
+    "total_l1_papers_incl_seed": 3,
+    "clean_xml_papers": 61,
+    "clean_xml_denominator": "61/64 (95.3% CLEAN)",
+    "clean_seq_papers": 25,
+    "clean_seq_denominator": "25/28 (89.3% CLEAN)",
+    "clean_corresponding_last_seq_note": "Excluding middle-author PMC7484128, 2/28 seq-bearing papers (1 seed + 1 net-new) are Lei Li corresponding-last L1 findings.",
+    "iclac_table1_l2_hits": 0,
+    "iclac_table2_l3_notes": 1,
+    "iclac_cleared_fps": 1,
+    "math_anomalies": 0
+  },
+  "hygiene": {
+    "home_path_leaks": 0,
+    "raw_emails": 0,
+    "r1_bulky_temp_cleaned": true
+  }
+}

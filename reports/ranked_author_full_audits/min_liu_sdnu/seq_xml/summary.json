@@ -1,0 +1,96 @@
+{
+  "author": {
+    "rank": 118,
+    "name": "Min Liu (刘敏)",
+    "orcid": "0000-0002-1626-7100",
+    "openalex_id": "A5100343883",
+    "verified_institutions": [
+      "Shandong Normal University (SDNU_China)",
+      "Nankai University (Nankai_China)"
+    ],
+    "domain": "Cytoskeleton / Microtubules / Cilia / Centrosomes (Jun Zhou lab)",
+    "seeds": [
+      "10.1038/s41467-026-76995-2",
+      "10.1371/journal.pbio.3003975"
+    ]
+  },
+  "modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM .docx/.xlsx + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+  "audit_date": "2026-12-24",
+  "disambiguation": {
+    "raw_candidates_merged": 216,
+    "sources": "ORCID v3.0 + EuropePMC (proper firstName/lastName) + PubMed E-utilities",
+    "openalex_note": "OpenAlex A5100343883 API returned HTTP 429 on bulk works pagination (profile contained 351 works with extreme multi-institution homonym collision); seed DOIs resolved cleanly.",
+    "purged_homonyms_total": 71,
+    "purge_reasons": {
+      "purged_other_institution": 37,
+      "purged_homonym_hospital": 13,
+      "purged_same_univ_no_cellbio_or_jz": 10,
+      "purged_same_univ_bad_domain": 9,
+      "purged_nankai_no_jz_no_cytoskel": 1,
+      "purged_homonym_sdu_not_sdnu": 1
+    },
+    "kept_total_incl_notices": 145,
+    "notices_excluded": 2,
+    "kept_non_notice": 143,
+    "era_split": {
+      "SDNU_China": 96,
+      "Nankai_China": 47
+    },
+    "shared_with_Jun_Zhou_split": {
+      "true": 122,
+      "false": 21
+    },
+    "author_positions": {
+      "last": 30,
+      "middle": 105,
+      "first": 8
+    },
+    "kept_with_pmcid": 81,
+    "kept_oa_pmc_flagged": 63
+  },
+  "clean_denominators": {
+    "pmcid_targets": 81,
+    "xml_downloaded_and_scanned": 80,
+    "xml_unavailable": 1,
+    "esm_links_found_in_xml": 71,
+    "esm_xlsx_downloaded_and_scanned": 11,
+    "esm_failed_cdn_or_non_table": 60,
+    "papers_with_extracted_oligos": 28,
+    "unique_oligo_entries_blasted": 210,
+    "unique_sequences_blasted": 174,
+    "iclac_v14_entries_loaded": 608,
+    "iclac_v14_table1_entries": 560,
+    "iclac_v14_table2_entries": 48,
+    "iclac_regex_patterns_compiled": 652
+  },
+  "findings_summary": {
+    "L1_verified_oligo_wrong_target": 1,
+    "L1_same_row_F_eq_R": 0,
+    "L1_cross_species_swap": 0,
+    "L1_nc_hijack": 0,
+    "L2_undisclosed_ICLAC_v14_table1": 2,
+    "L3_ICLAC_v14_table2": 2,
+    "statcheck_verified": 0,
+    "clinical_ml_math_verified": 0,
+    "raw_alerts_cleared_as_benign_FP": {
+      "blast_raw_alerts_total": 65,
+      "blast_verified_L1": 1,
+      "blast_cleared_FP": 64,
+      "iclac_raw_candidates_total": 13,
+      "iclac_verified_L2": 2,
+      "iclac_verified_L3": 2,
+      "iclac_cleared_FP": 9
+    },
+    "clean_rates": {
+      "oligo_blast_clean_papers": "27/28 (96.4% CLEAN)",
+      "iclac_v14_table1_clean_papers": "78/80 (97.5% CLEAN)",
+      "statcheck_clean_papers": "80/80 (100.0% CLEAN)",
+      "clinical_ml_math_clean_papers": "80/80 (100.0% CLEAN)"
+    }
+  },
+  "hygiene": {
+    "home_path_leaks": 0,
+    "raw_emails": 0,
+    "external_controls_contaminated": 0
+  }
+}

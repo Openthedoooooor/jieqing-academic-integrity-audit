@@ -131,7 +131,7 @@ Automated screening easily generates high false-positive noise and confirmation 
 │   ├── cluster_C1..C259/                            # 259 institutional and regional cohort reports
 │   └── method_M1..M41/                              # 41 blinded control, trend & methodology reports
 ├── ledger/macro_analysis/                           # Global deduplicated ledger, 17-yr series & compliance table
-├── case_studies/                                    # 118 bilingual full-career dossiers (Top-110 + 8 CAMS/PUMC)
+├── case_studies/                                    # 128 bilingual full-career dossiers (Top-120 + 8 CAMS/PUMC)
 │   ├── Wen_Liu_XMU/                                 # [Batch 1] Xiamen Univ. · 115 papers · Excel 1/13 · Primers 2/8
 │   ├── Yuguo_Chen_SDU_Qilu/                         # [Batch 1] SDU Qilu Hosp. · 480 papers · Excel 5/13
 │   ├── Peng_Jiang_Tsinghua/                         # [Batch 1] Tsinghua Univ. · 54 papers · Excel 6/12 · 0/21 Images
@@ -242,6 +242,16 @@ Automated screening easily generates high false-positive noise and confirmation 
 │   ├── Jiang_Wei_Wu_NWAFU/                          # [Batch 22] NWAFU · 46 rec. · tri-modal (5/9+MuRF-1+4C/5C)
 │   ├── Jianqing_Wu_Jiangsu_Prov_Hosp/               # [Batch 22] JSPH · 97 papers · CDD19 2C≡6C + NC25 S-Fig8D
 │   ├── Jianxiang_Zhang_AMU/                         # [Batch 22] AMU · 141 rec. · 5-sheet walk + '9283' tail
+│   ├── Jing_Yuan_XMU/                               # [Batch 23] XMU · 34 rec. · legacy .xls eL22 dual-modal
+│   ├── Jingdun_Xie_SYSUCC/                          # [Batch 23] SYSUCC · 76 rec. · JCI24 94/95 sheets clean
+│   ├── Kai_Li_SMU_3rd_Hosp/                         # [Batch 23] SMU 3rd · 36 pap. · 2 new seq + PII note
+│   ├── Kang_Ning_HUST/                              # [Batch 23] HUST · 172 wks · 32/32 new wk/97 XML clean
+│   ├── Keqiang_Ye_SIAT_CAS_Emory/                   # [Batch 23] SIAT/Emory · 263 pap. · +JCI25 & 78 img clean
+│   ├── Lei_Li_XJTU_1st_Hosp/                        # [Batch 24] XJTU 1st · 126 pap. · last retr. + 2 new seq
+│   ├── Li_Bai_USTC/                                 # [Batch 24] USTC/UChicago · 56 pap. · new NC26/24 img clean
+│   ├── Min_Liu_SDNU_Nankai/                         # [Batch 24] SDNU/Nankai · 145 pap. · new EMBO25 340+CDD24
+│   ├── Qian_Li_SJTU_Med/                            # [Batch 24] SJTU Med. · 42 pap. · new eL21 71-frame Ca2+
+│   ├── Qinghua_Zhou_Jinan_Univ/                     # [Batch 24] Jinan Univ. · 64 rec. · 4/4 last + 4 live <f>
 │   ├── Bo_Huang_IBMS_CAMS/                          # [CAMS 01] IBMS · 259 papers · multi-modal dossier
 │   ├── Zhuo-Wei_Hu_IMM_CAMS/                        # [CAMS 02] IMM · 165 papers · Source Data & retraction audit
 │   ├── Yanni_Ma_IBMS_CAMS/                          # [CAMS 03] IBMS · 70 papers · stratified roles & clean controls
@@ -254,15 +264,15 @@ Automated screening easily generates high false-positive noise and confirmation 
 └── .gitignore                                       # Excludes copyrighted PDFs, raw media, caches & private files
 ```
 
-> **118-Folder Bilingual Case Studies Library (`case_studies/` / `具体案例/`)**: To avoid viewing any single paper outside its career context, this repository archives two series totaling **118 full-career dossiers**:
-> - **National Top-Ranked Authors — Batches 1–22 (Top-110 Complete, 5 per batch)**: Selected strictly in descending order from the ORCID-disambiguated global queue of **`237` multi-hit investigators** (`≥ 2` confirmed priority L1 papers). Across Batches 21–22 (`1` middle-author retraction, `0` EOCs, `23` routine corrected papers/pairs), highlights include **Jiang Wei Wu** (NWAFU; tri-modal convergence: `5/9` *PLoS* last-author L1 incl. `2` net-new + `MuRF-1→Cdkn1a` BLAST + *Cells* 2020 `Fig.4C/5C` L2 panel-assembly dup.), **Hao Wang** (NCNST CAS; net-new *Nat Commun* 2022 `3,601/3,601` bit-identical HPLC chromatogram), **Jianqing Wu** (JSPH; native-PDF confirmation of *CDD* 2019 `Fig.2C≡6C` + *Nat Commun* 2025 `S-Fig8D` `75/75`), **Guoliang Cui** (USTC / ex-DKFZ; `0` US/DE-only anomalies vs `3/5` CN-DE collab cluster), **Guilian Zhang** (XJTU 2nd; net-new *Front Public Health* 2024 `MS==PD` L2), **Jianxiang Zhang** (AMU; *NC22* 5-sheet walk + *NC25* `'9283'` tail `29.5×`), **Feng Rao**, **Guangshuo Ou**, **Guoliang Qing**, and **Hongjie Yao**. (Batches 1–20: **Wen Liu–Feifan Guo**; Batches 21–22: **Feng Rao, Guangshuo Ou, Guilian Zhang, Guoliang Cui, Guoliang Qing, Hao Wang, Hongjie Yao, Jiang Wei Wu, Jianqing Wu, Jianxiang Zhang**).
+> **128-Folder Bilingual Case Studies Library (`case_studies/` / `具体案例/`)**: To avoid viewing any single paper outside its career context, this repository archives two series totaling **128 full-career dossiers**:
+> - **National Top-Ranked Authors — Batches 1–24 (Top-120 Complete, 5 per batch)**: Selected strictly in descending order from the ORCID-disambiguated global queue of **`237` multi-hit investigators** (`≥ 2` confirmed priority L1 papers). Across Batches 23–24 (`2` retractions, `1` last-author Editor's Note, `33` routine corrected papers), highlights include **Min Liu** (SDNU; `87.6%` overlap w/ R14 Jun Zhou; net-new *EMBO reports* 2025 `340`-cell zero-formula clone + *CDD* 2024 `VHL→ZHX2` shRNA), **Qinghua Zhou** (Jinan Univ.; `4/9` Excel flags all last-author, incl. *Nat Commun* 2026 `4` live `<f>=AH+6</f>` + net-new *Commun Biol* 2023 + *Nat Commun* 2021 comet assay), **Jing Yuan** (XMU; legacy `.xls` *eLife* 2022 `p=2.98×10⁻¹²` dual-modal convergence), **Keqiang Ye** (SIAT CAS / ex-Emory; net-new *JCI* 2025 & Emory middle *eLife* 2021 + `78/78` images clean), **Qian Li** (SJTU Med.; net-new *eLife* 2021 `71`-frame calcium-imaging dup.), **Kai Li** (`2` net-new primer errors + PII governance note), **Lei Li** (last retraction + `2` net-new primer papers), **Kang Ning** (`32/32` net-new Excel & `97/97` XML clean + *PeerJ* 2015 `Fig.7/9` byte-identical boxplot), **Jingdun Xie**, and **Li Bai**. (Batches 1–22: **Wen Liu–Jianxiang Zhang**; Batches 23–24: **Jing Yuan, Jingdun Xie, Kai Li, Kang Ning, Keqiang Ye, Lei Li, Li Bai, Min Liu, Qian Li, Qinghua Zhou**).
 > - **CAMS/PUMC Cross-Institute Series (8 dossiers)**: Spanning the Institute of Basic Medical Sciences (IBMS), the Institute of Materia Medica (IMM), and the Cancer Hospital (CHCAMS/SKLMO), covering **Bo Huang, Zhuo-Wei Hu, Yanni Ma, Fang Hua, Sen Zhang, Pingping Li**, the **IMM/IBMS Three-Lab Source-Data Cluster (Yao Ma / Ye Zhang / Yiqun Geng)**, and a full-career **same-institution clean-control contrast — Yan Wang (SKLMO, Cancer Hospital: `0/11` OA Excel, `0/29` OA Images, `0` retractions)** — empirically validating the pipeline's zero-false-positive discipline inside the same parent institution.
 
 ### Key Entry Points (English Documentation & Datasets)
 
 | Resource | Link | Scope |
 |---|---|---|
-| **118-Folder Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | National Top-110 Complete (Batches 1–22) + 8 CAMS/PUMC dossiers incl. Yan Wang clean control (`0/11` Excel, `0/29` Images) |
+| **128-Folder Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | National Top-120 Complete (Batches 1–24) + 8 CAMS/PUMC dossiers incl. Yan Wang clean control (`0/11` Excel, `0/29` Images) |
 | **Global 5-Author Batch Ranking Queue (`237` PIs)** | [`Markdown`](reports/ranked_author_full_audits/author_ranking_batches_of_5.md) · [`CSV`](reports/ranked_author_full_audits/author_ranking_batches_of_5.csv) | ORCID-disambiguated descending queue across 46+ batches of 5 investigators |
 | **Independent Cross-Verification Report** | [`reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md`](reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md) | Full calibrated disposition of 1,539 candidate anomalies & survival of core findings |
 | **Fraud Taxonomy & Detection Methodology** | [`docs/fraud_taxonomy_and_detection_methodology_en.md`](docs/fraud_taxonomy_and_detection_methodology_en.md) | Six-modal forensic framework, Source Data XML checks & 13 benign-trap controls |

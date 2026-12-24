@@ -1,0 +1,176 @@
+[
+  {
+    "pmcid": "PMC12957315",
+    "pmid": "41611679",
+    "doi": "10.1038/s41467-026-68813-6",
+    "year": 2026,
+    "journal": "Nat Commun",
+    "role": "corresponding_last (13/13)",
+    "is_seed": true,
+    "is_net_new": false,
+    "workbook": "Source data file.xlsx",
+    "sheets": 17,
+    "workbook_total_formulas": 280,
+    "target_range_formulas": "4 live formulas (Fig. 4!AI81=AH81+6; Fig. 5!AI76=AH76+6, AI77=AH77+6, AI116=AH116+6); remaining 99 shifted rows pasted as values (<f>=None)",
+    "verdict": "L1_PRIORITY_INVESTIGATION",
+    "detectors_triggered": [
+      "D7_live_fabrication_formula",
+      "D2_constant_offset_decimal_tail_lock",
+      "D1_cross_sheet_exact_clone"
+    ],
+    "evidence": [
+      "Fig. 4 ('Fig. 4g', ges-1p::mitoGFP hermaphrodites, EV N2 vs EV alkb-1D247A): 51 rows satisfy AI - AH == +6.000 exactly, including live unremoved formula AI81=AH81+6 (11.516 -> 17.516).",
+      "Fig. 5 ('Figure 5f', ges-1p::mitoGFP hermaphrodites, WT vs alkb-1D247A, skn-1 RNAi -, atfs-1 RNAi -): 52 rows satisfy AI - AH == +6.000 exactly, including 3 live unremoved formulas AI76=AH76+6 (13.311 -> 19.311), AI77=AH77+6 (10.903 -> 16.903), and AI116=AH116+6 (11.516 -> 17.516).",
+      "Cross-sheet overlap: Fig. 4!AH81:AI85 (11.516..11.531 / 17.516..17.531) is bit-identical to Fig. 5!AH116:AI120.",
+      "FP rejected: Fig. S2 Distance_(inches) col A vs col F is an ImageJ plot-profile x-axis, not data fabrication."
+    ]
+  },
+  {
+    "pmcid": "PMC8828817",
+    "pmid": "35140229",
+    "doi": "10.1038/s41467-022-28469-4",
+    "year": 2022,
+    "journal": "Nat Commun",
+    "role": "corresponding_last (12/12)",
+    "is_seed": true,
+    "is_net_new": false,
+    "workbook": "source data-V2.xlsx",
+    "sheets": 43,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "verdict": "L1_PRIORITY_INVESTIGATION",
+    "detectors_triggered": [
+      "D1_exact_cross_group_clone",
+      "D2_constant_offset_partial_group_tail_lock",
+      "D3_exact_constant_ratio"
+    ],
+    "evidence": [
+      "Fig 1d (sheet_total_formulas=0): EXP.1 P0 treatment (Col B) vs EXP.3 P0 treatment (Col S) shows 12/14 (85.7%) high-precision 5-decimal rows shifted by exact -5.000000 (e.g., 475.61711 -> 470.61711, 351.60020 -> 346.60020, 436.61664 -> 431.61664, 373.69508 -> 368.69508).",
+      "Fig 1d: 13 exact 5-decimal floats from EXP.1 F2 treatment (Col F) appear verbatim in EXP.3 P0 control (Col T) (e.g., 147.0614, 117.24906, 197.51117, 182.60115, 151.42430).",
+      "Fig 1d: EXP.1 P0 control (Col C) vs EXP.2 P0 control (Col L) shows exact clones and +1.000000 shifts preserving 6 decimal places.",
+      "Fig 1f & Fig 1i: exact +1.0/-1.0/-2.0 integer shifts preserving 5 decimal places.",
+      "Fig 3b: Col F (EXP.1 F1 treatment) vs Col H (EXP.1 F2 treatment) shows 32 rows satisfying F - H == +0.380000 exactly (e.g., 148.16 -> 147.78, 127.31 -> 126.93, 145.32 -> 144.94).",
+      "Fig 3c: EXP.1 P0 Control/treatment (Cols C, D) cloned verbatim into EXP.3 P0 Control/treatment (Cols S, T).",
+      "Fig S9: Col C (Treatment) vs Col F (Treatment), n=30, exact constant ratio F/C = 1.041666666667 (= 25/24 to 12 dp, min==max, r=0.9999999999999998, max_residual=1.7e-13)."
+    ]
+  },
+  {
+    "pmcid": "PMC7817833",
+    "pmid": "33473107",
+    "doi": "10.1038/s41467-020-20780-2",
+    "year": 2021,
+    "journal": "Nat Commun",
+    "role": "corresponding_last (11/11)",
+    "is_seed": false,
+    "is_net_new": true,
+    "workbook": "41467_2020_20780_MOESM4_ESM.xlsx",
+    "sheets": null,
+    "workbook_total_formulas": null,
+    "target_range_formulas": 0,
+    "verdict": "L1_QUALIFIED_PENDING_FIGURE_LEGEND_CHECK",
+    "detectors_triggered": [
+      "D1_exact_cross_panel_clone"
+    ],
+    "evidence": [
+      "Sheet 'Graphs-Main data' (sheet_total_formulas=0): Fig.6B (Cols B-E: WT CT, ENDOG OE CT, WT Eto, ENDOG OE Eto) vs Fig.6C (Cols G-J: identical headers) share 48+48+48+47 = 191 bit-identical 5-6 decimal floats across rows 300-347 (e.g., 0.471819, 4.4799, 6.05015, 14.2847, 8.65231, 48.3069).",
+      "Requires visual figure-legend check to confirm whether Fig.6C measures a distinct biological readout vs re-plotting the exact same dataset as Fig.6B."
+    ]
+  },
+  {
+    "pmcid": "PMC10241914",
+    "pmid": "37277441",
+    "doi": "10.1038/s42003-023-04957-1",
+    "year": 2023,
+    "journal": "Commun Biol",
+    "role": "corresponding_last (10/10)",
+    "is_seed": false,
+    "is_net_new": true,
+    "workbook": "42003_2023_4957_MOESM4_ESM.xlsx",
+    "sheets": 34,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "verdict": "L1_PRIORITY_INVESTIGATION",
+    "detectors_triggered": [
+      "D1_cross_protein_row_clone"
+    ],
+    "evidence": [
+      "Sheet 'Fig5F' ('Western blots quantification', sheet_total_formulas=0): Two distinct proteins, HIF1α (Row 9) and PKM2 (Row 10), share 4 bit-identical 6-decimal-place floats (F=0.901586, G=1.098414, J=0.504362, K=0.318286), while their adjacent replicates differ (H: 1.0038279 vs 1.003886; I: 1.032814 vs 1.097329; L: 0.493028 vs 0.503927; M: 0.502937 vs 0.4392019).",
+      "FP explicitly rejected: pLKO.1 F+G = 2.000000 symmetry across all 6 rows is benign normalization to a 2-replicate control mean."
+    ]
+  },
+  {
+    "pmcid": "PMC11926267",
+    "pmid": "40108172",
+    "doi": "10.1038/s41467-025-57992-3",
+    "year": 2025,
+    "journal": "Nat Commun",
+    "role": "verified_corpus",
+    "is_seed": false,
+    "is_net_new": false,
+    "workbook": "MOESM3 + MOESM4 (7 valid workbooks; MOESM6_ESM.zip 5.1 MB timed out)",
+    "verdict": "CLEAN",
+    "evidence": [
+      "0 raw alerts across all 7 scanned workbooks."
+    ]
+  },
+  {
+    "pmcid": "PMC6902283",
+    "pmid": "31849989",
+    "doi": "10.3389/fgene.2019.01162",
+    "year": 2019,
+    "journal": "Front Genet",
+    "role": "verified_corpus",
+    "is_seed": false,
+    "is_net_new": false,
+    "workbook": "Table_1..5.xlsx (5 valid workbooks)",
+    "verdict": "CLEAN",
+    "evidence": [
+      "0 raw alerts across all 5 scanned workbooks."
+    ]
+  },
+  {
+    "pmcid": "PMC6548944",
+    "pmid": "31179213",
+    "doi": "10.1002/advs.201802332",
+    "year": 2019,
+    "journal": "Adv Sci (Weinh)",
+    "role": "middle (2/20)",
+    "is_seed": false,
+    "is_net_new": false,
+    "workbook": "ADVS-6-1802332-s002.xlsx (8 sheets)",
+    "verdict": "CLEAN_FP_REJECTED",
+    "evidence": [
+      "FP Trap #3 rejected: Table S7 DNA concentration (ng/uL) x 50 uL = DNA input (ng) (slope=50.0, r=1.0)."
+    ]
+  },
+  {
+    "pmcid": "PMC9393010",
+    "pmid": "35999846",
+    "doi": "10.7717/peerj.13922",
+    "year": 2022,
+    "journal": "PeerJ",
+    "role": "corresponding_last (11/11)",
+    "is_seed": false,
+    "is_net_new": false,
+    "workbook": "peerj-10-13922-s005.xlsx + s006.xlsx",
+    "verdict": "CLEAN_FP_REJECTED",
+    "evidence": [
+      "FP rejected: s006 is a public TCGA RNA-seq expression matrix (67,153 cells, 29.26% vs 28% adjacency skew)."
+    ]
+  },
+  {
+    "pmcid": "PMC10545829",
+    "pmid": "37783675",
+    "doi": "10.1038/s41467-023-41881-8",
+    "year": 2023,
+    "journal": "Nat Commun",
+    "role": "middle (8/10)",
+    "is_seed": false,
+    "is_net_new": false,
+    "workbook": "8 valid workbooks (MOESM8 flagged raw)",
+    "verdict": "CLEAN_FP_REJECTED",
+    "evidence": [
+      "FP rejected: MOESM8 is an edgeR piRNA differential expression table with scientific-notation mantissa artifact."
+    ]
+  }
+]

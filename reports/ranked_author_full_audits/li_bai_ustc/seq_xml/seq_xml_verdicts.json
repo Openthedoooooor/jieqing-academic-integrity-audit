@@ -1,0 +1,401 @@
+{
+  "rank": 117,
+  "target": "Li Bai (白丽, USTC / formerly UChicago Albert Bendelac lab)",
+  "overall_status": "CLEAN",
+  "verified_L1": [],
+  "verified_L2": [],
+  "verified_L3": [],
+  "purged_homonyms": [
+    {
+      "doi": "10.1111/cei.12907",
+      "pmid": "27891589",
+      "year": 2017,
+      "journal": "Clinical and experimental immunology",
+      "title": "Critical roles of conventional dendritic cells in promoting T cell-dependent hepatitis through regulating natural killer",
+      "lb_aff": "Collaborative Innovation Center for Biotherapy, Sichuan University, Chengdu, Sichuan, China.",
+      "reason": "pubmed_homonym_nonbio_or_inst"
+    },
+    {
+      "doi": "10.1016/j.esmoop.2021.100341",
+      "pmid": "34973513",
+      "year": 2022,
+      "journal": "ESMO open",
+      "title": "Pembrolizumab versus chemotherapy for patients with esophageal squamous cell carcinoma enrolled in the randomized KEYNOT",
+      "lb_aff": "Chinese PLA General Hospital, Beijing, China.",
+      "reason": "pubmed_ustc_nonbio_or_unverified"
+    },
+    {
+      "doi": "10.1158/1541-7786.mcr-24-0499",
+      "pmid": "40168500",
+      "year": 2025,
+      "journal": "Molecular cancer research : MCR",
+      "title": "m6A-Modified SFTA1P Acts as a Tumor Suppressor in Non-Small Cell Lung Cancer by Regulating TGFBR2 and P-TEFb.",
+      "lb_aff": "Department of Respiratory Disease, Xinqiao Hospital, the Second Affiliated Hospital of Army Medical University (Third Military Medical University), Ch",
+      "reason": "pubmed_homonym_nonbio_or_inst"
+    }
+  ],
+  "cleared_false_positives": [
+    {
+      "category": "wrong_target_candidate",
+      "count": 1,
+      "pmcid": "PMC2118556",
+      "doi": "10.1084/jem.20061568",
+      "seq": "CTCTGGAAAGCTGTGGCGTGATGG",
+      "claimed": "Rat gapdh",
+      "blast_result": "100.0% (24/24, 0 mm) match to Rattus norvegicus Gapdh (XR_015675015.1); paired reverse primer also 100.0% (25/25, 0 mm).",
+      "verdict": "BENIGN_FP",
+      "reason": "Metadata table column format mismatch (ref|...| accession instead of symbol) masked valid Gapdh match."
+    },
+    {
+      "category": "wrong_target_candidate",
+      "count": 5,
+      "pmcid": "PMC3743557",
+      "doi": "10.1002/eji.201242531",
+      "seqs": [
+        "CTGTCAACTTCAAGAAAGCAGCGAAA (Vd1 -> TRDV1)",
+        "TGGGAGAGATGACAATAGCAGGATC (Cd -> TRDC/TRD-AS1)",
+        "CTATGACGTCTCCACCGCAAGG (Vg3 -> TRGV3)",
+        "TGGTGAAGTCATACAGTTCCTGGTG (Vg9 -> TRGV9)",
+        "GAATCGTGTTGCTCTTCTTTTCTTGCC (Cg -> TRGC1/TRGC2/TARP)"
+      ],
+      "verdict": "BENIGN_FP",
+      "reason": "Inline text format placed gene label AFTER the primer sequence; all 5 match declared human TCR genes at 100% identity."
+    },
+    {
+      "category": "wrong_target_candidate",
+      "count": 2,
+      "pmcid": "PMC5670109",
+      "doi": "10.3389/fimmu.2017.01414",
+      "seqs": [
+        "TGGAATCCTGTGGCATCCATGAAA",
+        "TAAAACGCAGCTCAGTAACAGTCCG"
+      ],
+      "claimed": "beta-actin (sense/antisense)",
+      "blast_result": "Both 100.0% match mouse Actb.",
+      "verdict": "BENIGN_FP",
+      "reason": "Unicode Greek beta broke ASCII symbol tokenization."
+    },
+    {
+      "category": "wrong_target_candidate",
+      "count": 2,
+      "pmcid": "PMC7552397",
+      "doi": "10.1038/s41421-020-00201-w",
+      "seqs": [
+        "CATGTACGTTGCTATCCAGGC",
+        "CTCCTTAATGTCACGCACGAT"
+      ],
+      "claimed": "actin (forward/reverse)",
+      "blast_result": "Both 100.0% match human ACTB.",
+      "verdict": "BENIGN_FP",
+      "reason": "Generic label 'actin' vs official symbol 'ACTB'."
+    },
+    {
+      "category": "cross_species_candidate",
+      "count": 1,
+      "pmcid": "PMC2118556",
+      "doi": "10.1084/jem.20061568",
+      "seq": "CCTCTGGAACCACCAATGA",
+      "claimed": "Rat mttp siRNA clone 4-6",
+      "blast_result": "Mttp is absent from the local rat_transcripts DB; sequence matches conserved human MTTP (18/18, 100.0%, ENST00000702127.1).",
+      "verdict": "BENIGN_FP",
+      "reason": "Local rat DB completeness gap + conserved cross-species homology."
+    },
+    {
+      "category": "nc_hijack_candidate",
+      "count": 1,
+      "pmcid": "PMC6199378",
+      "doi": "10.3389/fimmu.2018.02398",
+      "seq": "GGATGTGCATCGAGGTGAATG",
+      "claimed": "drd1 F",
+      "blast_result": "100.0% match to mouse Drd1.",
+      "verdict": "BENIGN_FP",
+      "reason": "Previous sentence contained 'internal control gene' (referring to Actin), triggering false NC keyword detection."
+    },
+    {
+      "category": "iclac_v14",
+      "count": 1,
+      "pmcid": "PMC2118556",
+      "doi": "10.1084/jem.20061568",
+      "matched": "MDS -> ICLAC-00237 (Table 1)",
+      "context": "Gammacell 40; MDS Nordion (cesium irradiator manufacturer)",
+      "verdict": "BENIGN_FP",
+      "reason": "Equipment vendor name, not MDS cell line."
+    },
+    {
+      "category": "iclac_v14",
+      "count": 1,
+      "pmcid": "PMC5227332",
+      "doi": "10.1038/ncomms13839",
+      "matched": "T-1 -> ICLAC-00095 (Table 1)",
+      "context": "IFN-gamma (gammadeltaT-1) T-cell subset",
+      "verdict": "BENIGN_FP",
+      "reason": "Immunology cell subset nomenclature, not T-1 cell line."
+    }
+  ],
+  "audited_papers": [
+    {
+      "pmcid": "PMC2118556",
+      "doi": "10.1084/jem.20061568",
+      "pmid": "17403933",
+      "year": 2007,
+      "journal": "The Journal of experimental medicine",
+      "era": "UChicago_US",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 8,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC3182052",
+      "doi": "10.1084/jem.20110522",
+      "pmid": "21930768",
+      "year": 2011,
+      "journal": "The Journal of experimental medicine",
+      "era": "UChicago_US",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 3,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC3308336",
+      "doi": "10.1039/c1ob06276j",
+      "pmid": "21927724",
+      "year": 2011,
+      "journal": "Organic & biomolecular chemistry",
+      "era": "UChicago_US",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC3311697",
+      "doi": "10.4049/jimmunol.1102414",
+      "pmid": "22393151",
+      "year": 2012,
+      "journal": "Journal of immunology (Baltimore, Md. : 1950)",
+      "era": "US_China_collab",
+      "role": "first",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC3743557",
+      "doi": "10.1002/eji.201242531",
+      "pmid": "22829134",
+      "year": 2012,
+      "journal": "European journal of immunology",
+      "era": "UChicago_US",
+      "role": "first",
+      "esm_count": 0,
+      "oligo_count": 6,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC3875342",
+      "doi": "10.1016/j.immuni.2013.11.001",
+      "pmid": "24239091",
+      "year": 2013,
+      "journal": "Immunity",
+      "era": "US_China_collab",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC3966715",
+      "doi": "10.1039/c3sc53471e",
+      "pmid": "24683450",
+      "year": 2014,
+      "journal": "Chemical science",
+      "era": "US_China_collab",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC4248284",
+      "doi": "10.1038/srep07259",
+      "pmid": "25435303",
+      "year": 2014,
+      "journal": "Scientific reports",
+      "era": "USTC_China",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 8,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC4304831",
+      "doi": "10.1371/journal.ppat.1004613",
+      "pmid": "25615690",
+      "year": 2015,
+      "journal": "PLoS pathogens",
+      "era": "US_China_collab",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5099575",
+      "doi": "10.1038/srep36365",
+      "pmid": "27821872",
+      "year": 2016,
+      "journal": "Scientific reports",
+      "era": "US_China_collab",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5227332",
+      "doi": "10.1038/ncomms13839",
+      "pmid": "28067223",
+      "year": 2017,
+      "journal": "Nature communications",
+      "era": "USTC_China",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5544706",
+      "doi": "10.1038/s41467-017-00227-x",
+      "pmid": "28779175",
+      "year": 2017,
+      "journal": "Nature communications",
+      "era": "USTC_China",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5670109",
+      "doi": "10.3389/fimmu.2017.01414",
+      "pmid": "29163491",
+      "year": 2017,
+      "journal": "Frontiers in immunology",
+      "era": "USTC_China",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 16,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC6199378",
+      "doi": "10.3389/fimmu.2018.02398",
+      "pmid": "30386344",
+      "year": 2018,
+      "journal": "Frontiers in immunology",
+      "era": "USTC_China",
+      "role": "last",
+      "esm_count": 1,
+      "oligo_count": 4,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC6978340",
+      "doi": "10.1038/s41467-020-14332-x",
+      "pmid": "31974378",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "era": "USTC_China",
+      "role": "corresponding",
+      "esm_count": 1,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC7192838",
+      "doi": "10.1038/s41423-019-0243-z",
+      "pmid": "31160756",
+      "year": 2020,
+      "journal": "Cellular & molecular immunology",
+      "era": "USTC_China",
+      "role": "last",
+      "esm_count": 1,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC7552397",
+      "doi": "10.1038/s41421-020-00201-w",
+      "pmid": "33083005",
+      "year": 2020,
+      "journal": "Cell discovery",
+      "era": "USTC_China",
+      "role": "middle",
+      "esm_count": 0,
+      "oligo_count": 4,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC8340566",
+      "doi": "10.1084/jem.20202637",
+      "pmid": "34342641",
+      "year": 2021,
+      "journal": "The Journal of experimental medicine",
+      "era": "USTC_China",
+      "role": "last",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC8610829",
+      "doi": "10.1016/j.smim.2021.101540",
+      "pmid": "34844836",
+      "year": 2021,
+      "journal": "Seminars in immunology",
+      "era": "USTC_China",
+      "role": "first",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC9892639",
+      "doi": "10.3389/fimmu.2022.1051045",
+      "pmid": "36741382",
+      "year": 2022,
+      "journal": "Frontiers in immunology",
+      "era": "USTC_China",
+      "role": "last",
+      "esm_count": 0,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC10853287",
+      "doi": "10.1038/s41467-024-45208-z",
+      "pmid": "38332012",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "era": "USTC_China",
+      "role": "corresponding",
+      "esm_count": 1,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "pmcid": "PMC12963607",
+      "doi": "10.1038/s41467-026-69000-3",
+      "pmid": "41620436",
+      "year": 2026,
+      "journal": "Nature communications",
+      "era": "USTC_China",
+      "role": "last",
+      "esm_count": 1,
+      "oligo_count": 0,
+      "verdict": "CLEAN"
+    }
+  ]
+}

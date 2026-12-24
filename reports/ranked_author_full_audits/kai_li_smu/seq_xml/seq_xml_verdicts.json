@@ -1,0 +1,154 @@
+{
+  "target": {
+    "rank": 113,
+    "name": "Kai Li",
+    "chinese_name": "李凯",
+    "orcid": "0000-0003-3763-574X",
+    "openalex_id": "A5114021252",
+    "institution": "Department of Orthopedics / Academy of Orthopedics, Third Affiliated Hospital of Southern Medical University",
+    "seed_dois": [
+      "10.1038/s41467-023-41858-7",
+      "10.1038/s41467-026-68399-z"
+    ]
+  },
+  "audit_date_utc": "2026-12-24T11:56:01Z",
+  "verified_L1_findings": [
+    {
+      "finding_id": "KL-SMU-M2-001",
+      "tier": "L1",
+      "priority": "Priority Investigation",
+      "modality": "primer_blast_esm_docx",
+      "pmcid": "PMC11374990",
+      "pmid": "39231936",
+      "doi": "10.1038/s41413-024-00357-1",
+      "year": 2024,
+      "journal": "Bone Res",
+      "title": "Targeting Fascin1 maintains chondrocytes phenotype and attenuates osteoarthritis development.",
+      "kai_li_author_role": "last+corresponding (16/16; ORCID 0000-0003-3763-574X)",
+      "crossref_live_status": "UNRETRACTED (updated-by: [], update-to: [])",
+      "artifact_location": "41413_2024_357_MOESM1_ESM.docx, Supplementary Table S5 ('List of RT-PCR primers'), Row 8 ('m-Sox9')",
+      "declared_target": "m-Sox9 (mouse Sox9)",
+      "published_forward": "5'-TCTTGGGCTGGACCATTTGAA-3'",
+      "published_reverse": "5'-CATCGGTAGGGGCACATAGA-3'",
+      "actual_blast_match": {
+        "species": "Mus musculus (mouse)",
+        "forward": "Dcn (protein_coding), 21/21 nt, 0 mismatches (exact duplicate of Row 7 'm-DCN')",
+        "reverse": "Dcn (protein_coding), 20/20 nt, 0 mismatches (exact duplicate of Row 7 'm-DCN')",
+        "sox9_hit_human_or_mouse": "None"
+      },
+      "defect_type": "wrong_gene_primer_pair_copy_paste_duplication",
+      "forensic_note": "Both forward and reverse primers published for mouse Sox9 (Row 8) are byte-for-byte duplicates of the mouse Dcn primers immediately above in Row 7 ('m-DCN'). Likely a copy-paste/reporting error in the supplementary primer table; independent verification of original qRT-PCR primer orders is recommended."
+    },
+    {
+      "finding_id": "KL-SMU-M2-002",
+      "tier": "L1",
+      "priority": "Priority Investigation (middle co-author)",
+      "modality": "primer_blast_xml_table",
+      "pmcid": "PMC7875052",
+      "pmid": "33585714",
+      "doi": "10.18063/ijb.v7i1.317",
+      "year": 2021,
+      "journal": "Int J Bioprint",
+      "title": "3D-printed HA15-loaded beta-Tricalcium Phosphate/Poly (Lactic-co-glycolic acid) Bone Tissue Scaffold Promotes Bone Regeneration in Rabbit Radial Defects.",
+      "kai_li_author_role": "middle (3/8)",
+      "crossref_live_status": "UNRETRACTED (updated-by: [], update-to: [])",
+      "artifact_location": "Main-text JATS XML Table 1 ('Primer sequences of osteogenic genes'), Row 16 ('GAPDH')",
+      "declared_target": "GAPDH",
+      "published_forward": "5'-CATGTACGTTGCTATCCAGGC-3'",
+      "published_reverse": "5'-CTCCTTAATGTCACGCACGAT-3'",
+      "actual_blast_match": {
+        "species": "Homo sapiens (human)",
+        "forward": "ACTB (protein_coding), 21/21 nt, 0 mismatches",
+        "reverse": "ACTB (protein_coding), 21/21 nt, 0 mismatches",
+        "gapdh_hit_human_or_mouse": "None"
+      },
+      "defect_type": "wrong_housekeeping_gene_primer_pair",
+      "forensic_note": "Both forward and reverse primers labeled 'GAPDH' in Table 1 match human ACTB (beta-actin) at 100% identity (21/21 nt, 0 mismatches) with no match to GAPDH in human or mouse RefSeq. Note: Kai Li is a middle co-author (3/8) on this biomaterials/rabbit radial-defect paper; attribution should remain strictly proportionate."
+    }
+  ],
+  "verified_L2_governance_notes": [
+    {
+      "finding_id": "KL-SMU-GOV-001",
+      "tier": "L2",
+      "category": "patient_pii_exposure_in_public_esm",
+      "pmcid": "PMC11374990",
+      "pmid": "39231936",
+      "doi": "10.1038/s41413-024-00357-1",
+      "year": 2024,
+      "journal": "Bone Res",
+      "kai_li_author_role": "last+corresponding (16/16)",
+      "artifact_location": "41413_2024_357_MOESM1_ESM.docx, Supplementary Table S4 ('Information of osteoarthritis (OA) patients')",
+      "summary": "Public supplementary DOCX contains unredacted identifiable clinical records for 18 osteoarthritis patients (full pinyin names, hospital/case IDs, ages, sex, dates, and bed numbers). All identifying details were immediately omitted/anonymized in audit outputs per ethical hygiene policy; recommended for publisher de-identification."
+    }
+  ],
+  "cleared_false_positives": [
+    {
+      "pmcid": "PMC7875052",
+      "label": "OCN (F)",
+      "seq": "CACCATGAGGACCCTCTCTC",
+      "reason": "Exact match to mouse Bglap2/Bglap3 (official osteocalcin gene family; synonym/paralog)."
+    },
+    {
+      "pmcid": "PMC11374990",
+      "label": "h-Sox9 (F/R)",
+      "seq": "AGCGAACGCACATCAAGAC / CTGTAGGCGATCTGTTGGGG",
+      "reason": "Exact match to human SOX9; prefix 'h-' triggered automated label mismatch."
+    },
+    {
+      "pmcid": "PMC13631119",
+      "label": "MMP13-F/R",
+      "seq": "CAGTTGACAGGCTCCGAGAA / TTCACCCACATCAGGCACTC",
+      "reason": "Exact match to mouse Mmp13; '-F/-R' suffix triggered automated label mismatch."
+    },
+    {
+      "pmcid": "PMC7875052",
+      "label": "si-HSPA5 (F/R prose)",
+      "seq": "AAGGTTACCCATGCAGTTGTT / AGATTCAGCAACTGGTTAAAGTT",
+      "reason": "Exact match to human HSPA5 (21/21 & 21/23 mm=0); prose context triggered label misparse."
+    },
+    {
+      "pmcid": "PMC8901653",
+      "label": "si-Scn1a (prose)",
+      "seq": "GCCTGTCATTGAACCAGAATT",
+      "reason": "Exact match to mouse Scn1a (19/21 mm=0, 3' TT overhang)."
+    },
+    {
+      "pmcid": "PMC8901653",
+      "label": "si-C/EBPalpha (prose)",
+      "seq": "GAGCCGAGATAAAGCCAAATT",
+      "reason": "Exact match to mouse Cebpa (19/21 mm=0, 3' TT overhang)."
+    },
+    {
+      "pmcid": "PMC6544986",
+      "label": "si-Sirt1 (prose)",
+      "seq": "GCACCGATCCTCGAACAATT",
+      "reason": "Exact match to mouse Sirt1 (20/20 mm=0)."
+    },
+    {
+      "pmcid": "PMC6544986",
+      "label": "shTSC1 (prose)",
+      "seq": "GACACACAGAATAGCTATG",
+      "reason": "Exact match to mouse Tsc1 & human TSC1 (19/19 mm=0)."
+    }
+  ],
+  "seed_papers_status": [
+    {
+      "pmcid": "PMC10550997",
+      "pmid": "37794006",
+      "doi": "10.1038/s41467-023-41858-7",
+      "year": 2023,
+      "journal": "Nat Commun",
+      "kai_li_role": "last+corr (12/12)",
+      "modality2_status": "CLEAN (XML + MOESM4_ESM.xlsx scanned; 0 ICLAC v14, 0 oligo defects, 0 math alerts)"
+    },
+    {
+      "pmcid": "PMC12909930",
+      "pmid": "41530151",
+      "doi": "10.1038/s41467-026-68399-z",
+      "year": 2026,
+      "journal": "Nat Commun",
+      "kai_li_role": "last+corr (16/16)",
+      "modality2_status": "CLEAN (XML + MOESM4_ESM.xlsx scanned; 0 ICLAC v14, 0 oligo defects, 0 math alerts)"
+    }
+  ]
+}

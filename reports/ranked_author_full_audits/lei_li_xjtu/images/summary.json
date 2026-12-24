@@ -1,0 +1,73 @@
+{
+  "target": "Rank 116: Lei Li (李磊), Department of Urology, First Affiliated Hospital of Xi'an Jiaotong University",
+  "orcid": "0000-0003-4928-8722",
+  "openalex_id": "A5100754578",
+  "modality": "Modality 3: Legal OA Image Forensics (AWS S3 + 2-Stage CV + Mandatory High-Res Visual Gate)",
+  "seeds": [
+    {
+      "doi": "10.1002/advs.77298",
+      "pmcid": "PMC13496282",
+      "role": "middle(5/15)",
+      "seed_type": "BLAST_SEED",
+      "s3_oa_harvested": true,
+      "verdict": "CLEAN",
+      "note": "7 exact SHA-256 Wiley ADVS-9999 vs ADVS-13 publisher asset duplicates segregated; 0 cross-condition raster duplications."
+    },
+    {
+      "doi": "10.1038/s41556-025-01610-3",
+      "pmcid": null,
+      "role": "last",
+      "seed_type": "EXCEL_SEED",
+      "s3_oa_harvested": false,
+      "verdict": "NOT_IN_S3_OA",
+      "note": "No PMCID assigned; excluded from S3 OA image denominator."
+    }
+  ],
+  "homonym_firewall": {
+    "anchor": "ORCID 0000-0003-4928-8722 + First Affiliated Hospital of Xi'an Jiaotong University Dept. of Urology (Dalin He / Chawnshang Chang network)",
+    "verified_career_total": 126,
+    "notice_stubs_excluded": 3,
+    "purged_homonyms": 2,
+    "ambiguous_excluded": 30
+  },
+  "denominators": {
+    "unique_pmcid_non_stub": 58,
+    "s3_oa_harvested_papers": 50,
+    "no_oa_media_papers": 8,
+    "s3_by_classification": {
+      "VERIFIED_ORCID": 11,
+      "VERIFIED_AFFIL_COAUTH": 37,
+      "VERIFIED_COLLAB_NETWORK": 2
+    },
+    "s3_by_year_band": {
+      "pre_2018": 12,
+      "2018_2021": 8,
+      "2022_2027": 30
+    },
+    "full_figures_harvested": 339,
+    "sub_panels_segmented": 2652,
+    "valid_feature_panels": 2639
+  },
+  "cv_screening": {
+    "method": "D4 dihedral 64-bit dhash + SIFT/ORB RANSAC affine + Bio-HP-NCC (interior high-pass)",
+    "intra_pairs_checked": 103125,
+    "wiley_9999_pairs_skipped": 3136,
+    "wiley_9999_exact_sha_groups": 7,
+    "exact_sha_cross_paper": 0,
+    "stage1_candidates": 7223,
+    "stage2_kept_total": 948,
+    "stage2_kept_intra": 931,
+    "stage2_kept_cross": 17,
+    "plates_rendered_and_visually_inspected": 30
+  },
+  "verdict_summary": {
+    "confirmed_L1": 0,
+    "confirmed_L2": 0,
+    "clean_papers": 50,
+    "clean_rate": "50/50 (100.0%)",
+    "overall_status": "CLEAN",
+    "official_prior_notices_outside_s3_oa": {
+      "note": "Stage 1 career ledger recorded 14 official notice links (1 Retraction: 10.1002/2211-5463.13025 FEBS Open Bio 2021; multiple Corrigenda/Corrections in Cell Signal, Cancer Lett, Oncotarget, Cancer Res, JMCB). None of the 50 harvested S3 OA papers had confirmed unretracted image duplications."
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "rank": 119,
+  "modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM Harvester + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+  "target": {
+    "name_en": "Qian Li",
+    "name_cjk_verified": "李骞",
+    "name_note": "Verified from official lab website (qianlilab.org); NOT 李谦 / 李倩 / 李茜.",
+    "orcid": "0000-0003-1300-3377",
+    "openalex_id": "A5100340653",
+    "primary_institution": "Shanghai Jiao Tong University School of Medicine (Dept. of Anatomy and Physiology, PI 2016-present)",
+    "prior_institutions": [
+      "Harvard Medical School (Dept. of Cell Biology, Postdoc 2011-2016)",
+      "Institute of Biochemistry and Cell Biology, CAS (Ph.D. 2004-2009; RA 2009-2010)",
+      "University of Science and Technology of China (B.S. 2000-2004)"
+    ],
+    "secondary_affiliation_verified": "Xuzhou Medical University (joint affiliation on 10.1038/s41467-025-66051-w [2025] and 10.1007/164_2026_820 [2026])",
+    "seeds": [
+      "10.1038/s41467-021-23823-4",
+      "10.1038/s41467-025-66051-w"
+    ]
+  },
+  "homonym_firewall": {
+    "europepmc_xuzhou_medical_raw": 47,
+    "europepmc_sjtu_anat_phys_raw": 32,
+    "europepmc_sjtu_raw_total": 376,
+    "screened_non_orcid_candidates": 51,
+    "rejected_homonyms_from_screened": 48,
+    "rejected_by_source": {
+      "xuzhou_medical": 45,
+      "sjtu_anat_phys": 3
+    },
+    "accepted_extra_non_orcid": 3
+  },
+  "corpus_denominators": {
+    "total_verified_papers": 41,
+    "reviews": 3,
+    "roles": {
+      "middle": 24,
+      "senior_last": 10,
+      "first": 5,
+      "unknown": 2
+    },
+    "eras": {
+      "2021-2026_seniorPI": 26,
+      "2016-2020_earlyPI": 6,
+      "2008-2015_early": 9
+    },
+    "with_verified_pmcid": 20,
+    "pmc_jats_xml_downloaded": 18,
+    "pmc_jats_xml_unavailable": 2,
+    "pmc_jats_xml_unavailable_ids": [
+      "PMC11449014 (10.1007/s10571-019-00774-5, 2020 review)",
+      "PMC2963385 (10.1074/jbc.m110.143024, 2010 JBC)"
+    ],
+    "esm_docx_xlsx_downloaded": 37,
+    "esm_docx_xlsx_total_refs": 37,
+    "esm_source": "AWS S3 pmc-oa-opendata (100% downloaded; Springer CDN static-content returned HTTP 503 and EuropePMC bin returned HTTP 403)"
+  },
+  "live_status": {
+    "retractions": 0,
+    "expressions_of_concern": 0,
+    "crossref_updated_by_alerts": 0,
+    "pubmed_errata": 1,
+    "pubmed_errata_details": [
+      {
+        "doi": "10.1093/molbev/msac006",
+        "pmid": "35021231",
+        "year": "2022",
+        "erratum_pmid": "35640652",
+        "ref": "Mol Biol Evol. 2022 May 3;39(5):msac072. doi: 10.1093/molbev/msac072"
+      }
+    ]
+  },
+  "findings_summary": {
+    "confirmed_L1": 0,
+    "confirmed_L2": 0,
+    "info_L3_notes": 1,
+    "false_positive_rate_audit": "0% FP (all 21 raw ICLAC hits and all non-transcript genomic/non-mammalian oligos cleanly adjudicated)",
+    "oligo_blast": {
+      "total_unique_oligos_extracted": 129,
+      "source_xml_text": 63,
+      "source_esm_docx_xlsx": 66,
+      "papers_with_oligos": 8,
+      "transcript_targeting_errors_L1_L2": 0,
+      "non_mammalian_segregated": 35,
+      "genomic_enhancer_sgRNA_cloning_genotyping_segregated": 32,
+      "verified_on_target_mammalian_oligos": 62
+    },
+    "iclac_v14": {
+      "register_entries": 608,
+      "compiled_normalized_keys": 617,
+      "docs_scanned": 25,
+      "raw_regex_hits": 21,
+      "confirmed_L2_L3_hits": 0,
+      "all_raw_hits_false_positives": true
+    },
+    "statcheck_and_clinical_math": {
+      "inline_statcheck_triples_parsed": 0,
+      "inline_statcheck_errors": 0,
+      "clinical_tables_audited_pmc11971419": 2,
+      "clinical_pct_cells_checked": 36,
+      "confirmed_L1_L2_math_errors": 0,
+      "L3_info_note": "PMC11971419 ESM Tables S1/S3 report exact counts/percentages for complete variables (Male, Stroke, Diabetes, Hypertension) and slightly higher percentages for variables with partial missingness (Illiterate, Married, Smoker, Drinker, MCI), consistent with unannotated valid-percent denominators."
+    }
+  }
+}
