@@ -1,0 +1,157 @@
+{
+  "10.1038/s41467-024-50611-7": {
+    "doi": "10.1038/s41467-024-50611-7",
+    "pmcid": "PMC11283558",
+    "pmid": "39068220",
+    "year": "2024",
+    "journal": "Nature Communications",
+    "role": "corresponding_last",
+    "position": "12/12",
+    "is_seed": true,
+    "files_audited": 5,
+    "sheets_audited": 22,
+    "total_formulas": 3035,
+    "verdict": "CONFIRMED_L1",
+    "source_data_file": "41467_2024_50611_MOESM10_ESM.xlsx",
+    "findings": [
+      {
+        "sheet": "Fig. 1",
+        "status": "REPRODUCED_SEED_L1",
+        "mechanism": "live_const_offset_formula",
+        "summary": "173 live hardcoded constant-offset qPCR Cq formulas (out of <f>=209). Top offsets: -0.335 (n=13), +0.5 (n=12), -0.5324 (n=12), -1.2 (n=12), -0.2254 (n=12), -1.3 (n=12), +0.142 (n=12), -1.253 (n=12), +0.157 (n=12), -2.334 (n=12).",
+        "sample_cells": [
+          "BY3: =CB3+0.5 (CB3=25.0852967745911 -> 25.5852967745911)",
+          "CE3: =CB3-0.5324 (CB3=25.0852967745911 -> 24.552896774591101)",
+          "BY4: =CB4+0.5 (CB4=24.801568285673699 -> 25.301568285673699)",
+          "CE4: =CB4-0.5324 (CB4=24.801568285673699 -> 24.2691682856737)",
+          "BY5: =CB5+0.5 (CB5=25.046523680704901 -> 25.546523680704901)",
+          "CE5: =CB5-0.5324 (CB5=25.046523680704901 -> 24.514123680704902)"
+        ],
+        "log10_p": "< -100 (explicit live formulas)"
+      },
+      {
+        "sheet": "Fig. 2",
+        "status": "NEWLY_DISCOVERED_L1",
+        "mechanism": "value_const_offset_lock",
+        "summary": "125 value-level hardcoded constant-offset qPCR Cq locks generating Batch 82B S5D3 from Batch 88 S5D3 by subtracting exactly 1.053 to 12-13 decimal places across 3 genes (M->T: 42/91, N->U: 41/89, O->V: 42/69).",
+        "sample_cells": [
+          "M31=23.6335535239831 -> T31=22.580553523983099 (diff=-1.053, log10P=-231.03)",
+          "M32=23.6116162334094 -> T32=22.558616233409399 (diff=-1.053)",
+          "N32=22.966900549769701 -> U32=21.9139005497697 (diff=-1.053, log10P=-224.69)",
+          "O31=24.150556402070499 -> V31=23.097556402070499 (diff=-1.053, log10P=-231.03)"
+        ],
+        "log10_p": -231.03
+      },
+      {
+        "sheet": "Fig. 3",
+        "status": "NEWLY_DISCOVERED_L1",
+        "mechanism": "value_const_offset_lock",
+        "summary": "Value-level hardcoded constant-offset qPCR Cq locks across raw Cq rows R177-R207 (12-13 decimal places): D->Z (-0.385, 9/15, log10P=-44.30), E->AA (-0.445, 9/15, log10P=-44.30), G->AB (-1.024, 7/15, log10P=-32.19), G->AC (-0.834, 10/15, log10P=-50.52), AB->AC (+0.19, 6/30; -0.232, 6/30).",
+        "sample_cells": [
+          "D177=28.219739768772001 -> Z177=27.834739768772 (diff=-0.385)",
+          "E177=31.974478052729999 -> AA177=31.529478052729999 (diff=-0.445)",
+          "G177=24.026561765692399 -> AB177=23.002561765692398 (diff=-1.024)",
+          "G177=24.026561765692399 -> AC177=23.1925617656924 (diff=-0.834)"
+        ],
+        "log10_p": -50.52
+      }
+    ]
+  },
+  "10.1038/s41467-025-59735-w": {
+    "doi": "10.1038/s41467-025-59735-w",
+    "pmcid": "PMC12085581",
+    "pmid": "40382324",
+    "year": "2025",
+    "journal": "Nature Communications",
+    "role": "co_corresponding",
+    "position": "24/25",
+    "is_seed": true,
+    "files_audited": 10,
+    "sheets_audited": 38,
+    "total_formulas": 374,
+    "verdict": "CONFIRMED_L1",
+    "source_data_file": "41467_2025_59735_MOESM14_ESM.xlsx",
+    "findings": [
+      {
+        "sheet": "Figure 3e",
+        "status": "REPRODUCED_SEED_L1",
+        "mechanism": "value_const_offset_lock",
+        "summary": "Dual-luciferase enhancer assay: 10 of 12 replicates satisfy EC2 (col E) == EC1 (col B) - 3.100 EXACTLY to all 3 decimal places (non-formula hardcoded values).",
+        "sample_cells": [
+          "B3=4.756 -> E3=1.656",
+          "B4=4.625 -> E4=1.525",
+          "B6=5.064 -> E6=1.964",
+          "B7=4.756 -> E7=1.656",
+          "B8=5.454 -> E8=2.354",
+          "B9=5.525 -> E9=2.425",
+          "B10=5.154 -> E10=2.054",
+          "B11=5.625 -> E11=2.525",
+          "B13=4.956 -> E13=1.856",
+          "B14=5.041 -> E14=1.941"
+        ],
+        "log10_p": -19.03
+      }
+    ],
+    "eliminated_fp_notes": "Other sheets (Figure 6e/6f, Supp Fig 9e/9f, MOESM8 motif enrichment) are scRNA-seq DEG p_val vs 3-decimal pct.1/pct.2 tables or motif p-value outputs (benign rounding/coincidence)."
+  },
+  "10.1038/s41467-026-75663-9": {
+    "doi": "10.1038/s41467-026-75663-9",
+    "year": "2026",
+    "journal": "Nature Communications",
+    "role": "corresponding_last",
+    "is_seed": false,
+    "files_audited": 2,
+    "sheets_audited": 16,
+    "total_formulas": 237,
+    "verdict": "AUDITED_CLEAN",
+    "eliminated_fp_notes": "Sup.Fig.1 rheology frequency-sweep curves (G30-G' vs G60-G') exhibit exact rheometer transducer quantization quantum q=0.01248408 Pa (all diffs 0.212229=17q, 0.224713=18q, 0.249682=20q, etc.). Benign instrument quantization."
+  },
+  "10.1038/s41467-025-67635-2": {
+    "doi": "10.1038/s41467-025-67635-2",
+    "year": "2025",
+    "journal": "Nature Communications",
+    "role": "corresponding_last",
+    "is_seed": false,
+    "files_audited": 10,
+    "sheets_audited": 77,
+    "total_formulas": 586,
+    "verdict": "AUDITED_CLEAN",
+    "eliminated_fp_notes": "All raw hits (MOESM4/5/6/7/8) are Seurat scRNA-seq DEG tables (p_val near 0 vs 3-decimal pct.1/pct.2) or GSEA pvalue vs p.adjust tables (benign rounding/multiple-testing)."
+  },
+  "10.1038/s42255-023-00962-0": {
+    "doi": "10.1038/s42255-023-00962-0",
+    "year": "2024",
+    "journal": "Nature Metabolism",
+    "role": "middle",
+    "is_seed": false,
+    "files_audited": 16,
+    "sheets_audited": 104,
+    "total_formulas": 2307,
+    "verdict": "AUDITED_CLEAN",
+    "eliminated_fp_notes": "Figure2l/4i/4o diffs (0.2=3/15, -0.052632=-1/19, 0.111111=1/9) are exact integer-fraction quantization of synchronized islet cell counts; Figure2a is timestamp frame offset; Figure5e/5f are Voronoi area mean/SEM near 0 (~1e-5)."
+  },
+  "10.1038/s41467-024-49684-1": {
+    "doi": "10.1038/s41467-024-49684-1",
+    "year": "2024",
+    "journal": "Nature Communications",
+    "role": "middle",
+    "is_seed": false,
+    "files_audited": 9,
+    "sheets_audited": 48,
+    "total_formulas": 0,
+    "verdict": "AUDITED_CLEAN",
+    "eliminated_fp_notes": "All raw hits are scRNA-seq DEG tables (p_val vs 3-decimal pct.1/pct.2, or p_val vs p_val_adj)."
+  },
+  "10.1038/s41467-022-31282-8": {
+    "doi": "10.1038/s41467-022-31282-8",
+    "year": "2022",
+    "journal": "Nature Communications",
+    "role": "middle",
+    "is_seed": false,
+    "files_audited": 3,
+    "sheets_audited": 3,
+    "total_formulas": 0,
+    "verdict": "AUDITED_CLEAN",
+    "eliminated_fp_notes": "Zero raw anomalies detected."
+  }
+}

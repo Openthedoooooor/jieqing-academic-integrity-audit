@@ -1,0 +1,103 @@
+{
+  "author": "Peng Cao",
+  "author_zh": "曹鹏",
+  "institution": "University of Science and Technology of China (USTC) / First Affiliated Hospital of USTC",
+  "orcid": "0009-0001-6712-429X",
+  "openalex_id": "A5101569577",
+  "audit_scope": "FULL-CAREER Legal OA Primer/siRNA/shRNA/sgRNA BLAST & PMC JATS XML (ICLAC v14 + Closed-Form Math)",
+  "blast_L1_confirmed": [
+    {
+      "verdict": "L1_CONFIRMED_GENE_SWAP_PRIMER_PAIR",
+      "pmcid": "PMC9337222",
+      "doi": "10.3389/fncel.2022.898346",
+      "year": 2022,
+      "journal": "Frontiers in Cellular Neuroscience",
+      "title": "Microglial Engulfment of Spines in the Ventral Zona Incerta Regulates Anxiety-Like Behaviors in a Mouse Model of Acute Pain",
+      "peng_cao_role": "middle",
+      "peng_cao_position": "3/6",
+      "zhi_zhang_attribution": "shared_with_Zhi_Zhang",
+      "zhi_zhang_role": "co_corresponding (5/6)",
+      "first_author": "Zahra Farzinpour",
+      "claimed_target": "IL6 (mouse interleukin 6)",
+      "actual_target": "Mus musculus angiotensin II receptor, type 2 (Agtr2), mRNA (RefSeq NM_007429.5)",
+      "amplicon_bp": 94,
+      "amplicon_coords": "NM_007429.5:695-788",
+      "primers": [
+        {
+          "direction": "Forward",
+          "sequence": "GCCAACATTTTATTTCCGGGA",
+          "length_nt": 21,
+          "local_refseq_rna": "100.0% (21/21, 0 mm, plus strand, NM_007429.5:695-715, E=0.001)",
+          "qblast_rid": "JT6DW30Z016",
+          "qblast_note": "Submitted; HTML wrapper returned on JSON poll"
+        },
+        {
+          "direction": "Reverse",
+          "sequence": "CCACTGAGCATATTTCTCGGG",
+          "length_nt": 21,
+          "local_refseq_rna": "100.0% (21/21, 0 mm, minus strand, NM_007429.5:788-768, E=0.001)",
+          "qblast_rid": "JT6FNBWR014",
+          "qblast_note": "Confirmed 21/21 (100%) on Mus musculus Agtr2 (BC003811, AK140941, AK086334, AL929226)"
+        }
+      ],
+      "contextual_origin_note": "Same USTC research group published PMC9734469 in 2022 studying Angiotensin Type 2 Receptor (Agtr2); the Agtr2 qPCR pair was erroneously pasted under the IL6 label in PMC9337222. By contrast, PMC10781988 (2024, MOESM6) reports genuine mouse Il6 primers (TAGTCCTTCCTACCCCAATTTCC / TTGGTCCTTAGCCACTCCTTC, 100% NM_031168.2)."
+    }
+  ],
+  "blast_L2_minor_notes": [
+    {
+      "verdict": "L2_3PRIME_EXTENSION_OR_TYPO_NOT_L1",
+      "pmcid": "PMC9734469",
+      "doi": "10.1007/s11481-022-10054-7",
+      "year": 2022,
+      "journal": "Journal of Neuroimmune Pharmacology",
+      "title": "Angiotensin Type 2 Receptor Pharmacological Agonist Relieves Neurocognitive Deficits via Reducing Neuroinflammation and Microglial Engulfment of Dendritic Spines",
+      "peng_cao_role": "middle",
+      "zhi_zhang_attribution": "independent_of_Zhi_Zhang",
+      "claimed_target": "BDNF (mouse Bdnf)",
+      "direction": "Forward",
+      "sequence": "GCCTTTGGAGCCTCCTCCTCTAC",
+      "length_nt": 23,
+      "finding": "Nucleotides 1-17 (GCCTTTGGAGCCTCCTC) match Mus musculus Bdnf (NM_001048141.1 etc.) at 100% (17/17, E=0.49). The trailing 6 nt (CTCTAC) appear to be a typographical/duplicated CTCT extension error, not a gene swap. Online NCBI QBLAST (nt, RID JT6GHSEJ014) confirmed no 23/23 match to any mammalian gene."
+    }
+  ],
+  "clean_oligo_batches": [
+    {
+      "pmcid": "PMC9337222",
+      "zhi_zhang_attribution": "shared_with_Zhi_Zhang",
+      "clean_count": 4,
+      "genes": [
+        "Tnf (F/R)",
+        "Il1b (F/R)"
+      ]
+    },
+    {
+      "pmcid": "PMC9734469",
+      "zhi_zhang_attribution": "independent_of_Zhi_Zhang",
+      "clean_count": 7,
+      "genes": [
+        "Il1b (F/R)",
+        "Tnf (F/R)",
+        "Cybb/NOX2 (F/R)",
+        "Bdnf (R)"
+      ]
+    },
+    {
+      "pmcid": "PMC10781988",
+      "doi": "10.1038/s41467-024-44704-6",
+      "source": "MOESM6_ESM.xlsx",
+      "zhi_zhang_attribution": "shared_with_Zhi_Zhang",
+      "peng_cao_role": "middle",
+      "clean_count": 39,
+      "notes": "32 direct official-symbol 100% exact RefSeq matches + 4 alias-verified 100% exact RefSeq matches (Mst4->Stk26 NM_001313744.2; Nf-kB->Rela NM_001402548.1) + 3 standard JAX Gad2-IRES-Cre genotyping primers (GAD2MT-F, GAD2WT-F, GAD2CM-R with 22/22 NM_008078.2)."
+    }
+  ],
+  "iclac_v14_findings": [],
+  "closed_form_math": {
+    "xml_body_findings": [],
+    "moesm4_statcheck_PMC10781988": {
+      "stat_rows": 302,
+      "checked_t_F": 45,
+      "discrepancies": []
+    }
+  }
+}

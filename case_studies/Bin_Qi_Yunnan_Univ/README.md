@@ -38,7 +38,7 @@ Because "Bin Qi" matches numerous unrelated researchers across biomedicine, engi
 
 ---
 
-## 2. Modality I: Legal OA Source Data Excel OOXML Forensics (`1` Smoking-Gun Paper, `3/3` Clean Controls)
+## 2. Modality I: Legal OA Source Data Excel OOXML Forensics (`1` High-Priority Paper, `3/3` Clean Controls)
 
 Direct XML parsing (`xl/worksheets/*.xml`) covered **`93` valid `.xlsx` workbooks** (plus **`1` legacy `.xls`**) across **`7` legally harvested OA papers**. Four *eLife* articles (`10.7554/elife.104028.3`, `10.7554/elife.94181.3`, `10.7554/elife.92994.3`, `10.7554/elife.26243`, listing `46` `.xlsx` links on PMC) returned PMC HTML anti-bot stubs and `elifesciences.org` HTTP `406`; they are honestly reported as **unaudited** and excluded from clean-control denominators.
 
@@ -56,7 +56,7 @@ Direct XML parsing (`xl/worksheets/*.xml`) covered **`93` valid `.xlsx` workbook
 
 > **Bottom line:** **`3 / 3` (`100%`)** non-seed, non-qualified valid Excel controls are clean; **`0` new severe Excel anomalies** were discovered beyond the prior flagged papers.
 
-### B. Smoking-Gun Manual Keyboard-Walk Fabrication — `10.1371/journal.pbio.3004016` (*PLoS Biology*, 2026; last-corresponding)
+### B. High-Priority Manual Keyboard-Walk Anomaly — `10.1371/journal.pbio.3004016` (*PLoS Biology*, 2026; last-corresponding)
 
 In `pbio.3004016.s027.xlsx::Fig 7C` (`xl/worksheets/sheet34.xml`; workbook `formulas = 1,473`, **`Fig 7C` sheet `formulas = 0`**), raw XML `<v>` entries exhibit an unmistakable regime break at row `102`:
 

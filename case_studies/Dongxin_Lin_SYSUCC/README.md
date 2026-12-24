@@ -140,4 +140,4 @@ All findings derive exclusively from public metadata (OpenAlex, PubMed, Crossref
 
 - **Chart:** [fig1_career_and_audit_profile_en.png](figures/fig1_career_and_audit_profile_en.png) (300-DPI four-panel summary)
 - **Chinese Dossier:** [README.md](../../具体案例/林东昕_中山大学肿瘤防治中心/README.md) · [fig1_career_and_audit_profile.png](../../具体案例/林东昕_中山大学肿瘤防治中心/figures/fig1_career_and_audit_profile.png)
-- **Collaborator Note:** Jian Zheng (SYSUCC, Rank #45; standalone dossier scheduled for an upcoming rolling release; the 3 shared Excel anomalies are counted once across rollups)
+- **Collaborator Dossier:** [Jian Zheng (SYSUCC, Rank #45)](../Jian_Zheng_SYSUCC/README.md) (the 3 shared Excel anomalies are counted once across rollups)

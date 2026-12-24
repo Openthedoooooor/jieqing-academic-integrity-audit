@@ -1,0 +1,110 @@
+{
+  "author": "Huisheng Liu (刘会生)",
+  "orcid": "0000-0001-5371-7943",
+  "openalex_id": "A5101467551",
+  "audit_date": "2026-12-24",
+  "corpus_coverage": {
+    "disambiguated_works_harvested": 42,
+    "openalex_author_works_count_note": 92,
+    "works_with_pmcid": 27,
+    "jats_xml_audited": 27,
+    "years_covered": "2021-2026",
+    "supp_files_downloaded": 35,
+    "note": "OpenAlex /works returned shared-IP daily rate limit; career OA XML harvest anchored on EuropePMC ORCID + affiliation queries (all 3 master ledger seeds captured with full JATS XML). STTT 2024 MOESM1_ESM.docx (2.6 MB) fetched directly from Springer Nature CDN."
+  },
+  "oligo_audit_totals": {
+    "xml_oligos_audited": 59,
+    "supp_oligos_extracted_non_motif": 569,
+    "sttt_2024_docx_oligos_audited": 64,
+    "total_oligos_audited": 692,
+    "total_unique_supp_sequences_blasted": 484,
+    "total_primer_pairs_audited_supp_and_sttt": 142
+  },
+  "confirmed_blast_l1_papers": 3,
+  "confirmed_blast_l1_seeds_reverified": 2,
+  "confirmed_blast_l1_net_new": 1,
+  "iclac_v14_l2_papers": 0,
+  "closed_form_math_l1_papers": 0,
+  "seed_status": [
+    {
+      "doi": "10.1038/s41392-024-01790-8",
+      "pmcid": "PMC11039711",
+      "year": 2024,
+      "journal": "Signal Transduction and Targeted Therapy",
+      "role": "last",
+      "seed_type": "BLAST_SEED",
+      "verdict": "CONFIRMED_L1",
+      "n_l1_pairs": 1
+    },
+    {
+      "doi": "10.1038/s41467-024-50611-7",
+      "pmcid": "PMC11283558",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "role": "last_corresponding",
+      "seed_type": "BLAST_SEED + EXCEL_SEED",
+      "verdict": "CONFIRMED_L1",
+      "n_l1_pairs": 4
+    },
+    {
+      "doi": "10.1038/s41467-025-59735-w",
+      "pmcid": "PMC12085581",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "role": "corresponding (24/25)",
+      "seed_type": "EXCEL_SEED_ONLY",
+      "verdict": "NO_BLAST_L1",
+      "n_l1_pairs": 0
+    }
+  ],
+  "net_new_l1_papers": [
+    {
+      "doi": "10.1038/s41467-025-67635-2",
+      "pmcid": "PMC12830896",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "title": "Restoration of PKM1 improves functional maturation of human stem-cell derived-β cells",
+      "role": "last_corresponding",
+      "verdict": "CONFIRMED_L1_NET_NEW",
+      "n_l1_pairs": 5,
+      "cross_paper_recurrence": "Copies ALL 4 unamplifiable pairs (PDX1, NKX6.1, NGN3, INS) byte-for-byte including mixed smart curly quotes from PMC11283558 MOESM7_ESM.xlsx (and INS from PMC11039711 MOESM1_ESM.docx), plus adds a 5th unamplifiable same-strand pair (MAFB)."
+    }
+  ],
+  "rejected_false_positives": [
+    {
+      "pmcid": "PMC13718019",
+      "doi": "10.1186/s40364-026-01036-5",
+      "modality": "ICLAC_v14",
+      "candidate": "ICLAC-00381 (CCL3)",
+      "reason": "Gene symbol collision — RNA-seq expression of chemokine CCL3 in CD73-CAR-NK92 cells alongside CSF1/CSF2/CXCR3/CXCR6/ACKR3, not the CCL3 cell line."
+    },
+    {
+      "pmcid": "PMC12402336",
+      "doi": "10.1038/s44318-025-00515-z",
+      "modality": "BLAST_XML",
+      "candidate": "Human ARHGEF10 -> ARHGAP10 (20/20, 22/22)",
+      "reason": "Benign 2-letter table label typo (ARHGEF10 vs ARHGAP10). Full XML confirms the study actually assayed ARHGAP10 (6 mentions in Results/Figures, immediately above Mouse ARHGAP10 in the same table). Middle author (11/20)."
+    },
+    {
+      "pmcid": "PMC9240020",
+      "doi": "10.1038/s41467-022-31282-8",
+      "modality": "BLAST_SUPP",
+      "candidate": "LSM7_F F==R",
+      "reason": "Parser self-grouping artifact on cloning primer carrying HindIII site (GCGCAAGCTT...)."
+    },
+    {
+      "pmcid": "PMC12085581",
+      "doi": "10.1038/s41467-025-59735-w",
+      "modality": "BLAST_SUPP",
+      "candidate": "MOESM4 HOCOMOCO motifs & OCT4/P75/AP2α aliases",
+      "reason": "Non-primer TF binding motifs in MOESM4; valid HGNC aliases POU5F1 (OCT4), NGFR (P75), TFAP2A (AP2α) in MOESM10."
+    },
+    {
+      "pmcid": "PMC13349068",
+      "doi": "10.1186/s12951-026-04522-y",
+      "modality": "BLAST_SUPP",
+      "candidate": "β-actin -> ACTB/ACTG1",
+      "reason": "Valid actin alias / conserved cytoskeletal isoform homology."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "author": "Guangxun Meng",
+    "chinese_name": "孟广勋",
+    "orcid": "0000-0003-4634-4661",
+    "openalex_id": "A5019495448",
+    "affiliation": "Shanghai Institute of Immunity and Infection (formerly Institut Pasteur of Shanghai), CAS",
+    "identity_pinned_career_works": 99,
+    "works_with_pmcid": 51,
+    "pmc_xml_downloaded": 42,
+    "pmc_xml_unavailable": 9,
+    "oligos_audited": 118,
+    "papers_with_oligos": 13,
+    "blast_stage1_status_counts": {
+      "GDNA_INTRON_PROMOTER_LIKELY": 13,
+      "STRONG_HIT_UNLABELED_OR_CONTEXT": 27,
+      "MATCH_DECLARED_GENE": 40,
+      "CANDIDATE_WRONG_GENE": 31,
+      "CANDIDATE_CONTROL_TARGETS_REAL_GENE": 5,
+      "CONTROL_NEAR_HIT": 2
+    },
+    "blast_raw_candidates": 38,
+    "confirmed_blast_l1": 1,
+    "iclac_v14_raw_hit_papers": 3,
+    "confirmed_iclac_l2": 1,
+    "math_statcheck_xml_scanned": 42,
+    "math_statcheck_errors": 0,
+    "supp_files_indexed_in_xml": 44
+  },
+  "confirmed_blast_l1": [
+    {
+      "id": "L1-BLAST-01",
+      "severity": "L1",
+      "category": "wrong_gene_primer_pair",
+      "pmcid": "PMC5871618",
+      "doi": "10.1038/s41421-018-0013-6",
+      "year": 2018,
+      "journal": "Cell Discovery",
+      "title": "Antiviral effects of ferric ammonium citrate",
+      "author_role": "last/senior (15/15)",
+      "author_string": "Wang H, Li Z, Niu J, Xu Y, Ma L, Lu A, Wang X, Qian Z, Huang Z, Jin X, Leng Q, Wang J, Zhong J, Sun B, Meng G.",
+      "declared_label": "mTNF-α",
+      "table_row": "mTNF-α | GGAACACGTCGTGGGATAATG | GGCAGACTTTGGATGCTTCTT",
+      "forward_seq": "GGAACACGTCGTGGGATAATG",
+      "reverse_seq": "GGCAGACTTTGGATGCTTCTT",
+      "actual_target_gene": "Mus musculus Adam17 (TACE, TNF-α converting enzyme)",
+      "amplicon_bp": 213,
+      "local_refseq_rna_evidence": {
+        "forward": "NM_009615.6 (Mus musculus Adam17) nt 988-1008, 21/21 (100.0%, mm=0, E=0.001)",
+        "reverse": "NR_120376.1 / NM_009615.6 (Mus musculus Adam17) nt 1200-1180, 20/21 (95.2%, mm=1, E=0.33)",
+        "declared_gene_hit": "NONE (0 hits to Mus musculus Tnf)"
+      },
+      "ncbi_qblast_verification": {
+        "forward_rid": "JT6CJUNZ014",
+        "forward_top_hits": [
+          "XM_004642318 (Octodon degus): 21/21 PREDICTED: Octodon degus ADAM metallopeptidase domain 17 (Adam17), transcript va",
+          "XM_021178582 (Mus caroli): 21/21 PREDICTED: Mus caroli ADAM metallopeptidase domain 17 (Adam17), mRNA",
+          "XM_030246530 (Mus musculus): 21/21 PREDICTED: Mus musculus a disintegrin and metallopeptidase domain 17 (Adam17), t"
+        ],
+        "reverse_rid": "JT6F989S014",
+        "reverse_top_hits": [
+          "XM_084234932 (Talpa europaea): 21/21 Talpa europaea disintegrin and metalloproteinase domain-containing protein 17 (A",
+          "XM_036170993 (Onychomys torridus): 21/21 PREDICTED: Onychomys torridus ADAM metallopeptidase domain 17 (Adam17), transcri",
+          "XM_084234931 (Talpa europaea): 21/21 Talpa europaea disintegrin and metalloproteinase domain-containing protein 17 (A"
+        ]
+      },
+      "attribution_note": "Published qPCR primer table lists a Mus musculus Adam17 (TNF-α converting enzyme / TACE) primer pair under the label 'mTNF-α'. Main-text mouse TNF-α cytokine levels in lung/BALF are reported via ELISA (eBiosciences 88-7324), indicating likely reagent-table mislabeling or gene-name confusion (TNF-α vs. TACE) rather than fabricated ELISA results."
+    }
+  ],
+  "confirmed_iclac_l2": [
+    {
+      "id": "L2-ICLAC-01",
+      "severity": "L2",
+      "category": "iclac_table1_no_authentic_stock",
+      "pmcid": "PMC3819327",
+      "doi": "10.1371/journal.pone.0077955",
+      "year": 2013,
+      "journal": "PLoS ONE",
+      "title": "Mycoplasma hyorhinis Activates the NLRP3 Inflammasome and Promotes Migration and Invasion of Gastric Cancer Cells",
+      "author_role": "last/senior (8/8)",
+      "author_string": "Xu Y, Li H, Chen W, Yao X, Xing Y, Wang X, Zhong J, Meng G.",
+      "iclac_id": "ICLAC-00588",
+      "cell_line": "MGC-803",
+      "contaminating_cell_line": "Hybrid, HeLa / unknown",
+      "active_mentions": 31,
+      "disclosed": false,
+      "excluded_note": false,
+      "false_auth_claim": false,
+      "snippet": "n gastric cancer cell carcinogenesis in a colony formation assay,which revealed that the rIL-1β did not influence the proliferation of gastric cancer cell line MGC-803 (Figure S7). Since IL-1β was reported to promote metastasis of other tumors [18], we checked the effects of rIL-1β on the migration and invasion of MGC-803 cel"
+    }
+  ],
+  "purged_false_positives": {
+    "blast_candidates_purged": 36,
+    "blast_purge_breakdown": {
+      "pathogen_viral_bacterial_16S_mycoplasma": 8,
+      "hgnc_mgi_alias_or_greek_prefix_miss": 24,
+      "standard_siRNA_shRNA_controls": 2,
+      "body_text_label_noise_matching_correct_gene": 2
+    },
+    "iclac_hits_purged": [
+      {
+        "pmcid": "PMC5548739",
+        "doi": "10.1038/s41598-017-07384-5",
+        "matched": "CCL3",
+        "reason": "Chemokine MIP-1α/CCL3, NOT ICLAC cell line CCL3"
+      },
+      {
+        "pmcid": "PMC7295916",
+        "doi": "10.3389/fimmu.2020.01098",
+        "matched": "CCL3",
+        "reason": "Chemokine MIP-1α/CCL3, NOT ICLAC cell line CCL3"
+      }
+    ],
+    "notes": [
+      "PMC10052834 Uni331F/Uni797R: universal bacterial 16S rRNA primers (excluded).",
+      "PMC10664894 siControl UUCUCCGAACGUGUCACGUTT: standard Qiagen-style negative control; siFURIN rows correctly target human FURIN (5045).",
+      "PMC3567828 iNOS siRNAs S1/S2: match mouse Nos2 (iNOS synonym) 25/25 (100%).",
+      "PMC5479028 shcontrol GAAGCAGCACGACTTCTTC: standard EGFP control hairpin.",
+      "PMC5871618 PR8, HIV-1, Zika virus, EV71: legitimate viral primers (excluded).",
+      "PMC5871618 hGAPDH/hIFN-β/hIL-1β/hIL-6/mGAPDH/mIL-6/mCCL2/mIFN-β/mIFN-γ/mKC: all 100% match their declared genes (mKC = Cxcl1).",
+      "PMC6309432 IFN-β primers: 20/20 (100%) match mouse Ifnb1.",
+      "PMC3819327 M. hyorhinis PCR/qPCR primers: mycoplasma pathogen primers (excluded); hs IL-1β and CASP1 shRNA 100% match declared human genes.",
+      "PMC3882267 Caspase-1 R (GCTGTACCCCAGATTTTGTAGCA): 23/23 (100%) match human CASP1; F primer spans exon junction/variant (no off-target gene)."
+    ]
+  }
+}

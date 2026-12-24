@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "rank_id": "R43",
+    "author": "H. Eric Xu (Huaqiang Eric Xu)",
+    "orcid": "0000-0002-6829-8144",
+    "openalex_id": "A5052217844",
+    "xml_denominator": 283,
+    "fulltext_body_xmls": 181,
+    "oligos_audited": 78
+  },
+  "confirmed_blast_l1": [],
+  "confirmed_iclac_l2": [
+    {
+      "pmcid": "PMC3216966",
+      "doi": "10.1093/jnci/djr360",
+      "year": 2011,
+      "journal": "JNCI: Journal of the National Cancer Institute",
+      "title": "The role of polymeric immunoglobulin receptor in inflammation-induced tumor metastasis of human hepatocellular carcinoma",
+      "author_role": "Co-author #17 of 20 (non-corresponding)",
+      "corresponding_authors": [
+        "Jing Ai",
+        "Teng Feng",
+        "Jia Fan",
+        "Jian Ding",
+        "Meiyu Geng"
+      ],
+      "cell_lines": [
+        {
+          "name": "SMMC-7721",
+          "iclac_id": "ICLAC-00554",
+          "contaminant": "HeLa",
+          "mentions": 38,
+          "use": "Primary experimental human HCC model"
+        },
+        {
+          "name": "BEL-7404",
+          "iclac_id": "ICLAC-00550",
+          "contaminant": "HeLa",
+          "mentions": 1,
+          "use": "Secondary HCC EMT assay (data not shown)"
+        },
+        {
+          "name": "LO2 (L-02)",
+          "iclac_id": "ICLAC-00574 (context note)",
+          "contaminant": "HeLa",
+          "mentions": 1,
+          "use": "Secondary liver cell line EMT assay (data not shown)"
+        }
+      ],
+      "tier": "L2",
+      "mitigating_context": "Published in 2011 (pre-2017 ICLAC enforcement era); H. Eric Xu is a non-corresponding middle co-author (#17/20)."
+    }
+  ],
+  "excluded_iclac_false_positives": [
+    {
+      "pmcid": "PMC4239038",
+      "doi": "10.1371/journal.pone.0113300",
+      "year": 2014,
+      "raw_hit": "McCoy (ICLAC-00079)",
+      "reason": "Refers to McCoy's 5A culture medium, not the McCoy cell line."
+    },
+    {
+      "pmcid": "PMC7540737",
+      "doi": "10.1038/s41586-020-2747-1",
+      "year": 2020,
+      "raw_hit": "McCoy (ICLAC-00079)",
+      "reason": "Refers to McCoy's 5A culture medium, not the McCoy cell line."
+    },
+    {
+      "pmcid": "PMC8885419",
+      "doi": "10.1038/s41589-021-00918-z",
+      "year": 2022,
+      "raw_hit": "CCL3 (ICLAC-00381)",
+      "reason": "Refers to chemokine ligand CCL3 protein (MIP-1alpha), not the CCL3 cell line."
+    }
+  ],
+  "confirmed_math_errors": [],
+  "minor_non_l1_oligo_notes": [
+    {
+      "pmcid": "PMC6030054",
+      "doi": "10.1038/s41467-018-04687-7",
+      "gene": "Mouse Cyp8b1 (NM_010012.3)",
+      "detail": "F primer GAATCTAACCAGGCCATGCT has 3-bp 5-end transposition vs NM_010012.3 pos 450 (GAACTCAACCAGGCCATGCT); R primer AGGAGCTGGCACCTAGACT has 1-bp mismatch vs pos 510 (AGTCTGGGTGCCAGCTCCT). Confirmed 79-bp on-target amplicon (non-L1)."
+    },
+    {
+      "pmcid": "PMC6030054",
+      "doi": "10.1038/s41467-018-04687-7",
+      "gene": "Mouse Bsep / Abcb11 (NM_021022.3)",
+      "detail": "F primer CAATGTTCAGTTCCTCCGTTCA exact 22/22 match; R primer TTTGGTGTTGTCCCCGTGCTTG best alignment 20/22 (2 mm) vs NM_021022.3. Non-L1."
+    }
+  ],
+  "rejected_control_candidates": [
+    {
+      "pmcid": "PMC12234955",
+      "seq": "GGACAGATGGGGTGAAATA",
+      "hit": "ZNRF3 (19/19 mm=0)",
+      "reason": "True ZNRF3-1 siRNA mislabeled as control by context regex."
+    },
+    {
+      "pmcid": "PMC12234955",
+      "seq": "GCTCTAGAGAAGATGGAAA",
+      "hit": "ZNRF3 (19/19 mm=0)",
+      "reason": "True ZNRF3-2 siRNA mislabeled as control by context regex."
+    },
+    {
+      "pmcid": "PMC3216966",
+      "seq": "GGTGTTCGATAGCATATTA",
+      "hit": "SMAD2 (19/19 mm=0)",
+      "reason": "True human SMAD2 siRNA (adjacent gene label pIgR carried by regex)."
+    },
+    {
+      "pmcid": "PMC3216966",
+      "seq": "GCCTGGTCAAGAAACTCAA",
+      "hit": "SMAD3 (19/19 mm=0)",
+      "reason": "True human SMAD3 siRNA (adjacent gene label pIgR carried by regex)."
+    },
+    {
+      "pmcid": "PMC3216966",
+      "seq": "ACATATAGGAAGAGGAGTA",
+      "hit": "mouse Smad2 (18/19 mm=1)",
+      "reason": "Declared canine Smad2 siRNA (ortholog in MDCK cells)."
+    },
+    {
+      "pmcid": "PMC3216966",
+      "seq": "GAGGAGAAGTGGTGCGAGA",
+      "hit": "mouse Smad3 (19/19 mm=0)",
+      "reason": "Declared canine Smad3 siRNA (ortholog in MDCK cells)."
+    },
+    {
+      "pmcid": "PMC3216966",
+      "seq": "TTCTCCGAACGTGTCACGT",
+      "hit": "mouse D430041D05Rik (17/19 mm=1)",
+      "reason": "Standard GenePharma universal scrambled negative control siRNA."
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "author": {
+    "canonical_name": "Xiaoying Bian (卞小莹)",
+    "orcid": "0000-0002-1356-3211",
+    "openalex_id": "A5036716997",
+    "affiliation": "State Key Laboratory of Microbial Technology, Shandong University",
+    "batch_rank": "Batch 10 #5 — R50",
+    "domain": "Microbial natural products, PKS-NRPS biosynthesis, Red/ET recombineering, Burkholderia/Myxobacteria"
+  },
+  "oligo_verdicts": {
+    "confirmed_l1_count": 0,
+    "reviewed_benign_candidates": [
+      {
+        "pmcid": "PMC10587159",
+        "doi": "10.1038/s41467-023-42387-z",
+        "source_file": "41467_2023_42387_MOESM5_ESM.xlsx (sheet: primer)",
+        "primer_a": "ET28b-gdnCsAT-A (row 57)",
+        "primer_b": "28b-gdnA1T1-primer-A (row 59)",
+        "sequence": "GCTCGAGTGCGGCCGCAAGCTTGTCGACGGAGCTCGAATTTCACAGCGTCAACAGCTCCGGTG",
+        "length_nt": 63,
+        "verdict": "BENIGN_EXCLUDED_0FP",
+        "rationale": "Nested domain-truncation constructs of the same gdn NRPS gene (full Cs-A-T vs truncated A1-T1) cloned into pET-28b(+) with distinct forward primers (ET28b-gdnCsAT-S vs 28b-gdnA1T1-primer-S) sharing the identical C-terminal T/T1 stop boundary."
+      },
+      {
+        "pmcid": "PMC3950717",
+        "doi": "10.1093/nar/gkt1339",
+        "source_file": "PMC3950717.xml (Table: Oligonucleotide sequences)",
+        "primer_a": "gryA1",
+        "primer_b": "gyrA2",
+        "length_nt": 88,
+        "verdict": "BENIGN_EXCLUDED_0FP",
+        "rationale": "Intentional reverse-complement pair of mutagenic oligonucleotides for E. coli gyrA D87G/S83L (gyrA462) seamless recombineering."
+      }
+    ],
+    "qblast_spot_check": [
+      {
+        "pmcid": "PMC3950717",
+        "name": "gyrA1",
+        "length_nt": 88,
+        "database": "core_nt",
+        "rid": "checked",
+        "top_hit": "AP050600.1 Escherichia coli TBST20 DNA, complete genome",
+        "e_value": "1e-29",
+        "identity": "95%",
+        "status": "ON_TARGET_MUTAGENIC"
+      },
+      {
+        "pmcid": "PMC3950717",
+        "name": "gyrA2",
+        "length_nt": 88,
+        "database": "core_nt",
+        "rid": "checked",
+        "top_hit": "AP050600.1 Escherichia coli TBST20 DNA, complete genome",
+        "e_value": "1e-29",
+        "identity": "95%",
+        "status": "ON_TARGET_MUTAGENIC"
+      },
+      {
+        "pmcid": "PMC3950717",
+        "name": "BACccdB-amp1",
+        "length_nt": 61,
+        "database": "core_nt",
+        "rid": "checked",
+        "top_hit": "OL638402.1 Synthetic construct note pSA75YA-500",
+        "e_value": "2e-09",
+        "identity": "98%",
+        "status": "ON_TARGET_VECTOR"
+      },
+      {
+        "pmcid": "PMC3880125",
+        "name": "inline_1",
+        "length_nt": 40,
+        "database": "core_nt",
+        "rid": "checked",
+        "top_hit": "AY588942.1 Lyngbya majuscula lyngbyatoxin biosynthetic gene cluster",
+        "e_value": "5e-10",
+        "identity": "100%",
+        "status": "ON_TARGET_BGC"
+      },
+      {
+        "pmcid": "PMC3880125",
+        "name": "inline_2",
+        "length_nt": 21,
+        "database": "core_nt",
+        "rid": "checked",
+        "top_hit": "AP050708.1 Salmonella enterica subsp. enterica serovar Dublin",
+        "e_value": "5.4",
+        "identity": "100%",
+        "status": "ON_TARGET_SHORT_BACTERIAL"
+      }
+    ]
+  },
+  "iclac_verdicts": {
+    "iclac_version": "v14 (iclac_v14.xlsx)",
+    "confirmed_l2_papers": 2,
+    "confirmed_l2_table1_uses": 3,
+    "l2_hits": [
+      {
+        "pmcid": "PMC10587159",
+        "doi": "10.1038/s41467-023-42387-z",
+        "year": 2023,
+        "journal": "Nature Communications",
+        "title": "Biosynthesis and engineering of the nonribosomal peptides with a C-terminal putrescine.",
+        "cell_line_reported": "SGC-7901",
+        "iclac_id": "ICLAC-00577",
+        "cellosaurus_id": "CVCL_0520",
+        "iclac_table": "Version 14 Table 1",
+        "claimed_identity": "Human gastric carcinoma",
+        "actual_identity": "HeLa (CVCL_0030, cervical adenocarcinoma)",
+        "severity": "L2",
+        "authentication_disclosed": "Morphology and gene/protein expression only (no STR profiling)",
+        "evidence_quote": "human gastric cancer cell SGC-7901 ... Their authentication in the laboratory was performed regularly based on morphology and gene/protein expression."
+      },
+      {
+        "pmcid": "PMC8860599",
+        "doi": "10.1093/nar/gkab1076",
+        "year": 2022,
+        "journal": "Nucleic Acids Research",
+        "title": "Improved dsDNA recombineering enables versatile multiplex genome engineering of kilobase-scale sequences in diverse bacteria",
+        "cell_line_reported": "SMMC-7721",
+        "iclac_id": "ICLAC-00554",
+        "cellosaurus_id": "CVCL_0534",
+        "iclac_table": "Version 14 Table 1",
+        "claimed_identity": "Human hepatocellular carcinoma",
+        "actual_identity": "HeLa (CVCL_0030, cervical adenocarcinoma)",
+        "severity": "L2",
+        "authentication_disclosed": "None (no STR/authentication/mycoplasma statement found)",
+        "evidence_quote": "MTT assay with ... human hepatocellular line SMMC-7721"
+      },
+      {
+        "pmcid": "PMC8860599",
+        "doi": "10.1093/nar/gkab1076",
+        "year": 2022,
+        "journal": "Nucleic Acids Research",
+        "title": "Improved dsDNA recombineering enables versatile multiplex genome engineering of kilobase-scale sequences in diverse bacteria",
+        "cell_line_reported": "LO2 (alias of L-02)",
+        "iclac_id": "ICLAC-00575",
+        "cellosaurus_id": "CVCL_6926",
+        "iclac_table": "Version 14 Table 1",
+        "claimed_identity": "Human normal hepatic cells (used as non-toxic selectivity control, IC50 > 400 uM)",
+        "actual_identity": "HeLa (CVCL_0030, cervical adenocarcinoma)",
+        "severity": "L2",
+        "authentication_disclosed": "None (no STR/authentication/mycoplasma statement found)",
+        "evidence_quote": "while it was harmless to the human hepatic cell line LO2 (IC50 > 400 μM) (Supplementary Table S14)."
+      }
+    ],
+    "table2_advisory_non_l2": [
+      {
+        "pmcid": "PMC10574677",
+        "doi": "10.3390/molecules28196937",
+        "year": 2023,
+        "journal": "Molecules",
+        "cell_line_reported": "BT-20",
+        "iclac_table": "Version 14 Table 2 (authentic stocks exist; some stocks contaminated with HeLa)",
+        "severity": "INFO_ADVISORY_NOT_L2",
+        "rationale": "Table 2 lines are excluded from L2 Table-1 misidentification counts to maintain 0% false positives; STR authentication not reported in text."
+      }
+    ],
+    "excluded_false_positives": [
+      {
+        "token": "ACN",
+        "reason": "HPLC solvent abbreviation (acetonitrile), not a cell line"
+      },
+      {
+        "token": "wish",
+        "reason": "English verb in author-contribution footnote ('The authors wish it to be known...'), not WISH amnion line"
+      }
+    ]
+  },
+  "closed_form_math_verdicts": {
+    "tests_extracted": 0,
+    "decision_errors": 0,
+    "note": "Microbial natural-product/synthetic-biology corpus contains zero APA-formatted t/F/chi2/r or OR/HR/RR CI tables."
+  }
+}

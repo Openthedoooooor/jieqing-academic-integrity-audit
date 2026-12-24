@@ -1,0 +1,135 @@
+{
+  "batch": "Batch 9 #3",
+  "rank_id": "R43",
+  "author": "H. Eric Xu (Huaqiang Eric Xu)",
+  "orcid": "0000-0002-6829-8144",
+  "openalex_id": "A5052217844",
+  "affiliations": [
+    "Shanghai Institute of Materia Medica (SIMM), CAS",
+    "Nanjing University of Chinese Medicine (NJUCM)",
+    "Van Andel Research Institute (historical)"
+  ],
+  "corpus": {
+    "total_unique_works": 424,
+    "total_pmcids": 283,
+    "xml_downloaded": 283,
+    "fulltext_body_xmls": 181,
+    "meta_only_xmls": 102,
+    "unavailable_xmls": 0,
+    "supp_files_indexed": 49,
+    "supp_xmls_with_links": 44
+  },
+  "oligo_blast_audit": {
+    "oligos_extracted_total": 78,
+    "papers_with_oligos": 10,
+    "stage1_status_counts": {
+      "STRONG_HIT_UNLABELED_OR_CONTEXT": 23,
+      "GDNA_INTRON_PROMOTER_LIKELY": 13,
+      "MATCH_DECLARED_GENE": 35,
+      "CANDIDATE_CONTROL_TARGETS_REAL_GENE": 6,
+      "CONTROL_NEAR_HIT": 1
+    },
+    "confirmed_blast_l1": 0,
+    "exact_duplicates_cross_gene_or_f_eq_r": 0,
+    "benign_same_gene_dup_note": "PMC3216966: pIgR shRNA3 and human pIgR siRNA share target core GAAGAGTTTGTTGCCACCA (same gene).",
+    "minor_typo_on_target_notes": [
+      {
+        "pmcid": "PMC6030054",
+        "doi": "10.1038/s41467-018-04687-7",
+        "gene": "Mouse Cyp8b1 (NM_010012.3)",
+        "detail": "F primer GAATCTAACCAGGCCATGCT has 3-bp 5-end transposition vs NM_010012.3 pos 450 (GAACTCAACCAGGCCATGCT); R primer AGGAGCTGGCACCTAGACT has 1-bp mismatch vs pos 510 (AGTCTGGGTGCCAGCTCCT). Confirmed 79-bp on-target amplicon (non-L1)."
+      },
+      {
+        "pmcid": "PMC6030054",
+        "doi": "10.1038/s41467-018-04687-7",
+        "gene": "Mouse Bsep / Abcb11 (NM_021022.3)",
+        "detail": "F primer CAATGTTCAGTTCCTCCGTTCA exact 22/22 match; R primer TTTGGTGTTGTCCCCGTGCTTG best alignment 20/22 (2 mm) vs NM_021022.3. Non-L1."
+      }
+    ],
+    "domain_guardrail_exclusions": {
+      "viral_rdrp_rna_duplexes": 4,
+      "bisulfite_converted_primers": 2,
+      "chip_qpcr_genomic_primers": 2,
+      "commercial_scrambled_control_sirna": 1
+    },
+    "automated_control_candidates_reviewed": 7,
+    "automated_control_candidates_rejected_fp": 7
+  },
+  "iclac_v14_table1_audit": {
+    "xml_scanned": 283,
+    "raw_automated_hit_papers": 4,
+    "false_positives_excluded": 3,
+    "confirmed_l2_papers": 1,
+    "confirmed_l2_records": [
+      {
+        "pmcid": "PMC3216966",
+        "doi": "10.1093/jnci/djr360",
+        "year": 2011,
+        "journal": "JNCI: Journal of the National Cancer Institute",
+        "title": "The role of polymeric immunoglobulin receptor in inflammation-induced tumor metastasis of human hepatocellular carcinoma",
+        "author_role": "Co-author #17 of 20 (non-corresponding)",
+        "corresponding_authors": [
+          "Jing Ai",
+          "Teng Feng",
+          "Jia Fan",
+          "Jian Ding",
+          "Meiyu Geng"
+        ],
+        "cell_lines": [
+          {
+            "name": "SMMC-7721",
+            "iclac_id": "ICLAC-00554",
+            "contaminant": "HeLa",
+            "mentions": 38,
+            "use": "Primary experimental human HCC model"
+          },
+          {
+            "name": "BEL-7404",
+            "iclac_id": "ICLAC-00550",
+            "contaminant": "HeLa",
+            "mentions": 1,
+            "use": "Secondary HCC EMT assay (data not shown)"
+          },
+          {
+            "name": "LO2 (L-02)",
+            "iclac_id": "ICLAC-00574 (context note)",
+            "contaminant": "HeLa",
+            "mentions": 1,
+            "use": "Secondary liver cell line EMT assay (data not shown)"
+          }
+        ],
+        "tier": "L2",
+        "mitigating_context": "Published in 2011 (pre-2017 ICLAC enforcement era); H. Eric Xu is a non-corresponding middle co-author (#17/20)."
+      }
+    ],
+    "excluded_false_positives": [
+      {
+        "pmcid": "PMC4239038",
+        "doi": "10.1371/journal.pone.0113300",
+        "year": 2014,
+        "raw_hit": "McCoy (ICLAC-00079)",
+        "reason": "Refers to McCoy's 5A culture medium, not the McCoy cell line."
+      },
+      {
+        "pmcid": "PMC7540737",
+        "doi": "10.1038/s41586-020-2747-1",
+        "year": 2020,
+        "raw_hit": "McCoy (ICLAC-00079)",
+        "reason": "Refers to McCoy's 5A culture medium, not the McCoy cell line."
+      },
+      {
+        "pmcid": "PMC8885419",
+        "doi": "10.1038/s41589-021-00918-z",
+        "year": 2022,
+        "raw_hit": "CCL3 (ICLAC-00381)",
+        "reason": "Refers to chemokine ligand CCL3 protein (MIP-1alpha), not the CCL3 cell line."
+      }
+    ]
+  },
+  "closed_form_math_audit": {
+    "xml_scanned": 283,
+    "has_scipy": true,
+    "confirmed_statcheck_or_table_errors": 0
+  },
+  "overall_verdict": "0 confirmed BLAST L1; 1 confirmed ICLAC v14 Table-1 L2 (PMC3216966, 2011, non-corresponding co-author #17/20); 0 closed-form math errors."
+}
