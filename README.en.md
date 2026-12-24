@@ -131,7 +131,7 @@ Automated screening easily generates high false-positive noise and confirmation 
 │   ├── cluster_C1..C259/                            # 259 institutional and regional cohort reports
 │   └── method_M1..M41/                              # 41 blinded control, trend & methodology reports
 ├── ledger/macro_analysis/                           # Global deduplicated ledger, 17-yr series & compliance table
-├── case_studies/                                    # 28 bilingual full-career dossiers (Top-20 + 8 CAMS/PUMC)
+├── case_studies/                                    # 38 bilingual full-career dossiers (Top-30 + 8 CAMS/PUMC)
 │   ├── Wen_Liu_XMU/                                 # [Batch 1] Xiamen Univ. · 115 papers · Excel 1/13 · Primers 2/8
 │   ├── Yuguo_Chen_SDU_Qilu/                         # [Batch 1] SDU Qilu Hosp. · 480 papers · Excel 5/13
 │   ├── Peng_Jiang_Tsinghua/                         # [Batch 1] Tsinghua Univ. · 54 papers · Excel 6/12 · 0/21 Images
@@ -152,6 +152,16 @@ Automated screening easily generates high false-positive noise and confirmation 
 │   ├── Ling_Zheng_WHU/                              # [Batch 4] Wuhan Univ. · 114 papers · Excel 2/6 · 0/26 Images
 │   ├── Quan_Yuan_SCU_WestChina/                     # [Batch 4] SCU West China · 291 papers · 3/30 seq · 0/94 unres. img
 │   ├── Yong_Xu_NJMU/                                # [Batch 4] NJMU / LCU / CPU · 198 papers · 14/64 seq · EMM 2023 Ct
+│   ├── Yufeng_Zhang_WHU_Stomatology/                # [Batch 5] WHU Stomatology · 341 papers · 5 seq · Excel 1/3
+│   ├── Lili_Chen_Wuhan_Union_HUST/                  # [Batch 5] HUST Union / SYSU · 211 papers · Excel 3/4 · 3 seq
+│   ├── Quentin_Liu_SYSUCC/                          # [Batch 5] SYSUCC / DMU · 246 papers · Excel 4/28 · 1r 1 EOC
+│   ├── Dongxin_Lin_SYSUCC/                          # [Batch 5] SYSUCC / CHCAMS · 459 papers · Excel 3/9 · 2 seq
+│   ├── Fanjiang_Kong_GZHU/                          # [Batch 5] GZHU · 221 papers · Excel 4/23 non-last · 0/110 img
+│   ├── Ying_Zhu_WHU/                                # [Batch 6] WHU SPH · 109 papers · shared group · 11 indep. clean
+│   ├── Yong_Tian_IBP_CAS/                           # [Batch 6] IBP, CAS · 69 papers · net-new 1st NC19 · 0/26 img
+│   ├── Bin_Qi_Yunnan_Univ/                          # [Batch 6] Yunnan Univ. · 34 ORCID · PB26 walk · 0/18 img
+│   ├── Jun_Cui_SYSU/                                # [Batch 6] SYSU · 230 papers · active JCI EOC · net-new PNAS22
+│   ├── Wencheng_Zhang_SDU_Qilu/                     # [Batch 6] SDU Qilu · 96 papers · 4/5 last Excel · 2 last seq
 │   ├── Bo_Huang_IBMS_CAMS/                          # [CAMS 01] IBMS · 259 papers · multi-modal dossier
 │   ├── Zhuo-Wei_Hu_IMM_CAMS/                        # [CAMS 02] IMM · 165 papers · Source Data & retraction audit
 │   ├── Yanni_Ma_IBMS_CAMS/                          # [CAMS 03] IBMS · 70 papers · stratified roles & clean controls
@@ -164,15 +174,15 @@ Automated screening easily generates high false-positive noise and confirmation 
 └── .gitignore                                       # Excludes copyrighted PDFs, raw media, caches & private files
 ```
 
-> **28-Folder Bilingual Case Studies Library (`case_studies/` / `具体案例/`)**: To avoid viewing any single paper outside its career context, this repository archives two series totaling **28 full-career dossiers**:
-> - **National Top-Ranked Authors — Batches 1–4 (20 authors, 5 per batch)**: Selected strictly in descending order from the ORCID-disambiguated global queue of **`237` multi-hit investigators** (`≥ 2` confirmed priority L1 papers), spanning **Xiamen Univ., Shandong Univ., Peking Univ., Tsinghua Univ., IBP CAS, CEMCS CAS, Wuhan Univ., Nankai Univ., NJMU, TMUCIH, West China Stomatology (SCU), Southern Medical Univ., USTC, and GAMS/SCUT** (Batches 1–2: **Wen Liu, Yuguo Chen, Peng Jiang, Zusen Fan, Xiaoping Miao, Xiaochun Bai, Zhi Zhang, Jianbo Tian, Haiming Wei, Ping Gao**; Batches 3–4: **Jie Zhang, Sheng-Cai Lin, Bo Zhong, Jun Zhou, Jin-Peng Sun, Weiguo Zou, Jihui Hao, Ling Zheng, Quan Yuan, Yong Xu**).
+> **38-Folder Bilingual Case Studies Library (`case_studies/` / `具体案例/`)**: To avoid viewing any single paper outside its career context, this repository archives two series totaling **38 full-career dossiers**:
+> - **National Top-Ranked Authors — Batches 1–6 (30 authors, 5 per batch)**: Selected strictly in descending order from the ORCID-disambiguated global queue of **`237` multi-hit investigators** (`≥ 2` confirmed priority L1 papers), spanning **Xiamen Univ., Shandong Univ., Peking Univ., Tsinghua Univ., IBP CAS, CEMCS CAS, Wuhan Univ., Nankai Univ., NJMU, TMUCIH, West China Stomatology (SCU), Southern Medical Univ., USTC, GAMS/SCUT, Wuhan Union (HUST), Sun Yat-sen Univ., SYSUCC, Guangzhou Univ., and Yunnan Univ.** (Batches 1–2: **Wen Liu, Yuguo Chen, Peng Jiang, Zusen Fan, Xiaoping Miao, Xiaochun Bai, Zhi Zhang, Jianbo Tian, Haiming Wei, Ping Gao**; Batches 3–4: **Jie Zhang, Sheng-Cai Lin, Bo Zhong, Jun Zhou, Jin-Peng Sun, Weiguo Zou, Jihui Hao, Ling Zheng, Quan Yuan, Yong Xu**; Batches 5–6: **Yufeng Zhang, Lili Chen, Quentin Liu, Dongxin Lin, Fanjiang Kong, Ying Zhu, Yong Tian, Bin Qi, Jun Cui, Wencheng Zhang**).
 > - **CAMS/PUMC Cross-Institute Series (8 dossiers)**: Spanning the Institute of Basic Medical Sciences (IBMS), the Institute of Materia Medica (IMM), and the Cancer Hospital (CHCAMS/SKLMO), covering **Bo Huang, Zhuo-Wei Hu, Yanni Ma, Fang Hua, Sen Zhang, Pingping Li**, the **IMM/IBMS Three-Lab Source-Data Cluster (Yao Ma / Ye Zhang / Yiqun Geng)**, and a full-career **same-institution clean-control contrast — Yan Wang (SKLMO, Cancer Hospital: `0/11` OA Excel, `0/29` OA Images, `0` retractions)** — empirically validating the pipeline's zero-false-positive discipline inside the same parent institution.
 
 ### Key Entry Points (English Documentation & Datasets)
 
 | Resource | Link | Scope |
 |---|---|---|
-| **28-Folder Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | National Top-20 (Batches 1–4) + 8 CAMS/PUMC dossiers incl. Yan Wang clean control (`0/11` Excel, `0/29` Images) |
+| **38-Folder Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | National Top-30 (Batches 1–6) + 8 CAMS/PUMC dossiers incl. Yan Wang clean control (`0/11` Excel, `0/29` Images) |
 | **Global 5-Author Batch Ranking Queue (`237` PIs)** | [`Markdown`](reports/ranked_author_full_audits/author_ranking_batches_of_5.md) · [`CSV`](reports/ranked_author_full_audits/author_ranking_batches_of_5.csv) | ORCID-disambiguated descending queue across 46+ batches of 5 investigators |
 | **Independent Cross-Verification Report** | [`reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md`](reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md) | Full calibrated disposition of 1,539 candidate anomalies & survival of core findings |
 | **Fraud Taxonomy & Detection Methodology** | [`docs/fraud_taxonomy_and_detection_methodology_en.md`](docs/fraud_taxonomy_and_detection_methodology_en.md) | Six-modal forensic framework, Source Data XML checks & 13 benign-trap controls |

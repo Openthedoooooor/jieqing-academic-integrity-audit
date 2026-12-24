@@ -1,0 +1,71 @@
+{
+  "author": "Yufeng Zhang",
+  "cjk_name": "张玉峰",
+  "institution": "School and Hospital of Stomatology, Wuhan University",
+  "orcid": "0000-0001-8702-5291",
+  "rank_queue": 21,
+  "batch": 5,
+  "modality": "legal_oa_image_forensics",
+  "disambiguation": {
+    "strict_corpus_unique_dois": 245,
+    "year_span": "2006-2026",
+    "match_sources": {
+      "exact_name_whu_stomat_pubmed": 114,
+      "exact_orcid_pubmed": 106,
+      "exact_orcid_openalex": 25
+    },
+    "homonyms_excluded": true,
+    "note": "OpenAlex profile A5100459676 (559 works) conflates non-WHU homonyms (Capital Medical Univ, Sichuan Univ, Dalian Univ Tech, Boston College, etc.) and was strictly filtered to exact ORCID + WHU Stomatology affiliations."
+  },
+  "legal_oa_harvest": {
+    "oa_candidates_total": 82,
+    "harvested_ok": 64,
+    "source": "AWS S3 pmc-oa-opendata (direct high-res figure download)",
+    "http_403_respected": 8,
+    "not_in_pmc_s3": 6,
+    "pdf_error": 3,
+    "s3_error": 1
+  },
+  "flagged_dois_covered": {
+    "10.1038/s41368-023-00225-4": "PMC10192316 (harvested & scanned)",
+    "10.1038/s41368-023-00270-z": "PMC10902347 (harvested & scanned)",
+    "10.1038/s41368-026-00443-6": "PMC13187029 (harvested & scanned; 0 candidate hits)",
+    "10.1038/s41467-020-18267-1": "PMC7479592 (harvested & scanned)"
+  },
+  "scan_statistics": {
+    "informative_figures": 389,
+    "atomic_subpanels": 1814,
+    "panels_valid_rootsift": 1811,
+    "papers_with_valid_panels": 62,
+    "intra_paper_pairs_checked_exhaustive": 57141,
+    "intra_paper_bovw_rot_pairs_checked": 600,
+    "intra_paper_bovw_rot_hits": 0,
+    "cross_paper_bovw_topk_checked": 2000,
+    "raw_intra_hits": 1096,
+    "raw_cross_hits": 163,
+    "unique_non_ga_non_preview_figure_pairs": 276,
+    "ioa_self_overlap_suppression_threshold": 0.35
+  },
+  "visual_inspection": {
+    "plates_rendered": 16,
+    "plates_total_bytes": 4302555,
+    "plates_total_mb": 4.10,
+    "plates_inspected_visually": 16,
+    "confirmed_image_duplications": 0,
+    "confirmed_western_blot_splices": 0,
+    "benign_review_reproductions": 3,
+    "benign_false_positives_or_schematics_or_insets": 13,
+    "published_corrections_errata_in_corpus": [
+      "PMC13624250 (2026 Nano-Micro Letters) -> Correction to PMC8187671 (2020)",
+      "PMC13683241 (2026 IJMS) -> Correction to PMC5343867 (2017)",
+      "PMC8825593 (2022 Theranostics) -> Erratum to PMC7069090 (2020)",
+      "PMC12439465 -> Correction/Erratum detected in corpus"
+    ]
+  },
+  "overall_image_verdict": "CLEAN_NO_UNACKNOWLEDGED_DUPLICATION_FOUND",
+  "caveats": [
+    "Strictly limited to legally accessible OA papers (64/245 unique DOIs in corpus; 8 OA PDFs returned HTTP 403 and were never bypassed).",
+    "Cross-paper scan used BoVW top-K (K=2,000) rather than exhaustive all-vs-all.",
+    "Review reproductions in PMC13428090 (Periodontology 2000, 2025) of figures from PMC7648315 and PMC7693325 are legitimate review reuse subject to standard caption attribution verification."
+  ]
+}

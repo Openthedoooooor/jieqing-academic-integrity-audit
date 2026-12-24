@@ -1,0 +1,226 @@
+{
+  "author": "Yufeng Zhang",
+  "author_zh": "张玉峰",
+  "orcid": "0000-0001-8702-5291",
+  "openalex_id": "A5100459676",
+  "institution": "School and Hospital of Stomatology, Wuhan University",
+  "audit_modality": "Full-Career Legal OA Primer/siRNA/sgRNA BLAST & PMC JATS XML Forensics",
+  "verdicts": [
+    {
+      "tier": "L1",
+      "category": "SEED_REVERIFIED_WRONG_GENE_AND_CROSS_SPECIES_PRIMERS",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC10192316",
+      "pmid": "37198150",
+      "doi": "10.1038/s41368-023-00225-4",
+      "year": 2023,
+      "journal": "Int J Oral Sci",
+      "author_role": "last",
+      "first_author": "Can Wang",
+      "last_author": "Yufeng Zhang",
+      "live_notice_status": "UNRETRACTED (Crossref updated-by empty; no EoC/erratum)",
+      "evidence_location": "Table 1 (Primer sequences used in RT-PCR)",
+      "qblast_rid": "JT3H6ADG014",
+      "defects": [
+        {
+          "claimed_target": "mouse Runx2 (F/R)",
+          "forward_seq": "CACCACGCTCTTCTGTCTACTGAA",
+          "reverse_seq": "TGCCACAAGCAGGAATGAG",
+          "blast_finding": "Both primers match Mus musculus Tnf (NM_001278601 / NM_013693) at 24/24 (nt 299-322, Plus) and 19/19 (nt 293-275, Minus) — wrong gene AND divergent (-5 bp), incapable of amplifying Runx2 or Tnf."
+        },
+        {
+          "claimed_target": "mouse Col1 (F/R)",
+          "forward_seq": "CCTCCTCAGCTCACCTTCTC",
+          "reverse_seq": "GTTGGGAGCCCAAATAGAAA",
+          "blast_finding": "Both primers match Homo sapiens SP7 (Osterix; NM_001300837) at 20/20 (nt 1784-1803, Plus) and 20/20 (nt 1931-1912, Minus), forming a 148 bp human SP7 amplicon — wrong gene AND wrong species."
+        },
+        {
+          "claimed_target": "mouse Gapdh (F/R)",
+          "forward_seq": "GACTGATGTTGTTGACAGCCACTG",
+          "reverse_seq": "TAGCCACTCCTTCTGTGACTCTAAC",
+          "blast_finding": "No Gapdh match in Mus musculus or Homo sapiens RefSeq RNA (best hits: Abca12 17/24 and Il6 21/25). Reused verbatim in PMC10902347."
+        },
+        {
+          "claimed_target": "mouse Alp (F/R) [NEWLY NOTED IN SAME TABLE]",
+          "forward_seq": "CCTTGAGTCCTTGCGCGGCA",
+          "reverse_seq": "TTGGCCCTCCTCCTCCAGCC",
+          "blast_finding": "Alp R matches Mus musculus Gfap (NM_010277, nt 1082-1063, Minus) at 20/20 (0 mm); Alp F has no Alpl match (best hit Mllt1 16/20)."
+        }
+      ],
+      "summary": "4 of 7 primer pairs in Table 1 fail RefSeq RNA verification (Runx2->mouse Tnf divergent; Col1->human SP7 148 bp; Gapdh invalid and reused verbatim in PMC10902347; Alp R->mouse Gfap with invalid Alp F). Re-verified from legal OA PMC JATS XML + NCBI RefSeq RNA QBLAST."
+    },
+    {
+      "tier": "L1",
+      "category": "SEED_REVERIFIED_FR_COPY_PASTE_AND_CROSS_PAPER_INVALID_GAPDH",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC10902347",
+      "pmid": "38418808",
+      "doi": "10.1038/s41368-023-00270-z",
+      "year": 2024,
+      "journal": "Int J Oral Sci",
+      "author_role": "last",
+      "first_author": "Ziming Wang",
+      "last_author": "Yufeng Zhang",
+      "live_notice_status": "UNRETRACTED (Crossref updated-by empty; no EoC/erratum)",
+      "evidence_location": "Table 2 (Primers designed for qRT-PCR)",
+      "qblast_rid": "JT3H6ADG014",
+      "defects": [
+        {
+          "claimed_target": "mouse Igf1 (F/R)",
+          "forward_seq": "TAGCCACTCCTTCTGTGACTCTAAC",
+          "reverse_seq": "TAGCCACTCCTTCTGTGACTCTAAC",
+          "blast_finding": "Identical F==R verbatim copy-paste of Gapdh Reverse from the same table; zero Igf1 match (best hit mouse Il6 21/25, Minus); physically incapable of amplifying Igf1."
+        },
+        {
+          "claimed_target": "mouse Gapdh (F/R)",
+          "forward_seq": "GACTGATGTTGTTGACAGCCACTG",
+          "reverse_seq": "TAGCCACTCCTTCTGTGACTCTAAC",
+          "blast_finding": "Verbatim cross-paper reuse of the invalid Gapdh primer pair from PMC10192316 Table 1 (no Gapdh match in mouse or human RefSeq RNA)."
+        }
+      ],
+      "summary": "Igf1 F and R are identical copies of the same table's invalid Gapdh Reverse primer, and the Gapdh pair is reused verbatim from PMC10192316 (2023). Re-verified from legal OA PMC JATS XML + NCBI RefSeq RNA QBLAST."
+    },
+    {
+      "tier": "L1",
+      "category": "SEED_REVERIFIED_WRONG_GENE_AMPLICON",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC13187029",
+      "pmid": "42156740",
+      "doi": "10.1038/s41368-026-00443-6",
+      "year": 2026,
+      "journal": "Int J Oral Sci",
+      "author_role": "last",
+      "first_author": "Xiaoxin Ma",
+      "last_author": "Yufeng Zhang",
+      "live_notice_status": "UNRETRACTED (Crossref updated-by empty; no EoC/erratum)",
+      "evidence_location": "Table 1 (Primers used for RT-qPCR analysis)",
+      "qblast_rid": "JT3H6ADG014",
+      "defects": [
+        {
+          "claimed_target": "mouse Runx2 (F/R)",
+          "forward_seq": "CACCACGAGATCACATGCTCT",
+          "reverse_seq": "GGATGTTGTAGCACTTGGCTT",
+          "blast_finding": "Both primers match Mus musculus Ifitm5 (NM_053088) at 21/21 (nt 135-155, Plus) and 21/21 (nt 302-282, Minus), forming a 168 bp Ifitm5 amplicon. Runx2 R overlaps the adjacent row's Ifitm5 R primer (GCCAGGATGTTGTAGCACTTGG) by 17 nt."
+        }
+      ],
+      "summary": "Both Runx2 primers match the adjacent table gene mouse Ifitm5 at 100% identity (168 bp amplicon), with 17 nt overlap against Ifitm5 R. Re-verified from legal OA PMC JATS XML + NCBI RefSeq RNA QBLAST."
+    },
+    {
+      "tier": "L1",
+      "category": "NEW_DISCOVERY_WRONG_GENE_ANTAGONIST_AND_MIXED_SPECIES_TABLE",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC6136473",
+      "pmid": "30228822",
+      "doi": "10.1155/2018/6310560",
+      "year": 2018,
+      "journal": "Stem Cells Int",
+      "author_role": "last",
+      "first_author": "Xiaoshi Jia",
+      "last_author": "Yufeng Zhang",
+      "live_notice_status": "UNRETRACTED (Crossref updated-by empty; no EoC/erratum)",
+      "evidence_location": "Primer Table (all rows labeled Homo sapiens)",
+      "qblast_rids": ["JT3KTVK3016", "JT3PXFT2014", "JT3SXJPE014", "JT3VR45C014"],
+      "defects": [
+        {
+          "claimed_target": "Homo sapiens IL-1α (F/R)",
+          "forward_seq": "CTCCAGCTGGAGGAAGTTAAC",
+          "reverse_seq": "CTGACTCAAAGCTGGTGGTG",
+          "blast_finding": "Both primers match Mus musculus Il1rn (interleukin 1 receptor antagonist; NM_001039701) at 21/21 (nt 392-412, Plus) and 20/20 (nt 500-481, Minus), forming a 109 bp Il1rn amplicon — wrong gene (biological antagonist of IL-1α) AND wrong species (mouse vs labeled Homo sapiens)."
+        },
+        {
+          "claimed_target": "Table-wide species inconsistency (all rows labeled Homo sapiens)",
+          "blast_finding": "RUNX2, OCN (BGLAP), CD206 (MRC1), and ARG1 match Homo sapiens RefSeq RNA, whereas IL-10, IL-1α (actually Il1rn), TNF-α, IFN-γ, OSX (Sp7), and GAPDH match Mus musculus RefSeq RNA."
+        }
+      ],
+      "summary": "NEW L1 DISCOVERY (last author): Primers labeled as Homo sapiens IL-1α form a 100%-identical 109 bp amplicon targeting Mus musculus Il1rn (the IL-1 receptor antagonist). The same table mixes human and mouse primer pairs while labeling every row Homo sapiens."
+    },
+    {
+      "tier": "L1",
+      "category": "NEW_DISCOVERY_WRONG_GENE_PRIMER",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC4696268",
+      "pmid": "26715589",
+      "doi": "10.1186/s12903-015-0154-z",
+      "year": 2015,
+      "journal": "BMC Oral Health",
+      "author_role": "first",
+      "first_author": "Yufeng Zhang",
+      "last_author": "Richard J Miron",
+      "live_notice_status": "UNRETRACTED (PubMed esummary references empty; no EoC/erratum)",
+      "evidence_location": "Primer Table (RUNX2 row)",
+      "qblast_rids": ["JT3KTVK3016", "JT3PXFT2014", "JT3SXJPE014", "JT3VR45C014"],
+      "defects": [
+        {
+          "claimed_target": "mouse RUNX2 (F/R)",
+          "forward_seq": "GTGTTCCCTACTCAGCCGTC",
+          "reverse_seq": "GAGGCCTCGGTCCACATTAG",
+          "blast_finding": "RUNX2 F matches Mus musculus Col1a1 (NM_007742, nt 4010-4029, Plus) at 20/20 (0 mm). RUNX2 R has no Runx2 match (best mouse RefSeq RNA hit: Hivep3 at 17/20, 0 mm). The remaining 4 primer pairs (OPN, OCN, ALP, GAPDH) match mouse targets cleanly."
+        }
+      ],
+      "summary": "NEW L1 DISCOVERY (first author): RUNX2 F matches mouse Col1a1 at 20/20 (0 mm) and RUNX2 R has no valid Runx2 RefSeq RNA match, leaving the pair incapable of amplifying Runx2."
+    },
+    {
+      "tier": "L2",
+      "category": "ISOZYME_MISMATCH_ALPP_ALPG_VS_ALPL",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC11197745",
+      "pmid": "38933158",
+      "doi": "10.1016/j.fmre.2021.08.003",
+      "year": 2022,
+      "journal": "Fundam Res",
+      "author_role": "last",
+      "first_author": "Mengge Feng",
+      "last_author": "Yufeng Zhang",
+      "live_notice_status": "UNRETRACTED (Crossref updated-by empty; no EoC/erratum)",
+      "evidence_location": "Primer Table (hALP row)",
+      "defects": [
+        {
+          "claimed_target": "hALP (bone osteogenic marker, expected ALPL)",
+          "forward_seq": "CAACGAGGTCATCTCCGTGATG",
+          "reverse_seq": "TACCAGTTGCGGTTCACCGTGT",
+          "blast_finding": "Both primers match Homo sapiens placental/germ-cell alkaline phosphatase isozymes ALPP (NM_001632, nt 496-624, 129 bp) and ALPG (NM_031313) at 22/22 (0 mm), rather than tissue-nonspecific bone/liver/kidney ALPL."
+        }
+      ],
+      "summary": "Conservative L2 (last author): hALP primers amplify human ALPP/ALPG placental/germ-cell isozymes rather than bone/osteoblast ALPL."
+    },
+    {
+      "tier": "L2",
+      "category": "PARALOG_MISLABEL_WITH_EXISTING_ERRATUM",
+      "modality": "Primer/siRNA BLAST",
+      "pmcid": "PMC5343867",
+      "pmid": "28165420",
+      "doi": "10.3390/ijms18020331",
+      "year": 2017,
+      "journal": "Int J Mol Sci",
+      "author_role": "middle",
+      "first_author": "Xuzhu Wang",
+      "last_author": "Richard J Miron",
+      "live_notice_status": "UNRETRACTED — existing Erratum in Int J Mol Sci 2026 Oct 12;27(20):9019 (doi:10.3390/ijms27209019, PMID 42902509)",
+      "evidence_location": "Primer Table (hCOL1a1 row)",
+      "defects": [
+        {
+          "claimed_target": "hCOL1a1 (F/R)",
+          "forward_seq": "CCCAGCCAAGAACTGGTATAGG",
+          "reverse_seq": "GGCTGCCAGCATTGATAGTTTC",
+          "blast_finding": "Both primers match Homo sapiens COL1A2 (NM_000089, nt 3770-3846, 77 bp amplicon) at 22/22 (0 mm) — wrong collagen alpha chain (COL1A2 labeled as COL1A1)."
+        }
+      ],
+      "summary": "Conservative L2 (middle author, international collaboration, existing 2026 Erratum recorded): hCOL1a1 primers amplify a 77 bp human COL1A2 amplicon."
+    }
+  ],
+  "notes_non_elevated": [
+    {
+      "pmcid": "PMC7479592",
+      "doi": "10.1038/s41467-020-18267-1",
+      "note": "Excel-track seed DOI; on the oligo/XML modality, Osx (mouse Sp7) and Col1a (mouse Col1a1) primers are CLEAN 100% RefSeq RNA matches."
+    },
+    {
+      "pmcid": "PMC5184785_and_PMC5839213",
+      "note": "Middle-author collaborations sharing mOCN R (GGACTGAGGCTCTGTGAGGT), which matched human CFAP107 (20/20) with no Bglap hit in RefSeq RNA top-5; held for manual follow-up rather than elevated to L1."
+    },
+    {
+      "pmcid": "PMC6433863",
+      "note": "Middle-author rat-heavy study (rat mentions=12 vs human=7, mouse=2); held out of L1 pending rat-specific RefSeq check."
+    }
+  ]
+}

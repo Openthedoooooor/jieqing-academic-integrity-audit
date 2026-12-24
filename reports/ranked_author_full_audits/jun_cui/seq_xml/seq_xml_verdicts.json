@@ -1,0 +1,164 @@
+{
+  "author": "Jun Cui (崔隽)",
+  "institution": "Sun Yat-sen University (School of Life Sciences / MOE Key Laboratory of Gene Function and Regulation)",
+  "orcid": "0000-0002-8000-3708",
+  "openalex_id": "A5022770208",
+  "rank_batch": "Rank #29 (Batch 6)",
+  "l1_sequence_defects": [
+    {
+      "tier": "L1",
+      "priority": "PRIORITY_INVESTIGATION",
+      "modality": "Primer/Oligo BLAST",
+      "defect_type": "wrong_target_gene_plus_reversed_labels_plus_3nt_indel",
+      "pmid": "35145029",
+      "pmcid": "PMC8851536",
+      "doi": "10.1073/pnas.2113454119",
+      "year": 2022,
+      "journal": "Proc Natl Acad Sci U S A",
+      "title": "TRIM14 inhibits OPTN-mediated autophagic degradation of KDM4D to epigenetically regulate inflammation.",
+      "author_role": "last/corresponding (7/7)",
+      "declared_target": "mIl23a (Mus musculus interleukin 23 subunit alpha, NM_031252.2)",
+      "actual_blast_target": "Mus musculus Il23r (interleukin 23 receptor, NM_144548.2 / ENSMUST00000118364)",
+      "forward_primer": {
+        "published_label": "mIl23a forward primer",
+        "sequence": "GCCAAGAAGACCATTCCCGA",
+        "length_nt": 20,
+        "match_to_declared_Il23a": "0/20 (absent in NM_031252.2)",
+        "match_to_actual_Il23r": "20/20 (100.0%, 0 mm, 0 gaps, minus strand, NM_144548.2 pos 1247-1266)"
+      },
+      "reverse_primer": {
+        "published_label": "mIl23a reverse primer",
+        "sequence": "TCAGTGCTACAATCTTCTTCAGAGGACA",
+        "length_nt": 28,
+        "match_to_declared_Il23a": "0/28 (absent in NM_031252.2)",
+        "match_to_actual_Il23r": "Matches NM_144548.2 plus strand pos 1185-1212 with an internal 3-nt CTT duplication/insertion (TCAGTGCTACAATCTT[CTT]CAGAGGACA vs ref TCAGTGCTACAATCTTCAGAGGACATCC)"
+      },
+      "amplicon_note": "Opposite-strand 82 bp amplicon on Il23r (pos 1185-1266), with F/R strand labels inverted relative to the Il23r transcript.",
+      "live_notice_status": "UNRETRACTED_NO_NOTICE (PubMed notices=[], Crossref updated-by=[])",
+      "evidence_context": "Materials and Methods qRT-PCR primer list (linked to Fig. 6B Il12a, Il12b, and Il23a mRNA analysis)."
+    }
+  ],
+  "pending_secondary_sequence_checks": [
+    {
+      "tier": "PENDING_CHECK",
+      "pmid": "35145029",
+      "pmcid": "PMC8851536",
+      "doi": "10.1073/pnas.2113454119",
+      "year": 2022,
+      "journal": "Proc Natl Acad Sci U S A",
+      "declared_target": "mIl12b reverse primer",
+      "sequence": "TCCAGATTCAGACTCCAGGG",
+      "length_nt": 20,
+      "note": "Did not align to NM_001303244.1 mRNA (best mm=8); paired mIl12b forward primer (GGAGACACCAGCAAAACGAT) matches NM_001303244.1 minus strand at pos 92. Requires genomic/5'-UTR/isoform check before any grading; NOT counted as L1."
+    }
+  ],
+  "acquitted_unresolved_local_oligos": [
+    {
+      "seq_id": "OLIGO_00003",
+      "pmcid": "PMC12416886",
+      "doi": "10.7554/elife.104138",
+      "target": "Tnf-R (ChIP-PCR primer, M. musculus)",
+      "seq": "AAGTTTCTCCCCCAACGCAA",
+      "verdict": "ACQUITTED_CHIP_GDNA",
+      "evidence": "NCBI nt QBLAST 20/20 (100.0%) match to Mus musculus chr17 clone CH29-488C17 (CU407309.9, Tnf promoter locus)."
+    },
+    {
+      "seq_id": "OLIGO_00044",
+      "pmcid": "PMC12416886",
+      "doi": "10.7554/elife.104138",
+      "target": "Il6-R (ChIP-PCR primer, M. musculus)",
+      "seq": "CGTCTTTCAGTCACTATTAGGAGTC",
+      "verdict": "ACQUITTED_CHIP_GDNA",
+      "evidence": "Promoter ChIP-PCR primer in Appendix 1 KRT; non-mRNA target expected."
+    },
+    {
+      "seq_id": "OLIGO_00098",
+      "pmcid": "PMC12416886",
+      "doi": "10.7554/elife.104138",
+      "target": "Il6-F (ChIP-PCR primer, M. musculus)",
+      "seq": "TCGATGCTAAACGACGTCACA",
+      "verdict": "ACQUITTED_CHIP_GDNA",
+      "evidence": "NCBI nt QBLAST 21/21 (100.0%) match to Mus musculus chr5 clone RP24-418J2 (AC112933.16, Il6 promoter locus) and Vector pATmIL6hIFNG (LT727371.1)."
+    },
+    {
+      "seq_id": "OLIGO_00020",
+      "pmcid": "PMC13088347",
+      "doi": "10.1002/advs.202520890",
+      "target": "cGAS sgRNA #1",
+      "seq": "CACCCACGCAGTTATCAAAGCAG",
+      "verdict": "ACQUITTED_CLONING_OVERHANG",
+      "evidence": "4-nt BsmBI/BbsI cloning overhang (CACC) + 19/19 exact match (0 mm, 0 gaps) to human CGAS (NM_138441.3)."
+    },
+    {
+      "seq_id": "OLIGO_00022",
+      "pmcid": "PMC13088347",
+      "doi": "10.1002/advs.202520890",
+      "target": "cGAS sgRNA #2",
+      "seq": "CACCCGGCCCCCATTCTCGTACGG",
+      "verdict": "ACQUITTED_CLONING_OVERHANG",
+      "evidence": "4-nt BsmBI/BbsI cloning overhang (CACC) + 20/20 exact match (0 mm, 0 gaps) to human CGAS (ENST00000370315.4)."
+    },
+    {
+      "seq_id": "OLIGO_00026",
+      "pmcid": "PMC13088347",
+      "doi": "10.1002/advs.202520890",
+      "target": "GFP control sgRNA",
+      "seq": "CATGCCGAGAGTGATCCCGG",
+      "verdict": "ACQUITTED_REPORTER_CONTROL",
+      "evidence": "Standard exogenous GFP reporter target; NCBI nt QBLAST 20/20 match to synthetic vector constructs (PZ661502.1, QB044449.1)."
+    },
+    {
+      "seq_id": "OLIGO_00115",
+      "pmcid": "PMC12416886",
+      "doi": "10.7554/elife.104138",
+      "target": "siRNA: nontargeting control",
+      "seq": "TTCTCCGAACGTGTCACGTTT",
+      "verdict": "ACQUITTED_SCRAMBLED_CONTROL",
+      "evidence": "Canonical universal scrambled non-targeting siRNA control sequence (UUCUCCGAACGUGUCACGU + dTdT)."
+    }
+  ],
+  "benign_alias_notes": [
+    {
+      "seq_id": "OLIGO_00092",
+      "pmcid": "PMC5661485",
+      "doi": "10.3892/ol.2017.7002",
+      "declared": "ATP5B",
+      "refseq_symbol": "ATP5F1B",
+      "verdict": "CLEAN_HGNC_ALIAS",
+      "evidence": "Exact on-target match; ATP5B is the former HGNC symbol for ATP5F1B."
+    }
+  ],
+  "acquitted_iclac_candidates": [
+    {
+      "pmcid": "PMC10236158",
+      "doi": "10.1158/0008-5472.can-22-2485",
+      "year": 2023,
+      "journal": "Cancer Res",
+      "author_role": "middle",
+      "iclac_id": "ICLAC-00573",
+      "matched_token": "SLR20",
+      "verdict": "ACQUITTED_FP",
+      "reason": "Refers to stem-loop RNA 20 (SLR20), a synthetic RIG-I agonist, not the misidentified bladder cell line SLR20."
+    },
+    {
+      "pmcid": "PMC11535055",
+      "doi": "10.1038/s44318-024-00232-z",
+      "year": 2024,
+      "journal": "EMBO J",
+      "author_role": "middle",
+      "iclac_id": "ICLAC-00079",
+      "matched_token": "McCoy",
+      "verdict": "ACQUITTED_FP",
+      "reason": "Refers to McCoy's 5a cell culture medium (Gibco, cat. 16600082), not the misidentified McCoy cell line."
+    }
+  ],
+  "closed_form_math_hits": [],
+  "oligo_bearing_papers_summary": [
+    {"pmcid": "PMC4523862", "doi": "10.1038/srep12738", "year": 2015, "journal": "Sci Rep", "source": "xml_body_inline", "oligo_entries": 15, "verdict": "CLEAN"},
+    {"pmcid": "PMC5661485", "doi": "10.3892/ol.2017.7002", "year": 2017, "journal": "Oncol Lett", "source": "xml_table", "oligo_entries": 36, "verdict": "CLEAN (1 benign HGNC alias ATP5B->ATP5F1B)"},
+    {"pmcid": "PMC8851536", "doi": "10.1073/pnas.2113454119", "year": 2022, "journal": "Proc Natl Acad Sci U S A", "source": "xml_body_inline", "oligo_entries": 2, "verdict": "L1_WRONG_TARGET_GENE (mIl23a F/R -> Il23r)"},
+    {"pmcid": "PMC12416886", "doi": "10.7554/elife.104138", "year": 2025, "journal": "eLife", "source": "xml_table", "oligo_entries": 17, "verdict": "CLEAN (3 ChIP gDNA + 1 NC siRNA acquitted)"},
+    {"pmcid": "PMC13088347", "doi": "10.1002/advs.202520890", "year": 2026, "journal": "Adv Sci (Weinh)", "source": "xml_table", "oligo_entries": 11, "verdict": "CLEAN (2 CACC overhang cGAS sgRNAs + 1 GFP control acquitted)"},
+    {"pmcid": "PMC13562710", "doi": "10.1038/s44321-026-00494-6", "year": 2026, "journal": "EMBO Mol Med", "source": "xml_table", "oligo_entries": 50, "verdict": "CLEAN (50/50 exact on-target)"}
+  ]
+}

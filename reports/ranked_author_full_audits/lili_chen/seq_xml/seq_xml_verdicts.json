@@ -1,0 +1,171 @@
+{
+  "author": "Lili Chen (陈莉莉)",
+  "orcid": "0000-0002-9965-8990",
+  "audit_date": "2026-12-24",
+  "batch_number": 5,
+  "overall_rank_csv": 22,
+  "protocol": "0% false positives; local RefSeq RNA (human + mouse) + hg38/mm39 (incl. chrM) blastn-short; zero bulk nt DB queries; manual adjudication of all 47 review candidates; full ICLAC v14 Table-1 body scan; closed-form OR/HR/RR table math audit; live Crossref/Europe PMC notice verification",
+  "verdicts": [
+    {
+      "paper_id": "PMC13634475",
+      "doi": "10.1002/advs.77447",
+      "pmid": "42829923",
+      "year": 2026,
+      "journal": "Advanced Science",
+      "title": "Arrayed Magnetic Accelerator Synergistically Enhances Orthodontic Tooth Movement via Microtubule Assembly-Mediated Periodontal Remodeling",
+      "author_role": "Last author (12/12)",
+      "seed_status": "SEED_BLAST_L1",
+      "verdict": "REVERIFIED_SEED_L1_WRONG_GENE_TARGET",
+      "tier": "L1",
+      "live_notice_status": "CLEAN",
+      "findings": [
+        {
+          "claimed_target": "Human IL12B (p40 subunit)",
+          "sense_primer": "GAGCCTTCTCTGCTCCCTGATA",
+          "sense_length": 22,
+          "sense_exact_match": "IL23A (NM_016584.3, p19 subunit, 22/22, 100%, pos 495-516 +)",
+          "antisense_primer": "GACTGAGGCTTGGAATCTGCTG",
+          "antisense_length": 22,
+          "antisense_exact_match": "IL23A (NM_016584.3, p19 subunit, 22/22, 100%, pos 615-594 -)",
+          "actual_amplicon": "121 bp human IL23A (NM_016584.3:495-615)",
+          "claimed_target_match": "Zero RefSeq alignment hits to human IL12B (NM_002187.3); prior ledger notes 9 and 8 mismatches respectively",
+          "benign_exclusions_passed": true,
+          "note": "Paper explicitly reports qRT-PCR of both IL23 and IL12B in macrophages (co-culture), yet the published IL12B primer pair amplifies IL23A (p19 subunit), a distinct gene on chr12 vs IL12B on chr5."
+        }
+      ]
+    },
+    {
+      "paper_id": "PMC5645460",
+      "doi": "10.1038/s41598-017-12919-x",
+      "pmid": "29042658",
+      "year": 2017,
+      "journal": "Scientific Reports",
+      "title": "Exosomes secreted by human adipose mesenchymal stem cells promote scarless cutaneous repair by regulating extracellular matrix remodelling",
+      "author_role": "Last author (9/9)",
+      "seed_status": "NON_SEED",
+      "verdict": "NET_NEW_L1_PARALOG_ACTIN_MIS_DESIGN_UNPATCHED",
+      "tier": "L1",
+      "live_notice_status": "CORRECTED_OTHER_ISSUES (10.1038/s41598-018-24991-y affiliation; 10.1038/s41598-021-82225-0 Fig 3B/3D images; neither mentions primers/ACTA1/ACTA2)",
+      "findings": [
+        {
+          "claimed_target": "Human alpha-SMA (alpha-smooth muscle actin, ACTA2; myofibroblast marker)",
+          "forward_primer": "GCTACTCCTTCGTGACCACAG",
+          "forward_length": 21,
+          "forward_exact_match": "ACTA1 (NM_001100.4, skeletal muscle alpha-actin, 21/21, 100%, pos 699-719 +); mouse Acta1 (NM_009606.3) 20/21 (95.2%, 1 mismatch)",
+          "reverse_primer": "GCCGTCGCCATCTCGTTCT",
+          "reverse_length": 19,
+          "reverse_exact_match": "ACTA1 (NM_001100.4, skeletal muscle alpha-actin, 19/19, 100%, pos 798-780 -); no significant mouse Acta1/Acta2 hit",
+          "actual_amplicon": "100 bp human ACTA1 (NM_001100.4:699-798)",
+          "claimed_target_match": "Zero RefSeq alignment hits to human ACTA2 (NM_001613.4) or mouse Acta2",
+          "benign_exclusions_passed": true,
+          "note": "Text explicitly defines α-SMA as alpha-smooth muscle actin (myofibroblast marker) and reports Fig. 4A qRT-PCR mRNA levels in human dermal fibroblasts. Published primers uniquely amplify skeletal muscle alpha-actin (ACTA1, chr1) rather than smooth muscle alpha-actin (ACTA2, chr10). Neither the 2018 affiliation correction nor the 2021 Fig. 3 image correction addresses this primer error."
+        }
+      ]
+    },
+    {
+      "paper_id": "PMC8844834",
+      "doi": "10.1016/j.bioactmat.2021.10.042",
+      "pmid": "",
+      "year": 2021,
+      "journal": "Bioactive Materials",
+      "title": "Bioactive Materials 2021 article (Lili Chen co-author)",
+      "author_role": "Middle co-author (5/20)",
+      "seed_status": "NON_SEED",
+      "verdict": "NET_NEW_L1_CROSS_GENE_PRIMER_MISMATCH_COAUTHOR",
+      "tier": "L1",
+      "live_notice_status": "CLEAN",
+      "findings": [
+        {
+          "claimed_target": "Mouse TNF-alpha (Tnf)",
+          "forward_primer": "CATCCTTGCGAGTGTCAGTGA",
+          "forward_length": 21,
+          "forward_exact_match": "Mouse Eef2 (NM_007907.3, eukaryotic translation elongation factor 2, 21/21, 100%, pos 268-248 -)",
+          "reverse_primer": "CCCTCACACTCAGATCATCTTCT",
+          "reverse_length": 23,
+          "reverse_exact_match": "Mouse Tnf (NM_013693.3, 23/23, 100%, pos 397-419 +, same sense orientation as transcript)",
+          "actual_amplicon": "NONE (forward maps to Eef2 chr10, reverse maps to Tnf chr17; cannot amplify Tnf)",
+          "claimed_target_match": "Forward primer has zero hits to mouse Tnf; reverse primer matches Tnf but in sense orientation",
+          "benign_exclusions_passed": true,
+          "note": "Attribution note: Lili Chen is a middle co-author (5/20), not first or corresponding author. Forward oligo appears pasted from a mouse Eef2 housekeeping primer set."
+        }
+      ]
+    }
+  ],
+  "benign_exclusions_summary": {
+    "total_review_candidates_adjudicated": 47,
+    "confirmed_l1_oligos": 5,
+    "confirmed_l1_papers": 3,
+    "benign_exclusions_count": 42,
+    "categories": [
+      "On-target gene aliases (ELASTIN->ELN, N-Cadherin->CDH2, Cyclin-D1->CCND1, FSP-1->S100A4, VE-cad->CDH5, PD-L1->CD274, MCSF->CSF1, TRAP->ACP5, TGF-beta1/3->TGFB1/TGFB3, PCNA, Cola1->Col1a1 1-char label typo, Gzmb)",
+      "Non-mammal/bacterial 16S rRNA/rDNA primers and FISH probes (PMC7525050 S. oralis; PMC9900488 F. nucleatum; PMC12098900 bacterial FISH probe)",
+      "Viral TaqMan probe (PMC7645955 SARS-CoV-2 nCoV ORF1ab/RdRp FAM-BHQ1 probe)",
+      "Cloning primers with restriction-site overhangs (PMC4509822 PPRE deletion cloning, NheI/KpnI tails)",
+      "Intact shRNA hairpin cassette (PMC11107107 57-nt shRNA containing exact 21/21 human HTRA3 stem)",
+      "Remaining on-target oligos in PMC13634475 (IL1B, OSCAR, DCSTAMP, ACP5, ITGB1, ITGB2, ITGB3, IFNG, CSF1, TNF, ACTG1)"
+    ]
+  },
+  "iclac_v14_audit": {
+    "table1_entries_scanned": 457,
+    "xml_bodies_scanned": 85,
+    "raw_hits": 7,
+    "confirmed_true_hits": 0,
+    "demote_to_l2_count": 0,
+    "fp_reason": "All 7 raw hits were numeric citation/page numbers ('222' matching PA1 synonym, '183' matching T404 synonym) inside bibliography/reference contexts."
+  },
+  "closed_form_math_audit": {
+    "xml_bodies_scanned": 85,
+    "or_hr_rr_hard_math_errors": 0,
+    "or_hr_rr_review_flags": 0
+  },
+  "live_notices": [
+    {
+      "doi": "10.1038/s41598-017-12919-x",
+      "pmcid": "PMC5645460",
+      "type": "Author Correction (2018-05-01)",
+      "notice_doi": "10.1038/s41598-018-24991-y",
+      "notice_pmcid": "PMC5931573",
+      "detail": "Affiliation 1 wording only; does NOT fix α-SMA (ACTA1/ACTA2) primers."
+    },
+    {
+      "doi": "10.1038/s41598-017-12919-x",
+      "pmcid": "PMC5645460",
+      "type": "Author Correction (2021-02-01)",
+      "notice_doi": "10.1038/s41598-021-82225-0",
+      "notice_pmcid": "PMC7851382",
+      "detail": "Fig. 3B (TGF-β1/CM-Exo) and Fig. 3D (TGF-β1/PBS, TGF-β1/Exosomes) images; does NOT fix α-SMA primers."
+    },
+    {
+      "doi": "10.1111/cpr.13474",
+      "pmcid": "PMC10542986",
+      "type": "Correction (2025-06-20) [for Image Seed L1]",
+      "notice_doi": "10.1111/cpr.70084",
+      "notice_pmcid": "PMC12336448",
+      "detail": "Fig. 6H Vehicle and BX471 incorrect images replaced."
+    },
+    {
+      "doi": "10.1111/cpr.12727",
+      "pmcid": "PMC6985652",
+      "type": "Correction (2025-08-05)",
+      "notice_doi": "10.1111/cpr.70111",
+      "notice_pmcid": "PMC12414632",
+      "detail": "Fig. 6A (GLI1 WT+PBS), Fig. 6G (Ki67 WT+SAG), Fig. S6C (COL2α1 WT+SAG) IHC images replaced."
+    },
+    {
+      "doi": "10.1016/j.stemcr.2017.11.017",
+      "pmcid": "PMC5768965",
+      "type": "Erratum / Linked Notice (2025-07-08)",
+      "notice_doi": "10.1016/j.stemcr.2025.102541",
+      "notice_pmcid": "PMC12277796",
+      "detail": "Linked erratum/notice detected via Crossref update metadata."
+    },
+    {
+      "doi": "10.1158/0008-5472.can-25-3899",
+      "pmcid": "",
+      "type": "Editor's Note (2025, Cancer Research)",
+      "notice_doi": "10.1158/0008-5472.can-25-3899",
+      "notice_pmcid": "",
+      "detail": "Editor's Note flagged in full-career OpenAlex metadata for Bmal1 Cancer Research article (subscription, no OA XML)."
+    }
+  ]
+}

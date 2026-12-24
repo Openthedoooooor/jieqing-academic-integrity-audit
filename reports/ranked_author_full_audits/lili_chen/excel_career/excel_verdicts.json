@@ -1,0 +1,141 @@
+{
+  "author": "Lili Chen (陈莉莉)",
+  "orcid": "0000-0002-9965-8990",
+  "openalex_author_id": "A5100349900",
+  "institution_trajectory": [
+    "Department of Stomatology, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology (Wuhan, ~2010-2024/2025)",
+    "Hospital of Stomatology, Guanghua School of Stomatology, Sun Yat-sen University (Guangzhou, 2025-2026)"
+  ],
+  "total_papers_with_oa_xlsx_scanned": 4,
+  "total_xlsx_workbooks_scanned": 22,
+  "verdicts": [
+    {
+      "doi": "10.1038/s41556-026-01896-x",
+      "year": 2026,
+      "journal": "Nature Cell Biology",
+      "title": "An extracellular vesicle-mediated mitochondrial...",
+      "role": "corresponding_last",
+      "is_seed": false,
+      "workbooks_scanned": 3,
+      "verdict": "NEW_CONFIRMED_L1_ANOMALY",
+      "anomaly_class": "offset_tail_lock; manual_leading_digit_perturbation",
+      "formula_count": 0,
+      "evidence": [
+        {
+          "workbook": "41556_2026_1896_MOESM8_ESM.xlsx",
+          "sheet_a": "Fig 2",
+          "label_a": "Fig 2l — MA-10 cells",
+          "range_a": "J4:L6",
+          "sheet_b": "Fig 5",
+          "label_b": "RAW264.7 cells",
+          "range_b": "E15:G17",
+          "matched_cells": "7/9 cells share identical 6-7 trailing decimal digits (0 formulas)",
+          "exact_pairs": [
+            {"group": "control rep 1", "cell_a": "J4", "val_a": "1.99079271", "cell_b": "E15", "val_b": "2.58079271", "diff": "+0.590000000"},
+            {"group": "control rep 2", "cell_a": "J5", "val_a": "2.171100778", "cell_b": "E16", "val_b": "2.311100778", "diff": "+0.140000000"},
+            {"group": "control rep 3", "cell_a": "J6", "val_a": "2.595633303", "cell_b": "E17", "val_b": "3.0533326", "diff": "+0.457699297"},
+            {"group": "FCCP rep 1", "cell_a": "K4", "val_a": "1.013349565", "cell_b": "F15", "val_b": "1.033349565", "diff": "+0.020000000"},
+            {"group": "FCCP rep 2", "cell_a": "K5", "val_a": "0.986650435", "cell_b": "F16", "val_b": "0.986650435", "diff": "0.000000000"},
+            {"group": "FCCP rep 3", "cell_a": "K6", "val_a": "0.9996527", "cell_b": "F17", "val_b": "0.9996527", "diff": "0.000000000"},
+            {"group": "Oligomycin rep 1", "cell_a": "L4", "val_a": "3.131325562", "cell_b": "G15", "val_b": "3.831325562", "diff": "+0.700000000"},
+            {"group": "Oligomycin rep 2", "cell_a": "L5", "val_a": "3.099889567", "cell_b": "G16", "val_b": "3.099889567", "diff": "0.000000000"},
+            {"group": "Oligomycin rep 3", "cell_a": "L6", "val_a": "3.59896551", "cell_b": "G17", "val_b": "4.6354913", "diff": "+1.036525790"}
+          ]
+        }
+      ],
+      "benign_exclusions": [
+        "41556_2026_1896_MOESM6_ESM.xlsx::Supplementary Table 1 shows constant ratio p.adjust/qvalue (k=0.740849), consistent with standard Storey pi0 scaling in clusterProfiler GSEA output; identical GO rows share identical gene sets."
+      ]
+    },
+    {
+      "doi": "10.1038/s42255-024-01057-0",
+      "year": 2024,
+      "journal": "Nature Metabolism",
+      "title": "Time of exercise differentially impacts bone growth in mice",
+      "role": "corresponding_last",
+      "is_seed": true,
+      "workbooks_scanned": 17,
+      "verdict": "CONFIRMED_L1_SEED_REVERIFIED",
+      "anomaly_class": "offset_tail_lock; exact_block_copy",
+      "formula_count": 0,
+      "evidence": [
+        {
+          "workbook_a": "42255_2024_1057_MOESM11_ESM.xlsx",
+          "sheet_a": "Figure 5c",
+          "range_a": "B9:U9",
+          "workbook_b": "42255_2024_1057_MOESM18_ESM.xlsx",
+          "sheet_b": "Extended Data Figure 6c",
+          "range_b": "B7:U7",
+          "matched_cells": "20/20 mice share identical 5-decimal tails with integer offsets (+10,+3,+10,+10,+4|+10,0,+10,+10,0|+7,0,+4,+4,+2|+10,+4,+10,+10,+7); 0 formulas",
+          "additional_row_match": "Figure 5c row 19 vs Extended Data Figure 6c row 17: 9/20 cells preserve exact 6-decimal tails with clean 0.1-step shifts (e.g., C19=1.000211 -> C17=0.700211 [-0.30]; L19=1.794179 -> G17=1.094179 [-0.70]; M19=1.502406 -> H17=0.802406 [-0.70]; P19=1.904646 -> K17=1.204646 [-0.70]; Q19=1.004564 -> Q17=0.904564 [-0.10]; plus 3 exact matches)."
+        }
+      ],
+      "benign_exclusions": []
+    },
+    {
+      "doi": "10.1038/s41467-023-39744-3",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "title": "In situ activation of flexible magnetoelectric membrane enhances bone defect repair",
+      "role": "corresponding",
+      "is_seed": true,
+      "workbooks_scanned": 1,
+      "verdict": "CONFIRMED_L1_SEED_REVERIFIED",
+      "anomaly_class": "discrete_lattice_quantization",
+      "formula_count": 0,
+      "evidence": [
+        {
+          "workbook": "41467_2023_39744_MOESM4_ESM.xlsx",
+          "sheets_checked": ["Fig. 4e", "Fig. 5c", "Fig. 5d", "Fig. S11c", "Fig. S11d", "Fig. S14b", "Fig. S15b"],
+          "matched_cells": "143/144 BV/TV (%) values fall on exact integer multiples of 800/1099% (0.7279344858962693% step, 0 formulas)",
+          "per_sheet": {
+            "Fig. 4e": "24/24",
+            "Fig. 5c": "12/12",
+            "Fig. 5d": "12/12",
+            "Fig. S11c": "24/24",
+            "Fig. S11d": "24/24",
+            "Fig. S14b": "23/24",
+            "Fig. S15b": "24/24"
+          }
+        }
+      ],
+      "benign_exclusions": [
+        "Fig. S5a-b vs Fig. S5c XRD 2-theta x-axis column and Fig. 3i x-axis location column are identical measurement grids."
+      ]
+    },
+    {
+      "doi": "10.1038/s42003-025-07937-9",
+      "year": 2025,
+      "journal": "Communications Biology",
+      "title": "m6A modification regulates cell proliferation...",
+      "role": "corresponding_last",
+      "is_seed": false,
+      "workbooks_scanned": 1,
+      "verdict": "CLEAN_CONTROL",
+      "anomaly_class": "none",
+      "formula_count": 0,
+      "evidence": [],
+      "benign_exclusions": [
+        "0 exact duplicate column runs, 0 exact duplicate row runs, 0 cross-sheet high-precision duplicate cells.",
+        "Repeating decimal tails in Fig 1C/1D are exact ratios over small integer denominators (/7, /37, /63, /89, /148), and ±1.0/±2.0 shifts in Fig 1A reflect log2 fold-change / integer read count ratios."
+      ]
+    }
+  ],
+  "seed_l1_non_excel_notes": [
+    {
+      "doi": "10.1002/advs.77447",
+      "year": 2026,
+      "journal": "Advanced Science",
+      "modalities": "non-Excel seed L1",
+      "oa_xlsx_found": 0
+    },
+    {
+      "doi": "10.1111/cpr.13474",
+      "year": 2023,
+      "journal": "Cell Proliferation",
+      "modalities": "non-Excel seed L1",
+      "oa_xlsx_found": 0,
+      "official_notice": "Erratum/Correction published Aug 2025 (10.1111/cpr.70084)"
+    }
+  ]
+}

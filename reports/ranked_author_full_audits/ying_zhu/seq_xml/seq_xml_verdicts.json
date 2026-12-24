@@ -1,0 +1,144 @@
+{
+  "target_author": "Ying Zhu (朱颖)",
+  "institution": "Wuhan University School of Public Health (formerly HUST Tongji Medical College)",
+  "orcid": "0000-0002-3813-7577",
+  "audit_scope": "Full-Career Legal OA Primer/siRNA/sgRNA BLAST + PMC JATS XML Forensics + ICLAC v14 Table-1 + Closed-Form OR/HR/RR CI Math + Live FP-9 Notice Check",
+  "disambiguation_note": "Strictly disambiguated to Ying Zhu (Dept. of Epidemiology and Biostatistics, School of Public Health, Wuhan University / formerly HUST Tongji Medical College, ORCID 0000-0002-3813-7577). 256 homonyms purged including WHU State Key Laboratory of Virology / College of Life Sciences, HUST Tongji Hospital (Ophthalmology/Ultrasound), HUST Union Hospital (OB/GYN/Endocrinology), Zhongnan Hospital, and Renmin Hospital Critical Care Medicine.",
+  "pmcid_correction_note": "8 accepted PMIDs initially captured non-PMC-prefixed cited-reference IDs via recursive XPath and were corrected to PMCID=NONE via top-level PubmedData/ArticleIdList verification (PMIDs: 31754211, 32388819, 33474615, 37245169, 37587385, 37747674, 39012505, 40854986). None of the 3 verified L2 math hits or audited oligo sequences originated from those 8 mis-paired IDs.",
+  "verified_l1_findings": [],
+  "verified_l2_findings": [
+    {
+      "id": "YZ-MATH-L2-01",
+      "tier": "L2",
+      "modality": "closed_form_math_xml",
+      "pmid": "26079375",
+      "pmcid": "PMC4469418",
+      "doi": "10.1371/journal.pone.0128201",
+      "year": "2015",
+      "journal": "PLoS One",
+      "author_role": "last",
+      "table_id": "pone.0128201.t002",
+      "cell_coord": "R8C7",
+      "row_label": "Recessive model",
+      "column_header": "Adjusted OR (95%CI)",
+      "published_value": "1.174 (1.259, 2.335), P=0.001",
+      "violation_type": "ESTIMATE_OUTSIDE_CI",
+      "expected_geometric_mean": 1.7146,
+      "summary": "Published adjusted OR (1.174) lies strictly below its own lower 95% CI bound (1.259). The geometric mean of the published CI bounds sqrt(1.259 * 2.335) = 1.7146, matching a likely digit-transposition typo (1.714 -> 1.174). Crude OR on the same row is 1.721 (1.269, 2.335), P<0.001.",
+      "retraction_or_erratum_status": "UNRETRACTED (no correction/erratum recorded on PubMed)"
+    },
+    {
+      "id": "YZ-MATH-L2-02",
+      "tier": "L2",
+      "modality": "closed_form_math_xml",
+      "pmid": "25220285",
+      "pmcid": "PMC4163669",
+      "doi": "10.1038/srep06371",
+      "year": "2014",
+      "journal": "Sci Rep",
+      "author_role": "middle",
+      "table_id": "t2",
+      "cell_coord": "R7C7",
+      "row_label": "Recessive",
+      "column_header": "OR (95% CI) adjusted",
+      "published_value": "1.04 (0.59–1.46), P=0.839",
+      "violation_type": "LOG_CI_ASYMMETRY",
+      "expected_geometric_mean": 0.9281,
+      "summary": "Published adjusted OR 1.04 (0.59–1.46) fails rounding-exact log-scale symmetry (geom mean = 0.9281; asym ratio = 1.12). The immediately preceding row (A/G, R5C7) reports the identical OR, upper bound, and P-value: 1.04 (0.73–1.46), P=0.839 (geom mean = 1.0324), indicating a likely lower-bound typo (0.73 -> 0.59).",
+      "retraction_or_erratum_status": "UNRETRACTED (no correction/erratum recorded on PubMed)"
+    },
+    {
+      "id": "YZ-MATH-L2-03",
+      "tier": "L2",
+      "modality": "closed_form_math_xml",
+      "pmid": "38872215",
+      "pmcid": "PMC11170922",
+      "doi": "10.1186/s13073-024-01355-y",
+      "year": "2024",
+      "journal": "Genome Med",
+      "author_role": "middle",
+      "table_id": "Tab2",
+      "cell_coord": "R27C2",
+      "row_label": "Advanced neoplasm vs NAA and normal",
+      "column_header": "OR (95% CI), P (PRS threshold: top 5% versus other 95%)",
+      "published_value": "1.78 (0.99–1.55), P = 3.88 × 10^-13",
+      "violation_type": "ESTIMATE_OUTSIDE_CI_AND_NULL_CROSSING_WITH_EXTREME_P",
+      "expected_geometric_mean": 1.2387,
+      "summary": "Double mathematical impossibility in Table 2: (1) point estimate OR=1.78 lies strictly above its own upper 95% CI bound (1.55); (2) 95% CI (0.99–1.55) includes the null value 1.0 despite an extremely significant reported P = 3.88e-13. Consistent with a table transcription/copy-paste error.",
+      "retraction_or_erratum_status": "UNRETRACTED (no correction/erratum recorded on PubMed)"
+    }
+  ],
+  "fp9_live_notices": {
+    "retracted_papers": [
+      {
+        "pmid": "40854986",
+        "pmcid": "",
+        "doi": "10.1038/s43018-025-01031-z",
+        "year": "2025",
+        "journal": "Nat Cancer",
+        "author_role": "middle",
+        "title": "Characterization of cis-regulatory elements and functional variants in colorectal cancer using epigenomics and CRISPRi screenings.",
+        "notice_ref_type": "RetractionIn",
+        "notice_pmid": "43155190",
+        "notice_source": "Nat Cancer. 2026 Dec 8. doi: 10.1038/s43018-026-01317-w."
+      }
+    ],
+    "corrected_papers": [
+      {
+        "pmid": "30206226",
+        "pmcid": "PMC6134090",
+        "doi": "10.1038/s41467-018-06136-x",
+        "year": "2018",
+        "journal": "Nat Commun",
+        "author_role": "middle",
+        "title": "Exome-wide analysis identifies three low-frequency missense variants associated with pancreatic cancer risk in Chinese populations.",
+        "notice_ref_type": "ErratumIn",
+        "notice_pmid": "40216770",
+        "notice_source": "Nat Commun. 2025 Apr 11;16(1):3455. doi: 10.1038/s41467-025-58613-9."
+      },
+      {
+        "pmid": "39223350",
+        "pmcid": "",
+        "doi": "10.1038/s41590-024-01945-3",
+        "year": "2024",
+        "journal": "Nat Immunol",
+        "author_role": "middle",
+        "title": "An atlas of genetic effects on cellular composition of the tumor microenvironment.",
+        "notice_ref_type": "ErratumIn",
+        "notice_pmid": "42409950",
+        "notice_source": "Nat Immunol. 2026 Aug;27(8):1763. doi: 10.1038/s41590-026-02602-7."
+      }
+    ]
+  },
+  "oligo_blast_highlights": {
+    "total_unique_sequences_blasted": 118,
+    "verified_inline_xml_oligos_clean": [
+      {"pmcid": "PMC7011162", "target": "miR-181a-2-3p mimic", "seq": "ACCACUGACCGUUGACUGUACC", "verdict": "CLEAN_REFSEQ_RNA_EXACT (MIR181A2, human)"},
+      {"pmcid": "PMC7545368", "target": "ABTB2-F", "seq": "TGCGGCAAGAACGCCAATG", "verdict": "CLEAN_REFSEQ_RNA_EXACT (ABTB2, human)"},
+      {"pmcid": "PMC7545368", "target": "ABTB2-R", "seq": "ACGGGAGACCAAGTCACTCAGCT", "verdict": "CLEAN_REFSEQ_RNA_EXACT (ABTB2, human)"},
+      {"pmcid": "PMC9433068", "target": "RFWD3-F", "seq": "CCTGACAGAAGTGGAGGT", "verdict": "CLEAN_REFSEQ_RNA_EXACT (RFWD3, human)"},
+      {"pmcid": "PMC9433068", "target": "RFWD3-R", "seq": "CATTGAATGCAACGAAGA", "verdict": "CLEAN_REFSEQ_RNA_EXACT (RFWD3, human)"},
+      {"pmcid": "PMC9433068", "target": "GAPDH-F", "seq": "GGAGTCCACTGGCGTCTTCA", "verdict": "CLEAN_REFSEQ_RNA_EXACT (GAPDH, human)"},
+      {"pmcid": "PMC9433068", "target": "GAPDH-R", "seq": "GTCATGAGTCCTTCCACGATACC", "verdict": "CLEAN_REFSEQ_RNA_EXACT (GAPDH, human)"}
+    ],
+    "key_esm_verifications": [
+      {"pmcid": "PMC9983269", "target": "POLA2-F", "seq": "GGCTCCCACCTTGTCTTTGT", "verdict": "CLEAN_REFSEQ_RNA_EXACT (13 exact human POLA2 hits at max_target_seqs=500)"},
+      {"pmcid": "PMC9983269", "target": "GAPDH-F", "seq": "CCTCCCGCTTCGCTCTCT", "verdict": "CLEAN_HG38_CHR12_EXACT (exact + strand hit at hg38 chr12:6,534,506, 11 bp upstream of canonical GAPDH TSS chr12:6,534,517)"},
+      {"pmcid": "PMC10520073", "target": "GAPDH-R", "seq": "ACAGTCCATGCCATCACTGCC", "verdict": "CLEAN_REFSEQ_RNA_EXACT (5 exact human GAPDH hits at max_target_seqs=500)"},
+      {"pmcid": "PMC13087138", "target": "siBHLHE40/siSLC6A20/SLC6A20-qPCR", "count": 14, "verdict": "CLEAN_REFSEQ_RNA_EXACT (all 14 exact human BHLHE40/SLC6A20)"},
+      {"pmcid": "PMC13087138", "target": "siControl duplex", "count": 2, "verdict": "FP7_ACQUITTED_UNIVERSAL_SICONTROL (UUCUCCGAACGUGUCACGUTT / ACGUGACACGUUCGGAGAATT)"}
+    ],
+    "fp7_non_oligo_or_genomic_exclusions": {
+      "gwas_snp_or_indel_allele_strings": 33,
+      "genomic_enhancer_chip_sgrna_dsdna_emsa_oligos": 38,
+      "universal_sicontrol_duplex": 2
+    },
+    "l1_sequence_hits": 0,
+    "l2_sequence_hits": 0
+  },
+  "acquitted_math_false_positives": [
+    {"pmcid": "PMC5893781", "candidates": 3, "reason": "Linear-scale beta/mean difference where arithmetic mean (lo+hi)/2 matches estimate exactly (e.g. 3.089 vs 3.0885, 2.294 vs 2.294, 0.884 vs 0.884)"},
+    {"pmcid": "PMC9983269", "candidates": 49, "reason": "Unicode minus sign (−) regression beta/CI parsed as positive bounds (e.g. −0.60 (−0.86 to −0.32))"}
+  ],
+  "iclac_v14_hits": []
+}

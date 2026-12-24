@@ -1,0 +1,61 @@
+{
+  "author": "Quentin Liu (刘强)",
+  "orcid": "0000-0002-0999-9805",
+  "institution": "Sun Yat-sen University Cancer Center (SYSUCC) / State Key Laboratory of Oncology in South China / Dalian Medical University (DMU)",
+  "audit_type": "FULL_CAREER_LEGAL_OA_IMAGE_FORENSICS",
+  "date_utc": "2026-12-24",
+  "disambiguation_notes": "Merged ORCID 0000-0002-0999-9805, OpenAlex author A5083967743 (225 raw works), and PubMed [auid] (20 hits) into 224 unique records (2006-2026). All affiliated research records matched SYSU/SYSUCC/DMU/SKL Oncology in South China or established oncology/circadian-clock collaborations; 0 homonyms required purging. Excluded 12 erratum/correction notices (logged separately per FP-9) and 9 non-research entries (datasets, paratext front cover, conference abstracts) from image comparison.",
+  "metrics": {
+    "career_total": 224,
+    "career_years": "2006-2026",
+    "auditable_papers": 203,
+    "excluded_non_research": 9,
+    "rejected_homonyms_total": 0,
+    "pmcid_count": 138,
+    "oa_papers_harvested": 120,
+    "oa_figures_direct_s3": 112,
+    "oa_pdfs_harvested": 8,
+    "oa_image_papers_scanned": 120,
+    "oa_papers_zero_extractable_figures": 0,
+    "total_s3_native_fig_files": 779,
+    "total_figures_screened": 7200,
+    "intra_total_nonoverlap_pairs": 299260,
+    "intra_candidates_verified": 12000,
+    "cross_pairs_verified": 2000,
+    "intra_raw_hits": 744,
+    "cross_raw_hits": 1,
+    "unverifiable_paywalled": 83,
+    "retracted_papers": 0,
+    "already_corrected_papers": 12,
+    "confirmed_image_duplications": 0,
+    "confirmed_bar_chart_duplications": 1,
+    "publisher_or_upload_file_substitutions": 1,
+    "confirmed_cross_paper_duplications": 0,
+    "confirmed_splices": 0,
+    "suspected_bar_chart_anomalies": 2,
+    "inspected_plates_retained": 26,
+    "inspected_context_crops_retained": 8,
+    "total_plates_mb": 2.25,
+    "fp_rate_target": "0%"
+  },
+  "methodology": {
+    "oa_sources": [
+      "AWS S3 pmc-oa-opendata public HTTPS bucket (native high-res figures)",
+      "Direct HTTP-200 OA publisher PDFs (zero paywall/403/Cloudflare bypass)"
+    ],
+    "cv_pipeline": [
+      "Native S3 figure harvesting (112 papers, 779 figure files) + lossless PyMuPDF embedded raster extraction (8 OA PDFs)",
+      "Recursive white/black gutter compound sub-panel splitting (7,200 atomic sub-panels)",
+      "Exact pixel SHA-256 + 64-bit dHash + 128-D L2-normalized mean RootSIFT descriptor retrieval",
+      "Exhaustive intra-paper screening (299,260 non-overlap pairs scanned -> top 12,000 RANSAC-verified) + BoVW/cosine top-K cross-paper retrieval (K = 2,000 pairs verified)",
+      "RootSIFT + RANSAC affine estimation (orig + hflip + rotation angles) + Pearson NCC + Gaussian high-pass residual NCC",
+      "Self-overlap suppression (IoA >= 0.35 within same parent figure)",
+      "Mandatory visual inspection of all 26 candidate 300-DPI Inferno diffmap plates plus 8 full-parent context crops and EuropePMC XML caption verification"
+    ],
+    "false_positive_controls": [
+      "FP-8: Acquitted split-channel multi-fluorescence overlays, world-map/bar/forest-plot templates, Cochrane bias headers, repeated text legends, t-SNE/UMAP recolorings, and pyrosequencing templates.",
+      "FP-9: Logged all 12 existing erratum/correction notices separately (0 retractions)."
+    ]
+  },
+  "final_verdict": "ZERO_CROSS_PAPER_OR_RAW_MICROSCOPY_IMAGE_DUPLICATIONS_CONFIRMED; 1_CONFIRMED_INTRA_PAPER_BAR_CHART_DUPLICATION (MIDDLE_AUTHOR); 1_FIGURE_FILE_SUBSTITUTION (PMC_UPLOAD); 2_SUSPECTED_BAR_CHART_ANOMALIES"
+}

@@ -1,0 +1,108 @@
+{
+  "author": "Wencheng Zhang",
+  "orcid": "0000-0002-9416-6540",
+  "openalex_id": "A5101841324",
+  "corpus": {
+    "disambiguated_works": 89,
+    "works_with_pmcid": 50,
+    "jats_xml_audited": 44,
+    "seed_status": [
+      {
+        "doi": "10.1038/s41419-021-03671-2",
+        "found": true,
+        "pmcid": "PMC8035143",
+        "has_xml": true
+      },
+      {
+        "doi": "10.1038/s41467-023-36409-z",
+        "found": true,
+        "pmcid": "PMC9911748",
+        "has_xml": true
+      },
+      {
+        "doi": "10.1038/s41467-023-41567-1",
+        "found": true,
+        "pmcid": "PMC10514286",
+        "has_xml": true
+      },
+      {
+        "doi": "10.1038/s41467-026-71198-1",
+        "found": true,
+        "pmcid": "PMC13216578",
+        "has_xml": true
+      }
+    ]
+  },
+  "blast_audit": {
+    "papers_with_extracted_oligos": 21,
+    "total_unique_oligos_audited": 171,
+    "stage1_status_counts": {
+      "CANDIDATE_CONTROL_TARGETS_REAL_GENE": 13,
+      "CONTROL_NEAR_HIT": 4,
+      "GDNA_INTRON_PROMOTER_LIKELY": 14,
+      "STRONG_HIT_UNLABELED_OR_CONTEXT": 49,
+      "MATCH_DECLARED_GENE": 81,
+      "CANDIDATE_WRONG_GENE": 10
+    },
+    "stage1_high_priority_candidates": 27,
+    "verified_l1_findings_total": 2,
+    "verified_l1_seed_confirmed": 1,
+    "verified_l1_new_discoveries": 1,
+    "qblast_rids": {
+      "PMC6201367_GAPDH_F": "JT4AGEME014",
+      "PMC6201367_GAPDH_R": "JT4AZ6D1016",
+      "PMC8035143_ctrl_siRNA_S": "JT4E15US014"
+    }
+  },
+  "iclac_audit": {
+    "xmls_scanned": 44,
+    "l2_hit_papers": 0
+  },
+  "closed_form_math_and_statcheck": {
+    "xmls_scanned": 44,
+    "has_scipy": true,
+    "flagged_papers": 0
+  },
+  "verified_l1_hits": [
+    {
+      "tier": "L1",
+      "finding_type": "NEW_BLAST_MISMATCH",
+      "pmcid": "PMC6201367",
+      "doi": "10.1111/jcmm.13812",
+      "year": 2018,
+      "journal": "Journal of Cellular and Molecular Medicine",
+      "title": "Nicotine induces endothelial dysfunction and promotes atherosclerosis via GTPCH1",
+      "wencheng_zhang_role": "last_corresponding",
+      "declared_target": "GAPDH (housekeeping qPCR control, F+R pair)",
+      "sequence_5_to_3": "F: AGCTAAGAGAAGGGCGGAAC | R: CATCTGCAGGCTGACATTGA",
+      "actual_top_hit_gene": "CNN1 (Homo sapiens calponin 1)",
+      "refseq_accession": "NM_001299.6 (also NM_001308341.2, NM_001308342.2)",
+      "alignment_coords": "F: 544..563 (+), R: 818..799 (-); 275 bp opposing amplicon",
+      "identity": "F: 20/20 (100%, 0 mm) | R: 20/20 (100%, 0 mm)",
+      "hits_to_declared_gene": 0,
+      "local_evalue": "0.005 (each)",
+      "ncbi_qblast_rid": "F: JT4AGEME014 (E=0.0175) | R: JT4AZ6D1016 (E=0.0175)",
+      "fp_guards_cleared": "Both F and R are exact 20/20 matches to opposite strands of human CNN1 forming a valid 275-bp qPCR amplicon; 0 hits to GAPDH/GAPDHS in human+mouse RefSeq RNA. Co-listed GTPCH1 primers validly amplify GCH1 (NM_000161.3: 210..784, 575 bp)."
+    },
+    {
+      "tier": "L1",
+      "finding_type": "SEED_CONFIRMED",
+      "pmcid": "PMC8035143",
+      "doi": "10.1038/s41419-021-03671-2",
+      "year": 2021,
+      "journal": "Cell Death and Disease",
+      "title": "Smooth muscle-specific HuR knockout induces defective autophagy and atherosclerosis",
+      "wencheng_zhang_role": "last_corresponding",
+      "declared_target": "control siRNA (negative control duplex)",
+      "sequence_5_to_3": "Sense: GGUUGAAUCUGCAAAGCUUTT | Antisense: AAGCUUUGCAGAUUCAACCTT",
+      "actual_top_hit_gene": "Elavl1 / HuR (Mus musculus, study's own target gene)",
+      "refseq_accession": "NM_010485.3 (also XM_006508698.5, XM_030243301.2, XM_030243302.2)",
+      "alignment_coords": "Sense: 366..384 (+), Antisense: 384..366 (-); 19-nt core duplex",
+      "identity": "Sense: 19/19 (100%, 0 mm) | Antisense: 19/19 (100%, 0 mm)",
+      "hits_to_declared_gene": "N/A (mislabeled negative control)",
+      "local_evalue": "0.016 (each)",
+      "ncbi_qblast_rid": "Sense: JT4E15US014 (E=0.0313)",
+      "fp_guards_cleared": "Trailing TT overhang stripped before alignment; 19/19 core duplex targets the paper's exact focal gene mouse Elavl1 (HuR) with 0 mismatches. Distinct from the paper's other HuR siRNA (CCAGUUUCAAUGGUCAUAATT, also 19/19 to Elavl1)."
+    }
+  ]
+}

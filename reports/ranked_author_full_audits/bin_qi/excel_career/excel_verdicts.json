@@ -1,0 +1,186 @@
+{
+  "author": {
+    "canonical_name": "Bin Qi",
+    "cjk_name": "祁斌",
+    "orcid": "0000-0003-2261-1550",
+    "openalex_id": "A5101737901",
+    "institution": "Yunnan University (Center for Life Sciences, School of Life Sciences)"
+  },
+  "valid_ooxml_papers_n": 7,
+  "total_xlsx_audited": 93,
+  "total_xls_found": 1,
+  "papers": [
+    {
+      "doi": "10.1371/journal.pbio.3004016",
+      "pmcid": "PMC13649122",
+      "pmid": "42771683",
+      "year": 2026,
+      "journal": "PLoS Biology",
+      "qi_role": "last",
+      "qi_is_corr": true,
+      "seed_tier": "CONFIRMED_PRIORITY_L1",
+      "final_verdict": "CONFIRMED_PRIORITY_L1",
+      "valid_xlsx_n": 6,
+      "xls_n": 0,
+      "total_formulas": 2970,
+      "kb6_substring_hits_n": 55,
+      "key_verbatim_xml_evidence": [
+        "pbio.3004016.s027.xlsx::Fig 7C (xl/worksheets/sheet34.xml, wb_formulas=1473, sheet_formulas=0): rows 3-101 (n=1..99) are genuine 15-digit floats (e.g., B3=16.284692115234254, E3=52.655410780829897); rows 102-152 (n=100..150) switch abruptly to manual keyboard-walk decimals: E102=34.567890120000001, E111=21.09876543, E112=58.432109760000003, E113=13.45678901, E115=29.876543210000001, E116=52.109876540000002, E117=44.321987649999997, E118=10.987654320000001.",
+        "Additional >=6-digit sequential substrings in same workbook: Fig 2E!B3=1.2345600000000001, Fig 2E!B25=1.2345699999999999, Fig 2G!B83=134.20987654320999."
+      ],
+      "notice_status": "CLEAN (Crossref new_version / PubMed UpdateOf preprint link only)"
+    },
+    {
+      "doi": "10.1038/s41467-025-63712-8",
+      "pmcid": "PMC12462476",
+      "pmid": "40998802",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "qi_role": "last",
+      "qi_is_corr": true,
+      "seed_tier": "CONFIRMED_PRIORITY_L1",
+      "final_verdict": "CONFIRMED_PRIORITY_L1_SEED_REVERIFIED_WITH_NUANCE",
+      "valid_xlsx_n": 19,
+      "xls_n": 0,
+      "total_formulas": 1594,
+      "kb6_substring_hits_n": 25,
+      "key_verbatim_xml_evidence": [
+        "All 6 prior RT06 cells re-verified verbatim in raw XML: MOESM3::food vs no food up!I116=1.5987656536177599, H157=851.81123442258195; MOESM4::SS vs NGM up!C279=26.943215887401799, D283=14.9432195915156; MOESM5::MS!K179=22.951234817504901, J230=26.564432144165.",
+        "Nuance for 0% FP fairness: MOESM5::MS!R/S/T (Peptides / Razor+unique / Unique peptides) duplicates are standard MaxQuant output. The 4-6 digit sequential substrings (e.g., MOESM4::SS vs NGM up!I519=5.05798765411416E-2, C2797=7.89479123456357) occur inside large omics/proteomics tables; unlike pbio.3004016::Fig 7C, they are not isolated manual row-blocks."
+      ],
+      "notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41467-024-47530-y",
+      "pmcid": "PMC11021419",
+      "pmid": "38627398",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "qi_role": "last",
+      "qi_is_corr": true,
+      "seed_tier": "CONFIRMED_PRIORITY_L1",
+      "final_verdict": "CONFIRMED_PRIORITY_L1_SEED_PRIOR_RT04",
+      "valid_xlsx_n": 14,
+      "xls_n": 0,
+      "total_formulas": 12759,
+      "kb6_substring_hits_n": 0,
+      "key_verbatim_xml_evidence": [
+        "Reproduced exact RT04 workbook inventory: 14 valid .xlsx workbooks extracted from 41467_2024_47530_MOESM4_ESM.zip, total_formulas=12759.",
+        "Strict automated filter returned 0 exact_dup, 0 offset_lock, 0 ratio_clone, 0 midpoints, 0 kb6_hits, 0 formula_gaps; prior RT04 shard recorded offset_lock=1 and kb_walks=1 under looser substring/tolerance thresholds."
+      ],
+      "notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1371/journal.pbio.3003685",
+      "pmcid": "PMC12956088",
+      "pmid": "41746947",
+      "year": 2026,
+      "journal": "PLoS Biology",
+      "qi_role": "penultimate",
+      "qi_is_corr": true,
+      "seed_tier": "QUALIFIED_ALTERNATIVE_POSSIBLE",
+      "final_verdict": "QUALIFIED_ALTERNATIVE_POSSIBLE",
+      "valid_xlsx_n": 2,
+      "xls_n": 0,
+      "total_formulas": 8686,
+      "kb6_substring_hits_n": 2,
+      "key_verbatim_xml_evidence": [
+        "pbio.3003685.s011.xlsx::Fig.1E (E5:E10, labeled 'LB') == Fig.2C (B5:B10, labeled 'LB-K12'): identical block [21.708, 13.743, 21.239, 19.512, 19.978, 17.592]. Plausible legitimate reuse of the same wild-type LB control cohort across Fig 1E and Fig 2C (hence QUALIFIED, not L1).",
+        "pbio.3003685.s011.xlsx::S9B.Fig!N17:N24 ('Mean Diff.'): exact +1.00 auto-fill sequence [22.27, 23.27, 24.27, 25.27, 26.27, 27.27, 28.27, 29.27]; flagged for transparency as probable Excel drag-fill artifact."
+      ],
+      "notice_status": "CLEAN (Crossref new_version link only)"
+    },
+    {
+      "doi": "10.1038/s44321-026-00548-9",
+      "pmcid": "PMC13845084",
+      "pmid": "43034260",
+      "year": 2026,
+      "journal": "EMBO Molecular Medicine",
+      "qi_role": "penultimate",
+      "qi_is_corr": true,
+      "seed_tier": "NON_SEED",
+      "final_verdict": "CLEAN_CONTROL",
+      "valid_xlsx_n": 33,
+      "xls_n": 1,
+      "total_formulas": 75,
+      "kb6_substring_hits_n": 3,
+      "key_verbatim_xml_evidence": [
+        "All flagged exact_dup (MOESM13 MaxQuant Sequence coverage [%] vs Unique+razor coverage [%]) and midpoints (MOESM6 tiny p-values E-35..E-15 due to float scale floor) verified as benign false-positive traps.",
+        "3 chance >=6-digit substrings inside MOESM4_ESM.xlsx::ref_trans_full_table (>16,000 rows), consistent with random expectation."
+      ],
+      "notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41467-024-55013-3",
+      "pmcid": "PMC11618335",
+      "pmid": "39632952",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "qi_role": "last",
+      "qi_is_corr": true,
+      "seed_tier": "NON_SEED",
+      "final_verdict": "CLEAN_CONTROL",
+      "valid_xlsx_n": 15,
+      "xls_n": 0,
+      "total_formulas": 597,
+      "kb6_substring_hits_n": 1,
+      "key_verbatim_xml_evidence": [
+        "0 exact_dup, 0 offset_lock, 0 midpoints, 0 formula_gaps. The single kb6 match (Source-data-Supplementary_Fig_5.xlsx::Figure S5B!E40 = 0.4567901234567901) is the exact rational repeating decimal 37/81."
+      ],
+      "notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/ncomms13018",
+      "pmcid": "",
+      "pmid": "27694846",
+      "year": 2016,
+      "journal": "Nature Communications",
+      "qi_role": "middle",
+      "qi_is_corr": false,
+      "seed_tier": "NON_SEED",
+      "final_verdict": "CLEAN_CONTROL",
+      "valid_xlsx_n": 4,
+      "xls_n": 0,
+      "total_formulas": 20,
+      "kb6_substring_hits_n": 1,
+      "key_verbatim_xml_evidence": [
+        "Flagged exact_dup and midpoints are sorted ChIP-seq / RNA-seq pvalue and q_value columns (benign). 1 chance 6-digit substring in MOESM296::1c!H1648=2.45679."
+      ],
+      "notice_status": "CLEAN"
+    }
+  ],
+  "unaudited_elife_pmc_stub_papers": [
+    {
+      "doi": "10.7554/elife.104028.3",
+      "pmcid": "PMC12494379",
+      "year": 2025,
+      "seed_tier": "QUALIFIED_IMAGE_ONLY",
+      "pmc_xlsx_links_listed": 21,
+      "status": "UNAUDITED_PMC_HTML_STUB"
+    },
+    {
+      "doi": "10.7554/elife.94181.3",
+      "pmcid": "PMC11377039",
+      "year": 2024,
+      "seed_tier": "NON_SEED",
+      "pmc_xlsx_links_listed": 10,
+      "status": "UNAUDITED_PMC_HTML_STUB"
+    },
+    {
+      "doi": "10.7554/elife.92994.3",
+      "pmcid": "PMC11458176",
+      "year": 2024,
+      "seed_tier": "NON_SEED",
+      "pmc_xlsx_links_listed": 9,
+      "status": "UNAUDITED_PMC_HTML_STUB"
+    },
+    {
+      "doi": "10.7554/elife.26243",
+      "pmcid": "PMC5478268",
+      "year": 2017,
+      "seed_tier": "NON_SEED",
+      "pmc_xlsx_links_listed": 6,
+      "status": "UNAUDITED_PMC_HTML_STUB"
+    }
+  ]
+}

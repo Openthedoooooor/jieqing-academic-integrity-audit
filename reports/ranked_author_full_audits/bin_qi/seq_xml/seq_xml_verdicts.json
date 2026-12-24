@@ -1,0 +1,470 @@
+{
+  "author": "Bin Qi (祁斌)",
+  "orcid": "0000-0003-2261-1550",
+  "openalex_id": "A5101737901",
+  "rank_batch": "Rank #28 (Batch 6)",
+  "overall_verdict": "CLEAN (0 L1, 0 L2, 1 minor clerical typo)",
+  "l1_findings": [],
+  "l2_findings": [],
+  "minor_clerical_notes": [
+    {
+      "id": "NOTE-01",
+      "severity": "minor_clerical",
+      "pmcids": [
+        "PMC13405403",
+        "PMC13649122"
+      ],
+      "dois": [
+        "10.1101/2025.06.28.662087",
+        "10.1371/journal.pbio.3004016"
+      ],
+      "target": "nsif-1 sgRNA",
+      "sequence": "AGCGCAGTACACGAGGCAT",
+      "issue": "Typographical duplicated 3′ terminus label ('5′-AGCGCAGTACACGAGGCAT-3–3′' in preprint; '3-3′' in published PLOS Biology article). Underlying 19-nt sgRNA sequence is valid and confirmed on-target against C. elegans tag-293 via NCBI nt QBLAST.",
+      "impact": "Zero scientific or integrity impact."
+    }
+  ],
+  "acquitted_benign_observations": [
+    {
+      "type": "preprint_to_publication_oligo_overlap",
+      "pmcids": [
+        "PMC13405403",
+        "PMC13649122"
+      ],
+      "shared_sequences": [
+        "AGCGCAGTACACGAGGCAT",
+        "GTTAAGATCGTGGAAAGCTTGCTAGT",
+        "CTCCTGCATTCCGACGC",
+        "TCAGGAAGAGACAGCTCCAG"
+      ],
+      "explanation": "Identical 4 sequences (nsif-1 sgRNA, nsif-1 KO F/R, epic-1 sgRNA) appear in both the bioRxiv preprint (2025) and the corresponding published PLOS Biology article (2026)."
+    },
+    {
+      "type": "species_model_context",
+      "pmcids": [
+        "PMC2935865",
+        "PMC3228730",
+        "PMC11458176",
+        "PMC13845084"
+      ],
+      "explanation": "Early Arabidopsis work (2010-2011: KNAT1, UBQ10, Col-0 cDNA), universal bacterial 16S primers (27F/1492R/V3-V4 in PMC11458176), and 2026 mammalian PGN/mitophagy paper (shNod1, p62 sgRNA in PMC13845084) are all genuine Bin Qi works verified via exact ORCID/OpenAlex attribution and targeted QBLAST."
+    }
+  ],
+  "qblast_targeted_verification": {
+    "queried": 7,
+    "rid": "JT3CFC30014",
+    "status": "READY",
+    "results": [
+      {
+        "query": "PMC11618335_prdx2_F",
+        "query_len": 25,
+        "top_hits": [
+          {
+            "title": "Caenorhabditis elegans Cosmid F09E5, complete sequence",
+            "accession": "FO081044",
+            "identity": 25,
+            "align_len": 25,
+            "query_len": 25,
+            "evalue": 0.0366302
+          },
+          {
+            "title": "MAG: Acidobacteriota bacterium isolate MFD15001.bin.c.170 genome assembly, chromosome: 1",
+            "accession": "OZ501979",
+            "identity": 23,
+            "align_len": 23,
+            "query_len": 25,
+            "evalue": 0.446247
+          },
+          {
+            "title": "PREDICTED: Venturia canescens RNA guanine-7 methyltransferase (Rnmt), mRNA",
+            "accession": "XM_043428797",
+            "identity": 22,
+            "align_len": 22,
+            "query_len": 25,
+            "evalue": 1.55755
+          }
+        ]
+      },
+      {
+        "query": "PMC11618335_act1_F",
+        "query_len": 21,
+        "top_hits": [
+          {
+            "title": "PREDICTED: Parasteatoda tepidariorum actin 403 (LOC107443493), transcript variant X1, mRNA",
+            "accession": "XM_016057373",
+            "identity": 21,
+            "align_len": 21,
+            "query_len": 21,
+            "evalue": 5.43902
+          },
+          {
+            "title": "PREDICTED: Parasteatoda tepidariorum actin 403 (LOC107443493), transcript variant X2, mRNA",
+            "accession": "XM_016057374",
+            "identity": 21,
+            "align_len": 21,
+            "query_len": 21,
+            "evalue": 5.43902
+          },
+          {
+            "title": "PREDICTED: Mastigoproctus giganteus actin 403-like (LOC150079604), transcript variant X2, mRNA",
+            "accession": "XM_090383625",
+            "identity": 21,
+            "align_len": 21,
+            "query_len": 21,
+            "evalue": 5.43902
+          }
+        ]
+      },
+      {
+        "query": "PMC12494379_nsy1_F",
+        "query_len": 20,
+        "top_hits": [
+          {
+            "title": "Caenorhabditis elegans Cosmid F33G12, complete sequence",
+            "accession": "FO080686",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          },
+          {
+            "title": "Caenorhabditis elegans Cosmid F59A6, complete sequence",
+            "accession": "FO081284",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          },
+          {
+            "title": "Caenorhabditis elegans Mitogen-activated protein kinase kinase kinase nsy-1 (nsy-1), mRNA",
+            "accession": "NM_001383826",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          }
+        ]
+      },
+      {
+        "query": "PMC13649122_nsif1_sgRNA",
+        "query_len": 19,
+        "top_hits": [
+          {
+            "title": "Caenorhabditis elegans ShKT domain-containing protein (tag-293), mRNA",
+            "accession": "NM_072476",
+            "identity": 19,
+            "align_len": 19,
+            "query_len": 19,
+            "evalue": 66.2768
+          },
+          {
+            "title": "Caenorhabditis elegans Cosmid C03G6, complete sequence",
+            "accession": "FO080297",
+            "identity": 19,
+            "align_len": 19,
+            "query_len": 19,
+            "evalue": 66.2768
+          },
+          {
+            "title": "PREDICTED: Pyrus communis UDP-glucose 4-epimerase GEPI48 (LOC137711206), mRNA",
+            "accession": "XM_068450417",
+            "identity": 18,
+            "align_len": 18,
+            "query_len": 19,
+            "evalue": 231.329
+          }
+        ]
+      },
+      {
+        "query": "PMC13649122_epic1_sgRNA",
+        "query_len": 20,
+        "top_hits": [
+          {
+            "title": "Caenorhabditis elegans Ascaris suum EPICuticlin protein related (epic-1), mRNA",
+            "accession": "NM_070715",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          },
+          {
+            "title": "Caenorhabditis elegans Cosmid F11E6, complete sequence",
+            "accession": "Z81058",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          },
+          {
+            "title": "PREDICTED: Microtus ochrogaster ankyrin repeat domain 66 (Ankrd66), transcript variant X5, mRNA",
+            "accession": "XM_090629888",
+            "identity": 19,
+            "align_len": 19,
+            "query_len": 20,
+            "evalue": 66.2688
+          }
+        ]
+      },
+      {
+        "query": "PMC13845084_shNod1",
+        "query_len": 21,
+        "top_hits": [
+          {
+            "title": "PREDICTED: Mus musculus nucleotide-binding oligomerization domain containing 1 (Nod1), transcript variant X2, misc_RNA",
+            "accession": "XR_377400",
+            "identity": 21,
+            "align_len": 21,
+            "query_len": 21,
+            "evalue": 5.43902
+          },
+          {
+            "title": "PREDICTED: Mus caroli nucleotide binding oligomerization domain containing 1 (Nod1), mRNA",
+            "accession": "XM_021165643",
+            "identity": 21,
+            "align_len": 21,
+            "query_len": 21,
+            "evalue": 5.43902
+          },
+          {
+            "title": "PREDICTED: Mus musculus nucleotide-binding oligomerization domain containing 1 (Nod1), transcript variant X1, mRNA",
+            "accession": "XM_006505278",
+            "identity": 21,
+            "align_len": 21,
+            "query_len": 21,
+            "evalue": 5.43902
+          }
+        ]
+      },
+      {
+        "query": "PMC13845084_p62_sgRNA",
+        "query_len": 20,
+        "top_hits": [
+          {
+            "title": "PREDICTED: Furipterus horrens sequestosome 1 (SQSTM1), mRNA",
+            "accession": "XM_090290443",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          },
+          {
+            "title": "MAG: Burkholderiales bacterium isolate MFD15075.bin.s.37 genome assembly, chromosome: 1",
+            "accession": "OZ515551",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          },
+          {
+            "title": "PREDICTED: Nomascus leucogenys sequestosome 1 (SQSTM1), mRNA",
+            "accession": "XM_030824351",
+            "identity": 20,
+            "align_len": 20,
+            "query_len": 20,
+            "evalue": 18.9863
+          }
+        ]
+      }
+    ]
+  },
+  "per_paper_xml_audit": [
+    {
+      "year": 2010,
+      "pmcid": "PMC2935865",
+      "doi": "10.1093/jxb/erq200",
+      "journal": "Journal of Experimental Botany",
+      "role": "middle",
+      "xml_source": "ncbi_efetch",
+      "xml_body_available": true,
+      "oligos_extracted": 4,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2011,
+      "pmcid": "PMC3228730",
+      "doi": "10.1186/1477-5956-9-72",
+      "journal": "Proteome Science",
+      "role": "middle",
+      "xml_source": "europepmc",
+      "xml_body_available": true,
+      "oligos_extracted": 4,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2016,
+      "pmcid": "PMC5063967",
+      "doi": "10.1038/ncomms13018",
+      "journal": "Nature Communications",
+      "role": "middle",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2017,
+      "pmcid": "PMC5478268",
+      "doi": "10.7554/elife.26243",
+      "journal": "eLife",
+      "role": "first",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2017,
+      "pmcid": "PMC5617289",
+      "doi": "10.1073/pnas.1707937114",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "role": "middle",
+      "xml_source": "cached",
+      "xml_body_available": false,
+      "oligos_extracted": 0,
+      "verdict": "META_ONLY_NO_BODY"
+    },
+    {
+      "year": 2018,
+      "pmcid": "PMC6206405",
+      "doi": "10.15698/mic2018.10.653",
+      "journal": "Microbial Cell",
+      "role": "last/corresponding",
+      "xml_source": "europepmc",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2023,
+      "pmcid": "PMC9826974",
+      "doi": "10.1016/j.xpro.2022.101990",
+      "journal": "STAR Protocols",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2024,
+      "pmcid": "PMC11021419",
+      "doi": "10.1038/s41467-024-47530-y",
+      "journal": "Nature Communications",
+      "role": "last/corresponding",
+      "xml_source": "ncbi_efetch",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2024,
+      "pmcid": "PMC11377039",
+      "doi": "10.7554/elife.94181.3",
+      "journal": "eLife",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2024,
+      "pmcid": "PMC11458176",
+      "doi": "10.7554/elife.92994",
+      "journal": "eLife",
+      "role": "corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 3,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2024,
+      "pmcid": "PMC11618335",
+      "doi": "10.1038/s41467-024-55013-3",
+      "journal": "Nature Communications",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 7,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2025,
+      "pmcid": "PMC12462476",
+      "doi": "10.1038/s41467-025-63712-8",
+      "journal": "Nature Communications",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2025,
+      "pmcid": "PMC12494379",
+      "doi": "10.7554/elife.104028",
+      "journal": "eLife",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 3,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2025,
+      "pmcid": "PMC13405403",
+      "doi": "10.1101/2025.06.28.662087",
+      "journal": "",
+      "role": null,
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 4,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2026,
+      "pmcid": "PMC12956088",
+      "doi": "10.1371/journal.pbio.3003685",
+      "journal": "PLOS Biology",
+      "role": "corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 0,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2026,
+      "pmcid": "PMC13649122",
+      "doi": "10.1371/journal.pbio.3004016",
+      "journal": "PLOS Biology",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 4,
+      "verdict": "CLEAN"
+    },
+    {
+      "year": 2026,
+      "pmcid": "PMC13684463",
+      "doi": "10.64898/2026.08.28.747948",
+      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "role": "last/corresponding",
+      "xml_source": "cached",
+      "xml_body_available": false,
+      "oligos_extracted": 0,
+      "verdict": "META_ONLY_NO_BODY"
+    },
+    {
+      "year": 2026,
+      "pmcid": "PMC13845084",
+      "doi": "10.1038/s44321-026-00548-9",
+      "journal": "EMBO Molecular Medicine",
+      "role": "corresponding",
+      "xml_source": "cached",
+      "xml_body_available": true,
+      "oligos_extracted": 3,
+      "verdict": "CLEAN"
+    }
+  ]
+}

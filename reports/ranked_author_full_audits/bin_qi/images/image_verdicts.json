@@ -1,0 +1,171 @@
+{
+  "author": "Bin Qi (祁斌)",
+  "orcid": "0000-0003-2261-1550",
+  "audit_date_utc": "2026-12-24",
+  "overall_verdict": "CLEAN_NO_CONFIRMED_IMAGE_DUPLICATIONS",
+  "summary_counts": {
+    "confirmed_image_duplications": 0,
+    "confirmed_cross_paper_duplications": 0,
+    "confirmed_splices": 0,
+    "suspected_unresolved": 0,
+    "plates_visually_inspected": 58,
+    "plates_benign_or_fp": 58
+  },
+  "verdict_categories": [
+    {
+      "category": "EXACT_SHA256_CROSS_PAPER",
+      "count": 3,
+      "plates": ["plate_01_sha_PMC11021419_PMC12462476.jpg", "plate_02_sha_PMC11021419_PMC12462476.jpg", "plate_03_sha_PMC11021419_PMC12462476.jpg"],
+      "verdict": "BENIGN_PUBLISHER_LOGO",
+      "explanation": "Identical Nature Portfolio 'nature' header logo image embedded in the Reporting Summary PDFs of PMC11021419 (MOESM3_ESM.pdf) and PMC12462476 (MOESM8_ESM.pdf)."
+    },
+    {
+      "category": "EXACT_SHA256_INTRA_TYPOGRAPHY",
+      "count": 1,
+      "plates": ["plate_04_sha_PMC11618335_PMC11618335.jpg"],
+      "verdict": "BENIGN_TYPOGRAPHY_ARTIFACT",
+      "explanation": "Isolated letter 'm' glyph extracted from PMC11618335 MOESM2_ESM.pdf page 1."
+    },
+    {
+      "category": "EXACT_SHA256_INTRA_DUPLICATE_REVIEW_FILE",
+      "count": 14,
+      "plates": [
+        "plate_05_sha_PMC12956088_PMC12956088.jpg",
+        "plate_06_sha_PMC12956088_PMC12956088.jpg",
+        "plate_07_sha_PMC12956088_PMC12956088.jpg",
+        "plate_08_sha_PMC12956088_PMC12956088.jpg",
+        "plate_09_sha_PMC12956088_PMC12956088.jpg",
+        "plate_10_sha_PMC12956088_PMC12956088.jpg"
+      ],
+      "verdict": "BENIGN_DUPLICATE_SUPPLEMENT_UPLOAD",
+      "explanation": "PLoS Biology PMC12956088 contains two identical 10-page copies of the Round 2 Response to Reviewers PDF (pbio.3003685.s016.pdf and pbio.3003685.s017.pdf). Every embedded figure hash matches 1:1 between the two identical PDF uploads."
+    },
+    {
+      "category": "CROSS_PAPER_ROOTSIFT_RANSAC_HITS",
+      "count": 8,
+      "inspected_details": [
+        {
+          "plate": "plate_11_cross_PMC11021419_PMC12494379.jpg",
+          "pair": "PMC11021419 Fig 3 (brightfield N2/bcf-1) vs PMC12494379 Fig 6 (yellow lawn bcf-1/nsy-1)",
+          "inliers": 7, "ncc": 0.458, "hp_ncc": 0.422,
+          "verdict": "FALSE_POSITIVE_SHARED_TEXT_LABEL",
+          "explanation": "Matched solely on the shared genotype text label 'bcf-1(ok2599)'; underlying worm micrographs are completely distinct."
+        },
+        {
+          "plate": "plate_12_cross_PMC12956088_PMC12494379.jpg",
+          "pair": "PMC12956088 s015.pdf pg3 (Plbp-8::lbp-8::GFP) vs PMC12494379 Fig 6 (ins-23 RNAi)",
+          "inliers": 7, "ncc": 0.608, "hp_ncc": 0.092,
+          "verdict": "FALSE_POSITIVE_DARK_FRAME_LAYOUT",
+          "explanation": "Completely different reporter assays and worm populations; low HP_NCC (0.092)."
+        },
+        {
+          "plate": "plate_13_cross_PMC12956088_PMC13649122.jpg",
+          "pair": "PMC12956088 s001.tif (Plbp-8::GFP) vs PMC13649122 Fig 3 (Pnsif-1::GFP)",
+          "inliers": 17, "ncc": 0.654, "hp_ncc": 0.004,
+          "verdict": "FALSE_POSITIVE_SHARED_TEXT_LABEL",
+          "explanation": "Matched on '::GFP' header typography; near-zero HP_NCC (0.004)."
+        },
+        {
+          "plate": "plate_14_cross_PMC12956088_PMC13649122.jpg",
+          "pair": "PMC12956088 s003.tif (Plbp-8::lbp-8::GFP) vs PMC13649122 Fig 3 (Pnsif-1::GFP)",
+          "inliers": 19, "ncc": 0.488, "hp_ncc": 0.107,
+          "verdict": "FALSE_POSITIVE_SHARED_TEXT_LABEL",
+          "explanation": "Matched on '::GFP' header typography; distinct tissues and microscopy channels."
+        },
+        {
+          "plate": "plate_15_cross_PMC11377039_PMC12462476.jpg",
+          "pair": "PMC11377039 Fig 2 (Pirg-5::GFP) vs PMC12462476 Fig 2 (HK-E.coli+S. saprophyticus)",
+          "inliers": 8, "ncc": 0.489, "hp_ncc": 0.077,
+          "verdict": "FALSE_POSITIVE_PLOT_AXIS_TICKS",
+          "explanation": "Matched on numeric y-axis ticks (0.5/1.0/1.5) and box framing; distinct experiments."
+        },
+        {
+          "plate": "plate_16_cross_PMC13845084_PMC13649122.jpg",
+          "pair": "PMC13845084 Fig 5 (mtKeima cells) vs PMC13649122 s005.tif (intestinal tubules)",
+          "inliers": 7, "ncc": 0.456, "hp_ncc": 0.013,
+          "verdict": "FALSE_POSITIVE_DARK_PUNCTATE_TEXTURE",
+          "explanation": "Mammalian cell mitophagy vs C. elegans epidermal lysosomes; near-zero HP_NCC (0.013)."
+        },
+        {
+          "plate": "plate_17_cross_PMC12956088_PMC13649122.jpg",
+          "pair": "PMC12956088 s015.pdf pg6 (LysoTracker/LysoSensor) vs PMC13649122 Fig 5 (PnsNUC-1::sfGFP::CHERRY)",
+          "inliers": 11, "ncc": 0.430, "hp_ncc": 0.016,
+          "verdict": "FALSE_POSITIVE_GRID_AND_LABELS",
+          "explanation": "Distinct worm strains and timepoints; near-zero HP_NCC (0.016)."
+        },
+        {
+          "plate": "plate_18_cross_PMC12956088_PMC13649122.jpg",
+          "pair": "PMC12956088 s003.tif (Plbp-8::lbp-8::GFP) vs PMC13649122 Fig 2 (NUC-1::CHERRY)",
+          "inliers": 12, "ncc": 0.391, "hp_ncc": 0.032,
+          "verdict": "FALSE_POSITIVE_DARK_FRAME_AND_SCALEBAR",
+          "explanation": "Distinct fluorophores, tissues, and magnifications; near-zero HP_NCC (0.032)."
+        }
+      ],
+      "verdict": "ALL_FALSE_POSITIVES"
+    },
+    {
+      "category": "INTRA_PAPER_LEGITIMATE_SUPPLEMENT_AND_REVIEW_CORRESPONDENCE",
+      "count": 22,
+      "plates": [
+        "plate_19_cont_PMC12956088_PMC12956088.jpg",
+        "plate_20_cont_PMC12956088_PMC12956088.jpg",
+        "plate_21_cont_PMC12956088_PMC12956088.jpg",
+        "plate_22_cont_PMC12956088_PMC12956088.jpg",
+        "plate_23_cont_PMC12956088_PMC12956088.jpg",
+        "plate_24_cont_PMC12956088_PMC12956088.jpg",
+        "plate_25_cont_PMC11618335_PMC11618335.jpg",
+        "plate_26_cont_celrep115021_celrep115021.jpg",
+        "plate_27_cont_celrep115021_celrep115021.jpg",
+        "plate_28_cont_PMC11618335_PMC11618335.jpg",
+        "plate_29_cont_PMC12956088_PMC12956088.jpg",
+        "plate_30_cont_PMC11618335_PMC11618335.jpg",
+        "plate_31_cont_celrep115021_celrep115021.jpg",
+        "plate_32_cont_PMC11021419_PMC11021419.jpg",
+        "triage_rotflip_01_PMC11618335.jpg",
+        "triage_rotflip_02_PMC11618335.jpg",
+        "triage_rotflip_03_PMC11618335.jpg",
+        "triage_rotflip_04_PMC11618335.jpg",
+        "triage_rotflip_05_PMC11618335.jpg",
+        "triage_rotflip_06_PMC11618335.jpg",
+        "triage_rotflip_07_PMC11618335.jpg",
+        "triage_rotflip_08_PMC11618335.jpg"
+      ],
+      "verdict": "BENIGN_EXPECTED_CORRESPONDENCE",
+      "explanation": "Includes expected matches between (a) main/supplementary figures and Peer Review / Response to Reviewers files (MOESM2/MOESM3/s015/s016), including 90-degree rotated raw micrographs assembled into upright review figures, (b) single-channel fluorescence vs merged DIC/RFP/GFP overlays of the same field (PMC11618335 MOESM1 pg6; celrep115021 pg46), and (c) uncropped blot/raw-image PDFs matching published main figures."
+    },
+    {
+      "category": "INTRA_PAPER_MAIN_VS_MAIN_TRIAGE",
+      "count": 12,
+      "plates": [
+        "triage_main_01_PMC12494379.jpg",
+        "triage_main_02_PMC11377039.jpg",
+        "triage_main_03_PMC11618335.jpg",
+        "triage_main_04_PMC11618335.jpg",
+        "triage_main_05_PMC13845084.jpg",
+        "triage_main_06_PMC11377039.jpg",
+        "triage_main_07_PMC11618335.jpg",
+        "triage_main_08_PMC13845084.jpg",
+        "triage_main_09_PMC11377039.jpg",
+        "triage_main_10_PMC12494379.jpg",
+        "triage_main_11_PMC13649122.jpg",
+        "triage_main_12_PMC11377039.jpg"
+      ],
+      "verdict": "ALL_FALSE_POSITIVES",
+      "explanation": "All 12 top main-figure-vs-main-figure continuous-tone hits were triggered by repeated labels/axes ('Control RNAi', 'Pirg-5::GFP Fluorescence', 'Food: HK-E.coli+SS', 'PGN', 'NUC-1::pHTomato') or similar worm-array framing; visual inspection confirmed distinct biological specimens and data."
+    },
+    {
+      "category": "HFLIP_CONTINUOUS_TONE_TRIAGE",
+      "count": 6,
+      "plates": [
+        "hflip_01_PMC13649122.jpg",
+        "hflip_02_PMC13649122.jpg",
+        "hflip_03_PMC13649122.jpg",
+        "hflip_04_PMC13649122.jpg",
+        "hflip_05_PMC13649122.jpg",
+        "hflip_06_PMC12494379.jpg"
+      ],
+      "verdict": "ALL_FALSE_POSITIVES",
+      "explanation": "Top 6 horizontal-flip continuous-tone hits (5 in PMC13649122, 1 in PMC12494379) were triggered by mirrored text borders ('WT:'), dark fluorescence panel layouts, periodic cuticle stripes (non-overlapping in Inferno diff), or worm-position dot scatter plots on circular agar lawns."
+    }
+  ]
+}
