@@ -1,0 +1,102 @@
+{
+  "author": {
+    "rank": 87,
+    "name_en": "Yulin Li",
+    "name_zh": "李玉林",
+    "affiliation": "Beijing Anzhen Hospital, Capital Medical University / Beijing Institute of Heart, Lung and Blood Vessel Diseases",
+    "orcid": "0000-0001-7909-0763",
+    "openalex_id": "A5100413223",
+    "homonym_guardrail": "Strictly anchored to ORCID 0000-0001-7909-0763 + Anzhen/CMU/Beijing Institute of Heart, Lung and Blood Vessel Diseases (cardiovascular remodeling, Jie Du). Jilin University pathologist and ECUST biomaterials homonyms excluded."
+  },
+  "modality": "Modality 3 - Legal OA Image Forensics (2-Stage CV + Native-DPI PDF Verification + Visual read_file Gate)",
+  "denominators": {
+    "total_disambiguated_research_articles": 101,
+    "separate_correction_notices": 1,
+    "homonyms_purged": 0,
+    "non_oa_excluded": 36,
+    "oa_targets_attempted": 65,
+    "oa_papers_with_images_screened": 52,
+    "downloaded_no_raster_imgs": 1,
+    "pmcid_not_in_s3_oa": 5,
+    "no_oa_link": 7,
+    "by_download_method": {
+      "pmc_s3_pdf": 47,
+      "nature_oa_pdf": 1,
+      "publisher_oa_pdf": 4
+    },
+    "raw_figures_extracted": 528,
+    "panels_segmented": 2182,
+    "panel_types": {
+      "blot_or_echo_gray": 1091,
+      "histology_or_color": 372,
+      "mixed_panel": 387,
+      "if_fluorescence": 332
+    },
+    "intra_dhash_pairs_checked": 84345,
+    "cross_dhash_pairs_checked": 2295126,
+    "orb_intra_pairs_checked": 48900,
+    "copy_move_panels_checked": 2076,
+    "raw_cv_pair_candidates": 349,
+    "raw_cv_copy_move_candidates": 385,
+    "evidence_plates_generated_and_inspected": 49,
+    "native_pdf_verification_images_inspected": 3,
+    "live_errata_retraction_papers_checked": 22,
+    "live_retractions": 0,
+    "live_expressions_of_concern": 0,
+    "live_corrections_in_candidates": 0
+  },
+  "verdicts": {
+    "L1_confirmed_fabrication_or_condition_swap": 0,
+    "L2_undisclosed_same_condition_shared_control_reuse": 1,
+    "benign_cv_artifacts_cleared": 48,
+    "prevalence_L1": "0/52 (0.00%)",
+    "prevalence_L2": "1/52 (1.92%)"
+  },
+  "verified_findings": [
+    {
+      "id": "YULIN_LI_IMG_01",
+      "severity": "L2",
+      "category": "Undisclosed same-condition shared-control image reuse (NOT L1 fabrication)",
+      "pmcid": "PMC5727192",
+      "pmid": "29233958",
+      "doi": "10.1038/s41467-017-01526-z",
+      "year": 2017,
+      "journal": "Nature Communications",
+      "title": "Complement C3a signaling facilitates skeletal muscle regeneration by regulating monocyte function and trafficking.",
+      "orcid_match": true,
+      "has_jie_du": true,
+      "panel_a": "Fig. 2a (p. 3) - WT, CTX 0 day (WGA green + DAPI blue)",
+      "panel_b": "Fig. 3a (p. 4) - WT, CTX 0 day (WGA green channel only, DAPI removed, ~1.17x rescaled/cropped)",
+      "cv_metrics": {
+        "inliers": 138,
+        "good_matches": 150,
+        "ncc": 0.653,
+        "dhash_dist": 7,
+        "scale": 1.171,
+        "angle_deg": 0.0
+      },
+      "live_status": {
+        "retracted": false,
+        "eoc": false,
+        "correction": false
+      },
+      "assessment": "Both panels represent the identical baseline experimental condition (WT, CTX 0 day). Fig. 2b and Fig. 3b both report mean WT 0-day myofiber CSA ~1600 um2. Visual inspection confirms pixel-exact alignment of all myofiber boundaries and bright green aggregates. Neither figure caption explicitly discloses that the representative WT 0-day image in Fig. 3a reuses the green channel of Fig. 2a. Fairly classified as L2 (editorial transparency / shared-control reuse), NOT L1 fabrication or condition-swapping.",
+      "evidence_plates": [
+        "plates/cand_12_intra_paper_PMC5727192_PMC5727192.jpg",
+        "plates/verify_PMC5727192_p3.jpg",
+        "plates/verify_PMC5727192_p4.jpg"
+      ]
+    }
+  ],
+  "cleared_highlights": [
+    "cand_01..08: Publisher logos, masthead letters (Advanced Science 'A', RCM heart logo), CC-BY badges, Frontiers gradient headers.",
+    "cand_09..11, 18, 20, 37, cm_02, cm_05, cm_07: Generic bar charts / statistical significance brackets with distinct underlying data values.",
+    "cand_13, 17, 21, 23, 25: Distinct flow cytometry dot plots inside standardized gating templates (PMC11358155).",
+    "cand_14, 16, 19, 22, 26, 32, 33, cm_08, cm_10: Multi-panel IF grids sharing white divider lines/headers; underlying fluorescence cells are distinct.",
+    "cand_15: Same scRNA-seq UMAP embedding shown with cluster coloring vs subset highlight (PMC11358155).",
+    "cand_30, 31, 34, 35, 36, cm_06: Legitimate single-channel vs merged/brightfield microscopy displays within the same figure.",
+    "cm_01, 03, 04, 11: Repeated schematic pictograms/text labels ('n=27)', 'included') in flowcharts.",
+    "cm_09 (PMC11358155 Ext. Data Fig. 8g): Verified at native DPI (plates/verify_PMC11358155_p26_bot.jpg) — WT Sham and ATF3-CKO Sham CD31 vessel rings and DAPI fields are clearly distinct.",
+    "cm_12 (PMC11829982 Nat Commun 2025): Periodic Western blot lanes across a single gel; unique band shape and background speckling per lane."
+  ]
+}

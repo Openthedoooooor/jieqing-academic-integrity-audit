@@ -1,0 +1,122 @@
+{
+  "author": "Yi Yang",
+  "rank": 86,
+  "orcid": "0000-0001-7896-1184",
+  "verified_hits": [],
+  "cleared_raw_candidates": {
+    "oligo_blast_review_candidates": [
+      {
+        "pmcid": "PMC7323873",
+        "seq": "CTAAGCCGGCACTCCTTACAAG",
+        "label": "mTRWtF",
+        "blast_status": "NO_HIT_HM_REFSEQ",
+        "verdict": "CLEARED_FP_GENOTYPING_PRIMER",
+        "evidence": "Mouse knockout genotyping primer pair (mTRWtF / 5PPGK / mTRR; text specifies 'wildtype ~ 200 bp and knockout ~ 180 bp'), not an RT-qPCR or siRNA/shRNA target-gene oligo."
+      },
+      {
+        "pmcid": "PMC7323873",
+        "seq": "GGGGCTGCTAAAGCGCAT",
+        "label": "5PPGK",
+        "blast_status": "MISMATCH_ONLY_2_3MM",
+        "best_genes": ["LINC03014"],
+        "verdict": "CLEARED_FP_PGK_CASSETTE_GENOTYPING",
+        "evidence": "PGK-neo cassette genotyping primer (5PPGK) paired with mTRWtF/mTRR for mouse knockout allele verification, not an RT-qPCR or siRNA/shRNA oligo."
+      }
+    ],
+    "near_1mm_hm_matches_checked": [
+      {
+        "pmcid": "PMC5833406",
+        "seqs": ["TCTCAGGAGACCATAGCATCATTGGCC", "GGCCAATGATGCTATGGTCTCCTGAGA"],
+        "best_genes": ["SOD1"],
+        "best_mm": 1,
+        "verdict": "CLEARED_FP_SITE_DIRECTED_MUTAGENESIS",
+        "evidence": "Deliberate SOD1 C111S point-mutation site-directed mutagenesis primer pair (expected 1-nt mismatch)."
+      },
+      {
+        "pmcid": "PMC6373945",
+        "seq": "GCATTAGAACTACAGACAAC",
+        "best_genes": ["SIRT5"],
+        "best_mm": 1,
+        "verdict": "CLEARED_NOTE_1MM_SAME_GENE",
+        "evidence": "shRNA targeting human SIRT5 matches SIRT5 with 1 mm (not a wrong-gene swap)."
+      },
+      {
+        "pmcid": "PMC7431567",
+        "label": "M-Ngn3-RT-R",
+        "seq": "CGGCTTCTTCGCTTTTTGCTG",
+        "best_genes": ["Neurog3"],
+        "best_mm": 1,
+        "verdict": "CLEARED_NOTE_1MM_SAME_GENE",
+        "evidence": "Reverse RT-qPCR primer for mouse Ngn3 (official symbol Neurog3) matches Neurog3 with 1 mm (not a wrong-gene swap)."
+      }
+    ],
+    "exact_0mm_gene_symbol_alias_checks": [
+      {
+        "pmcid": "PMC13694716",
+        "label": "Human-SCAF1-shRNA",
+        "seq": "CCGATTCCACAGTGTATGATT",
+        "best_genes": ["COX7A2L"],
+        "verdict": "CLEARED_OFFICIAL_SYNONYM",
+        "evidence": "SCAF1 is the canonical alias of human COX7A2L; 0-mm exact match."
+      },
+      {
+        "pmcid": "PMC7431567",
+        "label": "M-RT-Pkm-R",
+        "seq": "TCCAGCATCTGTGTGGCAC",
+        "best_genes": ["Pkm", "Pklr", "Gm13810", "Gm13812", "Gm4837", "Gm6560"],
+        "verdict": "CLEARED_EXACT_TARGET_MATCH",
+        "evidence": "Full BLAST output confirms 0-mm exact match to mouse Pkm (truncated list had shown 6 alphabetically earlier paralogs/pseudogenes)."
+      },
+      {
+        "pmcid": "PMC7431567",
+        "label": "M-RT-Phgdh-F",
+        "seq": "CCACAGGCTTGCTGAATGAC",
+        "best_genes": ["Phgdh", "Gm5207", "Gm7669", "Gm7901", "Gm8341", "Gm9252", "Gm9347"],
+        "verdict": "CLEARED_EXACT_TARGET_MATCH",
+        "evidence": "Full BLAST output confirms 0-mm exact match to mouse Phgdh (truncated list had shown 6 alphabetically earlier pseudogenes)."
+      }
+    ],
+    "iclac_v14_raw_alerts_cleared": [
+      {
+        "pmcid": "PMC10105765",
+        "year": 2023,
+        "doi": "10.1038/s41467-023-37830-0",
+        "raw_match": "HEK (ICLAC-00063, CVCL_M624)",
+        "verdict": "CLEARED_FP_AUTHENTIC_HEK293T",
+        "evidence": "Substring match inside 'HEK 293 T cell line'."
+      },
+      {
+        "pmcid": "PMC10413652",
+        "year": 2023,
+        "doi": "10.1126/sciadv.adg4993",
+        "raw_match": "KAT4 / KAT5 (ICLAC-00222 / ICLAC-00223)",
+        "verdict": "CLEARED_FP_GENE_SYMBOLS",
+        "evidence": "Gene list of lysine acetyltransferases ('KAT1, KAT2A, KAT2B, KAT3A, KAT3B, KAT4, KAT5, KAT6A, ...')."
+      },
+      {
+        "pmcid": "PMC4526408",
+        "year": 2015,
+        "doi": "10.1016/j.cmet.2015.06.021",
+        "raw_match": "HEK (ICLAC-00063, CVCL_M624)",
+        "verdict": "CLEARED_FP_AUTHENTIC_HEK293_SHORTHAND",
+        "evidence": "Paper uses 'HEK293' (3x) and abbreviates it as 'HEK cells'."
+      },
+      {
+        "pmcid": "PMC7946372",
+        "year": 2021,
+        "doi": "10.1126/sciadv.abd6280",
+        "raw_match": "222 (ICLAC-00454, CVCL_1T15)",
+        "verdict": "CLEARED_FP_CELL_COUNT",
+        "evidence": "Matched integer cell count in 'A total of 222 cells were examined (B).'"
+      },
+      {
+        "pmcid": "PMC9390836",
+        "year": 2018,
+        "doi": "10.1016/j.cels.2018.09.002",
+        "raw_match": "HEK (ICLAC-00063, CVCL_M624)",
+        "verdict": "CLEARED_FP_AUTHENTIC_HEK293T",
+        "evidence": "Substring match inside 'human embryonic kidney cell line 293T (HEK 293T)'."
+      }
+    ]
+  }
+}

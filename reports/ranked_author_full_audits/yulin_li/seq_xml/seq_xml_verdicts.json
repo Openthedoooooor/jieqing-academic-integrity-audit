@@ -1,0 +1,94 @@
+{
+  "author": "Yulin Li (李玉林)",
+  "rank": 87,
+  "orcid": "0000-0001-7909-0763",
+  "confirmed_verdicts": [
+    {
+      "id": "YL-SEQ-01",
+      "pmcid": "PMC3344835",
+      "doi": "10.1371/journal.pone.0035144",
+      "year": 2012,
+      "journal": "PLoS One",
+      "title": "Macrophage-Stimulated Cardiac Fibroblast Production of IL-6 Is Essential for TGF β/Smad Activation and Cardiac Fibrosis Induced by Angiotensin II",
+      "author_role": "middle (2/8)",
+      "affiliation_verified": "Beijing An Zhen Hospital, Affiliated to Capital Medical University, Beijing Institute of Heart, Lung, and Blood Vessel Diseases, Beijing, China",
+      "modality": "primer_blast",
+      "severity": "L1",
+      "status": "confirmed_wrong_target_primer",
+      "source": "Main text Table 1 (Primer sequence for Real time-PCR and RT-PCR)",
+      "claimed_gene": "GAPDH (reverse primer)",
+      "sequence": "AAGCAGGAATGAGAAGAGGCTGAG",
+      "pair_forward_sequence": "CCTGGAGAAACCTGCCAAGTATGA",
+      "blast_result": {
+        "species": "mouse",
+        "accession": "ENSMUST00000167924",
+        "mapped_gene": "Tnf",
+        "mismatches": 0,
+        "alignment": "24/24 (100.0%, minus strand)",
+        "forward_check": "24/24 exact match to mouse Gm6967/Gapdh pseudogene (ENSMUST00000182599, plus strand)"
+      },
+      "interpretation": "Wrong-gene primer sequence: published reverse primer for housekeeping gene GAPDH is a 24/24 (0 mm) exact reverse-complement match to mouse Tnf (tumor necrosis factor), incompatible with amplifying Gapdh. Isoforms, paralogs, and RC conventions ruled out.",
+      "fair_attribution_note": "Yulin Li is author 2 of 8 (non-corresponding)."
+    },
+    {
+      "id": "YL-MATH-01",
+      "pmcid": "PMC8185077",
+      "doi": "10.1038/s41467-021-23787-5",
+      "year": 2021,
+      "journal": "Nature Communications",
+      "title": "OPG/TRAIL ratio as a predictive biomarker of mortality in patients with type A acute aortic dissection",
+      "author_role": "corresponding (14/14)",
+      "affiliation_verified": "Beijing Anzhen Hospital of Capital Medical University and Beijing Institute of Heart Lung and Blood Vessel Diseases, Beijing, China",
+      "modality": "clinical_math_ci",
+      "severity": "L3",
+      "status": "confirmed_point_estimate_outside_95ci",
+      "source": "Main text Results section (30-day mortality Cox regression)",
+      "reported_text": "adjusted HR 1.84 [95% CI 2.82–4.37]",
+      "math_verification": {
+        "point_estimate": 1.84,
+        "ci_low": 2.82,
+        "ci_high": 4.37,
+        "geometric_mean_of_reported_ci": 3.51,
+        "transposition_hypothesis": "If 1.84 and 2.82 were transposed (i.e. HR 2.82 [95% CI 1.84–4.37]), sqrt(1.84 * 4.37) = 2.8357 ≈ 2.84, closely symmetric on the log scale.",
+        "context_quote": "was an independent predictor of overall mortality (adjusted HR 3.23 [95% CI 2.12–4.91]), 30-day mortality (adjusted HR 1.84 [95% CI 2.82–4.37]), and post-30-day mortality (adjusted HR 8.27 [95% CI 2.19–31.27]; Fig. 3)."
+      },
+      "interpretation": "Mathematically impossible confidence interval: reported HR 1.84 lies strictly below its own 95% CI [2.82–4.37]. Strongly consistent with a typographical transposition of 1.84 and 2.82 (log-scale midpoint of [1.84, 4.37] is 2.84). Recommend verification against Fig. 3 source data.",
+      "fair_attribution_note": "Yulin Li is corresponding author (14/14)."
+    }
+  ],
+  "dismissed_false_positives": [
+    {
+      "id": "YL-ICLAC-FP1",
+      "pmcid": "PMC12765950",
+      "doi": "10.1016/j.xcrm.2025.102507",
+      "year": 2025,
+      "journal": "Cell Reports Medicine",
+      "modality": "iclac_v14_table1",
+      "raw_token": "C16 (ICLAC-00296, HeLa contaminant)",
+      "status": "dismissed_false_positive",
+      "reason": "Token collision: refers to long-chain acylcarnitine C16 (LCAC C16, 0/50/100/150 uM), not the C16 cell line."
+    },
+    {
+      "id": "YL-SEQ-FP1",
+      "pmcid": "PMC3344835",
+      "doi": "10.1371/journal.pone.0035144",
+      "year": 2012,
+      "journal": "PLoS One",
+      "modality": "primer_blast",
+      "raw_token": "α-SMA (2 primers), collagen I (2 primers), 18S (2 primers)",
+      "status": "dismissed_alias_match",
+      "reason": "Standard gene aliases: α-SMA -> Acta2 (0 mm), collagen I -> Col1a1 (0 mm), 18S -> RN18S-RS5 / 18S rRNA."
+    },
+    {
+      "id": "YL-SEQ-FP2",
+      "pmcid": "PMC11358155",
+      "doi": "10.1038/s44161-023-00392-x",
+      "year": 2024,
+      "journal": "Nature Cardiovascular Research",
+      "modality": "primer_blast",
+      "raw_token": "Supplementary Table 7 side-by-side layout (Apaf1, Ifih1, Ifnb1)",
+      "status": "dismissed_parser_column_and_chip_primers",
+      "reason": "Side-by-side Excel layout caused Fos column label to carry over to Apaf1; the 5 non-cDNA-hitting sequences (Ifih1, Ifnb1, Apaf1) are genomic/promoter ChIP-qPCR primers absent from spliced mRNA RefSeq."
+    }
+  ]
+}

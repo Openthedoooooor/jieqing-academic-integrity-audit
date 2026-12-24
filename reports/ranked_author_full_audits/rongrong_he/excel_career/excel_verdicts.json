@@ -1,0 +1,133 @@
+{
+  "audit_scope": "All legally accessible OA Source Data Excel workbooks harvested across Rank 83 Rong-Rong He career (Nature Portfolio MOESM + JCI + PMC OA)",
+  "total_dois_with_source_data_xlsx": 5,
+  "total_xlsx_workbooks_audited": 39,
+  "non_excel_stubs_excluded": [
+    {
+      "doi": "10.1002/advs.76875",
+      "file": "ADVS-13-e76875-s002.zip",
+      "reason": "1817 B HTML redirect stub from PMC, not a valid zip archive"
+    },
+    {
+      "doi": "10.1126/sciadv.adt8800",
+      "file": "sciadv.adt8800_data_s1.zip",
+      "reason": "1817 B HTML redirect stub from PMC, not a valid zip archive"
+    }
+  ],
+  "verdicts": [
+    {
+      "doi": "10.1038/s41467-020-15324-7",
+      "pmid": "32193380",
+      "pmcid": "PMC7081346",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "role": "corresponding_last",
+      "position": "18/18",
+      "is_seed": true,
+      "excel_files_audited": 1,
+      "workbook": "41467_2020_15324_MOESM4_ESM.xlsx (33,780 B)",
+      "ooxml_stats": {
+        "workbook_formulas": 19,
+        "target_range_formulas": 0,
+        "comments": 0,
+        "core_created": "2015-06-05T18:19:34Z",
+        "core_modified": "2020-02-20T14:32:28Z"
+      },
+      "verdict": "CONFIRMED_L1",
+      "mechanism": "exact_block_copy",
+      "evidence": "Independently re-detected via raw OOXML scan: sheet `figure 3b`, `F14:F22` (`Ct of GAPDH`, 0 formulas) is 9/9 cell-for-cell identical to `G5:G13` (`Ct of CkTcS`, 0 formulas): [19.69, 19.71, 19.77, 16.69, 16.41, 16.39, 16.68, 16.73, 16.57]. Workbook has 19 benign AVERAGE/STDEV formulas elsewhere; target ranges have 0 formulas.",
+      "live_notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41467-023-40794-w",
+      "pmid": "37607944",
+      "pmcid": "PMC10444825",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "role": "co_corresponding",
+      "position": "6/7",
+      "is_seed": true,
+      "excel_files_audited": 1,
+      "workbook": "41467_2023_40794_MOESM4_ESM.xlsx (8,672,770 B, 58 sheets)",
+      "ooxml_stats": {
+        "workbook_formulas": 16,
+        "target_range_formulas": 0,
+        "comments": 0,
+        "core_creator": "Fiona Gillespie",
+        "core_lastModifiedBy": "Fengyue",
+        "core_created": "2017-11-15T12:34:53Z",
+        "core_modified": "2023-08-03T01:22:19Z"
+      },
+      "verdict": "CONFIRMED_L1",
+      "mechanism": "shifted_block_clone_with_jitter",
+      "evidence": "Independently re-verified from raw OOXML: sheet `Fig 6b` (`Body weight`), 12-col x 8-row block `N4:Y11` (`X-ray + HNTs` & `X-ray + VE`) vs `Z4:AK11` (`X-ray + DFP` & `X-ray + CeO2`) — 96 cell pairs: 32/96 (33.3%) exact identical, 62/96 (64.6%) within ±0.3 g, day-demeaned Pearson r=0.8193 (p=1.936e-24). Example `S4:S11`=[19.1,17.9,17.8,15.5,18,16.6,16.4,17.4] vs `AE4:AE11`=[19.1,17.9,17.8,15.5,18.7,16.6,16.4,17.7] (6/8 exact). Benign traps verified & excluded on other sheets: `Fig 3e` (`CeO2`/`CeO2@HNTs` Shirley linear XPS background exported twice for Ce4+/Ce3+ deconvolution), `Fig 3f` vs `Fig S11b` (shared `CeO2` TGA reference curve), `Fig 5a`/`S9`/`S17`/`S18` (shared concentration axes).",
+      "live_notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41590-026-02584-6",
+      "pmid": "42420525",
+      "pmcid": "",
+      "year": 2026,
+      "journal": "Nature Immunology",
+      "role": "corresponding_last",
+      "position": "21/21",
+      "is_seed": false,
+      "excel_files_audited": 19,
+      "workbook": "41590_2026_2584_MOESM37_ESM.xlsx (25,179 B, 8 sheets) + 18 companion MOESM Source Data workbooks",
+      "ooxml_stats": {
+        "workbook_formulas": 0,
+        "comments": 0,
+        "core_creator": "新星 陈",
+        "core_created": "2026-05-19T04:20:35Z",
+        "core_modified": "2026-05-20T01:44:28Z"
+      },
+      "verdict": "QUALIFIED_L2",
+      "mechanism": "isolated_single_column_near_duplicate_body_weight",
+      "evidence": "NEW non-seed finding flagged for cautious review (NOT L1 under 0% FP bar): in `Extended Fig.10a` (`Body weight`, 40 mouse columns x 8 days, 780 pairs), column `T5:T12` (`songorine-L`: [21.6, 22.6, 23.7, 23.6, 23.7, 23.9, 24.9, 25.2]) vs `AN5:AN12` (`SAR`: [22.7, 22.6, 23.7, 23.6, 23.8, 23.9, 24.8, 25.6]) is the single top pair (1/780) with 4/8 exact matches (baseline 121/6240=0.0194; binomial P=9.298e-6, Bonferroni x780=7.252e-3) and 6/8 within ±0.1 g (baseline 320/6240=0.0513; binomial P=4.655e-7, Bonferroni x780=3.631e-4; day-demeaned r=0.4828). Because it is an isolated single-mouse pair (no multi-column block shift) with Bonferroni exact p=7.25e-3 > 1e-6, strictly calibrated as QUALIFIED_L2 pending raw animal-room weight logs.",
+      "live_notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41589-024-01612-6",
+      "pmid": "38720107",
+      "pmcid": "PMC11427348",
+      "year": 2024,
+      "journal": "Nature Chemical Biology",
+      "role": "middle",
+      "position": "12/16",
+      "is_seed": false,
+      "excel_files_audited": 17,
+      "workbook": "Li_SourceData_ED_Fig1.xlsx + 16 companion Source Data workbooks (from 5 MOESM archives)",
+      "ooxml_stats": {
+        "workbook_formulas": 0,
+        "comments": 0
+      },
+      "verdict": "AUDITED_CLEAN",
+      "mechanism": "benign_shared_xaxis_filtered",
+      "evidence": "Single automated hit (`Extended Fig.1i!A4:A12` vs `Extended Fig.1j!A4:A12`: [10, 100, 500, 1000, 2000, 10000, 25000, 50000, 100000]) verified as benign shared x-axis cell-count titration column across two panels. All other 16 workbooks clean.",
+      "live_notice_status": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41467-025-55929-4",
+      "pmid": "39824794",
+      "pmcid": "PMC11742680",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "role": "co_corresponding",
+      "position": "20/21",
+      "is_seed": false,
+      "excel_files_audited": 1,
+      "workbook": "41467_2025_55929_MOESM4_ESM.xlsx (26,566,907 B, 97 sheets)",
+      "ooxml_stats": {
+        "workbook_formulas": 0,
+        "comments": 0,
+        "core_creator": "Judy Zhang",
+        "core_created": "2024-06-20T03:33:49Z",
+        "core_modified": "2024-11-28T08:37:38Z"
+      },
+      "verdict": "AUDITED_CLEAN",
+      "mechanism": "none",
+      "evidence": "0 exact column duplicates, 0 offset transforms, 0 linear scaling transforms, 0 high-match partial clones, 0 formulas, 0 comments across all 97 sheets.",
+      "live_notice_status": "CLEAN"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "rank": 82,
+  "target_author": "Yihai Cao (曹义海)",
+  "institution": "Karolinska Institutet, Stockholm, Sweden",
+  "orcid": "0000-0003-1308-0065",
+  "openalex_id": "A5073365279",
+  "modality": "Modality 3 — Legal OA Image Forensics (2-Stage CV + Native-DPI + Visual read_file Gate)",
+  "audit_date": "2026-12-24",
+  "corpus_denominators": {
+    "candidate_pmids_checked": 640,
+    "skipped_disambiguation": 378,
+    "verified_works_total": 262,
+    "verified_non_notice_works": 247,
+    "retracted_works": 0,
+    "works_with_pubmed_erratum_in_total": 8,
+    "works_with_pubmed_erratum_in_pmcid": 5,
+    "legal_pmcid_attempted": 154,
+    "source_counts": {
+      "s3_figs": 81,
+      "s3_pdf": 1,
+      "not_in_s3_oa": 71,
+      "s3_pdf_failed": 1
+    },
+    "papers_scanned_with_panels": 82,
+    "papers_scanned_non_review": 75,
+    "papers_scanned_review_with_figs": 7,
+    "raw_figures_harvested": 582,
+    "panels_extracted_and_cv_screened": 3515,
+    "year_range_pmcid": [2002, 2026]
+  },
+  "note_openalex": "OpenAlex free-tier IP daily budget returned HTTP 429 on R2; full corpus assembled from PubMed + EuropePMC with strict ForeName and affiliation disambiguation.",
+  "geo_breakdown_scanned_82": {
+    "Sweden_China_collab": 56,
+    "Sweden_EU_only": 24,
+    "China_no_Sweden_listed": 1,
+    "other_intl": 1
+  },
+  "role_breakdown_scanned_82": {
+    "middle": 54,
+    "last_or_senior": 26,
+    "first": 2
+  },
+  "cv_screening_metrics": {
+    "cross_paper_candidate_pairs_checked_cos087": 925,
+    "cross_paper_raw_hits": 0,
+    "intra_paper_raw_hits": 379,
+    "intra_paper_clean_hits_post_dedup": 215,
+    "unique_papers_with_clean_intra_alerts": 32,
+    "plates_rendered_and_visually_inspected": 15
+  },
+  "final_adjudication": {
+    "confirmed_L1_image_duplication_or_manipulation": 0,
+    "confirmed_L2_unpatched_image_reuse": 0,
+    "benign_publisher_deposit_artifacts": 1,
+    "clean_papers_pct": 100.0,
+    "summary": "0 confirmed L1/L2 image duplication or fabrication hits across 82 legally accessible PMC OA papers (582 figures, 3,515 sub-panels). Every top CV alert visually inspected via high-resolution read_file resolved as benign (publisher _lrg/duplicate files, PMC deposit figure swap in PMC11982252, single-channel vs merged fluorescence, scRNA-seq t-SNE recoloring, chart/legend templates, or distinct zebrafish embryos)."
+  },
+  "existing_pubmed_errata_not_counted_as_new": [
+    {"pmid": "12730369", "pmcid": "PMC156321", "year": 2003, "geo_bucket": "Sweden_EU_only", "yihai_role": "last_or_senior", "erratum_ref": "Proc Natl Acad Sci U S A. 2007 Feb 13;104(7):2554"},
+    {"pmid": "15192038", "pmcid": "", "year": 2004, "geo_bucket": "Sweden_EU_only", "yihai_role": "last_or_senior", "erratum_ref": "Circ Res. 2004 Nov 12;95(10):e83-4"},
+    {"pmid": "15488757", "pmcid": "", "year": 2004, "geo_bucket": "Sweden_EU_only", "yihai_role": "last_or_senior", "erratum_ref": "Cancer Cell. 2006 Mar;9(3):239"},
+    {"pmid": "24487586", "pmcid": "PMC3934176", "year": 2014, "geo_bucket": "other_intl", "yihai_role": "middle", "erratum_ref": "J Clin Invest. 2025 Dec 1;135(23):e201379"},
+    {"pmid": "27457520", "pmcid": "", "year": 2016, "geo_bucket": "Sweden_EU_only", "yihai_role": "middle", "erratum_ref": "Cancer Res. 2019 Oct 15;79(20):5458"},
+    {"pmid": "28622289", "pmcid": "PMC5520447", "year": 2017, "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "erratum_ref": "Cell Death Differ. 2017 Nov;24(11):1990"},
+    {"pmid": "29305395", "pmcid": "PMC5789413", "year": 2018, "geo_bucket": "Sweden_China_collab", "yihai_role": "last_or_senior", "erratum_ref": "J Exp Med. 2020 Sep 7;217(9):e2017101208112020c"},
+    {"pmid": "35760869", "pmcid": "PMC9236906", "year": 2022, "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "erratum_ref": "Nat Metab. 2022 Oct;4(10):1421"}
+  ],
+  "visually_inspected_plates": [
+    {"plate": "plates/YC-IMG-11_PMC11982252_PMC11982252.jpg", "pmcid": "PMC11982252", "pmid": "40055574", "doi": "10.1038/s44321-025-00210-w", "year": 2025, "journal": "EMBO Molecular Medicine", "geo_bucket": "Sweden_EU_only", "yihai_role": "middle", "verdict": "BENIGN_PUBLISHER_DEPOSIT_ARTIFACT", "reason": "Byte-for-byte identical image files deposited by Springer Nature/PMC (Fig4_HTML.jpg & Fig7_HTML.jpg both 197,762 bytes) under distinct XML captions (Figure EV2 vs Figure 4)."},
+    {"plate": "plates/YC-IMG-13_PMC11982252_PMC11982252.jpg", "pmcid": "PMC11982252", "pmid": "40055574", "doi": "10.1038/s44321-025-00210-w", "year": 2025, "journal": "EMBO Molecular Medicine", "geo_bucket": "Sweden_EU_only", "yihai_role": "middle", "verdict": "BENIGN_PUBLISHER_DEPOSIT_ARTIFACT", "reason": "Byte-for-byte identical image files deposited by Springer Nature/PMC (Fig1_HTML.jpg & Fig2_HTML.jpg both 122,740 bytes) under distinct XML captions (Figure EV1 vs Figure 1)."},
+    {"plate": "plates/YC-IMG-14_PMC9236906_PMC9236906.jpg", "pmcid": "PMC9236906", "pmid": "35760869", "doi": "10.1038/s42255-022-00593-x", "year": 2022, "journal": "Nature Metabolism", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_S3_DUPLICATE", "reason": "Same Extended Data Fig 9 stored twice under publisher & EuropePMC filenames (Fig9_ESM.jpg vs EMS145242-f009.jpg). Paper also has existing 2022 Erratum."},
+    {"plate": "plates/YC-IMG-15_PMC9236906_PMC9236906.jpg", "pmcid": "PMC9236906", "pmid": "35760869", "doi": "10.1038/s42255-022-00593-x", "year": 2022, "journal": "Nature Metabolism", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_S3_DUPLICATE", "reason": "Same Fig 3 stored twice under publisher & EuropePMC filenames (Fig3_HTML.jpg vs EMS145242-f003.jpg). Paper also has existing 2022 Erratum."},
+    {"plate": "plates/YC-IMG-18_PMC13655177_PMC13655177.jpg", "pmcid": "PMC13655177", "pmid": "42860426", "doi": "10.1038/s41392-026-02952-6", "year": 2026, "journal": "Signal Transduction and Targeted Therapy", "geo_bucket": "Sweden_China_collab", "yihai_role": "last_or_senior", "verdict": "BENIGN_CHART_TEMPLATE", "reason": "Distinct bar charts with different y-axis ranges (0-50 vs 0-25) and distinct data points sharing axis labels (NI / SARS-CoV-2)."},
+    {"plate": "plates/YC-IMG-22_PMC7740089_PMC7740089.jpg", "pmcid": "PMC7740089", "pmid": "33344115", "doi": "10.1002/advs.202001191", "year": 2020, "journal": "Advanced Science", "geo_bucket": "Sweden_China_collab", "yihai_role": "last_or_senior", "verdict": "BENIGN_TOC_SCHEMATIC", "reason": "Graphical Abstract / ToC schematic copy of Figure 1 illustration."},
+    {"plate": "plates/YC-CLN-05_PMC8564439.jpg", "pmcid": "PMC8564439", "pmid": "34486239", "doi": "10.1002/advs.202101029", "year": 2021, "journal": "Advanced Science", "geo_bucket": "Sweden_China_collab", "yihai_role": "last_or_senior", "verdict": "BENIGN_DISTINCT_SPECIMENS", "reason": "Different zebrafish embryos (distinct body posture/head angle and fluorescence signal) sharing identical multi-panel layout template."},
+    {"plate": "plates/YC-CLN-06_PMC12964018.jpg", "pmcid": "PMC12964018", "pmid": "41799185", "doi": "10.7150/thno.125269", "year": 2026, "journal": "Theranostics", "geo_bucket": "Sweden_EU_only", "yihai_role": "middle", "verdict": "BENIGN_DISTINCT_SPECIMENS", "reason": "Different zebrafish tail brightfield images with distinct tissue/pigment features and dark negative fluorescence insets."},
+    {"plate": "plates/YC-CLN-08_PMC7926252.jpg", "pmcid": "PMC7926252", "pmid": "33480074", "doi": "10.15252/embr.202051329", "year": 2021, "journal": "EMBO Reports", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_CHART_TEMPLATE", "reason": "Distinct bar charts with different data points and different significance markers (* / ** vs ** / ns)."},
+    {"plate": "plates/YC-CLN-13_PMC8807987.jpg", "pmcid": "PMC8807987", "pmid": "35141048", "doi": "10.1016/j.omtn.2022.01.005", "year": 2022, "journal": "Molecular Therapy. Nucleic Acids", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_SCRNA_EMBEDDING", "reason": "Same scRNA-seq t-SNE coordinates colored by cluster ID (Fig 1) vs expression/condition overlay (Fig 2)."},
+    {"plate": "plates/YC-CLN-14_PMC8807987.jpg", "pmcid": "PMC8807987", "pmid": "35141048", "doi": "10.1016/j.omtn.2022.01.005", "year": 2022, "journal": "Molecular Therapy. Nucleic Acids", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_SCRNA_EMBEDDING", "reason": "Same scRNA-seq t-SNE embedding as YC-CLN-13."},
+    {"plate": "plates/YC-CLN-15_PMC10861878.jpg", "pmcid": "PMC10861878", "pmid": "38289952", "doi": "10.1073/pnas.2305947121", "year": 2024, "journal": "PNAS", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_LEGEND_REPEAT", "reason": "Repeated plot legend (Veh i.o. / MSC-sEVs)."},
+    {"plate": "plates/YC-CLN-16_PMC7161290.jpg", "pmcid": "PMC7161290", "pmid": "32295623", "doi": "10.1186/s13024-020-00372-w", "year": 2020, "journal": "Molecular Neurodegeneration", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_SINGLE_VS_MERGED_CHANNEL", "reason": "Single green fluorescence channel vs green+DAPI merged view of the same FOV in the same supplementary figure."},
+    {"plate": "plates/YC-CLN-17_PMC10861878.jpg", "pmcid": "PMC10861878", "pmid": "38289952", "doi": "10.1073/pnas.2305947121", "year": 2024, "journal": "PNAS", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_AXIS_LABEL", "reason": "Repeated rotated x-axis text label (MoMΦ02)."},
+    {"plate": "plates/YC-CLN-19_PMC12846826.jpg", "pmcid": "PMC12846826", "pmid": "41576098", "doi": "10.1073/pnas.2527247123", "year": 2026, "journal": "PNAS", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_CHART_TEMPLATE", "reason": "Distinct bar charts with different individual data points sharing WT / Mtfr1l-/- axis labels."},
+    {"plate": "plates/YC-CLN-20_PMC13189207.jpg", "pmcid": "PMC13189207", "pmid": "42138517", "doi": "10.1167/iovs.67.5.36", "year": 2026, "journal": "Investigative Ophthalmology & Visual Science", "geo_bucket": "Sweden_China_collab", "yihai_role": "middle", "verdict": "BENIGN_SINGLE_VS_MERGED_CHANNEL", "reason": "Single red fluorescence channel vs red+blue merged view of the same FOV."}
+  ]
+}

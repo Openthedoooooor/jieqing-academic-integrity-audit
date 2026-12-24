@@ -1,0 +1,87 @@
+{
+  "rank": 81,
+  "target_name": "Xiangdong Fu (傅向东)",
+  "target_affiliation": "Institute of Genetics and Developmental Biology, Chinese Academy of Sciences (IGDB, CAS)",
+  "target_orcid": "0000-0001-9285-7543",
+  "target_openalex": "A5069625727",
+  "seed_dois": [
+    "10.1038/s41586-018-0415-5",
+    "10.1038/s41588-025-02376-y"
+  ],
+  "modality": "Modality 1: Career Disambiguation + Official Notices + Legal OA Source Data Excel OOXML Forensics",
+  "homonym_guardrail": {
+    "excluded_homonym": "Xiang-Dong Fu (付向东, UCSD / Westlake University, RNA splicing / PTB / astrocyte-to-neuron reprogramming)",
+    "total_merged_candidates": 404,
+    "purged_homonym_ucsd_westlake": 226,
+    "purged_other_homonym": 17,
+    "purged_igdb_other_xfu_colleagues": 22,
+    "purged_orcid_or_igdb_non_plant_noise": 16,
+    "purged_total": 281
+  },
+  "clean_career": {
+    "total_verified_works": 123,
+    "role_breakdown": {
+      "middle": 66,
+      "first": 6,
+      "last_corresponding": 26,
+      "co_corresponding": 25
+    },
+    "seed_verification": {
+      "10.1038/s41586-018-0415-5": {
+        "status": "KEEP_TARGET",
+        "role": "last_corresponding",
+        "year": "2018",
+        "journal": "Nature",
+        "pmid": "30111841",
+        "pmcid": "PMC6155485"
+      },
+      "10.1038/s41588-025-02376-y": {
+        "status": "KEEP_TARGET",
+        "role": "last_corresponding",
+        "year": "2025",
+        "journal": "Nature genetics",
+        "pmid": "41162789",
+        "pmcid": ""
+      }
+    },
+    "sources_queried": [
+      "ORCID Public API",
+      "EuropePMC REST API",
+      "PubMed E-utilities (esearch + efetch XML)",
+      "Crossref REST API"
+    ],
+    "note_openalex": "OpenAlex API endpoint returned connection reset/unreachable from R2 during this run; career built from ORCID + EuropePMC + PubMed + Crossref."
+  },
+  "official_notices": {
+    "retractions": 0,
+    "expressions_of_concern": 0,
+    "author_corrections_errata": 0,
+    "false_positive_notices_prevented": [
+      "10.1016/j.molp.2023.12.008 (ErratumIn PMID 40318627) — PURGED: authored by Xiaokang Fu, NOT Xiangdong Fu.",
+      "10.1073/pnas.2417526122 (ErratumIn PMID 40279396) — PURGED: authored by Xingxue Fu & Chenjian Fu, NOT Xiangdong Fu."
+    ]
+  },
+  "excel_ooxml_forensics": {
+    "clean_career_total": 123,
+    "nature_pages_checked": 20,
+    "pmc_pages_checked": 50,
+    "pmc_html_anti_bot_challenges_skipped": 42,
+    "unique_papers_with_real_excel": 10,
+    "workbooks_unique_total": 34,
+    "workbooks_xlsx_xlsm": 33,
+    "workbooks_xls_ole2_legacy": 1,
+    "sheets_xlsx_total_scanned": 344,
+    "formula_tags_total": 3252,
+    "comments_total": 0,
+    "formula_error_values_total": 0,
+    "external_links_total": 0,
+    "hidden_sheets_total": 0,
+    "suspicious_formula_adjustments_total": 0,
+    "exact_numeric_vector_duplicates_total": 0,
+    "verified_excel_anomalies": 0,
+    "benign_context_verified": [
+      "10.1038/s41477-026-02384-8 (MOESM9 Fig. 1): TTEST(N6:N37,O6:O592,2,2) verified unequal sample sizes (n=32 vs n=587 non-empty cells)."
+    ]
+  },
+  "final_verdict": "CLEAN — 0 verified official notices, 0 verified OA Source Data Excel OOXML anomalies across 34 real workbooks (3,252 <f> formulas, 344 sheets)."
+}

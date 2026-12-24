@@ -1,0 +1,76 @@
+{
+  "author": "Shuai Chen (陈帅)",
+  "rank": 84,
+  "institution": "Model Animal Research Center, Nanjing University / Nanjing Drum Tower Hospital (earlier University of Dundee)",
+  "orcid": "0000-0002-8511-911X",
+  "openalex_id": "A5100396687",
+  "modality": "Modality 3 — Legal OA Image Forensics (2-Stage CV + Native-DPI S3 + H-Flip + Visual read_file Gate)",
+  "date_utc": "2026-12-24",
+  "homonym_guardrail": {
+    "method": "Strict EuropePMC/PubMed affiliation + domain anchor (MARC / Nanjing Univ / Drum Tower / Dundee + insulin/GLUT4/TBC1D1/TBC1D4/AS160/skeletal muscle/AMPK/mTOR/RalGAP/RalA)",
+    "note": "OpenAlex /works free IP daily budget was exhausted on R2; ORCID profile 0000-0002-8511-911X lists 0 public works. OpenAlex author record A5100396687 confirmed 86 total works (matching EuropePMC strict 85 raw / 80 accepted).",
+    "total_raw_merged": 85,
+    "rejected_homonyms": 5,
+    "accepted_total": 80,
+    "accepted_research_articles": 79,
+    "accepted_with_pmcid": 54,
+    "existing_notices_or_retractions": 1
+  },
+  "denominators": {
+    "pmcid_targets": 54,
+    "papers_with_native_dpi_oa_figures": 45,
+    "coverage_pct": 83.3,
+    "unavailable_pmcids_non_oa_or_no_s3_img": 9,
+    "figures_scanned": 310,
+    "panels_extracted": 1193,
+    "intra_paper_pairs_checked": 26621,
+    "intra_paper_hflip_pairs_checked": 26469,
+    "cross_paper_flann_pairs_ransac_checked": 280,
+    "raw_candidates_before_ncc": 1026,
+    "candidates_after_ncc": 434,
+    "hflip_hits_ncc_ge_0_72": 12,
+    "plates_rendered_and_visually_checked": 26
+  },
+  "findings": {
+    "l1_confirmed_image_fabrication_or_duplication": 0,
+    "l2_publisher_pmc_packaging_overwrite": 1,
+    "benign_false_positives_cleared_by_visual_gate": [
+      "Cross-paper black-background 2x4 IF layout template matches between companion Nat Commun 2025 papers PMC12528421 (AS160-imKO) and PMC12627490 (TBC1D1-imKO) — all myofibers and cell signals visually distinct",
+      "Cross-paper Golgi schematic icon reuse (PMC13671750 vs PMC13748538)",
+      "Single-channel vs Merge panel self-matches (PMC9270398 Fig7 Ppary mRNA vs Merge)",
+      "Bar chart axis/template and confusion-matrix layout matches (PMC4705965, PMC4958281, PMC12592035, PMC13277220)",
+      "Experimental condition table header matches (PMC13748538 Fig6, PMC8809606 s004/s005)",
+      "Companion IF grid template matches within PMC9256590 Fig5, PMC9270398 Fig4, PMC5320548 Fig7, PMC12528421 Fig2/3/6/7"
+    ],
+    "l2_details": [
+      {
+        "tier": "L2",
+        "category": "pmc_xml_figure_asset_overwrite_not_fabrication",
+        "pmcid": "PMC11649929",
+        "doi": "10.1038/s44318-024-00288-x",
+        "journal": "The EMBO Journal",
+        "year": 2024,
+        "summary": "In the NCBI PMC OA S3 XML package (PMC11649929.1.xml), three Extended View figure assets map to pixel-identical copies (NCC=1.000, MAE=0.0) of Main Figure images: Figure EV1 (Fig3) == Figure 3 (Fig4), Figure EV2 (Fig5) == Figure 5 (Fig10, 7-row Western blot stack), and Figure EV5 (Fig6) == Figure 6 (Fig11, schematic working model; also matches Figa synopsis image at NCC=0.990). Consistent with a publisher/PMC S3 packaging overwrite rather than scientific duplication.",
+        "evidence_plates": [
+          "plates/plate_01_intra_paper_PMC11649929_PMC11649929.jpg",
+          "plates/plate_04_intra_paper_PMC11649929_PMC11649929.jpg",
+          "plates/plate_05_intra_paper_PMC11649929_PMC11649929.jpg",
+          "plates/plate_08_intra_paper_PMC11649929_PMC11649929.jpg"
+        ]
+      }
+    ],
+    "existing_notices": [
+      {
+        "pmid": "36216830",
+        "pmcid": "PMC9550809",
+        "doi": "10.1038/s41467-022-33574-5",
+        "journal": "Nature Communications",
+        "year": 2022,
+        "type": "Author Correction",
+        "title": "Author Correction: The RalGAPα1-RalA signal module protects cardiac function through regulating calcium homeostasis.",
+        "note": "Segregated as an existing published notice (not a new unretracted finding). Parent article PMC7198626 (10.1038/s41467-020-16116-9) was screened in full and showed 0 unretracted image duplication hits."
+      }
+    ]
+  },
+  "clean_rate": "45/45 = 100.0% CLEAN for L1 image fabrication/duplication (44/45 = 97.8% excluding 1 L2 PMC XML packaging overwrite defect)"
+}

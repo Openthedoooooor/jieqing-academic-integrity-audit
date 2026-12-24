@@ -1,0 +1,82 @@
+{
+  "rank": 89,
+  "target_pi": "Bin Li (Orthopedic Institute, Medical College, Soochow University, Suzhou, China)",
+  "orcid": "0000-0001-8516-9953",
+  "openalex_id": "A5100365127",
+  "homonym_guardrail": {
+    "excluded_orcid": "0000-0002-7640-8884",
+    "excluded_affiliations": "SJTU / Tongji / Shanghai Institute of Immunology / Foxp3-Treg immunology homonyms",
+    "xml_verified_soochow": 89,
+    "xml_verified_good_orcid": 17,
+    "xml_verified_prior_institution_via_orcid": 2,
+    "xml_purged_homonyms": 0
+  },
+  "modality": "Modality 3 — Legal OA Image Forensics (2-Stage CV + XML Caption Gate + High-Res Visual read_file Inspection)",
+  "source": "NCBI PMC OA S3 bucket (pmc-oa-opendata.s3.amazonaws.com) + ORCID + EuropePMC + PubMed + Crossref live API",
+  "denominators": {
+    "merged_unique_works": 225,
+    "pmc_oa_attempted": 110,
+    "papers_with_native_oa_figures_screened": 94,
+    "papers_in_s3_without_images": 14,
+    "papers_not_in_s3": 2,
+    "total_native_oa_figures_downloaded": 789,
+    "total_subpanels_indexed": 5055,
+    "non_chart_sift_ready_subpanels": 4728,
+    "raw_cv_intra_candidates": 2601,
+    "raw_cv_cross_candidates": 3,
+    "raw_cv_copymove_candidates": 170,
+    "evidence_plates_rendered_and_inspected": 31,
+    "deep_filtered_intra_plates": 11,
+    "retracted_records_live_check": 0,
+    "erratum_records_live_check": 0
+  },
+  "verdict_counts": {
+    "L1_hard_fabrication_papers": 0,
+    "L2_minor_protocol_figure_reuse_pairs": 1,
+    "clean_papers_no_L1": 94,
+    "clean_rate_no_L1": "94/94 (100.0%)"
+  },
+  "findings": [
+    {
+      "id": "BL-IMG-L2-001",
+      "tier": "L2",
+      "category": "undisclosed_cross_paper_protocol_figure_reuse",
+      "status": "unretracted_no_erratum",
+      "paper_a": {
+        "pmcid": "PMC3951500",
+        "pmid": "24622282",
+        "doi": "10.1371/journal.pone.0091799",
+        "year": 2014,
+        "month": 3,
+        "journal": "PLOS ONE",
+        "title": "Regional Variations in the Cellular, Biochemical, and Biomechanical Characteristics of Rabbit Annulus Fibrosus",
+        "bin_li_role": "last_author (5/5)",
+        "figure": "Supporting Information Figure S1 (pone.0091799.s001)"
+      },
+      "paper_b": {
+        "pmcid": "PMC4178129",
+        "pmid": "25259600",
+        "doi": "10.1371/journal.pone.0108239",
+        "year": 2014,
+        "month": 9,
+        "journal": "PLOS ONE",
+        "title": "Identification of Rabbit Annulus Fibrosus-Derived Stem Cells",
+        "bin_li_role": "co_senior_author (6/7, last=Huilin Yang)",
+        "figure": "Supporting Information Figure S1 (pone.0108239.s001)"
+      },
+      "metrics": {
+        "panel_C": { "hp_ncc": 0.9874, "raw_ncc": 0.9985, "inliers": 292, "angle_deg": 0.0, "flipped": false, "plate": "plates/CROSS_01_PMC4178129_vs_PMC3951500.jpg" },
+        "panel_A": { "hp_ncc": 0.9871, "raw_ncc": 0.9968, "inliers": 228, "angle_deg": 0.0, "flipped": false, "plate": "plates/CROSS_02_PMC4178129_vs_PMC3951500.jpg" },
+        "panel_B": { "hp_ncc": 0.9842, "raw_ncc": 0.9999, "inliers": 94, "angle_deg": 0.0, "flipped": false, "plate": "plates/CROSS_03_PMC4178129_vs_PMC3951500.jpg" }
+      },
+      "context_and_calibration": "Both CC-BY PLOS ONE 2014 papers from the same Soochow group (shared authors: Jun Li, Chen Liu, Qianping Guo, Huilin Yang, Bin Li) show the identical 3-panel rabbit spine/IVD dissection-protocol photograph as Supporting Information Figure S1. PMC4178129 cites PMC3951500 (10.1371/journal.pone.0091799) in its reference list, and neither caption misrepresents quantitative data or experimental treatment groups. Strictly classified as L2 (minor undisclosed reuse of a non-quantitative protocol illustration without explicit caption attribution), NOT L1 fabrication.",
+      "crossref_live_update_status": "none (zero update-to / updated-by notices)"
+    }
+  ],
+  "benign_rejected_categories": [
+    "Graphical Abstract vs Figure 1 / Scheme duplicates within the same paper (e.g., PMC13196466 ga1 vs gr1, PMC9108517 ga1 vs sc1, PMC12757467 ga1 vs sc1, PMC13311797 ga1 vs sc1, PMC12219003 ga1 vs gr1, PMC5935790 fx1 vs gr4, PMC9063423 f9 vs ga)",
+    "Single-channel fluorescence vs Merge panels from the same microscopy field (e.g., PMC13677967 gr9, PMC5712306 Image_6, PMC12757467 gr8, PMC10225820 gr3, PMC11325007 gr3)",
+    "Shared x-axis text/bar-chart label templates (e.g., PMC13741620 Fig4, PMC11904992 g002)",
+    "Duplicate publisher asset packaging in PMC OA S3 (e.g., Frontiers PMC5712306 Image_2..Image_9 duplicating fnmol-10-00391-g001..g008; Springer PMC13741620 Fig1_HTML vs Figa_HTML)"
+  ]
+}

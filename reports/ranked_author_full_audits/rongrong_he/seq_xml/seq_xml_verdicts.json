@@ -1,0 +1,321 @@
+{
+  "rank": 83,
+  "author": "Rong-Rong He",
+  "orcid": "0000-0001-5505-5672",
+  "summary_counts": {
+    "L2_confirmed": 1,
+    "L1_confirmed": 2,
+    "L0_review": 1,
+    "total_verified_items": 4,
+    "core_corresponding_L2_L1": 1,
+    "middle_author_L2_L1": 2
+  },
+  "verified_findings": [
+    {
+      "id": "RRH-M2-01",
+      "category": "iclac_v14_table1_misidentified_cell_line",
+      "level": "L2",
+      "paper": {
+        "pmcid": "PMC11544174",
+        "pmid": "39525571",
+        "doi": "10.1016/j.apsb.2024.04.031",
+        "year": 2024,
+        "journal": "Acta pharmaceutica Sinica. B",
+        "title": "Targeted isolation of antiviral cinnamoylphloroglucinol-terpene adducts from Cleistocalyx operculatus by building blocks-based molecular networking approach",
+        "rongrong_he_role": "middle",
+        "author_position": 8,
+        "n_authors": 11,
+        "is_corresponding": false
+      },
+      "finding": "Uses ICLAC v14 Table 1 misidentified cell line HEp-2 (ICLAC-00007, CVCL_1906; no authentic stock, contaminated by HeLa) in RSV antiviral phosphorylation experiments.",
+      "evidence": "In HEp-2 cells treated with 10 umol/L of compound 1, p-mTOR-mediated phosphorylation of 4E-BP1 was reported as down-regulated.",
+      "attribution_note": "Rong-Rong He is a middle author on this natural-products isolation paper."
+    },
+    {
+      "id": "RRH-M2-02",
+      "category": "wrong_target_primer_sequence",
+      "level": "L1",
+      "paper": {
+        "pmcid": "PMC12248380",
+        "pmid": "40644555",
+        "doi": "10.1126/sciadv.adt8800",
+        "year": 2025,
+        "journal": "Science advances",
+        "title": "UFMylation maintains tumor suppressor pVHL stability by activating the deubiquitinase BAP1",
+        "rongrong_he_role": "middle",
+        "author_position": 11,
+        "n_authors": 17,
+        "is_corresponding": false
+      },
+      "finding": "Two wrong-target qPCR primer pairs in the same middle-author paper: (a) published GAPDH reverse primer (GCAGCAGAACTTCCACTCGGT) matches human FOXC1 and mouse Foxc1 at 21/21 (0 mm) while forward primer (GATCGAATTAAACCTTATCGTCGT) has 0 hits in human/mouse RefSeq transcripts; (b) published MMP2 forward (TGACTTTCTTGGATCGGGTCG) and reverse (AAGCACCACATCAGATGACTG) primers BOTH match IMMP2L at 21/21 (0 mm) rather than MMP2 (classic MMP2 vs IMMP2L wrong-gene primer lookup).",
+      "evidence": "XML methods text lists MMP2: (forward) TGACTTTCTTGGATCGGGTCG, (reverse) AAGCACCACATCAGATGACTG [both 0 mm IMMP2L]; GAPDH: (forward) GATCGAATTAAACCTTATCGTCGT [0 hits], (reverse) GCAGCAGAACTTCCACTCGGT [0 mm FOXC1/Foxc1]. By contrast, BAP1/UFL1/VHL shRNAs and VHL primers match their stated targets at 0 mm.",
+      "attribution_note": "Rong-Rong He is a middle author on this paper; primary experimental responsibility rests with the corresponding/first authors."
+    },
+    {
+      "id": "RRH-M2-03",
+      "category": "u6_sequencing_primer_reported_as_shrna_target",
+      "level": "L1",
+      "paper": {
+        "pmcid": "PMC11873647",
+        "pmid": "40041885",
+        "doi": "10.1016/j.apsb.2024.11.015",
+        "year": 2025,
+        "journal": "Acta pharmaceutica Sinica. B",
+        "title": "Cerebral endothelial 3-mercaptopyruvate sulfurtransferase improves ischemia-induced cognitive impairment via interacting with protein phosphatase 2A",
+        "rongrong_he_role": "co_corresponding",
+        "author_position": 13,
+        "n_authors": 14,
+        "is_corresponding": true
+      },
+      "finding": "Standard human U6 promoter forward sequencing primer (GACTATCATATGCTTACCGT) is reported as the mouse Ppp2ca shRNA target sequence; 0 hits in human or mouse RefSeq transcripts.",
+      "evidence": "XML methods text states: \"lentivirus transduction of shRNA targeting the Ppp2ca sequence (5'-GACTATCATATGCTTACCGT-3') was performed.\" This 20-nt sequence is the canonical U6-F sequencing primer, not a Ppp2ca mRNA target.",
+      "attribution_note": "Rong-Rong He is a co-corresponding author on this paper."
+    },
+    {
+      "id": "RRH-M2-04",
+      "category": "unmatched_primer_possible_typo_or_variant",
+      "level": "L0_review",
+      "paper": {
+        "pmcid": "PMC7415815",
+        "pmid": "32802177",
+        "doi": "10.7150/thno.46921",
+        "year": 2020,
+        "journal": "Theranostics",
+        "title": "Autophagic degradation of PML promotes susceptibility to HSV-1 by stress-induced corticosterone",
+        "rongrong_he_role": "corresponding_last",
+        "author_position": 17,
+        "n_authors": 17,
+        "is_corresponding": true
+      },
+      "finding": "h-RNATES (typo for h-RANTES / CCL5) forward primer (GGCACGCCTCGCTGTCATCCTCA) has 0 hits (<=4 mm) in human/mouse RefSeq transcripts, while its paired reverse primer (CTTGATGTGGGCACGGGGCAGTG) matches human CCL5 at 23/23 (0 mm).",
+      "evidence": "XML Table 1 row: h-RNATES | GGCACGCCTCGCTGTCATCCTCA | CTTGATGTGGGCACGGGGCAGTG. Likely a 5'-UTR/typo or non-RefSeq-transcript reporting slip on the forward primer.",
+      "attribution_note": "Rong-Rong He is corresponding last author on this paper."
+    }
+  ],
+  "ruled_out_summary": {
+    "pmc7695705_rice_phasiRNA_xlsx": {
+      "n_no_hit_oligos": 7624,
+      "n_total_oligos": 9876,
+      "verdict": "SAFE_PLANT_NON_MAMMALIAN",
+      "reason": "Paper is \"Reproductive phasiRNAs regulate reprogramming of gene expression and meiotic progression in rice\" (Oryza sativa, author role=unknown). Rice phasiRNA/target tables in MOESM5/6/7/9 ESM .xlsx are non-mammalian."
+    },
+    "non_mammalian_or_viral_or_genomic_no_hit_oligos": [
+      {
+        "pmcid": "PMC10000874",
+        "count": 4,
+        "verdict": "SAFE_NON_MAMMALIAN",
+        "reason": "Chicken (Gallus gallus) Cyp3a7, Cyp2d6, Cyp2c45, Ho-1 primers."
+      },
+      {
+        "pmcid": "PMC9444464",
+        "count": 4,
+        "verdict": "SAFE_NON_MAMMALIAN",
+        "reason": "Chicken embryo (Gallus gallus) Pax3, Ncam1, Met, beta-Actin primers."
+      },
+      {
+        "pmcid": "PMC4555138",
+        "count": 1,
+        "verdict": "SAFE_NON_MAMMALIAN",
+        "reason": "Chick embryo (Gallus gallus) Glut1 primer."
+      },
+      {
+        "pmcid": "PMC7081346",
+        "count": 2,
+        "verdict": "SAFE_PLANT_HERBAL",
+        "reason": "Tea plant (Camellia sinensis) N9-methyltransferase primers."
+      },
+      {
+        "pmcid": "PMC3511833",
+        "count": 2,
+        "verdict": "SAFE_VIRAL",
+        "reason": "Influenza A virus NP gene primers."
+      },
+      {
+        "pmcid": "PMC10186316",
+        "count": 1,
+        "verdict": "SAFE_VIRAL",
+        "reason": "HSV-1 viral gene UL54 (ICP27) forward primer from MOESM5_ESM.docx."
+      },
+      {
+        "pmcid": "PMC11742680",
+        "count": 2,
+        "verdict": "SAFE_CHIP_GENOMIC",
+        "reason": "ESR2 ChIP-qPCR genomic promoter DNA primers (not spliced mRNA)."
+      }
+    ],
+    "orientation_reversed_dsirna_safe": {
+      "pmcid": "PMC8152680",
+      "count": 3,
+      "verdict": "SAFE_3PRIME_TO_5PRIME_ORIENTATION",
+      "reason": "DsiRNA antisense strands were printed in 3'->5' orientation. Reversed to 5'->3', hs.Ri.LPCAT3.13.1 and .13.2 match human LPCAT3 at 27/27 (0 mm, minus strand) and mm.Ri.LPCAT3.13.1 matches mouse Lpcat3 at 27/27 (0 mm, minus strand)."
+    },
+    "iclac_false_positives_ruled_out": [
+      {
+        "count": 2,
+        "term": "HEK",
+        "pmcids": [
+          "PMC12119132",
+          "PMC12248380"
+        ],
+        "reason": "Substring match of HEK 293T."
+      },
+      {
+        "count": 4,
+        "term": "McCoy",
+        "pmcids": [
+          "PMC12248380",
+          "PMC12254817",
+          "PMC13418051",
+          "PMC6604176"
+        ],
+        "reason": "Matched McCoy's 5A culture medium, not the McCoy cell line."
+      },
+      {
+        "count": 1,
+        "term": "AKI",
+        "pmcids": [
+          "PMC7596334"
+        ],
+        "reason": "Disease acronym \"Acute kidney injury (AKI)\", not the AKI cell line."
+      }
+    ]
+  },
+  "iclac_t1_raw_hits_all": [
+    {
+      "pmcid": "PMC11544174",
+      "doi": "10.1016/j.apsb.2024.04.031",
+      "pmid": "39525571",
+      "year": 2024,
+      "journal": "Acta pharmaceutica Sinica. B",
+      "title": "Targeted isolation of antiviral cinnamoylphloroglucinol-terpene adducts from Cleistocalyx operculatus by building blocks-based molecular networking approach",
+      "matched_name": "HEp-2",
+      "canonical_name": "HEp-2",
+      "reg_id": "ICLAC-00007",
+      "cvcl": "CVCL_1906",
+      "contaminating_cell_line": "HeLa",
+      "claimed_cell_type": "Laryngeal carcinoma",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "level": "L2",
+      "context": " p70S6K in uninfected cells was comparable to that of RSV-infected cells either treated with or without 1. In HEp-2 cells treated with 10 μmol/L of 1, the p-mTOR-mediated phosphorylation of 4E-PB1 was down-regulated, however,"
+    },
+    {
+      "pmcid": "PMC12119132",
+      "doi": "10.1093/rb/rbaf027",
+      "pmid": "40438201",
+      "year": 2025,
+      "journal": "Regenerative biomaterials",
+      "title": "Recombinant human fibronectin segment (rhFN1024) hydrogel carried hPDLSCs to repair diabetic trauma by activated NF-κB signaling pathway",
+      "matched_name": "HEK",
+      "canonical_name": "HEK",
+      "reg_id": "ICLAC-00063",
+      "cvcl": "CVCL_M624",
+      "contaminating_cell_line": "HeLa",
+      "claimed_cell_type": "Kidney, embryonic renal cells",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "level": "L2",
+      "context": "erum (FBS). Both cell lines were incubated at 37°C with 5% CO2 and 95% humidity.Transfecting plasmid DNA into HEK 293T and hPDLSCsHEK 293T cells were transfected with plasmids encoding pCMV-n-Flag-EGFP-rhFN1024 using Lipofe"
+    },
+    {
+      "pmcid": "PMC12248380",
+      "doi": "10.1126/sciadv.adt8800",
+      "pmid": "40644555",
+      "year": 2025,
+      "journal": "Science advances",
+      "title": "UFMylation maintains tumor suppressor pVHL stability by activating the deubiquitinase BAP1",
+      "matched_name": "HEK",
+      "canonical_name": "HEK",
+      "reg_id": "ICLAC-00063",
+      "cvcl": "CVCL_M624",
+      "contaminating_cell_line": "HeLa",
+      "claimed_cell_type": "Kidney, embryonic renal cells",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "level": "L2",
+      "context": ", and antibodiesCell lines HCT116, LoVo, SW620, AsPC-1, MIA PaCa-2, A2780, SKOV3, and human embryonic kidney (HEK) 293T were purchased from American Type Culture Collection. HCT116 p53 WT and p53 KO cells were provided by J"
+    },
+    {
+      "pmcid": "PMC12248380",
+      "doi": "10.1126/sciadv.adt8800",
+      "pmid": "40644555",
+      "year": 2025,
+      "journal": "Science advances",
+      "title": "UFMylation maintains tumor suppressor pVHL stability by activating the deubiquitinase BAP1",
+      "matched_name": "McCoy",
+      "canonical_name": "McCoy",
+      "reg_id": "ICLAC-00079",
+      "cvcl": "CVCL_3742",
+      "contaminating_cell_line": "Strain L",
+      "claimed_cell_type": "Not specified",
+      "actual_cell_type": "Connective tissue",
+      "level": "L2",
+      "context": "ycoplasma free and authenticated by short tandem repeat DNA profiling analysis. HCT116 cells were cultured in McCoy’s 5A medium. AsPC-1 cells were cultured in RPMI 1640 medium with 10% fetal bovine serum (FBS). LoVo cells wer"
+    },
+    {
+      "pmcid": "PMC12254817",
+      "doi": "10.1016/j.apsb.2025.04.001",
+      "pmid": "40654365",
+      "year": 2025,
+      "journal": "Acta pharmaceutica Sinica. B",
+      "title": "Psychological stress-activated NR3C1/NUPR1 axis promotes ovarian tumor metastasis",
+      "matched_name": "McCoy",
+      "canonical_name": "McCoy",
+      "reg_id": "ICLAC-00079",
+      "cvcl": "CVCL_3742",
+      "contaminating_cell_line": "Strain L",
+      "claimed_cell_type": "Not specified",
+      "actual_cell_type": "Connective tissue",
+      "level": "L2",
+      "context": "g. A2780 cells and ID8-Luc cells were cultured in DMEM, whereas SKOV3 cells and HO8910 cells were cultured in McCoy's 5A. All media were supplemented with 10% Fetal Bovine Serum (Gibco, Grand Island, NY, USA), 50 units/mL pen"
+    },
+    {
+      "pmcid": "PMC13418051",
+      "doi": "10.1002/advs.76875",
+      "pmid": "42523085",
+      "year": 2026,
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "title": "UFL1‐Mediated UFMylation of ENO1 Restrains Aerobic Glycolysis and Colorectal Cancer Progression",
+      "matched_name": "McCoy",
+      "canonical_name": "McCoy",
+      "reg_id": "ICLAC-00079",
+      "cvcl": "CVCL_3742",
+      "contaminating_cell_line": "Strain L",
+      "claimed_cell_type": "Not specified",
+      "actual_cell_type": "Connective tissue",
+      "level": "L2",
+      "context": "y Dr. Jihong Zhang from Kunming University of Science and Technology. HCT116 and HT‐29 cells were cultured in McCoy's 5A medium (Thermo Fisher Scientific, MA, USA) with 10% fetal bovine serum (FBS, Bidepharm, Shanghai, China)"
+    },
+    {
+      "pmcid": "PMC6604176",
+      "doi": "10.1186/s12885-019-5619-z",
+      "pmid": "31262254",
+      "year": 2019,
+      "journal": "BMC cancer",
+      "title": "JS-K, a nitric oxide donor, induces autophagy as a complementary mechanism inhibiting ovarian cancer",
+      "matched_name": "McCoy",
+      "canonical_name": "McCoy",
+      "reg_id": "ICLAC-00079",
+      "cvcl": "CVCL_3742",
+      "contaminating_cell_line": "Strain L",
+      "claimed_cell_type": "Not specified",
+      "actual_cell_type": "Connective tissue",
+      "level": "L2",
+      "context": " USA; 100 units/mL penicillin and 100 μg/mL treptomycin). HO8910, HO8910-PM, and SKOV3 cells were cultured in McCoy’s 5A medium (Boster Biological Technology Co., Wuhan, China) supplemented with 10% FBS, 100 units/mL of penic"
+    },
+    {
+      "pmcid": "PMC7596334",
+      "doi": "10.1016/j.redox.2020.101744",
+      "pmid": "33126055",
+      "year": 2021,
+      "journal": "Redox biology",
+      "title": "Resolving the paradox of ferroptotic cell death: Ferrostatin-1 binds to 15LOX/PEBP1 complex, suppresses generation of peroxidized ETE-PE, and protects against f",
+      "matched_name": "AKI",
+      "canonical_name": "AKI",
+      "reg_id": "ICLAC-00172",
+      "cvcl": "CVCL_8170",
+      "contaminating_cell_line": "HeLa",
+      "claimed_cell_type": "Melanoma",
+      "actual_cell_type": "Cervical adenocarcinoma",
+      "level": "L2",
+      "context": " the manufacturer's instructions (Promega Corporation, Madison, WI).Acute kidney injury model of ferroptosis (AKI). AKI data were obtained from the previously published study [14]. All experiments were approved by the Insti"
+    }
+  ]
+}

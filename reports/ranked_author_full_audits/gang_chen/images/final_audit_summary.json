@@ -1,0 +1,133 @@
+{
+  "rank": 90,
+  "author": "Gang Chen (陈刚)",
+  "institution": "School & Hospital of Stomatology, Wuhan University",
+  "orcid": "0000-0003-3332-3511",
+  "openalex_id": "A5100389324",
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage CV + Visual read_file Gate)",
+  "homonym_firewall": {
+    "merged_candidates": 209,
+    "accepted_whu_stomat_total": 106,
+    "rejected_homonyms_or_unverified": 103,
+    "reject_reasons": {
+      "homonym_affiliation_non_whu_stomat": 16,
+      "insufficient_whu_stomat_anchor": 87
+    },
+    "accept_basis": {
+      "pubmed_exact_gang_chen_whu_stomat": 67,
+      "orcid_plus_whu_stomat": 37,
+      "orcid_anchored": 2
+    },
+    "note": "OpenAlex A5100389324 returned HTTP 429 shared-IP daily budget limit; corpus anchored strictly on ORCID (0000-0003-3332-3511), EuropePMC, and PubMed EFetch XML exact ForeName='Gang' + WHU Stomatology affiliation. Purged MIT, Guangxi Medical Univ, Sun Yat-sen Univ, HUST/Tongji, Tianjin Medical Univ, and all other non-WHU-Stomatology homonyms."
+  },
+  "denominators": {
+    "accepted_corpus_total": 106,
+    "accepted_notice_docs": 2,
+    "research_papers_with_pmcid": 44,
+    "oa_harvested_and_scanned_ok": 38,
+    "unavailable_not_in_pmc_s3": 6,
+    "total_panels_extracted": 1543,
+    "bio_flow_panels_screened": 1483,
+    "scanned_author_roles": {
+      "corresponding_or_last": 19,
+      "first": 3,
+      "middle": 16
+    },
+    "scanned_clean_papers": 38,
+    "verified_L1_hits": 0,
+    "verified_L2_hits": 0,
+    "clean_rate_pct": 100.0
+  },
+  "shared_with_jinfang_zhang": {
+    "total_in_accepted_corpus": 3,
+    "papers": [
+      {
+        "year": 2025,
+        "pmid": "40379682",
+        "pmcid": "PMC12084640",
+        "journal": "Nature communications",
+        "author_role": "middle",
+        "in_image_scan": true,
+        "image_verdict": "CLEAN (CAND_037 visually verified as distinct Western blots sharing rotated lane/kDa text labels)"
+      },
+      {
+        "year": 2025,
+        "pmid": "39762445",
+        "pmcid": "",
+        "journal": "Nature immunology",
+        "author_role": "middle",
+        "in_image_scan": false,
+        "image_verdict": "NOT_SCANNED_NO_PMCID"
+      },
+      {
+        "year": 2022,
+        "pmid": "35361799",
+        "pmcid": "PMC8971425",
+        "journal": "Nature communications",
+        "author_role": "middle",
+        "in_image_scan": true,
+        "image_verdict": "CLEAN (0 CV candidates)"
+      }
+    ]
+  },
+  "cv_screening": {
+    "source": "NCBI PMC OA S3 bucket (pmc-oa-opendata.s3.amazonaws.com)",
+    "intra_paper_pairs_checked": 15597,
+    "intra_paper_raw_candidates": 66,
+    "cross_paper_dhash_shortlist": 391,
+    "cross_paper_verified_candidates": 0,
+    "intra_figure_copymove_raw_candidates": 42,
+    "intra_figure_copymove_non_white_bg": 23,
+    "intra_figure_copymove_nonzero_shift_inspected": 2,
+    "total_plates_generated_main": 45,
+    "plates_visually_inspected_read_file": 24,
+    "verified_true_duplications": 0,
+    "fp_categories_observed": [
+      "nested_subpanel_crops_of_same_composite_figure",
+      "single_channel_vs_merged_immunofluorescence",
+      "schematic_diagrams_and_paired_review_figures",
+      "bar_charts_and_line_graphs_sharing_axes_or_labels",
+      "flow_cytometry_zoom_insets",
+      "scRNAseq_UMAP_same_embedding_different_covariate",
+      "western_blot_distinct_bands_matching_vertical_text_labels",
+      "spatial_transcriptomics_visium_grid_and_heatmap_row_labels",
+      "tem_nta_axis_match_with_distinct_vesicles"
+    ]
+  },
+  "live_pubmed_notices": {
+    "retracted_publications": 0,
+    "existing_published_errata_in_corpus": [
+      {
+        "target_pmid": "39571703",
+        "year": 2025,
+        "journal": "Cellular signalling",
+        "notice_type": "ErratumIn",
+        "notice_pmid": "43180349",
+        "notice_ref": "Cell Signal. 2026 Dec 12:113069. doi: 10.1016/j.cellsig.2026.113069.",
+        "in_pmc_s3_image_scan": false
+      },
+      {
+        "target_pmid": "28005331",
+        "year": 2017,
+        "journal": "ACS nano",
+        "notice_type": "ErratumIn",
+        "notice_pmid": "38900959",
+        "notice_ref": "ACS Nano. 2024 Jul 2;18(26):17359-17360. doi: 10.1021/acsnano.4c04114.",
+        "in_pmc_s3_image_scan": false
+      }
+    ]
+  },
+  "unavailable_pmcid_papers": [
+    {"pmcid": "PMC11489553", "year": 2024, "journal": "Molecular therapy"},
+    {"pmcid": "PMC10491791", "year": 2023, "journal": "British journal of cancer"},
+    {"pmcid": "PMC8907885", "year": 2022, "journal": "Frontiers in chemistry"},
+    {"pmcid": "PMC5407535", "year": 2017, "journal": "J Histochem Cytochem"},
+    {"pmcid": "PMC4612819", "year": 2015, "journal": "Int J Clin Exp Med"},
+    {"pmcid": "PMC4244301", "year": 2014, "journal": "J Histochem Cytochem"}
+  ],
+  "hygiene_checks": {
+    "zero_home_paths": true,
+    "zero_raw_emails": true,
+    "r2_temp_cleaned": true
+  }
+}

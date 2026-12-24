@@ -1,0 +1,169 @@
+{
+  "author_rank": "Rank 84",
+  "canonical_name": "Shuai Chen (陈帅, Model Animal Research Center / Medical School, Nanjing University / Nanjing Drum Tower Hospital)",
+  "orcid": "0000-0002-8511-911X",
+  "total_dois_with_source_data": 11,
+  "total_spreadsheets_audited": 46,
+  "confirmed_l1": 0,
+  "qualified_l2": 1,
+  "audited_clean": 10,
+  "verdicts": [
+    {
+      "doi": "10.1007/s00335-021-09940-x",
+      "year": "2022",
+      "journal": "Mamm Genome",
+      "role": "middle",
+      "author_pos": "6/8",
+      "is_seed": false,
+      "files_audited": 1,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-020-16116-9",
+      "year": "2020",
+      "journal": "Nat Commun",
+      "role": "corresponding_last",
+      "author_pos": "17/17",
+      "is_seed": false,
+      "files_audited": 4,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-020-18565-8",
+      "year": "2020",
+      "journal": "Nat Commun",
+      "role": "co_corresponding",
+      "author_pos": "16/17",
+      "is_seed": false,
+      "files_audited": 15,
+      "total_formulas": 638,
+      "verdict": "QUALIFIED_L2",
+      "reason": "MOESM9_ESM.zip::Figure 7.xlsx, sheet 'Fig. 7a': WT treated with DMSO group contains exactly n=12 data rows (Rows 5-16, Cells 1-12; Mean uses =AVERAGEA(C5:C16)..G5:G16 and TTEST compares D5:D16 vs L5:L13), but all 5 SEM formulas (C18:G18) hardcode /SQRT(13) instead of /SQRT(12), underestimating SEM by ~3.92% (e.g. D18 cached 0.06915 vs true 0.07197; E18 0.13879 vs 0.14446; F18 0.16253 vs 0.16916; G18 0.16836 vs 0.17523). All other groups in Fig. 7a and all 14 other Figure workbooks in MOESM9_ESM.zip have 0 STDEV/SQRT mismatches. Classified as QUALIFIED_L2 (reproducible unintentional formula denominator error; zero indication of fabrication).",
+      "key_evidence": [
+        "Fig. 7a!C18: =STDEV(C5:C16)/SQRT(13) [n=12, cached=0, true=0]",
+        "Fig. 7a!D18: =STDEV(D5:D16)/SQRT(13) [n=12, cached=0.06915, true=0.07197]",
+        "Fig. 7a!E18: =STDEV(E5:E16)/SQRT(13) [n=12, cached=0.13879, true=0.14446]",
+        "Fig. 7a!F18: =STDEV(F5:F16)/SQRT(13) [n=12, cached=0.16253, true=0.16916]",
+        "Fig. 7a!G18: =STDEV(G5:G16)/SQRT(13) [n=12, cached=0.16836, true=0.17523]"
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-021-27279-4",
+      "year": "2021",
+      "journal": "Nat Commun",
+      "role": "middle",
+      "author_pos": "17/18",
+      "is_seed": false,
+      "files_audited": 1,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-022-31735-0",
+      "year": "2022",
+      "journal": "Nat Commun",
+      "role": "corresponding_last",
+      "author_pos": "14/14",
+      "is_seed": true,
+      "files_audited": 4,
+      "total_formulas": 423,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "Seed paper #1. MOESM3_ESM.xlsx (Supplementary Data 1, proteinGroups.txt) has 133 #DIV/0! cells from =G{r}/F{r} where basal intensity F=0 (benign proteomics fold-change ratio). MOESM5_ESM.xlsx (Supplementary Data 3, RNA-seq) has 5 #NAME? cells (F5:F9) from raw log2(Trim24_KI/WT) = -inf where Trim24_KI_FPKM=0, parsed by Excel as =-inf. Benign bioinformatics export artifacts; 0 integrity issues.",
+      "key_evidence": [
+        "133 benign #DIV/0! in proteinGroups.txt",
+        "5 benign =-inf (#NAME?) in RNA-seq F5:F9"
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-022-31992-z",
+      "year": "2022",
+      "journal": "Nat Commun",
+      "role": "corresponding_last",
+      "author_pos": "15/15",
+      "is_seed": false,
+      "files_audited": 2,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-024-54031-5",
+      "year": "2024",
+      "journal": "Nat Commun",
+      "role": "corresponding_last",
+      "author_pos": "23/23",
+      "is_seed": false,
+      "files_audited": 1,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-025-64220-5",
+      "year": "2025",
+      "journal": "Nat Commun",
+      "role": "corresponding_last",
+      "author_pos": "16/16",
+      "is_seed": false,
+      "files_audited": 1,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-025-65141-z",
+      "year": "2025",
+      "journal": "Nat Commun",
+      "role": "co_corresponding",
+      "author_pos": "8/9",
+      "is_seed": true,
+      "files_audited": 1,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "0 formulas, 0 formula errors, 0 duplicate numeric vectors, 0 comments, 0 hidden sheets.",
+      "key_evidence": []
+    },
+    {
+      "doi": "10.1038/s41467-026-78642-2",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "role": "middle",
+      "author_pos": "13/15",
+      "is_seed": false,
+      "files_audited": 8,
+      "total_formulas": 1,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "1 stray harmless formula cell in sheet F3 (P4: =R22/P3 where R22 is empty, evaluates to 0). 0 integrity issues.",
+      "key_evidence": [
+        "F3!P4: =R22/P3 [val=0]"
+      ]
+    },
+    {
+      "doi": "10.1038/s41589-023-01355-w",
+      "year": "2023",
+      "journal": "Nat Chem Biol",
+      "role": "middle",
+      "author_pos": "11/14",
+      "is_seed": false,
+      "files_audited": 8,
+      "total_formulas": 0,
+      "verdict": "AUDITED_CLEAN",
+      "reason": "Static proteomics export values (0 formulas): MOESM2_ESM.xlsx contains 40,478 static #N/A missing-value cells; MOESM8_ESM.xlsx (2) and MOESM9_ESM.xlsx (1) contain static #VALUE! cells. Benign software export artifacts.",
+      "key_evidence": [
+        "40478 static #N/A (0 formulas)",
+        "3 static #VALUE! (0 formulas)"
+      ]
+    }
+  ]
+}

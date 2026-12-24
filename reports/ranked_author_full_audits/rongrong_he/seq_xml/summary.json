@@ -1,0 +1,151 @@
+{
+  "rank": 83,
+  "author": "Rong-Rong He",
+  "author_zh": "何蓉蓉",
+  "institution": "College of Pharmacy, Jinan University (Guangzhou)",
+  "orcid": "0000-0001-5505-5672",
+  "openalex_id": "A5040189982",
+  "modality": "Modality 2: Primer/siRNA/sgRNA BLAST + ESM (.docx/.xlsx) + PMC JATS XML ICLAC v14 & Clinical/ML Math",
+  "denominators": {
+    "corpus_union_dedup": 423,
+    "corpus_verified": 296,
+    "corpus_excluded_namesakes": 127,
+    "verified_with_pmcid": 94,
+    "jats_xml_fetched_and_scanned": 85,
+    "jats_xml_unavailable": 9,
+    "errata_in_xml": 1,
+    "plant_or_microbial_papers_in_xml": 13,
+    "esm_refs_found": 37,
+    "esm_files_downloaded_and_parsed": 17,
+    "esm_by_ext": {
+      "docx": 7,
+      "xlsx": 10
+    },
+    "papers_with_esm_downloaded": 7,
+    "xml_oligo_papers": 27,
+    "esm_oligo_papers": 4,
+    "union_oligo_papers": 30,
+    "oligos_raw": 11755,
+    "oligos_dedup": 10234,
+    "unique_seqs_blasted_human_mouse": 10142,
+    "blast_db_coverage_note": "Local R1 RefSeq transcriptomes cover human and mouse (rat RefSeq is not locally indexed on R1).",
+    "same_row_f_eq_r": 0,
+    "iclac_v14_table1_patterns_scanned": 569,
+    "iclac_v14_table2_patterns_scanned": 52,
+    "iclac_v14_table1_raw_hits": 8,
+    "iclac_v14_table1_confirmed_L2": 1,
+    "iclac_v14_table2_confirmed": 0,
+    "statcheck_papers_flagged": 0,
+    "pct_mismatch_papers_flagged": 0,
+    "ratio_ci_papers_flagged": 0,
+    "role_counts_in_xml": {
+      "middle": 32,
+      "co_corresponding": 19,
+      "corresponding_last": 30,
+      "first": 2,
+      "unknown": 2
+    }
+  },
+  "headline_counts": {
+    "L2_confirmed": 1,
+    "L1_confirmed": 2,
+    "L0_review": 1,
+    "total_verified_items": 4,
+    "core_corresponding_L2_L1": 1,
+    "middle_author_L2_L1": 2
+  },
+  "blast_status_counts": {
+    "skipped_plant_herbal_microbial_or_viral": 25,
+    "hit_2mm": 568,
+    "hit_3mm": 1565,
+    "no_hit_human_mouse": 7646,
+    "hit_exact_0mm": 248,
+    "hit_1mm": 132,
+    "skipped_cloning_or_vector": 5,
+    "skipped_control_synthetic": 29,
+    "skipped_genotyping_genomic": 2,
+    "skipped_crispr_guide": 14
+  },
+  "verified_findings": [
+    {
+      "id": "RRH-M2-01",
+      "category": "iclac_v14_table1_misidentified_cell_line",
+      "level": "L2",
+      "paper": {
+        "pmcid": "PMC11544174",
+        "pmid": "39525571",
+        "doi": "10.1016/j.apsb.2024.04.031",
+        "year": 2024,
+        "journal": "Acta pharmaceutica Sinica. B",
+        "title": "Targeted isolation of antiviral cinnamoylphloroglucinol-terpene adducts from Cleistocalyx operculatus by building blocks-based molecular networking approach",
+        "rongrong_he_role": "middle",
+        "author_position": 8,
+        "n_authors": 11,
+        "is_corresponding": false
+      },
+      "finding": "Uses ICLAC v14 Table 1 misidentified cell line HEp-2 (ICLAC-00007, CVCL_1906; no authentic stock, contaminated by HeLa) in RSV antiviral phosphorylation experiments.",
+      "evidence": "In HEp-2 cells treated with 10 umol/L of compound 1, p-mTOR-mediated phosphorylation of 4E-BP1 was reported as down-regulated.",
+      "attribution_note": "Rong-Rong He is a middle author on this natural-products isolation paper."
+    },
+    {
+      "id": "RRH-M2-02",
+      "category": "wrong_target_primer_sequence",
+      "level": "L1",
+      "paper": {
+        "pmcid": "PMC12248380",
+        "pmid": "40644555",
+        "doi": "10.1126/sciadv.adt8800",
+        "year": 2025,
+        "journal": "Science advances",
+        "title": "UFMylation maintains tumor suppressor pVHL stability by activating the deubiquitinase BAP1",
+        "rongrong_he_role": "middle",
+        "author_position": 11,
+        "n_authors": 17,
+        "is_corresponding": false
+      },
+      "finding": "Two wrong-target qPCR primer pairs in the same middle-author paper: (a) published GAPDH reverse primer (GCAGCAGAACTTCCACTCGGT) matches human FOXC1 and mouse Foxc1 at 21/21 (0 mm) while forward primer (GATCGAATTAAACCTTATCGTCGT) has 0 hits in human/mouse RefSeq transcripts; (b) published MMP2 forward (TGACTTTCTTGGATCGGGTCG) and reverse (AAGCACCACATCAGATGACTG) primers BOTH match IMMP2L at 21/21 (0 mm) rather than MMP2 (classic MMP2 vs IMMP2L wrong-gene primer lookup).",
+      "evidence": "XML methods text lists MMP2: (forward) TGACTTTCTTGGATCGGGTCG, (reverse) AAGCACCACATCAGATGACTG [both 0 mm IMMP2L]; GAPDH: (forward) GATCGAATTAAACCTTATCGTCGT [0 hits], (reverse) GCAGCAGAACTTCCACTCGGT [0 mm FOXC1/Foxc1]. By contrast, BAP1/UFL1/VHL shRNAs and VHL primers match their stated targets at 0 mm.",
+      "attribution_note": "Rong-Rong He is a middle author on this paper; primary experimental responsibility rests with the corresponding/first authors."
+    },
+    {
+      "id": "RRH-M2-03",
+      "category": "u6_sequencing_primer_reported_as_shrna_target",
+      "level": "L1",
+      "paper": {
+        "pmcid": "PMC11873647",
+        "pmid": "40041885",
+        "doi": "10.1016/j.apsb.2024.11.015",
+        "year": 2025,
+        "journal": "Acta pharmaceutica Sinica. B",
+        "title": "Cerebral endothelial 3-mercaptopyruvate sulfurtransferase improves ischemia-induced cognitive impairment via interacting with protein phosphatase 2A",
+        "rongrong_he_role": "co_corresponding",
+        "author_position": 13,
+        "n_authors": 14,
+        "is_corresponding": true
+      },
+      "finding": "Standard human U6 promoter forward sequencing primer (GACTATCATATGCTTACCGT) is reported as the mouse Ppp2ca shRNA target sequence; 0 hits in human or mouse RefSeq transcripts.",
+      "evidence": "XML methods text states: \"lentivirus transduction of shRNA targeting the Ppp2ca sequence (5'-GACTATCATATGCTTACCGT-3') was performed.\" This 20-nt sequence is the canonical U6-F sequencing primer, not a Ppp2ca mRNA target.",
+      "attribution_note": "Rong-Rong He is a co-corresponding author on this paper."
+    },
+    {
+      "id": "RRH-M2-04",
+      "category": "unmatched_primer_possible_typo_or_variant",
+      "level": "L0_review",
+      "paper": {
+        "pmcid": "PMC7415815",
+        "pmid": "32802177",
+        "doi": "10.7150/thno.46921",
+        "year": 2020,
+        "journal": "Theranostics",
+        "title": "Autophagic degradation of PML promotes susceptibility to HSV-1 by stress-induced corticosterone",
+        "rongrong_he_role": "corresponding_last",
+        "author_position": 17,
+        "n_authors": 17,
+        "is_corresponding": true
+      },
+      "finding": "h-RNATES (typo for h-RANTES / CCL5) forward primer (GGCACGCCTCGCTGTCATCCTCA) has 0 hits (<=4 mm) in human/mouse RefSeq transcripts, while its paired reverse primer (CTTGATGTGGGCACGGGGCAGTG) matches human CCL5 at 23/23 (0 mm).",
+      "evidence": "XML Table 1 row: h-RNATES | GGCACGCCTCGCTGTCATCCTCA | CTTGATGTGGGCACGGGGCAGTG. Likely a 5'-UTR/typo or non-RefSeq-transcript reporting slip on the forward primer.",
+      "attribution_note": "Rong-Rong He is corresponding last author on this paper."
+    }
+  ]
+}

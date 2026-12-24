@@ -1,0 +1,230 @@
+{
+  "author": "Wei Xiong (熊伟)",
+  "orcid": "0000-0002-1585-3749",
+  "openalex_id": "A5079895756",
+  "audit_scope": "Legal OA Source Data Excel OOXML forensics (0% FP verified)",
+  "counts": {
+    "primary_papers_scanned": 59,
+    "papers_with_excel": 9,
+    "total_workbooks_raw_entries": 161,
+    "failed_duplicate_pmc_redirects": 4,
+    "unique_valid_workbooks_inspected": 157,
+    "total_formulas_inspected": 33,
+    "raw_formula_anomalies": 0,
+    "raw_comments_found": 0,
+    "raw_suspicious_comments": 0,
+    "raw_hidden_sheets": 0,
+    "raw_shift_dup_hits": 0,
+    "raw_exact_dup_hits": 40,
+    "dismissed_benign_raw_hits": 11,
+    "additional_moesm_cumulative_dist_hits_s41589_025_01984_3": 26,
+    "verified_hit_papers": 2,
+    "verified_hit_findings": 3,
+    "verified_hit_papers_corresponding": 1,
+    "verified_hit_papers_middle": 1
+  },
+  "verified_hits": [
+    {
+      "hit_id": "WX-EX-001A",
+      "doi": "10.1038/s41589-025-01984-3",
+      "pmid": "40770448",
+      "year": 2026,
+      "journal": "Nature Chemical Biology",
+      "author_role": "co-corresponding (13/13)",
+      "is_seed_doi": true,
+      "live_correction_banner": false,
+      "verdict": "VERIFIED_UNCORRECTED_WITHIN_GROUP_DUPLICATE",
+      "workbook": "41589_2025_1984_MOESM4_ESM.xlsx",
+      "sheet": "Fig.2h",
+      "comparison": "B2:B62 (Ctrl replicate #1) == H2:H62 (Ctrl replicate #7)",
+      "exact_match_rows": 61,
+      "nonzero_matched_values": 60,
+      "max_abs_diff": 0.0,
+      "sample_values": [
+        69.9958282501043,
+        96.8989875775253,
+        91.1850477203738,
+        88.566157785846,
+        127.8495,
+        108.565
+      ],
+      "note": "Exact 15-significant-digit identity across t=-20..-1 min and t=+1..+40 min (blank at t=0) inside the same Ctrl group (B:J, n=9 columns), duplicating replicate #1 as replicate #7."
+    },
+    {
+      "hit_id": "WX-EX-001B",
+      "doi": "10.1038/s41589-025-01984-3",
+      "pmid": "40770448",
+      "year": 2026,
+      "journal": "Nature Chemical Biology",
+      "author_role": "co-corresponding (13/13)",
+      "is_seed_doi": true,
+      "live_correction_banner": false,
+      "verdict": "VERIFIED_UNCORRECTED_CROSS_GROUP_DUPLICATE",
+      "workbook": "41589_2025_1984_MOESM6_ESM.xlsx",
+      "sheet": "Fig.4j",
+      "comparison": "W2:W32 (GABA intra-pipette) == AR2:AR32 (LTP); AD2:AD32 (GABA intra-pipette) == AY2:AY32 (LTP)",
+      "exact_match_rows": 31,
+      "nonzero_matched_values": 30,
+      "max_abs_diff": 0.0,
+      "sample_values_pair1": [
+        0.0,
+        0.3019296,
+        0.5334847,
+        0.6821793,
+        0.7820658
+      ],
+      "sample_values_pair2": [
+        0.0,
+        0.2729844,
+        0.4865629,
+        0.6435643,
+        0.7524753
+      ],
+      "note": "Two distinct cumulative-probability curves in the GABA intra-pipette group (W, AD) are duplicated identically across 30 non-zero points in the LTP group (AR, AY). Additional same/cross-group mIPSC cumulative-probability duplicates appear in MOESM6 (Fig.4c/4d), MOESM12 (ED Fig.5e/5g), and MOESM13 (ED Fig.6b/6c/6e)."
+    },
+    {
+      "hit_id": "WX-EX-002",
+      "doi": "10.1038/s42255-022-00688-5",
+      "pmid": "36443522",
+      "year": 2022,
+      "journal": "Nature Metabolism",
+      "author_role": "middle",
+      "is_seed_doi": false,
+      "live_correction_banner": false,
+      "verdict": "VERIFIED_UNCORRECTED_CROSS_GROUP_DUPLICATE",
+      "workbook": "42255_2022_688_MOESM7_ESM.xlsx",
+      "sheet": "Fig. 2b",
+      "comparison": "E4:E17 (Saline) == Q4:Q17 (CFA)",
+      "exact_match_rows": 14,
+      "nonzero_matched_values": 14,
+      "max_abs_diff": 0.0,
+      "all_14_values": [
+        7.613333,
+        9.283333,
+        16.86333,
+        4.21,
+        3.703333,
+        8.93,
+        14.21,
+        4.716667,
+        3.96,
+        14.93,
+        4,
+        10.46667,
+        9.036667,
+        1.223333
+      ],
+      "note": "Middle-author paper (fair attribution: Wei Xiong is not corresponding author). Exact 14-point spike-rate vector under Saline control (C:H) matches column Q under CFA treatment (J:R)."
+    }
+  ],
+  "dismissed_benign": [
+    {
+      "doi": "10.1038/s41589-023-01528-7",
+      "raw_hits": 6,
+      "reason": "Serial dilution concentration X-axes (RSL3, PAF, Erastin2 uM). Benign."
+    },
+    {
+      "doi": "10.1038/s42255-021-00357-z",
+      "raw_hits": 1,
+      "reason": "Shared GABA X-axis variable plotted across sheets 3l (Glutamate), 3m (NAA), 3n (Gln). Benign."
+    },
+    {
+      "doi": "10.1038/s41467-021-26723-9",
+      "raw_hits": 2,
+      "reason": "Fig.4c Ipsilateral/Contralateral RtTg dataset replotted for comparison in Suppl.Fig.16c. Benign."
+    },
+    {
+      "doi": "10.1038/s41467-020-20624-z",
+      "raw_hits": 1,
+      "reason": "WT positive control reused between Fig.5a,b (Add) and Suppl.Fig.6 (80 uM). Benign."
+    },
+    {
+      "doi": "10.1038/s41589-025-01984-3",
+      "raw_hits": 1,
+      "reason": "MOESM8 Fig.6i shALDH2 == Fig.6j shALDH2 (same experimental condition reused). Conservatively dismissed as benign."
+    }
+  ],
+  "papers_inspected": [
+    {
+      "doi": "10.1038/s41589-025-01984-3",
+      "year": "2026",
+      "journal": "Nature chemical biology",
+      "role": "co-corresponding",
+      "valid_workbooks": 13,
+      "raw_exact_dups": 29,
+      "formula_count": 0
+    },
+    {
+      "doi": "10.1038/s41467-025-57992-3",
+      "year": "2025",
+      "journal": "Nature communications",
+      "role": "co-corresponding",
+      "valid_workbooks": 74,
+      "raw_exact_dups": 0,
+      "formula_count": 0
+    },
+    {
+      "doi": "10.1038/s41589-023-01528-7",
+      "year": "2024",
+      "journal": "Nature chemical biology",
+      "role": "co-corresponding",
+      "valid_workbooks": 22,
+      "raw_exact_dups": 6,
+      "formula_count": 3
+    },
+    {
+      "doi": "10.1038/s41467-024-52815-3",
+      "year": "2024",
+      "journal": "Nature communications",
+      "role": "middle",
+      "valid_workbooks": 1,
+      "raw_exact_dups": 0,
+      "formula_count": 25
+    },
+    {
+      "doi": "10.1038/s42255-022-00688-5",
+      "year": "2022",
+      "journal": "Nature metabolism",
+      "role": "middle",
+      "valid_workbooks": 15,
+      "raw_exact_dups": 1,
+      "formula_count": 3
+    },
+    {
+      "doi": "10.1038/s42255-022-00633-6",
+      "year": "2022",
+      "journal": "Nature metabolism",
+      "role": "last/corresponding",
+      "valid_workbooks": 17,
+      "raw_exact_dups": 0,
+      "formula_count": 0
+    },
+    {
+      "doi": "10.1038/s42255-021-00357-z",
+      "year": "2021",
+      "journal": "Nature metabolism",
+      "role": "middle",
+      "valid_workbooks": 13,
+      "raw_exact_dups": 1,
+      "formula_count": 1
+    },
+    {
+      "doi": "10.1038/s41467-021-26723-9",
+      "year": "2021",
+      "journal": "Nature communications",
+      "role": "last/corresponding",
+      "valid_workbooks": 1,
+      "raw_exact_dups": 2,
+      "formula_count": 1
+    },
+    {
+      "doi": "10.1038/s41467-020-20624-z",
+      "year": "2021",
+      "journal": "Nature communications",
+      "role": "co-corresponding",
+      "valid_workbooks": 1,
+      "raw_exact_dups": 1,
+      "formula_count": 0
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "rank": 83,
+  "author": "Rong-Rong He",
+  "author_zh": "何蓉蓉",
+  "institution": "College of Pharmacy, Jinan University (Guangzhou, China)",
+  "orcid": "0000-0001-5505-5672",
+  "openalex_id": "A5040189982",
+  "modality": "Modality 3 — Legal OA Image Forensics (2-Stage CV + Native-DPI PDF Verification + Visual read_file Gate)",
+  "corpus_denominators": {
+    "orcid_works": 174,
+    "europepmc_disambiguated_oa_records": 141,
+    "total_disambiguated_works_merged": 242,
+    "total_pmcid_excl_errata": 87,
+    "papers_with_extracted_panels": 78,
+    "papers_with_pmcid_no_oa_media": 9,
+    "panels_extracted_raw": 5361,
+    "panels_cv_screened": 4969,
+    "bio_panels_with_sift": 4477,
+    "intra_paper_pairs_proposed": 188475,
+    "cross_paper_vec_proposals": 5019,
+    "cross_paper_phash_proposals": 444,
+    "cross_paper_flann_sift_proposals": 591,
+    "total_candidate_pairs_verified": 192100,
+    "pairwise_hits_raw": 300,
+    "pairwise_hits_dedup_fig_pairs": 133,
+    "self_copy_move_hits": 192,
+    "plates_rendered_and_visually_inspected": {
+      "pairwise_top_plates": 35,
+      "self_copy_move_top_plates": 10,
+      "native_dpi_verification_images": 3,
+      "dedicated_l1_plate": 1,
+      "total_images_visually_inspected": 49
+    }
+  },
+  "clean_denominators": {
+    "visually_verified_hits_L1": 1,
+    "visually_verified_hits_L2": 0,
+    "papers_clean_out_of_screened": 77,
+    "papers_screened_total": 78,
+    "clean_rate_pct": 98.7,
+    "last_author_pmcid_total": 38,
+    "middle_author_pmcid_total": 46,
+    "first_author_pmcid_total": 2,
+    "other_role_pmcid_total": 1
+  },
+  "live_notices_check": {
+    "pubmed_retracted_or_errata_hits": 0,
+    "crossref_updated_by_notices_on_87_pmcids": 0,
+    "pre_existing_erratum_records_in_orcid_epmc": [
+      {
+        "pmcid": "PMC4835955",
+        "pmid": "26902590",
+        "doi": "10.1080/15548627.2016.1147886",
+        "year": 2016,
+        "journal": "Autophagy",
+        "title": "Erratum.",
+        "note": "Excluded from audit denominator; pure publisher erratum notice without accessible full-text XML."
+      }
+    ]
+  },
+  "verified_hits": [
+    {
+      "tier": "L1",
+      "investigation_priority": "Priority Investigation",
+      "modality": "image-intra-paper-histology-overlap",
+      "pmid": "24916807",
+      "pmcid": "PMC7101712",
+      "doi": "10.1007/s11655-014-1758-x",
+      "year": 2014,
+      "journal": "Chin J Integr Med",
+      "volume_issue_pages": "20(8):591-599",
+      "title": "Anti-inflammatory effects of Reduning Injection on lipopolysaccharide-induced acute lung injury of rats.",
+      "pi_name": "Rong-Rong He",
+      "institution": "College of Pharmacy, Jinan University",
+      "author_role": "last",
+      "authors": [
+        "Lu-ping Tang",
+        "Wei Xiao",
+        "Yi-fang Li",
+        "Hai-bo Li",
+        "Zhen-zhong Wang",
+        "Xin-sheng Yao",
+        "Hiroshi Kurihara",
+        "Rong-rong He"
+      ],
+      "live_status": "UNRETRACTED (PubMed pubtype: Journal Article; Crossref updated-by: None)",
+      "figure_panels": "Figure 4A (Normal control group, xref=25) vs Figure 4D (RDN-H treatment group, xref=28) — Lung H&E staining (x100)",
+      "cv_metrics_native_dpi": {
+        "overlap_fraction_of_panel_D_pct": 34.9,
+        "bbox_in_panel_D_px": [0, 0, 221, 267],
+        "panel_dimensions_px": [475, 356],
+        "ncc_gray": 0.9822,
+        "mad": 6.56,
+        "sift_good_matches": 132,
+        "ransac_inliers": 125,
+        "transform": "translation/shift (scale ~1.006)"
+      },
+      "exhaustive_fig4_control_check": "All 15 pairwise combinations of Figure 4 panels (A-F) checked; only A vs D overlaps (all other 14 pairs have <= 5 RANSAC inliers).",
+      "evidence_plates": [
+        "plates/plate_L1_PMC7101712_Fig4_A_vs_D.jpg",
+        "plates/verify_PMC7101712_page5.jpg",
+        "plates/plate_07_PMC7101712_vs_PMC7101712.jpg"
+      ],
+      "summary_en": "Partial overlapping crop (~34.9% area, NCC=0.9822, 125/132 RANSAC inliers) between two supposedly independent rat lung H&E histology groups: Figure 4A (normal control group) and Figure 4D (RDN-H high-dose Reduning Injection group). Unretracted with no published erratum."
+    }
+  ],
+  "notable_ruled_out_candidates": [
+    {
+      "pmcid": "PMC10979506",
+      "doi": "10.1021/acscentsci.3c01414",
+      "year": 2024,
+      "author_role": "middle",
+      "plate": "plates/plate_34_PMC10979506_vs_PMC10979506.jpg",
+      "verification_images": [
+        "plates/verify_PMC10979506_oc3c01414_0005.jpg",
+        "plates/verify_PMC10979506_oc3c01414_0008.jpg"
+      ],
+      "verdict": "BENIGN (TOC/Graphical Abstract reuse of the paper's own Figure 5A control TRAP-staining micrograph)."
+    },
+    {
+      "pmcid": "PMC13418051",
+      "doi": "10.1002/advs.76875",
+      "year": 2026,
+      "author_role": "middle",
+      "plates": [
+        "plates/plate_01_PMC13418051_vs_PMC13418051.jpg",
+        "plates/plate_02_PMC13418051_vs_PMC13418051.jpg",
+        "plates/plate_03_PMC13418051_vs_PMC13418051.jpg",
+        "plates/plate_13_PMC13418051_vs_PMC13418051.jpg",
+        "plates/plate_14_PMC13418051_vs_PMC13418051.jpg",
+        "plates/plate_16_PMC13418051_vs_PMC13418051.jpg",
+        "plates/plate_21_PMC13418051_vs_PMC13418051.jpg"
+      ],
+      "verdict": "BENIGN (Duplicate Wiley PMC OA S3 assets: accepted-manuscript ADVS-9999-*.jpg vs final typeset ADVS-13-*.webp)."
+    }
+  ],
+  "limitations": [
+    "OpenAlex API returned HTTP 429 due to shared IP daily budget limit; corpus disambiguation relied on ORCID (174 works) + EuropePMC (141 disambiguated OA records) + NCBI IDConv.",
+    "Only top 35 deduplicated pairwise plates and top 10 self copy-move plates were rendered and visually inspected; automated top-ranking favored high-NCC intra-paper matches (including graphical abstracts and duplicate publisher S3 versions).",
+    "Without original raw microscope slide files and lab records, this audit establishes a reproducible quantitative image overlap anomaly warranting editorial/author clarification rather than asserting intent."
+  ]
+}
