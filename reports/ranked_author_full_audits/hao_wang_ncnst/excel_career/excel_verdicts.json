@@ -1,0 +1,72 @@
+{
+  "target_rank": 106,
+  "target_name": "Hao Wang (NCNST, CAS)",
+  "target_orcid": "0000-0002-1961-0787",
+  "target_openalex_id": "A5100446107",
+  "harvest_source": "Official PMC OA AWS S3 Open Data (pmc-oa-opendata.s3.amazonaws.com)",
+  "springer_nature_harvest_note": "www.nature.com and static-content.springer.com returned HTTP 502 from the R2 SIN CDN edge during harvest; no anti-bot or paywall bypass was attempted. Seed 1 (10.1038/s41467-023-44665-2 / PMC10784468) was legally downloaded in full (23.7 MB MOESM4 zip, 53 Excel files) from PMC OA AWS S3. Seed 2 (10.1038/s41565-026-02355-2, 2026) has no PMCID yet and could not be re-fetched directly from Springer CDN due to HTTP 502; its prior master-ledger verification record is documented separately without fabricating a new download.",
+  "pmcids_probed_s3": 48,
+  "papers_with_valid_excel_downloaded": 3,
+  "total_workbooks_scanned": 55,
+  "clean_denominator": {
+    "papers_clean": 1,
+    "papers_priority_anomaly_verified": 2,
+    "clean_papers_list": [
+      {
+        "doi": "10.1038/s41467-022-32474-y",
+        "pmcid": "PMC9363434",
+        "year": "2022",
+        "journal": "Nat Commun",
+        "verdict": "CLEAN",
+        "note": "Complete 3.4 MB .xls (27 sheets) scanned; only alert was Fig.S21 C1 vs C12 shared dose/dilution x-axis [0, 1, 2, 4, 8, 0] (benign FP trap)."
+      }
+    ]
+  },
+  "seed_verdicts": [
+    {
+      "doi": "10.1038/s41467-023-44665-2",
+      "pmid": "38212623",
+      "pmcid": "PMC10784468",
+      "year": "2024",
+      "journal": "Nat Commun",
+      "status": "REPRODUCED_FROM_RAW_OOXML",
+      "tier": "PRIORITY_INVESTIGATION",
+      "workbooks_extracted": 53,
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "finding": "Cross-file offset_tail_lock directly reproduced from raw PMC OA S3 MOESM4 zip: Figure_2m.xlsx C2 ('Fnorm (‰)') vs Supplementary_Figure_19.xlsx C2 ('Fnorm (‰)'), rows 3-18 (16/16 rows). 15/16 rows differ by exact integers (+7, +4, -6, -10, -4, 0, -3, 0, 0, 0, +5, +1, -3, -1, -5) preserving all 7 decimal places; row 17 differs by exact -7.0600000 (940.4919931 vs 933.4319931), preserving the last 5 decimal places.",
+      "official_notice_status": "UNRETRACTED (Crossref updated-by: None; PubMed CommentsCorrections: none)"
+    },
+    {
+      "doi": "10.1038/s41565-026-02355-2",
+      "pmid": "43173258",
+      "pmcid": "",
+      "year": "2026",
+      "journal": "Nat Nanotechnol",
+      "status": "NOT_REFETCHABLE_HTTP502_PRIOR_LEDGER_CONFIRMED",
+      "tier": "PRIORITY_INVESTIGATION_PRIOR_LEDGER",
+      "note": "Confirmed in live_unique_l1_papers_master.csv (cluster_C95_cmu_tmu_ncnst_xiangya1; triple in vivo mouse body-weight cloning across 0-formula sheets). No PMCID assigned yet; www.nature.com & static-content.springer.com returned HTTP 502 from R2 during this run.",
+      "official_notice_status": "UNRETRACTED (Crossref updated-by: None)"
+    }
+  ],
+  "net_new_verdicts": [
+    {
+      "doi": "10.1038/s41467-021-27932-y",
+      "pmid": "35058435",
+      "pmcid": "PMC8776730",
+      "year": "2022",
+      "journal": "Nat Commun",
+      "title": "A bioactivated in vivo assembly nanotechnology fabricated NIR probe for small pancreatic tumor intraoperative imaging.",
+      "hw_role": "MIDDLE (#9/10, co-senior position; #10/10 Li-Li Li, #8/10 Wan-Hai Xu, #2/10 Xiang-Zhong Zeng, #1/10 Han Ren)",
+      "status": "NET_NEW_VERIFIED_0FP",
+      "tier": "PRIORITY_INVESTIGATION",
+      "in_master_csv_before": false,
+      "workbook": "41467_2021_27932_MOESM4_ESM.xlsx (24 sheets)",
+      "workbook_total_formulas": 240,
+      "target_sheet_formulas": 0,
+      "detector": "exact_block_copy",
+      "finding": "Sheet 'fig 4b' (0 formulas across all rows; 240 formulas exist in other sheets): C7 ('M5+FAP') vs C8 ('M5'), rows 3-3603 (5.0 min to 35.0 min). 3,601 / 3,601 (100.00%) consecutive HPLC chromatogram detector values are bit-for-bit identical (0 differing rows, spanning baseline fluctuations 2554, 2551, 2544, 2535, 2526, 2520, 2516, 2518... up to 77357). Paper claims M5 incubated with FAP-alpha for 12 h in 50 mM Tris/1 M NaCl/1 mg/mL BSA showed no peak shift relative to M5 control; two independent HPLC injections cannot yield 0 difference across 3,601/3,601 raw detector ticks. (Note: benign alerts in the same workbook—time x-axes, Fig S25 zero baselines, and R-M3 reference curve C4 vs C9—were rejected.)",
+      "official_notice_status": "UNRETRACTED (PubMed CommentsCorrections: []; Crossref updated-by: None)"
+    }
+  ]
+}

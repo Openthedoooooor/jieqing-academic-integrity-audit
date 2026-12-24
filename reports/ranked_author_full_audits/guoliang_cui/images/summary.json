@@ -1,0 +1,86 @@
+{
+  "author": "Guoliang Cui",
+  "rank": 104,
+  "orcid": "0000-0001-5559-7957",
+  "openalex_id": "A5037980406",
+  "seeds": [
+    "10.1038/s41467-024-50341-w",
+    "10.1038/s42255-026-01462-7"
+  ],
+  "modality": "Modality 3: Legal OA Image Forensics (2-stage CV + native-DPI S3 extraction + local high-res visual gate)",
+  "corpus": {
+    "total_unique_records": 27,
+    "with_pmcid": 13,
+    "errata_or_corrections": 1,
+    "retracted": 0,
+    "era_counts_all": {
+      "DKFZ_Germany": 13,
+      "USTC_China": 7,
+      "Germany_China_collab": 3,
+      "US_training": 4
+    },
+    "era_counts_with_pmcid": {
+      "DKFZ_Germany": 5,
+      "USTC_China": 3,
+      "Germany_China_collab": 1,
+      "US_training": 4
+    },
+    "role_counts_all": {
+      "last": 16,
+      "middle": 7,
+      "first": 4
+    },
+    "discovery_note": "OpenAlex returned HTTP 429 shared-IP budget; corpus anchored strictly via EuropePMC ORCID 0000-0001-5559-7957 + PubMed auid + explicit Guoliang Cui & DKFZ/Heidelberg/USTC/Hefei/Yale disambiguation."
+  },
+  "harvest_and_cv": {
+    "target_pmcid_papers": 13,
+    "skipped_non_article_or_errata": 3,
+    "harvested_ok_papers": 6,
+    "no_s3_keys_restricted_author_manuscripts": 7,
+    "harvested_ok_by_era": {
+      "DKFZ_Germany": 3,
+      "USTC_China": 2,
+      "Germany_China_collab": 1
+    },
+    "total_figures_harvested": 40,
+    "total_subpanels_extracted": 287,
+    "panels_with_sift_features": 285,
+    "candidate_pairs_tested": 16744,
+    "raw_hits_above_threshold": 26,
+    "cross_paper_hits": 0,
+    "intra_paper_cross_fig_hits": 1,
+    "intra_paper_same_fig_hits": 25,
+    "plates_rendered_and_visually_inspected": 9
+  },
+  "final_verdict": {
+    "status": "CLEAN",
+    "clean_denominator": "6/6 harvested legal OA CC-BY papers (100.0% CLEAN); 0 L1, 0 L2 confirmed image anomalies",
+    "verified_l1_hits": 0,
+    "verified_l2_hits": 0,
+    "benign_fp_templates_rejected_by_visual_gate": 9,
+    "existing_journal_notices": [
+      {
+        "notice_doi": "10.1038/s41590-026-02755-5",
+        "notice_pmid": "43064786",
+        "notice_type": "Author Correction",
+        "target_doi": "10.1038/s41590-023-01636-5",
+        "target_pmcid": "PMC10602850",
+        "journal": "Nature immunology",
+        "year": 2026,
+        "era": "DKFZ_Germany",
+        "authorship_role": "last",
+        "live_crossref_verified": true
+      }
+    ],
+    "seed_status": {
+      "10.1038/s41467-024-50341-w": "HARVESTED_AND_CLEAN (PMC11258287, Germany_China_collab, last, 7 figs / 18 panels, 0 updates/retractions)",
+      "10.1038/s42255-026-01462-7": "NON_OA_NO_PMCID (PMID 41862754, Germany_China_collab, last, 0 updates/retractions in live Crossref)"
+    }
+  },
+  "hygiene": {
+    "home_path_leaks": 0,
+    "raw_emails": 0,
+    "remote_temp_files_cleaned": true,
+    "remote_dir_size_after_cleanup": "1.8M"
+  }
+}

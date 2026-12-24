@@ -3,12 +3,12 @@
 - **Universe:** `1,234` confirmed priority L1 papers (`1,228` `CONFIRMED_PRIORITY_L1` + `6` `INHERITED_ADV_PRIORITY_API_VERIFIED`) + `195` `QUALIFIED_L1_ALT_POSSIBLE` secondary papers (`1,429` total unique DOIs).
 - **Metadata Coverage:** `1,429 / 1,429` (`100.0%`) resolved via OpenAlex batch API (`1,410`) + PubMed XML fallback (`19`); `1,387 / 1,429` (`97.1%`) carry an ORCID on the last/corresponding author; `354 / 354` blank-PI confirmed L1 DOIs fully backfilled (`backfilled_354_metadata.json`).
 - **Disambiguation Rule:** Strict entity-level deduplication by `ORCID` first (catching multi-OpenAlex-ID splits for the same researcher such as Wen Liu, Haiming Wei, and Ying Zhu), then `OpenAlex Author ID`, then `(normalized_name, ROR/institution)`. Homonymous researchers at different institutions (e.g., `Wen Liu` Xiamen Univ vs Shandong Univ; `Yong Xu` Liaocheng Univ vs NMU; `Yong Liu` Wuhan Univ vs Nankai Univ; `Yan Wang` CAMS & PUMC vs AMU) are NEVER merged.
-- **Total Disambiguated Senior Authors (`>= 2` confirmed L1 papers):** `237` (`2` `COMPLETED_CAMS`, `100` `COMPLETED_BATCH_1..20` [Top-100 complete], `135` `UNAUDITED` remaining).
+- **Total Disambiguated Senior Authors (`>= 2` confirmed L1 papers):** `237` (`2` `COMPLETED_CAMS`, `110` `COMPLETED_BATCH_1..22` [Top-110 complete], `125` `UNAUDITED` remaining).
 - **Sorting Key:** Descending `(confirmed_l1_count, qualified_count, last_author_l1_count)`.
 
-## Completed CAMS Cohort & Top-100 National Ranked Full-Career Audits (Batches 1–20 Complete)
+## Completed CAMS Cohort & Top-110 National Ranked Full-Career Audits (Batches 1–22 Complete)
 
-> **Status Update (2026-12-24):** All **100 national ranked investigators** (overall queue ranks `1, 3–101`, excluding Bo Huang `#2` already completed under `COMPLETED_CAMS`) have completed full-career three-modal audits and are published as bilingual dossiers in `具体案例/` and `case_studies/` (**GRAND FINALE Rolling Release #9: 108 total dossiers = Top-100 + 8 CAMS/PUMC**). See `author_ranking_batches_of_5.csv` for per-author `COMPLETED_BATCH_1..20` status tags.
+> **Status Update (2026-12-24):** All **110 national ranked investigators** (overall queue ranks `1, 3–111`, excluding Bo Huang `#2` already completed under `COMPLETED_CAMS`) have completed full-career three-modal audits and are published as bilingual dossiers in `具体案例/` and `case_studies/` (**Rolling Release #10: 118 total dossiers = Top-110 + 8 CAMS/PUMC**). See `author_ranking_batches_of_5.csv` for per-author `COMPLETED_BATCH_1..22` status tags.
 
 | Status | Overall Rank | Author (EN / CJK) | Institution | ORCID | Conf L1 | Qual L1 | Last-Author L1 | Backfilled | Modalities |
 |---|---:|---|---|---|---:|---:|---:|---:|---|
@@ -20,7 +20,7 @@
 | `COMPLETED_BATCH_1` | 8 | Zusen Fan | CAS | `0000-0002-7866-8217` | **5** | 1 | 5 | 0 | Source Data Excel(4); Primer/shRNA BLAST (R1)(1) |
 | `COMPLETED_BATCH_1` | 15 | Xiaoping Miao | Wuhan University | `0000-0002-6818-9722` | **5** | 0 | 2 | 0 | Source Data Excel(5) |
 
-## Queue Archive — Batches 1 through 19 (`COMPLETED_BATCH_2..20`: Overall Ranks `1, 3–101`) & Remaining Batch 20+
+## Queue Archive — Batches 1 through 21 (`COMPLETED_BATCH_2..22`: Overall Ranks `1, 3–111`) & Remaining Batch 22+
 
 > **Important Backfill Alert:** Several authors jumped to `>= 4` confirmed L1 papers after backfilling the `354` blank-PI DOIs, notably **`Zhi Zhang` (USTC, `7` confirmed L1, `4` previously blank!)**, **`Jun Yu Zhou` (Nankai Univ, `5` confirmed L1, `4` previously blank!)**, **`Weiguo Zou` (CAS, `4`, `3` blank)**, **`Jihui Hao` (TMUCIH, `4`, `3` blank)**, **`Fanjiang Kong` (CAS, `4`, `3` blank)**, **`Jie Zhang` (Xiamen Univ, `5`, `3` blank)**, and **`Sheng-Cai Lin` (Xiamen Univ, `5`, `2` blank)**.
 
@@ -213,6 +213,26 @@
 | 99 | Cheng-Chao Ruan (阮承超) | Fudan University | `0000-0001-5229-9428` | **2** | 0 | 2 | 2 | Source Data Excel(2) | `10.1038/s41467-024-46357-x`; `10.1038/s41590-026-02454-1` |
 | 100 | Cliff Y. Yang (杨克礼) | Sun Yat-sen University | `0000-0002-2162-2912` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41467-021-24352-w`; `10.1038/s41467-026-69959-z` |
 | 101 | Feifan Guo (郭非凡) | Fudan University | `0000-0001-6628-7647` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41467-026-71581-y`; `10.1038/s42003-022-03609-0` |
+
+### Batch 20 (`COMPLETED_BATCH_21` — Overall Ranks 102–106)
+
+| Rank | Author (EN / CJK) | Institution | ORCID | Conf L1 | Qual L1 | Last L1 | Blank-PI Backfilled | Modalities | Sample DOIs |
+|---:|---|---|---|---:|---:|---:|---:|---|---|
+| 102 | Feng Rao (饶枫) | Southern University of Science and Technology | `0000-0002-6038-6406` | **2** | 0 | 2 | 1 | Source Data Excel(2) | `10.1038/s41467-021-22941-3`; `10.1038/s41589-025-02005-z` |
+| 103 | Guangshuo Ou (欧光朔) | Center for Life Sciences | `0000-0003-1512-7824` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41467-026-78399-8`; `10.1371/journal.pbio.3000369` |
+| 104 | Guilian Zhang (张桂莲) | Second Affiliated Hospital of Xi'an Jiaotong University | `0000-0002-9682-093X` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1002/advs.202411873`; `10.1038/s41598-024-53788-5` |
+| 105 | Guoliang Cui (崔国梁) | University of Science and Technology of China | `0000-0001-5559-7957` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41467-024-50341-w`; `10.1038/s42255-026-01462-7` |
+| 106 | Guoliang Qing (卿国良) | Wuhan University | `0000-0002-7892-2860` | **2** | 0 | 2 | 2 | Source Data Excel(2) | `10.1038/s41467-021-27609-6`; `10.1038/s41467-024-46572-6` |
+
+### Batch 21 (`COMPLETED_BATCH_22` — Overall Ranks 107–111)
+
+| Rank | Author (EN / CJK) | Institution | ORCID | Conf L1 | Qual L1 | Last L1 | Blank-PI Backfilled | Modalities | Sample DOIs |
+|---:|---|---|---|---:|---:|---:|---:|---|---|
+| 107 | Hao Wang (王浩) | National Center for Nanoscience and Technology | `0000-0002-1961-0787` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41467-023-44665-2`; `10.1038/s41565-026-02355-2` |
+| 108 | Hongjie Yao (姚红杰) | First Affiliated Hospital of Guangzhou Medical University | `0000-0003-2144-0147` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41392-026-02696-3`; `10.1038/s44318-024-00086-5` |
+| 109 | Jiang Wei Wu (吴江维) | Northwest A&F University | `0000-0002-6183-6368` | **2** | 0 | 2 | 1 | Source Data Excel(2) | `10.1371/journal.pbio.3003581`; `10.1371/journal.pbio.3004061` |
+| 110 | Jianqing Wu (吴剑卿) | Jiangsu Province Hospital | `0000-0003-0030-201X` | **2** | 0 | 2 | 1 | Source Data Excel(1); Image Forensics (CV / GPU)(1) | `10.1038/s41419-019-1519-z`; `10.1038/s41467-025-56002-w` |
+| 111 | Jianxiang Zhang (张建祥) | Army Medical University | `0000-0002-0984-2947` | **2** | 0 | 2 | 0 | Source Data Excel(2) | `10.1038/s41467-022-34878-2`; `10.1038/s41467-025-62248-1` |
 
 ## Full Dataset Summary
 

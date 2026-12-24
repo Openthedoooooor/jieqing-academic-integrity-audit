@@ -1,0 +1,68 @@
+{
+  "rank": 103,
+  "author": "Guilian Zhang (张桂莲)",
+  "institution": "Department of Neurology, Second Affiliated Hospital of Xi'an Jiaotong University",
+  "orcid": "0000-0002-9682-093X",
+  "openalex_id": "A5062617303",
+  "seeds": [
+    "10.1002/advs.202411873",
+    "10.1038/s41598-024-53788-5"
+  ],
+  "audit_modality": "Modality 2: Primer/siRNA/sgRNA BLAST + ESM .docx/.xlsx + PMC JATS XML ICLAC v14 & Clinical/ML Math",
+  "audit_completed_utc": "2026-12-24T11:39:00.845339+00:00",
+  "disambiguation": {
+    "raw_candidates": 87,
+    "verified_kept_papers": 57,
+    "purged_homonyms_or_unrelated": 30,
+    "kept_by_role": {
+      "middle": 29,
+      "corresponding_or_last": 21,
+      "first": 7
+    },
+    "openalex_note": "OpenAlex author endpoint returned HTTP 429; corpus anchored on EuropePMC (ORCID + name+XJTU) + PubMed E-utilities (ORCID + name+2ndHosp+Neurology)."
+  },
+  "denominators": {
+    "kept_papers": 57,
+    "papers_with_pmcid": 27,
+    "xmls_downloaded_and_scanned": 27,
+    "scanned_by_role": {
+      "corresponding_or_last": 11,
+      "middle": 14,
+      "first": 2
+    },
+    "esm_files_downloaded_and_scanned": 2,
+    "esm_unavailable_due_to_upstream_errors": [
+      "PMC12463099 (ADVS-12-e11873-s001.xlsx, s002.docx): Wiley/PMC bot/HTML redirect stub",
+      "PMC10859379 (41598_2024_53788_MOESM1/2/3): Springer CDN HTTP 502/503 transient errors",
+      "PMC13191958 (12883_2026_4883_MOESM2/3): Springer CDN HTTP 502/503 transient errors",
+      "PMC11169690, PMC10249607, PMC7838126: PMC/EuropePMC HTML/403 redirect"
+    ],
+    "papers_with_oligo_tables": 2,
+    "total_oligos_extracted_and_blasted": 72,
+    "unique_oligos_blasted": 72,
+    "iclac_v14_entries_loaded": 608,
+    "iclac_v14_table1_loaded": 560,
+    "iclac_v14_table2_loaded": 48,
+    "statcheck_tests_with_df_checked": 0,
+    "inline_fraction_pct_checked": 10,
+    "table_npct_cells_checked": 370,
+    "ratio_ci_triplets_checked": 60
+  },
+  "findings_counts": {
+    "L1_hard_integrity_violations": 0,
+    "L2_misidentified_cell_lines_or_secondary_defects": 0,
+    "L3_minor_reporting_typos_informational": 1,
+    "raw_alerts_cleared_as_benign_fp": 7
+  },
+  "overall_verdict": "CLEAN (0 L1, 0 L2; 1 L3 minor percentage typo in PMC12230216 Table 1)",
+  "notes_on_limits": [
+    "No local rat RefSeq BLAST DB on R1; however, the 2 oligo-containing papers (PMC10522625, PMC7547440) used mouse primers (verified against mouse_transcripts DB).",
+    "Several publisher ESM files were inaccessible via automated legal HTTP due to upstream HTTP 502/503 or PMC/EuropePMC HTML/403 responses; main-text JATS XMLs for all 27/27 PMCID papers were scanned completely.",
+    "Zero L1/L2 findings across all 27 scanned OA JATS XMLs, 2 downloaded Springer ESM .docx files, 72 blasted oligonucleotides, 608 ICLAC v14 entries, 380 percentage checks, and 60 OR/HR/RR CI checks."
+  ],
+  "hygiene": {
+    "home_path_leaks": 0,
+    "raw_emails": 0,
+    "temp_files_cleaned": true
+  }
+}

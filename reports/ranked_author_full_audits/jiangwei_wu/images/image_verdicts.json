@@ -1,0 +1,42 @@
+{
+  "target": "Jiang Wei Wu (ORCID 0000-0002-6183-6368, OpenAlex A5108608848)",
+  "total_plates_inspected": 40,
+  "verdicts": [
+    {
+      "id": "VERIFIED_L2_PMC7072480_Fig4C_vs_Fig5C",
+      "plate": "plates/VERIFIED_L2_PMC7072480_Fig4C_vs_Fig5C.jpg",
+      "pmcid": "PMC7072480",
+      "doi": "10.3390/cells9020331",
+      "pmid": "32023857",
+      "year": 2020,
+      "journal": "Cells",
+      "author_role": "last",
+      "verdict": "L2_CONFIRMED_PANEL_ASSEMBLY_DUPLICATION",
+      "notes": "Figure 4B shows only 3 flow-cytometry plots (CTL, MDI, MDI+LA) and Figure 4D shows only 2 groups (Control, Lactucin), with no mention of Colivelin in the Figure 4 caption. Yet Figure 4C displays the exact 5-bar stacked chart (Ctrl, MDI, Colivelin, Lactucin, Lactucin+Colivelin) belonging to Figure 5C (SIFT good=38, RANSAC inliers=21, hp_ncc=0.889, raw_ncc=0.976, mean bar % diff=1.31%). Live Crossref and PubMed confirm no retraction or corrigendum."
+    },
+    {
+      "id": "CR01-CR06",
+      "plate": "plates/CR01_*.jpg .. CR06_*.jpg",
+      "verdict": "BENIGN_FP",
+      "notes": "Cross-paper dHash/HP-NCC matches driven purely by single rectangular bars (UA/Control/Vehicle/ATGLAKO), two-bar charts, or unrelated IF grids at different magnifications (50 um vs 100 um; 5 um vs 100 um)."
+    },
+    {
+      "id": "CF01-CF09_CF11-CF12",
+      "plate": "plates/CF01_*.jpg .. CF12_*.jpg (excl. CF10)",
+      "verdict": "BENIGN_FP",
+      "notes": "Intra-paper cross-figure matches driven by repeated text legends ('Vehicle / CPT'), x-axis ticks ('60 / Minutes'), y-axis labels ('(mm) 30'), pathway text labels ('HMG-CoA'), or single bar rectangles."
+    },
+    {
+      "id": "SF01-SF06",
+      "plate": "plates/SF01_*.jpg .. SF06_*.jpg",
+      "verdict": "BENIGN_FP",
+      "notes": "Same-figure matches driven by repeated text legends ('Gdf15 fl/fl / Gdf15 PKO', '250 | Vehicle/CPT') or significance brackets ('***')."
+    },
+    {
+      "id": "PCF01-PCF08_PCR01_PSF01-PSF06",
+      "plate": "plates_photo/*.jpg",
+      "verdict": "BENIGN_FP",
+      "notes": "Photo/blot/microscopy-filtered matches confirmed benign upon visual inspection: split-channel IF overlays (DAPI/ASGR1/LDLR/Merge in PMC8584755), distinct fields of view, or bar charts passing texture filter."
+    }
+  ]
+}

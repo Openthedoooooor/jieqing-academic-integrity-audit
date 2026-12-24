@@ -1,0 +1,182 @@
+{
+  "rank": 102,
+  "author": "Guangshuo Ou (欧光朔)",
+  "orcid": "0000-0003-1512-7824",
+  "openalex_id": "A5084028363",
+  "modality": "Modality 1: Full-Career Disambiguation + Official Notices Audit + Legal OA Source Data Excel OOXML Forensics",
+  "career_denominators": {
+    "total_verified_pubmed_records": 124,
+    "unique_dois": 124,
+    "unique_pmids": 124,
+    "unique_pmcids": 76,
+    "oa_flagged": 50,
+    "year_range": [
+      2004,
+      2026
+    ],
+    "openalex_total_works_count_note": 157,
+    "europepmc_candidate_hits": 142,
+    "orcid_public_works_note": 0
+  },
+  "era_breakdown": {
+    "Tsinghua_CLS_China": 101,
+    "IBP_CAS_China": 9,
+    "UCSF_UCDavis_US": 14
+  },
+  "role_breakdown": {
+    "last_or_corr": 74,
+    "middle": 41,
+    "first": 9
+  },
+  "seed_doi_verification": {
+    "10.1038/s41467-026-78399-8": {
+      "found": true,
+      "pmid": "43035471",
+      "pmcid": "PMC13771016",
+      "year": "2026",
+      "journal": "Nature communications",
+      "role": "last_or_corr",
+      "era": "Tsinghua_CLS_China",
+      "title": "Metabolite-mediated reversal of motor hyperactivity restores ciliary function."
+    },
+    "10.1371/journal.pbio.3000369": {
+      "found": true,
+      "pmid": "31299042",
+      "pmcid": "PMC6655744",
+      "year": "2019",
+      "journal": "PLoS biology",
+      "role": "last_or_corr",
+      "era": "Tsinghua_CLS_China",
+      "title": "Spectrin-based membrane skeleton supports ciliogenesis."
+    }
+  },
+  "official_notices_summary": {
+    "crossref_checked": "124/124",
+    "retractions": 0,
+    "expressions_of_concern": 0,
+    "published_errata_or_corrections_papers": 4,
+    "preprint_to_journal_updates": 2,
+    "total_notice_rows_in_csv": 14,
+    "errata_papers": [
+      {
+        "doi": "10.1083/jcb.200509115",
+        "pmid": "16492809",
+        "year": "2006",
+        "journal": "J Cell Biol",
+        "note": "2x ErratumIn (172(6):949; 175(5):837)"
+      },
+      {
+        "doi": "10.15252/embj.2019103955",
+        "pmid": "32338401",
+        "year": "2020",
+        "journal": "EMBO J",
+        "note": "Erratum 10.15252/embj.2020106366 (PMID 33433002)"
+      },
+      {
+        "doi": "10.1186/s13619-022-00130-x",
+        "pmid": "36180752",
+        "year": "2022",
+        "journal": "Cell Regeneration",
+        "note": "Correction 10.1186/s13619-022-00147-2 (PMID 36350425)"
+      },
+      {
+        "doi": "10.1093/nar/gkaf148",
+        "pmid": "40037706",
+        "year": "2025",
+        "journal": "Nucleic Acids Res",
+        "note": "Erratum 10.1093/nar/gkag1276 (PMID 43006242)"
+      }
+    ]
+  },
+  "excel_audit_summary": {
+    "targeted_legal_oa_papers": 99,
+    "papers_with_downloaded_excel": 7,
+    "total_excel_workbooks_scanned": 28,
+    "seed_excel_downloaded": 1,
+    "seed_excel_not_accessible_from_r2": [
+      {
+        "doi": "10.1038/s41467-026-78399-8",
+        "reason": "nature.com HTTP/2 502 CDN response & PMC13771016 fullTextXML empty on EuropePMC (clean skip, no bypass)"
+      }
+    ],
+    "verdicts": {
+      "FLAGGED_HIGH": 1,
+      "FLAGGED_MED_REVIEW": 0,
+      "CLEAN_OOXML_SCREEN": 6
+    },
+    "clean_denominator_net_new": "6/6 = 100.0% CLEAN (net-new)",
+    "clean_denominator_all_audited": "6/7 = 85.7% CLEAN (including seed)",
+    "seed_10_1371_pbio_3000369_reproduction": {
+      "detector": "cross_col_exact_dup",
+      "severity": "HIGH",
+      "sheet": "Figure 3F",
+      "detail": "G vs K rows 4..14: 10/11 exact matches (10 distinct, 9 >=3dp)",
+      "header": "unc-70(cas983) || unc-70(cas983)",
+      "sample": [
+        0.933,
+        1.231,
+        0.84,
+        0.915,
+        1.175,
+        0.938
+      ],
+      "n_match": 10,
+      "high_dp": 9,
+      "file": "s001.xlsx",
+      "raw_verification": {
+        "sheet": "Figure 3F",
+        "col_G_headers": [
+          null,
+          null,
+          "unc-70(cas983)"
+        ],
+        "col_K_headers": [
+          null,
+          null,
+          "unc-70(cas983)"
+        ],
+        "col_G_G4_G14": [
+          0.933,
+          1.231,
+          0.84,
+          0.915,
+          1.175,
+          0.829,
+          0.938,
+          0.838,
+          1.016,
+          1.069,
+          1.063
+        ],
+        "col_K_K4_K14": [
+          0.933,
+          1.231,
+          0.84,
+          0.915,
+          1.175,
+          0.803,
+          0.938,
+          0.838,
+          1.016,
+          1.069,
+          1.063
+        ],
+        "target_range_formulas_G4_G14": 0,
+        "target_range_formulas_K4_K14": 0,
+        "workbook_total_formulas": 103
+      }
+    },
+    "net_new_hits": []
+  },
+  "limitations": [
+    "OpenAlex author works API returned HTTP 429; career ledger anchored on EuropePMC + PubMed E-utilities XML (124 strictly disambiguated records, 2004-2026).",
+    "ORCID 0000-0003-1512-7824 has 0 public works listed.",
+    "nature.com returned HTTP/2 502 CDN responses from R2 and very recent PMC13771016 fullTextXML was empty on EuropePMC; no bypassing attempted.",
+    "EMBO J 2025 (10.1038/s44318-025-00363-x, PMC11876641) supplementary links returned HTML stubs from PMC and were skipped cleanly."
+  ],
+  "hygiene": {
+    "raw_emails_in_deliverables": 0,
+    "home_path_leaks_in_deliverables": 0,
+    "r2_downloads_deleted": true
+  }
+}

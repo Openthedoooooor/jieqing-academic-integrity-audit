@@ -1,0 +1,103 @@
+{
+  "rank": 107,
+  "author": "Hongjie Yao (姚红杰)",
+  "orcid": "0000-0003-2144-0147",
+  "openalex_id": "A5051729484",
+  "seeds": [
+    "10.1038/s41392-026-02696-3",
+    "10.1038/s44318-024-00086-5"
+  ],
+  "modality": "Modality 3: Legal OA Image Forensics (AWS S3 pmc-oa-opendata + RootSIFT/HP-NCC 2-stage CV + mandatory local high-res read_file visual gate)",
+  "corpus_discovery": {
+    "europepmc_orcid_hits": 22,
+    "pubmed_orcid_hits": 22,
+    "pubmed_fullname_expanded_candidates": 58,
+    "verified_unique_records": 49,
+    "non_notice_research_records": 47,
+    "prior_notices_excluded_from_denom": 2,
+    "prior_notices": [
+      {
+        "year": 2017,
+        "pmid": "28388433",
+        "doi": "10.1016/j.stem.2017.03.014",
+        "journal": "Cell stem cell"
+      },
+      {
+        "year": 2015,
+        "pmid": "26316456",
+        "doi": "10.1038/ncb3235",
+        "journal": "Nature cell biology",
+        "note": "Corrigendum: The oncogene c-Jun impedes somatic cell reprogramming."
+      }
+    ],
+    "rejected_homonyms": 9,
+    "verified_by_era_all_non_notice": {
+      "Guangzhou_China": 44,
+      "NIH_US": 3
+    },
+    "pmc_fulltext_non_notice": 29,
+    "pmc_by_era": {
+      "Guangzhou_China": 26,
+      "NIH_US": 3
+    }
+  },
+  "s3_harvest_denominators": {
+    "pmc_targets": 29,
+    "s3_downloaded_ok": 25,
+    "s3_empty_or_no_imgs": 4,
+    "s3_unavailable_note": "3 NIH_US non-OA author manuscripts (2008 JBC, 2010 Genes Dev, 2012 BBA) + 1 2013 JBC (Guangzhou_China) had no legal S3 figure deposits",
+    "audited_by_era": {
+      "Guangzhou_China": 25,
+      "NIH_US": 0
+    },
+    "audited_by_author_role": {
+      "last_or_corr": 21,
+      "co_senior_or_late": 1,
+      "middle": 3
+    },
+    "total_s3_figures_downloaded": 149,
+    "md5_duplicate_s3_deposits_skipped": 3,
+    "unique_figures_cv_screened": 146,
+    "pairwise_cross_fig_and_cross_paper_pairs": 10585
+  },
+  "embo_press_s3_artifact_note": {
+    "pmcid": "PMC11099042",
+    "doi": "10.1038/s44318-024-00086-5",
+    "journal": "The EMBO Journal (2024)",
+    "classification": "BENIGN_PUBLISHER_S3_EXPORT_ARTIFACT",
+    "explanation": "EMBO Press XML figure deposit collided Expanded View numbering (Fig1=Figure EV1, Fig3=Figure EV2, Fig5=Figure EV3) with main figure numbering (Fig2=Figure 1, Fig6=Figure 3, Fig10=Figure 5), producing 3 byte-identical MD5 duplicate files on PMC S3. Excluded from fraud hits.",
+    "md5_duplicate_pairs": [
+      ["44318_2024_86_Fig1_HTML.jpg (Figure EV1)", "44318_2024_86_Fig2_HTML.jpg (Figure 1)"],
+      ["44318_2024_86_Fig3_HTML.jpg (Figure EV2)", "44318_2024_86_Fig6_HTML.jpg (Figure 3)"],
+      ["44318_2024_86_Fig5_HTML.jpg (Figure EV3)", "44318_2024_86_Fig10_HTML.jpg (Figure 5)"]
+    ]
+  },
+  "cv_and_visual_gate": {
+    "raw_cv_candidates": 22,
+    "by_kind": {
+      "intra_fig_copy_move": 14,
+      "intra_paper_cross_fig": 4,
+      "cross_paper": 4
+    },
+    "plates_rendered_and_visually_inspected": 22,
+    "visual_gate_resolution": "high",
+    "confirmed_l1_duplications": 0,
+    "confirmed_l2_duplications": 0,
+    "benign_fp_rejected": 22,
+    "overall_verdict": "CLEAN",
+    "clean_denominator": "25/25 (100.0%) legally OA S3-available papers CLEAN (146/146 unique figures screened; 0/22 candidate plates confirmed)"
+  },
+  "crossref_live_check": {
+    "checked": 25,
+    "resolved_ok": 15,
+    "timeouts_or_429": 10,
+    "retracted_found": 0,
+    "updates_found": 0
+  },
+  "hygiene": {
+    "r2_bulky_temp_deleted": true,
+    "r2_residual_size": "4.2M",
+    "home_path_leaks": 0,
+    "raw_email_leaks": 0
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "target": "Feng Rao (Rank 101)",
+  "orcid": "0000-0002-6038-6406",
+  "audit_date_utc": "2026-12-24",
+  "harvest_status": {
+    "total_non_notice_articles_screened": 41,
+    "nature_portfolio_non_notice": 9,
+    "pmc_linked_non_notice": 29,
+    "live_xlsx_files_downloaded": 0,
+    "net_new_ooxml_verdicts_this_run": 0,
+    "reason_live_download_blocked": {
+      "springer_nature_cdn": "static-content.springer.com returned HTTP 502 (x-cdn-origin: SNPaaS) and www.nature.com returned HTTP 502/503 on 2026-12-24T11:47-11:53Z",
+      "europepmc_bin": "europepmc.org/articles/.../bin/... returned HTTP 403 cf-mitigated: challenge (skipped cleanly, zero bypass)",
+      "pmc_bin": "pmc.ncbi.nlm.nih.gov/articles/instance/.../bin/... returned 1,816-byte HTML bot/JS stub (skipped cleanly, zero bypass)",
+      "ncbi_oa_fcgi": "www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi and ftp.ncbi.nlm.nih.gov/pub/pmc/oa_file_list.txt returned HTTP 404"
+    },
+    "discovered_pending_retry_pmc_xlsx_urls": [
+      {
+        "doi": "10.1038/s41467-024-48173-9",
+        "pmcid": "PMC11096176",
+        "author_role": "co_corresponding",
+        "has_existing_erratum": true,
+        "erratum_doi": "10.1038/s41467-024-49330-w",
+        "files": [
+          "41467_2024_48173_MOESM4_ESM.xlsx",
+          "41467_2024_48173_MOESM5_ESM.xlsx",
+          "41467_2024_48173_MOESM11_ESM.zip"
+        ]
+      },
+      {
+        "doi": "10.1038/s41467-021-22941-3",
+        "pmcid": "PMC8080631",
+        "author_role": "corresponding_last",
+        "is_seed": true,
+        "files": [
+          "41467_2021_22941_MOESM4_ESM.zip"
+        ]
+      },
+      {
+        "doi": "10.1038/s41467-026-76209-9",
+        "pmcid": "PMC13562552",
+        "author_role": "middle",
+        "lead_pi": "Keqiang Ye",
+        "files": [
+          "41467_2026_76209_MOESM4_ESM.xlsx"
+        ]
+      },
+      {
+        "doi": "10.1038/s41467-026-68375-7",
+        "pmcid": "PMC12808801",
+        "author_role": "middle",
+        "files": [
+          "41467_2026_68375_MOESM2_ESM.xlsx",
+          "41467_2026_68375_MOESM5_ESM.xlsx"
+        ]
+      }
+    ]
+  },
+  "prior_verified_master_csv_hits": [
+    {
+      "doi": "10.1038/s41589-025-02005-z",
+      "pmid": "40858937",
+      "year": "2026",
+      "journal": "Nature Chemical Biology",
+      "era": "SUSTech_China",
+      "author_role": "corresponding_last",
+      "fr_pos": "23/23",
+      "is_seed": true,
+      "status": "PRIOR_VERIFIED_MASTER_CSV",
+      "tier": "L1",
+      "redteam_verdict": "PRIORITY_INVESTIGATION",
+      "redteam_source": "ADV-17",
+      "cluster": "cluster_C53_sustech_ustc_sklmt",
+      "journal_notice_status": "CLEAN",
+      "mechanisms": [
+        "exact_block_copy"
+      ],
+      "summary": "0 XML <f> across all 5 affected workbooks. MOESM12::Fig. 5e: 10/10 non-zero OCRL timepoints (D5:D14) = exact 1.44000000x IP6 (E5:E14) to IEEE machine precision (max_rel_dev=1.6e-16). MOESM6::Fig. 2e: 12 consecutive IP6K2-/- cells (C14:C25) = exact (10/9)x C2:C13 rounded to 6 dec (max |0.9*v2-v1|=5e-7)."
+    },
+    {
+      "doi": "10.1038/s41467-021-22941-3",
+      "pmid": "33911083",
+      "year": "2021",
+      "journal": "Nature Communications",
+      "era": "SUSTech_China",
+      "author_role": "corresponding_last",
+      "fr_pos": "17/17",
+      "is_seed": true,
+      "status": "PRIOR_VERIFIED_MASTER_CSV",
+      "tier": "L1",
+      "redteam_verdict": "API_LOCKED_UNFLAGGED",
+      "redteam_source": "ADV-18/Live",
+      "cluster": "cluster_C81_sustech_sklmt_sz_siat_bgi",
+      "journal_notice_status": "CLEAN",
+      "mechanisms": [
+        "exact_block_copy",
+        "offset_tail_lock",
+        "clinical_patient_dup"
+      ],
+      "summary": "Fig 1a (WT mice, n=10): 8/10 consecutive mice shift by exact +0.4 g from Week 16 (N7:N14) to Week 17 (O7:O14) while the other 2/10 (N5:N6->O5:O6) both shift by exact +0.2 g; Fig 3c (MLN4924 body weights, n=5/group): additional constant-shift pattern."
+    },
+    {
+      "doi": "10.1038/s41467-026-76209-9",
+      "pmid": "42722647",
+      "year": "2026",
+      "journal": "Nature Communications",
+      "era": "SUSTech_China",
+      "author_role": "middle",
+      "fr_pos": "15/17",
+      "is_seed": false,
+      "status": "PRIOR_VERIFIED_MASTER_CSV",
+      "tier": "L1",
+      "redteam_verdict": "API_LOCKED_UNFLAGGED",
+      "redteam_source": "ADV-18/Live",
+      "cluster": "cluster_C81_sustech_sklmt_sz_siat_bgi",
+      "journal_notice_status": "CLEAN",
+      "lead_pi": "Keqiang Ye",
+      "mechanisms": [
+        "exact_block_copy",
+        "offset_tail_lock",
+        "affine_ratio_synthesis",
+        "clinical_patient_dup"
+      ],
+      "summary": "MIDDLE AUTHOR PAPER (lead PI: Keqiang Ye; zero guilt-by-association). Fig 3c (ECAR glycolysis): 12/12 timepoints of LAP1 Rep 3 (J3:J14) are exact rational scalings of Ctrl Rep 6 (G3:G14) (10/11x and 12/11x, max_rel_dev=8.4e-7). Fig 5e (C/EBPbeta-KO+LAP2, Cols N:Q): 4/4 replicates at 36h (R7) & 60h (R9) preserved."
+    }
+  ],
+  "s3_followup_triage_2026_12_24": {
+    "source": "pmc-oa-opendata.s3.amazonaws.com (R2, zero bypass, temp files cleaned via EXIT trap)",
+    "springer_cdn_recheck": {
+      "PMC11096176_MOESM4_ESM.xlsx": "HTTP 503",
+      "PMC8080631_MOESM4_ESM.zip": "HTTP 503",
+      "PMC13562552_MOESM4_ESM.xlsx": "HTTP 200",
+      "PMC12808801_MOESM2_ESM.xlsx": "HTTP 503"
+    },
+    "s3_workbooks_triaged": [
+      {
+        "pmcid": "PMC11096176",
+        "doi": "10.1038/s41467-024-48173-9",
+        "role": "co_corresponding",
+        "files_ok": [
+          "41467_2024_48173_MOESM4_ESM.xlsx (2 sheets, 0 alerts)",
+          "41467_2024_48173_MOESM5_ESM.xlsx (1 sheet, 0 alerts)",
+          "41467_2024_48173_MOESM11_ESM.zip -> Source Data/Source Data.xlsx (11 sheets, 0 <f> tags)"
+        ],
+        "automated_cues_pending_header_check": [
+          "Source Data.xlsx :: Fig.3 C3->C7 exact diff=0.0 (33/43 rows, R4-R54) — NOT promoted to L1/L2 pending manual column-header inspection"
+        ]
+      },
+      {
+        "pmcid": "PMC8080631",
+        "doi": "10.1038/s41467-021-22941-3",
+        "role": "corresponding_last (Seed #1)",
+        "files_ok": [
+          "41467_2021_22941_MOESM4_ESM.zip (12 .xlsx workbooks: Fig 1-7, Supp Fig 1-5)"
+        ],
+        "automated_cues": [
+          "Fig 1.xlsx (Fig 1a): 6 within-col dup cues; Fig 2b (1); Fig 3b & 3e (2); Fig S1g (1); Fig S5c (1) — master-ledger Seed #1 already records verified +0.4 g/+0.2 g exact shifts in Fig 1a"
+        ]
+      },
+      {
+        "pmcid": "PMC12808801",
+        "doi": "10.1038/s41467-026-68375-7",
+        "role": "middle",
+        "files_ok": [
+          "41467_2026_68375_MOESM2_ESM.xlsx (Oligonucleotides, 1 sheet, 0 alerts)"
+        ]
+      }
+    ],
+    "incomplete_s3_downloads_skipped": [
+      "PMC13562552/41467_2026_76209_MOESM4_ESM.xlsx (truncated/non-zip on S3)",
+      "PMC12808801/41467_2026_68375_MOESM5_ESM.xlsx (truncated/non-zip on S3)"
+    ]
+  },
+  "clean_denominator_note": "Cannot assign a final live OOXML CLEAN/HIT denominator for the remaining non-S3 Nature Portfolio papers (10.1038/s42255-021-00468-7, 10.1038/s42255-024-01051-6, 10.1038/s44324-026-00100-w, 10.1038/ncomms2623) until SNPaaS CDN recovers from HTTP 502/503."
+}
