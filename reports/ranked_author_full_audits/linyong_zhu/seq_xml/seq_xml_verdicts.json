@@ -1,0 +1,205 @@
+{
+  "audit_id": "Batch7_#2_R32_Linyong_Zhu_SeqXML",
+  "author": "Linyong Zhu",
+  "author_zh": "朱麟勇",
+  "orcid": "0000-0002-0398-7213",
+  "openalex_id": "A5006050211",
+  "affiliations": [
+    "East China University of Science and Technology (ECUST)",
+    "Shanghai Jiao Tong University (SJTU)"
+  ],
+  "domain_guardrail": "Fluorescent biosensors, optogenetics, synthetic biology, biomaterials, and hydrogels. Plasmid cloning, promoter/terminator, bacterial 16S rRNA, and mutagenesis primers were explicitly excluded from mammalian RefSeq mismatch flagging.",
+  "corpus_denominator": {
+    "openalex_works": 169,
+    "epmc_orcid_records": 39,
+    "epmc_name_aff_records": 107,
+    "verified_unique_works": 170,
+    "purged_homonyms": 0,
+    "pmcids_resolved": 36,
+    "xmls_downloaded": 36,
+    "full_body_jats_xmls_audited": 33,
+    "xml_status_counts": {
+      "epmc_xml": 28,
+      "ncbi_efetch_stub": 3,
+      "ncbi_efetch_xml": 5
+    }
+  },
+  "oligo_audit": {
+    "total_xml_oligo_occurrences_15_60nt": 33,
+    "unique_xml_oligos_extracted": 27,
+    "excluded_synthetic_vector_bacterial_oligos": [
+      {
+        "pmcid": "PMC12513075",
+        "target": "Bacterial 16S rRNA V3-V4 338F",
+        "seq": "ACTCCTACGGGAGGCAGCAG",
+        "reason": "bacterial_16S_universal"
+      },
+      {
+        "pmcid": "PMC6714056",
+        "target": "SP6 promoter",
+        "seq": "CCATGATTACGCCAAGCTATTTAG",
+        "reason": "vector_promoter"
+      },
+      {
+        "pmcid": "PMC6714056",
+        "target": "SV40 poly(A) terminator",
+        "seq": "CGCTTACAATTTACGCCTTAAGATAC",
+        "reason": "vector_terminator"
+      },
+      {
+        "pmcid": "PMC7323873",
+        "target": "5PPGK (PGK-neo cassette)",
+        "seq": "GGGGCTGCTAAAGCGCAT",
+        "reason": "synthetic_knockout_cassette"
+      }
+    ],
+    "endogenous_mammalian_oligos_audited": 24,
+    "unique_endogenous_mammalian_seqs_verified": 23,
+    "verification_methods": [
+      "NCBI QBLAST (core_nt, RID=JT44YNUH014)",
+      "Ensembl REST API exact transcript/genomic locus check (human GRCh38, mouse GRCm39, rat mRatBN7.2)",
+      "Manual literature check for canonical JAX/Greider mTR-COM (Terc) genotyping primer"
+    ],
+    "confirmed_blast_wrong_gene_l1_count": 0,
+    "confirmed_structural_l1_count": 1,
+    "oa_supplements_note": "29/30 unique non-source-data supplementary URLs attempted from PMC bin endpoints returned HTML interstitials rather than binary PDF/DOCX payloads (0 extracted supplementary oligos); they were purged and excluded from the denominator."
+  },
+  "confirmed_l1_findings": [
+    {
+      "severity": "L1",
+      "category": "F_eq_R_identical_primer_pair",
+      "pmcid": "PMC5932483",
+      "doi": "10.1155/2018/7061898",
+      "year": 2018,
+      "journal": "Stem Cells International",
+      "title": "Low Magnitude of Compression Enhances Biosynthesis of Mesenchymal Stem Cells towards Nucleus Pulposus Cells via the TRPV4-Dependent Pathway",
+      "author_role": "Co-author (9th of 10); corresponding author is Qiang Zhou*",
+      "gene": "GAPDH",
+      "reported_product_size": "532 bp",
+      "forward_seq": "GGAGTTGCTGTTGAAGTCGCA",
+      "reverse_seq": "GGAGTTGCTGTTGAAGTCGCA",
+      "verification": "Exact verbatim duplication in Table 1: both Forward and Reverse rows list 5'-GGAGTTGCTGTTGAAGTCGCA-3'. Ensembl REST confirms this oligo maps to mouse Gapdh (ENSMUST00000484841, minus strand, pos 915), i.e., the Reverse primer was pasted into both Forward and Reverse entries. The other 3 pairs in Table 1 (Aggrecan, Type II Collagen alpha1, Sox-9) are verified on-target.",
+      "fair_attribution_note": "Table 1 reporting/copy-paste error in a paper where Linyong Zhu is a non-corresponding co-author."
+    }
+  ],
+  "verified_on_target_endogenous_pairs": [
+    {
+      "pmcid": "PMC10560847",
+      "gene": "MT-ND1 (human mtDNA)",
+      "status": "ON_TARGET",
+      "evidence": "Ensembl GRCh38 MT-ND1 (+1997 / -2129, 153 bp amplicon) + QBLAST 21/21"
+    },
+    {
+      "pmcid": "PMC10560847",
+      "gene": "HBB (human beta-globin)",
+      "status": "ON_TARGET",
+      "evidence": "Ensembl GRCh38 HBB (-3733 / +3485, 268 bp amplicon)"
+    },
+    {
+      "pmcid": "PMC10701361",
+      "gene": "Arg1 (rat)",
+      "status": "ON_TARGET",
+      "evidence": "QBLAST 23/23 & 22/22 Rattus norvegicus Arg1"
+    },
+    {
+      "pmcid": "PMC10701361",
+      "gene": "Mrc1 (rat)",
+      "status": "ON_TARGET",
+      "evidence": "Ensembl ENSRNOT00000024736 (-3030 / +2882, 166 bp amplicon)"
+    },
+    {
+      "pmcid": "PMC10701361",
+      "gene": "GAPDH (cross-species)",
+      "status": "ON_TARGET",
+      "evidence": "F matches rat/mouse/human Gapdh; R matches human GAPDH (ENST00000466525) & primate GAPDH 21/21"
+    },
+    {
+      "pmcid": "PMC5555402",
+      "gene": "NADK shRNA #1, #2 (human)",
+      "status": "ON_TARGET",
+      "evidence": "QBLAST 21/21 NADK"
+    },
+    {
+      "pmcid": "PMC5555402",
+      "gene": "G6PD shRNA #1, #2 (human)",
+      "status": "ON_TARGET",
+      "evidence": "QBLAST 21/21 G6PD"
+    },
+    {
+      "pmcid": "PMC5932483",
+      "gene": "Aggrecan (Acan)",
+      "status": "ON_TARGET",
+      "evidence": "QBLAST 21/21 Acan"
+    },
+    {
+      "pmcid": "PMC5932483",
+      "gene": "Type II Collagen alpha1 (Col2a1)",
+      "status": "ON_TARGET",
+      "evidence": "Ensembl ENSMUST00000088355 (+390) / ENSMUST00000498198 (-710)"
+    },
+    {
+      "pmcid": "PMC5932483",
+      "gene": "Sox-9 (Sox9)",
+      "status": "ON_TARGET",
+      "evidence": "Ensembl ENSMUST00000000579 (+685 / -859, 194 bp amplicon matches reported 194 bp)"
+    },
+    {
+      "pmcid": "PMC7323873",
+      "gene": "mTR / Terc genotyping (mTRWtF, mTRR)",
+      "status": "ON_TARGET",
+      "evidence": "mTRWtF exact match chr3 Terc (-18936); mTRR 22/23 match (+18754, ~204 bp WT product), canonical Greider/JAX mTR-COM primer"
+    }
+  ],
+  "iclac_v14_audit": {
+    "full_body_xmls_scanned": 33,
+    "high_risk_classic_misidentified_lines_hits": 0,
+    "iclac_l2_findings_count": 3,
+    "iclac_l2_findings": [
+      {
+        "severity": "L2",
+        "registration_id": "ICLAC-00535",
+        "cellosaurus": "CVCL_0022",
+        "cell_line": "U-87 MG (ATCC/CBAS distributed stock)",
+        "pmcid": "PMC10264356",
+        "doi": "10.1038/s41421-023-00546-y",
+        "year": 2023,
+        "journal": "Cell Discovery",
+        "context": "U87-SNAPf-expressing cells used for subcutaneous xenograft tumors in ICR mice.",
+        "note": "Listed in ICLAC Table 1 as misidentified glioblastoma line of unknown origin (Allen et al., 2016; does not match original 1968 Uppsala patient tumor). Remains a human glioblastoma line; classified conservatively as L2 lineage note."
+      },
+      {
+        "severity": "L2",
+        "registration_id": "ICLAC-00535",
+        "cellosaurus": "CVCL_0022",
+        "cell_line": "U-87 MG (Cell Bank of Chinese Academy of Science)",
+        "pmcid": "PMC7840992",
+        "doi": "10.1038/s41467-021-20913-1",
+        "year": 2021,
+        "journal": "Nature Communications",
+        "author_role": "Middle author (7th of 10); Haifeng Ye*, Yi Yang* corresponding",
+        "context": "U-87 cells (Cell Bank of Chinese Academy of Science) maintained in DMEM for biosensor/optogenetic experiments.",
+        "note": "ICLAC-00535 Table 1 lineage note (L2, non-misconduct)."
+      },
+      {
+        "severity": "L2",
+        "registration_id": "ICLAC-00535",
+        "cellosaurus": "CVCL_0022",
+        "cell_line": "U-87 MG (U87)",
+        "pmcid": "PMC4427571",
+        "doi": "10.1016/j.cmet.2015.04.009",
+        "year": 2015,
+        "journal": "Cell Metabolism",
+        "author_role": "Middle author (15th of 20); Yi Yang senior",
+        "context": "U87 cancer cell line profiled for cytosolic NAD+/NADH ratio using SoNar sensor.",
+        "note": "Published prior to Allen et al. (2016) re-characterization of ATCC U-87 MG; L2 historical lineage note only."
+      }
+    ]
+  },
+  "closed_form_math_audit": {
+    "statcheck_tests_found": 0,
+    "statcheck_flags": 0,
+    "clinical_or_hr_rr_ci_found": 0,
+    "clinical_or_hr_rr_ci_flags": 0,
+    "note": "Chemistry / synthetic biology / fluorescent biosensor / biomaterials corpus contained zero statcheck-formatted t/F/chi2/r test strings and zero clinical OR/HR/RR/CI tables in the 33 full-body JATS XMLs."
+  }
+}

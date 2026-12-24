@@ -1,0 +1,113 @@
+{
+  "author": "Baosheng Guo",
+  "orcid": "0000-0002-4510-5418",
+  "openalex_id": "A5080047229",
+  "xml_denominator": 47,
+  "unique_oligos_audited": 55,
+  "confirmed_l1_verdicts": [
+    {
+      "verdict_id": "R35-BLAST-L1-001",
+      "severity": "L1",
+      "type": "wrong_species_primer_pair",
+      "pmcid": "PMC6783548",
+      "doi": "10.1038/s41467-019-12163-z",
+      "year": 2019,
+      "journal": "Nature Communications",
+      "title": "HIF1α inhibition facilitates Leflunomide-AHR-CRP signaling to attenuate bone erosion in CRP-aberrant rheumatoid arthritis",
+      "baosheng_guo_role": "middle",
+      "baosheng_guo_position": "11 of 18 (non-corresponding; senior/corresponding lab: Hong Kong Baptist University)",
+      "declared_target": "HIF1α (mouse/human rheumatoid arthritis qRT-PCR)",
+      "sequences": [
+        {
+          "orientation": "sense/forward",
+          "seq_5_to_3": "TCCATTATGAGGCTGACCATC",
+          "len_nt": 21,
+          "qblast_nt_top_hits": [
+            "Phasianus colchicus HIF1A (XR_016467145, XM_090141808, XM_090141807) — 21/21 (100%)",
+            "Meleagris gallopavo HIF1A (XM_085225793, XM_085225794, XR_014883777) — 21/21 (100%)"
+          ],
+          "mouse_human_rat_hif1a_hit": "None significant"
+        },
+        {
+          "orientation": "antisense/reverse",
+          "seq_5_to_3": "CCATCCTCAGAAAGCACCATA",
+          "len_nt": 21,
+          "qblast_nt_top_hits": [
+            "Coturnix japonica HIF1A (XR_014946810, XM_085549567, XR_014946811) — 21/21 (100%)",
+            "Phasianus colchicus HIF1A (XR_016467145, XM_090141808, XM_090141807) — 21/21 (100%)"
+          ],
+          "mouse_human_rat_hif1a_hit": "None significant"
+        }
+      ],
+      "in_paper_controls_verified": [
+        "CRP F/R (ATGGAGAAGCTACTCTGGTGC / ACACACAGTAAAGGTGTTCAGTG) -> Mus musculus Crp NM_007768.4 (21/21, 23/23)",
+        "TRAP5b F/R (GCAACATCCCCTGGTATGTG / GCAAACGGTAGTAAGGGCTG) -> Mus musculus Acp5 NM_007388.3 (20/20, 20/20)",
+        "GAPDH F/R (AGGTCGGTGTGAACGGATTTG / TGTAGACCATGTAGTTGAGGTCA) -> Mus musculus Gapdh NM_001411840.1/NM_001411841.1 (21/21, 23/23)"
+      ],
+      "anti_fp_checks": {
+        "chicken_mention_in_paper": "Single mention only: 'immunization with chicken-derived collagen type II' for the CIA mouse model; no avian cells or tissues were studied.",
+        "prior_correction_check": "PMC7308310 / 10.1038/s41467-020-16901-6 (Author Correction, 2020-06-22) corrected Figs. 4i (ARNT) and 5a (HIF1alpha) Western blot lanes from wrong membranes, but did NOT correct or mention the HIF1alpha primer sequences."
+      }
+    }
+  ],
+  "iclac_l2_verdicts": [],
+  "closed_form_math_verdicts": [],
+  "ruled_out_stage1_false_positives_and_exclusions": [
+    {
+      "pmcid": "PMC5798567",
+      "year": 2018,
+      "role": "middle",
+      "count": 8,
+      "reason": "Sentence-label off-by-one extraction artifact in semicolon-delimited body text. Verbatim XML check + local/NCBI BLAST confirm every primer pair matches its true declared target: rat GAPDH, rat Ihh (NM_053384, 20/20), Col2a1 (23/23, 21/21), Acan (20/20, 20/20), Col10a1 (20/20, 20/20), Mmp13 (20/20, 20/20), Runx2 (20/20, 20/20), and universal 18S rRNA."
+    },
+    {
+      "pmcid": "PMC12648000",
+      "year": 2025,
+      "role": "corresponding_last",
+      "count": 3,
+      "reason": "Verbatim XML + NCBI QBLAST confirm all 3 siRNAs match declared targets: mouse Crtac1 (19/19), human CRTAC1 (21/21), and human SIRT3 (19/19)."
+    },
+    {
+      "pmcid": "PMC5117750",
+      "year": 2016,
+      "role": "middle",
+      "count": 6,
+      "reason": "NCBI QBLAST confirms all 4 HIF-1alpha oligos (shRNA #1, shRNA #2, F, R) are 100% exact Rattus norvegicus Hif1a matches (19/19, 19/19, 21/21, 20/20), and both beta-actin primers match Actb."
+    },
+    {
+      "pmcid": "PMC9745557",
+      "year": 2022,
+      "role": "corresponding_last",
+      "count": 1,
+      "reason": "si-Mef2c (GCATTGAACAAGAAAGAAA) is a 19/19 exact match to Mus musculus Mef2c (NM_025282.4)."
+    },
+    {
+      "pmcid": "PMC4632726",
+      "year": 2015,
+      "role": "middle",
+      "count": 4,
+      "reason": "Synthetic SELEX aptamers (Macugen, Sgc8, TD05, ARC1779) — properly excluded per 0% FP policy."
+    },
+    {
+      "pmcid": "PMC5508976",
+      "year": 2015,
+      "role": "middle",
+      "count": 4,
+      "reason": "Synthetic SELEX ssDNA library primers and random control sequence (Rd) — properly excluded per 0% FP policy."
+    },
+    {
+      "pmcid": "PMC4786676",
+      "year": 2016,
+      "role": "middle",
+      "count": 4,
+      "reason": "miR-214-3p gRNA oligos and 3'-end uridylated/adenylated isoform detection oligos (exact Mir214 match) — properly excluded."
+    },
+    {
+      "pmcid": "PMC3921145",
+      "year": 2014,
+      "role": "middle",
+      "count": 7,
+      "reason": "Japanese medaka (Oryzias latipes) fish bone-metabolism study primers (ChgH, ERalpha, Vtg1, Vtg2) — non-mammalian species outside human/mouse/rat RefSeq DB."
+    }
+  ]
+}

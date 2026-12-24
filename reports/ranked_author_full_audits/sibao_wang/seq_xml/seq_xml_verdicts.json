@@ -1,0 +1,170 @@
+{
+  "author": "Sibao Wang (王四宝)",
+  "orcid": "0000-0002-5880-0815",
+  "openalex_id": "A5012376501",
+  "affiliation_canonical": "CAS Key Laboratory of Insect Developmental and Evolutionary Biology, CEMPS / SIPPE, Chinese Academy of Sciences, Shanghai; earlier Johns Hopkins Malaria Research Institute",
+  "model_organism_guardrail": "Non-mammalian (Anopheles, Aedes, Culex, Plasmodium, Serratia, Chromobacterium, Beauveria, Metarhizium). Zero human/mouse RefSeq mismatch claims applied.",
+  "denominator": {
+    "career_corpus_identity_pinned": 92,
+    "homonyms_purged": 16,
+    "with_pmcid": 37,
+    "xml_fullbody_audited": 30,
+    "xml_stubs_excluded": 7,
+    "springer_nature_oa_supp_xlsx_downloaded": 12,
+    "oligos_audited_total": 142,
+    "oligos_from_xml_tables": 0,
+    "oligos_from_xml_inline": 39,
+    "oligos_from_supp_excel": 103,
+    "papers_with_oligos": 12,
+    "iclac_v14_table1_patterns_loaded": 521
+  },
+  "oligo_forensics": {
+    "confirmed_L1_oligo_issues": 0,
+    "raw_structural_candidates_adjudicated_clean": [
+      {
+        "pmcid": "PMC6754459",
+        "doi": "10.1038/s41467-019-12323-1",
+        "year": 2019,
+        "type": "F_EQUALS_RC_R",
+        "gene_label": "DLR-Spz4-mut-F / DLR-Spz4-mut-R",
+        "seq_f": "CAGAAAGAACCCGGTCAGGTTAATGGTC",
+        "seq_r": "GACCATTAACCTGACCGGGTTCTTTCTG",
+        "adjudication": "CLEAN_LEGITIMATE_DESIGN",
+        "rationale": "Site-directed mutagenesis primer pair (-mut-F / -mut-R) for dual-luciferase reporter assay; exact reverse-complement design is expected and correct by protocol."
+      },
+      {
+        "pmcid": "PMC6754459",
+        "doi": "10.1038/s41467-019-12323-1",
+        "year": 2019,
+        "type": "CROSS_GENE_DUPLICATE_SAME_PAPER",
+        "gene_label": "milR1-p2 / qmilR1-F / inline 'strand'",
+        "seq": "TGACTGGCTGTTAATTGACTGG",
+        "adjudication": "CLEAN_SAME_LOCUS_REUSE",
+        "rationale": "All three labels refer to the exact same fungal microRNA-like RNA (milR1) — genotyping primer milR1-p2, qRT-PCR primer qmilR1-F, and body-prose mention of the milR1 strand. Not a cross-gene swap."
+      }
+    ],
+    "dsgfp_hijack_hits": 0,
+    "cross_paper_diff_gene_notes": 0,
+    "qblast_core_nt_spot_check": {
+      "submitted": 7,
+      "completed_ok": 6,
+      "off_target_hijacks_found": 0,
+      "summary": [
+        {
+          "pmcid": "PMC6754459",
+          "reason": "F_EQUALS_RC_R",
+          "label": "dl-spz4-mut",
+          "len": 28,
+          "status": "ok",
+          "top_hit": {
+            "acc": "AP043655",
+            "def": "Pseudomonas capsici 9901 DNA, complete genome",
+            "ident": "24/26",
+            "evalue": "5.43443"
+          }
+        },
+        {
+          "pmcid": "PMC6754459",
+          "reason": "CROSS_GENE_DUPLICATE_SAME_PAPER",
+          "label": "['mil-p2', 'qmil', 'strand']",
+          "len": 22,
+          "status": "timeout",
+          "top_hit": null
+        },
+        {
+          "pmcid": "PMC13379395",
+          "reason": "spot_check_on_target",
+          "label": "sequence",
+          "len": 21,
+          "status": "ok",
+          "top_hit": {
+            "acc": "XM_061867864",
+            "def": "PREDICTED: Cydia pomonella catalase-like (LOC133530048), mRNA",
+            "ident": "20/20",
+            "evalue": "18.984"
+          }
+        },
+        {
+          "pmcid": "PMC11873228",
+          "reason": "spot_check_on_target",
+          "label": "",
+          "len": 23,
+          "status": "ok",
+          "top_hit": {
+            "acc": "PX367284",
+            "def": "Plastid transformation vector pAL5, complete sequence",
+            "ident": "23/23",
+            "evalue": "0.446354"
+          }
+        },
+        {
+          "pmcid": "PMC12146734",
+          "reason": "spot_check_on_target",
+          "label": "forward",
+          "len": 20,
+          "status": "ok",
+          "top_hit": {
+            "acc": "OZ524765",
+            "def": "MAG: Blastocatellia bacterium isolate MFD15207.bin.c.110 genome assembly, chromosome: 1",
+            "ident": "20/20",
+            "evalue": "18.9863"
+          }
+        },
+        {
+          "pmcid": "PMC12647148",
+          "reason": "spot_check_on_target",
+          "label": "sequence",
+          "len": 20,
+          "status": "ok",
+          "top_hit": {
+            "acc": "OZ497419",
+            "def": "RS1_1.14_CRO_0_19_Tn2",
+            "ident": "20/20",
+            "evalue": "18.9863"
+          }
+        },
+        {
+          "pmcid": "PMC10433860",
+          "reason": "spot_check_on_target",
+          "label": "ends",
+          "len": 20,
+          "status": "ok",
+          "top_hit": {
+            "acc": "OZ497419",
+            "def": "RS1_1.14_CRO_0_19_Tn2",
+            "ident": "20/20",
+            "evalue": "18.9863"
+          }
+        }
+      ]
+    }
+  },
+  "iclac_v14_table1_audit": {
+    "source": "ICLAC Register Version 14 Table 1 (no authentic stock)",
+    "patterns_screened": 521,
+    "insect_and_noise_excluded": true,
+    "confirmed_L2_hits": [
+      {
+        "pmcid": "PMC13714836",
+        "doi": "10.1021/jacsau.6c00996",
+        "journal": "JACS Au",
+        "year": 2026,
+        "title": "N-Acyl Hemiperaminals: From Bioactive Skeleton Editing of Artemisinin to Programmable Handles for α-Amido Functionalization and Bioactive Peroxides",
+        "cell_line": "BGC-823",
+        "iclac_id": "ICLAC-00570",
+        "contaminating_cell_line": "HeLa (CVCL_0030)",
+        "severity": "L2_ICLAC_TABLE1_NO_AUTHENTIC_STOCK",
+        "author_role": "co-corresponding author (CEMPS CAS Shanghai) alongside Xiamen University medicinal chemistry & cancer pharmacology co-corresponding authors (Ting Lin*, Xianming Deng*, Xiao Zheng*)",
+        "context": "exhibited remarkable antiproliferative activities against a broad panel of cancer cells, including stomach cancer cells BGC-823, esophageal cancer cells SKGT4 and Kyse450, melanoma cells A375 and B16, pancreatic cancer cells Mia-Paca2, leukemia cells K562",
+        "fair_attribution_note": "Cancer-cell antiproliferation screening was conducted within a multi-institution Xiamen University + CEMPS CAS artemisinin-derivative collaboration; BGC-823 is an ICLAC Table-1 HeLa-contaminated line with no known authentic stock."
+      }
+    ]
+  },
+  "closed_form_math": {
+    "statcheck_tests_checked": 0,
+    "statcheck_issues": 0,
+    "or_hr_rr_ci_checked": 0,
+    "or_hr_rr_ci_issues": 0,
+    "note": "Basic-science vector-biology/microbiology/mycology corpus rarely reports APA-style t(df)/F(df1,df2) inline or clinical OR/HR/RR 95% CIs."
+  }
+}

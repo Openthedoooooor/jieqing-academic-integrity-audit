@@ -1,0 +1,180 @@
+{
+  "author": "Biao Yan (颜标)",
+  "orcid": "0000-0002-7338-6413",
+  "openalex_id": "A5058567619",
+  "batch_rank": "Batch 8 #1 — R36",
+  "career_corpus": {
+    "total_discovered": 156,
+    "kept_after_homonym_purge": 136,
+    "purged_homonyms": 20,
+    "with_pmcid": 80,
+    "xml_fetched": 72,
+    "xml_status_counts": {
+      "NO_PMCID": 56,
+      "FETCHED_EPMC": 72,
+      "UNAVAILABLE": 8
+    }
+  },
+  "seed_dois": [
+    {
+      "doi": "10.1002/mco2.728",
+      "pmcid": "PMC11450254",
+      "seed_type": "Image Forensics (cross-paper reuse)",
+      "xml_audited": true,
+      "seq_xml_status": "CLEAN_NO_SEQ_XML_L1"
+    },
+    {
+      "doi": "10.1167/iovs.66.4.26",
+      "pmcid": "PMC12005444",
+      "seed_type": "Image Forensics (cross-paper reuse)",
+      "xml_audited": true,
+      "seq_xml_status": "CLEAN_NO_SEQ_XML_L1"
+    },
+    {
+      "doi": "10.1186/s12951-024-03079-y",
+      "pmcid": "PMC11756024",
+      "seed_type": "Primer BLAST (cross-gene copy-paste)",
+      "xml_audited": true,
+      "seq_xml_status": "CONFIRMED_L1_SEED_REPRODUCED"
+    }
+  ],
+  "oligo_audit": {
+    "xml_oligos_extracted": 52,
+    "xml_papers_with_oligos": 12,
+    "supp_links_found": 29,
+    "supp_files_downloaded": 8,
+    "supp_oligos_extracted": 158,
+    "supp_papers_with_oligos": 3,
+    "total_oligos_audited": 210,
+    "confirmed_blast_l1_count": 1,
+    "net_new_blast_l1_count": 0
+  },
+  "confirmed_blast_l1s": [
+    {
+      "is_seed": true,
+      "verdict": "L1_CONFIRMED_VERBATIM_CROSS_GENE_COPY_PASTE",
+      "doi": "10.1186/s12951-024-03079-y",
+      "pmcid": "PMC11756024",
+      "pmid": "39844301",
+      "year": 2025,
+      "journal": "Journal of Nanobiotechnology",
+      "supp_file": "12951_2024_3079_MOESM1_ESM.docx",
+      "location": "Table 1, Row 4, Col 2 (ICAM-1 Forward primer)",
+      "declared_gene": "ICAM-1",
+      "declared_role": "Forward",
+      "offending_seq": "CTTGGTGAGGTTTGATCCGC",
+      "actual_paired_reverse_seq": "TAGACACTTGAGCTCGGGCA",
+      "duplicated_from": "VEGFA Reverse primer (Table 1, row immediately above)",
+      "local_blast_top_hit": {
+        "sseqid": "ref|NM_001171628.2|",
+        "pident": 100.0,
+        "length": 20,
+        "mismatch": 0,
+        "evalue": 0.005,
+        "stitle": "Homo sapiens vascular endothelial growth factor A (VEGFA), transcript variant 6, mRNA"
+      },
+      "online_ncbi_qblast_status": "READY(RID=JT5AJUA7016)",
+      "online_ncbi_qblast_top_lines": [
+        "NM_001025366.3 Homo sapiens vascular endothelial growth factor...  37.4    0.017  100%",
+        "NM_001025370.3 Homo sapiens vascular endothelial growth factor...  37.4    0.017  100%",
+        "NM_001287044.2 Homo sapiens vascular endothelial growth factor...  37.4    0.017  100%",
+        "NM_001025368.3 Homo sapiens vascular endothelial growth factor...  37.4    0.017  100%",
+        "NM_001033756.3 Homo sapiens vascular endothelial growth factor...  37.4    0.017  100%",
+        "NM_003376.6 Homo sapiens vascular endothelial growth factor A ...  37.4    0.017  100%"
+      ],
+      "moesm_table1_rows": [
+        [
+          "Gene",
+          "Forward primer sequence (5'-3')",
+          "Reverse primer sequence (3'-5')"
+        ],
+        [
+          "VEGFA",
+          "GGAGGAGGGCAGAATCATCAC",
+          "CTTGGTGAGGTTTGATCCGC"
+        ],
+        [
+          "ANGPT2",
+          "AACTTTCGGAAGAGCATGGAC",
+          "CGAGTCATCGTATTCGAGCGG"
+        ],
+        [
+          "ICAM-1",
+          "CTTGGTGAGGTTTGATCCGC",
+          "TAGACACTTGAGCTCGGGCA"
+        ]
+      ]
+    }
+  ],
+  "iclac_v14_audit": {
+    "xml_scanned": 72,
+    "raw_hits": 1,
+    "confirmed_l2_count": 0,
+    "cleared_false_positives": [
+      {
+        "pmcid": "PMC5906557",
+        "doi": "10.1038/s41419-018-0481-5",
+        "cell_line": "SMMC-7721",
+        "iclac_id": "ICLAC-00554",
+        "reason_cleared": "Reference-list mention ONLY (Ref. #50: Wang et al., BMC Cancer 2013); not used experimentally in Methods or Results."
+      }
+    ]
+  },
+  "closed_form_math_audit": {
+    "xml_scanned": 72,
+    "confirmed_issues": 0,
+    "notes": "0 statcheck / clinical OR/HR/RR/CI equation anomalies detected across 72 JATS XMLs."
+  },
+  "cleared_xml_and_supp_candidates": [
+    {
+      "pmcid": "PMC11167814",
+      "item": "tRNA-Cys-5-0007 agomir/antagomir",
+      "reason": "tRNA-derived small RNA, not a protein-coding primer"
+    },
+    {
+      "pmcid": "PMC11268071",
+      "item": "Scr siRNA (GGAGGAAGUAUAUGUGAAGAA)",
+      "reason": "Negative control scramble; only 19/21 mm=1 E=5.1 to predicted ncRNA Gm57579"
+    },
+    {
+      "pmcid": "PMC11268071",
+      "item": "CATGTACGTTGCTATCCAGGC",
+      "reason": "Parser misattributed β-actin (ACTB) F primer to adjacent Mgarp; 100% match to ACTB NM_001101.5"
+    },
+    {
+      "pmcid": "PMC11721595",
+      "item": "tsRNA-Gln-i-0095 mimic/inhibitor",
+      "reason": "tRNA-derived small RNA, not a protein-coding primer"
+    },
+    {
+      "pmcid": "PMC12412581",
+      "item": "CHKA siRNA (GCAAGGTTTGATGCCTATT)",
+      "reason": "100% match to intended target CHKA NR_164782.1"
+    },
+    {
+      "pmcid": "PMC7575816",
+      "item": "GAPDH R (CTCTCTTGCTCTCAGTATCCTTGCT)",
+      "reason": "Rat study (Rattus norvegicus) — hm_refseq_rna covers human/mouse only"
+    },
+    {
+      "pmcid": "PMC9239035",
+      "item": "Scr siRNA (TTCTCCGAACGTGTCACG) & miR-620 mimic",
+      "reason": "Standard commercial scramble NC (E=40.0) & exact MIR620 NR_030351.1 mimic"
+    },
+    {
+      "pmcid": "PMC5975579",
+      "item": "SLC5A2/CDK11A/FOCAD Sanger gDNA primers",
+      "reason": "Genomic DNA Sanger validation flanking/paralog/Alu primers (CDK11A/CDK11B tandem paralogs)"
+    },
+    {
+      "pmcid": "PMC5906557",
+      "item": "CDKN1AWT/CDKN1AMU shared primer GGGGCCTCACCGCTCGAG",
+      "reason": "Legitimate WT/MUT luciferase reporter cloning primer sharing one flanking site"
+    },
+    {
+      "pmcid": "PMC11756024",
+      "item": "mimic/agomir, inhibitor/antagomir, NC pairs",
+      "reason": "Legitimate identical commercial sequence pairs for matched reagents"
+    }
+  ]
+}

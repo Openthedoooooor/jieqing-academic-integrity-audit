@@ -1,0 +1,222 @@
+{
+  "author": "Tianxin Lin",
+  "author_zh": "林天歆",
+  "orcid": "0000-0003-3180-8697",
+  "openalex_id": "A5003905939",
+  "rank_batch": "Rank #33 (Batch 7 #3)",
+  "ncbi_nt_qblast_rid": "JT4TN96H014",
+  "ncbi_nt_qblast_status": "READY",
+  "confirmed_l1_papers": [
+    {
+      "paper_id": "S1",
+      "category": "SEED_REVERIFIED",
+      "doi": "10.1002/advs.202405997",
+      "pmcid": "PMC11558147",
+      "year": 2024,
+      "journal": "Advanced Science",
+      "title": "PTBP1 Regulates DNMT3B Alternative Splicing by Interacting With RALY to Enhance the Radioresistance of Prostate Cancer",
+      "author_role": "co_corresponding",
+      "pi_or_corresponding": "Shoumin Bai; Tianxin Lin; Xu Chen",
+      "severity": "L1",
+      "mechanism": "wrong_gene_siRNA_and_primer_swap",
+      "source_file": "ADVS-11-2405997-s001.docx (Wiley OA supp; PMC automated binary gate returned HTML challenge, S3 404; sequence verified via master ledger + targeted NCBI nt QBLAST)",
+      "evidence": [
+        {
+          "declared_label": "Si-DUSP2",
+          "sequence": "CGAACUCGAAAUAACAACATT",
+          "dna_core_19nt": "CGAACTCGAAATAACAACA",
+          "actual_target": "DNMT3B (19/19, 100%, 0 mm; NCBI nt QBLAST RID JT4TN96H014: XM_025398944 19/19 DNMT3B)",
+          "declared_target_mismatch": "DUSP2 (7 mm mismatch; prior master ledger verification)",
+          "note": "siRNA labeled against DUSP2 instead hits DNMT3B, another central mechanism gene in the same paper."
+        },
+        {
+          "declared_label": "SEMA3E qPCR primers (prior master ledger record)",
+          "actual_target": "SEMA3A (0 mm / 0 mm, 249 bp)",
+          "declared_target_mismatch": "SEMA3E (F=4 mm, R=7 mm)",
+          "note": "Prior ledger verification retained; not re-extracted because Wiley binary download was gated."
+        }
+      ],
+      "journal_notice_status": "CLEAN"
+    },
+    {
+      "paper_id": "S2",
+      "category": "SEED_REVERIFIED_AND_EXPANDED",
+      "doi": "10.1038/s41467-025-63377-3",
+      "pmcid": "PMC12381121",
+      "pmid": "40858620",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "title": "Reprogramming the tumor microenvironment with c-MYC-based gene circuit platform to enhance specific cancer immunotherapy",
+      "author_role": "co_corresponding",
+      "pi_or_corresponding": "Tianxin Lin; Xu Chen",
+      "severity": "L1",
+      "mechanism": "wrong_gene_primer_pairs_plus_non_targeting_siRNA",
+      "source_file": "41467_2025_63377_MOESM3_ESM.xlsx (Supplementary Data 2 & 4)",
+      "co_occurring_l1_modality": "Source Data Excel (MOESM6_ESM.zip: 100-cell constant-offset + 3dp tail-lock fabrication, Fig. 4l vs Fig. 6g)",
+      "evidence": [
+        {
+          "declared_label": "GFP Forward / Reverse (Supplementary Data 4)",
+          "forward": "CAGAAGGUCUGCCAACACCAAC",
+          "reverse": "UUGAGCACACGGUCGCUGUUAC",
+          "actual_target": "Human RB1 (NM_001407165.1 / NM_001407168.1; 22/22, 0 mm BOTH F and R; NCBI nt QBLAST RID JT4TN96H014: XM_077973612 22/22 RB1, XM_086711981 22/22 RB1)",
+          "note": "Both primers labeled GFP actually amplify human RB1 at 100% identity."
+        },
+        {
+          "declared_label": "MAX Forward / Reverse (Supplementary Data 4)",
+          "forward": "CCTGAAGTTCATCTGCACCAC",
+          "reverse": "CAACGAGAAGCGCGATCACAT",
+          "actual_target": "EGFP / synthetic construct (NCBI nt QBLAST RID JT4TN96H014: PZ661502 CaHV-BAC 21/21 BOTH F and R; 0 hit to MAX)",
+          "note": "Both primers labeled MAX are canonical EGFP qPCR primers, with zero match to human MAX."
+        },
+        {
+          "declared_label": "siRNA(MUC1) (Supplementary Data 2)",
+          "sequence": "AAGAGCCTAAGGGGGTGGGGUTT / AUCCCCACCCCCTTAGGCTCUTT",
+          "actual_target": "No human MUC1 match (local hg38_rna best 16/21 DDR1, eff_mm=5; NCBI nt QBLAST RID JT4TN96H014: AC153971 Mus musculus BAC 20/21)"
+        }
+      ],
+      "journal_notice_status": "CLEAN"
+    },
+    {
+      "paper_id": "S3",
+      "category": "SEED_REVERIFIED",
+      "doi": "10.1186/s12943-019-1037-8",
+      "pmcid": "PMC6585145",
+      "year": 2019,
+      "journal": "Molecular Cancer",
+      "title": "A novel AR translational regulator lncRNA LBCS inhibits castration resistance of prostate cancer",
+      "author_role": "corresponding_last",
+      "pi_or_corresponding": "Xu Chen; Jian Huang; Tianxin Lin",
+      "severity": "L1",
+      "mechanism": "table_copy_paste_probe_substitution",
+      "source_file": "12943_2019_1037_MOESM3_ESM.docx (Table S3) vs 12943_2019_1037_MOESM14_ESM.docx (Table S10)",
+      "evidence": [
+        {
+          "note": "Six consecutive rows (R2-R7) of Table S3 (ISH/FISH/ChIRP probes) were pasted verbatim in identical order into Table S10 ('The predicted LBCS-AR mRNA interacting sequences and oligos used for FRET') as 5'-FAM / 5'-TAMRA FRET oligos.",
+          "rows_copied": [
+            "Table S3 R2 Scramble (GTGTAACACGTCTATACGCCCA) -> Table S10 R2 AR-1 (5'-FAM)",
+            "Table S3 R3 beta-actin (CTCATTGTAGAAGGTGTGGTGCCA, 24/24 ACTB 0 mm) -> Table S10 R3 LBCS-2 (5'-TAMRA)",
+            "Table S3 R4 U6 (CACGAATTTGCGTGTCATCCTT, 22/22 RNU6-2 0 mm) -> Table S10 R4 AR-2 (5'-FAM)",
+            "Table S3 R5 LBCS FISH (ATTTATGCTATCCACCAGGA, 20/20 LNC-LBCS) -> Table S10 R5 LBCS-3 (5'-TAMRA)",
+            "Table S3 R6 U6 FISH (CACGAATTTGCGTGTCATCCTT, 22/22 RNU6-2 0 mm) -> Table S10 R6 AR-3 (5'-FAM)",
+            "Table S3 R7 LBCS-even-1 (AGCGCAAGCAAGCGAGTGAG, 20/20 LNC-LBCS) -> Table S10 R7 LBCS-mut-1 (5'-TAMRA)"
+          ]
+        }
+      ],
+      "journal_notice_status": "CLEAN"
+    },
+    {
+      "paper_id": "N1",
+      "category": "NET_NEW_L1",
+      "doi": "10.7150/ijbs.26826",
+      "pmcid": "PMC6367558",
+      "year": 2019,
+      "journal": "International Journal of Biological Sciences",
+      "author_role": "corresponding_last",
+      "severity": "L1",
+      "mechanism": "wrong_gene_primer_pair",
+      "source_file": "PMC6367558 JATS XML Table 1",
+      "evidence": [
+        {
+          "declared_label": "ELP3 Forward / Reverse",
+          "forward": "CAGTGAGGGCCTTGATTCCA",
+          "reverse": "TGAGCTTCATTCAACGGAGC",
+          "actual_target": "Human POPDC1 / BVES (NM_147147.4 / NM_007073; 20/20, 0 mm BOTH F and R; NCBI nt QBLAST RID JT4TN96H014: XM_054491840 20/20 POPDC1, NM_007073 20/20 Homo sapiens POPDC1)",
+          "note": "Both primers declared as ELP3 (Elongator Acetyltransferase Complex Subunit 3) instead match the unrelated gene POPDC1 (BVES) at 100% identity."
+        }
+      ],
+      "journal_notice_status": "CLEAN"
+    },
+    {
+      "paper_id": "N2",
+      "category": "NET_NEW_L1",
+      "doi": "10.1186/s13046-021-01989-5",
+      "pmcid": "PMC8215817",
+      "year": 2021,
+      "journal": "Journal of Experimental & Clinical Cancer Research",
+      "author_role": "co_corresponding",
+      "severity": "L1",
+      "mechanism": "verbatim_cross_gene_primer_copy_paste",
+      "source_file": "13046_2021_1989 supplementary docx table",
+      "evidence": [
+        {
+          "declared_label": "PLK1 Forward",
+          "sequence": "GGATGATTCAGTGCCATTTTGCC",
+          "duplicate_of": "CDK1 Reverse (immediately preceding row, verbatim identical)",
+          "actual_target": "Human CDK1 (XM_005270303.4; 23/23, 0 mm; NCBI nt QBLAST RID JT4TN96H014: XM_090346953 23/23 Cdk1)",
+          "paired_reverse": "PLK1 Reverse (ACCTTGGTGGAATGGTCAGGC, 21/21 PLK1 KJ891824)",
+          "note": "Verbatim copy-paste of CDK1 Reverse into PLK1 Forward makes the reported PLK1 primer pair non-functional for PLK1."
+        }
+      ],
+      "journal_notice_status": "CLEAN"
+    }
+  ],
+  "benign_exclusions": [
+    {
+      "pmcid": "PMC6998850",
+      "doi": "10.1186/s12943-019-1129-5",
+      "signal": "circRIP2 / RIP2 primers hit ARHGEF28 (20/20, 0 mm; QBLAST RID JT4TN96H014: XM_054252192 ARHGEF28)",
+      "reason": "hsa_circ_0005777 (circRIP2) is derived from ARHGEF28 (alias RGNEF / RIP2); benign host-gene match."
+    },
+    {
+      "pmcid": "PMC6245936",
+      "doi": "10.1186/s12943-018-0908-8",
+      "signal": "hsa_circ_0006156 primers hit FNDC3B (23/23, 0 mm)",
+      "reason": "FNDC3B is the annotated host gene of hsa_circ_0006156 (circFNDC3B); benign."
+    },
+    {
+      "pmcid": "PMC13201667",
+      "doi": "10.1038/s41467-026-71327-w",
+      "signal": "IFN-gamma -> IFNG; -OT7/-OT10 -> non-IFNG/non-VEGFA loci",
+      "reason": "IFNG is official HGNC symbol for IFN-gamma; -OT# rows are explicit CRISPR off-target amplicon check primers; benign."
+    },
+    {
+      "pmcid": "PMC10394821",
+      "doi": "10.1186/s13046-023-02757-3",
+      "signal": "miR-486-3p / miR-516a-5p -> MIR486 / MIR516A",
+      "reason": "Official HGNC miRNA symbols; benign."
+    },
+    {
+      "pmcid": "PMC10403854",
+      "doi": "10.1186/s13046-023-02764-4",
+      "signal": "GPADH -> GAPDH",
+      "reason": "Minor clerical typo for GAPDH; benign."
+    },
+    {
+      "pmcid": "PMC3585861",
+      "doi": "10.1186/1471-2407-13-61",
+      "signal": "miR-143 inhibitor -> MIR143",
+      "reason": "On-target miRNA locus; benign."
+    },
+    {
+      "pmcid": "PMC6721182",
+      "doi": "10.1186/s12943-019-1060-9",
+      "signal": "p21 -> CDKN1A",
+      "reason": "Official HGNC alias; benign."
+    }
+  ],
+  "iclac_v14_table1_review": {
+    "entries_loaded": 560,
+    "compiled_patterns": 547,
+    "xmls_scanned": 113,
+    "raw_context_hits": 12,
+    "true_l2_papers": 0,
+    "exclusion_breakdown": {
+      "McCoy_5A_culture_medium_5_papers": ["PMC10423259", "PMC3387002", "PMC4599275", "PMC6524247", "PMC6838432"],
+      "HEK_293T_authentic_line_4_papers": ["PMC10104629", "PMC11428163", "PMC4359217", "PMC9118058"],
+      "YAP_signaling_pathway_2_papers": ["PMC11208902", "PMC9263750"],
+      "Hut_78_authentic_line_1_paper": ["PMC3676434"]
+    }
+  },
+  "clinical_math_review": {
+    "xmls_scanned": 113,
+    "effects_checked": 166,
+    "automated_alerts": 18,
+    "true_impossibilities": 0,
+    "exclusion_breakdown": {
+      "PMC11015342_binomial_diagnostic_proportions": 1,
+      "PMC4133270_meta_analysis_p_het_column_alignment": 11,
+      "PMC8760711_regression_beta_column_alignment": 3,
+      "PMC9263750_kaplan_meier_median_pfs_months": 3
+    }
+  }
+}

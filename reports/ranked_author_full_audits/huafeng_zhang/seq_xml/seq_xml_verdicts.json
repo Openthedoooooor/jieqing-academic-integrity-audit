@@ -1,0 +1,162 @@
+{
+  "author": "Huafeng Zhang (张华凤)",
+  "orcid": "0000-0001-9923-7531",
+  "openalex_id": "A5100603592",
+  "blast_l1_findings": [
+    {
+      "paper_uid": "DOI:10.1038/s41467-024-45712-2",
+      "pmcid": "PMC10864387",
+      "pmid": "38351096",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "status": "SEED_REVERIFIED_L1",
+      "shared_with_Ping_Gao": true,
+      "hz_role": "co_corresponding",
+      "notice_status": "CLEAN (no PubMed Erratum/Retraction)",
+      "source_artifact": "41467_2024_45712_MOESM1_ESM.pdf (Supp Table 2; re-verified directly via blastn-short vs hg38_rna_chrM & mm39_rna_chrM; 0 PDFs stored)",
+      "broken_pairs_count": 8,
+      "broken_oligos_count": 16,
+      "broken_pairs": [
+        {
+          "id": "S01",
+          "claimed": "Human CD40",
+          "actual": "Human CD40LG (NM_000074.3, 119 bp, 0/0 mm)",
+          "pattern": "ligand/receptor swap"
+        },
+        {
+          "id": "S02",
+          "claimed": "Human MUC1",
+          "actual": "Human MUC12 (NM_001164462.2, 141 bp, 0/0 mm)",
+          "pattern": "paralog swap"
+        },
+        {
+          "id": "S03",
+          "claimed": "Mouse Pdcd1lg2",
+          "actual": "Mouse Cd274 (XM_030251021.2, 238 bp, 0/0 mm)",
+          "pattern": "copy-paste from Cd274"
+        },
+        {
+          "id": "S04",
+          "claimed": "Mouse Cd276",
+          "actual": "Mouse Lgals9 (NM_010708.2, 105 bp, 0/0 mm)",
+          "pattern": "row-shifted (#1/4)"
+        },
+        {
+          "id": "S05",
+          "claimed": "Mouse Vtcn1",
+          "actual": "Mouse Cd276 (NM_133983.5, 216 bp, 0/0 mm)",
+          "pattern": "row-shifted (#2/4)"
+        },
+        {
+          "id": "S06",
+          "claimed": "Mouse Cd133/Prom1",
+          "actual": "Mouse Vtcn1 (NM_178594.4, 186 bp, 0/0 mm)",
+          "pattern": "row-shifted (#3/4)"
+        },
+        {
+          "id": "S07",
+          "claimed": "Mouse Gpc3",
+          "actual": "Mouse Prom1 (XR_004942456.1, 117 bp, 0/0 mm)",
+          "pattern": "row-shifted (#4/4)"
+        },
+        {
+          "id": "S08",
+          "claimed": "Mouse Muc1",
+          "actual": "Mouse Muc15 (NM_172979.3, 133 bp, 0/0 mm)",
+          "pattern": "paralog swap"
+        }
+      ]
+    },
+    {
+      "paper_uid": "DOI:10.1038/s41590-023-01662-3",
+      "pmcid": "PMC10681900",
+      "pmid": "37919525",
+      "year": 2023,
+      "journal": "Nature Immunology",
+      "status": "NEW_L1_DISCOVERY",
+      "shared_with_Ping_Gao": false,
+      "hz_role": "middle",
+      "senior_lab_context": "Bo Huang lab (CAMS IBMS / PUMC); independent of Ping Gao",
+      "notice_status": "Erratum in: Nat Immunol. 2023 Dec;24(12):2165 (DOI:10.1038/s41590-023-01699-4, PMID:37935894)",
+      "source_artifact": "esm_xlsx:41590_2023_1662_MOESM2_ESM.xlsx::supp table9",
+      "broken_pairs_count": 2,
+      "broken_oligos_count": 4,
+      "broken_pairs": [
+        {
+          "id": "HZ_N01",
+          "claimed": "Mouse Fli1 (RT-qPCR)",
+          "fwd_seq": "ATGGACGGGACTATTAAGGAGG",
+          "fwd_hit": "MM39|NM_008026.6 Fli1 (190-211 +, 0 mm) [chr9]",
+          "rev_seq": "GCAACTTGTGGCGGATTTGTA",
+          "rev_hit": "MM39|NM_009821.3 Runx1 (2055-2035 -, 0 mm) [mm39 chr16:92465649-92465669]",
+          "pattern": "trans-chromosomal chimeric F/R primer pair (Fli1-F chr9 + Runx1-R chr16; physically incapable of amplifying Fli1)"
+        },
+        {
+          "id": "HZ_N02",
+          "claimed": "Mouse Itgb2b (ChIP-qPCR; likely typo for Itga2b/CD41)",
+          "fwd_seq": "CATGGCTTCATGGTAGAGCA",
+          "fwd_hit": "mm39 chr11:102362050-102362031 (-, 0 mm) [Itga2b locus]",
+          "rev_seq": "GTGTGTATGAAGACAGCTACAG",
+          "rev_hit": "NO chr11 hit; exact 0 mm hits on mm39 chrX (8699929, 74828226, 138377057) & MM39|XR_003953038.2 (Gm14502)",
+          "pattern": "trans-chromosomal chimeric F/R primer pair (chr11 + chrX; physically incapable of amplifying Itga2b/Itgb2b)"
+        }
+      ]
+    }
+  ],
+  "iclac_v14_l2_findings": [
+    {
+      "paper_uid": "DOI:10.1007/s00109-011-0855-y",
+      "pmcid": "PMC3437551",
+      "pmid": "22231744",
+      "year": 2012,
+      "journal": "Journal of Molecular Medicine",
+      "shared_with_Ping_Gao": false,
+      "hz_role": "middle",
+      "str_authentication_mentioned": false,
+      "notice_status": "CLEAN (no notice)",
+      "cell_lines": [
+        {
+          "matched_name": "MDA-MB-435",
+          "claimed": "Breast cancer",
+          "actual": "M14 melanoma (ICLAC v14 Table-1)",
+          "evidence": "Human MDA-MB-231 (MDA-231) and MDA-MB-435 (MDA-435) cells were cultured in..."
+        }
+      ]
+    },
+    {
+      "paper_uid": "DOI:10.18632/oncotarget.6572",
+      "pmcid": "PMC4823105",
+      "pmid": "26675549",
+      "year": 2015,
+      "journal": "Oncotarget",
+      "shared_with_Ping_Gao": false,
+      "hz_role": "middle",
+      "str_authentication_mentioned": false,
+      "notice_status": "CLEAN (no notice)",
+      "cell_lines": [
+        {
+          "matched_name": "BEL-7404",
+          "claimed": "HCC",
+          "actual": "HeLa (ICLAC v14 Table-1)"
+        },
+        {
+          "matched_name": "QGY-7701",
+          "claimed": "HCC",
+          "actual": "HeLa (ICLAC v14 Table-1)"
+        },
+        {
+          "matched_name": "QGY-7703",
+          "claimed": "HCC",
+          "actual": "HeLa (ICLAC v14 Table-1)"
+        },
+        {
+          "matched_name": "SMMC-7721",
+          "claimed": "HCC",
+          "actual": "HeLa (ICLAC v14 Table-1)"
+        }
+      ],
+      "evidence": "Bel-7404, LO2, PLC, QGY-7701, QGY-7703 and SMMC-7721 cells were kind gifts..."
+    }
+  ],
+  "math_statcheck_findings": []
+}

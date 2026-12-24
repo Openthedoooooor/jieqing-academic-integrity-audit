@@ -1,0 +1,270 @@
+{
+  "summary": {
+    "candidates_probed": 67,
+    "total_with_excel": 10,
+    "total_with_source_data": 8,
+    "total_excel_files_parsed": 36,
+    "total_source_data_files_parsed": 26,
+    "confirmed_l1_total": 1,
+    "confirmed_l1_source_data": 1,
+    "qualified_l2_total": 1,
+    "qualified_l2_source_data": 0,
+    "audited_clean_total": 8,
+    "audited_clean_source_data": 7,
+    "split_by_role": {
+      "corr_or_last": {
+        "with_excel": 10,
+        "with_source_data": 8,
+        "confirmed_l1": 1,
+        "qualified_l2": 1,
+        "audited_clean": 8
+      },
+      "middle_or_first": {
+        "with_excel": 0,
+        "with_source_data": 0,
+        "confirmed_l1": 0,
+        "qualified_l2": 0,
+        "audited_clean": 0
+      }
+    }
+  },
+  "confirmed_l1_proofs": [
+    {
+      "doi": "10.1038/s41467-025-63377-3",
+      "pmcid": "PMC12381121",
+      "pmid": "40858620",
+      "year": "2025",
+      "journal": "Nature Communications",
+      "role": "co_corresponding",
+      "is_seed": true,
+      "file": "nat_0__Source_Data.xlsx",
+      "anomalies": [
+        {
+          "id": "L1-A",
+          "type": "exact_block_copy_cross_assay",
+          "sheet": "Fig.5",
+          "range_a": "H36:H39",
+          "label_a": "Fig. 5k CD69/CD8(%) | PBS (mice 1-4 of 5)",
+          "values_a": [
+            "1.47",
+            "2.35",
+            "2.17",
+            "2.82"
+          ],
+          "range_b": "N36:N39",
+          "label_b": "Fig. 5l IFN-gamma/CD4(%) | PBS (mice 1-4 of 5)",
+          "values_b": [
+            "1.47",
+            "2.35",
+            "2.17",
+            "2.82"
+          ],
+          "non_matching_tail": {
+            "H40": "2.45",
+            "N40": "1.45"
+          },
+          "length": 4,
+          "formula_count": 0,
+          "p_estimate": "< 1e-6",
+          "note": "Exact verbatim copy of 4 consecutive 2-decimal flow-cytometry percentages across two distinct assays (CD69/CD8% vs IFN-gamma/CD4%), zero Excel formulas."
+        },
+        {
+          "id": "L1-B",
+          "type": "exact_block_copy_cross_group",
+          "sheet": "Fig.6",
+          "range_a": "G22:G28",
+          "label_a": "Fig. 6f mouse weight (g) | AAV-blank (C21, 5th mouse, Days 0-24)",
+          "values_a": [
+            "22.98",
+            "23.21",
+            "22.35",
+            "22.43",
+            "22.55",
+            "22.52",
+            "21.97"
+          ],
+          "range_b": "AB22:AB28",
+          "label_b": "Fig. 6f mouse weight (g) | cMSC(SIPC)/CtC(S) (X21, 5th mouse, Days 0-24)",
+          "values_b": [
+            "22.98",
+            "23.21",
+            "22.35",
+            "22.43",
+            "22.55",
+            "22.52",
+            "21.97"
+          ],
+          "length": 7,
+          "formula_count": 0,
+          "p_estimate": "< 1e-12",
+          "note": "Exact verbatim copy of 7 consecutive 2-decimal mouse body weights (Days 0, 3, 6, 9, 12, 18, 24) from negative control AAV-blank into therapeutic arm cMSC(SIPC)/CtC(S), zero Excel formulas."
+        }
+      ],
+      "ruled_out_benign": [
+        "Sfig.1 B28:B37 vs C4:C13 is benign long-to-wide reformatting of Fig. S1d relative expression (low grade)."
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "doi": "10.1038/s41467-026-71327-w",
+      "pmcid": "PMC13201667",
+      "year": "2026",
+      "journal": "Nature Communications",
+      "title": "Miniature and versatile genome regulation TnpB-ωRNA toolkits facilitate cancer immunotherapy",
+      "role": "corresponding_last",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 2,
+      "automated_verdict": "CANDIDATE_L1_NEEDS_MANUAL_CHECK",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "All Figure 7 cross-row hits are benign re-plots of identical mice from combined panel Fig. 7b (Days 6-30) into per-group subpanels (axis shifted Day 3-27). Zero same-row cross-group copies (L>=4). Note: paper already has Author Correction 10.1038/s41467-026-77322-5.",
+      "n_raw_findings": 10
+    },
+    {
+      "doi": "10.1186/s12967-025-06372-y",
+      "pmcid": "PMC12042550",
+      "year": "2025",
+      "journal": "Journal of Translational Medicine",
+      "title": "Modifiable factors affects cancer-specific survival: findings from a large population-based prospective cohort study",
+      "role": "corresponding_last",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": false,
+      "n_excel_files": 1,
+      "automated_verdict": "CANDIDATE_L1_NEEDS_MANUAL_CHECK",
+      "final_verdict": "QUALIFIED_L2",
+      "adjudication_reason": "TableS3 descriptive statistics duplicates summary columns (Mean/SD/Skewness) across H208:K516 and T208:W516 (L=214); supplementary descriptive table copy-paste anomaly, not experimental Source Data fabrication.",
+      "n_raw_findings": 10
+    },
+    {
+      "doi": "10.1038/s41467-025-66991-3",
+      "pmcid": "PMC12783763",
+      "year": "2025",
+      "journal": "Nature Communications",
+      "title": "Nucleophosmin 1 lactylation in graft kidney induces ferroptotic trigger waves that exacerbate delayed graft function",
+      "role": "co_corresponding",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 1,
+      "automated_verdict": "CANDIDATE_L1_NEEDS_MANUAL_CHECK",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Fig. 1H/1I/1J/1K and Fig. S1C/S1E reuse the same human cohort lactate column across scatter/ROC/correlation panels (benign re-use).",
+      "n_raw_findings": 10
+    },
+    {
+      "doi": "10.1038/s41467-025-63377-3",
+      "pmcid": "PMC12381121",
+      "year": "2025",
+      "journal": "Nature Communications",
+      "title": "Reprogramming the tumor microenvironment with c-MYC-based gene circuit platform to enhance specific cancer immunotherapy",
+      "role": "co_corresponding",
+      "role_bucket": "corr_or_last",
+      "is_seed": true,
+      "has_source_data": true,
+      "n_excel_files": 2,
+      "automated_verdict": "CANDIDATE_L1_NEEDS_MANUAL_CHECK",
+      "final_verdict": "CONFIRMED_L1",
+      "adjudication_reason": "Cross-assay exact copy (Fig.5 H36:H39 == N36:N39, L=4, <f>=0) and cross-group mouse weight trajectory copy (Fig.6 G22:G28 == AB22:AB28, L=7, <f>=0).",
+      "n_raw_findings": 10
+    },
+    {
+      "doi": "10.1038/s43018-024-00822-0",
+      "pmcid": "",
+      "year": "2024",
+      "journal": "Nature Cancer",
+      "title": "Neoadjuvant gemcitabine–cisplatin plus tislelizumab in persons with resectable muscle-invasive bladder cancer: a multicenter, single-arm, phase 2 trial",
+      "role": "corresponding_last",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 12,
+      "automated_verdict": "CANDIDATE_L1_NEEDS_MANUAL_CHECK",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Fig3c matches are Benjamini-Hochberg tied GSEA p.adjust/qvalues (5.03018e-3 / 2.96516e-3); zero same-row experimental copies.",
+      "n_raw_findings": 10
+    },
+    {
+      "doi": "10.1007/s13402-023-00826-5",
+      "pmcid": "PMC10618329",
+      "year": "2023",
+      "journal": "Cellular Oncology",
+      "title": "LncRNA MIR4435-2HG drives cancer progression by modulating cell cycle regulators and mTOR signaling in stroma-enriched subtypes of urothelial carcinoma of the bladder",
+      "role": "co_corresponding",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 5,
+      "automated_verdict": "CLEAN",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Zero anomalies detected across raw OOXML scan.",
+      "n_raw_findings": 0
+    },
+    {
+      "doi": "10.1038/s41416-022-02049-1",
+      "pmcid": "PMC9902452",
+      "year": "2022",
+      "journal": "British Journal of Cancer",
+      "title": "The tumour-associated stroma correlates with poor clinical outcomes and immunoevasive contexture in patients with upper tract urothelial carcinoma: results from a multicenter real-world study (TSU-01 Study)",
+      "role": "corresponding_last",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": false,
+      "n_excel_files": 9,
+      "automated_verdict": "CLEAN",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Zero anomalies detected across raw OOXML scan.",
+      "n_raw_findings": 0
+    },
+    {
+      "doi": "10.1007/s00262-021-03063-7",
+      "pmcid": "PMC10992348",
+      "year": "2021",
+      "journal": "Cancer Immunology, Immunotherapy",
+      "title": "Intravesical Pseudomonas aeruginosa mannose-sensitive Hemagglutinin vaccine triggers a tumor-preventing immune environment in an orthotopic mouse bladder cancer model",
+      "role": "co_corresponding",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 1,
+      "automated_verdict": "CLEAN",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Zero anomalies detected across raw OOXML scan.",
+      "n_raw_findings": 0
+    },
+    {
+      "doi": "10.1186/s12943-018-0908-8",
+      "pmcid": "PMC6245936",
+      "year": "2018",
+      "journal": "Molecular Cancer",
+      "title": "Invasion-related circular RNA circFNDC3B inhibits bladder cancer progression through the miR-1178-3p/G3BP2/SRC/FAK axis",
+      "role": "co_corresponding",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 2,
+      "automated_verdict": "CANDIDATE_L1_NEEDS_MANUAL_CHECK",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Sheet1 matches are TargetScan/miRNA-binding table entries for hsa_circ_0006156 across distinct miRNAs (benign annotation table).",
+      "n_raw_findings": 1
+    },
+    {
+      "doi": "10.1186/s12885-018-4571-7",
+      "pmcid": "PMC6003132",
+      "year": "2018",
+      "journal": "BMC Cancer",
+      "title": "MALBAC-based chromosomal imbalance analysis: a novel technique enabling effective non-invasive diagnosis and monitoring of bladder cancer",
+      "role": "co_corresponding",
+      "role_bucket": "corr_or_last",
+      "is_seed": false,
+      "has_source_data": true,
+      "n_excel_files": 1,
+      "automated_verdict": "CLEAN",
+      "final_verdict": "AUDITED_CLEAN",
+      "adjudication_reason": "Zero anomalies detected across raw OOXML scan.",
+      "n_raw_findings": 0
+    }
+  ]
+}

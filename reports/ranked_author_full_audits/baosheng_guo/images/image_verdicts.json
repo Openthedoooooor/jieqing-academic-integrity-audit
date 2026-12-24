@@ -1,0 +1,96 @@
+[
+  {
+    "verdict_id": "R35-IMG-01",
+    "severity": "L1",
+    "status": "CONFIRMED_UNCORRECTED",
+    "paper_id": "PMC4735824",
+    "doi": "10.1038/srep20300",
+    "pmid": "26831566",
+    "year": 2016,
+    "journal": "Scientific Reports",
+    "title": "Icaritin requires Phosphatidylinositol 3 kinase (PI3K)/Akt signaling to counteract skeletal muscle atrophy following mechanical unloading",
+    "authors": "Zhang ZK, Li J, Liu J, Guo B, Leung A, Zhang G, Zhang BT",
+    "target_author_position": "Middle author (4th of 7; not first or corresponding author)",
+    "target_affiliation_in_paper": "School of Chinese Medicine, The Chinese University of Hong Kong / Shenzhen Research Institute",
+    "figure_panels": [
+      "Figure 7B (left): n-FOXO1 bar chart vs Figure 7B (right): n-FOXO3a bar chart (plate_11_same_figure_162inl.jpg)",
+      "Figure 7B (left): t-FOXO1 bar chart vs Figure 7B (right): c-FOXO3a bar chart (plate_15_same_figure_177inl.jpg)"
+    ],
+    "finding": "Duplicated quantification bar charts within Figure 7B. All 8 bars, error bars (SEM), and statistical significance markers (*, *#+) for n-FOXO1 are identical to n-FOXO3a, and the accompanying t-FOXO1 vs c-FOXO3a bar sets share near-identical heights and error bars across all 8 experimental groups (N=10). In contrast, the representative Western blots shown directly above in Figure 7A (t-FOXO1 vs t-FOXO3a; n-FOXO1 vs n-FOXO3a) exhibit visibly distinct band intensities and patterns.",
+    "quantitative_metrics": {
+      "n_FOXO1_vs_n_FOXO3a": {
+        "sift_inliers": 162,
+        "inlier_ratio": 0.862,
+        "ncc": 0.802,
+        "scale": 1.005,
+        "rotation_deg": 0.0,
+        "bar_only_aligned_pearson_r": 0.8641
+      },
+      "t_FOXO1_vs_c_FOXO3a": {
+        "sift_inliers": 177,
+        "inlier_ratio": 0.855,
+        "ncc": 0.649,
+        "scale": 1.002,
+        "rotation_deg": 1.1,
+        "bar_only_aligned_pearson_r": 0.6244
+      }
+    },
+    "live_erratum_or_retraction_check": {
+      "crossref_updated_by": "none",
+      "pubmed_elink_erratum_or_retraction": false
+    },
+    "evidence_files": [
+      "plates/plate_11_same_figure_162inl.jpg",
+      "plates/plate_15_same_figure_177inl.jpg",
+      "plates/verify_PMC4735824_f7.jpg"
+    ],
+    "attribution_note": "Fair attribution: Baosheng Guo is 4th of 7 authors (middle author) on this 2016 CUHK/Shenzhen collaboration (Zhang ZK first, Zhang G / Zhang BT senior). The duplicated Figure 7B bar chart represents a clear uncorrected figure-assembly/data-reporting error in the published article; responsibility for figure assembly rests primarily with the first/corresponding authors unless further records establish individual roles."
+  },
+  {
+    "verdict_id": "R35-IMG-BENIGN-01",
+    "severity": "NONE",
+    "status": "REJECTED_BENIGN_SCHEMATIC_REUSE",
+    "paper_id": "PMC10229770",
+    "doi": "10.3389/fcell.2023.1208239",
+    "pmid": "37266455",
+    "year": 2023,
+    "journal": "Frontiers in Cell and Developmental Biology",
+    "figure_panels": "Figure 1 (experimental design workflow) vs Figure 6 (Day 3 3D confocal Live/Dead panel)",
+    "finding": "Figure 1 is explicitly captioned 'Scheme of experimental design' and embeds a preview thumbnail of the Day 3 3D live/dead confocal image presented in Figure 6. No competing experimental condition claim.",
+    "evidence_files": [
+      "plates/plate_06_cross_figure_intra_115inl.jpg",
+      "plates/verify_PMC10229770_fcell-11-1208239-g001.jpg",
+      "plates/verify_PMC10229770_fcell-11-1208239-g006.jpg"
+    ]
+  },
+  {
+    "verdict_id": "R35-IMG-BENIGN-02",
+    "severity": "NONE",
+    "status": "REJECTED_FALSE_POSITIVE_DISTINCT_IMAGES",
+    "paper_id": "PMC12095588",
+    "doi": "10.1038/s41467-025-59861-5",
+    "pmid": "40399261",
+    "year": 2025,
+    "journal": "Nature Communications",
+    "figure_panels": "Figure 2O (Static/Load-EVs) vs Figure 2G (LS/HS-EVs) PKH26-labeled EVs/Dapi",
+    "finding": "High-resolution crop inspection confirms Panels O and G are distinct fluorescence micrographs with different PKH26-positive cell distributions, DAPI nuclei coordinates, and cartilage surface contours. SIFT match was driven by identical label text, dashed line overlay, and scale bar.",
+    "evidence_files": [
+      "plates/plate_28_same_figure_99inl.jpg",
+      "plates/verify_PMC12095588_fig2_O_vs_G.jpg"
+    ]
+  },
+  {
+    "verdict_id": "R35-IMG-BENIGN-03",
+    "severity": "NONE",
+    "status": "REJECTED_FALSE_POSITIVE_TEXT_TEMPLATE",
+    "paper_id": "PMC13137847 vs PMC9745557",
+    "doi": "10.1002/advs.202515362 vs 10.1002/jcsm.13106",
+    "year": "2026 vs 2022",
+    "journal": "Advanced Science vs Journal of Cachexia, Sarcopenia and Muscle",
+    "figure_panels": "ADVS-13-e15362-g006 p07 vs JCSM-13-3163-g005 p03",
+    "finding": "The sole cross-paper SIFT hit (19 inliers, NCC=0.706) locked onto identical text headers ('CD63;Dapi', 'CON', 'GW4869'). The underlying fluorescence microscopy fields are completely different.",
+    "evidence_files": [
+      "plates/plate_01_cross_paper_19inl.jpg"
+    ]
+  }
+]

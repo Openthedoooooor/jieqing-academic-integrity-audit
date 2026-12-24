@@ -1,0 +1,77 @@
+{
+  "author": "Xiao Yu",
+  "author_zh": "于晓",
+  "orcid": "0000-0003-1119-8334",
+  "openalex_id": "A5045686444",
+  "verdicts": [
+    {
+      "finding_id": "R34-L1-01",
+      "severity": "L1",
+      "modality": "BLAST_WRONG_TARGET_PRIMER_PAIRS",
+      "pmcid": "PMC10409771",
+      "doi": "10.1038/s41392-023-01560-y",
+      "pmid": "37553374",
+      "year": 2023,
+      "journal": "Signal Transduction and Targeted Therapy",
+      "title": "NPRC deletion mitigated atherosclerosis by inhibiting oxidative stress, inflammation and apoptosis in ApoE knockout mice",
+      "xiao_yu_role": "middle",
+      "xiao_yu_position": "11/15",
+      "attribution_group": "independent_of_JinPeng_Sun",
+      "shared_with_JinPeng_Sun": false,
+      "live_crossref_updated_by": [
+        {
+          "doi": "10.1038/s41392-023-01599-x",
+          "pmcid": "PMC10477165",
+          "pmid": "37666826",
+          "type": "correction",
+          "date": "2023-09-04"
+        }
+      ],
+      "source_artifact": "41392_2023_1560_MOESM1_ESM.docx",
+      "wrong_target_pairs": [
+        {
+          "declared_label": "mouse vcam1",
+          "forward_seq": "GTGGCGGTTATGACTTCA",
+          "reverse_seq": "CTGCGGATGTTCTCAATCT",
+          "actual_target": "Mus musculus Col1a1 (NM_007742.4)",
+          "forward_hit": "18/18 (100.0%, 0 mm), NM_007742.4 pos 3690-3707 (+)",
+          "reverse_hit": "19/19 (100.0%, 0 mm), NM_007742.4 pos 3852-3834 (-)",
+          "expected_amplicon_bp": 163,
+          "declared_target_hits_len_ge_13": 0
+        },
+        {
+          "declared_label": "mouse PPARγ",
+          "forward_seq": "TGGCGTGTCTTCATAACTC",
+          "reverse_seq": "CTGGTATCGGCTCAATAATTC",
+          "actual_target": "Mus musculus Ppara (NM_011144.6 / NM_001113418.1)",
+          "forward_hit": "19/19 (100.0%, 0 mm), NM_011144.6 pos 6867-6885 (+)",
+          "reverse_hit": "21/21 (100.0%, 0 mm), NM_011144.6 pos 7099-7079 (-)",
+          "expected_amplicon_bp": 233,
+          "declared_target_hits_len_ge_13": 0
+        }
+      ],
+      "assessment": "Two complete qPCR primer pairs in MOESM1 amplify completely wrong mouse genes with 100.0% full-length paired RefSeq RNA identity and zero >=13 nt hits to their declared targets: 'mouse vcam1' amplifies Col1a1 (163 bp), and 'mouse PPARγ' amplifies Ppara (233 bp). Irrefutable supplementary-table reporting/mislabeling anomaly (consistent with table-assembly or copy-paste error; bench intent cannot be inferred without raw notebooks and melt curves)."
+    },
+    {
+      "finding_id": "R34-L2-01",
+      "severity": "L2",
+      "modality": "ICLAC_V14_TABLE1_UNDISCLOSED",
+      "pmcid": "PMC7701510",
+      "doi": "10.1111/jcmm.15975",
+      "pmid": "33048454",
+      "year": 2020,
+      "journal": "Journal of Cellular and Molecular Medicine",
+      "title": "Identification of HN252 as a potent inhibitor of protein phosphatase PPM1B",
+      "xiao_yu_role": "middle",
+      "xiao_yu_position": "5/8",
+      "attribution_group": "shared_with_JinPeng_Sun",
+      "shared_with_JinPeng_Sun": true,
+      "live_crossref_updated_by": [],
+      "iclac_id": "ICLAC-00575",
+      "cell_line": "HL7702 (HL-7702 / L-02, HeLa-contaminated)",
+      "disclosed": false,
+      "context": "HCT116, COS7 and PC3 cells were cultured in DMEM (Gibco); HL7702 cells were cultured in RPMI 1640",
+      "note": "Identical finding previously documented as L2 (DEMOTE_TO_L2) in Rank #15 Jin-Peng Sun audit."
+    }
+  ]
+}

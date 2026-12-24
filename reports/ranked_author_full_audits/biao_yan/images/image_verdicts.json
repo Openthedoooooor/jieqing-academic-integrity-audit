@@ -1,0 +1,74 @@
+[
+  {
+    "verdict_id": "R36-IMG-SEED-001",
+    "tier": "L1",
+    "status": "CONFIRMED_REVERIFIED_UNCORRECTED",
+    "category": "Cross-paper fluorescence microscopy reuse (contradictory experimental conditions)",
+    "paper_a": {
+      "doi": "10.1002/mco2.728",
+      "pmcid": "PMC11450254",
+      "journal": "MedComm",
+      "year": 2024,
+      "figure": "MCO2-5-e728-g007.jpg (Fig. 7F)",
+      "label": "M3 OE (Flag-METTL3 overexpression group)",
+      "erratum_status": "NONE"
+    },
+    "paper_b": {
+      "doi": "10.1167/iovs.66.4.26",
+      "pmcid": "PMC12005444",
+      "journal": "Investigative Ophthalmology & Visual Science (IOVS)",
+      "year": 2025,
+      "figure": "iovs-66-4-26-f002.jpg (Fig. 2)",
+      "label": "Scr siRNA (negative-control group)",
+      "erratum_status": "PARTIAL_UNRELATED_ERRATUM (10.1167/iovs.66.6.26 / PMC12155654 / PMID 40478564 corrects ONLY Fig. 1B cKIF6 DAPI)"
+    },
+    "plate_file": "plates/seed_reverify_01_PMC11450254_vs_PMC12005444.jpg",
+    "metrics": {
+      "sift_inliers": 50,
+      "good_matches": 160,
+      "scale_ratio": 1.89,
+      "rotation_deg": -0.1,
+      "warped_gray_corr": 0.976,
+      "box_a": [179, 308, 253, 364],
+      "box_b": [183, 271, 323, 377]
+    },
+    "visual_notes": "Pitch-black Warped Inferno diffmap across the entire EdU/DAPI fluorescence field of view: every blue DAPI nucleus and magenta EdU+ nucleus matches pixel-for-pixel at identical relative coordinates. Only the text labels ('M3 OE' vs 'Scr siRNA') and adjacent panel edges light up in the difference map."
+  },
+  {
+    "verdict_id": "R36-IMG-BENIGN-001",
+    "tier": "REJECTED_BENIGN",
+    "plate_files": [
+      "plates/plate_03_PMC10740408_vs_PMC8770497.jpg",
+      "plates/plate_05_PMC10740408_vs_PMC10740408.jpg",
+      "plates/plate_10_PMC11220251_vs_PMC11220251.jpg",
+      "plates/plate_11_PMC8770497_vs_PMC8770497.jpg",
+      "plates/plate_13_PMC8770497_vs_PMC8770497.jpg",
+      "plates/plate_14_PMC8770497_vs_PMC8770497.jpg"
+    ],
+    "reason": "Benchmark/cohort fluorescein fundus angiography (FFA) retinal images reused across three deep-learning microaneurysm detection papers (PMC10740408 Bioengineering 2023, PMC11220251 Front Med 2024, PMC8770497 Sci Rep 2022) to compare object-detection/segmentation model outputs."
+  },
+  {
+    "verdict_id": "R36-IMG-BENIGN-002",
+    "tier": "REJECTED_BENIGN",
+    "plate_files": [
+      "plates/plate_07_PMC12005444_vs_PMC13589398.jpg"
+    ],
+    "reason": "Creative Commons CC BY-NC-ND license icon boilerplate."
+  },
+  {
+    "verdict_id": "R36-IMG-BENIGN-003",
+    "tier": "REJECTED_BENIGN",
+    "plate_files": [
+      "plates/plate_23_PMC8238965_vs_PMC8238965.jpg"
+    ],
+    "reason": "Same OCT B-scan shown under two contrast/enhancement settings within Fig. 4."
+  },
+  {
+    "verdict_id": "R36-IMG-BENIGN-004",
+    "tier": "REJECTED_BENIGN",
+    "plate_files": [
+      "plates/plate_25_PMC13501727_vs_PMC13501727.jpg"
+    ],
+    "reason": "Same spatial-transcriptomics tissue section outline showing two distinct marker overlays."
+  }
+]

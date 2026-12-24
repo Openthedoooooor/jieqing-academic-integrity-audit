@@ -1,0 +1,65 @@
+[
+  {
+    "plate_id": "BIO#01",
+    "plate_file": "plates_bio/bio_01_PMC10705037_vs_PMC6203154.jpg",
+    "pid_a": "PMC10705037",
+    "pid_b": "PMC6203154",
+    "doi_a": "10.3892/ijo.2023.5591",
+    "doi_b": "10.3892/ijo.2018.4579",
+    "scope": "cross_paper",
+    "inliers": "47/118",
+    "warped_ncc": 0.876,
+    "verdict": "BENIGN_PUBLISHED_CORRIGENDUM_POSITIVE_CONTROL",
+    "notes": "Live positive control: PMC10705037 is a published 2024 International Journal of Oncology [Corrigendum] replacing Western blot Panel E in Figure 4 of the 2018 paper PMC6203154 while keeping Panels A-D unchanged."
+  },
+  {
+    "plate_id": "#01-#03",
+    "plate_file": "plates/plate_01_PMC10760360_vs_PMC10760360.jpg",
+    "pid_a": "PMC10760360",
+    "pid_b": "PMC10760360",
+    "scope": "intra_paper",
+    "verdict": "FALSE_POSITIVE_PUBLISHER_TWIN",
+    "notes": "Publisher _OC (online color) vs _PB (print B&W) twin files of identical figures in S3 package."
+  },
+  {
+    "plate_id": "#04",
+    "plate_file": "plates/plate_04_PMC8611771_vs_PMC8611771.jpg",
+    "pid_a": "PMC8611771",
+    "pid_b": "PMC8611771",
+    "scope": "same_figure",
+    "verdict": "FALSE_POSITIVE_DIAGRAM_TEMPLATE",
+    "notes": "Haploview LD block diagrams with different numeric values (97/92/80 vs 96/84/71)."
+  },
+  {
+    "plate_id": "#05",
+    "plate_file": "plates/plate_05_PMC8287635_vs_PMC8287635.jpg",
+    "pid_a": "PMC8287635",
+    "pid_b": "PMC8287635",
+    "scope": "cross_figure",
+    "verdict": "FALSE_POSITIVE_SCHEMATIC_REREF",
+    "notes": "Same embedding overview reused across Fig 2 and Fig 4 with different zoomed annotation callouts."
+  },
+  {
+    "plate_id": "#06-#20",
+    "plate_file": "plates/plate_06_PMC5647792_vs_PMC5647792.jpg",
+    "pid_a": "PMC5647792",
+    "pid_b": "PMC5647792",
+    "scope": "cross_figure",
+    "verdict": "FALSE_POSITIVE_PLOT_TEMPLATE",
+    "notes": "Identical PCA reference subpanel (PC2 7.01%) repeated across Figures 1-6; flagged as plot_template_risk."
+  },
+  {
+    "plate_id": "#21-#32",
+    "plate_file": "plates/plate_21_PMC8738081_vs_PMC8738081.jpg",
+    "scope": "intra_paper",
+    "verdict": "FALSE_POSITIVE_PLOT_OR_LABEL_TEMPLATE",
+    "notes": "All visually inspected via read_file: pie chart legends (#21), GSEA plots (#22, #31), graphical abstract schematic (#23), flow cytometry templates with distinct distributions (#24), UniProt text list (#25), CD4 vs CD31 IF panels with repeated headers (#26), bar charts (#27, #30), network overview schematic (#28), HO8910 vs A2780 colony assays (#29), and distinct IF skin panels (#32)."
+  },
+  {
+    "plate_id": "BIO#02-BIO#18",
+    "plate_file": "plates_bio/",
+    "scope": "intra_paper",
+    "verdict": "FALSE_POSITIVE_PLOT_OR_LABEL_TEMPLATE",
+    "notes": "All 17 intra-paper extra filtered bio plates visually inspected via read_file: world maps (BIO#02), network graphs (BIO#03), confusion matrices/ROC curves (BIO#04, BIO#15), Venn diagrams (BIO#05), bar charts (BIO#06, BIO#10, BIO#12, BIO#13, BIO#16), timeline schematic (BIO#07), H&E vs CD31 IHC with repeated headers (BIO#08, BIO#09), distinct Western/Co-IP blots (BIO#11, BIO#14), distinct IHC stains (BIO#17), and Collagen I vs Collagen III IF grids (BIO#18)."
+  }
+]
