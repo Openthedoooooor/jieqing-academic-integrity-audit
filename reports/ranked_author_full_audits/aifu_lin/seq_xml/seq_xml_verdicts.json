@@ -1,0 +1,148 @@
+{
+  "target_author": "Aifu Lin (ORCID 0000-0002-3968-3617)",
+  "L1_verified_oligo_defects": [
+    {
+      "tier": "L1",
+      "modality": "primer_blast_esm_xlsx",
+      "pmid": "34518510",
+      "pmcid": "PMC8437974",
+      "doi": "10.1038/s41420-021-00584-z",
+      "year": 2021,
+      "journal": "Cell Death Discov",
+      "title": "Mesenchymal stem cells attenuate liver fibrosis by targeting Ly6Chi/lo macrophages through activating the cytokine-paracrine and apoptotic pathways",
+      "era_geography": "ZJU_China",
+      "author_role": "middle",
+      "author_position": "6/8",
+      "live_pubmed_status": "UNRETRACTED, NO ERRATUM",
+      "source_file": "41420_2021_584_MOESM10_ESM.xlsx (Table S1)",
+      "defects": [
+        {
+          "id": "PMC8437974_TableS1_R4_R5",
+          "claimed_gene": "alpha-SMA (Murine, Acta2)",
+          "defect_type": "chimeric_wrong_gene_primer_pair",
+          "forward_row": "R4",
+          "forward_seq": "GGGACACGGACTGGGAGGCTG",
+          "forward_blast_hit": "Mouse Fgf2 (protein_coding, 0 mm, plus strand, chr3); 0 hits to Acta2",
+          "reverse_row": "R5",
+          "reverse_seq": "GGCAGTAGTCACGAAGGAATAG",
+          "reverse_blast_hit": "Mouse Acta2 (protein_coding, 0 mm, minus strand, chr19); 0 hits to Fgf2",
+          "body_mentions": {
+            "alpha_SMA": 9,
+            "Fgf2": 0
+          },
+          "assessment": "Non-functional chimeric F/R pair combining an Fgf2 forward primer with an Acta2 reverse primer; cannot amplify either target."
+        },
+        {
+          "id": "PMC8437974_TableS1_R8_R9",
+          "claimed_gene": "IL1beta (Murine, Il1b)",
+          "defect_type": "wrong_gene_full_pair_swap",
+          "forward_row": "R8",
+          "forward_seq": "GCTCATTGCTGGGTACTTACAA",
+          "forward_blast_hit": "Mouse Il1rn (protein_coding, 0 mm, plus strand); 0 hits to Il1b",
+          "reverse_row": "R9",
+          "reverse_seq": "CCAGACTTGGCACAAGACAGG",
+          "reverse_blast_hit": "Mouse Il1rn (protein_coding, 0 mm, minus strand); 0 hits to Il1b",
+          "body_mentions": {
+            "IL1beta": 5,
+            "IL1Ralpha": 2
+          },
+          "assessment": "Both F and R primers exactly match mouse Il1rn (IL-1 receptor antagonist, anti-inflammatory), NOT pro-inflammatory Il1b. A separate valid Il1rn primer pair is listed in rows R48-R49 (GACCCTGCAAGATGCAAGCC / GAGCGGATGAAGGTAAAGCG)."
+        }
+      ],
+      "investigation_tier": "Priority Investigation (attributed strictly to middle-author role 6/8; NOT corresponding/last author)"
+    }
+  ],
+  "L2_verified_iclac_v14_table1": [
+    {
+      "tier": "L2",
+      "modality": "iclac_v14_xml",
+      "pmid": "33420426",
+      "pmcid": "PMC7791157",
+      "doi": "10.1038/s41422-020-00460-y",
+      "year": 2021,
+      "journal": "Cell Res",
+      "era_geography": "ZJU_China",
+      "author_role": "middle",
+      "author_position": "14/20",
+      "live_pubmed_status": "UNRETRACTED, NO ERRATUM",
+      "cell_lines": [
+        {
+          "token": "HL7702",
+          "canonical": "L-02",
+          "registration_id": "ICLAC-00575",
+          "table": "no_authentic_stock",
+          "contaminant": "HeLa"
+        }
+      ],
+      "str_or_iclac_claim_in_body": false
+    },
+    {
+      "tier": "L2",
+      "modality": "iclac_v14_xml",
+      "pmid": "34110104",
+      "pmcid": "PMC8286141",
+      "doi": "10.1002/cac2.12164",
+      "year": 2021,
+      "journal": "Cancer Commun (Lond)",
+      "era_geography": "ZJU_China",
+      "author_role": "middle",
+      "author_position": "14/17",
+      "live_pubmed_status": "UNRETRACTED, NO ERRATUM",
+      "cell_lines": [
+        {
+          "token": "SMMC7721",
+          "canonical": "SMMC-7721",
+          "registration_id": "ICLAC-00554",
+          "table": "no_authentic_stock",
+          "contaminant": "HeLa"
+        },
+        {
+          "token": "BEL7402",
+          "canonical": "BEL-7402",
+          "registration_id": "ICLAC-00549",
+          "table": "no_authentic_stock",
+          "contaminant": "HeLa / HCT 8"
+        }
+      ],
+      "str_or_iclac_claim_in_body": false
+    },
+    {
+      "tier": "L2",
+      "modality": "iclac_v14_xml",
+      "pmid": "36797541",
+      "pmcid": "PMC9981715",
+      "doi": "10.1038/s12276-023-00946-w",
+      "year": 2023,
+      "journal": "Exp Mol Med",
+      "era_geography": "ZJU_China",
+      "author_role": "middle",
+      "author_position": "13/16",
+      "live_pubmed_status": "UNRETRACTED, NO ERRATUM",
+      "cell_lines": [
+        {
+          "token": "BGC-823",
+          "canonical": "BGC-823",
+          "registration_id": "ICLAC-00570",
+          "table": "no_authentic_stock",
+          "contaminant": "HeLa"
+        }
+      ],
+      "str_or_iclac_claim_in_body": false
+    }
+  ],
+  "rejected_automated_alerts_0fp_gate": {
+    "blast_candidates_rejected": 8,
+    "blast_rejection_reasons": [
+      "6 alerts in PMC11909191 (Cell Res 2025): noncanonical ORF peptide-encoding lncRNA labels 'pep-nc-*' falsely matched the 'NC' negative-control regex; TBC1D3P1-DHX40P1 maps to its own lncRNA/overlapping locus.",
+      "1 alert in PMC8437974 (R32 GAPDH F): canonical mouse Gapdh primer matches Gapdh processed pseudogenes/Gm paralogs.",
+      "1 alert in PMC8437974 (R48 IL1Ralpha F): IL1Ralpha is the standard alias of Il1rn (interleukin-1 receptor antagonist)."
+    ],
+    "iclac_candidates_rejected": 4,
+    "iclac_rejection_reasons": [
+      "PMC10901380 'Yamada': author surname in bibliography (Reference 62).",
+      "PMC8437974 'CCL3': chemokine protein symbol ('CCL3, and CCL5'), not a cell line.",
+      "PMC11909191 'GES-1': normal gastric epithelial line not listed in ICLAC v14.",
+      "PMC7791157 'HL-7702': duplicate watch-list match for canonical L-02 (ICLAC-00575)."
+    ]
+  }
+}

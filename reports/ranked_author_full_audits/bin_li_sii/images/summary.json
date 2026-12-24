@@ -1,0 +1,96 @@
+{
+  "target": "Rank 94: Bin Li (Shanghai Institute of Immunology, SJTU School of Medicine / Tongji University / formerly Institut Pasteur of Shanghai CAS & UPenn)",
+  "orcid": "0000-0002-7640-8884",
+  "openalex_id": "A5108140630",
+  "seed_dois_verified": [
+    "10.1038/s41467-023-44391-9",
+    "10.15252/embr.202050308"
+  ],
+  "excluded_homonym_orcid": [
+    "0000-0001-8516-9953"
+  ],
+  "modality": "Modality 3 — Legal OA Image Forensics (2-stage RootSIFT + RANSAC homography + Bio-HP-NCC + native-TIFF lossless verification + local high-res visual gate)",
+  "denominators": {
+    "epmc_raw_unique_records": 354,
+    "homonyms_and_non_exact_rejected": 152,
+    "accepted_total_records": 202,
+    "accepted_unretracted_research": 164,
+    "accepted_oa_pmc_research": 103,
+    "s3_downloaded_ok": 75,
+    "s3_pdf_only_no_panels": 1,
+    "s3_unavailable": 28,
+    "oa_papers_screened_with_panels": 74,
+    "native_figures_extracted": 559,
+    "sub_panels_indexed": 2800,
+    "valid_feature_panels": 2699,
+    "intra_paper_pairs_checked": 75509,
+    "cross_paper_stage1_shortlisted": 1483,
+    "cv_candidates_total": 220,
+    "cv_candidates_high_conf_hp_ge_075": 38,
+    "cross_paper_cv_candidates": 0,
+    "deduplicated_plates_rendered": 52,
+    "candidate_plates_visually_verified_locally_high_res": 31
+  },
+  "verdict_counts": {
+    "confirmed_L1_image_duplications": 1,
+    "confirmed_L1_corresponding_or_last_author": 0,
+    "confirmed_L1_middle_coauthor": 1,
+    "clean_papers_among_screened": 73,
+    "clean_rate_pct": 98.65,
+    "existing_errata_in_corpus_not_counted_as_hits": [
+      {
+        "doi": "10.1038/s43587-026-01184-1",
+        "year": 2026,
+        "note": "Author Correction: A Treg-specific long noncoding RNA maintains immune-metabolic homeostasis in aging liver."
+      },
+      {
+        "doi": "10.1038/s42255-026-01608-7",
+        "year": 2026,
+        "note": "Author Correction: Targeting MondoA-TXNIP restores antitumour immunity in lactic-acid-induced immunosuppressive microenvironment."
+      },
+      {
+        "doi": "10.1007/s13402-026-01208-3",
+        "year": 2026,
+        "note": "Correction to: LILRB2 promotes immune escape in breast cancer cells via enhanced HLA-A degradation."
+      }
+    ]
+  },
+  "confirmed_hits": [
+    {
+      "tier": "L1",
+      "investigation_priority": "Priority Investigation (Middle Co-Author Attribution)",
+      "modality": "image_duplication_partial_overlap_rotated",
+      "pmcid": "PMC7004550",
+      "pmid": "31833612",
+      "doi": "10.1111/cas.14280",
+      "year": 2020,
+      "journal": "Cancer Science",
+      "title": "RNA-binding protein Musashi2 stabilizing androgen receptor drives prostate cancer progression.",
+      "pi_name": "Bin Li (SII)",
+      "institution": "Unit of Molecular Immunology, Department of Immunology and Microbiology, Shanghai Institute of Immunology, Shanghai Jiao Tong University School of Medicine",
+      "author_role": "middle (10/12)",
+      "lead_corresponding_institution": "Department of Urology, Shanghai General Hospital, Shanghai Jiao Tong University School of Medicine (Xia SJ, Han BM)",
+      "figure_and_panels": "Figure S8 (CAS-111-369-s008.tif): Migration / 22RV1 / shCon (s6) vs Invasion / 22RV1 / shCon (s15)",
+      "live_status": "UNRETRACTED; no Crossref updated-by/update-to; no PubMed erratum/retraction",
+      "native_res_metrics": {
+        "source_tiff_dimensions": "2395x2418",
+        "sift_good_matches": 518,
+        "ransac_inliers_2_5px": 508,
+        "rotation_angle_deg": -7.4,
+        "scale_factor": 0.9978,
+        "translation_px": [163.8, 106.8],
+        "overlap_frac_of_panel_b": 0.485,
+        "raw_pixel_pearson_r": 0.83853,
+        "high_pass_pearson_r": 0.7567,
+        "plate_stage3_hp_ncc": 0.84,
+        "plate_stage3_raw_ncc": 0.8847
+      },
+      "verified_plates": [
+        "plates/plate_42_same_fig_subpanel_PMC7004550_PMC7004550.jpg",
+        "plates/verify_PMC7004550_s008_full.jpg"
+      ],
+      "summary": "Partial-overlap rotated (-7.40 deg, scale 0.9978x, 48.5% overlap) microscopy duplication between two distinct Transwell assays (Migration vs Invasion) of 22RV1 shCon cells in Figure S8 (508/518 RANSAC inliers at 2.5 px on lossless native 2395x2418 TIFF; raw_r=0.83853, hp_r=0.75670). Target Bin Li is a verified SII middle co-author (10/12); lead/corresponding accountability rests with Shanghai General Hospital, SJTU."
+    }
+  ],
+  "overall_verdict": "1 confirmed unretracted L1 cross-assay microscopy duplication (PMC7004550 / 10.1111/cas.14280, Cancer Science 2020, Figure S8, middle co-author 10/12). 0 confirmed duplications in corresponding/last-author papers screened (27 accepted OA PMC last/corr papers; 73/74 screened OA papers = 98.65% CLEAN)."
+}

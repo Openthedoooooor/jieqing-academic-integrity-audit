@@ -1,0 +1,139 @@
+[
+  {
+    "id": "CX-IMG-01",
+    "tier": "L1",
+    "category": "Cross-modality calcium-imaging heatmap duplication (4 duplicated heatmaps across 2 stimulation rows)",
+    "pmcid": "PMC10883538",
+    "doi": "10.1371/journal.pbio.3002518",
+    "year": 2024,
+    "journal": "PLOS Biology",
+    "era": "Xuzhou_Med_China",
+    "author_role": "corresponding",
+    "live_crossref_updates": 0,
+    "figure": "S4 Fig (pbio.3002518.s004.tiff, 4961x7016)",
+    "evidence_details": "Panel A (0.16 g von Frey mechanical stimulation, Contralateral mCherry Saline n=18 & CNO n=17) is duplicated into Panel M (48 C thermal stimulation, Contralateral mCherry saline n=18 & CNO n=17). Panel D (0.16 g von Frey mechanical, Contralateral hM4Di Saline n=15 & CNO n=24) is duplicated into Panel P (48 C thermal, Contralateral hM4Di saline n=15 & CNO n=24). Accompanying S4 Fig caption statistics differ across modalities (C: t=0.21, P=0.84 vs O: t=1.24, P=0.22; F: t=2.69, P=0.01 vs R: t=3.16, P=0.00027). Header capitalization differs ('Saline' in A/D vs 'saline' in M/P).",
+    "metrics": {
+      "row_D_vs_P_left_hp_ncc": 0.938,
+      "row_D_vs_P_left_grad_ncc": 0.907,
+      "row_D_vs_P_left_inliers": 473,
+      "row_D_vs_P_left_rgb_ncc": [0.83, 0.967, 0.988],
+      "row_A_vs_M_right_hp_ncc": 0.715,
+      "row_A_vs_M_right_grad_ncc": 0.645,
+      "row_A_vs_M_right_inliers": 417
+    },
+    "verified_plates": [
+      "plates/plate_02_PMC10883538_PMC10883538.jpg",
+      "plates/plate_05_PMC10883538_PMC10883538.jpg",
+      "plates/deep_PMC10883538_s004_AD_vs_MP.jpg",
+      "plates/deep_PMC10883538_s004_RowD_vs_RowP.jpg",
+      "plates/deep_PMC10883538_s004_RowA_vs_RowM.jpg"
+    ],
+    "visual_gate_verdict": "CONFIRMED_L1_PRIORITY_INVESTIGATION"
+  },
+  {
+    "id": "CX-IMG-02",
+    "tier": "L2",
+    "category": "Unacknowledged reuse of eYFP control open-field tracking trace across ChR2 vs Arch experiments (qualified)",
+    "pmcid": "PMC13186995",
+    "doi": "10.1038/s41467-026-73205-x",
+    "year": 2026,
+    "journal": "Nature Communications",
+    "era": "Xuzhou_Med_China",
+    "author_role": "corresponding",
+    "live_crossref_updates": 0,
+    "figure": "Fig. 7 (41467_2026_73205_Fig7_HTML.jpg, 669x996)",
+    "evidence_details": "In Fig. 7 'OFT in SNI mice', Panel h left ('eYFP', ChR2 blue-light experiment) and Panel q right ('eYFP', Arch yellow-light experiment) display the exact same red mouse-trajectory track across every diagonal path, corner cluster, and loop. The Fig. 7 caption does not disclose sharing an eYFP representative track or cohort between the blue-light (ChR2) and yellow-light (Arch) experiments, and lists distinct CPP stats for eYFP in g (t=1.39, P=0.21) vs p (t=0.92, P=0.39). Classified conservatively as L2 pending clarification of whether a shared eYFP control mouse track was inadvertently or legitimately reused.",
+    "metrics": {
+      "hp_ncc": 0.808,
+      "grad_ncc": 0.746,
+      "inliers": 35,
+      "scale": 0.99,
+      "angle_deg": 0.3
+    },
+    "verified_plates": [
+      "plates/plate_04_PMC13186995_PMC13186995.jpg",
+      "plates/deep_PMC13186995_Fig7_h_vs_q.jpg"
+    ],
+    "visual_gate_verdict": "CONFIRMED_L2_QUALIFIED_CONTROL_TRACK_REUSE"
+  },
+  {
+    "id": "CX-IMG-03",
+    "tier": "L2",
+    "category": "Byte-identical duplicate supplementary figure file substitution (live on publisher site)",
+    "pmcid": "PMC12091829",
+    "doi": "10.1371/journal.pbio.3003170",
+    "year": 2025,
+    "journal": "PLOS Biology",
+    "era": "Xuzhou_Med_China",
+    "author_role": "corresponding",
+    "live_crossref_updates": 0,
+    "figure": "S7 Fig (pbio.3003170.s007.tiff) vs S8 Fig (pbio.3003170.s008.tiff)",
+    "evidence_details": "S7 Fig and S8 Fig are 100% byte-for-byte and pixel-for-pixel identical (6,459,516 bytes, SHA-256 prefix 7c0a9d29fd01ea67, 1830x1653x3, MAD=0.0000) on BOTH AWS S3 PMC OA and the live journals.plos.org publisher server. Both files display the vlPAG CaMKII-GCaMP6 / GABA / c-Fos optogenetic inhibition figure (S8 Fig), completely replacing the intended S7 Fig (female SNI behavioral figure). Calibrated as L2 packaging/submission file-replacement error (author/journal should supply the missing S7 Fig).",
+    "metrics": {
+      "hp_ncc": 1.0,
+      "grad_ncc": 1.0,
+      "mad": 0.0,
+      "byte_equal_s3": true,
+      "byte_equal_live_plos": true,
+      "file_bytes": 6459516,
+      "sha256_prefix": "7c0a9d29fd01ea67"
+    },
+    "verified_plates": [
+      "plates/plate_01_PMC12091829_PMC12091829.jpg",
+      "plates/plate_s007_vs_s008_PMC12091829.jpg"
+    ],
+    "visual_gate_verdict": "CONFIRMED_L2_DUPLICATE_SUPP_FILE_LIVE"
+  },
+  {
+    "id": "CX-BENIGN-01",
+    "tier": "BENIGN",
+    "category": "Split-channel same brain slice immunofluorescence",
+    "pmcid": "PMC9755217",
+    "doi": "10.1038/s41467-022-35474-0",
+    "year": 2022,
+    "figure": "Fig. 3c (eYFP single channel vs Merged)",
+    "verified_plates": ["plates/plate_03_PMC9755217_PMC9755217.jpg"],
+    "visual_gate_verdict": "DISMISSED_FP"
+  },
+  {
+    "id": "CX-BENIGN-02",
+    "tier": "BENIGN",
+    "category": "Allen/Paxinos stereotaxic brain atlas schematic diagrams (reused schematic templates)",
+    "pmcid": "PMC12091829",
+    "doi": "10.1371/journal.pbio.3003170",
+    "year": 2025,
+    "figure": "S4 Fig A vs F, Fig 2 vs 3, Fig 5 vs 7, Fig 6 vs 7",
+    "verified_plates": [
+      "plates/plate_06_PMC12091829_PMC12091829.jpg",
+      "plates/plate_09_PMC12091829_PMC12091829.jpg",
+      "plates/plate_10_PMC12091829_PMC12091829.jpg",
+      "plates/plate_11_PMC12091829_PMC12091829.jpg"
+    ],
+    "visual_gate_verdict": "DISMISSED_FP"
+  },
+  {
+    "id": "CX-BENIGN-03",
+    "tier": "BENIGN",
+    "category": "Paxinos superior colliculus stereotaxic schematic diagrams",
+    "pmcid": "PMC13187426",
+    "doi": "10.1038/s41467-026-73206-w",
+    "year": 2026,
+    "figure": "Fig 2/3 vs Fig 6 SC injection cartoons",
+    "verified_plates": [
+      "plates/plate_07_PMC13187426_PMC13187426.jpg",
+      "plates/plate_08_PMC13187426_PMC13187426.jpg"
+    ],
+    "visual_gate_verdict": "DISMISSED_FP"
+  },
+  {
+    "id": "CX-BENIGN-04",
+    "tier": "BENIGN",
+    "category": "Sagittal brain viral-injection schematic diagrams (STN/SNr vs STN/GPi)",
+    "pmcid": "PMC10491855",
+    "doi": "10.1016/j.xpro.2023.102551",
+    "year": 2023,
+    "figure": "Fig 4 A vs D cartoons",
+    "verified_plates": ["plates/plate_12_PMC10491855_PMC10491855.jpg"],
+    "visual_gate_verdict": "DISMISSED_FP"
+  }
+]

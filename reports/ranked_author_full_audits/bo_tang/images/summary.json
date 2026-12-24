@@ -1,0 +1,90 @@
+{
+  "rank": 96,
+  "author": "Bo Tang (唐波)",
+  "institution": "College of Chemistry, Chemical Engineering and Materials Science, Shandong Normal University / Laoshan Laboratory",
+  "orcid": "0000-0002-8712-7025",
+  "openalex_id": "A5100679233",
+  "modality": "Modality 3 — Legal OA Image Forensics (2-stage CV + native-DPI S3 harvest + mandatory local high-res visual gate)",
+  "seeds": [
+    {
+      "doi": "10.1038/s41467-025-63749-9",
+      "pmcid": "PMC12485038",
+      "pmid": "41028003",
+      "year": 2025,
+      "journal": "Nature communications",
+      "author_role": "last (8/8)",
+      "figures_harvested": 7,
+      "verdict": "CLEAN"
+    },
+    {
+      "doi": "10.1038/s41467-026-71350-x",
+      "pmcid": "PMC13237280",
+      "pmid": "41951622",
+      "year": 2026,
+      "journal": "Nature communications",
+      "author_role": "last (12/12)",
+      "figures_harvested": 5,
+      "verdict": "CLEAN"
+    }
+  ],
+  "corpus_discovery": {
+    "epmc_orcid_records": 471,
+    "epmc_aff_sdnu_laoshan_records": 846,
+    "epmc_aff_oa_records": 121,
+    "openalex_note": "HTTP 429 rate-limited during discovery; anchored strictly via ORCID 0000-0002-8712-7025 + EuropePMC SDNU/Laoshan Laboratory affiliations.",
+    "accepted_verified_papers": 847,
+    "accepted_with_pmcid": 126,
+    "s3_pmc_oa_hits": 124,
+    "rejected_homonyms_count": 1,
+    "rejected_homonyms_sample": [
+      {
+        "doi": "10.4161/15384047.2014.955728",
+        "pmcid": "PMC4623302",
+        "pmid": "25482945",
+        "reason": "homonym_rejected(orcid=False,pos=False,neg=False)"
+      }
+    ]
+  },
+  "denominators": {
+    "oa_papers_screened_s3": 124,
+    "oa_papers_with_figures": 121,
+    "primary_research_papers_data_hunt": 119,
+    "review_papers_excluded_from_data_hunt": 5,
+    "figures_downloaded_and_checked": 1167,
+    "panels_segmented_pass1": 4780,
+    "experimental_panels_pass2": 2192,
+    "raw_cv_candidates_pass1": 641,
+    "raw_cross_paper_candidates_pass1": 36,
+    "raw_experimental_candidates_pass2": 97,
+    "candidate_plates_visually_verified_locally": 36,
+    "pass1_plates_verified": 20,
+    "pass2_data_plates_verified": 16,
+    "year_distribution_papers_with_figs": {
+      "2014": 1,
+      "2016": 6,
+      "2017": 8,
+      "2018": 13,
+      "2019": 14,
+      "2020": 13,
+      "2021": 11,
+      "2022": 6,
+      "2023": 7,
+      "2024": 15,
+      "2025": 15,
+      "2026": 12
+    }
+  },
+  "findings": {
+    "confirmed_l1_hits": 0,
+    "confirmed_l2_hits": 0,
+    "clean_papers": 121,
+    "overall_verdict": "CLEAN (0/121 OA papers with confirmed cross-group or cross-paper image duplication after mandatory high-res local visual verification of 36/36 shortlisted plates)"
+  },
+  "compute_and_hygiene": {
+    "cv_compute_host": "R2 (OMP_NUM_THREADS=4, 4 workers)",
+    "legal_source": "AWS S3 pmc-oa-opendata (ListObjectsV2 prefix PMC*.); zero CAPTCHA/Cloudflare bypass",
+    "r2_bulk_raw_figs_deleted": true,
+    "home_path_leaks": 0,
+    "raw_email_leaks": 0
+  }
+}
