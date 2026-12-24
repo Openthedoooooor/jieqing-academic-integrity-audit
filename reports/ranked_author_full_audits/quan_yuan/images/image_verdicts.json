@@ -1,0 +1,122 @@
+{
+  "author": "Quan Yuan",
+  "orcid": "0000-0002-2836-1081",
+  "openalex_id": "A5045136980",
+  "institution": "West China Hospital of Stomatology, Sichuan University",
+  "audit_date": "2026-12-24",
+  "access_policy": "legal_oa_only (AWS S3 pmc-oa-opendata + direct HTTP-200 OA publisher PDFs)",
+  "verdict_counts": {
+    "confirmed_L1_unresolved": 0,
+    "confirmed_L1_already_corrected_by_corrigendum": 1,
+    "qualified_L2_undisclosed_control_reuse": 0,
+    "benign_or_false_positive_plates_visually_inspected": 23,
+    "total_plates_visually_inspected": 25
+  },
+  "verdicts": [
+    {
+      "id": "QY-IMG-01",
+      "classification": "CONFIRMED_L1_ALREADY_CORRECTED",
+      "status": "CORRECTED_2020_CORRIGENDUM",
+      "doi": "10.15252/embj.201899398",
+      "pmcid": "PMC6187217",
+      "corrigendum_doi": "10.15252/embj.2020105578",
+      "corrigendum_pmcid": "PMC7560212",
+      "journal": "The EMBO Journal",
+      "year": 2018,
+      "author_role": "Corresponding author (Quan Yuan*)",
+      "title": "Ubiquitin-specific protease USP34 controls osteogenic differentiation and bone formation by regulating BMP2 signaling",
+      "pairs": [
+        {
+          "assay": "ALP blue staining 3-well strip",
+          "plate_file": "plates/plate_11_intra_cross_page_in177_ncc98.jpg",
+          "panel_a": "Figure 6I (p.10): Usp34f/f + Ad-GFP; Prx1-Cre;Usp34f/f + Ad-GFP; Prx1-Cre;Usp34f/f + Ad-Smad1",
+          "panel_b": "Figure 7F (p.12): Usp34f/f + siCtrl; Prx1-Cre;Usp34f/f + siCtrl; Prx1-Cre;Usp34f/f + siSmurf1",
+          "transform": "orig",
+          "ransac_inliers": "177/187",
+          "inlier_ratio": 0.9465,
+          "ncc": 0.9757,
+          "overlap_frac": 0.9773,
+          "scale": 0.94
+        },
+        {
+          "assay": "ARS red mineral staining well strip",
+          "plate_file": "plates/plate_13_intra_cross_page_in104_ncc97.jpg",
+          "panel_a": "Figure 6I (p.10): Usp34f/f + Ad-GFP; Prx1-Cre;Usp34f/f + Ad-GFP (and 3rd well Ad-Smad1 verified on full context page)",
+          "panel_b": "Figure 7F (p.12): Usp34f/f + siCtrl; Prx1-Cre;Usp34f/f + siCtrl; Prx1-Cre;Usp34f/f + siSmurf1",
+          "transform": "orig",
+          "ransac_inliers": "104/113",
+          "inlier_ratio": 0.9204,
+          "ncc": 0.973,
+          "overlap_frac": 0.99,
+          "scale": 0.94
+        }
+      ],
+      "context_pages": [
+        "context/PMC6187217_p10.jpg",
+        "context/PMC6187217_p12.jpg"
+      ],
+      "notes": "Blind CV pipeline independently rediscovered the exact cross-treatment duplication between Figure 6I (adenoviral rescue: Ad-GFP / Ad-Smad1) and Figure 7F (siRNA rescue: siCtrl / siSmurf1), with slight brightness/exposure shift and distinct bar-graph quantifications (Figs. 6J/K vs 7G/H). Formally corrected in The EMBO Journal (2020) corrigendum DOI 10.15252/embj.2020105578 (PMC7560212), which replaced Figure 7F (and separately corrected Figure 6M). Serves as an in-corpus positive control validating pipeline sensitivity; NOT an unresolved fabrication."
+    }
+  ],
+  "inspected_benign_or_false_positive_groups": [
+    {
+      "group": "Wiley Advanced Science p.2 publisher masthead glyphs ('DVA', 'S', 'C')",
+      "plates": [
+        "plate_01_cross_paper_in207_ncc100.jpg",
+        "plate_02_cross_paper_in207_ncc100.jpg",
+        "plate_03_cross_paper_in207_ncc100.jpg",
+        "plate_05_cross_paper_in31_ncc100.jpg",
+        "plate_06_cross_paper_in31_ncc100.jpg",
+        "plate_07_cross_paper_in31_ncc100.jpg",
+        "plate_08_cross_paper_in28_ncc100.jpg",
+        "plate_09_cross_paper_in28_ncc100.jpg",
+        "plate_10_cross_paper_in28_ncc100.jpg"
+      ],
+      "verdict": "FALSE_POSITIVE_PUBLISHER_BOILERPLATE"
+    },
+    {
+      "group": "PLOS Crossmark 'Check for updates' badge",
+      "plates": [
+        "plate_04_cross_paper_in195_ncc100.jpg"
+      ],
+      "verdict": "FALSE_POSITIVE_PUBLISHER_BOILERPLATE"
+    },
+    {
+      "group": "Experimental timeline schematics (intra-paper and cross-paper template)",
+      "plates": [
+        "plate_12_intra_cross_page_in168_ncc98.jpg",
+        "context/extra_cross_srep08304_vs_pone0095689.jpg"
+      ],
+      "verdict": "BENIGN_SCHEMATIC_TEMPLATE"
+    },
+    {
+      "group": "Repeated figure text labels / legends ('DLD1 shCtrl', 'Blank/TDBS', 'ALKBH1', 'Control')",
+      "plates": [
+        "plate_14_intra_cross_page_in122_ncc92.jpg",
+        "plate_15_intra_cross_page_in83_ncc97.jpg",
+        "plate_16_intra_cross_page_in84_ncc96.jpg",
+        "plate_17_intra_cross_page_in48_ncc99.jpg",
+        "plate_18_intra_cross_page_in38_ncc98.jpg"
+      ],
+      "verdict": "FALSE_POSITIVE_TEXT_LABEL"
+    },
+    {
+      "group": "Paired unshaded vs. red-annotated 3D micro-CT periodontal bone-loss views (10.1002/advs.202308786)",
+      "plates": [
+        "plate_19_intra_same_page_in284_ncc97.jpg",
+        "plate_20_intra_same_page_in248_ncc98.jpg",
+        "plate_21_intra_same_page_in244_ncc97.jpg",
+        "plate_22_intra_same_page_in230_ncc98.jpg"
+      ],
+      "verdict": "BENIGN_INTENTIONAL_OVERLAY_ANNOTATION"
+    },
+    {
+      "group": "Paired PDF-layer scRNA-seq UMAP plots (10.1126/sciadv.adl6343, p.2)",
+      "plates": [
+        "plate_23_intra_same_page_in286_ncc98.jpg",
+        "plate_24_intra_same_page_in283_ncc97.jpg"
+      ],
+      "verdict": "BENIGN_DUPLICATE_PDF_LAYER_UMAP"
+    }
+  ]
+}

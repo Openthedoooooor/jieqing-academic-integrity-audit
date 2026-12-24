@@ -1,0 +1,68 @@
+{
+  "author": "Jie Zhang (张杰)",
+  "orcid": "0000-0003-1040-5848",
+  "openalex_id": "A5100436845",
+  "institution": "Institute of Neuroscience, School of Medicine / First Affiliated Hospital of Xiamen University; Fujian Provincial Key Laboratory of Neurodegenerative Disease and Aging Research (also affiliated with Fujian Medical University on select publications)",
+  "audit_type": "FULL_CAREER_LEGAL_OA_IMAGE_FORENSICS",
+  "date_utc": "2026-12-24",
+  "disambiguation_notes": "Merged OpenAlex (A5100436845 + ORCID 0000-0003-1040-5848), Europe PMC, PubMed, and seed DOI records; retained verified Xiamen University / Fujian Medical University neuroscience papers plus 2 Rutgers Cdk5 postdoc papers (2008, 2011). Strictly purged 39 homonyms (30 initial + 9 late-purged, including 1 Hebei Medical University paper under a different ORCID 0000-0003-4335-3546, 1 Lanzhou/XMU organic chemistry paper, and 1 unrelated 1996 Washington University paper).",
+  "metrics": {
+    "career_total": 63,
+    "career_years": "2008-2026",
+    "rejected_homonyms_total": 39,
+    "late_purged_homonyms": 9,
+    "pmcid_count": 32,
+    "is_oa_count": 42,
+    "oa_papers_harvested": 24,
+    "oa_figures_direct_s3": 21,
+    "oa_pdfs_harvested": 3,
+    "oa_image_papers_scanned": 24,
+    "oa_papers_zero_extractable_figures": 0,
+    "total_panels_extracted": 1285,
+    "panels_with_rootsift": 1283,
+    "exact_sha256_pairs": 0,
+    "intra_pairs_checked": 55441,
+    "intra_raw_hits": 514,
+    "cross_pairs_checked_bovw_topk": 2000,
+    "cross_raw_hits": 1,
+    "total_raw_candidates": 515,
+    "continuous_tone_triage_hits": 78,
+    "unverifiable_paywalled": 21,
+    "oa_fetch_failed_or_403_skipped": 17,
+    "retracted_papers": 0,
+    "already_corrected_papers": 1,
+    "confirmed_image_duplications": 0,
+    "confirmed_cross_paper_duplications": 0,
+    "confirmed_splices": 0,
+    "suspected_unresolved": 0,
+    "inspected_plates_retained": 22,
+    "plates_total_mb": 2.6,
+    "fp_rate_target": "0%"
+  },
+  "already_corrected_notices": [
+    {
+      "correction_doi": "10.1038/s42255-022-00682-x",
+      "original_doi": "10.1038/s42255-022-00643-4",
+      "journal": "Nature Metabolism",
+      "year": 2022,
+      "title": "Author Correction: Microglial hexokinase 2 deficiency increases Aβ...",
+      "status": "original_paywalled_notice_skipped"
+    }
+  ],
+  "methodology": {
+    "oa_sources": [
+      "AWS S3 pmc-oa-opendata public HTTPS bucket (native high-res figures)",
+      "Direct HTTP-200 OA publisher PDFs (zero paywall/403/Cloudflare bypass)"
+    ],
+    "cv_pipeline": [
+      "Lossless embedded raster extraction (PyMuPDF) + native S3 figure harvesting",
+      "Recursive white/black gutter compound sub-panel splitting",
+      "FP-8 pre-filtering of tiny icons, flat fills, sparse charts/text, and extreme aspects",
+      "Exact pixel SHA-256 across all panels",
+      "Exhaustive intra-paper RootSIFT + RANSAC (orig + hflip + rotation invariance) + Pearson NCC + high-pass residual NCC with IoA >= 0.35 self-overlap suppression",
+      "Fast cross-paper BoVW (TF-IDF) + mean RootSIFT top-K retrieval (K = 2,000 cross-paper pairs; no O(N^2) cross-paper loop)",
+      "Continuous-tone triage pass to isolate potential Western blot / microscopy pairs beneath text/chart hits",
+      "Manual visual inspection of Inferno diffmap plates (including full-figure zoom verification of PMC12233908 S2 Fig)"
+    ]
+  }
+}

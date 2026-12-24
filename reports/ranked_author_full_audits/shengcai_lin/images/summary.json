@@ -1,0 +1,119 @@
+{
+  "author": "Sheng-Cai Lin (林圣彩)",
+  "orcid": "0000-0003-1993-8376",
+  "institution": "State Key Laboratory of Cellular Stress Biology, School of Life Sciences, Xiamen University (厦门大学生命科学学院) / HKUST / early UCSD & UT Southwestern",
+  "audit_type": "FULL_CAREER_LEGAL_OA_IMAGE_FORENSICS",
+  "date_utc": "2026-12-24",
+  "disambiguation_notes": "Merged ORCID 0000-0003-1993-8376, OpenAlex (A5030886588), and PubMed records. Strictly purged 167 homonyms/non-matches including 14 Xiamen University Chemistry/Physical Chemistry 'Shui-Chao Lin' papers (e.g., PMC5699068, PMC8618344) and 2 Shu-Yong Lin-only papers.",
+  "metrics": {
+    "career_total": 131,
+    "career_years": "1990-2026",
+    "author_roles": {
+      "last_senior": 66,
+      "first": 7,
+      "middle_coauthor": 58
+    },
+    "rejected_homonyms_total": 167,
+    "pmcid_count": 50,
+    "oa_papers_harvested": 30,
+    "oa_figures_direct_s3": 10,
+    "oa_pdfs_harvested": 20,
+    "oa_image_papers_scanned": 30,
+    "oa_papers_zero_extractable_figures": 0,
+    "total_raw_images_extracted": 522,
+    "total_figures_screened": 1722,
+    "valid_rootsift_panels": 1689,
+    "exact_sha_pairs": 1,
+    "intra_pairs_candidate": 71523,
+    "cross_pairs_candidate": 2000,
+    "total_pairs_verified": 8001,
+    "total_geometric_hits": 323,
+    "unverifiable_paywalled": 101,
+    "retracted_papers": 0,
+    "already_corrected_papers": 6,
+    "erratum_notices_linked": 2,
+    "confirmed_image_duplications": 0,
+    "confirmed_cross_paper_duplications": 0,
+    "confirmed_splices": 0,
+    "suspected_unresolved": 0,
+    "inspected_plates_retained": 28,
+    "plates_total_mb": 1.57,
+    "fp_rate_target": "0%"
+  },
+  "already_corrected_papers_fp9": [
+    {
+      "pmid": "18398510",
+      "pmcid": "PMC2289794",
+      "doi": "10.1172/jci33680",
+      "year": 2008,
+      "journal": "J Clin Invest",
+      "author_role": "middle/co-author",
+      "title": "Impaired microRNA processing causes corpus luteum insufficiency and infertility in mice."
+    },
+    {
+      "pmid": "19731416",
+      "pmcid": "",
+      "doi": "10.1038/ncb1927",
+      "year": 2009,
+      "journal": "Nat Cell Biol",
+      "author_role": "last/senior",
+      "title": "Axin determines cell fate by controlling the p53 activation threshold after DNA damage."
+    },
+    {
+      "pmid": "22539723",
+      "pmcid": "",
+      "doi": "10.1126/science.1217032",
+      "year": 2012,
+      "journal": "Science",
+      "author_role": "last/senior",
+      "title": "GSK3-TIP60-ULK1 signaling pathway links growth factor deprivation to autophagy."
+    },
+    {
+      "pmid": "31204282",
+      "pmcid": "PMC6720459",
+      "doi": "10.1016/j.cmet.2019.05.018",
+      "year": 2019,
+      "journal": "Cell Metab",
+      "author_role": "last/senior",
+      "title": "Transient Receptor Potential V Channels Are Essential for Glucose Sensing by Aldolase and AMPK."
+    },
+    {
+      "pmid": "39872013",
+      "pmcid": "PMC11749110",
+      "doi": "10.1093/lifemeta/load005",
+      "year": 2023,
+      "journal": "Life Metab",
+      "author_role": "last/senior",
+      "title": "Hierarchical inhibition of mTORC1 by glucose starvation-triggered AXIN lysosomal translocation and by AMPK."
+    },
+    {
+      "pmid": "39695227",
+      "pmcid": "PMC12222012",
+      "doi": "10.1038/s41586-024-08329-5",
+      "year": 2025,
+      "journal": "Nature",
+      "author_role": "last/senior",
+      "title": "Lithocholic acid phenocopies anti-ageing effects of calorie restriction."
+    }
+  ],
+  "methodology": {
+    "oa_sources": [
+      "AWS S3 pmc-oa-opendata public HTTPS bucket (direct ListObjectsV2 native high-res figures)",
+      "Direct HTTP-200 OA publisher PDFs via OpenAlex best_oa_location (zero paywall/403/Cloudflare bypass)"
+    ],
+    "cv_pipeline": [
+      "Lossless embedded raster extraction (PyMuPDF) + native S3 figure harvesting",
+      "Recursive white/black gutter compound sub-panel splitting (1,722 atomic sub-panels)",
+      "FP-8 pre-filtering of tiny icons, near-blanks, and sparse line plots",
+      "Exact pixel SHA-256 + mean RootSIFT descriptor BoVW/cosine top-K cross-paper retrieval (K=2,000)",
+      "RootSIFT + RANSAC (orig + hflip + rot90/180/270) + Pearson NCC + high-pass residual NCC",
+      "Self-overlap suppression (IoA >= 0.35 within same parent figure)",
+      "Mandatory visual inspection of all 28 compact 300-DPI Inferno |A-warp(B)| x 3 diffmap plates (1.57 MB)"
+    ],
+    "false_positive_controls": [
+      "FP-8: Acquit repeated text labels, publisher banners, graphical-abstract color/grayscale copies, mechanistic schematics, repeated chart legends, and visually distinct Western blots/IF panels sharing layout templates.",
+      "FP-9: Log already-retracted (0) and already-corrected/ErratumIn papers (6) separately from new findings."
+    ]
+  },
+  "final_verdict": "NO_CONFIRMED_IMAGE_DUPLICATIONS_IN_LEGAL_OA_CORPUS"
+}

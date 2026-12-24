@@ -1,0 +1,133 @@
+{
+  "author": "Jihui Hao (郝继辉)",
+  "orcid": "0000-0002-1607-1730",
+  "openalex_id": "A5079537374",
+  "institution": "Tianjin Medical University Cancer Institute & Hospital (天津医科大学肿瘤医院)",
+  "audit_date": "2026-12-24",
+  "scope": "Full-Career Legal OA Primer/siRNA/sgRNA BLAST & PMC JATS XML Forensics Audit",
+  "verdicts": [
+    {
+      "tier": "L2",
+      "disposition": "DEMOTE_TO_L2",
+      "modality": "ICLAC v14 Misidentified Cell Line (Body/Methods)",
+      "pmid": "41132830",
+      "pmcid": "PMC12541617",
+      "doi": "10.1016/j.apsb.2025.07.040",
+      "year": 2025,
+      "journal": "Acta Pharmaceutica Sinica B",
+      "title": "Succinylation of tumor suppressor PPP2R1A K541 by HAT1 converses the role in modulation of gluconeogenesis/lipogenesis remodeling to display oncogene function.",
+      "pi_name": "Jihui Hao",
+      "institution": "Tianjin Medical University Cancer Institute & Hospital",
+      "author_role": "co-corresponding (8/9, corresp:cor1)",
+      "live_notice_status": "UNRETRACTED (no erratum/EOC)",
+      "finding_summary": "Undisclosed active wet-lab use of TWO HeLa-contaminated ICLAC v14 Table-1 cell lines in Methods & Results (Fig. S4H): SGC7901 (ICLAC-00577, canonical SGC-7901, contaminating line HeLa) and LO2 (also cited as HL-7702/L-02, HeLa-contaminated, identified directly from Methods snippet inspection). Paper states cell lines 'were obtained from ATCC and BFB' with no disclosure of misidentification (note: ATCC does not distribute SGC-7901). Strictly harmonized as L2 (DEMOTE_TO_L2).",
+      "evidence_snippet": "...r cell line LO2, the human kidney epithelial (HEK) 293T cell line and other types of cancer cell lines such as HuCCT1, PANC1, MCF-7, KYSE180, HCT116, SGC7901, H1299, A498, Hela were obtained from ATCC and BFB... gastric cancer SGC7901 cells, lung cancer H1299 cells, and cervical cancer Hela cells (Fig. S4H)..."
+    },
+    {
+      "tier": "L2",
+      "disposition": "CONFIRMED_L2_TABLE_COPY_PASTE",
+      "modality": "Closed-Form Clinical Math (OR/HR/RR CI Asymmetry)",
+      "pmid": "28102193",
+      "pmcid": "PMC5253665",
+      "doi": "10.1038/ncomms14035",
+      "year": 2017,
+      "journal": "Nature Communications",
+      "title": "Tumour-derived Interleukin 35 promotes pancreatic ductal adenocarcinoma cell extravasation and metastasis by inducing ICAM1 expression.",
+      "pi_name": "Jihui Hao",
+      "institution": "Tianjin Medical University Cancer Institute & Hospital",
+      "author_role": "last/senior (15/15)",
+      "live_notice_status": "UNRETRACTED (no erratum/EOC)",
+      "finding_summary": "Table 2 (Multivariate Cox proportional hazards analysis, Relapse-free survival): Row 'Tumour size (≥5/<5)' reports HR 2.369 (95% CI 1.147–3.234), P=0.0130*. The geometric midpoint of [1.147, 3.234] is sqrt(1.147 * 3.234) = 1.9260 (log-space gap = 0.2065, ~23% shift from reported 2.369). Directly inspecting the immediately adjacent row 'Nodal involvement (+/−)' reveals HR 1.926 (95% CI 1.147–3.234), P=0.0130* — proving the exact 95% CI and P-value from 'Nodal involvement' were duplicated/copy-pasted into the 'Tumour size' row.",
+      "table_comparison": {
+        "row_14_tumour_size_rfs": "2.369 (1.147–3.234), P=0.0130* [DUPLICATED CI & P; geom_mid=1.926]",
+        "row_15_nodal_involvement_rfs": "1.926 (1.147–3.234), P=0.0130* [EXACT: sqrt(1.147*3.234)=1.9260]"
+      }
+    }
+  ],
+  "acquitted_false_positives": [
+    {
+      "modality": "ICLAC v14",
+      "pmcid": "PMC4714664",
+      "pmid": "26383967",
+      "doi": "10.1111/cas.12820",
+      "year": 2015,
+      "matched_term": "Hep2 (ICLAC-00310)",
+      "reason": "Reference-list citation only ('Eriksson D, ... HeLa Hep2 cells ... Clin Cancer Res 2007'), not used experimentally."
+    },
+    {
+      "modality": "ICLAC v14",
+      "pmcid": "PMC5454319",
+      "pmid": "27991933",
+      "doi": "10.1038/onc.2016.458",
+      "year": 2017,
+      "matched_term": "CCL3 (ICLAC-00381)",
+      "reason": "Chemokine gene symbol CCL3 ('The mRNA level of CCL2, CCL3, CCL4, CCL5...'), not the misidentified cell line."
+    },
+    {
+      "modality": "BLAST (Targeted Online NCBI QBLAST)",
+      "pmcid": "PMC9652997",
+      "oligo_label": "ODC-F",
+      "seq": "TGTATCTGCTTGACATTGGTGGTG",
+      "reason": "Only no_exact_refseq_hit in Human+Mouse RefSeq RNA DB (2 mm vs mouse Odc1; ODC-R has 1 mm). Targeted online NCBI QBLAST (RID=JT22D9KZ016, nt DB) confirmed 100% exact match to Rattus norvegicus Odc1 (ornithine decarboxylase 1, e.g., XM_087552255.1). Acquitted as benign cross-species/conserved ortholog primer."
+    },
+    {
+      "modality": "BLAST (Re-checked Mis-tagged Assay Group)",
+      "pmcid": "PMC10476466",
+      "oligo_labels": ["PLD1-F/R", "GSTT2-F/R", "NLRP1-F/R", "IL7R-F/R"],
+      "reason": "Grouped under 'sgRNA' due to first 2 rows (sgRNAactseqs1F/R) in Table 1; manual re-verification against local RefSeq blast_out.tsv confirmed all 8 qPCR primers are exact mm=0 on-target matches to PLD1, GSTT2/GSTT2B, NLRP1, and IL7R."
+    },
+    {
+      "modality": "BLAST (Unresolvable Label Audit)",
+      "pmcid": "PMC9652997",
+      "oligo_labels": ["Prkcb-F/R"],
+      "reason": "Mouse capitalization prevented automated alias resolution in first pass; manual check confirmed mm=0 exact match to Mus musculus Prkcb."
+    }
+  ],
+  "live_notices_full_career": {
+    "retracted_publications": [
+      {
+        "pmid": "24198204",
+        "doi": "10.1007/s12032-013-0756-8",
+        "pmcid": "",
+        "year": 2013,
+        "journal": "Medical Oncology",
+        "role": "last (10/10)",
+        "retraction_pmid": "25572808",
+        "retraction_source": "Med Oncol. 2015 Feb;32(2):436. doi: 10.1007/s12032-014-0436-3.",
+        "title": "The hypoxia-inducible factor-1 regulates the microRNA185 expression through binding to hypoxia response elements sequence 2."
+      },
+      {
+        "pmid": "30922919",
+        "doi": "10.1016/j.canlet.2019.03.036",
+        "pmcid": "",
+        "year": 2019,
+        "journal": "Cancer Letters",
+        "role": "last (14/14)",
+        "retraction_pmid": "36813650",
+        "retraction_source": "Cancer Lett. 2023 Apr 1;558:216059. doi: 10.1016/j.canlet.2023.216059.",
+        "title": "RETRACTED: HIF-1α mediates tumor-nerve interactions through the up-regulation of GM-CSF in pancreatic ductal adenocarcinoma."
+      },
+      {
+        "pmid": "37443111",
+        "doi": "10.1038/s41392-023-01478-5",
+        "pmcid": "PMC10344882",
+        "year": 2023,
+        "journal": "Signal Transduction and Targeted Therapy",
+        "role": "last (17/17)",
+        "retraction_pmid": "41484065",
+        "retraction_source": "Signal Transduct Target Ther. 2026 Jan 2;11(1):4. doi: 10.1038/s41392-025-02561-9.",
+        "prior_erratum_pmid": "38177109",
+        "prior_erratum_source": "Signal Transduct Target Ther. 2024 Jan 5;9(1):8. doi: 10.1038/s41392-023-01721-z.",
+        "title": "BICC1 drives pancreatic cancer progression by inducing VEGF-independent angiogenesis."
+      }
+    ],
+    "erratum_linked_articles": [
+      {"pmid": "25544770", "doi": "10.18632/oncotarget.2948", "pmcid": "PMC4385849", "year": 2015, "journal": "Oncotarget", "role": "last", "erratum_pmid": "31565190"},
+      {"pmid": "25678112", "doi": "10.1016/j.biomaterials.2014.12.028", "pmcid": "", "year": 2015, "journal": "Biomaterials", "role": "last", "erratum_pmid": "34890971"},
+      {"pmid": "30676731", "doi": "10.1021/acsnano.8b08823", "pmcid": "", "year": 2019, "journal": "ACS Nano", "role": "middle", "erratum_pmid": "31927949"},
+      {"pmid": "37443111", "doi": "10.1038/s41392-023-01478-5", "pmcid": "PMC10344882", "year": 2023, "journal": "Signal Transduction and Targeted Therapy", "role": "last", "erratum_pmid": "38177109", "note": "Later retracted 2026-01-02 (PMID 41484065)"},
+      {"pmid": "39918588", "doi": "10.1021/acs.jmedchem.4c02116", "pmcid": "", "year": 2025, "journal": "Journal of Medicinal Chemistry", "role": "last", "erratum_pmid": "40263944"},
+      {"pmid": "40382984", "doi": "10.1016/j.drup.2025.101252", "pmcid": "", "year": 2025, "journal": "Drug Resistance Updates", "role": "last", "erratum_pmid": "40517065"}
+    ]
+  }
+}

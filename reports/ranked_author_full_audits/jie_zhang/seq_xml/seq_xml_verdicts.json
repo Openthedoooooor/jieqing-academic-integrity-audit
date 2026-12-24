@@ -1,0 +1,242 @@
+{
+  "author": {
+    "name": "Jie Zhang (张杰)",
+    "orcid": "0000-0003-1040-5848",
+    "openalex_id": "A5100436845",
+    "institution": "Fujian Provincial Key Laboratory of Neurodegenerative Disease and Aging Research, Institute of Neuroscience, School of Medicine, Xiamen University",
+    "career_span": "2008-2026",
+    "disambiguation": {
+      "openalex_raw": 59,
+      "epmc_orcid_raw": 17,
+      "epmc_xmu_neuro_raw": 800,
+      "epmc_email_lab_enrichment_added": 5,
+      "purged_epmc_homonyms": 755,
+      "purged_pre2005_outliers": 1,
+      "confirmed_high_confidence": 69,
+      "confirmed_with_pmcid": 33,
+      "confirmed_oa_with_pmcid": 31
+    }
+  },
+  "audit_date": "2026-12-24",
+  "protocol_notes": {
+    "zero_fp_enforced": true,
+    "refseq_and_ensembl": "NCBI RefSeq human+mouse RNA exact scan (61,094 transcripts) + live Ensembl REST cDNA/genomic verification (mm39/hg38/rn7) + targeted NCBI QBLAST (core_nt) for unresolved sequences",
+    "iclac_v14_table1_entries_loaded": 353,
+    "iclac_v14_patterns_scanned": 476,
+    "benign_exclusions": [
+      "ChIP/promoter primers (Slc6a1 promoter-1..5 in PMC12436194)",
+      "Cloning primers with restriction overhangs (MEN1 EcoRI/BamHI in PMC12436194)",
+      "10x Genomics scRNA-seq cell barcodes (2,998 16-nt strings in s43587-025-01026-6 MOESM3 Cell States)",
+      "pLKO.1 shRNA terminal TT overhang (CDK5 shRNA in PMC6147799)",
+      "Gene-symbol spelling variant (SSR -> Mouse Srr in PMC10019680)",
+      "Minor 1-bp single-nucleotide mismatch with exact paired reverse primer (Htr5b F and Htr6 F in PMC11267773)",
+      "Secondary sequence sharing of Actb reverse primer with Lrrc58 (PMC10019680)"
+    ],
+    "limitation_notes": "24 of 33 PMCID papers yielded full JATS XMLs; 9 PMCIDs were unavailable via EuropePMC/NCBI efetch during harvest. 4 Nature-family seed papers yielded 30 public Springer Nature ESM files (.xlsx/.docx); 3 non-OA seed papers lack PMC XML full text."
+  },
+  "l1_seq_blast_verdicts": [
+    {
+      "finding_id": "JZ-SEQ-L1-001",
+      "tier": "L1",
+      "sub_tier": "L1_HARD",
+      "category": "WRONG_GENE_TARGET",
+      "reagent_type": "qPCR_primer_pair",
+      "doi": "10.1371/journal.pbio.3002033",
+      "pmcid": "PMC10019680",
+      "pmid": "36928253",
+      "year": 2023,
+      "journal": "PLoS Biology",
+      "title": "Hypothalamic Menin regulates systemic aging and cognitive decline.",
+      "author_pos": "16/16",
+      "author_role": "last_and_corresponding",
+      "is_seed_doi": true,
+      "location": "Main-text Table 2 (pbio.3002033.t002), row 'Menin'",
+      "claimed_target": "Mouse Menin (Men1)",
+      "seq_forward": "TGCCATGCGGCTCTCTGATG",
+      "seq_reverse": "CTTGACGGAGGCCGTTGGGTT",
+      "actual_target": "Mouse Hk1 (hexokinase 1, ENSMUSG00000037012)",
+      "proof": {
+        "qblast_core_nt": {
+          "forward": "20/20 exact Hk1 (XM_085842838 / XM_086382617)",
+          "reverse": "21/21 exact Mus musculus Hk1 (NM_001428529, NM_001428524)"
+        },
+        "ensembl_cdna_amplicon": {
+          "gene": "Hk1",
+          "ensembl_id": "ENSMUSG00000037012",
+          "amplicon_bp": 106,
+          "verified_transcripts": [
+            "ENSMUST00000409294 (F:619, R_rc:704, 106 bp)",
+            "ENSMUST00000099691 (F:547, R_rc:632, 106 bp)",
+            "ENSMUST00000116238 (F:300, R_rc:385, 106 bp)",
+            "ENSMUST00000409295 (F:543, R_rc:628, 106 bp)",
+            "ENSMUST00000548550 (F:200, R_rc:285, 106 bp)",
+            "ENSMUST00000409307 (F:156, R_rc:241, 106 bp)"
+          ]
+        },
+        "claimed_gene_hits": {
+          "mouse_Men1_ENSMUSG00000024947": "NO_MATCH",
+          "human_MEN1_ENSG00000133895": "NO_MATCH",
+          "rat_Men1_ENSRNOG00000021054": "NO_MATCH"
+        }
+      },
+      "verbatim_quote": "Primer sequences | Menin | Forward 5′-TGCCATGCGGCTCTCTGATG-3′ | Reverse 5′-CTTGACGGAGGCCGTTGGGTT-3′",
+      "live_status": "CLEAN_LIVE"
+    },
+    {
+      "finding_id": "JZ-SEQ-L1-002",
+      "tier": "L1",
+      "sub_tier": "L1_HARD",
+      "category": "WRONG_GENE_TARGET",
+      "reagent_type": "shRNA",
+      "doi": "10.1038/s41380-025-03217-4",
+      "pmcid": "PMC12602357",
+      "pmid": "40913114",
+      "year": 2025,
+      "journal": "Molecular Psychiatry",
+      "title": "Hyperactivity of subicular parvalbumin interneurons drives early amyloid pathology and cognitive deficits in Alzheimer's disease.",
+      "author_pos": "16/16",
+      "author_role": "last_and_corresponding",
+      "is_seed_doi": true,
+      "location": "Main-text Materials and Methods (AAV-EF1α-DIO-EYFP-MIR30-shRNA (parvalbumin), BrainVTA)",
+      "claimed_target": "Mouse parvalbumin (Pvalb)",
+      "seq_forward": "GCTGGATGCTTTGCTGAAAGA",
+      "seq_reverse": null,
+      "actual_target": "Mouse Calb1 (calbindin 1, ENSMUSG00000028222)",
+      "proof": {
+        "qblast_core_nt": "21/21 exact Calb1 (XM_052175435, XM_052175434, XM_021222257)",
+        "ensembl_cdna": {
+          "gene": "Calb1",
+          "ensembl_id": "ENSMUSG00000028222",
+          "verified_transcripts": [
+            "ENSMUST00000418597 (+979)",
+            "ENSMUST00000418600 (+847)",
+            "ENSMUST00000029876 (+844)",
+            "ENSMUST00000418598 (+841)",
+            "ENSMUST00000418599 (+787)",
+            "ENSMUST00000418610 (+2515)"
+          ]
+        },
+        "claimed_gene_hits": {
+          "mouse_Pvalb_ENSMUSG00000005716": "NO_MATCH",
+          "human_PVALB_ENSG00000100362": "NO_MATCH",
+          "rat_Pvalb_ENSRNOG00000006471": "NO_MATCH"
+        }
+      },
+      "verbatim_quote": "The shRNA sequence targeting parvalbumin was 5′-GCTGGATGCTTTGCTGAAAGA-3′. For parvalbumin knockdown in subiculum cells, we delivered 200 nL AAV-EF1α-DIO-EYFP-MIR30-shRNA (parvalbumin)",
+      "live_status": "CLEAN_LIVE"
+    }
+  ],
+  "iclac_v14_l2_verdicts": [
+    {
+      "finding_id": "JZ-ICLAC-L2-001",
+      "tier": "L2",
+      "sub_tier": "DEMOTE_TO_L2",
+      "doi": "10.1186/s13046-019-1297-6",
+      "pmcid": "PMC6610961",
+      "year": 2019,
+      "journal": "Journal of Experimental & Clinical Cancer Research",
+      "title": "CDK5-mediated phosphorylation and stabilization of TPX2 promotes hepatocellular tumorigenesis",
+      "author_pos": "11/11",
+      "author_role": "last_author",
+      "has_str_claim": false,
+      "undisclosed_table1_cell_lines": [
+        {
+          "cell_line": "SMMC-7721",
+          "iclac_id": "ICLAC-00554",
+          "contaminant": "HeLa",
+          "mentions": 35
+        },
+        {
+          "cell_line": "QGY-7701",
+          "iclac_id": "ICLAC-00555",
+          "contaminant": "HeLa",
+          "mentions": 1
+        }
+      ],
+      "verbatim_quote": "Human HCC cell lines HepG2, Hep3B, sk-Hep1, QGY7701, SMMC7721, Huh7, MHCC97h, and LM3 were purchased from Shanghai Cell Bank (Shanghai, China).",
+      "live_status": "CLEAN_LIVE"
+    }
+  ],
+  "seed_doi_verification": [
+    {
+      "doi": "10.1038/s41380-025-03217-4",
+      "pmcid": "PMC12602357",
+      "pmid": "40913114",
+      "year": 2025,
+      "author_pos": "16/16",
+      "seq_verdict": "L1_HARD (JZ-SEQ-L1-002: Pvalb shRNA -> Calb1)",
+      "live_status": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1371/journal.pbio.3002033",
+      "pmcid": "PMC10019680",
+      "pmid": "36928253",
+      "year": 2023,
+      "author_pos": "16/16",
+      "seq_verdict": "L1_HARD (JZ-SEQ-L1-001: Menin F/R -> Mouse Hk1, 106 bp)",
+      "live_status": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1038/s41593-026-02317-w",
+      "pmcid": null,
+      "pmid": "42192197",
+      "year": 2026,
+      "author_pos": "9/10",
+      "seq_verdict": "NO_OLIGOS_IN_10_PUBLIC_ESM_XLSX (no PMCID full text)",
+      "live_status": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1038/s42255-022-00643-4",
+      "pmcid": null,
+      "pmid": "36203054",
+      "year": 2022,
+      "author_pos": "23/23",
+      "seq_verdict": "NO_OLIGOS_IN_10_PUBLIC_ESM_XLSX (no PMCID full text)",
+      "live_status": "HAS_EXISTING_ERRATUM (10.1038/s42255-022-00682-x)"
+    },
+    {
+      "doi": "10.1038/s43587-025-01026-6",
+      "pmcid": null,
+      "pmid": "41419666",
+      "year": 2026,
+      "author_pos": "24/24",
+      "seq_verdict": "NO_PRIMERS_IN_PUBLIC_ESM (MOESM3 Cell States = 2,998 10x barcodes, excluded)",
+      "live_status": "CLEAN_LIVE"
+    }
+  ],
+  "acquitted_and_minor_notes": [
+    {
+      "pmcid": "PMC6147799",
+      "doi": "10.1038/s41419-018-0983-1",
+      "item": "CDK5 shRNA (TTGTCAGGCTTCATGATGTTT) & CLIC4 shRNA a/b",
+      "verdict": "ACQUITTED_CLEAN",
+      "reason": "CDK5 shRNA matches Cdk5 via QBLAST (19-nt stem exact mouse Cdk5 + 2-nt TT pLKO.1 overhang); CLIC4 shRNA a/b 100% exact human CLIC4 (ENSG00000169504)."
+    },
+    {
+      "pmcid": "PMC10019680",
+      "doi": "10.1371/journal.pbio.3002033",
+      "item": "SSR F/R, PHGDH F/R, PSAT F/R, PSPH F/R, Actb F/R",
+      "verdict": "ACQUITTED_CLEAN",
+      "reason": "SSR is a minor spelling variant of mouse Srr (ENSMUSG00000001323, exact F+R); Actb R shares sequence with Lrrc58 while matching Actb exactly."
+    },
+    {
+      "pmcid": "PMC11267773",
+      "doi": "10.1186/s40035-024-00425-w",
+      "item": "Htr5b F (TTGCTGATCGCTGCCACTTT) and Htr6 F (GCTGTGCGTGGTCATCGTA)",
+      "verdict": "ACQUITTED_MINOR_1BP",
+      "reason": "Single 1-bp mismatch each paired with exact reverse primers on the correct target gene (ENSMUSG00000050534, ENSMUSG00000028747); other 11 Htr pairs exact."
+    },
+    {
+      "pmcid": "PMC12436194",
+      "doi": "10.1038/s41380-025-03061-x",
+      "item": "Slc6a1 promoter-1..5 & MEN1 cloning primers & Slc6a11/12/13/Gapdh",
+      "verdict": "ACQUITTED_CLEAN",
+      "reason": "Slc6a1 primers are genomic promoter ChIP primers; MEN1 EcoRI/BamHI cloning primers exact human MEN1; Slc6a11/12/13/Gapdh exact mouse."
+    }
+  ],
+  "closed_form_table_math": {
+    "ci_rows_checked": 0,
+    "flags": 0,
+    "note": "Basic/translational neuroscience corpus contained 0 clinical OR/HR/RR 95% CI regression table rows in parsed XML table-wraps."
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "author": "Weiguo Zou",
+  "cjk_name": "邹卫国",
+  "orcid": "0000-0003-2516-0302",
+  "openalex_ids": [
+    "A5022404028"
+  ],
+  "institution": "CAS Center for Excellence in Molecular Cell Science (CEMCS) / Shanghai Institute of Biochemistry and Cell Biology (SIBCB), Chinese Academy of Sciences",
+  "ror": "034t30j35",
+  "overall_rank_csv": 17,
+  "audit_date": "2026-12-24",
+  "verdicts": [
+    {
+      "finding_id": "WZ-SEQ-001",
+      "status": "REVERIFIED_SEED_L1_HALF_PATCHED_ERRATUM",
+      "tier": "L1",
+      "category": "wrong_target_gene_primer_pair",
+      "doi": "10.1038/s41413-021-00148-y",
+      "pmid": "34099628",
+      "pmcid": "PMC8185073",
+      "year": 2021,
+      "journal": "Bone Research",
+      "title": "H3K36 methyltransferase NSD1 regulates chondrocyte differentiation for skeletal development and fracture repair",
+      "author_role": "last_author (9/9) and corresponding_author",
+      "claimed_target": "Mouse Setd2 (H3K36me3 methyltransferase)",
+      "actual_target": "Mouse Setd3 (actin histidine methyltransferase, RefSeq NM_001364266.1)",
+      "oligos": [
+        {
+          "label": "Setd2 sense",
+          "seq_5to3": "AAATCAGGTACTGGGGCTACA",
+          "length": 21,
+          "mouse_refseq_hit": "NM_001364266.1 (Setd3, variant 1), pos 250-270 (+), 21/21, 0 mm (also NM_001364268/269/270.1 pos 127-147)",
+          "claimed_target_hit": "ZERO alignment to mouse Setd2"
+        },
+        {
+          "label": "Setd2 anti-sense",
+          "seq_5to3": "GGCCCATTTCATTAGATCAGGGA",
+          "length": 23,
+          "mouse_refseq_hit": "NM_001364266.1 (Setd3, variant 1), pos 477-455 (-), 23/23, 0 mm (also NM_028262.3 pos 397-375)",
+          "claimed_target_hit": "ZERO alignment to mouse Setd2"
+        }
+      ],
+      "predicted_amplicon": "228 bp exact amplicon on mouse Setd3 (NM_001364266.1: 250-477)",
+      "live_notice_status": {
+        "has_correction": true,
+        "correction_doi": "10.1038/s41413-021-00160-2",
+        "correction_pmcid": "PMC8313643",
+        "correction_pmid": "34312364",
+        "correction_date": "2021-07-26",
+        "correction_scope": "Fig. 3k title label only (corrected to Nsd1f/f;Col2-Cre). Does NOT address or correct the Setd2/Setd3 primer sequences.",
+        "is_half_patched_for_this_error": true
+      }
+    },
+    {
+      "finding_id": "WZ-SEQ-002",
+      "status": "NET_NEW_L1_CROSS_SPECIES_PRIMER_SWAP",
+      "tier": "L1",
+      "category": "cross_species_wrong_primer_pair",
+      "doi": "10.1038/s41413-024-00364-2",
+      "pmid": "39414788",
+      "pmcid": "PMC11484961",
+      "year": 2024,
+      "journal": "Bone Research",
+      "title": "A monoallelic variant in CCN2 causes an autosomal dominant spondyloepimetaphyseal dysplasia",
+      "author_role": "co_author (11/12; NOT first or last author)",
+      "claimed_target": "Mouse Ccn2 (mCcn2-qF / mCcn2-qR)",
+      "actual_target": "Human CCN2 (RefSeq NM_001901.4) — complete human amplicon mislabeled as mouse mCcn2",
+      "oligos": [
+        {
+          "label": "mCcn2-qF",
+          "seq_5to3": "CTGCAGGCTAGAGAAGCAGAG",
+          "length": 21,
+          "human_refseq_hit": "NM_001901.4 (Homo sapiens CCN2), pos 881-901 (+), 21/21, 0 mm",
+          "mouse_refseq_hit": "ZERO match to mouse Ccn2 (NM_010217.2). Best mouse hits: unrelated 4930439A04Rik (17/21, 0 mm) and Ensa (19/20, 1 mm)."
+        },
+        {
+          "label": "mCcn2-qR",
+          "seq_5to3": "GATGCACTTTTTGCCCTTCT",
+          "length": 20,
+          "human_refseq_hit": "NM_001901.4 (Homo sapiens CCN2), pos 971-952 (-), 20/20, 0 mm (complementary strand overlapping hCCN2-qF at 954-973)",
+          "mouse_refseq_hit": "NM_010217.2 (Mus musculus Ccn2), pos 1052-1033 (-), 20/20, 0 mm"
+        },
+        {
+          "label": "hCCN2-qF (reference pair in same paper)",
+          "seq_5to3": "AAGGGCAAAAAGTGCATCCG",
+          "length": 20,
+          "human_refseq_hit": "NM_001901.4 (Homo sapiens CCN2), pos 954-973 (+), 20/20, 0 mm",
+          "mouse_refseq_hit": "NM_010217.2 (Mus musculus Ccn2), pos 1035-1054 (+), 20/20, 0 mm"
+        },
+        {
+          "label": "hCCN2-qR (reference pair in same paper)",
+          "seq_5to3": "TCTTCTTCATGACCTCGCCG",
+          "length": 20,
+          "human_refseq_hit": "NM_001901.4 (Homo sapiens CCN2), pos 1146-1127 (-), 20/20, 0 mm",
+          "mouse_refseq_hit": "ZERO match to mouse Ccn2 (best unrelated Dnah2 15/20)"
+        }
+      ],
+      "predicted_amplicon": "91 bp exact amplicon on human CCN2 (NM_001901.4: 881-971); ZERO functional amplicon on mouse Ccn2 (NM_010217.2) due to missing forward binding site.",
+      "live_notice_status": {
+        "has_correction": false,
+        "crossref_updated_by": null
+      }
+    }
+  ],
+  "benign_exclusions_verified": [
+    {
+      "pmcid": "PMC4860961",
+      "oligo": "shCdh1-A (GGCAACGATGTGTCTCCCT), shCdh1-B (CAGCCTTGTTTCTCATGTA)",
+      "reason": "Exact 19/19 match to human FZR1, which is the official HGNC symbol for APC/C activator protein CDH1 (distinct from E-cadherin CDH1)."
+    },
+    {
+      "pmcid": "PMC3754873",
+      "oligo": "Dcamkl1-5' (AAGTCAGTACCAGCAAGTCTCC)",
+      "reason": "Exact 22/22 match to mouse Dclk1 (official MGI symbol for Dcamkl1)."
+    },
+    {
+      "pmcid": "PMC6962448",
+      "oligo": "mBglap-qF / mBglap-qR",
+      "reason": "Exact match to mouse osteocalcin paralogs Bglap2/Bglap3."
+    },
+    {
+      "pmcid": "PMC7714394",
+      "oligo": "IL-17A, IL-4, IFN-gamma, IL-21, IL-10, MMP-3, Cstk",
+      "reason": "All match exact mouse RefSeq targets (Il17a, Il4, Ifng, Il21, Il10, Mmp3, Ctsk); 'Cstk' is a benign 2-letter gene-symbol transposition typo of Ctsk."
+    },
+    {
+      "pmcid": "PMC11484961",
+      "oligo": "ef1alpha (GGAAATTCGAGACCAGCAAATAC)",
+      "reason": "Exact 23/23 match to mouse Eef1a1 (official MGI symbol for EF1-alpha)."
+    },
+    {
+      "pmcid": "PMC3059716 / PMC3754873 / PMC5321737 / PMC8185073",
+      "oligo": "Cloning/T7 primers with 5' restriction-site or T7 promoter overhangs",
+      "reason": "Benign cloning/in-vitro-transcription 5' overhang sequences (KpnI, XhoI, MluI, BglII, HindIII, T7 promoter)."
+    },
+    {
+      "pmcid": "PMC10966575",
+      "oligo": "RANKL promoter methylation primers",
+      "reason": "Bisulfite-converted methylation-specific PCR (MSP) primers (low cytosine content)."
+    }
+  ],
+  "iclac_v14_findings": {
+    "table1_entries_loaded": 452,
+    "xmls_scanned": 47,
+    "raw_hits": 0,
+    "demote_to_l2_count": 0
+  },
+  "or_hr_rr_math_findings": {
+    "xmls_scanned": 45,
+    "hard_math_errors": 0,
+    "review_flags": 0
+  }
+}

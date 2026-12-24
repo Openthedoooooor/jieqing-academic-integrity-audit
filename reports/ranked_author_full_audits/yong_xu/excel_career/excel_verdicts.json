@@ -1,0 +1,141 @@
+{
+  "author": "Yong Xu",
+  "cjk_name": "徐涌",
+  "orcid": "0000-0003-1470-9371",
+  "openalex_ids": [
+    "A5005324730"
+  ],
+  "seed_l1_excel_n": 0,
+  "seed_l1_other_modalities": [
+    {
+      "doi": "10.1002/advs.202101957",
+      "year": 2021,
+      "journal": "Advanced Science",
+      "modality": "Primer/shRNA BLAST (R1)",
+      "note": "Also carries Erratum 10.1002/advs.202201652 (May 2022); no OA Source Data Excel workbook."
+    },
+    {
+      "doi": "10.1016/j.redox.2021.102079",
+      "year": 2021,
+      "journal": "Redox Biology",
+      "modality": "Primer/shRNA BLAST (R1)",
+      "note": "No OA Source Data Excel workbook."
+    },
+    {
+      "doi": "10.3389/fcell.2020.00340",
+      "year": 2020,
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "modality": "Primer/shRNA BLAST (R1)",
+      "note": "No OA Source Data Excel workbook."
+    },
+    {
+      "doi": "10.3389/fcell.2021.705302",
+      "year": 2021,
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "modality": "Image Forensics (CV / GPU)",
+      "note": "No OA Source Data Excel workbook."
+    }
+  ],
+  "papers_with_oa_excel_audited": [
+    {
+      "doi": "10.15252/emmm.202216592",
+      "year": 2023,
+      "journal": "EMBO Molecular Medicine",
+      "title": "Targetable Brg1-CXCL14 axis contributes to alcoholic liver injury by driving neutrophil trafficking",
+      "author_role": "last_and_corr",
+      "author_position": "9/9",
+      "co_corresponding_authors": [
+        "Zilong Li",
+        "Zhiwen Fan",
+        "Yong Xu"
+      ],
+      "source_archive_count": 8,
+      "archive_format": "MOESM3_ESM.zip .. MOESM10_ESM.zip",
+      "workbooks_parsed": 61,
+      "total_formulas": 6293,
+      "formula_categories": {
+        "OTHER_ARITH": 5556,
+        "SUMMARY_STAT": 737
+      },
+      "verdict": "CONFIRMED_L1_NEW_RAW_OOXML",
+      "evidence": [
+        {
+          "finding_id": "EMMM2023_FIG1B_VS_FIG1F_CLONE_AND_PLUS_0_50_SHIFT",
+          "severity": "L1",
+          "files": [
+            "MOESM4_ESM.zip::Figure 1/Fig.1B.xlsx (Sheet1, Brg1 mRNA)",
+            "MOESM4_ESM.zip::Figure 1/Fig.1F.xlsx (Sheet1, Brg1 mRNA)"
+          ],
+          "description": "Exact cross-model duplication of control samples AND systematic +0.50 Ct constant-offset shift applied to all 8 target Ct readings across 4 treated mice while preserving all 8 housekeeping 18S Ct readings unchanged to 2 decimal places.",
+          "verbatim_controls_cloned": {
+            "saline_1_vs_pair_fed_1": "Target Ct [25.44, 25.64], 18S Ct [6.06, 6.06]",
+            "saline_2_vs_pair_fed_2": "Target Ct [25.01, 24.85], 18S Ct [5.44, 5.24]",
+            "saline_3_vs_pair_fed_3": "Target Ct [25.07, 25.03], 18S Ct [5.49, 5.47]",
+            "saline_5_vs_pair_fed_4": "Target Ct [25.18, 25.19], 18S Ct [5.26, 5.25]"
+          },
+          "verbatim_plus_0_50_shift": {
+            "ethanol_1_vs_NIAAA_1": "Target Ct [23.86, 23.89] -> [24.36, 24.39] (+0.50/+0.50); 18S Ct [5.37, 5.54] IDENTICAL",
+            "ethanol_2_vs_NIAAA_2": "Target Ct [24.09, 23.97] -> [24.59, 24.47] (+0.50/+0.50); 18S Ct [5.65, 5.47] IDENTICAL",
+            "ethanol_3_vs_NIAAA_3": "Target Ct [24.56, 24.54] -> [25.06, 25.04] (+0.50/+0.50); 18S Ct [6.01, 6.04] IDENTICAL",
+            "ethanol_6_vs_NIAAA_5": "Target Ct [24.08, 24.01] -> [24.58, 24.51] (+0.50/+0.50); 18S Ct [5.52, 5.50] IDENTICAL"
+          }
+        },
+        {
+          "finding_id": "EMMM2023_FIG5F_TNFA_DUPLICATE_BLOCK_BENIGN",
+          "severity": "BENIGN_BOOKKEEPING",
+          "files": [
+            "MOESM8_ESM.zip::Figure 5/Fig.5F.xlsx (R47:R68 vs R70:R91)"
+          ],
+          "description": "Both blocks are identically labeled 'Tnfa' (AAV-GFP 1..5 / AAV-CXCL14 1..5); accidental duplicate paste of the same gene table, NOT cross-condition fabrication."
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s44321-025-00305-4",
+      "year": 2025,
+      "journal": "EMBO Molecular Medicine",
+      "author_role": "middle",
+      "archive_format": "MOESM6_ESM.rar & MOESM8_ESM.rar (complete); 6 other large blot+data .rar archives truncated at 40 MB cap",
+      "workbooks_parsed": 7,
+      "total_formulas": 632,
+      "formula_categories": {
+        "SUMMARY_STAT": 104,
+        "OTHER_ARITH": 528
+      },
+      "verdict": "CLEAN_CONTROL_PARTIAL_RAR",
+      "notes": "0 non-housekeeping 5-cell float duplicates, 0 random functions across 7 parsed .xlsx workbooks."
+    },
+    {
+      "doi": "10.1038/s44321-026-00444-2",
+      "year": 2026,
+      "journal": "EMBO Molecular Medicine",
+      "author_role": "co_corr_nonlast",
+      "archive_format": "MOESM6_ESM.rar & MOESM10_ESM.rar (complete); larger .rar archives truncated at 40 MB cap",
+      "workbooks_parsed": 9,
+      "total_formulas": 3878,
+      "formula_categories": {
+        "SUMMARY_STAT": 605,
+        "OTHER_ARITH": 3273
+      },
+      "verdict": "CLEAN_CONTROL_PARTIAL_RAR",
+      "notes": "Figure 4N.xlsx (sheet 'Figure 7A-7D', Healthy 1..3 / HF 1..4) and Figure 8A 8C 8D.xlsx (sheet 'Sheet1', Normal 1..3 / HF 1..4) share the same Human heart tissue IRF7 qPCR dataset (benign cross-figure copy). Note: paper also carries Publisher Correction 10.1038/s44321-026-00505-6 (Sep 2026)."
+    }
+  ],
+  "nature_springer_bmc_verified_no_excel": [
+    "10.1038/s41467-019-09588-x (MOESM1-3.pdf only)",
+    "10.1038/s41419-023-05896-9 (MOESM1.doc, MOESM2.pdf only)",
+    "10.1038/s41419-020-02744-y (MOESM1.docx, MOESM2-3.tif only)",
+    "10.1038/s41419-019-2101-4 (MOESM1.doc, MOESM2-9.tif only)",
+    "10.1038/s41389-019-0174-7 (MOESM1.doc only)",
+    "10.1038/s41389-020-00269-9 (MOESM1.docx only)",
+    "10.1038/ncomms14941 (MOESM3137.pdf only)",
+    "10.1038/srep28432 (MOESM13.pdf only)",
+    "10.1038/srep40531 (no MOESM)",
+    "10.1038/srep44638 (no MOESM)",
+    "10.1038/s41598-017-00301-w (MOESM1.pdf only)",
+    "10.1038/s12276-023-00990-6 (MOESM1.pdf only)",
+    "10.1038/s12276-026-01677-4 (MOESM1.pdf only)",
+    "10.1038/s12276-026-01921-x (MOESM1.pdf only)",
+    "10.1186/s12885-019-5665-6 (MOESM1-3.tif only)"
+  ]
+}
