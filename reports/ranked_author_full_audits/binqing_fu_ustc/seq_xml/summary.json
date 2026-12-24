@@ -1,0 +1,183 @@
+{
+  "target": {
+    "rank": 147,
+    "overall_rank": 149,
+    "canonical_name": "Binqing Fu",
+    "name_zh": "傅斌清",
+    "institution": "University of Science and Technology of China (USTC)",
+    "domain": "Immunology / NK cells / Reproductive Immunology",
+    "orcid": "0000-0002-7713-0001",
+    "openalex_id": "A5008578743",
+    "seeds": [
+      {
+        "doi": "10.1016/j.xcrm.2024.101476",
+        "pmcid": "PMC10983113",
+        "pmid": "38508138",
+        "xml_status": "harvested_ncbi_efetch"
+      },
+      {
+        "doi": "10.1038/s41467-026-69620-9",
+        "pmcid": "PMC13021972",
+        "pmid": "41702893",
+        "xml_status": "unavailable_in_pmc_oa_and_publisher_http_503"
+      }
+    ]
+  },
+  "audit_modality": "Modality 2: Human/Mouse Primer/siRNA/sgRNA BLAST + ESM Harvester + PMC JATS XML ICLAC v14 & Clinical/ML Math/statcheck",
+  "generated_at_utc": "2026-12-24T13:34:59.803810+00:00",
+  "corpus": {
+    "total_candidates": 82,
+    "accepted": 80,
+    "purged": 2,
+    "accepted_with_pmcid": 52,
+    "accepted_oa_no_pmcid": 0,
+    "accepted_seeds_present": 2
+  },
+  "purged_records": [
+    {
+      "year": 2023,
+      "doi": "10.1101/2023.11.09.566466",
+      "title": "Single-cell transcriptomic analysis of immune cell dynamics in the healthy human endometrium",
+      "reason": "non_ustc_or_unverified_homonym",
+      "note": "Purged by strict affiliation homonym firewall due to missing author affiliation metadata in preprint record."
+    },
+    {
+      "year": 2020,
+      "doi": "10.2139/ssrn.3667681",
+      "title": "Tocilizumab Ameliorates the Hypoxia in COVID-19 Moderate Patients with Bilateral Pulmonary Lesions: A Randomized, Controlled, Open-Label, Multicenter Trial",
+      "reason": "non_ustc_or_unverified_homonym",
+      "note": "Purged by strict affiliation homonym firewall due to missing author affiliation metadata in preprint record."
+    }
+  ],
+  "harvest": {
+    "accepted_with_pmcid": 52,
+    "xml_downloaded": 44,
+    "xml_failed": 8,
+    "xml_by_source": {
+      "ncbi_efetch": 43,
+      "failed": 8,
+      "epmc_xml": 1
+    },
+    "failed_pmcids": [
+      "PMC13021972",
+      "PMC13589504",
+      "PMC5341928",
+      "PMC7720178",
+      "PMC7976727",
+      "PMC8042594",
+      "PMC8245401",
+      "PMC9401534"
+    ],
+    "esm_files_harvested": 7,
+    "papers_with_esm": 4
+  },
+  "oligo_forensics": {
+    "xml_scanned": 44,
+    "esm_scanned": 7,
+    "oligos_extracted": 52,
+    "unique_oligos_blasted": 50,
+    "papers_with_oligos": [
+      "PMC3586714",
+      "PMC4408982",
+      "PMC6711863",
+      "PMC9485910",
+      "PMC10236629",
+      "PMC11994419"
+    ],
+    "blast_databases": [
+      "human_transcripts",
+      "mouse_transcripts"
+    ],
+    "blast_task": "blastn-short",
+    "manual_verification_rate": "50/50 unique oligos + 2/2 CRISPR 20nt core protospacers verified",
+    "raw_candidates": {
+      "f_eq_r": 0,
+      "wrong_gene": 0,
+      "cross_species": 0,
+      "nc_hijack": 2,
+      "dup_seq_diff_gene": 0
+    },
+    "verified_findings": {
+      "f_eq_r": 0,
+      "wrong_gene": 0,
+      "cross_species": 0,
+      "nc_hijack": 0,
+      "dup_seq_diff_gene": 0,
+      "total_L1_L2_oligo_findings": 0
+    },
+    "dismissed_false_positives": [
+      {
+        "pmcid": "PMC3586714",
+        "seq": "CTGCTTTAACGGAAGTGTCAGA",
+        "raw_flag": "nc_hijack",
+        "disposition": "FALSE_POSITIVE",
+        "reason": "Exact human NFIL3 forward primer; inline context included the preceding sentence '...as an internal normalization control. The sequences of the primers used were as follows: NFIL3...'."
+      },
+      {
+        "pmcid": "PMC4408982",
+        "seq": "TCAGGCTTATGGAGCCAAGAA",
+        "raw_flag": "nc_hijack",
+        "disposition": "FALSE_POSITIVE",
+        "reason": "Exact human CYLD forward primer; inline context included the preceding sentence '...internal normalization control. The following primers were used to detect mRNA expression: CYLD...'."
+      }
+    ]
+  },
+  "iclac_v14_table1": {
+    "severity_tier_harmonization": "L2",
+    "table1_raw_entries": 560,
+    "non_ambiguous_patterns_used": 494,
+    "xml_scanned": 44,
+    "raw_hits": 4,
+    "verified_L2_findings": 0,
+    "dismissed_false_positives": [
+      {
+        "pmcid": "PMC11332207",
+        "matched_token": "CCL3",
+        "section": "Results",
+        "in_methods": false,
+        "disposition": "FALSE_POSITIVE",
+        "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+      },
+      {
+        "pmcid": "PMC5593622",
+        "matched_token": "CCL3",
+        "section": "RESULTS",
+        "in_methods": false,
+        "disposition": "FALSE_POSITIVE",
+        "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+      },
+      {
+        "pmcid": "PMC7413381",
+        "matched_token": "CCL3",
+        "section": "A monocyte-centric cytokine/receptor interaction network",
+        "in_methods": false,
+        "disposition": "FALSE_POSITIVE",
+        "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+      },
+      {
+        "pmcid": "PMC8854499",
+        "matched_token": "CCL3",
+        "section": "Results",
+        "in_methods": false,
+        "disposition": "FALSE_POSITIVE",
+        "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+      }
+    ]
+  },
+  "statcheck_and_table_math": {
+    "xml_scanned": 44,
+    "apa_statcheck_tests_found": 0,
+    "apa_statcheck_flagged": 0,
+    "p_value_gt_1_count": 0,
+    "p_value_eq_0_000_count": 0,
+    "clinical_table_cells_checked": 8,
+    "clinical_table_math_issues": 0
+  },
+  "overall_verdict": {
+    "status": "CLEAN_IN_HARVESTED_MODALITY2_CORPUS",
+    "L1_findings": 0,
+    "L2_findings": 0,
+    "false_positive_rate_target": "0%",
+    "notes": "No confirmed primer/siRNA/sgRNA sequence errors, no confirmed ICLAC v14 Table-1 misidentified cell lines (4 CCL3 chemokine collisions dismissed), and no statcheck or clinical table percentage mismatches detected across 44 harvested PMC JATS XMLs and 7 ESM files."
+  }
+}

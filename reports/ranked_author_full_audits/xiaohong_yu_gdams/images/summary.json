@@ -1,0 +1,104 @@
+{
+  "rank": 132,
+  "target_author": "Xiao Hong Yu (publishes in PubMed as Xiao Yu)",
+  "institution": "Guangdong Provincial People's Hospital (Guangdong Academy of Medical Sciences), Southern Medical University",
+  "orcid": "0000-0003-2491-9110",
+  "openalex_id": "A5022636146",
+  "seed_dois": [
+    "10.1371/journal.pbio.3002961",
+    "10.7554/elife.87935"
+  ],
+  "modality": "Modality 3 - Legal OA Image Forensics (2-Stage CV + Mandatory read_file High-Res Visual Gate)",
+  "data_source": "AWS S3 pmc-oa-opendata (HTTP 200 legal OA)",
+  "disambiguation": {
+    "total_candidates_checked": 93,
+    "verified_papers": 36,
+    "rejected_homonyms_or_non_target": 57,
+    "rejected_breakdown": {
+      "no_target_yu_author": 41,
+      "homonym_aff_topic_mismatch": 13,
+      "homonym_shenzhen_hospital_smu": 2,
+      "conflicting_orcid": 1
+    },
+    "note": "PubMed EFetch XML confirmed ORCID 0000-0003-2491-9110 publishes as 'Xiao Yu' (not 'Xiao Hong Yu'). Two unrelated 'Xiao-Hong Yu'/'Xiaohong Yu' homonyms at Shenzhen Hospital, Southern Medical University (PMID 38438579 / PMC11130237; PMID 35444551 / PMC9014170) were explicitly caught and purged."
+  },
+  "denominators": {
+    "verified_total": 36,
+    "verified_with_pmcid": 29,
+    "oa_pmcid_screened_with_figures": 22,
+    "oa_pmcid_not_in_s3_or_0_figs": 7,
+    "missing_pmcid_list": [
+      "PMC12881556",
+      "PMC12949226",
+      "PMC10761048",
+      "PMC8192480",
+      "PMC7368286",
+      "PMC6877338",
+      "PMC3910569"
+    ],
+    "verified_oa_pmcid_by_period": {
+      "2022-2026": 16,
+      "pre-2022": 13
+    },
+    "verified_oa_pmcid_by_role": {
+      "last/corr": 16,
+      "middle": 13
+    },
+    "screened_by_period": {
+      "2022-2026": 13,
+      "pre-2022": 9
+    },
+    "screened_by_role": {
+      "last/corr": 13,
+      "middle": 9
+    },
+    "screened_by_period_and_role": {
+      "2022-2026__last/corr": 10,
+      "2022-2026__middle": 3,
+      "pre-2022__last/corr": 3,
+      "pre-2022__middle": 6
+    }
+  },
+  "cv_forensics": {
+    "readable_figures": 156,
+    "unreadable_figures": 0,
+    "subpanels_indexed": 1448,
+    "skipped_small_or_blank_panels": 403,
+    "intra_figure_pairs_checked": 8240,
+    "intra_paper_pairs_checked": 53666,
+    "cross_paper_pairs_checked": 985722,
+    "cross_paper_dhash_prefiltered": 768,
+    "raw_cv_hits_intra_figure": 225,
+    "raw_cv_hits_intra_paper": 56,
+    "raw_cv_hits_cross_paper": 0,
+    "plates_rendered_and_visually_inspected": 14
+  },
+  "seed_coverage": {
+    "PMC11790156": {
+      "doi": "10.1371/journal.pbio.3002961",
+      "journal": "PLoS Biol",
+      "year": 2025,
+      "role": "last/corr",
+      "figures_screened": 8,
+      "status": "CLEAN"
+    },
+    "PMC11398866": {
+      "doi": "10.7554/elife.87935",
+      "journal": "eLife",
+      "year": 2024,
+      "role": "last/corr",
+      "figures_screened": 15,
+      "status": "CLEAN"
+    }
+  },
+  "findings": {
+    "L3_confirmed_misconduct": 0,
+    "L2_strong_anomaly": 0,
+    "L1_minor_issue": 0,
+    "benign_cleared_after_visual_gate": 14,
+    "crossref_dois_checked": 36,
+    "crossref_notices_found": 0,
+    "pubmed_retraction_erratum_flags": 0
+  },
+  "verdict": "CLEAN (0 verified image duplications, 0 retractions/errata, 0% FP)"
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "pmid": "39900898",
+    "pmcid": "PMC11790874",
+    "doi": "10.1038/s41467-025-56507-4",
+    "year": "2025",
+    "journal": "Nature Communications",
+    "title": "Lipoic acid-boronophenylalanine-derived multifunctional vesicles for cancer chemoradiotherapy",
+    "author_role": "corresponding_last",
+    "is_seed": true,
+    "workbook_file": "41467_2025_56507_MOESM8_ESM.xlsx",
+    "sheet_count": 58,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "verdict": "L1_CONFIRMED_PRIORITY_INVESTIGATION",
+    "mechanisms": [
+      "exact_1.10x_cross_panel_scaling",
+      "exact_1.10x_and_1.20x_geometric_progression",
+      "cross_panel_exact_copy_paste_review_needed"
+    ],
+    "evidence_summary": "THREE independent zero-formula (workbook_total_formulas=0, target_range_formulas=0) anomalies in 41467_2025_56507_MOESM8_ESM.xlsx: (1) Exact 1.1000000000x scaling between Figure 5c (\"Tumor volume (mm3)\") and Figure 5h (\"Tumor vollume (mm3)\") across all 5/5 Vesicles-group mice (Cols M-Q, 39/45 mouse-timepoints exactly 1.1000000000x, e.g. M3 91.603809 / 83.27619 = 1.1000000000, O3 111.00221 / 100.9111 = 1.1000000000); (2) Hardcoded exact geometric progressions (k=1.10000000 and k=1.200000) in biological curves: Figure 4g!E3:E13 (11 consecutive timepoints, exact k=1.10000000: 1.093, 1.2023, 1.32253, ..., 2.834961), Figure 4g!D3:D6 (4 consecutive timepoints, exact k=1.10000000), and 4/5 Dox@vesicles mice in Figure 5h & Figure 5i (R6:R10, S6:S10, T6:T10, U6:U10; 5 consecutive timepoints each, exact k=1.200000); (3) Byte-identical cross-sheet blocks between Figure 5c vs Figure 5d (e.g. R3:R16 == Q3:Q16, M3:M12 == L3:L12) and Figure 5h vs Figure 5i (e.g. R3:R14 == R3:R14) — flagged for editorial verification whether intentionally replotted.",
+    "benign_fp_traps_excluded": [
+      "Supplementary Figure 3b/4 DLS particle size/intensity axes (instrument bin grids)",
+      "Supplementary Figure 5a/5b HPLC retention-time axis (mAu)",
+      "Supplementary Figure 6b log-spaced axis",
+      "Supplementary Figure 8i/8j 2-fold serial dilution series (25, 50, 100, 200)"
+    ],
+    "ratio_110_matches_5c_vs_5h": [
+      {
+        "col": "M",
+        "n_110": 8,
+        "n_total": 9
+      },
+      {
+        "col": "N",
+        "n_110": 7,
+        "n_total": 9
+      },
+      {
+        "col": "O",
+        "n_110": 8,
+        "n_total": 8
+      },
+      {
+        "col": "P",
+        "n_110": 8,
+        "n_total": 10
+      },
+      {
+        "col": "Q",
+        "n_110": 8,
+        "n_total": 9
+      }
+    ],
+    "geometric_progressions_count": 11
+  },
+  {
+    "pmid": "38274294",
+    "pmcid": "PMC10809006",
+    "doi": "10.1016/j.bioactmat.2023.12.024",
+    "year": "2024",
+    "journal": "Bioactive Materials",
+    "author_role": "middle",
+    "is_seed": false,
+    "workbook_file": "mmc2.xlsx",
+    "sheet_count": 1,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "verdict": "CLEAN",
+    "mechanisms": [],
+    "evidence_summary": "1 sheet audited via all 12 OOXML detectors; 0 alerts."
+  },
+  {
+    "pmid": "41791704",
+    "pmcid": "PMC13053745",
+    "doi": "10.1016/j.jbc.2026.111343",
+    "year": "2026",
+    "journal": "Journal of Biological Chemistry",
+    "author_role": "co_corresponding",
+    "is_seed": false,
+    "workbook_file": "mmc2.xlsx; mmc3.xlsx",
+    "sheet_count": 4,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "verdict": "CLEAN_FP_TRAPS_RULED_OUT",
+    "mechanisms": [],
+    "evidence_summary": "mmc3.xlsx (2 sheets): 0 alerts. mmc2.xlsx (2 sheets: \"snRNA-seq data info\", \"Cell type DEGs\"): all 3 raw OOXML alerts cleanly ruled out as textbook benign FP traps — (1) \"p_val\" vs \"p_val_adj\" affine slope=19738.0 (r=1.0, n=9674) is standard Seurat Bonferroni correction (n_genes=19,738); (2) \"mitoRatio\" vs \"rpRatio\" exact matches (n=20) are discrete integer-ratio collisions over identical per-cell UMI denominators; (3) \"pct.1\"/\"pct.2\"/\"p_val_adj\" midpoint matches (5/9674 rows) are coincidental 3-decimal percentage midpoints."
+  }
+]

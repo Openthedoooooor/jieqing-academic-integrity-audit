@@ -124,22 +124,22 @@ flowchart LR
 │   ├── cluster_C1..C259/                            # 机构与学科队列研究报告
 │   └── method_M1..M41/                              # 国际双盲对照、纵向趋势与方法学检验报告
 ├── ledger/macro_analysis/                           # 全局去重台账、17 年时序数据与开放合规剥离表
-├── 具体案例/                                        # 138 份双语全生涯个案深度核查档案（详见具体案例/README.md）
-├── case_studies/                                    # 英文版 138 份双语全生涯档案（详见 case_studies/README.md）
+├── 具体案例/                                        # 158 份双语全生涯个案深度核查档案（详见具体案例/README.md）
+├── case_studies/                                    # 英文版 158 份双语全生涯档案（详见 case_studies/README.md）
 ├── src/ · cohorts/ · benchmarks/ · configs/         # 完整分析代码、队列定义与策略配置
 └── .gitignore                                       # 严格排除原论文 PDF、原始视频、超大缓存与隐私文件
 ```
 
-> **138 份双语全生涯个案专题库（[`具体案例/README.md`](具体案例/README.md) · [`case_studies/README.md`](case_studies/README.md)）**：为避免“只见单篇论文、不见职业全貌”，本仓库按**综合类与研究型大学（53 份）**、**中国科学院与国家级科研院所（23 份，含中国医学科学院基础所与药物所）**、**临床医院、医学院校与专科中心（52 份，含肿瘤医院 SKLMO 王艳洁净对照）**与**跨国合作分层及海外实验室对照（10 份）**四大维度收录 **138 份**严格消歧的全生涯多模态核查档案（生涯分母总计 **`24,291` 篇**，累计剥离 **`24,756+` 条**重名/误归因记录）。跨档案合成显示：全部档案中 **`76.1%`（`105/138`）零官方撤稿**，已完成图像取证的档案中 **`90.2%`（`120/133`，`7,309+` 篇）零优先图像重复**，异常高度集中于静态开放源数据 Excel 与未受自动化审查的引物/shRNA 序列层。
+> **158 份双语全生涯个案专题库（[`具体案例/README.md`](具体案例/README.md) · [`case_studies/README.md`](case_studies/README.md)）**：为避免“只见单篇论文、不见职业全貌”，本仓库按**综合类与研究型大学（61 份）**、**中国科学院与国家级科研院所（25 份，含中国医学科学院基础所与药物所）**、**临床医院、医学院校与专科中心（61 份，含肿瘤医院 SKLMO 王艳洁净对照）**与**跨国合作分层及海外实验室对照（11 份）**四大维度收录 **158 份**严格消歧的全生涯多模态核查档案（生涯分母总计 **`26,608` 篇**，累计剥离 **`32,437+` 条**重名/误归因记录）。跨档案合成显示：全部档案中 **`77.2%`（`122/158`）零官方撤稿**，已完成图像取证的档案中 **`88.2%`（`135/153`，`8,181+` 篇）零优先图像重复**，异常高度集中于静态开放源数据 Excel 与未受自动化审查的引物/shRNA 序列层。
 >
-> ![138 份双语全生涯科研诚信核查档案跨机构与跨模态综合概览](具体案例/figures/case_studies_synthesis_overview.png)
+> ![158 份双语全生涯科研诚信核查档案跨机构与跨模态综合概览](具体案例/figures/case_studies_synthesis_overview.png)
 
 ### 核心数据与报告入口
 - **全量独立交叉复核终局报告**：[`reports/independent_redteam_audit/INDEPENDENT_REDTEAM_FINAL_REPORT.md`](reports/independent_redteam_audit/INDEPENDENT_REDTEAM_FINAL_REPORT.md)
 - **1,539 篇逐篇复核分级明细（CSV）**：[`reports/independent_redteam_audit/master_redteam_reconciled_1539.csv`](reports/independent_redteam_audit/master_redteam_reconciled_1539.csv)
 - **17 年纵向追踪原始数据（CSV）**：[`ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv`](ledger/macro_analysis/jieqing_17yr_primer_iclac_timeseries_v2.csv)
 - **开放科学合规剥离清单（198 篇纯组学）**：[`ledger/macro_analysis/pure_omics_open_science_compliance.csv`](ledger/macro_analysis/pure_omics_open_science_compliance.csv)
-- **138 份双语全生涯个案专题总览（按四大机构类型检索）**：[`具体案例/README.md`](具体案例/README.md) · [`case_studies/README.md`](case_studies/README.md)
+- **158 份双语全生涯个案专题总览（按四大机构类型检索）**：[`具体案例/README.md`](具体案例/README.md) · [`case_studies/README.md`](case_studies/README.md)
 
 ---
 

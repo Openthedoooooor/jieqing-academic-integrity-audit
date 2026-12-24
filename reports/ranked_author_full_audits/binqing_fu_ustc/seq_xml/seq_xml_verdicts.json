@@ -1,0 +1,160 @@
+{
+  "target": {
+    "rank": 147,
+    "overall_rank": 149,
+    "canonical_name": "Binqing Fu",
+    "name_zh": "傅斌清",
+    "institution": "University of Science and Technology of China (USTC)",
+    "domain": "Immunology / NK cells / Reproductive Immunology",
+    "orcid": "0000-0002-7713-0001",
+    "openalex_id": "A5008578743",
+    "seeds": [
+      {
+        "doi": "10.1016/j.xcrm.2024.101476",
+        "pmcid": "PMC10983113",
+        "pmid": "38508138",
+        "xml_status": "harvested_ncbi_efetch"
+      },
+      {
+        "doi": "10.1038/s41467-026-69620-9",
+        "pmcid": "PMC13021972",
+        "pmid": "41702893",
+        "xml_status": "unavailable_in_pmc_oa_and_publisher_http_503"
+      }
+    ]
+  },
+  "overall_verdict": {
+    "status": "CLEAN_IN_HARVESTED_MODALITY2_CORPUS",
+    "L1_findings": 0,
+    "L2_findings": 0,
+    "false_positive_rate_target": "0%",
+    "notes": "No confirmed primer/siRNA/sgRNA sequence errors, no confirmed ICLAC v14 Table-1 misidentified cell lines (4 CCL3 chemokine collisions dismissed), and no statcheck or clinical table percentage mismatches detected across 44 harvested PMC JATS XMLs and 7 ESM files."
+  },
+  "verified_oligo_panel": [
+    {
+      "pmcid": "PMC3586714",
+      "species": "human",
+      "type": "qPCR primers",
+      "targets": [
+        "NFIL3",
+        "ID2",
+        "PRF1",
+        "GZMB",
+        "IFNG",
+        "IGF1",
+        "IGF1R",
+        "IRS1",
+        "GAPDH"
+      ],
+      "status": "VERIFIED_ON_TARGET"
+    },
+    {
+      "pmcid": "PMC4408982",
+      "species": "human",
+      "type": "qPCR primers",
+      "targets": [
+        "CYLD"
+      ],
+      "status": "VERIFIED_ON_TARGET"
+    },
+    {
+      "pmcid": "PMC6711863",
+      "species": "mouse",
+      "type": "siRNA",
+      "targets": [
+        "Il11ra1/Il11ra2 (#1, #2)",
+        "mock/NC (UUCUCCGAACGUGUCACGUTT)"
+      ],
+      "status": "VERIFIED_ON_TARGET_AND_CLEAN_NC"
+    },
+    {
+      "pmcid": "PMC9485910",
+      "species": "human",
+      "type": "qPCR/BCR primers",
+      "targets": [
+        "IGHV4-34",
+        "IGHV3-30",
+        "IGHV1-69D",
+        "IGHV4-39",
+        "ACTB"
+      ],
+      "status": "VERIFIED_ON_TARGET"
+    },
+    {
+      "pmcid": "PMC10236629",
+      "species": "mouse",
+      "type": "CRISPR sgRNA cloning oligos",
+      "targets": [
+        "Pten (20/20 100% mm=0)",
+        "Trp53 (20/20 100% mm=0)"
+      ],
+      "status": "VERIFIED_ON_TARGET"
+    },
+    {
+      "pmcid": "PMC11994419",
+      "species": "human",
+      "type": "qPCR primers",
+      "targets": [
+        "ACTB",
+        "IL1R2",
+        "IL1B",
+        "IL6",
+        "TNF",
+        "CXCL8 (IL8)",
+        "MME (CD10)"
+      ],
+      "status": "VERIFIED_ON_TARGET"
+    }
+  ],
+  "dismissed_oligo_candidates": [
+    {
+      "pmcid": "PMC3586714",
+      "seq": "CTGCTTTAACGGAAGTGTCAGA",
+      "raw_flag": "nc_hijack",
+      "disposition": "FALSE_POSITIVE",
+      "reason": "Exact human NFIL3 forward primer; inline context included the preceding sentence '...as an internal normalization control. The sequences of the primers used were as follows: NFIL3...'."
+    },
+    {
+      "pmcid": "PMC4408982",
+      "seq": "TCAGGCTTATGGAGCCAAGAA",
+      "raw_flag": "nc_hijack",
+      "disposition": "FALSE_POSITIVE",
+      "reason": "Exact human CYLD forward primer; inline context included the preceding sentence '...internal normalization control. The following primers were used to detect mRNA expression: CYLD...'."
+    }
+  ],
+  "dismissed_iclac_candidates": [
+    {
+      "pmcid": "PMC11332207",
+      "matched_token": "CCL3",
+      "section": "Results",
+      "in_methods": false,
+      "disposition": "FALSE_POSITIVE",
+      "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+    },
+    {
+      "pmcid": "PMC5593622",
+      "matched_token": "CCL3",
+      "section": "RESULTS",
+      "in_methods": false,
+      "disposition": "FALSE_POSITIVE",
+      "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+    },
+    {
+      "pmcid": "PMC7413381",
+      "matched_token": "CCL3",
+      "section": "A monocyte-centric cytokine/receptor interaction network",
+      "in_methods": false,
+      "disposition": "FALSE_POSITIVE",
+      "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+    },
+    {
+      "pmcid": "PMC8854499",
+      "matched_token": "CCL3",
+      "section": "Results",
+      "in_methods": false,
+      "disposition": "FALSE_POSITIVE",
+      "reason": "Gene-name collision: refers to chemokine C-C motif chemokine ligand 3 (CCL3), not an ICLAC Table-1 cell line."
+    }
+  ],
+  "confirmed_findings": []
+}

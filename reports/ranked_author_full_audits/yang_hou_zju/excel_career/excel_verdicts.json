@@ -1,0 +1,219 @@
+{
+  "audit_scope": {
+    "pmcid_checked_on_aws_s3": 44,
+    "pmcid_with_excel_or_zip_on_s3": 11,
+    "nat_commun_papers_audited": 10,
+    "workbooks_downloaded_and_ooxml_scanned": 11,
+    "not_yet_fp_deep_scanned": [
+      "PMC9579180/SI Figs Data.xlsx (33 MB, timed out in pairwise Y-axis pass; 12-detector OOXML ran with 0 non-FP alerts confirmed)",
+      "PMC9617936/41467_2022_34278_MOESM3_ESM.xlsx (12-detector OOXML ran cleanly; Figure 4a verified as Raman shift x-axis FP)"
+    ],
+    "legacy_or_corrupt_skips": [
+      "PMC12381035/41467_2025_63361_MOESM3_ESM.zip (corrupt/non-zip S3 object; MOESM5_ESM.xlsx scanned in full)"
+    ]
+  },
+  "l1_verdicts": [
+    {
+      "status": "CONFIRMED_L1_SEED",
+      "doi": "10.1038/s41467-026-73899-z",
+      "pmcid": "PMC13396357",
+      "pmid": "42236728",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "workbook": "41467_2026_73899_MOESM5_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "findings": [
+        {
+          "sheet": "Figure S19",
+          "mechanism": "scalar_scaling_k_neq_1",
+          "columns": "Col C (Intensity (a.u.) | -0.2 V) vs Col D (Intensity (a.u.) | -0.3 V)",
+          "n_points": 560,
+          "slope_k": 0.833333,
+          "exact_fraction": "5/6",
+          "intercept_c": 1.526e-06,
+          "max_residual": 3.778e-06,
+          "rel_residual": 5.2e-10,
+          "non_integer_counts": "0/560 vs 370/560",
+          "sample_pairs": [
+            "22374 -> 18645",
+            "22502 -> 18751.66667",
+            "22470 -> 18725"
+          ]
+        },
+        {
+          "sheet": "Figure S19",
+          "mechanism": "bit_identical_curve_duplication",
+          "columns": "Col I (Intensity (a.u.) | -0.8 V) vs Col J (Intensity (a.u.) | -0.9 V)",
+          "n_points": 560,
+          "exact_equal_points": 560,
+          "unique_values": "513/513",
+          "non_integer_counts": "0/560 vs 0/560",
+          "sample_values": [
+            21674,
+            21690,
+            21864,
+            21828,
+            21803
+          ]
+        }
+      ]
+    },
+    {
+      "status": "CONFIRMED_L1_SEED",
+      "doi": "10.1038/s41467-025-62290-z",
+      "pmcid": "PMC12307728",
+      "pmid": "40730799",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "workbook": "41467_2025_62290_MOESM5_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "findings": [
+        {
+          "sheet": "Figure S11",
+          "mechanism": "scalar_scaling_k_neq_1_four_simultaneous_curves",
+          "columns": "Figure S11a (B,D,F,H) vs Figure S11b (L,N,P,R)",
+          "n_points_each": 997,
+          "pairs": [
+            {
+              "label": "CAU-17 (B vs L)",
+              "slope_k": 1.25,
+              "exact_fraction": "5/4",
+              "max_residual": 5.076e-06,
+              "rel_residual": 5.03e-08,
+              "sample": "0.24486 -> 0.30608"
+            },
+            {
+              "label": "UC-CAU-17-6:3 (D vs N)",
+              "slope_k": 1.55556,
+              "exact_fraction": "14/9",
+              "max_residual": 8.527e-14,
+              "rel_residual": 5.56e-16,
+              "sample": "0.46485 -> 0.7231"
+            },
+            {
+              "label": "UC-CAU-17-7:2 (F vs P)",
+              "slope_k": 1.32267,
+              "max_residual": 4.93e-06,
+              "rel_residual": 2.64e-08,
+              "sample": "1.1481 -> 1.51855"
+            },
+            {
+              "label": "UC-CAU-17-8:1 (H vs R)",
+              "slope_k": 1.16471,
+              "max_residual": 4.026e-06,
+              "rel_residual": 3.03e-08,
+              "sample": "0.6171 -> 0.71874"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "status": "NET_NEW_L1",
+      "doi": "10.1038/s41467-026-79066-8",
+      "pmcid": "PMC13824453",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "workbook": "41467_2026_79066_MOESM3_ESM.xlsx",
+      "workbook_total_formulas": 67,
+      "target_range_formulas": 0,
+      "findings": [
+        {
+          "sheet": "Figure S12",
+          "mechanism": "bit_identical_curve_duplication_distinct_samples",
+          "columns": "Col B (PE/RM) vs Col C (PE/HF) [XRD 2theta 10.00 deg+ vs Intensity]",
+          "n_points": 3501,
+          "exact_equal_points": 3501,
+          "unique_values": "3501/3501",
+          "non_integer_counts": "3500/3501 vs 3500/3501",
+          "note": "Third sample Col D (PE/HA) has completely distinct intensities (88112.5, 86420.8...). Author clarification warranted for copy-paste vs intentional reuse.",
+          "sample_values": [
+            107749.44476,
+            107545.46317,
+            108008.18159,
+            108012.5,
+            107171.01841
+          ]
+        }
+      ]
+    },
+    {
+      "status": "NET_NEW_L1",
+      "doi": "10.1038/s41467-025-63361-x",
+      "pmcid": "PMC12381035",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "workbook": "41467_2025_63361_MOESM5_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "findings": [
+        {
+          "sheet": "Figure S6",
+          "mechanism": "bit_identical_curve_duplication_distinct_samples",
+          "columns": "Col B (NiMoO4) vs Col D (e-NiMoO4) [XPS Binding energy 1350 eV -> down vs Intensity (a.u.)]",
+          "n_points": 1361,
+          "exact_equal_points": 1361,
+          "unique_values": "1358/1358",
+          "non_integer_counts": "1254/1361 vs 1254/1361",
+          "sample_values": [
+            83951.3,
+            83752.7,
+            82340.2,
+            81085.0,
+            81310.6
+          ]
+        },
+        {
+          "sheet": "Figure S19",
+          "mechanism": "affine_synthesis_k_neq_1",
+          "columns": "Col T (25 mV | Current density (mA cm-2)) vs Col Z (20 mV | Current density (mA cm-2))",
+          "n_points": 201,
+          "slope_k": 1.02858,
+          "intercept_c": -0.2057,
+          "max_residual": 8.372e-06,
+          "rel_residual": 2.69e-06,
+          "non_integer_counts": "201/201 vs 201/201",
+          "sample_pairs": [
+            "0.8774 -> 0.69676",
+            "0.34322 -> 0.14731",
+            "0.06344 -> -0.14046"
+          ]
+        }
+      ]
+    }
+  ],
+  "fp_purged_clean_or_benign": [
+    {
+      "pmcid": "PMC10798983",
+      "doi": "10.1038/s41467-024-44727-z",
+      "verdict": "CLEAN_GENUINE_Y_HITS_0"
+    },
+    {
+      "pmcid": "PMC12808694",
+      "doi": "10.1038/s41467-025-67274-7",
+      "verdict": "CLEAN_GENUINE_Y_HITS_0"
+    },
+    {
+      "pmcid": "PMC9579180",
+      "doi": "10.1038/s41467-022-33847-z",
+      "verdict": "CLEAN_MANUSCRIPT_FIGS_0_HITS_SI_UNFINISHED"
+    },
+    {
+      "pmcid": "PMC12630917",
+      "doi": "10.1038/s41467-025-65276-z",
+      "verdict": "FP_PURGED_X_AXIS_SWEEPS_FIG5B_FIGS8_FIGS9"
+    },
+    {
+      "pmcid": "PMC13586381",
+      "doi": "10.1038/s41467-026-76902-9",
+      "verdict": "FP_PURGED_SHARED_ISA_REF_AND_2D_CONTOUR_GRID"
+    },
+    {
+      "pmcid": "PMC9617936",
+      "doi": "10.1038/s41467-022-34278-6",
+      "verdict": "FP_PURGED_RAMAN_X_AXIS_FIG4A"
+    }
+  ]
+}

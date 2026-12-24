@@ -125,21 +125,21 @@ Automated screening easily generates high false-positive noise and confirmation 
 │   ├── cluster_C1..C259/                            # Institutional and disciplinary cohort reports
 │   └── method_M1..M41/                              # Blinded controls, trends & methodology reports
 ├── ledger/macro_analysis/                           # Global deduplicated ledger, 17-yr series & compliance table
-├── case_studies/                                    # 138 bilingual full-career dossiers (see case_studies/README.md)
-├── 具体案例/                                        # Chinese index of 138 dossiers (see 具体案例/README.md)
+├── case_studies/                                    # 158 bilingual full-career dossiers (see case_studies/README.md)
+├── 具体案例/                                        # Chinese index of 158 dossiers (see 具体案例/README.md)
 ├── src/ · cohorts/ · benchmarks/ · configs/         # Analysis pipelines, cohort definitions & configs
 └── .gitignore                                       # Excludes copyrighted PDFs, raw media, caches & private files
 ```
 
-> **138-Dossier Bilingual Case Studies Library ([`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md))**: To avoid viewing any single paper outside its career context, this repository organizes **138 disambiguated, full-career multi-modal dossiers** (`24,291` summed career papers; `24,756+` homonyms purged) into four institutional categories: **Comprehensive & Research Universities (53)**, **CAS & National Research Institutes (23, incl. CAMS IBMS & IMM)**, **Clinical Hospitals, Medical Universities & Specialty Centers (52, anchored by clean control Yan Wang at SKLMO, Cancer Hospital, CAMS)**, and **Cross-Border Collaborations & International Stratified Controls (10)**. Across the library, **`76.1%` (`105/138`) carry zero official retractions**, and **`90.2%` (`120/133`, `7,309+` audited OA papers)** show **zero** confirmed priority image duplications—confirming that modern anomalies cluster disproportionately in static open Source Data spreadsheets and unchecked primer/shRNA sequences.
+> **158-Dossier Bilingual Case Studies Library ([`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md))**: To avoid viewing any single paper outside its career context, this repository organizes **158 disambiguated, full-career multi-modal dossiers** (`26,608` summed career papers; `32,437+` homonyms purged) into four institutional categories: **Comprehensive & Research Universities (61)**, **CAS & National Research Institutes (25, incl. CAMS IBMS & IMM)**, **Clinical Hospitals, Medical Universities & Specialty Centers (61, anchored by clean control Yan Wang at SKLMO, Cancer Hospital, CAMS)**, and **Cross-Border Collaborations & International Stratified Controls (11)**. Across the library, **`77.2%` (`122/158`) carry zero official retractions**, and **`88.2%` (`135/153`, `8,181+` audited OA papers)** show **zero** confirmed priority image duplications—confirming that modern anomalies cluster disproportionately in static open Source Data spreadsheets and unchecked primer/shRNA sequences.
 >
-> ![138 Bilingual Full-Career Integrity Dossiers: Cross-Institutional & Cross-Modal Synthesis](case_studies/figures/case_studies_synthesis_overview_en.png)
+> ![158 Bilingual Full-Career Integrity Dossiers: Cross-Institutional & Cross-Modal Synthesis](case_studies/figures/case_studies_synthesis_overview_en.png)
 
 ### Key Entry Points (English Documentation & Datasets)
 
 | Resource | Link | Scope |
 |---|---|---|
-| **138-Dossier Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | 138 bilingual dossiers across 4 institutional categories incl. clean control Yan Wang & exonerated record Zhao Shan |
+| **158-Dossier Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | 158 bilingual dossiers across 4 institutional categories incl. clean control Yan Wang & exonerated record Zhao Shan |
 | **Independent Cross-Verification Report** | [`reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md`](reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md) | Full calibrated disposition of 1,539 candidate anomalies & survival of core findings |
 | **Fraud Taxonomy & Detection Methodology** | [`docs/fraud_taxonomy_and_detection_methodology_en.md`](docs/fraud_taxonomy_and_detection_methodology_en.md) | Six-modal forensic framework, Source Data XML checks & 13 benign-trap controls |
 | **NSFC Life Sciences Triage Strategy** | [`docs/02_target1_nsfc_lifesci_jieqing_strategy_en.md`](docs/02_target1_nsfc_lifesci_jieqing_strategy_en.md) | Sampling design & stratification strategy for the longitudinal elite-researcher cohort |

@@ -1,0 +1,84 @@
+{
+  "confirmed_findings": [
+    {
+      "id": "R140-IMG-L2-01",
+      "level": "L2",
+      "category": "exact_bar_chart_duplication_across_distinct_variables",
+      "pmcid": "PMC11022805",
+      "doi": "10.1111/pbi.14271",
+      "year": 2024,
+      "journal": "Plant Biotechnology Journal",
+      "title": "OsGELP77, a QTL for broad-spectrum disease resistance and yield in rice, encodes a GDSL-type lipase.",
+      "yuqing_he_role": "middle",
+      "author_pos": "6/7",
+      "crossref_update_to": [],
+      "location": "Figure 3a (leftmost panel labeled PA/PG/PS vs 3rd panel labeled FFA/DAG/TAG)",
+      "cv_metrics": {
+        "score": 0.8883,
+        "inliers": 64,
+        "good_matches": 74,
+        "inlier_ratio": 0.865,
+        "hp_ncc": 0.9129,
+        "raw_ncc": 0.9813,
+        "overlap_frac": 0.881,
+        "native_interior_tm_ccoeff_normed": 0.99142,
+        "native_interior_mae": 4.01,
+        "dx_px": 345
+      },
+      "evidence": "All 15 bars, all 15 error bars, and all 13 significance asterisks (* / **) in the FFA/DAG/TAG panel (0-4.5 umol/g FW) are pixel-identical to the PA/PG/PS panel (0-4.5 umol/g FW). Only the x-axis lipid-class labels differ. Note: middle-author paper (pos 6/7); fair attribution applies.",
+      "plates": [
+        "plates/IF03.jpg",
+        "plates/VERIFY_PMC11022805_Fig3a.jpg"
+      ]
+    },
+    {
+      "id": "R140-IMG-L2-02",
+      "level": "L2",
+      "category": "identical_bar_heights_with_distinct_error_bars",
+      "pmcid": "PMC10006513",
+      "doi": "10.1016/j.jare.2022.05.010",
+      "year": 2023,
+      "journal": "Journal of Advanced Research",
+      "title": "Cadmium accumulation regulated by a rice heavy-metal importer is harmful for host plant and leaf bacteria.",
+      "yuqing_he_role": "middle",
+      "author_pos": "5/6",
+      "crossref_update_to": [],
+      "location": "Figure 3E (OsRbcL vs OsCab1 relative transcript levels)",
+      "cv_metrics": {
+        "score": 0.8701,
+        "inliers": 133,
+        "good_matches": 175,
+        "inlier_ratio": 0.76,
+        "hp_ncc": 0.7874,
+        "raw_ncc": 0.9086,
+        "overlap_frac": 0.962,
+        "box_rgb_corr": 0.91245,
+        "box_mae": 11.42,
+        "bar_top_delta_px": [0, 0, 0, 0, 0]
+      },
+      "evidence": "All 5 genotype bars (WT, OsABCG43-OE4, OsABCG43-OE9, osabcg43-1, osabcg43-2) have identical bar heights (delta = [0, 0, 0, 0, 0] px; pitch-black bar tops in 4x Inferno diffmap), while the error bars and significance asterisks clearly differ (most visibly on osabcg43-2). Note: middle-author paper (pos 5/6); fair attribution applies.",
+      "plates": [
+        "plates/IF05.jpg",
+        "plates/VERIFY_PMC10006513_Fig3E.jpg"
+      ]
+    }
+  ],
+  "rejected_candidates": [
+    {"tag": "XP00", "pair": "PMC12120872:g006_s1 vs PMC11501006:g004_s1", "reason": "Benign bar-chart template (GA1 content vs Sucrose decomposition activity); different data/axes."},
+    {"tag": "CF00", "pair": "PMC13645721:Fig6_s0 vs Fig7_s0", "reason": "Seed paper (Nat Commun 2026); Natural Earth world map base layer reused for distinct allelic/combination distributions. Minor benign legend typo noted ('T-Ghd7-0' repeated in Fig 7a legend)."},
+    {"tag": "CF01", "pair": "PMC10006513:ga1_s0 vs gr11_s0", "reason": "Expected Graphical Abstract reuse of Fig 11 rice plant cartoon schematic."},
+    {"tag": "CF02", "pair": "PMC8252478:g007 vs g008_s0", "reason": "Orphaned S3 graphic export (g007 not referenced in XML <fig>) matching Fig 6 (g008)."},
+    {"tag": "CF03", "pair": "PMC10006513:gr3_s4 vs gr4_s10", "reason": "Benign bar-chart template (OsCab1 vs OsDOS); different bar heights/axes."},
+    {"tag": "CF06", "pair": "PMC11501006:g002_s0 vs g004_s2", "reason": "Benign bar-chart template (Seed setting/Yield vs Sucrose synthesis activity); different data."},
+    {"tag": "CF10", "pair": "PMC11050437:g004_s0 vs g006_s0", "reason": "Distinct grain photos (verified via stacked VERIFY_PMC11050437_Grains.jpg; Fig 4A qGW5 vs Fig 6A qGL9 show different grain lengths/orientations/shadows) and distinct SEM panels."},
+    {"tag": "IF00", "pair": "PMC11022805:g008_s5 vs g008_s8", "reason": "Benign bar-chart template; distinct bar heights and error bars."},
+    {"tag": "IF01", "pair": "PMC11484083:g002_s1 vs g002_s4", "reason": "Expected split-channel Brightfield vs Merged BF+GFP+RFP of same protoplast."},
+    {"tag": "IF02", "pair": "PMC8235839:Fig3_s0 vs Fig3_s2", "reason": "Benign 3D PCA plot template (Man vs Gal); distinct point distributions."},
+    {"tag": "IF04", "pair": "PMC5128867:srep38159-f3_s0 vs s1", "reason": "Benign chromosome ideogram template (Bph14/15 vs Bph6/9)."},
+    {"tag": "IF12", "pair": "PMC11501006:g004_s1 vs g004_s2", "reason": "Benign bar-chart template (Sucrose decomposition vs synthesis); distinct data/letters/axes."},
+    {"tag": "IF15", "pair": "PMC7266886:Fig5_s0 vs Fig5_s1", "reason": "Benign qBR6 population bar charts; distinct bar heights and p-values."},
+    {"tag": "IF16", "pair": "PMC5562839:Fig8_s3 vs Fig8_s7", "reason": "Sparse fluorescence microscopy (ARF16-YFP vs NB-ARC-YFP negative control); distinct spots."},
+    {"tag": "IF19", "pair": "PMC11501006:g001_s7 vs g001_s8", "reason": "Expected split-channel Merged vs Bright field of same protoplast."},
+    {"tag": "IF22", "pair": "PMC12120872:g002_s3 vs g002_s4", "reason": "Expected split-channel Merged vs Bright field of same protoplast."}
+  ]
+}

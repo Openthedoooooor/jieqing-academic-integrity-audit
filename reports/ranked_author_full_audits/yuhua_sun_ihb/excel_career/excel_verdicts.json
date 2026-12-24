@@ -1,0 +1,149 @@
+[
+  {
+    "pmcid": "PMC7293280",
+    "pmid": "32533114",
+    "doi": "10.1038/s41467-020-16799-0",
+    "year": 2020,
+    "journal": "Nature Communications",
+    "role": "seed_1_corresponding_last (5/5)",
+    "verdict": "L1_PRIORITY_INVESTIGATION",
+    "workbooks_scanned": 1,
+    "workbook_name": "41467_2020_16799_MOESM4_ESM.xlsx (46 sheets)",
+    "workbook_total_formulas": 63,
+    "target_range_formulas": {
+      "Figure 1e (R11:R16)": 11,
+      "Figure 1e (R20:R25)": 0,
+      "Figure 1h": 0,
+      "Figure 2c": 0,
+      "Figure 2g": 0,
+      "Figure 4e": 0,
+      "Figure s2a (O2:O7, P2:P7, P11:P13)": 2
+    },
+    "summary": "Reproduced 83 exact IEEE-754 n=2->n=3 arithmetic midpoint triplets (error <= 5e-14) across 6 sheets (Figure 1e: 23 [12 hardcoded, 11 live AVERAGE], Figure 1h: 36, Figure 2c: 4, Figure 2g: 12, Figure 4e: 5, Figure s2a: 3 [1 hardcoded, 2 live AVERAGE]). In Figure 1e R11:R16, live AVERAGE() synthetic 3rd replicates feed directly into _xlfn.T.TEST(C11:C13,C14:C16,2,2), flipping 3/5 comparisons from significant (Nestin P=0.00591, T P=0.0151, Gsc P=0.0381) to non-significant (true n=2: Nestin P=0.0907, T P=0.1428, Gsc P=0.2206; 5.8x-301.1x inflation). In Figure s2a, Sox1 (O2:O4, control-D0) vs Foxd3 (P2:P4, control-D0) shows an exact -2.0000000000000 constant offset preserving 13 decimal places (37.3737295118538 -> 35.3737295118538; 37.4208446662259 -> 35.4208446662259; 37.3972870890398 -> 35.3972870890398 [F=AVERAGE(P2:P3)]), and Sox1 (O5:O7, Adnp-/--D0) vs Foxd3 (P5:P7, Adnp-/--D0) is bit-identical across two distinct genes (36.876685400413, 36.3792636318381, 36.8827978941157).",
+    "statcheck_figure_1e": [
+      {
+        "gene": "Adnp",
+        "col": "C",
+        "excel_n3_p": 1.64798110205765e-05,
+        "true_n2_p": 0.00496232,
+        "inflation_x": 301.1,
+        "flips_sig": false
+      },
+      {
+        "gene": "Nestin",
+        "col": "D",
+        "excel_n3_p": 0.00590706813377863,
+        "true_n2_p": 0.0906651,
+        "inflation_x": 15.3,
+        "flips_sig": true
+      },
+      {
+        "gene": "Pax6",
+        "col": "E",
+        "excel_n3_p": 0.000712172295848998,
+        "true_n2_p": 0.0322793,
+        "inflation_x": 45.3,
+        "flips_sig": false
+      },
+      {
+        "gene": "T",
+        "col": "F",
+        "excel_n3_p": 0.0151363183073278,
+        "true_n2_p": 0.142815,
+        "inflation_x": 9.4,
+        "flips_sig": true
+      },
+      {
+        "gene": "Gsc",
+        "col": "G",
+        "excel_n3_p": 0.0381296202728129,
+        "true_n2_p": 0.220589,
+        "inflation_x": 5.8,
+        "flips_sig": true
+      }
+    ],
+    "comments_found": 0
+  },
+  {
+    "pmcid": "PMC13549621",
+    "pmid": "42704655",
+    "doi": "10.7554/elife.108272",
+    "year": 2026,
+    "journal": "eLife",
+    "role": "seed_2_corresponding_last (4/4)",
+    "verdict": "L1_PRIORITY_INVESTIGATION_HIGH_PRECISION_MIDPOINTS",
+    "workbooks_scanned": 14,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": {
+      "Figure 2C": 0,
+      "Figure 3B": 0
+    },
+    "summary": "Reproduced exact err=0.0000000000000 symmetric arithmetic midpoints with zero live formulas (<f>=0): 3 independent 5-decimal-place n=3 groups in Figure 2C — dmrt1 25C (A5:A7: 0.79465, 1.01263, 1.23061), dmrt1 33C (B5:B7: 5.40886, 4.59760, 6.22012), trpm7 33C (H11:H13: 0.49884, 0.54928, 0.59972) — plus 1 exact 4-dp midpoint inside n=5 in Figure 3B (sox9a 25C+DMSO A21:A23: 0.97990, 1.00150, 1.02310). Guardrail #5 applied: 13 additional 2-decimal-place rounded exact midpoints (e.g., fig3-figsupp1D, fig4C/D, fig6) are segregated as lower-precision rounded observations and NOT elevated to L1.",
+    "comments_found": 0
+  },
+  {
+    "pmcid": "PMC4618451",
+    "pmid": "26278042",
+    "doi": "10.1016/j.stemcr.2015.07.005",
+    "year": 2015,
+    "journal": "Stem Cell Reports",
+    "role": "net_new_middle (2/8, UGA postdoc era)",
+    "verdict": "CLEAN_OR_UNFLAGGED",
+    "workbooks_scanned": 3,
+    "workbook_total_formulas": 0,
+    "summary": "mmc4.xlsx (4C-interaction sites), mmc2.xls, mmc3.xls scanned. Initial constant-ratio alert (0.44444444) was benign FP: column B = Chromosome 18 vs column G = Chromosome 8 (8/18 = 0.44444444). Zero integrity anomalies.",
+    "comments_found": 0
+  },
+  {
+    "pmcid": "PMC9161502",
+    "pmid": "35650610",
+    "doi": "10.1186/s13229-022-00502-9",
+    "year": 2022,
+    "journal": "Molecular Autism",
+    "role": "net_new_corresponding_last (3/3)",
+    "verdict": "CLEAN_PARTIAL_DOWNLOAD",
+    "workbooks_scanned": 8,
+    "workbook_total_formulas": 0,
+    "summary": "8/9 MOESM workbooks downloaded and scanned (MOESM5_ESM.xlsx 14.7 MB timed out on S3 tunnel). Initial alerts in MOESM3 (Pvalue vs Qvalue KEGG table) and MOESM4 (POGZ-1, POGZ-2, POGZ-1,2 Overlap IP-MS protein intersection) were confirmed benign FP traps (#8 overlapping subsets). Zero integrity anomalies.",
+    "comments_found": 0
+  },
+  {
+    "pmcid": "PMC10778729",
+    "pmid": "38203595",
+    "doi": "10.3390/ijms25010424",
+    "year": 2023,
+    "journal": "Int J Mol Sci",
+    "role": "net_new_corresponding_last (2/2)",
+    "verdict": "CLEAN",
+    "workbooks_scanned": 1,
+    "workbook_total_formulas": 0,
+    "summary": "ijms-2720840-supplementary.xlsx unpacked from s001.zip and scanned; 0 alerts.",
+    "comments_found": 0
+  },
+  {
+    "pmcid": "PMC11718004",
+    "pmid": "39789202",
+    "doi": "10.1038/s42003-025-07455-8",
+    "year": 2025,
+    "journal": "Communications Biology",
+    "role": "net_new_corresponding_last (5/5)",
+    "verdict": "CLEAN_PARTIAL_DOWNLOAD",
+    "workbooks_scanned": 4,
+    "workbook_total_formulas": 0,
+    "summary": "MOESM4 (TSV disguised as .xls), MOESM5, MOESM6, MOESM8 scanned (MOESM3 13.8 MB and MOESM7 9.7 MB timed out on S3 tunnel). Initial midpoint alert on MOESM5 scRNA-seq markers was benign FP (loose tolerance on ~1e-9 P-values). Zero integrity anomalies.",
+    "comments_found": 0
+  },
+  {
+    "pmcid": "PMC12859677",
+    "pmid": "40815265",
+    "doi": "10.1093/jmcb/mjaf026",
+    "year": 2026,
+    "journal": "J Mol Cell Biol",
+    "role": "net_new_corresponding_last (2/2)",
+    "verdict": "CLEAN",
+    "workbooks_scanned": 3,
+    "workbook_total_formulas": 0,
+    "summary": "Supplementary File 1.xlsx + 2 TSVs disguised as .xls unpacked from mjaf026_supplemental_files.zip; 0 alerts.",
+    "comments_found": 0
+  }
+]

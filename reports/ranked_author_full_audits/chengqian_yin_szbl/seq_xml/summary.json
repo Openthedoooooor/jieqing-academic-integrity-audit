@@ -1,0 +1,57 @@
+{
+  "rank": 150,
+  "overall_rank": 152,
+  "target_author": "Chengqian Yin (尹成骞)",
+  "orcid": "0000-0003-4247-6245",
+  "openalex_id": "A5009124230",
+  "affiliation": "Shenzhen Bay Laboratory (SZBL), Shenzhen, China (formerly Boston University / Rutao Cui lab)",
+  "modality": "Modality 2: Oligo BLAST + ESM Harvester + PMC JATS XML ICLAC v14 & Clinical/ML Math/statcheck",
+  "corpus_disambiguation": {
+    "total_candidates": 89,
+    "accepted_count": 30,
+    "purged_count": 59,
+    "accepted_with_pmcid": 18,
+    "accepted_with_doi": 30,
+    "seeds_present": {
+      "10.1038/s41467-024-54140-1": true,
+      "10.1038/s41467-025-56344-5": true
+    },
+    "manual_extra_purged": {
+      "10.1177/2325967120945322": "homonym_bu_orthopaedics",
+      "10.18632/oncotarget.10202": "homonym_drexel_univ_no_anchor"
+    }
+  },
+  "harvest_stats": {
+    "pmcids_targeted": 18,
+    "jats_xmls_harvested": 18,
+    "raw_oligos_extracted": 305,
+    "unique_paper_seq_pairs": 206,
+    "unique_seqs_blasted_human_and_mouse": 202,
+    "papers_with_oligos": 10,
+    "per_paper_unique_oligos": {
+      "PMC11096375": 4,
+      "PMC11582648": 46,
+      "PMC11746948": 45,
+      "PMC11914110": 38,
+      "PMC12199345": 28,
+      "PMC5772495": 15,
+      "PMC5902815": 16,
+      "PMC6382811": 4,
+      "PMC7038425": 4,
+      "PMC9951368": 6
+    }
+  },
+  "findings_summary": {
+    "L1_confirmed_oligo_errors": 2,
+    "L2_iclac_v14_confirmed": 0,
+    "L3_minor_or_annotation_issues": 4,
+    "statcheck_tests_found": 0,
+    "statcheck_inconsistencies": 0,
+    "table_pct_checks": 0,
+    "table_pct_anomalies": 0,
+    "f_eq_r_errors": 0,
+    "nc_hijack_errors": 0,
+    "iclac_raw_hits_ruled_out_fp": 2
+  },
+  "headline_finding": "In seed Nat Commun 2024 (PMC11582648, 10.1038/s41467-024-54140-1, Sec24 qRT-PCR), the claimed GAPDH Reverse primer (5'-GCAGCAGAACTTCCACTCGGT-3') is a 100% exact match (21/21, 0 mm) to FOXC1 (human & mouse Foxc1, protein_coding), NOT GAPDH; the paired claimed GAPDH Forward primer (5'-GATCGAATTAAACCTTATCGTCGT-3') has zero hit in human or mouse transcriptomes. All other qPCR primers in PMC11582648 (NRAS, CSNK1D, CSNK1E, ACTB) and all 45 oligos extracted from Nat Commun 2025 (PMC11746948, 10.1038/s41467-025-56344-5) passed verification."
+}

@@ -1,0 +1,96 @@
+{
+  "rank": 149,
+  "overall_rank": 151,
+  "author": "Changhua Zhang",
+  "author_zh": "张常华",
+  "institution": "The Seventh Affiliated Hospital of Sun Yat-sen University (SYSU 7th Hosp, Shenzhen)",
+  "orcid": "0000-0003-4358-4096",
+  "openalex_id": "A5032361140",
+  "modality": "Modality 2 (Oligo BLAST + ESM Harvester + PMC JATS XML ICLAC v14 & Math/statcheck)",
+  "corpus": {
+    "candidate_total": 206,
+    "accepted_total": 169,
+    "purged_homonyms": 37,
+    "accepted_with_pmcid": 116,
+    "xml_harvested_total": 116,
+    "xml_scanned": 115,
+    "esm_files_scanned": 1,
+    "reason_breakdown": {
+      "seed": 2,
+      "aff_sysu7": 141,
+      "aff_sysu": 16,
+      "orcid": 10
+    },
+    "seeds_present": {
+      "10.1038/s41586-024-07620-9": true,
+      "10.1038/s41586-025-09574-y": true
+    }
+  },
+  "seeds": {
+    "PMC11254748": {
+      "doi": "10.1038/s41586-024-07620-9",
+      "journal": "Nature",
+      "year": "2024",
+      "xml_scanned": true,
+      "verdict": "L2",
+      "primary_finding": "Undisclosed ICLAC v14 Table-1 misidentified cell line MGC-803 (variants: MGC803, MGC803-P, MGC803-R; 30 body/table hits, 20/20 sampled in experimental context including NSG mouse xenografts; contaminant: Hybrid, HeLa / unknown).",
+      "excluded_fp": [
+        "KAT5 (gene encoding TIP60, not thyroid cell line)"
+      ],
+      "esm_note": "Nature ESM tables (MOESM3/4/7/8) blocked by intermittent HTTP 503 on static-content.springer.com and EuropePMC ZIP timeout; no bypass attempted."
+    },
+    "PMC12675285": {
+      "doi": "10.1038/s41586-025-09574-y",
+      "journal": "Nature",
+      "year": "2025",
+      "xml_scanned": true,
+      "verdict": "CLEAN_XML_ESM_PARTIAL",
+      "primary_finding": "0 ICLAC hits, 0 inline statcheck errors, 0 XML-embedded oligo tables.",
+      "esm_note": "MOESM4_ESM.xlsx (antibodies, 13 KB) downloaded; oligo tables MOESM5_ESM.xlsx (gRNAs), MOESM6_ESM.xlsx (RT-qPCR primers), MOESM7_ESM.xlsx (ChIP-qPCR primers) returned HTTP 503/timeout from static-content.springer.com; no bypass attempted."
+    }
+  },
+  "iclac_v14": {
+    "raw_candidates": 41,
+    "verified_l2_cell_line_usages": 37,
+    "verified_l2_unique_papers": 19,
+    "excluded_false_positives_or_mentions": 4,
+    "cell_line_breakdown": {
+      "MGC-803": 12,
+      "SGC-7901": 13,
+      "SMMC-7721": 1,
+      "BGC-823": 5,
+      "MKN28": 5,
+      "BEL-7404": 1
+    }
+  },
+  "oligo_blast": {
+    "oligos_extracted": 39,
+    "unique_oligos_blasted": 33,
+    "verdict_counts_raw": {
+      "verified_match": 6,
+      "unlabeled_exact_hit": 11,
+      "nc_clean": 1,
+      "potential_wrong_gene": 9,
+      "special_context_no_tx_match": 1,
+      "unlabeled_no_hit": 11
+    },
+    "verified_wrong_gene_errors": 0,
+    "verified_f_eq_r_errors": 0,
+    "verified_nc_hijacks": 0,
+    "verified_cross_species_errors": 0,
+    "triage_note": "All 9 raw potential_wrong_gene flags were verified as parser-label artifacts (GeneCopoeia clone IDs HSH090725/HSH102697 in PMC11157765 matching OLFM4/MYH9, and regex capturing 'and' before gene symbols in PMC5239509/PMC9654580 matching TUG1, GAPDH, IGF2BP2, HMGA1)."
+  },
+  "statcheck_and_table_math": {
+    "statcheck_inline_checked": 0,
+    "statcheck_verified_errors": 0,
+    "table_pct_cells_checked": 839,
+    "table_pct_raw_anomalies": 241,
+    "table_pct_verified_errors": 0,
+    "triage_note": "Raw table % mismatches (chiefly PMC10473466, 100 rows) were verified as multi-row colspan header shifts (e.g., 108/202 = 53.47% reported as 53.5%; 549/1757 = 31.25% reported as 31.2%)."
+  },
+  "overall_modality_verdict": "L2",
+  "privacy_check": {
+    "home_paths": 0,
+    "raw_emails": 0
+  }
+}

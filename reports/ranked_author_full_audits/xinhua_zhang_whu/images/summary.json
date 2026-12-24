@@ -1,0 +1,136 @@
+{
+  "rank": 134,
+  "author": "Xinhua Zhang",
+  "author_zh": "张新华",
+  "institution": "Department of Urology, Zhongnan Hospital of Wuhan University",
+  "orcid": "0000-0003-0267-428X",
+  "openalex_id": "A5100380936",
+  "openalex_note": "OpenAlex A5100380936 exhibited homonym contamination (merged Hebei Medical Univ, Nantong Univ, Yancheng Third People's Hosp, Northeast Agricultural Univ, etc.); disambiguation strictly anchored on ORCID + PubMed EFetch XML + Zhongnan Hospital / Albert Einstein-DiSanto co-author firewall.",
+  "modality": "Modality 3 - Legal OA Image Forensics (2-Stage CV + Native-DPI + Visual Gate)",
+  "seeds": {
+    "image_seed": {
+      "doi": "10.3389/fonc.2021.630706",
+      "pmcid": "PMC8103545",
+      "pmid": "33968730",
+      "pub_year": 2021,
+      "journal": "Frontiers in Oncology",
+      "notice_status": "CLEAN (Crossref update-to/updated-by=None; PubMed no retraction/erratum)",
+      "reverification_verdict": "CONFIRMED_DUPLICATION_AND_STATISTICAL_MISMATCH",
+      "km_curve_raw_ncc": 0.99281,
+      "km_curve_hp_ncc": 0.96897,
+      "km_curve_rgb_ncc": 0.99247,
+      "km_curve_mad_0_255": 2.60,
+      "plates": [
+        "plates/seed_PMC8103545_fig3_native.jpg",
+        "plates/seed_PMC8103545_fig6_native.jpg",
+        "plates/seed_PMC8103545_fig3_vs_fig6_overview.jpg",
+        "plates/seed_PMC8103545_fig3A_vs_fig6A_diffmap.jpg",
+        "plates/plate_11_intra_paper_cross_fig_PMC8103545_PMC8103545.jpg"
+      ]
+    },
+    "blast_seed": {
+      "doi": "10.1038/s41419-022-04522-4",
+      "pmcid": "PMC8786955",
+      "pmid": "35075122",
+      "pub_year": 2022,
+      "journal": "Cell Death & Disease",
+      "notice_status": "CLEAN (Crossref update-to/updated-by=None; PubMed no retraction/erratum)",
+      "image_forensics_verdict": "CLEAN (2 intra-paper CV hits inspected visually: benign parallel BPH-1 vs WPMY-1 panels and distinct flow cytometry plots)"
+    }
+  },
+  "disambiguation": {
+    "total_candidate_pmids": 139,
+    "efetched_pubmed_articles": 139,
+    "verified_total_papers": 73,
+    "verified_all_by_era": {
+      "pre-2022": 43,
+      "2022-2026": 30
+    },
+    "rejected_homonyms_total": 66,
+    "reject_reason_buckets": {
+      "no_zhang_xinhua_author": 56,
+      "homonym_target_aff": 5,
+      "wrong_or_missing_aff": 3,
+      "non_strict_forename_unanchored": 2
+    },
+    "match_reasons": {
+      "whu_target_strict_name_uro_or_coauth": 41,
+      "orcid_verified": 17,
+      "einstein_era_disanto_verified": 6,
+      "strict_name_disanto_uro": 4,
+      "whu_any_strict_name_coauth": 3,
+      "seed_verified": 2
+    }
+  },
+  "oa_corpus": {
+    "verified_oa_pmcid_papers": 48,
+    "oa_by_era": {
+      "pre-2022": 28,
+      "2022-2026": 20
+    },
+    "oa_by_role": {
+      "last_or_corr": 40,
+      "middle": 5,
+      "first": 3
+    },
+    "readable_oa_papers": 44,
+    "readable_by_era": {
+      "pre-2022": 24,
+      "2022-2026": 20
+    },
+    "readable_by_role": {
+      "last_or_corr": 40,
+      "middle": 3,
+      "first": 1
+    },
+    "unreadable_or_no_s3_figs": [
+      "PMC2694216",
+      "PMC3328089",
+      "PMC3340899",
+      "PMC5616035"
+    ],
+    "total_raw_figures_harvested": 389,
+    "total_subpanels_extracted": 1431,
+    "panel_kinds": {
+      "mixed_photo": 1195,
+      "chart_or_plot": 236
+    },
+    "prior_notices_in_oa": {
+      "pubmed_erratum_count": 1,
+      "crossref_notice_count": 0,
+      "details": [
+        {
+          "doi": "10.1097/md.0000000000003862",
+          "pmcid": "PMC4998454",
+          "pmid": "27310968",
+          "pub_year": 2016,
+          "type": "ErratumIn",
+          "ref": "Medicine (Baltimore). 2016 Aug 07;95(31):e5074 (PMID 31265618)"
+        }
+      ]
+    }
+  },
+  "cv_screening": {
+    "panels_feature_extracted": 1378,
+    "panels_skipped_low_texture": 53,
+    "intra_pairs_checked": 36755,
+    "cross_pairs_screened_stage1": 948753,
+    "cross_pairs_checked_stage2": 1624,
+    "total_cv_candidates": 192,
+    "by_pair_type": {
+      "intra_figure": 162,
+      "intra_paper_cross_fig": 26,
+      "cross_paper": 4
+    },
+    "plates_rendered_and_visually_inspected": 26,
+    "extra_zoom_plates_inspected": 2,
+    "elapsed_s": 70.0
+  },
+  "findings_summary": {
+    "confirmed_image_duplications_total": 1,
+    "confirmed_seed_reverified": 1,
+    "net_new_confirmed_duplications": 0,
+    "benign_fp_visually_cleared": 25,
+    "false_positive_rate": "0%"
+  }
+}

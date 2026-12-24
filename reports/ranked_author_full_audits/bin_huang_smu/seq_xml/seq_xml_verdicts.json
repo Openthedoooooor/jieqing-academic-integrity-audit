@@ -1,0 +1,138 @@
+{
+  "net_new_l1_findings": [
+    {
+      "id": "BH-SMU-M2-001",
+      "tier": "L1",
+      "status": "UNRETRACTED (live Crossref updated-by: [])",
+      "pmcid": "PMC4572734",
+      "pmid": "26392752",
+      "doi": "10.2147/dddt.s81578",
+      "journal": "Drug Des Devel Ther",
+      "year": 2015,
+      "title": "Regulation of bone formation by baicalein via the mTORC1 pathway.",
+      "author_role": "middle co-author (8/12)",
+      "artifact": "Main-text JATS XML Table 1 ('Primer sequences used in RT-PCR and quantitative PCR')",
+      "defects": [
+        {
+          "row": "Row 2 (ALP, claimed GenBank XM_006538500.1 = Mus musculus Alpl)",
+          "defect_type": "WRONG_TARGET_GENE",
+          "forward": "TCCCCGCAACAGATCTCCTA",
+          "reverse": "AGGTGGAGTAGAGCCCTGAG",
+          "actual_target": "Mus musculus Sox9 (ENSMUST00000000579)",
+          "forward_hit": "ENSMUST00000000579 1595-1614 (+) 20/20 nt (100%, 0 mm)",
+          "reverse_hit": "ENSMUST00000000579 1751-1732 (-) 20/20 nt (100%, 0 mm)",
+          "amplicon_bp_actual": 157,
+          "amplicon_bp_reported": 157,
+          "note": "Exact 157 bp amplicon on mouse Sox9 proves primers were designed for Sox9 and mislabeled as ALP (Alpl) in Table 1; zero hit to Alpl."
+        },
+        {
+          "row": "Row 5 (Col1alpha1, cited GenBank NM_000088.3 = Homo sapiens COL1A1)",
+          "defect_type": "SPECIES_MISMATCH_IN_MOUSE_STUDY",
+          "forward": "AGTGGTTTGGATGGTGCCAA",
+          "reverse": "GCACCATCATTTCCACGAGC",
+          "actual_target": "Homo sapiens COL1A1 (ENST00000225964.10)",
+          "forward_hit": "ENST00000225964.10 929-948 (+) 20/20 nt (100%, 0 mm); also conserved in mouse Col1a1 923-942",
+          "reverse_hit": "ENST00000225964.10 1098-1079 (-) 20/20 nt (100%, 0 mm); NO hit to mouse Col1a1",
+          "amplicon_bp_actual": 170,
+          "amplicon_bp_reported": 170,
+          "note": "Mouse MC3T3-E1 / OVX-mouse study cites human COL1A1 accession NM_000088.3; reverse primer fails to hit mouse Col1a1 but produces exact 170 bp human amplicon."
+        }
+      ],
+      "hygiene_note": "Row 1 (GAPDH) cites Rattus norvegicus Gapdh accession NM_017008.4 in a mouse MC3T3-E1 study (rat RefSeq not locally indexed for BLAST verification).",
+      "attribution": "Proportionate middle co-author (8/12) attribution; verify original lab primer orders."
+    }
+  ],
+  "shared_cross_referenced_findings_no_double_count": [
+    {
+      "cross_ref_id": "KL-SMU-M2-001 (audited under R113 Kai Li)",
+      "tier": "L1",
+      "status": "UNRETRACTED (live Crossref updated-by: [])",
+      "pmcid": "PMC11374990",
+      "pmid": "39231936",
+      "doi": "10.1038/s41413-024-00357-1",
+      "journal": "Bone Res",
+      "year": 2024,
+      "author_role": "Bin Huang 13/16 (ORCID-exact); Kai Li 16/16 last+corr",
+      "defect": "Re-confirmed exact copy-paste duplicate in 41413_2024_357_MOESM1_ESM.docx Table S5 Row 8 (m-Sox9): F TCTTGGGCTGGACCATTTGAA & R CATCGGTAGGGGCACATAGA -> mouse Dcn (0 hit to Sox9), identical to Row 7 (m-DCN)."
+    },
+    {
+      "cross_ref_id": "KL-SMU-GOV-001 (audited under R113 Kai Li)",
+      "tier": "L2_GOVERNANCE",
+      "pmcid": "PMC11374990",
+      "doi": "10.1038/s41413-024-00357-1",
+      "note": "Supplementary Table S4 publishes unredacted identifiable patient clinical records; ZERO patient PII copied or reproduced here."
+    }
+  ],
+  "existing_publisher_notices": [
+    {
+      "status": "RETRACTED",
+      "doi": "10.2147/dddt.s208458",
+      "pmcid": "PMC6689118",
+      "journal": "Drug Des Devel Ther",
+      "year": 2019,
+      "author_role": "3/7",
+      "notice_doi": "10.2147/dddt.s414031",
+      "notice_pmid": "37013138",
+      "notice_date": "2023-03-28"
+    },
+    {
+      "status": "DOUBLE_CORRECTED",
+      "doi": "10.1038/s43587-022-00285-x",
+      "pmcid": null,
+      "journal": "Nat Aging",
+      "year": 2022,
+      "author_role": "14/14 (last/corr)",
+      "notice_dois": [
+        "10.1038/s43587-023-00458-2",
+        "10.1038/s43587-026-01199-8"
+      ]
+    },
+    {
+      "status": "CORRECTED",
+      "doi": "10.1038/s41413-022-00204-1",
+      "pmcid": "PMC8901653",
+      "journal": "Bone Res",
+      "year": 2022,
+      "author_role": "15/15 (last/corr)",
+      "notice_dois": [
+        "10.1038/s41413-023-00276-7"
+      ]
+    },
+    {
+      "status": "CORRECTED",
+      "doi": "10.1038/ncomms13885",
+      "pmcid": "PMC5171795",
+      "journal": "Nat Commun",
+      "year": 2016,
+      "author_role": "1/17 (first)",
+      "notice_dois": [
+        "10.1038/s41467-023-42299-y"
+      ]
+    }
+  ],
+  "iclac_v14_acquittals": [
+    {
+      "pmcid": "PMC4524707",
+      "hit": "DAPT",
+      "table": "no_authentic_stock",
+      "verdict": "BENIGN_FP",
+      "reason": "Gamma-secretase inhibitor drug ('50 uM DAPT'), not the ICLAC cell line."
+    },
+    {
+      "pmcid": "PMC9510634",
+      "hit": "Yamada",
+      "table": "authentic_stock_known",
+      "verdict": "BENIGN_FP",
+      "reason": "Author citation surname ('Yamada et al., 2005'), not a cell line."
+    }
+  ],
+  "clean_oligo_pmcids": [
+    "PMC12909930",
+    "PMC4524707",
+    "PMC5171795",
+    "PMC6382712",
+    "PMC6544986",
+    "PMC7381095",
+    "PMC8901653"
+  ]
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "pmid": "42834110",
+    "pmcid": "PMC13737150",
+    "doi": "10.1038/s12276-026-01857-2",
+    "year": 2026,
+    "journal": "Exp Mol Med",
+    "author_role": "middle",
+    "file": "12276_2026_1857_MOESM2_ESM.xlsx",
+    "source": "AWS S3 pmc-oa-opendata (Springer CDN HTTP 503)",
+    "sha256_prefix": "verified_zip",
+    "sheets_count": 15,
+    "workbook_total_formulas": 1011,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "hidden_sheets": [],
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation",
+    "seed_status": "REPRODUCED_100_PCT_PLUS_NET_NEW_INTRA_WORKBOOK",
+    "findings": [
+      {
+        "id": "S1-SEED-SFIG6-MITO-AREA",
+        "panel": "SFig 6 (b. Mito area, um2)",
+        "type": "exact_cross_group_block_clone",
+        "ranges": [
+          "SFig 6!C9:C13 (Sham, f=0) == SFig 6!E19:E23 (SCI+rTMS, f=0)",
+          "SFig 6!D29:D33 (SCI, f=0) == SFig 6!E9:E13 (SCI+rTMS, f=0)"
+        ],
+        "sample_values": [
+          [
+            0.131,
+            0.107,
+            0.128,
+            0.228,
+            0.137
+          ],
+          [
+            0.039,
+            0.111,
+            0.022,
+            0.087,
+            0.083
+          ]
+        ],
+        "sheet_formulas": 24,
+        "target_range_formulas": 0,
+        "notes": "24 formulas on SFig 6 are Mean/SEM summary rows only; raw measurement blocks are hardcoded (<f>=0). Additional set overlap: Sham vs SCI+rTMS = 7 values; SCI vs SCI+rTMS = 10 values."
+      },
+      {
+        "id": "S1-SEED-SFIG6-MITO-PERIM",
+        "panel": "SFig 6 (c. Mito perimeter, um) & (e. Mito circularity)",
+        "type": "exact_cross_group_block_clone",
+        "ranges": [
+          "SFig 6!H11:H15 (Sham perimeter, f=0) == SFig 6!J19:J23 (SCI+rTMS perimeter, f=0)",
+          "SFig 6!I29:I33 (SCI perimeter, f=0) == SFig 6!J9:J13 (SCI+rTMS perimeter, f=0)",
+          "SFig 6!R11:R15 (Sham circularity, f=0) == SFig 6!T19:T23 (SCI+rTMS circularity, f=0)"
+        ],
+        "sample_values": [
+          [
+            1.307,
+            1.198,
+            1.288,
+            1.915,
+            1.338
+          ],
+          [
+            0.734,
+            1.211,
+            0.552,
+            1.071,
+            1.041
+          ],
+          [
+            0.963,
+            0.933,
+            0.969,
+            0.782,
+            0.963
+          ]
+        ],
+        "target_range_formulas": 0,
+        "notes": "Corroborating cross-group block copy-pastes across Sham, SCI, and SCI+rTMS."
+      },
+      {
+        "id": "S1-NETNEW-FIG7-VS-SFIG8-MITO-AREA",
+        "panel": "Fig 7 (d. Mito area, SCI+OE) vs SFig 8 (d. Mito area, SCI+vehicle)",
+        "type": "exact_cross_treatment_block_clone",
+        "ranges": [
+          "Fig 7!AC9:AC26 (SCI+OE, f=0) == SFig 8!AB9:AB26 (SCI+vehicle, f=0) [len=18]",
+          "Fig 7!AC40:AC49 (SCI+OE, f=0) == SFig 8!AB42:AB51 (SCI+vehicle, f=0) [len=10]",
+          "Fig 7!AC52:AC62 (SCI+OE, f=0) == SFig 8!AB53:AB63 (SCI+vehicle, f=0) [len=11]",
+          "Fig 7!AC64:AC73 (SCI+OE, f=0) == SFig 8!AB64:AB73 (SCI+vehicle, f=0) [len=10]"
+        ],
+        "sample_values": [
+          [
+            0.099,
+            0.174,
+            0.349,
+            0.088,
+            0.114
+          ]
+        ],
+        "target_range_formulas": 0,
+        "notes": "49+Mito area measurements match consecutively between Drp1 overexpression (SCI+OE, Fig 7) and control (SCI+vehicle, SFig 8)."
+      },
+      {
+        "id": "S1-NETNEW-SFIG8-VS-SFIG9-LIMB-SWAP",
+        "panel": "SFig 8 (k. Max Contact Mean Intensity) vs sFig 9 (i. Max Contact Mean Intensity)",
+        "type": "cross_figure_shared_control_with_limb_label_swap",
+        "ranges": [
+          "SFig 8!J72:J79 (LH, SCI+vehicle) == sFig 9!AY17:AY24 (RH, SCI)",
+          "SFig 8!O72:O79 (RH, SCI+vehicle) == sFig 9!AT17:AT24 (LH, SCI)"
+        ],
+        "sample_values": [
+          [
+            60.914,
+            53.75,
+            61.2
+          ],
+          [
+            76.835,
+            62.937,
+            59.108
+          ]
+        ],
+        "notes": "Qualified: SCI/SCI+vehicle reuse may reflect a shared baseline group, but hindlimb labels LH and RH are transposed between SFig 8 and sFig 9."
+      }
+    ]
+  },
+  {
+    "pmid": "35132099",
+    "pmcid": "PMC8821657",
+    "doi": "10.1038/s41467-022-28429-y",
+    "year": 2022,
+    "journal": "Nat Commun",
+    "author_role": "corresponding_last",
+    "file": "NCOMMS-20-19861C Source Data.xlsx (from 41467_2022_28429_MOESM4_ESM.zip)",
+    "source": "AWS S3 pmc-oa-opendata & Springer CDN",
+    "sheets_count": 19,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "hidden_sheets": [],
+    "tier": "L1",
+    "investigation_tier": "Priority Investigation",
+    "seed_status": "REPRODUCED_100_PCT_PLUS_QUALIFIED_FIG6S",
+    "findings": [
+      {
+        "id": "S2-SEED-FIG5D-VS-FIG5J",
+        "panel": "Figure 5d vs Figure 5j",
+        "type": "exact_row_block_clone",
+        "ranges": [
+          "Figure 5!R9 (NR1fl/fl-1st) == Figure 5!R39 (NR1fl/fl-1st) [5/5 exact]",
+          "Figure 5!R10 (NR1fl/fl-2nd) == Figure 5!R40 (NR1fl/fl-2nd) [5/5 exact]",
+          "Figure 5!R11 (SNS-NR1-/--1st) == Figure 5!R41 (SNS-NR1-/--1st) [6/6 prefix exact; R41 adds -20.3]",
+          "Figure 5!R12 (SNS-NR1-/--2nd) == Figure 5!R42 (SNS-NR1-/--2nd) [6/6 prefix exact; R42 adds -25.4]"
+        ],
+        "sample_values": [
+          [
+            -26,
+            -55.8,
+            -37,
+            -48,
+            -57
+          ],
+          [
+            -42,
+            -84,
+            -62,
+            -57,
+            -69
+          ],
+          [
+            -23,
+            -18.6,
+            -18.1,
+            -25.5,
+            -23.7,
+            -18.7
+          ],
+          [
+            -30.8,
+            -26.9,
+            -24.4,
+            -31.6,
+            -30.9,
+            -25.6
+          ]
+        ],
+        "target_range_formulas": 0,
+        "notes": "22/22 values and identical row labels match verbatim between Figure 5d and Figure 5j."
+      },
+      {
+        "id": "S2-NETNEW-FIG6S-CONTROL-REUSE",
+        "panel": "Figure 5d/5j (NR1fl/fl) vs Figure 6s (1st/2nd)",
+        "type": "qualified_control_reuse",
+        "ranges": [
+          "Figure 5!R9/R39 == Figure 6!R49 (1st) [5/5 exact]",
+          "Figure 5!R10/R40 == Figure 6!R51 (2nd) [5/5 exact]"
+        ],
+        "notes": "Qualified: could represent legitimate shared control cohort reuse; requires figure-level confirmation."
+      }
+    ]
+  },
+  {
+    "pmid": "42159924",
+    "pmcid": "PMC13335541",
+    "doi": "10.1002/advs.202522185",
+    "year": 2026,
+    "journal": "Adv Sci (Weinh)",
+    "author_role": "middle",
+    "file": "ADVS-9999-e22185-s006.xlsx",
+    "source": "AWS S3 pmc-oa-opendata",
+    "sheets_count": 3,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "hidden_sheets": [],
+    "tier": "CLEAN",
+    "investigation_tier": "Clean (Benign FP Rejected)",
+    "seed_status": "NET_NEW_CLEAN",
+    "findings": [],
+    "fp_rejected_note": "MaxQuant Protein Groups table: Peptides==Razor+unique==Unique in 675/830 (81.3%) rows and Peptides>=Razor>=Unique in 830/830 (100.0%) rows 鈥?standard benign proteomics output."
+  },
+  {
+    "pmid": "42159924",
+    "pmcid": "PMC13335541",
+    "doi": "10.1002/advs.202522185",
+    "year": 2026,
+    "journal": "Adv Sci (Weinh)",
+    "author_role": "middle",
+    "file": "ADVS-9999-e22185-s016.xlsx",
+    "source": "AWS S3 pmc-oa-opendata",
+    "sheets_count": 1,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "hidden_sheets": [],
+    "tier": "CLEAN",
+    "investigation_tier": "Clean",
+    "seed_status": "NET_NEW_CLEAN",
+    "findings": []
+  },
+  {
+    "pmid": "40591414",
+    "pmcid": "PMC12404743",
+    "doi": "10.1172/jci190539",
+    "year": 2025,
+    "journal": "J Clin Invest",
+    "author_role": "middle",
+    "file": "jci-135-190539-s170.xlsx",
+    "source": "AWS S3 pmc-oa-opendata",
+    "sheets_count": 3,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "hidden_sheets": [],
+    "tier": "CLEAN",
+    "investigation_tier": "Clean",
+    "seed_status": "NET_NEW_CLEAN",
+    "findings": []
+  },
+  {
+    "pmid": "39340833",
+    "pmcid": "PMC11600220",
+    "doi": "10.1002/advs.202404342",
+    "year": 2024,
+    "journal": "Adv Sci (Weinh)",
+    "author_role": "corresponding_last",
+    "file": "Supplementary Table 2-1-R-final.xlsx (from ADVS-11-2404342-s002.zip)",
+    "source": "EuropePMC supplementaryFiles",
+    "sheets_count": 1,
+    "workbook_total_formulas": 0,
+    "target_range_formulas": 0,
+    "comments_count": 0,
+    "hidden_sheets": [],
+    "tier": "CLEAN",
+    "investigation_tier": "Clean",
+    "seed_status": "NET_NEW_CLEAN",
+    "findings": []
+  }
+]

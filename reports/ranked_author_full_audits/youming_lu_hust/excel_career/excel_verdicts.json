@@ -1,0 +1,157 @@
+{
+  "investigator": "Youming Lu (鲁友明)",
+  "orcid": "0000-0002-6754-4411",
+  "openalex": "A5033478356",
+  "overall_rank_csv": 140,
+  "queue_rank": 138,
+  "audit_scope": "Modality 1: Legal OA Source Data Excel OOXML Forensics (AWS S3 pmc-oa-opendata)",
+  "springer_cdn_note": "static-content.springer.com returned HTTP/2 503 (Varnish); AWS S3 pmc-oa-opendata returned HTTP 200 OK.",
+  "oa_pmcid_papers_in_corpus": 84,
+  "papers_with_scanned_workbooks": 13,
+  "total_workbooks_scanned": 37,
+  "papers_with_raw_detector_alerts": 7,
+  "confirmed_priority_investigation_seeds_reproduced": [
+    {
+      "pmid": "41419665",
+      "pmcid": "PMC12823430",
+      "doi": "10.1038/s43587-025-01028-4",
+      "year": 2026,
+      "journal": "Nature Aging",
+      "role": "corresponding_last",
+      "era": "HUST_China",
+      "status": "Unretracted",
+      "tier": "L1_PRIORITY_INVESTIGATION",
+      "classification": "SEED_REPRODUCED",
+      "file": "43587_2025_1028_MOESM14_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verified_evidence": "Live AWS S3 re-download verified 13 MOESM workbooks. In MOESM14_ESM.xlsx (0 formulas), strict 2-decimal non-.X0 ascending keyboard-adjacent pairs {.12,.23,.34,.45,.56,.67,.78,.89} reach 23/33 (69.70%, p=2.533e-17) in Fig. 7d, 66/89 (74.16%, p=6.000e-50) in Fig. 7e, and 29/38 (76.32%, p=2.387e-23) in Fig. 7f — combined 118/160 (73.75%) vs 8/90 (8.89%) random null. Neighboring affine_ratio_alerts in MOESM9/12/13/15/20 reflect legitimate SEM = SD/sqrt(n) (1/sqrt(8)=0.353553, 1/sqrt(12)=0.288675, 1/sqrt(14)=0.267261, 1/sqrt(17)=0.242536) and were cleared as FP."
+    },
+    {
+      "pmid": "40210897",
+      "pmcid": "PMC11985912",
+      "doi": "10.1038/s41467-025-58591-y",
+      "year": 2025,
+      "journal": "Nat Commun",
+      "role": "corresponding_last",
+      "era": "HUST_China",
+      "shared_with_co_pi": "Dan Liu (HUST)",
+      "status": "Unretracted",
+      "tier": "L1_PRIORITY_INVESTIGATION",
+      "classification": "SEED_REPRODUCED",
+      "file": "41467_2025_58591_MOESM6_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verified_evidence": "Live AWS S3 re-download verified MOESM6_ESM.xlsx (23 sheets, 0 workbook formulas). In sheet 'Figure 8' (panel Fig.8d, rows 4-164, columns B/C), 160/160 non-zero frames satisfy |Mean(t)| / SEM(t) = 4.472136 = sqrt(20) (min=4.472135, max=4.472136), reproducing the exact C13-R1-01 seed lock."
+    }
+  ],
+  "net_new_priority_investigation_findings": [
+    {
+      "pmid": "38175724",
+      "pmcid": "PMC10866652",
+      "doi": "10.1172/jci172802",
+      "year": 2024,
+      "journal": "J Clin Invest",
+      "role": "middle_near_last (13/15)",
+      "era": "HUST_China",
+      "status": "Unretracted",
+      "tier": "L1_PRIORITY_INVESTIGATION",
+      "classification": "NET_NEW",
+      "file": "jci-134-172802-s101.xlsx",
+      "sheet": "fig2 ",
+      "panel_header": "Fig 2B (Control)",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verified_evidence": "In sheet 'fig2 ', block 'Fig 2B' ('Control', cols B-I, 0 formulas), 11/11 protein rows contain repeated identical 6-decimal floats within the same replicate row (exact col B == col D across 10/11 rows: syn2a 1.004654 [B,D,G], syn2b 0.943956 [B,D,F], vamp2 1.049010 [B,D,F], snap25 0.979754 [B,D], a-syn 0.955211 [B,D], gap43 1.011472 [B,D], syp 1.031246 [B,D], syntaxin 1.031246 [B,D], syt3 0.982888 [B,D]; plus Syn1 1.091892 [D,F,H] and sv-2a 0.963166 [C,D,G]). Furthermore, distinct proteins 'syp' (row 11) and 'syntaxin' (row 12) share 4 exact 6-decimal values (B=1.031246, C=0.839479, D=1.031246, E=1.035540). Raw Western blots and unnormalized densitometry are required to determine whether this reflects unflagged mean-padding/control reuse or cross-row copy-paste."
+    },
+    {
+      "pmid": "38758791",
+      "pmcid": "PMC11100570",
+      "doi": "10.1126/sciadv.adi7024",
+      "year": 2024,
+      "journal": "Sci Adv",
+      "role": "middle_near_last (11/12)",
+      "era": "HUST_China",
+      "status": "Unretracted",
+      "tier": "L1_PRIORITY_INVESTIGATION",
+      "classification": "NET_NEW",
+      "file": "adi7024_Data_S2.xlsx (unpacked from sciadv.adi7024_data_s1_and_s2.zip)",
+      "sheet": "Fig 5J",
+      "panel_header": "Doc2A-/- + Doc2B (Time (s) 5..80, rows 22-37, cols V & W)",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verified_evidence": "In sheet 'Fig 5J' (0 formulas), block 'Doc2A-/- + Doc2B' (rows 22-37, skipping blank row 28), 15/15 consecutive 6-decimal values in columns V and W are 100% identical (1.022028, 1.55945, 0.866136, 0.740528, 0.855107, 0.95675, 0.932165, 0.70823, 0.696961, 1.228529, 0.77462, 0.650731, 0.966644, 0.440468, 0.842588), whereas in the upper block (rows 3-18) columns V and W are distinct. Separate workbook adi7024_Data_S1.xlsx contains 18,120 formulas and its affine_ratio_alerts (slope ~1.55e-5) were cleared as legitimate normalized fluorescence traces."
+    }
+  ],
+  "cleared_false_positive_alerts": [
+    {
+      "pmcid": "PMC10121173",
+      "doi": "10.1126/sciadv.abq7105",
+      "journal": "Sci Adv",
+      "year": 2023,
+      "file": "abq7105_Table_S1.xlsx",
+      "reason": "FP cleared: RNA22 binding energy sheet has only 7 non-.X0 2-dec values (asc=1/7=14.3%, p=0.479); IEEE float serialization triggered raw scanner."
+    },
+    {
+      "pmcid": "PMC11721575",
+      "doi": "10.1126/sciadv.adr8687",
+      "journal": "Sci Adv",
+      "year": 2025,
+      "file": "adr8687_data_s1.xlsx",
+      "reason": "FP cleared: Only 5 non-.X0 2-dec values (asc=0/5=0.0%, p=1.0)."
+    },
+    {
+      "pmcid": "PMC6798056",
+      "doi": "10.3389/fgene.2019.00814",
+      "journal": "Front Genet",
+      "year": 2019,
+      "file": "Table_1.xlsx",
+      "reason": "FP cleared: Benign editorial comment ('Note that gene names should be italicized.'); large-N RNA-seq table (39,676 cells)."
+    },
+    {
+      "pmcid": "PMC7998005",
+      "doi": "10.1038/s41467-021-22196-y",
+      "journal": "Nat Commun",
+      "year": 2021,
+      "file": "41467_2021_22196_MOESM5_ESM.xlsx",
+      "reason": "FP cleared: True 2-dec non-.X0 distributions normal across Figure S7 (2/49, p=0.94), Figure S8 (15/126, p=0.15), and Figure 6 (20/220, p=0.49); IEEE 3-dec float strings triggered raw scanner."
+    }
+  ],
+  "clean_papers_with_workbooks": [
+    {
+      "pmcid": "PMC10120297",
+      "doi": "10.1016/j.cellin.2022.100060",
+      "year": 2022,
+      "journal": "Cell Insight",
+      "workbooks": 3
+    },
+    {
+      "pmcid": "PMC10984625",
+      "doi": "10.1093/procel/pwad056",
+      "year": 2024,
+      "journal": "Protein Cell",
+      "workbooks": 5
+    },
+    {
+      "pmcid": "PMC8063700",
+      "doi": "10.3389/fcell.2021.667412",
+      "year": 2021,
+      "journal": "Front Cell Dev Biol",
+      "workbooks": 1
+    },
+    {
+      "pmcid": "PMC9226264",
+      "doi": "10.1007/s13311-022-01204-z",
+      "year": 2022,
+      "journal": "Neurotherapeutics",
+      "workbooks": 1
+    },
+    {
+      "pmcid": "PMC9741617",
+      "doi": "10.1038/s41467-022-35355-6",
+      "year": 2022,
+      "journal": "Nat Commun",
+      "workbooks": 1
+    }
+  ]
+}

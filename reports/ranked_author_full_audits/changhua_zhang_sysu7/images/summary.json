@@ -1,0 +1,83 @@
+{
+  "rank": 149,
+  "overall_rank": 151,
+  "target_author": "Changhua Zhang (张常华)",
+  "institution": "The Seventh Affiliated Hospital of Sun Yat-sen University (SYSU 7th Hospital, Shenzhen; formerly First Affiliated Hospital of SYSU, Guangzhou)",
+  "specialty": "Gastrointestinal surgery / gastric & pancreatic cancer / digestive diseases",
+  "orcid": "0000-0003-4358-4096",
+  "openalex_id": "A5032361140",
+  "modality": "Modality 3 - Legal OA Full-Career Image Forensics",
+  "seeds": [
+    {"doi": "10.1038/s41586-024-07620-9", "pmcid": "PMC11254748", "downloaded_and_audited": true, "verdict": "CLEAN"},
+    {"doi": "10.1038/s41586-025-09574-y", "pmcid": "PMC12675285", "downloaded_and_audited": true, "verdict": "CLEAN"}
+  ],
+  "corpus_accounting": {
+    "total_candidate_pmids": 348,
+    "openalex_additional_works": 0,
+    "purged_homonyms_pass1": 116,
+    "purged_homonyms_pass1_breakdown": {
+      "non_sysu_homonym": 60,
+      "non_gi_oncology_topic": 27,
+      "insufficient_disambiguation": 28,
+      "author_not_changhua_zhang": 1
+    },
+    "purged_homonyms_pass2_non_gi_initial_match": 13,
+    "total_purged_homonyms": 129,
+    "accepted_total_after_pass2": 219,
+    "notices_in_corpus": 7,
+    "accepted_research_pmcs_after_pass2": 132,
+    "downloaded_ok_clean_papers": 107,
+    "downloaded_clean_figure_images": 802,
+    "authorship_roles_107_audited_papers": {
+      "corresponding_middle": 41,
+      "corresponding_last": 38,
+      "middle": 25,
+      "co_first": 1,
+      "last": 1,
+      "last_unconfirmed_corr": 1
+    }
+  },
+  "cv_pipeline": {
+    "source": "AWS S3 pmc-oa-opendata (direct legal OA, PMCxxxxxxx.1/ layout)",
+    "threads": "OMP_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4, MKL_NUM_THREADS=4",
+    "raw_indexed_before_pass2_purge": {
+      "papers": 119,
+      "images": 893,
+      "full_figures": 684,
+      "segmented_panels": 3486,
+      "stage1_dhash_hits_le5": 3399,
+      "stage2a_dhash_ncc_ge_088": 74,
+      "stage2b_within_paper_orb_ge18": 65,
+      "unique_flagged_pairs": 135,
+      "evidence_plates_generated": 44,
+      "runtime_seconds": 148.0
+    },
+    "clean_flagged_pairs_after_pass2_purge": 120,
+    "clean_flagged_pairs_by_scope": {
+      "within_figure": 59,
+      "within_paper": 58,
+      "cross_paper": 3
+    }
+  },
+  "forensic_outcome": {
+    "overall_verdict": "CLEAN (0 new confirmed image-duplication/manipulation findings after mandatory high-res visual inspection; 0% FP)",
+    "confirmed_new_image_findings": 0,
+    "kept_evidence_plates": 0,
+    "notable_homonym_excluded": {
+      "pmcid": "PMC8530444",
+      "doi": "10.1002/ctm2.528",
+      "journal": "Clin Transl Med",
+      "year": 2021,
+      "actual_author": "Changlin Zhang (Dept. of Gynecology, SYSU 7th Hospital) - NOT Changhua Zhang",
+      "finding_observed": "Figure S6 Section C bottom-right scatter plot (PDCD1LG2 vs cg21919599, R=-0.37, p=0.00015) duplicates Section B bottom-right plot (NCC=0.9974, MAD=1.27)",
+      "disposition": "EXCLUDED_HOMONYM_0PCT_FP"
+    },
+    "public_record_notices_context": {
+      "retractions_in_corpus": [
+        {"pmid": "29991048", "doi": "10.1159/000491617", "year": 2018, "journal": "Cell Physiol Biochem", "retracted_by_pmid": "41496598", "role": "middle"},
+        {"pmid": "34412665", "pmcid": "PMC8375208", "doi": "10.1186/s13046-021-02052-z", "year": 2021, "journal": "J Exp Clin Cancer Res", "retracted_by_pmid": "35168643", "role": "corresponding_last"}
+      ],
+      "linked_errata_or_corrections_papers": 13
+    }
+  }
+}

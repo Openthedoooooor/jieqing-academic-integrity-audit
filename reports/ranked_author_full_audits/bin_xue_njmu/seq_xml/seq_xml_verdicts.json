@@ -1,0 +1,225 @@
+{
+  "summary": {
+    "audit_modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM .docx/.xlsx Harvester + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+    "target": {
+      "rank": 146,
+      "overall_rank": 148,
+      "name": "Bin Xue",
+      "chinese_name": "\u859b\u658c",
+      "affiliation": "Nanjing Medical University / formerly Model Animal Research Center, Nanjing University",
+      "seeds": [
+        "10.1038/s41467-020-14450-6",
+        "10.1186/s13041-023-01010-4"
+      ],
+      "seed_notice_status": {
+        "10.1038/s41467-020-14450-6": {
+          "notices": [],
+          "is_retracted": false,
+          "is_eoc": false
+        },
+        "10.1186/s13041-023-01010-4": {
+          "notices": [],
+          "is_retracted": false,
+          "is_eoc": false
+        }
+      },
+      "homonym_firewall_note": "ORCID 0000-0002-5472-1300 / OpenAlex A5012375412 belong to a separate US Cypre Inc / Berkeley scientist and were NOT used as identity anchors. All NJU-Physics/Hydrogel, Cypre/Berkeley/CSHL, USF Bioinformatics, and other unverified homonyms were purged."
+    },
+    "timestamp_utc": "2026-12-24T14:03:20Z",
+    "denominators": {
+      "raw_candidates_merged": 208,
+      "total_homonyms_purged": 126,
+      "homonym_purge_breakdown": {
+        "REJECT_NJU_PHYSICS_HYDROGEL": 101,
+        "REJECT_OTHER_HOMONYM_OR_UNVERIFIED": 9,
+        "REJECT_USF_BIOINFORMATICS": 1,
+        "REJECT_CYPRE_BERKELEY_CSHL_ORCID_CONFLATION": 15,
+        "REJECT_NIGLAS": 0
+      },
+      "clean_kept_papers": 82,
+      "clean_kept_with_pmcid": 50,
+      "clean_xmls_audited": 50,
+      "clean_esm_files_scanned": 35,
+      "oligos_extracted_total": 337,
+      "oligo_class_counts": {
+        "GENOTYPING_CHIP_CLONING_MUTAGENESIS": 30,
+        "UNSPECIFIED_OLIGO": 285,
+        "QPCR_PRIMER": 20,
+        "SIRNA_SHRNA": 2
+      },
+      "iclac_v14_entries_checked": 608,
+      "iclac_v14_matchers_compiled": 560,
+      "iclac_v14_table1_l2_hits": 0,
+      "iclac_v14_table2_l3_or_fp": 6,
+      "statcheck_tuples_extracted": 8,
+      "statcheck_inconsistent": 0,
+      "statcheck_gross_decision_errors": 0
+    },
+    "confirmed_counts": {
+      "L1_CONFIRMED": 0,
+      "L2_HIGH_CONFIDENCE_CANDIDATE": 2,
+      "L2_SINGLE_PRIMER_MISMATCH": 1,
+      "L3_INFO_ONLY": 3,
+      "ICLAC_TABLE1_L2": 0
+    },
+    "overall_modality2_verdict": "3_L2_OLIGO_CANDIDATES_0_L1_0_ICLAC_L2_0_STATCHECK_ERRORS"
+  },
+  "adjudicated_findings": [
+    {
+      "id": "M2-F1",
+      "severity": "L2_HIGH_CONFIDENCE_CANDIDATE",
+      "category": "SIRNA_TARGET_MISMATCH",
+      "pmc": "PMC13616314",
+      "doi": "10.1002/advs.77875",
+      "year": "2026",
+      "journal": "Adv Sci (Weinh)",
+      "title": "FBP1-Mediated Compartmentalization of Glycolytic Enzyme Complexes Suppresses PKM2 Function to Ameliorate MASLD Progression.",
+      "source_file": "ADVS-13-e77875-s001.docx (Paragraph 49)",
+      "claimed_target": "mouse Fbp1 (3'UTR)",
+      "sequences": {
+        "si-Fbp1_sense": "5'-GGAUGAGAAUGUGAAGAAUTT-3'",
+        "si-Fbp1_antisense": "5'-AUUCUUCACAUUCUCAUCCTT-3'"
+      },
+      "verification": {
+        "blast_mouse_transcripts": "No match to Fbp1 (any isoform)",
+        "blast_human_transcripts": "No match to FBP1; closest hit human GGCX (18/19 nt, 1 mm, minus/plus)",
+        "refseq_mouse_Fbp1_NM_019395_3": "Best 19-nt alignment: 5 mismatches (plus strand, pos=835)",
+        "refseq_human_FBP1_NM_000507_4": "Best 19-nt alignment: 5 mismatches (plus strand, pos=798)",
+        "refseq_rat_Fbp1_NM_012558_3": "Best 19-nt alignment: 5 mismatches (plus strand, pos=812)"
+      },
+      "note": "Requires manual verification against full unannotated mouse genomic Fbp1 3'UTR before any L1 escalation; currently graded L2 (no transcript match in GENCODE mouse/human or RefSeq human/mouse/rat)."
+    },
+    {
+      "id": "M2-F2",
+      "severity": "L2_HIGH_CONFIDENCE_CANDIDATE",
+      "category": "QPCR_PRIMER_PAIR_MISMATCH",
+      "pmc": "PMC9684557",
+      "doi": "10.1038/s41419-022-05353-z",
+      "year": "2022",
+      "journal": "Cell Death Dis",
+      "title": "Manipulating PP2Ac\u03b1-ASK-JNK signaling to favor apoptotic over necroptotic hepatocyte fate reduces the extent of necrosis and fibrosis upon acute liver injury.",
+      "source_file": "41419_2022_5353_MOESM5_ESM.docx (Table S4)",
+      "claimed_target": "Mus musculus PP2Aca (Ppp2ca)",
+      "sequences": {
+        "forward": "5'-GAACAATAGCCAGTTATTCAGG-3'",
+        "reverse": "5'-TAATGAGCAATGGTAAGGAGC-3'"
+      },
+      "verification": {
+        "blast_mouse_transcripts": "No match to Ppp2ca (F: no full hit; R: 16/21 Gfm2)",
+        "blast_human_transcripts": "No match to PPP2CA (F: 18/22 mm=1 lncRNA ENSG00000273507; R: 15/21 ZC2HC1C)",
+        "refseq_mouse_Ppp2ca_NM_019411_4": "F: 9 mismatches / 22 nt; R: 8 mismatches / 21 nt",
+        "refseq_human_PPP2CA_NM_002715_4": "F: 8 mismatches / 22 nt; R: 7 mismatches / 21 nt",
+        "contrast_table_s3_siRNA": "Table S3 human siPP2Aca in same paper matches human PPP2CA 19/19 EXACT (0 mm)"
+      },
+      "note": "Both primers listed under Table S4 ('Primer sequences used', Mus musculus) fail to align to mouse/human/rat Ppp2ca mRNA. Graded L2 pending manual check against genomic Ppp2ca locus (e.g., potential mislabeled genotyping primers or copy-paste error)."
+    },
+    {
+      "id": "M2-F3",
+      "severity": "L2_SINGLE_PRIMER_MISMATCH",
+      "category": "QPCR_FORWARD_PRIMER_MISMATCH",
+      "pmc": "PMC9260440",
+      "doi": "10.1016/j.jot.2022.03.003",
+      "year": "2022",
+      "journal": "J Orthop Translat",
+      "title": "Exercised accelerated the production of muscle-derived kynurenic acid in skeletal muscle and alleviated the postmenopausal osteoporosis through the Gpr35/NF\u03baB p65 pathway.",
+      "source_file": "PMC JATS XML (Table: Primer sequences used for quantitative PCR)",
+      "claimed_target": "Calcineurin (mouse Ppp3ca)",
+      "sequences": {
+        "forward": "5'-TTACGGAGGTATGCGCTGAC-3'",
+        "reverse": "5'-ATGCGGGGAGCAGTTGAAC-3'"
+      },
+      "verification": {
+        "reverse_refseq_mouse_Ppp3ca_NM_008913_6": "EXACT MINUS HIT (19/19, 0 mm, pos=1692)",
+        "forward_refseq_mouse_Ppp3ca_NM_008913_6": "Best alignment: 7 mismatches / 20 nt",
+        "forward_blast_mouse_transcripts": "No full match (best 14/20 to Pik3r2)"
+      },
+      "note": "Single-primer discrepancy (reverse primer is exact mouse Ppp3ca; forward primer does not align to Ppp3ca mRNA). Could reflect transcription error, exon-spanning sequence, or genomic context; graded L2."
+    }
+  ],
+  "benign_oligo_controls_verified": [
+    {
+      "group": "qPCR primers (xml/esm)",
+      "count": 20,
+      "verdict": "EXACT_MATCH (20/20)"
+    },
+    {
+      "group": "Runx2 & Osteocalcin/Bglap (PMC5640963, PMC9260440, PMC13562405)",
+      "count": 4,
+      "verdict": "TARGET_GENE_MATCH_1MM (BENIGN)"
+    },
+    {
+      "group": "Scramble non-targeting siRNA (PMC6341897, PMC9684557)",
+      "count": 3,
+      "verdict": "NON_TARGETING_CONTROL (BENIGN)"
+    },
+    {
+      "group": "SNP genotyping primers rs6688441/rs3806394 (PMC12961355)",
+      "count": 6,
+      "verdict": "GENOMIC_SNP_GENOTYPING (BENIGN)"
+    },
+    {
+      "group": "CRISPR CTLA4-spacer cloning oligos (PMC13847309)",
+      "count": 94,
+      "verdict": "SPACER_CLONING_OLIGOS (BENIGN)"
+    },
+    {
+      "group": "Genotyping/ChIP/cloning/mutagenesis class",
+      "count": 30,
+      "verdict": "NON_TARGETING_CLASS_SEGREGATED (BENIGN)"
+    },
+    {
+      "group": "Other exact transcript matches (UNSPECIFIED_OLIGO)",
+      "count": 174,
+      "verdict": "EXACT_MATCH (BENIGN)"
+    }
+  ],
+  "iclac_table2_l3_and_fp": [
+    {
+      "pmc": "PMC10081785",
+      "year": "2023",
+      "cell_line": "U-937",
+      "table": "Table 2 (authentic stock known)",
+      "verdict": "L3_INFO_ONLY_DATABASE_MENTION"
+    },
+    {
+      "pmc": "PMC12684256",
+      "year": "2025",
+      "cell_line": "MKN28",
+      "table": "Table 2 (authentic stock known)",
+      "verdict": "L3_INFO_ONLY_TABLE2"
+    },
+    {
+      "pmc": "PMC13281769",
+      "year": "2026",
+      "cell_line": "WRL 68",
+      "table": "Table 2 (authentic stock known)",
+      "verdict": "L3_INFO_ONLY_TABLE2"
+    },
+    {
+      "pmc": "PMC7205775",
+      "year": "2020",
+      "cell_line": "SH-3",
+      "table": "Table 2",
+      "verdict": "FP_PROTEIN_DOMAIN_SH3"
+    },
+    {
+      "pmc": "PMC9260440",
+      "year": "2022",
+      "cell_line": "KAT4",
+      "table": "Table 2",
+      "verdict": "FP_GENE_ANTIBODY_KAT4"
+    },
+    {
+      "pmc": "PMC9421584",
+      "year": "2022",
+      "cell_line": "ACC2",
+      "table": "Table 2",
+      "verdict": "FP_GENE_ENZYME_ACC2"
+    }
+  ],
+  "statcheck": {
+    "extracted": 8,
+    "inconsistent": 0,
+    "gross_decision_errors": 0
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "author": "Xinhua Zhang",
+  "rank": 134,
+  "orcid": "0000-0003-0267-428X",
+  "confirmed_findings": [
+    {
+      "id": "R134-IMG-001",
+      "is_seed": true,
+      "doi": "10.3389/fonc.2021.630706",
+      "pmcid": "PMC8103545",
+      "pmid": "33968730",
+      "pub_year": 2021,
+      "journal": "Frontiers in Oncology",
+      "role": "last_or_corr",
+      "era": "pre-2022",
+      "verdict": "CONFIRMED_DUPLICATION",
+      "pair_type": "intra_paper_cross_fig",
+      "elements": "Figure 3A (two-gene risk-signature OS curve, Y='Survival probability') vs Figure 6A-Down (claimed GEPIA2 single-gene HCST DFS curve, Y='Survival rate')",
+      "metrics": {
+        "fig3_native_wh": [669, 522],
+        "fig6_native_wh": [669, 425],
+        "km_curve_raw_ncc": 0.99281,
+        "km_curve_hp_ncc": 0.96897,
+        "km_curve_rgb_ncc": 0.99247,
+        "km_curve_mad_0_255": 2.60,
+        "blind_cv_score": 0.732,
+        "blind_cv_inliers": 58,
+        "blind_cv_hp_ncc": 0.769,
+        "p_value_identical": "p=5.64e-14",
+        "risk_table_high_risk": "245 196 146 115 79 46 19 11 2 0 0",
+        "risk_table_low_risk": "246 218 176 148 111 70 43 19 11 4 1"
+      },
+      "secondary_discrepancies_same_paper": [
+        "Figure 6B rendered image footer reports Global p-value (Log-Rank): 5.7508e-11 (AIC: 836.47, Concordance Index: 0.76, # Events: 92), whereas the XML/PDF caption states 5.7508e-05 (a 6-order-of-magnitude discrepancy).",
+        "Figure 3B Y-axis contains typo 'Ture positive rate'.",
+        "Figure 3C heatmap gene label reads 'FGCR2B' (likely FCGR2B)."
+      ],
+      "notice_status": "CLEAN (no retraction, erratum, or expression of concern in Crossref or PubMed)",
+      "evidence_plates": [
+        "plates/seed_PMC8103545_fig3A_vs_fig6A_diffmap.jpg",
+        "plates/seed_PMC8103545_fig3_native.jpg",
+        "plates/seed_PMC8103545_fig6_native.jpg",
+        "plates/plate_11_intra_paper_cross_fig_PMC8103545_PMC8103545.jpg"
+      ]
+    }
+  ],
+  "cleared_noteworthy_candidates": [
+    {
+      "pair_type": "cross_paper",
+      "panels": "PMC11367987:Fig7_s2/s3 <-> PMC7244086:g009_s4/s5",
+      "plates": ["plate_01", "plate_02", "plate_03"],
+      "verdict": "BENIGN_FP",
+      "reason": "Distinct flow cytometry scatter clouds and quadrant percentages (98.59%/0.41% and 90.62%/1.57% vs 97.07%/0.12% and 97.38%/0.23%); matched solely on shared PI PE-A / FITC-A axis template."
+    },
+    {
+      "pair_type": "cross_paper",
+      "panels": "PMC3949994:g001 <-> PMC4616444:g001",
+      "plates": ["plate_04"],
+      "verdict": "BENIGN_FP",
+      "reason": "Standard PRISMA meta-analysis flowchart templates with completely different study counts (n=72/8 vs n=2315/26)."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC11511810:Fig4_s1 <-> Fig5_s1 (zoomed NC row check)",
+      "plates": ["plate_10", "plates/check_PMC11511810_fig4_fig5_NC_zoom.jpg"],
+      "verdict": "BENIGN_FP",
+      "reason": "Visual high-res zoom + Inferno diffmap (MAD=15.16/255) confirms every cell cluster in Collagen I (green) and alpha-SMA (red) NC immunofluorescence panels is in a distinct spatial position; high Raw-NCC=0.9333 arose from shared black grid / white border layout."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC11511810:Fig4_s0 <-> Fig5_s0",
+      "plates": ["plate_15"],
+      "verdict": "BENIGN_FP",
+      "reason": "Parallel Si-ROCK1 vs Si-ROCK2 experiments sharing layout; flow cytometry scatter clouds and Western blot bands show strong differences across all panels."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC8786955:Fig2 <-> Fig3 (BLAST seed)",
+      "plates": ["plate_20", "plate_22"],
+      "verdict": "BENIGN_FP",
+      "reason": "Distinct experimental panels (BPH-1 siGRP78-1 vs WPMY-1 GRP78 overexpression) and distinct flow cytometry plots (7.46%/88.85% vs 2.96%/90.73%)."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC4616444:g010/g011/g015/g012",
+      "plates": ["plate_05", "plate_16", "plate_19"],
+      "verdict": "BENIGN_FP",
+      "reason": "Shared meta-analysis subgroup table labels and legitimately repeated Cohort/NCC subgroup studies (0.98 [0.96, 1.00]) across two forest plots."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC4162615:g003/g004/g005/g006",
+      "plates": ["plate_06", "plate_07", "plate_08", "plate_09", "plate_12", "plate_25"],
+      "verdict": "BENIGN_FP",
+      "reason": "Identical network meta-analysis drug-comparison text labels (5ARIs, MRAs, PDE5-Is, etc.)."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC6640086:g011/g012",
+      "plates": ["plate_13", "plate_14", "plate_21"],
+      "verdict": "BENIGN_FP",
+      "reason": "Distinct bar charts with different heights and p-values."
+    },
+    {
+      "pair_type": "intra_paper_cross_fig",
+      "panels": "PMC5380255:g007 <-> g008",
+      "plates": ["plate_17"],
+      "verdict": "BENIGN_FP",
+      "reason": "Shared meta-analysis subgroup row labels."
+    },
+    {
+      "pair_type": "intra_figure",
+      "panels": "PMC8380814:Image_1/Image_5/fcell-09-715733-g005",
+      "plates": ["plate_18", "plate_26"],
+      "verdict": "BENIGN_FP",
+      "reason": "plate_18 matched on word 'Supplementary' across distinct micrographs (SYMPK DAPI vs MLH1 SYCP3); plate_26 is legitimate single-channel green vs merged green+DAPI of the same field."
+    },
+    {
+      "pair_type": "intra_figure",
+      "panels": "PMC11978649:Image1/Image2",
+      "plates": ["plate_23", "plate_24"],
+      "verdict": "BENIGN_FP",
+      "reason": "Identical X-axis concentration and group text labels ('37.5 mM / 50 mM / 62.5 mM', 'EV+ICG-00 / MID1+HG / ICG-001')."
+    }
+  ]
+}

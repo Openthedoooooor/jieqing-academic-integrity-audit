@@ -1,0 +1,132 @@
+{
+  "target": "Ceng Luo (罗层) — AFMU/FMMU (ORCID: 0000-0003-3742-7713)",
+  "overall_image_verdict": "CLEAN (0 confirmed image duplications or manipulations; 0 evidence plates retained)",
+  "confirmed_findings": [],
+  "inspected_false_positive_candidates": [
+    {
+      "plate": "plate_01_within_paper_PMC12404743_vs_PMC12404743.png",
+      "pmcid": "PMC12404743",
+      "year": 2025,
+      "role": "middle",
+      "pair": ["jci-135-190539-g159.jpg (Figure 11)", "jci-135-190539-g173.jpg (Graphical Abstract)"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.9992, "mad": 0.4, "inliers": 634, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Identical schematic model (RA/RARB/LAMB1/CYP26 pathway) exported as both Figure 11 and Graphical Abstract asset; not experimental image reuse."
+    },
+    {
+      "plate": "plate_02_within_paper_PMC11786554_vs_PMC11786554.png",
+      "pmcid": "PMC11786554",
+      "year": 2025,
+      "role": "corresponding_middle",
+      "pair": ["13578_2025_1354_MOESM5_ESM.tif", "13578_2025_1354_MOESM6_ESM.tif"],
+      "metrics": {"method": "dhash_ncc", "ncc": 0.9121, "mad": 12.0, "dhash_dist": 3, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Two distinct quantitative profile/heatmap plots sharing an identical axis template (-1 to 10 x-axis, -2 to 8 y-axis, Ctrl/OE labels); underlying curve traces differ."
+    },
+    {
+      "plate": "plate_04_within_paper_PMC7685578_vs_PMC7685578.png",
+      "pmcid": "PMC7685578",
+      "year": 2020,
+      "role": "corresponding_middle",
+      "pair": ["Fig. 2 (13041_2020_701_Fig2_HTML.jpg)", "Fig. 3 (13041_2020_701_Fig3_HTML.jpg)"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.8657, "mad": 31.85, "inliers": 66, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Distinct tissues and experiments (DRG neurons vs spinal dorsal horn terminals) sharing identical 4-column grid layout and channel headers (GRP | CCR2 | Merge | Magnified)."
+    },
+    {
+      "plate": "plate_05_within_paper_PMC7685578_vs_PMC7685578.png",
+      "pmcid": "PMC7685578",
+      "year": 2020,
+      "role": "corresponding_middle",
+      "pair": ["Fig. 5", "Fig. 6"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.4959, "mad": 14.97, "inliers": 58, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Legitimately reused experimental workflow schematic (SNS-Cre DRG virus microinjection / spinal cord slice confocal setup) described in figure captions."
+    },
+    {
+      "plate": "plate_06_within_paper_PMC3650247_vs_PMC3650247.png",
+      "pmcid": "PMC3650247",
+      "year": 2013,
+      "role": "middle",
+      "pair": ["Figure 1", "Figure 3"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.4567, "mad": 64.61, "inliers": 48, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Distinct bar charts with different values (1.1x/1.7x/0.9x vs 1.1x/8.7x/1.1x) sharing identical Dox-/Dox+ legend template."
+    },
+    {
+      "plate": "plate_07_within_paper_PMC6009081_vs_PMC6009081.png",
+      "pmcid": "PMC6009081",
+      "year": 2018,
+      "role": "middle",
+      "pair": ["Figure 3 (10.1177_1744806918781259-fig3.jpg)", "Figure 4 (10.1177_1744806918781259-fig4.jpg)"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.8868, "mad": 28.13, "inliers": 43, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Distinct immunofluorescence experiments (VGLUT2/SYN1/Hoechst vs VGLUT2/MAP2/Hoechst) sharing identical multi-panel layout, boxes, and labels."
+    },
+    {
+      "plate": "plate_10_within_paper_PMC6009081_vs_PMC6009081.png",
+      "pmcid": "PMC6009081",
+      "year": 2018,
+      "role": "middle",
+      "pair": ["Figure 2", "Figure 7"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.6844, "mad": 22.59, "inliers": 35, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Shared y-axis label typo ('Reletive protein expression') and normalized control bar (1.0) across two separate Western blot bar charts."
+    },
+    {
+      "plate": "plate_11_within_paper_PMC13335541_vs_PMC13335541.png",
+      "pmcid": "PMC13335541",
+      "year": 2026,
+      "role": "middle",
+      "pair": ["FIGURE 1", "FIGURE 12"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.0806, "mad": 154.38, "inliers": 33, "ori": "rot270"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Rotated spurious keypoint match between unrelated IF micrographs and patch-clamp bar/trace charts."
+    },
+    {
+      "plate": "plate_13_within_paper_PMC4644553_vs_PMC4644553.png",
+      "pmcid": "PMC4644553",
+      "year": 2015,
+      "role": "corresponding_last",
+      "pair": ["Figure 5", "Figure 6"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.8348, "mad": 8.41, "inliers": 31, "ori": "id"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Distinct behavioral time-course charts (acute 0-24 h vs repeated 1-21 d SANR dosing) sharing plot formatting and Basal/CCD baseline layout."
+    },
+    {
+      "plate": "plate_17_within_paper_PMC11786554_vs_PMC11786554.png",
+      "pmcid": "PMC11786554",
+      "year": 2025,
+      "role": "corresponding_middle",
+      "pair": ["Fig. 2", "Fig. 3"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.0737, "mad": 129.32, "inliers": 23, "ori": "rot90"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Rotated spurious keypoint match on bar-chart axis labels ('60', '40', 'cell counts (%)')."
+    },
+    {
+      "plate": "plate_20_within_paper_PMC10245038_vs_PMC10245038.png",
+      "pmcid": "PMC10245038",
+      "year": 2023,
+      "role": "middle",
+      "pair": ["Figure 4 (KO+Veh / KO+2-DG)", "Figure 6 (KO+Veh / KO+XAV939)"],
+      "metrics": {"method": "orb_ransac", "ncc": 0.5527, "mad": 53.62, "inliers": 22, "ori": "flipH"},
+      "visual_inspection": "high-res read_file",
+      "verdict": "FALSE_POSITIVE_CLEAN",
+      "reason": "Distinct dendritic segment reconstructions and Sholl curves sharing identical graphic template and color scheme (Mushroom / Long thin)."
+    }
+  ],
+  "remaining_low_score_pairs_triaged_clean": {
+    "count": 20,
+    "description": "Low-NCC (0.05-0.79) spurious matches on PLoS tables (pone.0039647.t001-t004), axis/bar labels, CatWalk gait diagrams, volcano plots, and schematics; zero visual duplication."
+  }
+}

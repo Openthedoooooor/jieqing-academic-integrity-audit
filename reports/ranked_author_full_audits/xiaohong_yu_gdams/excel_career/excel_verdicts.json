@@ -1,0 +1,223 @@
+{
+  "target_orcid": "0000-0003-2491-9110",
+  "verified_author_en": "Xiao Yu",
+  "verified_author_cjk": "余潇",
+  "papers_with_downloaded_excel": 2,
+  "total_downloaded_files_including_duplicates": 14,
+  "unique_workbooks_by_sha256": 7,
+  "non_seed_nature_transient_503_skips": 5,
+  "seed_reproduction_summary": {
+    "seed_1_plos_biology": {
+      "doi": "10.1371/journal.pbio.3002961",
+      "pmcid": "PMC11790156",
+      "year": 2025,
+      "workbook": "plos_s010.xlsx",
+      "bytes": 73436,
+      "sha256_16": "052b1fbf2b039c13",
+      "sheets": 53,
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verdict": "L1_CONFIRMED_MANIPULATION",
+      "findings": [
+        {
+          "sheet": "figure S7I",
+          "type": "exact_constant_delta_translation",
+          "tier": "L1",
+          "col_pair": "E (March8-WT+Vangl2) vs G (March8-W110A+Vangl2)",
+          "matched_rows": "10/10 (100%)",
+          "delta": 29.3163,
+          "r": 1.0,
+          "max_residual": 1.4210854715202004e-14,
+          "sample_pairs": [
+            [
+              14.91344,
+              44.22974
+            ],
+            [
+              21.30289,
+              50.61919
+            ],
+            [
+              24.08418,
+              53.40048
+            ],
+            [
+              16.7551,
+              46.0714
+            ]
+          ],
+          "target_range_formulas": 0
+        },
+        {
+          "sheet": "figure S7I",
+          "type": "constant_delta_translation",
+          "tier": "L1",
+          "col_pair": "D (March8-WT) vs F (March8-W110A)",
+          "matched_rows": "10/10 (100%)",
+          "delta": 17.10118,
+          "r": 0.9999999999998219,
+          "max_residual": 4.840921143056676e-06,
+          "sample_pairs": [
+            [
+              22.99421,
+              40.09539
+            ],
+            [
+              33.5556,
+              50.65677
+            ],
+            [
+              28.63196,
+              45.73314
+            ],
+            [
+              34.98383,
+              52.085
+            ]
+          ],
+          "target_range_formulas": 0
+        },
+        {
+          "sheet": "Figure 2E",
+          "type": "keyboard_walk_synthetic_decimals",
+          "tier": "L1",
+          "dec_total": 80,
+          "adj_cnt": 58,
+          "p_adj": 1.9795411784289754e-16,
+          "asc_cnt": 41,
+          "p_asc": 4.693889476850659e-24,
+          "notes": "Repeated .23/.98/.09/.12/.24/.34 decimals and 999.xx/1000.xx/1111.xx/1666.xx/1777.xx typed values; 0 formulas."
+        },
+        {
+          "sheet": "Figure 2F",
+          "type": "keyboard_walk_synthetic_decimals",
+          "tier": "L1",
+          "dec_total": 74,
+          "adj_cnt": 57,
+          "p_adj": 2.9883633782318947e-18,
+          "asc_cnt": 33,
+          "p_asc": 2.639426987416088e-17,
+          "notes": "Repeated .23/.98/.09/.12/.34 keyboard-adjacent decimals; 0 formulas."
+        },
+        {
+          "sheet": "Figure S2B",
+          "type": "keyboard_walk_synthetic_decimals",
+          "tier": "L1",
+          "dec_total": 81,
+          "adj_cnt": 56,
+          "p_adj": 1.883973242690969e-14,
+          "asc_cnt": 21,
+          "p_asc": 1.101766264238101e-06,
+          "notes": "Repeated .98/.12/.09/.56/.87/.21 keyboard-adjacent decimals; 0 formulas."
+        },
+        {
+          "sheet": "Figure S7D",
+          "type": "shared_5dec_fractional_tail",
+          "tier": "L2",
+          "detail": "F12=98.57143 vs F13=88.57143 (exact delta -10.00000)."
+        }
+      ]
+    },
+    "seed_2_elife": {
+      "doi": "10.7554/elife.87935",
+      "pmcid": "PMC11398866",
+      "year": 2024,
+      "unique_workbooks": 6,
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verdict": "L1_SYSTEMATIC_CROSS_WORKBOOK_FABRICATION",
+      "notes": "6/6 unique eLife Source Data workbooks contain exact 4-to-8-decimal-place shared fractional tails with hand-edited integer parts and 0 formulas.",
+      "workbooks": [
+        {
+          "file": "d0_Figure_1source_data_21.xlsx",
+          "sha256_16": "6f96764e6b2ef752",
+          "sheets": [
+            "Fig1",
+            "Fig S1"
+          ],
+          "workbook_total_formulas": 0,
+          "tier": "L1",
+          "shared_fractional_tail_groups": 2,
+          "examples": [
+            "Fig1: G2=0.532796 vs J2=1.532796 (+1.000000)",
+            "Fig1: J4=120.9553, K4=133.9553, L4=130.9553 (+13.0000, +10.0000)"
+          ]
+        },
+        {
+          "file": "elife-87935-fig2-data2-v1.xlsx",
+          "sha256_16": "8f9a107d874a1bc8",
+          "sheets": [
+            "Fig 2",
+            "Fig S2"
+          ],
+          "workbook_total_formulas": 0,
+          "tier": "L1",
+          "shared_fractional_tail_groups": 4,
+          "examples": [
+            "Fig 2: I2=410.0753 vs S2=910.0753 (+500.0000)",
+            "Fig 2: B3=86.2562 vs L3=286.2562 (+200.0000)",
+            "Fig 2: B4=54.7481 vs L4=254.7481 (+200.0000)",
+            "Fig 2: I4=436.5061 vs S4=936.5061 (+500.0000)"
+          ]
+        },
+        {
+          "file": "elife-87935-fig3-data2-v1.xlsx",
+          "sha256_16": "482425c3e12ae6d5",
+          "sheets": [
+            "Fig 3",
+            "Fig S3"
+          ],
+          "workbook_total_formulas": 0,
+          "tier": "L1",
+          "shared_fractional_tail_groups": 30,
+          "examples": [
+            "Fig 3 (21 groups): .817523 (43.817523, 93.817523, 323.817523, 523.817523), .84387 (22.84387, 12.84387, 82.84387, 142.84387), .37790841 (3.37790841, 93.37790841), .59241733 (2.592417328, 82.592417328)",
+            "Fig S3 (9 groups, IKKa/IKKb/p65): exact 6-decimal-place template (.817523, .738841, .84387, .657641, .919404, .193257, .439545, .399246, .782645) recycled with exact integer edits (+230, +260, +270, +430, +460, etc.) across 45 cells."
+          ]
+        },
+        {
+          "file": "elife-87935-fig4-data2-v1.xlsx",
+          "sha256_16": "cdb7cf1c7c771d0b",
+          "sheets": [
+            "Fig 4",
+            "Fig S4"
+          ],
+          "workbook_total_formulas": 0,
+          "tier": "L1",
+          "shared_fractional_tail_groups": 9,
+          "examples": [
+            "Fig 4: Exact same Fig 3/S3 master template rounded to 4 decimals (.8175, .7388, .8439, .6576, .9194, .1933, .4395, .3992, .7826) with integer shifts."
+          ]
+        },
+        {
+          "file": "elife-87935-fig5-data2-v1.xlsx",
+          "sha256_16": "80dc8c4c210101a3",
+          "sheets": [
+            "Fig 5",
+            "Fig S5"
+          ],
+          "workbook_total_formulas": 0,
+          "tier": "L1",
+          "shared_fractional_tail_groups": 10,
+          "examples": [
+            "Fig 5: Exact same template recycled AGAIN (cols C-F copied verbatim from Fig 4 cols C-F, plus integer-shifted cols H-K: 283.8175->343.8175, 157.7388->357.7388, etc.)."
+          ]
+        },
+        {
+          "file": "elife-87935-fig7-data3-v1.xlsx",
+          "sha256_16": "a63aefc36d4ed26b",
+          "sheets": [
+            "Fig 7",
+            "Fig S6"
+          ],
+          "workbook_total_formulas": 0,
+          "tier": "L1",
+          "shared_fractional_tail_groups": 1,
+          "examples": [
+            "Fig 7: D2=1006.7334975, F2=726.7334975, G2=776.7334975 (exact -280.0000000 and -230.0000000 across 7 decimal places)."
+          ]
+        }
+      ]
+    }
+  }
+}

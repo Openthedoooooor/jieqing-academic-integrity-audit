@@ -1,0 +1,159 @@
+{
+  "audit_target": "Bin Huang (Academy of Orthopedics / Third Affiliated Hospital of Southern Medical University)",
+  "orcid": "0000-0001-6295-6647",
+  "seed_verifications": [
+    {
+      "pmid": "41530151",
+      "pmcid": "PMC12909930",
+      "doi": "10.1038/s41467-026-68399-z",
+      "journal": "Nat Commun",
+      "pub_year": 2026,
+      "source_file": "41467_2026_68399_MOESM4_ESM.xlsx",
+      "source_origin": "AWS S3 pmc-oa-opendata (PMC12909930.1)",
+      "download_status": "HTTP_200_VERIFIED",
+      "seed_status": "CONFIRMED_LIVE_UNCORRECTED_L1",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "sheet_name": "Supplementary Figure 10",
+      "panel_header": "Supplementary Figure 10g | von Fery assay Paw withdrawal threshold (0-4)",
+      "genotypes_affected": [
+        "OA-8 week IL-36Ra fl/fl (Q8:Q13 -> R6:R11)",
+        "OA-8 week IL-36Ra cKO (T8:T13 -> U6:U11)"
+      ],
+      "group_headers": {
+        "Q/T": "mIL-36Ra (i.a)",
+        "R/U": "sh IL-36R (i.a)"
+      },
+      "row_shift": -2,
+      "mechanism": "shifted_block_copy + 9-decimal_precision_truncation (12/16 mice copied across two non-adjacent blocks; extra rows R12:R13 & U12:U13 differ)",
+      "key_evidence_pairs": [
+        "Q8=2.2266666666666666 vs R6=2.2266666669999999 (9-dec truncated)",
+        "Q9=2.15 vs R7=2.15 (exact)",
+        "Q10=1.4433333333333334 vs R8=1.443333333 (9-dec truncated)",
+        "Q11=1.5766666666666669 vs R9=1.576666667 (9-dec truncated)",
+        "Q12=1.39 vs R10=1.39 (exact)",
+        "Q13=2.0966666666666667 vs R11=2.096666667 (9-dec truncated)",
+        "T8=1.67 vs U6=1.67 (exact)",
+        "T9=1.5933333333333335 vs U7=1.5933333329999999 (9-dec truncated)",
+        "T10=0.84333333333333327 vs U8=0.84333333300000002 (9-dec truncated)",
+        "T11=2.0866666666666664 vs U9=2.0866666669999998 (9-dec truncated)",
+        "T12=2.1166666666666667 vs U10=2.1166666670000001 (9-dec truncated)",
+        "T13=1.2633333333333334 vs U11=1.2633333330000001 (9-dec truncated)"
+      ],
+      "note": "Shared paper with Xiaochun Bai and R113 Kai Li (cluster_C18_smu_sdu_thu); DO NOT double-count."
+    },
+    {
+      "pmid": "37118283",
+      "pmcid": "",
+      "doi": "10.1038/s43587-022-00285-x",
+      "journal": "Nat Aging",
+      "pub_year": 2022,
+      "source_file": "UNAVAILABLE_LIVE (no PMC OA copy)",
+      "download_status": "SPRINGER_NATURE_HTTP_503",
+      "seed_status": "MASTER_CSV_PRIORITY_INVESTIGATION_WITH_2_CORRECTIONS_LIVE_UNVERIFIED",
+      "master_csv_evidence": "ALL 18/18 P1NP ELISA (ng/ml, Fig 5o E6:G11) derived from Bone marrow Csta ELISA (ug/ml, Fig 5j E6:G11) by prepending integer/tenths digits while preserving 3-4 dec tails.",
+      "published_corrections": [
+        "10.1038/s43587-023-00458-2 (PMID 37365344, issued 2023-06-26)",
+        "10.1038/s43587-026-01199-8 (PMID 42521875, issued 2026-07-28)"
+      ],
+      "correction_verification_status": "CANNOT_VERIFY_LIVE_DUE_TO_NATURE_HTTP_503",
+      "note": "Shared paper with Xiaochun Bai and R113 Kai Li (Bin Huang is last/corresponding author 14/14). DO NOT double-count."
+    }
+  ],
+  "net_new_scanned_workbooks": [
+    {
+      "pmid": "39389988",
+      "pmcid": "PMC11466963",
+      "doi": "10.1038/s41467-024-53119-2",
+      "journal": "Nat Commun",
+      "pub_year": 2024,
+      "files": [
+        {
+          "name": "41467_2024_53119_MOESM6_ESM.xlsx",
+          "sheets": 12,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN"
+        },
+        {
+          "name": "Supplementary Data 1.xlsx",
+          "sheets": 3,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN"
+        },
+        {
+          "name": "Supplementary Data 2.xlsx",
+          "sheets": 2,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN"
+        },
+        {
+          "name": "Supplementary Data 3.xlsx",
+          "sheets": 1,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN"
+        }
+      ],
+      "paper_verdict": "CLEAN"
+    },
+    {
+      "pmid": "39231936",
+      "pmcid": "PMC11374990",
+      "doi": "10.1038/s41413-024-00357-1",
+      "journal": "Bone Res",
+      "pub_year": 2024,
+      "files": [
+        {
+          "name": "41413_2024_357_MOESM4_ESM.xlsx",
+          "sheets": 2,
+          "workbook_total_formulas": 2118,
+          "target_range_formulas": 0,
+          "verdict": "CLEAN_AFTER_FP_REJECTION",
+          "rejected_fp_hits": [
+            "3 offset_tail_locks hits on sheet 'All proteins' (%Cov/%Cov(50)/%Cov(95)): float32 rounding / pigeonhole collisions across 2,084-2,092 rows.",
+            "2 shifted_block_copy hits on sheet '1.5-fold changed proteins' (Q->R shift=0 %Cov50 vs %Cov95; I->J shift=+1 EF vs LowerCI): ProteinPilot iTRAQ/TMT 0.004-log10 quantization grid (e.g. 10^0.096 = 1.247383, 10^0.116 = 1.306171, 10^0.140 = 1.380384)."
+          ]
+        },
+        {
+          "name": "41413_2024_357_MOESM5_ESM.xlsx",
+          "sheets": 2,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN"
+        },
+        {
+          "name": "41413_2024_357_MOESM6_ESM.xlsx",
+          "sheets": 3,
+          "workbook_total_formulas": 0,
+          "verdict": "CLEAN"
+        }
+      ],
+      "paper_verdict": "CLEAN"
+    }
+  ],
+  "unavailable_nature_portfolio_papers": [
+    {
+      "pmid": "37118283",
+      "doi": "10.1038/s43587-022-00285-x",
+      "reason": "No PMC OA copy; www.nature.com HTTP 503"
+    },
+    {
+      "pmid": "35256591",
+      "doi": "10.1038/s41413-022-00204-1",
+      "reason": "0 excel/zip on AWS S3 PMC8901653; www.nature.com HTTP 503"
+    },
+    {
+      "pmid": "27966526",
+      "doi": "10.1038/ncomms13885",
+      "reason": "0 excel/zip on AWS S3 PMC5171795; www.nature.com HTTP 503"
+    },
+    {
+      "pmid": "27039827",
+      "doi": "10.1038/ncomms11151",
+      "reason": "0 excel/zip on AWS S3 PMC4822018; www.nature.com HTTP 503"
+    },
+    {
+      "pmid": "26795955",
+      "doi": "10.1038/srep19587",
+      "reason": "0 excel/zip on AWS S3 PMC4726182; www.nature.com HTTP 503"
+    }
+  ]
+}

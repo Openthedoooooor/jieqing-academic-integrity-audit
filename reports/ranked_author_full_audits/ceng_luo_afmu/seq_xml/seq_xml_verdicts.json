@@ -1,0 +1,132 @@
+{
+  "target_author": "Ceng Luo (ORCID 0000-0003-3742-7713)",
+  "L1_verified_oligo_defects": [
+    {
+      "tier": "L1",
+      "modality": "shrna_blast_jats_xml_methods",
+      "pmid": "35132099",
+      "pmcid": "PMC8821657",
+      "doi": "10.1038/s41467-022-28429-y",
+      "year": 2022,
+      "journal": "Nat Commun",
+      "title": "Presynaptic NMDARs on spinal nociceptor terminals state-dependently modulate synaptic transmission and pain.",
+      "era_geography": "Germany_China_collab",
+      "author_role": "corresponding_last",
+      "author_position": "21/21",
+      "live_pubmed_status": "UNRETRACTED, NO ERRATUM",
+      "source_location": "PMC8821657 JATS XML Methods (BDNF-specific shRNA)",
+      "defects": [
+        {
+          "id": "PMC8821657_BDNF_shRNA",
+          "claimed_target": "Mouse Bdnf (Brain-derived neurotrophic factor)",
+          "defect_type": "severely_mismatched_shrna_sequence",
+          "sense_seq": "GCATGAAGGCGGCCGCCGGAG",
+          "antisense_seq": "CTCCGGCGGCCGCCTTCATGC",
+          "length_nt": 21,
+          "contains_motif": "GCGGCCGC (NotI restriction site)",
+          "mouse_transcriptome_hits": "0 exact/1-mm hits across 142,395 mouse transcripts (top partial hit: Sntb2 16/21, mm=0)",
+          "human_transcriptome_hits": "0 exact/1-mm hits across 254,118 human transcripts (top partial hit: FOXA2 17/21, mm=0)",
+          "full_genomic_locus_check": {
+            "mouse_Bdnf_NC_000068.8": "best_mm=6 at offset 53746 (GCATGAAGGCGGCCGCCGGAG vs GCATGAAGGCGGCGCCCATGA; 13-nt identical prefix followed by 6 mismatches across positions 14-21)",
+            "mouse_Bdnf_flank_60bp": "GGTTATTTCATACTTCGGTTGCATGAAGGCGGCGCCCATGAAAGAAGTAAACGTCCACGGA",
+            "human_BDNF_NC_000011.10": "best_mm=6 (sense and revcomp)",
+            "rat_Bdnf_NC_086021.1": "best_mm=7 (GCATGAAGGCGGCCGCCGGAG vs GCATGAAGGCTGCGCCCATGA)",
+            "reversed_and_complement_checks": "best_mm=8 (reversed), best_mm=9 (complement)"
+          },
+          "assessment": "Published BDNF-specific shRNA sense/antisense sequences fail to match mouse, human, or rat Bdnf transcripts or full ~60-77 kb genomic loci. Shares only a 13-nt prefix with mouse Bdnf (GCATGAAGGCGGC) before diverging at 6 of the final 8 nt (incorporating a GCGGCCGC NotI motif), consistent with either a reporting/cloning-oligo typo or a non-functional sequence. Cannot mediate canonical RNAi knockdown of Bdnf as printed."
+        }
+      ],
+      "investigation_tier": "Priority Investigation (seed paper, corresponding_last author, Germany_China_collab)"
+    },
+    {
+      "tier": "L1",
+      "modality": "shrna_blast_jats_xml_methods",
+      "pmid": "39340833",
+      "pmcid": "PMC11600220",
+      "doi": "10.1002/advs.202404342",
+      "year": 2024,
+      "journal": "Adv Sci (Weinh)",
+      "title": "TRPC3/6 Channels Mediate Mechanical Pain Hypersensitivity via Enhancement of Nociceptor Excitability and of Spinal Synaptic Transmission.",
+      "era_geography": "Germany_China_collab",
+      "author_role": "corresponding_last",
+      "author_position": "24/24",
+      "live_pubmed_status": "UNRETRACTED, NO ERRATUM",
+      "source_location": "PMC11600220 JATS XML Methods (BDNF-specific shRNA)",
+      "defects": [
+        {
+          "id": "PMC11600220_BDNF_shRNA",
+          "claimed_target": "Mouse Bdnf (Brain-derived neurotrophic factor)",
+          "defect_type": "completely_non_matching_shrna_sequence",
+          "sense_seq": "GCCCGACTACGCCGGTGCACC",
+          "antisense_seq": "GGTGCACCGGCGTAGTCGGGC",
+          "length_nt": 21,
+          "internal_positive_controls": [
+            "TRPC3-specific shRNA GCCACTCAAGGTCTAGGATCA -> mouse Trpc3 (21/21, mm=0, plus)",
+            "TRPC6-specific shRNA GCAACAGCTCCTGTCCATATG -> mouse Trpc6 (21/21, mm=0, plus)"
+          ],
+          "mouse_transcriptome_hits": "0 exact/near-exact hits (top partial hit: Exosc10 14/21, mm=0)",
+          "human_transcriptome_hits": "0 exact/near-exact hits (top partial hit: FZD8 14/21, mm=0)",
+          "full_genomic_locus_check": {
+            "mouse_Bdnf_NC_000068.8": "best_mm=10 (sense), best_mm=9 (revcomp)",
+            "human_BDNF_NC_000011.10": "best_mm=8 (sense and revcomp)",
+            "rat_Bdnf_NC_086021.1": "best_mm=10 (sense), best_mm=8 (revcomp)",
+            "reversed_and_complement_checks": "best_mm=8 (reversed), best_mm=9 (complement)"
+          },
+          "assessment": "Both companion shRNAs in the exact same sentence (TRPC3, TRPC6) match mouse RefSeq transcripts 21/21 with 0 mismatches, confirming extraction integrity. In contrast, the published BDNF-specific shRNA has no match anywhere in the mouse, human, or rat Bdnf/BDNF genomic loci (best_mm=8-10) or transcriptomes. Cannot target Bdnf as published."
+        }
+      ],
+      "investigation_tier": "Priority Investigation (corresponding_last author, Germany_China_collab)"
+    }
+  ],
+  "L2_verified_iclac_v14_table1": [],
+  "L2_verified_statcheck_math_alerts": [],
+  "statcheck_exact_clean_tests": [
+    {
+      "pmcid": "PMC5796110",
+      "raw": "F(3,35) = 2.000, p = 0.1318",
+      "p_calc": 0.131921,
+      "abs_diff": 0.000121,
+      "status": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5796110",
+      "raw": "F(3,25) = 0.8018, p = 0.5046",
+      "p_calc": 0.504629,
+      "abs_diff": 2.9e-05,
+      "status": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5796110",
+      "raw": "F(3,25) = 0.3494, p = 0.7899",
+      "p_calc": 0.789893,
+      "abs_diff": 7e-06,
+      "status": "CLEAN"
+    },
+    {
+      "pmcid": "PMC5796110",
+      "raw": "F(3,31) = 3.869, p = 0.0185",
+      "p_calc": 0.018467,
+      "abs_diff": 3.3e-05,
+      "status": "CLEAN"
+    }
+  ],
+  "rejected_automated_alerts_0fp_gate": {
+    "iclac_candidates_rejected": 5,
+    "iclac_rejection_reasons": [
+      "PMC11786554 'EPC' (ICLAC-00302): HEKA EPC-10 USB patch-clamp amplifier model, not a cell line.",
+      "PMC13604457 'EPC' (ICLAC-00302): EPC-10 patch-clamp amplifier model, not a cell line.",
+      "PMC5112517 'grey' (ICLAC-00440): anatomical phrase 'dorsal white/grey matter border', not a cell line.",
+      "PMC7035653 'McCoy' (ICLAC-00079): 'McCoy's 5A medium' culture medium, not McCoy cell line.",
+      "PMC7115173 'HEK' (ICLAC-00063): generic review mention 'human embryonic kidney (HEK) cells [94-97]', not experimental use of misidentified ICLAC-00063."
+    ],
+    "blast_candidates_rejected": 9,
+    "blast_rejection_reasons": [
+      "PMC11267773 Table 1:R18 (5-HT2BR F): exact 22/22 mm=0 match to mouse Htr2b on plus strand; top-ranked hit Psmd1 is an overlapping opposite-strand transcript.",
+      "PMC11267773 Table 1:R6 (5-HT1BR F): exact 19/19 mm=0 match to mouse Htr1b on plus strand; top-ranked hit D430036J16Rik is an overlapping opposite-strand transcript.",
+      "PMC10582564, PMC11600220, PMC13604457, PMC7035653 (Gapdh/GAPDH primers, 5 rows): canonical Gapdh/GAPDH primers matching processed pseudogenes (Gapdh-ps15, Gm47854, Gm16470, Gm17068, Gm7788, GAPDHP65/P1).",
+      "PMC13335541 (Ntrk2/Scn9a genotyping primers PI-PIV, P1-P4): intronic/knock-in genomic flanking primers for transgenic mice (TrkB2A-Tomato/+), not cDNA qPCR primers.",
+      "PMC10245038 (Shank3 Sanger sequencing primer F CGCTTCCCTCCCGTCTCAG): intronic primer flanking CRISPR-edited exon in hESCs.",
+      "PMC4403379 (Rac1 56-nt shRNA hairpin): exact 21/21 mm=0 match to mouse Rac1 within hairpin oligo."
+    ]
+  }
+}

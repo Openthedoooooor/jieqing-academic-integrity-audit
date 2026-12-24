@@ -1,0 +1,99 @@
+{
+  "confirmed_l2_findings": [
+    {
+      "id": "R132-L2-001",
+      "severity": "L2",
+      "category": "primer_table_copy_paste_error",
+      "pmcid": "PMC11398866",
+      "doi": "10.7554/elife.87935",
+      "year": "2024",
+      "journal": "eLife",
+      "source_table": "Table S2 (elife-87935-supp2-v1.docx)",
+      "row_label": "Human-Gapdh (Reverse)",
+      "sequence_printed": "CCCTATTCCCCACAACACAC",
+      "verification": "Exact reverse-complement match to human VANGL2 genomic DNA (ENSG00000162738); duplicated verbatim from the adjacent Human-Vangl2 Reverse row in the same table.",
+      "attribution": "Reagent-table copy-paste error (documentation error warranting author clarification/corrigendum; not a claim of data fabrication)."
+    },
+    {
+      "id": "R132-L2-002",
+      "severity": "L2",
+      "category": "primer_table_concatenation_error",
+      "pmcid": "PMC11790156",
+      "doi": "10.1371/journal.pbio.3002961",
+      "year": "2025",
+      "journal": "PLoS Biology",
+      "source_table": "S1 Table (pbio.3002961.s009, docx format)",
+      "row_label": "Mouse Gapdh-F and Gapdh-R",
+      "sequence_printed": "Gapdh-F: AAGGTCATCCCAGAGCTGAATGAGGGCCTCTTCATCTCC (39 nt); Gapdh-R: CTGCTTCACCACCTTCTTGAGCCCGTGGAGTTAATTGGT (39 nt)",
+      "verification": "Each 39-nt entry is the exact concatenation of the 20-nt Gapdh primer and the immediately preceding 19-nt mouse Vangl2 primer (Vangl2-F: TGAGGGCCTCTTCATCTCC; Vangl2-R: GCCCGTGGAGTTAATTGGT).",
+      "attribution": "Table-formatting / copy-paste merge error in supplementary primer list (documentation error warranting corrigendum; not a claim of data fabrication)."
+    },
+    {
+      "id": "R132-L2-003",
+      "severity": "L2",
+      "category": "sirna_species_mismatch_or_mislabel",
+      "pmcid": "PMC11790156",
+      "doi": "10.1371/journal.pbio.3002961",
+      "year": "2025",
+      "journal": "PLoS Biology",
+      "source_table": "S1 Table (pbio.3002961.s009, docx format)",
+      "row_label": "Vangl2 siRNA (Mouse)",
+      "sequence_printed": "UCCCAAGUCACACAAGUUUTT (core 19-mer: TCCCAAGTCACACAAGTTT)",
+      "verification": "19/19 exact match to HUMAN VANGL2 (ENSG00000162738, genomic+cDNA), vs 2 internal mismatches to MOUSE Vangl2 (ENSMUSG00000026556: TCCCAAGTCACATAAGTTC, best exact k-mer 12/19).",
+      "attribution": "Species-mismatched / mislabeled siRNA sequence in supplementary table (warrants clarification whether human oligo or wrong sequence was reported)."
+    }
+  ],
+  "minor_l3_observations": [
+    {
+      "pmcid": "PMC11790156",
+      "doi": "10.1371/journal.pbio.3002961",
+      "item": "Human GAPDH-F (GCTGGTCATCAACGGGAAA)",
+      "detail": "0/19 match to human GAPDH (ENSG00000111640); aligns to mouse Gapdh (ENSMUSG00000057666) with 2 mismatches (GCTTGTCATCAACGGGAAG)."
+    },
+    {
+      "pmcid": "PMC11398866 & PMC11790156",
+      "doi": "10.7554/elife.87935 & 10.1371/journal.pbio.3002961",
+      "item": "Mouse Vangl2-R (GCCCGTGGAGTTAATTGGT)",
+      "detail": "Propagated across both papers; aligns to mouse Vangl2 (ENSMUSG00000026556) with 1-nt indel (q=ACCAATTAACTCCACGGGC vs t=CACCAATAACTCCACGGGC)."
+    },
+    {
+      "pmcid": "PMC11398866",
+      "doi": "10.7554/elife.87935",
+      "item": "Mouse-Il1b-F (CACAGCAGCACATCAACAAG)",
+      "detail": "1-nt mismatch to mouse Il1b (ENSMUSG00000027398: CGCAGCAGCACATCAACAAG)."
+    },
+    {
+      "pmcid": "PMC8278075",
+      "doi": "10.1111/jcmm.16670",
+      "item": "Sox9 primers (TACCTACGGCATCAGCAGCTC / TTGCCTTCACGTGGCTTTAAG)",
+      "detail": "Sox9-F shows 5' mismatches vs mouse (CAGTTACGGCATCAGCAGCAC) and human/rat (CAGCTACGGCATCAGCAGCAC); no exact full-length match in human/mouse transcripts."
+    },
+    {
+      "pmcid": "PMC4860955",
+      "doi": "10.1038/celldisc.2015.43",
+      "item": "ICLAC v14 Table-2 cell line U-937",
+      "detail": "Table-2 (authentic_stock_known) info-only reference; authentic stocks exist. Not a Table-1 contaminated-line L2 finding."
+    }
+  ],
+  "iclac_false_positives_purged": [
+    {
+      "pmcid": "PMC10470592",
+      "term": "SH-2",
+      "reason": "Protein domain reference ('N-terminal SH2 domain' of SHIP1), not the cell line SH-2."
+    },
+    {
+      "pmcid": "PMC7758250",
+      "term": "CCL3",
+      "reason": "Chemokine CCL3 in a review article, not the cell line CCL3."
+    }
+  ],
+  "clean_verified_items": [
+    "PMC10470592 OLG_0001 (CACCGACGCAGAGTGCGTAGGCCCG): exact mouse Inpp5d sgRNA with standard 5' CACCG BsmBI cloning overhang.",
+    "PMC9765454 OLG_0063 (CACCGGATGCGCCGGTAATCGGAGT): exact mouse Socs1 sgRNA with standard 5' CACCG BsmBI cloning overhang.",
+    "PMC9031956 9 siRNAs (Sqstm1/p62, Rnf182 mouse & human, Ing4, Pparg): all 19/19 exact target matches with standard 3'-TT overhangs.",
+    "PMC4860955 OLG_0003 (CGCTAATTCGACTCGGATA): explicitly labeled scrambled negative-control shRNA.",
+    "PMC11398866 Human-Pdlim2 siRNA (GTACCAGCATCGCGAACCA): exact exon-exon junction cDNA match to PDLIM2 (ENSG00000120913).",
+    "PMC11398866 Human-Scramble siRNA (TTCTCCGAACGTGTCACGTTT): standard universal scrambled negative-control siRNA.",
+    "PMC11398866 & PMC11790156 Human-VANGL2 primers: exact matches to human VANGL2 genomic DNA (ENSG00000162738)."
+  ]
+}

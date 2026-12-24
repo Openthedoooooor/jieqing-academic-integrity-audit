@@ -1,0 +1,190 @@
+{
+  "confirmed_l1_findings": [
+    {
+      "paper_id": "PMC8786955",
+      "doi": "10.1038/s41419-022-04522-4",
+      "pmid": "35075122",
+      "year": 2022,
+      "journal": "Cell Death & Disease",
+      "status": "BLAST_SEED_REVERIFIED_AND_EXPANDED",
+      "crossref_notice_status": "CLEAN",
+      "source_location": "41419_2022_4522_MOESM1_ESM.docx, Table 8 ('Gene (Human)')",
+      "errors": [
+        {
+          "id": "R134-S1-A",
+          "category": "primer_species_mismatch",
+          "tier": "L1",
+          "claimed_gene": "GRP78 (HSPA5)",
+          "claimed_species": "human",
+          "forward": "ACTTGGGGACCACCTATTCCT (21 nt)",
+          "reverse": "ATCGCCAATCAGACGCTCC (19 nt)",
+          "evidence": "Both primers match mouse Hspa5 100% (21/21 & 19/19, mm=0) and rat Hspa5 ENSRNOT00000025067 100% (+ / -), with NO exact human HSPA5 match (best local human hits: PTPRT 16/21 eff_mm=5 and ENSG00000280414 16/19 eff_mm=3). Study uses human prostate tissues and human cell lines (BPH-1, WPMY-1, RWPE-1).",
+          "fair_attribution": "Species mismatch consistent with rodent Hspa5 primer sequence listed under 'Gene (Human)'; could reflect copy-paste/documentation error from a parallel rodent BPH study or wrong-species primer ordering."
+        },
+        {
+          "id": "R134-S1-B",
+          "category": "primer_wrong_gene_target",
+          "tier": "L1",
+          "new_finding": true,
+          "claimed_gene": "Twist (TWIST1/TWIST2)",
+          "claimed_species": "human",
+          "forward": "GCCTAGAGTTGCCGACTTATG (21 nt)",
+          "reverse": "TGCGTTTCCTGTTAAGGTAGC (21 nt)",
+          "evidence": "Both primers match human POLR1F (alias TWISTNB, 'TWIST neighbor', chr7p21.1) 100% (21/21 mm=0, + and -), NOT EMT transcription factor TWIST1 or TWIST2.",
+          "fair_attribution": "Textbook gene-symbol confusion between TWISTNB (POLR1F) and TWIST1; demonstrates qPCR primers do not target the claimed EMT marker."
+        },
+        {
+          "id": "R134-S1-C",
+          "category": "primer_wrong_gene_target",
+          "tier": "L1",
+          "new_finding": true,
+          "claimed_gene": "SOD2 (Mn-SOD, chr6)",
+          "claimed_species": "human",
+          "forward": "TGTGGCCGATGTGT (14 nt, truncated)",
+          "reverse": "GCGTTTCCTGTCTTTGTACTTTC (23 nt)",
+          "evidence": "Reverse primer matches human SOD1 (Cu/Zn-SOD, chr21) 100% (23/23 mm=0, -); truncated 14-nt forward primer also matches human SOD1 14/14 (+). Neither targets SOD2 (confirmed by WB/IHC antibodies Abclonal A1340 / CST D3X8F targeting SOD2).",
+          "fair_attribution": "Paralog confusion between SOD1 and SOD2 plus 5'/3' truncation of forward primer in Table 8."
+        }
+      ],
+      "cleared_prior_false_positives": [
+        {
+          "claimed_gene": "vimentin (VIM)",
+          "forward": "GACGCCATCAACACCGAGTT",
+          "reverse": "CTTTGTCGTTGGTTAGCTGGT",
+          "reason": "Both match human VIM / VIM-AS1 100% (20/20 and 21/21, mm=0). Prior wave5 scanner erroneously flagged VIM vs VIM as WRONG_GENE."
+        }
+      ]
+    },
+    {
+      "paper_id": "PMC6640086",
+      "doi": "10.3389/fendo.2019.00472",
+      "pmid": "31354635",
+      "year": 2019,
+      "journal": "Frontiers in Endocrinology",
+      "title": "Identification of Seven Aberrantly Methylated and Expressed Genes in Adrenocortical Carcinoma",
+      "status": "NET_NEW_L1",
+      "crossref_notice_status": "CLEAN",
+      "source_location": "JATS XML Table 1 ('Primer sequence used for qPCR.')",
+      "errors": [
+        {
+          "id": "R134-N1-A",
+          "category": "primer_species_mismatch",
+          "tier": "L1",
+          "new_finding": true,
+          "claimed_gene": "KCNQ1",
+          "claimed_species": "human",
+          "forward": "GTCCATGCAACAAGGTGGTC (20 nt)",
+          "reverse": "GTTGTTCGTAGGTGGGCAGG (20 nt)",
+          "evidence": "Both primers match mouse Kcnq1 (ENSMUST00000185383 / ENSMUST00000009689) 100% (20/20 mm=0, + and -). Zero match to human KCNQ1 (neither protein-coding cDNA nor genomic DNA on Ensembl; best local human hits: LMBRD1 15/20 eff_mm=5 and ZSCAN32 16/20 eff_mm=4). Also absent from canonical rat Kcnq1 ENSRNOT00000027875. All other 7 genes in Table 1 of this human ACC study are human primers.",
+          "fair_attribution": "Mouse-for-human primer species mismatch in Table 1; likely an inadvertent wrong-species primer design/documentation error."
+        }
+      ]
+    }
+  ],
+  "cleared_candidates": [
+    {
+      "paper_id": "PMC6277665",
+      "doi": "10.7150/jca.26698",
+      "item": "TOP2A F / CEP55 F",
+      "reason": "TOP2A F matches human TOP2A genomic DNA (exact fwd=True); CEP55 F matches human CEP55 cDNA ENST00000897343 (exact fwd=True)."
+    },
+    {
+      "paper_id": "PMC6351785",
+      "doi": "10.3389/fendo.2019.00004",
+      "item": "IL-21R / GAPDH rat rows",
+      "reason": "Table 1 explicitly separates HUMAN and RAT sections; mouse hits came from the RAT rows."
+    },
+    {
+      "paper_id": "PMC11607605",
+      "doi": "10.1016/j.isci.2024.111290",
+      "item": "Table 2 rat rows & vertical table headers",
+      "reason": "Stacked vertical table layout caused parser to label 'Reverse' as gene name; Table 2 contains rat primers."
+    },
+    {
+      "paper_id": "PMC7754015",
+      "doi": "10.1111/jcmm.16045",
+      "item": "Rat SHR primers",
+      "reason": "Rat erectile-function model (SHR); local DB has human/mouse only."
+    },
+    {
+      "paper_id": "PMC9820459",
+      "doi": "10.3390/ijms24010056",
+      "item": "Table 4 vertical layout",
+      "reason": "All 8 genes match human CXCL13, IL6, CXCL8, TNF, ACTA2, COL1A1, GAPDH 100%."
+    },
+    {
+      "paper_id": "PMC9135540",
+      "doi": "10.1155/2022/7041739",
+      "item": "Inline shRNA/scramble",
+      "reason": "30-nt shRNA hairpin for PAGE4 and standard scramble negative control."
+    },
+    {
+      "paper_id": "PMC7244086",
+      "doi": "10.18632/aging.103175",
+      "item": "Inline siRNA/scramble",
+      "reason": "MXRA5 siRNA (19/21 human MXRA5 + TT overhang) and scramble negative control."
+    },
+    {
+      "paper_id": "PMC11051519",
+      "doi": "10.3390/jpm14040381",
+      "item": "SM-A/-B, NMMHC-C, rat rows",
+      "reason": "Isoform aliases of MYH11 / MYH14 and rat primers."
+    }
+  ],
+  "iclac_v14_raw_hits_all_cleared": [
+    {
+      "pmcid": "PMC11763014",
+      "cell_line": "McCoy",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "experiment, cultured separately in RPMI-1640 medium (Gibco, Australia) and McCoy’s 5A medium (Procell, China). The cultu"
+    },
+    {
+      "pmcid": "PMC11763014",
+      "cell_line": "Grey",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": " that used the ccRCC TMAs from the same company 37 . And analyzed the mean grey value of the results. Cell culture The h"
+    },
+    {
+      "pmcid": "PMC13434402",
+      "cell_line": "HEK",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "P experiments (endogenous IP: 2 × 10 7 BPH-1 cells; exogenous IP: 1 × 10 6 HEK 293 T cells), and the corresponding prima"
+    },
+    {
+      "pmcid": "PMC13820711",
+      "cell_line": "FL",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "n BPH-1 cells and WPMY-1 cells. H Schematic representation of full-length (FL) HSPA1A, SBD domain, and NBD domain of HSP"
+    },
+    {
+      "pmcid": "PMC4736364",
+      "cell_line": "Grey",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "ays for detecting SNP of DAZL . Exclusion criteria Repeat publications and grey literature that were unpublished and rep"
+    },
+    {
+      "pmcid": "PMC6277665",
+      "cell_line": "ACCS",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "ssion profiles have been identified by many landmark series to distinguish ACCs from the benign adrenal disease 14 , 15 "
+    },
+    {
+      "pmcid": "PMC6640086",
+      "cell_line": "ACCS",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "very deadly, yielding an average 5 year survival rate under 35% ( 4 – 7 ). ACCs are generally discovered in grown-ups ag"
+    },
+    {
+      "pmcid": "PMC7754015",
+      "cell_line": "Grey",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "ack column, SHR. Quantification of protein expression is calculated by the grey value ration of target protein/β‐actin ("
+    },
+    {
+      "pmcid": "PMC9917596",
+      "cell_line": "RB",
+      "adjudication": "L3_FALSE_POSITIVE",
+      "context_snippet": "ted cell adhesion to ECM was shown to regulate CyclinD1, CyclinE-cdk2, and Rb protein activities, which favors cell mito"
+    }
+  ]
+}

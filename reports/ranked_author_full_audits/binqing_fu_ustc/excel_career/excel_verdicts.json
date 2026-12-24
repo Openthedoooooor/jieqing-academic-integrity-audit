@@ -1,0 +1,1211 @@
+{
+  "target_author": "Binqing Fu (傅斌清)",
+  "orcid": "0000-0002-7713-0001",
+  "openalex_id": "A5008578743",
+  "institution": "University of Science and Technology of China (USTC)",
+  "total_pmcid_papers_checked": 52,
+  "papers_with_excel": 16,
+  "total_unique_excel_workbooks": 48,
+  "seed_papers_reproduced": 2,
+  "net_new_excel_papers_scanned": 14,
+  "net_new_l1_excel_papers": 0,
+  "net_new_clean_excel_papers": 14,
+  "net_new_benign_fp_rejected": 2,
+  "papers": [
+    {
+      "pmid": "38508138",
+      "pmcid": "PMC10983113",
+      "doi": "10.1016/j.xcrm.2024.101476",
+      "year": "2024",
+      "journal": "Cell Rep Med",
+      "in_seed": true,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "PRIORITY_INVESTIGATION_SEED_REPRODUCED",
+      "tier": "L1_SEED",
+      "findings": [
+        {
+          "id": "S1-A",
+          "type": "cross_panel_exact_clone_8dp",
+          "workbook": "mmc2.xlsx",
+          "workbook_total_formulas": 0,
+          "target_range_formulas": 0,
+          "source_range": "Figure6!P3:P6",
+          "source_header": "E / Ctrl (GPX4 mRNA, Jurkat + cystic fluid)",
+          "target_range": "Figure6!S3:S6",
+          "target_header": "F (RE of GPX4 in iron treatment Jurkat  ) / 0 (caption states FTH1 mRNA)",
+          "matched_count": 4,
+          "max_decimal_places": 8,
+          "verbatim_values": [
+            0.05219299,
+            0.055169,
+            0.096723,
+            0.071794
+          ],
+          "extra_note": "Figure6!U4 (iron dextran 2.5 mg/mL) also equals 0.071794. Additionally sheet header says GPX4 while published caption for Fig. 6F states FTH1."
+        },
+        {
+          "id": "S1-B",
+          "type": "cross_figure_exact_clone_active_il16_elisa",
+          "workbook": "mmc2.xlsx",
+          "workbook_total_formulas": 0,
+          "target_range_formulas": 0,
+          "source_range": "Figure5!X3:X8",
+          "source_header": "M / Ctrl (EE T cells n=6, DFO assay)",
+          "target_range": "Figure7!O3:O8",
+          "target_header": "F (Active IL-16 (pg/ml) release inCD4T under Z30702029 treat) / PBS",
+          "matched_count": 6,
+          "max_decimal_places": 5,
+          "verbatim_values": [
+            208.3127,
+            117.59616,
+            117.3656,
+            118.2448,
+            91.68516,
+            90.22984
+          ],
+          "extra_note": "Qualified context: both sheets list Patient 53, 106, 93, 107, 108, 109; Figure5!AE3,AE5:AE7 (Q/Ctrl, Z-DEVD-FMK) also shares 4/5 values (117.59616, 118.2448, 91.68516, 90.22984) and Figure4!N3,N5:N7 shares 4 values. Requires author clarification whether these are shared baseline controls."
+        }
+      ],
+      "workbooks": [
+        {
+          "file": "mmc2.xlsx",
+          "sheet_count": 14,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 4,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2020-11-11T13:26:27Z",
+            "modified": "2024-01-09T07:25:35Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "41702893",
+      "pmcid": "PMC13021972",
+      "doi": "10.1038/s41467-026-69620-9",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "in_seed": true,
+      "authorship_role": "corresponding_last",
+      "excel_count": 1,
+      "verdict": "PRIORITY_INVESTIGATION_SEED_REPRODUCED",
+      "tier": "L1_SEED",
+      "findings": [
+        {
+          "id": "S2-A",
+          "type": "internal_9_row_block_duplication",
+          "workbook": "41467_2026_69620_MOESM4_ESM.xlsx",
+          "workbook_total_formulas": 2889,
+          "formulas_breakdown_nonzero_sheets": {
+            "Fig1b": 216,
+            "Fig S5e": 288,
+            "Fig S10g": 2385
+          },
+          "target_range_formulas": 0,
+          "source_range": "Fig7e!A3:A11",
+          "source_header": "Length (mm) of the fetuses / DMEM",
+          "target_range": "Fig7e!A12:A20",
+          "target_header": "Length (mm) of the fetuses / DMEM (same column, exact +9-row shift)",
+          "matched_count": 9,
+          "max_decimal_places": 2,
+          "verbatim_values": [
+            8.35,
+            8.53,
+            8.76,
+            8.18,
+            8.27,
+            7.76,
+            8.26,
+            8.3,
+            8.87
+          ],
+          "extra_note": "Exact contiguous 9-fetus length block duplicated inside the same DMEM column."
+        },
+        {
+          "id": "S2-B",
+          "type": "cross_organ_fetal_equals_placental_weight_copy",
+          "workbook": "41467_2026_69620_MOESM4_ESM.xlsx",
+          "workbook_total_formulas": 2889,
+          "target_range_formulas": 0,
+          "source_range": "Fig6g!I11:I16",
+          "source_header": "Weight (g) of the fetuses / Il1r2-/-+H1N1",
+          "target_range": "Fig6g!S10:S15",
+          "target_header": "Weight (g) of the placentas / Il1r2-/-+H1N1",
+          "matched_count": 6,
+          "max_decimal_places": 4,
+          "verbatim_values": [
+            0.0532,
+            0.0623,
+            0.0479,
+            0.0804,
+            0.0661,
+            0.0582
+          ],
+          "extra_note": "Six consecutive 4-decimal weights copied verbatim between two distinct organs (fetus vs placenta)."
+        },
+        {
+          "id": "S2-C",
+          "type": "cross_figure_mhv_weight_overlap_qualified",
+          "workbook": "41467_2026_69620_MOESM4_ESM.xlsx",
+          "workbook_total_formulas": 2889,
+          "target_range_formulas": 0,
+          "source_range": "Fig7e!F17:F25",
+          "source_header": "Weight (g) of the fetuses / MHV",
+          "target_range": "Fig S9g!E20:E28",
+          "target_header": "Weight (g) of the fetuses / MHV",
+          "matched_count": 9,
+          "max_decimal_places": 4,
+          "verbatim_values": [
+            0.0526,
+            0.0455,
+            0.0567,
+            0.0591,
+            0.0563,
+            0.0485,
+            0.0464,
+            0.0549,
+            0.0597
+          ],
+          "extra_note": "Qualified: could reflect shared/re-plotted MHV fetal cohort across main and supplementary figures; flagged for transparency alongside S2-A and S2-B."
+        }
+      ],
+      "workbooks": [
+        {
+          "file": "41467_2026_69620_MOESM4_ESM.xlsx",
+          "sheet_count": 86,
+          "workbook_total_formulas": 2889,
+          "comments_count": 0,
+          "exact_clones_count": 9,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2023-05-12T11:15:00Z",
+            "modified": "2026-01-27T11:10:50Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "22438812",
+      "pmcid": "PMC3305436",
+      "doi": "10.1371/journal.ppat.1002594",
+      "year": "2012",
+      "journal": "PLoS Pathog",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "ppat.1002594.s006.xlsx",
+          "sheet_count": 3,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2006-09-13T11:21:51Z",
+            "modified": "2012-02-12T20:33:17Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "32764665",
+      "pmcid": "PMC7413381",
+      "doi": "10.1038/s41467-020-17834-w",
+      "year": "2020",
+      "journal": "Nat Commun",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 11,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "41467_2020_17834_MOESM10_ESM.xlsx",
+          "sheet_count": 2,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2020-05-09T14:56:00Z",
+            "modified": "2020-05-09T15:01:48Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM11_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2020-04-02T04:43:39Z",
+            "modified": "2020-05-10T09:50:35Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM12_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-05T06:59:16Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM13_ESM.xlsx",
+          "sheet_count": 3,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-10T07:21:31Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM14_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-10T07:54:49Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM15_ESM.xlsx",
+          "sheet_count": 11,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-07-20T02:15:21Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM5_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-07-10T06:49:43Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM6_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-05T06:56:34Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM7_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-06T07:45:07Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM8_ESM.xlsx",
+          "sheet_count": 4,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-06T07:45:35Z"
+          }
+        },
+        {
+          "file": "41467_2020_17834_MOESM9_ESM.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:17:20Z",
+            "modified": "2020-05-03T15:19:38Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "33540371",
+      "pmcid": "PMC7837046",
+      "doi": "10.1016/j.jaut.2021.102596",
+      "year": "2021",
+      "journal": "J Autoimmun",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 3,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "mmc2.xlsx",
+          "sheet_count": 2,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2020-05-11T13:21:00Z",
+            "modified": "2020-08-21T15:10:40Z"
+          }
+        },
+        {
+          "file": "mmc3.xlsx",
+          "sheet_count": 6,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2020-07-12T14:39:59Z"
+          }
+        },
+        {
+          "file": "mmc4.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "Dvir Aran",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2017-02-07T05:20:55Z",
+            "modified": "2020-05-22T04:39:39Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "34230468",
+      "pmcid": "PMC8260612",
+      "doi": "10.1038/s41467-021-24412-1",
+      "year": "2021",
+      "journal": "Nat Commun",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "41467_2021_24412_MOESM4_ESM.xlsx",
+          "sheet_count": 12,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2020-03-12T08:12:59Z",
+            "modified": "2020-09-12T15:22:41Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "34687295",
+      "pmcid": "PMC8574305",
+      "doi": "10.1093/jmcb/mjab067",
+      "year": "2021",
+      "journal": "J Mol Cell Biol",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "Genes and transData for Supplementary Figure 4.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2021-07-24T14:50:40Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "35981475",
+      "pmcid": "PMC10653097",
+      "doi": "10.1182/blood.2022015474",
+      "year": "2022",
+      "journal": "Blood",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 2,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "BLOOD_BLD-2022-015474-mmc1.xlsx",
+          "sheet_count": 2,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2022-05-02T03:44:30Z"
+          }
+        },
+        {
+          "file": "BLOOD_BLD-2022-015474-mmc4.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2012-10-04T10:40:14Z",
+            "modified": "2022-04-28T15:20:14Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "35501841",
+      "pmcid": "PMC9060844",
+      "doi": "10.1186/s13073-022-01049-3",
+      "year": "2022",
+      "journal": "Genome Med",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN_BENIGN_FP_REJECTED",
+      "tier": "CLEAN",
+      "findings": [
+        {
+          "id": "FP-2",
+          "type": "benign_metascape_go_tooltips",
+          "workbook": "13073_2022_1049_MOESM1_ESM.xlsx",
+          "note": "All 96 XML comments consist strictly of 8 standard Metascape GO-enrichment column tooltips (e.g., 'GO term identifer.', 'Classification of GO Terms.', 'Log10(P-value)...'). Rejected under Zero-FP gate."
+        }
+      ],
+      "workbooks": [
+        {
+          "file": "13073_2022_1049_MOESM1_ESM.xlsx",
+          "sheet_count": 13,
+          "workbook_total_formulas": 142,
+          "comments_count": 96,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2022-04-05T12:30:17Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "36919759",
+      "pmcid": "PMC10236629",
+      "doi": "10.1111/cas.15788",
+      "year": "2023",
+      "journal": "Cancer Sci",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 4,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "CAS-114-2386-s003.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2023-03-09T02:10:21Z"
+          }
+        },
+        {
+          "file": "CAS-114-2386-s006.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2023-03-09T02:09:35Z"
+          }
+        },
+        {
+          "file": "CAS-114-2386-s009.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2023-03-09T02:10:44Z"
+          }
+        },
+        {
+          "file": "CAS-114-2386-s010.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2023-03-09T02:11:33Z",
+            "modified": "2023-03-09T02:11:33Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "38235621",
+      "pmcid": "PMC10628888",
+      "doi": "10.1016/j.tranon.2023.101813",
+      "year": "2024",
+      "journal": "Transl Oncol",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "mmc2.xlsx",
+          "sheet_count": 20,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2021-11-05T14:04:00Z",
+            "modified": "2023-10-10T10:38:09Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "39161579",
+      "pmcid": "PMC11332207",
+      "doi": "10.1016/j.bbrep.2024.101802",
+      "year": "2024",
+      "journal": "Biochem Biophys Rep",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 10,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "mmc1.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:22:14Z"
+          }
+        },
+        {
+          "file": "mmc10.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-17T08:05:47Z",
+            "modified": "2024-06-17T12:21:43Z"
+          }
+        },
+        {
+          "file": "mmc2.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-23T03:11:00Z"
+          }
+        },
+        {
+          "file": "mmc3.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:14:41Z"
+          }
+        },
+        {
+          "file": "mmc4.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:16:24Z"
+          }
+        },
+        {
+          "file": "mmc5.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:20:37Z"
+          }
+        },
+        {
+          "file": "mmc6.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:20:47Z"
+          }
+        },
+        {
+          "file": "mmc7.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:20:59Z"
+          }
+        },
+        {
+          "file": "mmc8.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:21:08Z"
+          }
+        },
+        {
+          "file": "mmc9.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-06-05T01:34:07Z",
+            "modified": "2024-06-17T12:21:18Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "39529122",
+      "pmcid": "PMC11556194",
+      "doi": "10.1186/s12967-024-05829-w",
+      "year": "2024",
+      "journal": "J Transl Med",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "12967_2024_5829_MOESM3_ESM.xlsx",
+          "sheet_count": 2,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2024-03-05T07:04:10Z",
+            "modified": "2024-03-15T06:18:41Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "40230851",
+      "pmcid": "PMC11994419",
+      "doi": "10.3389/fimmu.2025.1565797",
+      "year": "2025",
+      "journal": "Front Immunol",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "Table2.xlsx",
+          "sheet_count": 13,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2015-06-05T18:19:00Z",
+            "modified": "2025-03-11T06:26:52Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "41620436",
+      "pmcid": "PMC12963607",
+      "doi": "10.1038/s41467-026-69000-3",
+      "year": "2026",
+      "journal": "Nat Commun",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 1,
+      "verdict": "CLEAN",
+      "tier": "CLEAN",
+      "findings": [],
+      "workbooks": [
+        {
+          "file": "41467_2026_69000_MOESM4_ESM.xlsx",
+          "sheet_count": 82,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2025-12-25T10:26:52Z",
+            "modified": "2026-01-08T08:03:59Z"
+          }
+        }
+      ]
+    },
+    {
+      "pmid": "42664956",
+      "pmcid": "PMC13589504",
+      "doi": "10.1016/j.xcrm.2026.103012",
+      "year": "2026",
+      "journal": "Cell Rep Med",
+      "in_seed": false,
+      "authorship_role": "middle",
+      "excel_count": 8,
+      "verdict": "CLEAN_BENIGN_FP_REJECTED",
+      "tier": "CLEAN",
+      "findings": [
+        {
+          "id": "FP-1",
+          "type": "benign_de_gene_intersection_table",
+          "workbook": "mmc6.xlsx",
+          "note": "30 automated cross-sheet clone alerts are all legitimate mirrors of logFC and pvalue between sheet 'intersection_of_changed_genes' and its parent DE sheet 'siLCN2_vs_siNC'. Rejected under Zero-FP gate."
+        }
+      ],
+      "workbooks": [
+        {
+          "file": "mmc2.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "openpyxl",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2025-03-05T07:51:52Z",
+            "modified": "2025-03-05T08:40:27Z"
+          }
+        },
+        {
+          "file": "mmc3.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2024-08-13T23:52:27Z"
+          }
+        },
+        {
+          "file": "mmc4.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "creator": "[REDACTED_USER]",
+            "lastModifiedBy": "[REDACTED_USER]",
+            "created": "2015-06-05T18:19:34Z",
+            "modified": "2024-08-13T23:54:42Z"
+          }
+        },
+        {
+          "file": "mmc5.xlsx",
+          "sheet_count": 4,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2023-08-25T10:46:25Z"
+          }
+        },
+        {
+          "file": "mmc6.xlsx",
+          "sheet_count": 3,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 30,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2016-12-02T03:33:22Z",
+            "modified": "2024-09-10T03:57:20Z"
+          }
+        },
+        {
+          "file": "mmc7.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2016-12-02T03:33:22Z",
+            "modified": "2026-01-28T11:56:47Z"
+          }
+        },
+        {
+          "file": "mmc8.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2016-12-02T03:33:22Z",
+            "modified": "2024-08-11T08:50:46Z"
+          }
+        },
+        {
+          "file": "mmc9.xlsx",
+          "sheet_count": 1,
+          "workbook_total_formulas": 0,
+          "comments_count": 0,
+          "exact_clones_count": 0,
+          "offset_or_mantissa_count": 0,
+          "ratio_or_affine_count": 0,
+          "imagej_contradictions_count": 0,
+          "keyboard_walk_alerts_count": 0,
+          "suspicious_formulas_count": 0,
+          "core_xml_sanitized": {
+            "created": "2016-12-02T03:33:22Z",
+            "modified": "2025-11-14T02:42:24Z"
+          }
+        }
+      ]
+    }
+  ]
+}

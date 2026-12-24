@@ -1,0 +1,174 @@
+{
+  "target_author": "Youjun Li (李友军)",
+  "orcid": "0000-0003-0133-1277",
+  "openalex_id": "A5079847742",
+  "total_pmcid_probed": 26,
+  "papers_with_s3_excel": 4,
+  "papers_without_s3_or_cdn_excel": 22,
+  "total_workbooks_downloaded_and_verified": 20,
+  "total_workbooks_zip_ok": 20,
+  "total_archives_unpacked": 0,
+  "total_skipped_http_errors": 0,
+  "papers_audited": [
+    {
+      "pmcid": "PMC11578309",
+      "pmid": "39325640",
+      "doi": "10.1002/advs.202403629",
+      "year": 2024,
+      "journal": "Advanced Science",
+      "author_role": "corresponding_last (7/7)",
+      "sample_type": "SEED",
+      "workbooks_scanned": 4,
+      "workbook_files": [
+        "ADVS-11-2403629-s001.xlsx (419,218 B, workbook_total_formulas=2, CLEAN)",
+        "ADVS-11-2403629-s003.xlsx (530,928 B, workbook_total_formulas=162, L1_SEED_REPRODUCED)",
+        "ADVS-11-2403629-s004.xlsx (5,643,119 B, workbook_total_formulas=401, L1_SEED_REPRODUCED + NEW_L1_FIG5N)",
+        "ADVS-11-2403629-s005.xlsx (13,810 B, workbook_total_formulas=0, CLEAN)"
+      ],
+      "overall_verdict": "L1_PRIORITY_INVESTIGATION",
+      "findings": [
+        {
+          "id": "SEED_REPRO_1",
+          "status": "REPRODUCED",
+          "tier": "L1",
+          "workbook": "ADVS-11-2403629-s003.xlsx",
+          "sheet": "Extended Data Figure 1A",
+          "coords": "R2:R103 vs R277:R378, cols I:AQ (35 genes: MRPL51, ATP6V1F, NAA38, PSMB6, NOP10, ...)",
+          "workbook_total_formulas": 162,
+          "target_range_formulas": 0,
+          "evidence": "102/102 consecutive rows (3,570/3,570 numeric cells) match verbatim between distinct TCGA HCC patient IDs (e.g., R2 'TCGA-DD-A1EA' I=31.0267 vs R277 'TCGA-CC-A7IK' I=31.0267; R103 'TCGA-G3-A3CG' AQ=9.6914 vs R378 'TCGA-5R-AA1D' AQ=9.6914; diff_patient_ids=102/102)."
+        },
+        {
+          "id": "SEED_REPRO_2",
+          "status": "REPRODUCED",
+          "tier": "L1",
+          "workbook": "ADVS-11-2403629-s004.xlsx",
+          "sheet": "Figure 4G",
+          "coords": "cols B:D (234 numeric Ct rows across 78 triplets)",
+          "workbook_total_formulas": 401,
+          "target_sheet_formulas": 0,
+          "target_range_formulas": 0,
+          "evidence": "13/78 vertical Ct triplets are exact arithmetic midpoints (e.g., KAT2A PBS Ct=[26.09, 26.20, 26.145]; KAT2B PBS Ct=[20.32, 20.54, 20.43]) and KAT3A PBS Ct=[26.09, 26.20, 26.14] duplicates KAT2A PBS Ct."
+        },
+        {
+          "id": "NET_NEW_IN_SEED_FIG5N",
+          "status": "NEW_FINDING",
+          "tier": "L1",
+          "workbook": "ADVS-11-2403629-s004.xlsx",
+          "sheet": "Figure 5N",
+          "coords": "R5:R7 (Time=26.960411, 35.419687, 43.874253 min), cols B:E ('PBS') vs cols F:I ('N-Actyl-GABA 20uM'); plus cols O:P ('Pvalue' for N-Actyl-GABA 20uM vs 50uM)",
+          "workbook_total_formulas": 401,
+          "target_sheet_formulas": 0,
+          "target_range_formulas": 0,
+          "evidence": "12/12 cells in F5:I7 ('N-Actyl-GABA 20uM') equal B5:E7 ('PBS') + EXACT +10.000000 across ALL 4/4 replicates and ALL 3 post-injection timepoints R5:R7, preserving all 6 decimal digits verbatim (e.g. R5: [98.39289, 84.703322, 84.864783, 37.362444] -> [108.39289, 94.703322, 94.864783, 47.362444], diff=[10.0,10.0,10.0,10.0]). Additionally, columns O and P (R14 header 'Pvalue') are identical to 15 decimal places at 9/12 timepoints (R2:R7, R11:R13)."
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11239938",
+      "pmid": "38992029",
+      "doi": "10.1038/s41467-024-50138-x",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "author_role": "corresponding_last (6/6)",
+      "sample_type": "SEED",
+      "workbooks_scanned": 7,
+      "workbook_files": [
+        "41467_2024_50138_MOESM4_ESM.xlsx (831,766 B, wf=0, CLEAN)",
+        "41467_2024_50138_MOESM5_ESM.xlsx (436,292 B, wf=0, CLEAN — MAGeCK standard neg|lfc=pos|lfc & rank-score=p-value FP ruled out)",
+        "41467_2024_50138_MOESM6_ESM.xlsx (691,509 B, wf=0, CLEAN)",
+        "41467_2024_50138_MOESM7_ESM.xlsx (5,850,550 B, wf=1, CLEAN)",
+        "41467_2024_50138_MOESM8_ESM.xlsx (16,082 B, wf=0, CLEAN — sterol 1e-07 scale midpoint FP ruled out)",
+        "41467_2024_50138_MOESM9_ESM.xlsx (11,026 B, wf=0, CLEAN)",
+        "41467_2024_50138_MOESM11_ESM.xlsx (35,846,819 B, workbook_total_formulas=349, L1_SEED_REPRODUCED_AND_EXPANDED)"
+      ],
+      "overall_verdict": "L1_PRIORITY_INVESTIGATION",
+      "findings": [
+        {
+          "id": "SEED_REPRO_EXPANDED",
+          "status": "REPRODUCED_AND_EXPANDED",
+          "tier": "L1",
+          "workbook": "41467_2024_50138_MOESM11_ESM.xlsx",
+          "sheet": "Supplemental Fig.3",
+          "coords": "Supplemental Fig.3h, cols X/Y/Z ('shDUSP18-2'), R2:R11 (10/10 6-decimal rows: ACAT2, SREBP2, SQLE, HMGCS1, IDI1, MVK, HMGCR, DHCR7, MVD, FDFT1) + R14:R22 (9/9 2-decimal rows)",
+          "workbook_total_formulas": 349,
+          "target_sheet_formulas": 0,
+          "target_range_formulas": 0,
+          "evidence": "10/10 6-decimal rows in R2:R11 have Z = exact arithmetic midpoint (X+Y)/2 (6 rows err=0.00e+00, 4 rows half-ULP 5.00e-07 rounding; e.g., R2 ACAT2: X=0.679183, Y=0.588135, Z=0.633659; R11 FDFT1: X=0.199487, Y=0.400647, Z=0.300067). Additionally, in the lower 2-decimal block R14:R22 (shDUSP18-2), 4/9 rows match (X+Y)/2 exactly (R14 ACAT2: 0.56/0.50/0.53; R15 SREBP2: 0.59/0.49/0.54; R16 SQLE: 0.51/0.45/0.48; R19 MVK: 0.76/0.80/0.78) and R21 DHCR7: 0.63/0.53/0.58, with remaining 4 rows consistent with 2-decimal rounding of (X+Y)/2."
+        },
+        {
+          "id": "BENIGN_FP_RULED_OUT_FIG2",
+          "status": "BENIGN_FP_RULED_OUT",
+          "tier": "CLEAN",
+          "workbook": "41467_2024_50138_MOESM11_ESM.xlsx",
+          "sheet": "Fig.2",
+          "coords": "cols AP ('CT Value') vs AQ ('dCT')",
+          "evidence": "slope=1.0, intercept=-18.15520234276568 reflects standard dCT = CT - constant_ref_CT."
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9905075",
+      "pmid": "36750554",
+      "doi": "10.1038/s41419-023-05625-2",
+      "year": 2023,
+      "journal": "Cell Death & Disease",
+      "author_role": "corresponding_last (17/17)",
+      "sample_type": "NET_NEW",
+      "workbooks_scanned": 8,
+      "workbook_files": [
+        "41419_2023_5625_MOESM2_ESM.xlsx",
+        "41419_2023_5625_MOESM3_ESM.xlsx",
+        "41419_2023_5625_MOESM4_ESM.xlsx",
+        "41419_2023_5625_MOESM5_ESM.xlsx",
+        "41419_2023_5625_MOESM6_ESM.xlsx",
+        "41419_2023_5625_MOESM7_ESM.xlsx",
+        "41419_2023_5625_MOESM8_ESM.xlsx",
+        "41419_2023_5625_MOESM9_ESM.xlsx"
+      ],
+      "overall_verdict": "CLEAN",
+      "findings": [
+        {
+          "id": "BENIGN_FP_DAVID_GO",
+          "status": "BENIGN_FP_RULED_OUT",
+          "tier": "CLEAN",
+          "workbook": "41419_2023_5625_MOESM3_ESM.xlsx",
+          "sheet": "Sheet1",
+          "coords": "col I ('Benjamini') vs col J ('FDR')",
+          "evidence": "7 overlapping 2-sigfig values in a DAVID GOTERM enrichment output table — standard statistical equivalence, NOT duplication."
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10353994",
+      "pmid": "37463921",
+      "doi": "10.1038/s41467-023-40087-2",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "author_role": "middle (10/12)",
+      "sample_type": "NET_NEW",
+      "workbooks_scanned": 1,
+      "workbook_files": [
+        "41467_2023_40087_MOESM4_ESM.xlsx (30,067,393 B, workbook_total_formulas=87, CLEAN)"
+      ],
+      "overall_verdict": "CLEAN",
+      "findings": [
+        {
+          "id": "BENIGN_FP_DOSE_GRID_AND_ADJ_COL",
+          "status": "BENIGN_FP_RULED_OUT",
+          "tier": "CLEAN",
+          "workbook": "41467_2023_40087_MOESM4_ESM.xlsx",
+          "sheet": "Supplementary Figure 2 / Figure 3c / Figure 3d",
+          "coords": "Dose columns + Supplementary Figure 2 cols H:I ('Err-Values')",
+          "evidence": "19/20 clone alerts are identical serial-dilution x-axis grids (p53-DBD M: 6.85e-8 to 3e-5). The 1 remaining alert (Supplementary Figure 2 cols H vs I) is an adjacent duplicate copy of the exact same 'Err-Values' column (minor export/formatting duplication, NOT cross-condition reuse)."
+        }
+      ]
+    }
+  ],
+  "net_new_papers_audited": 2,
+  "net_new_l1_papers": 0,
+  "net_new_l2_papers": 0,
+  "net_new_clean_papers": 2,
+  "seed_papers_reproduced": 2,
+  "seed_new_unrecorded_l1_panels": 1
+}

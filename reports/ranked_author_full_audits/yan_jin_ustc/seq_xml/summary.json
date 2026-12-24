@@ -1,0 +1,93 @@
+{
+  "rank": 135,
+  "author": "Yan Jin",
+  "institution": "University of Science and Technology of China (USTC)",
+  "orcid": "0000-0002-9250-2766",
+  "openalex_id": "A5101888973",
+  "modality": "Modality 2 (Primer/siRNA/sgRNA BLAST + ESM .docx/.xlsx Harvester + PMC JATS XML ICLAC v14 & Clinical/ML Math)",
+  "corpus_denominators": {
+    "raw_candidates_merged": 53,
+    "openalex_works_count_reported": 54,
+    "note_rate_limits": "OpenAlex works pagination hit HTTP 429 and ORCID/EuropePMC ORCID endpoints returned 0; tightly anchored EuropePMC (AUTH:\"Yan Jin\" AND USTC) + PubMed EFetch XML returned 53 works matching OpenAlex total (54).",
+    "homonym_firewall_retained": 48,
+    "homonym_firewall_rejected": 5,
+    "rejection_breakdown": {
+      "REJECT_unverified_non_USTC_homonym": 5
+    },
+    "pmc_papers_total": 25,
+    "pmc_jats_xml_scanned": 20,
+    "esm_docx_xlsx_files_scanned": 7,
+    "unique_pmcid_seq_oligos_extracted": 96,
+    "unique_sequences_blasted": 88,
+    "iclac_v14_entries_checked": 608,
+    "statcheck_tests_extracted": 21
+  },
+  "notice_status_summary": {
+    "clean": 46,
+    "erratum_or_correction": 2,
+    "retracted": 0,
+    "expression_of_concern": 0,
+    "non_clean_records": [
+      {
+        "doi": "10.1126/science.ady6455",
+        "pmcid": "",
+        "pmid": "41855333",
+        "year": "2026",
+        "journal": "Science",
+        "status": "ERRATUM",
+        "details": [
+          "PubMed ErratumIn: Science. 2026 Sep 3;393(6815):eael2773. doi: 10.1126/science.ael2773. (PMID:42691187)"
+        ]
+      },
+      {
+        "doi": "10.1038/s41593-019-0468-2",
+        "pmcid": "",
+        "pmid": "31451801",
+        "year": "2019",
+        "journal": "Nat Neurosci",
+        "status": "ERRATUM",
+        "details": [
+          "PubMed ErratumIn: Nat Neurosci. 2019 Nov;22(11):1945. doi: 10.1038/s41593-019-0522-0. (PMID:31576056)",
+          "Crossref updated-by (correction/Correction): 10.1038/s41593-019-0522-0"
+        ]
+      }
+    ]
+  },
+  "findings_summary": {
+    "seed_reverified_l1": 1,
+    "net_new_l1_seq": 0,
+    "net_new_l2_iclac": 0,
+    "iclac_raw_hits": 1,
+    "iclac_rejected_fp": 1,
+    "statcheck_inconsistent": 0,
+    "statcheck_gross": 0,
+    "ml_math_flags": 0
+  },
+  "seed_checks": {
+    "10.3389/fncel.2022.898346": {
+      "pmcid": "PMC9337222",
+      "pmid": "35910255",
+      "journal": "Frontiers in Cellular Neuroscience",
+      "year": "2022",
+      "notice_status": "CLEAN",
+      "live_blast_verdict": "CONFIRMED_L1_WRONG_GENE_PRIMER_PAIR",
+      "claimed_target": "Mouse IL6 (Il6)",
+      "forward_primer": "GCCAACATTTTATTTCCGGGA",
+      "reverse_primer": "CCACTGAGCATATTTCTCGGG",
+      "actual_target": "Mouse Agtr2 (ENSMUST00000089188)",
+      "forward_alignment": "21/21 nt exact match (0 mm), coords 775-795 (+)",
+      "reverse_alignment": "21/21 nt exact match (0 mm), coords 868-848 (-)",
+      "predicted_amplicon_bp": 94,
+      "other_primers_in_same_paper": "TNFa -> Tnf (148 bp, 0/0 mm VALID); IL-1b -> Il1b (75 bp, 0/0 mm VALID)"
+    },
+    "10.1038/s41467-024-44704-6": {
+      "pmcid": "PMC10781988",
+      "pmid": "38200023",
+      "journal": "Nature Communications",
+      "year": "2024",
+      "notice_status": "CLEAN",
+      "live_blast_verdict": "NO_SEQ_XML_ISSUE_ALL_VALID",
+      "note": "All 17 qPCR primer pairs from ESM xlsx (MOESM4-6) match intended mouse targets at 0/0 mm, including Il-6 (TAGTCCTTCCTACCCCAATTTCC, 76 bp, 0/0 mm). 3 unpaired oligos are Gad2 genotyping primers (segregated, 0% FP). Note: this paper remains an Excel L1 seed from Modality 1."
+    }
+  }
+}
