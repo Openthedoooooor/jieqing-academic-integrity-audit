@@ -1,0 +1,501 @@
+{
+  "author": "Wei-Cai Yang (杨维才)",
+  "orcid": "0000-0003-0252-7079",
+  "openalex_id": "A5068046498",
+  "scan_source": "AWS S3 pmc-oa-opendata (versioned PMCxxxxxxx. prefix) + polite direct nature.com probe",
+  "total_oa_pmc_seed_targets_probed": 62,
+  "papers_with_downloaded_excel_workbooks": 8,
+  "total_unique_workbooks_scanned": 32,
+  "confirmed_l1_findings": [
+    {
+      "doi": "10.1038/s41467-025-62067-4",
+      "pmcid": "PMC12311136",
+      "pmid": "40738881",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "file": "41467_2025_62067_MOESM10_ESM.xlsx",
+      "sheet": "Fig. S8",
+      "is_seed": true,
+      "live_reverification_status": "LIVE_RECONFIRMED_EXACT_BLOCK_COPY",
+      "severity": "L1",
+      "mechanism": "exact_block_copy",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "verbatim_headers_a": [
+        "Fig. S8h",
+        "Pixel intensity",
+        "mChe-2xPHPLC",
+        "mNeonGreen-P4M(DrrA)"
+      ],
+      "verbatim_headers_b": [
+        "Fig. S8i",
+        "Pixel intensity",
+        "mChe-2xPHPLC",
+        "mNeonGreen-P4M(DrrA)"
+      ],
+      "range_a": "P5:Q50 (46 rows x 2 channels = 92 measurements)",
+      "range_b": "S5:T50 (46 rows x 2 channels = 92 measurements)",
+      "exact_identical_cells": "92/92",
+      "sample_values_head": [
+        [
+          2126.5,
+          2979.5
+        ],
+        [
+          1918,
+          2897
+        ],
+        [
+          1646.5,
+          2690
+        ],
+        [
+          1552,
+          2565.5
+        ]
+      ],
+      "sample_values_tail": [
+        [
+          2636.5,
+          2781.5
+        ],
+        [
+          2429.5,
+          2637.5
+        ]
+      ],
+      "corroborating_detail": "Both duplicated panels share identical probe spelling mNeonGreen-P4M(DrrA), whereas Fig. S8j-m spell it mNeoGreen-P4M(DrrA).",
+      "core_props_sanitized": {
+        "application": "Microsoft Excel",
+        "created": "2015-06-05T18:17:20Z",
+        "modified": "2025-06-19T03:34:46Z",
+        "usernames_omitted_for_privacy": true
+      },
+      "fp_checks_note": "The 3 raw affine_ratio_alerts on Distance (um) columns A, H, O are dismissed as benign uniform spatial sampling grids."
+    }
+  ],
+  "seed_unavailable_live": [
+    {
+      "doi": "10.1038/s41477-020-0599-1",
+      "pmcid": null,
+      "pmid": "32055051",
+      "year": 2020,
+      "journal": "Nature Plants",
+      "is_seed": true,
+      "live_reverification_status": "UNAVAILABLE_HTTP_503_NO_PMCID",
+      "master_ledger_status": "PRIORITY_INVESTIGATION (ADV-17, exact_block_copy, journal_notice_status=CLEAN)",
+      "note": "No PMCID exists in PubMed/EuropePMC; direct polite request to nature.com returned HTTP 503. No anti-bot bypass attempted."
+    }
+  ],
+  "net_new_l1_l2_findings": [],
+  "fp_filtered_dismissed_alerts": [
+    {
+      "doi": "10.1111/pbi.14073",
+      "pmcid": "PMC10440988",
+      "year": 2023,
+      "journal": "Plant Biotechnology Journal",
+      "file": "PBI-21-1757-s001.xlsx",
+      "raw_detector": "exact_clones (9)",
+      "verdict": "DISMISSED_BENIGN_FP_TRAP",
+      "rationale": "Columns G/N/U/AB/AI (Total score 1..5) are metabolomics structure annotation candidate scores; tied isomers sharing identical molecular formulas (e.g., C46H82NO7P) legitimately receive identical scores (e.g., 6.5070)."
+    },
+    {
+      "doi": "10.1038/s41467-019-11476-3",
+      "pmcid": "PMC6677759",
+      "year": 2019,
+      "journal": "Nature Communications",
+      "file": "41467_2019_11476_MOESM5_ESM.xlsx",
+      "sheet": "Figure. 3",
+      "raw_detector": "affine_ratio_alerts (4)",
+      "verdict": "DISMISSED_BENIGN_FP_TRAP",
+      "rationale": "Fig. 3d LC-MS gibberellin metabolite rows (GA12..GA3) compare concentration vs. scaled/unit-converted content across identical sample replicates (slopes 50.6667, 123.9831, 139.0081, 139.0081 with identical slope across Stage 5 #1 and #2)."
+    },
+    {
+      "doi": "10.1186/s12915-017-0365-7",
+      "pmcid": "PMC5383996",
+      "year": 2017,
+      "journal": "BMC Biology",
+      "file": "12915_2017_365_MOESM32_ESM.xlsx & MOESM39_ESM.xlsx",
+      "raw_detector": "comments (4) + suspicious_formulas (12)",
+      "verdict": "DISMISSED_BENIGN_TRANSPARENT_CALCULATION",
+      "rationale": "MOESM32 comments are benign rice germplasm notes. MOESM39 Figure 4e formulas subtract the explicitly labeled GUS background cell (B22=\"Background\", C22=313.4) and the matching t=0 mean (G17..G20). Minor non-fabrication transparency note: AVERAGE formulas omit single visual outlier replicates (D4 in LUC, F11 in GUS NA-0, F12 in NB-0, J12/L12 in NB-60)."
+    },
+    {
+      "doi": "10.1371/journal.pone.0080218",
+      "pmcid": "PMC3818253",
+      "year": 2013,
+      "journal": "PLOS ONE",
+      "file": "pone.0080218.s001.xlsx",
+      "raw_detector": "keyboard_walk_alerts (4)",
+      "verdict": "DISMISSED_BENIGN_FP_TRAP",
+      "rationale": "Large-scale transcriptomics tables (ABA, cold, Mannitol, NaCl) trigger decimal-digit adjacency statistics artifacts; not manual entry."
+    }
+  ],
+  "clean_workbooks_papers": [
+    {
+      "pmcid": "PMC5960304",
+      "doi": "10.1073/pnas.1721395115",
+      "year": 2018,
+      "journal": "PNAS",
+      "workbooks": 5
+    },
+    {
+      "pmcid": "PMC6137978",
+      "doi": "10.1093/jxb/ery256",
+      "year": 2018,
+      "journal": "Journal of Experimental Botany",
+      "workbooks": 4
+    },
+    {
+      "pmcid": "PMC13360111",
+      "doi": "10.1002/advs.76373",
+      "year": 2026,
+      "journal": "Advanced Science",
+      "workbooks": 5
+    }
+  ],
+  "s3_download_skips_documented": [
+    {
+      "pmcid": "PMC10440988",
+      "note": "5/6 S3 excel/zip objects downloaded and scanned; 1 skipped (timeout or >45MB limit)"
+    },
+    {
+      "pmcid": "PMC13210883",
+      "note": "0/1 S3 excel/zip object downloaded (timeout or >45MB limit)"
+    },
+    {
+      "doi": "10.1038/s41467-026-79800-2",
+      "note": "ORCID-only 2026 Nat Commun; no PMCID/PMID indexed yet in PubMed/EuropePMC"
+    }
+  ],
+  "manifest": [
+    {
+      "key": "PMC10440988",
+      "pmcid": "PMC10440988",
+      "pmid": "37221659",
+      "doi": "10.1111/pbi.14073",
+      "year": 2023,
+      "journal": "Plant biotechnology journal",
+      "title": "Homeostasis of flavonoids and triterpenoids most likely modulates starch metabolism for pollen tube penetration in rice.",
+      "is_seed": false,
+      "excel_count": 2,
+      "excel_files": [
+        {
+          "name": "PBI-21-1757-s001.xlsx",
+          "sha256": "6a4fd85abd768bd7",
+          "bytes": 239877,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "PBI-21-1757-s002.xlsx",
+          "sha256": "9f37322589dbaaa7",
+          "bytes": 13343,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC12311136",
+      "pmcid": "PMC12311136",
+      "pmid": "40738881",
+      "doi": "10.1038/s41467-025-62067-4",
+      "year": 2025,
+      "journal": "Nature communications",
+      "title": "Phosphatidylinositides regulate the cell plate morphology transition during cytokinesis in Arabidopsis.",
+      "is_seed": true,
+      "excel_count": 1,
+      "excel_files": [
+        {
+          "name": "41467_2025_62067_MOESM10_ESM.xlsx",
+          "sha256": "d15cd9f1f4c961ee",
+          "bytes": 46223,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC13360111",
+      "pmcid": "PMC13360111",
+      "pmid": "42439467",
+      "doi": "10.1002/advs.76373",
+      "year": 2026,
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "title": "Metagenomic Association Uncovers Host Genotype-Structured Rhizobacterial Networks and Novel Taxa That Enhance Soybean Salt Tolerance.",
+      "is_seed": false,
+      "excel_count": 5,
+      "excel_files": [
+        {
+          "name": "ADVS-13-e76373-s001.xlsx",
+          "sha256": "fa0e3904bd9f53eb",
+          "bytes": 26577,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ADVS-13-e76373-s002.xlsx",
+          "sha256": "a3887b667a7e07d9",
+          "bytes": 82546,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ADVS-13-e76373-s003.xlsx",
+          "sha256": "d326a81830686b84",
+          "bytes": 91701,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ADVS-13-e76373-s004.xlsx",
+          "sha256": "1e71c6be26a3cfdc",
+          "bytes": 17873,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ADVS-13-e76373-s006.xlsx",
+          "sha256": "b766da9a1e985bca",
+          "bytes": 47895,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC3818253",
+      "pmcid": "PMC3818253",
+      "pmid": "24224045",
+      "doi": "10.1371/journal.pone.0080218",
+      "year": 2013,
+      "journal": "PloS one",
+      "title": "Transcriptome analysis reveals crosstalk of responsive genes to multiple abiotic stresses in cotton (Gossypium hirsutum L.).",
+      "is_seed": false,
+      "excel_count": 6,
+      "excel_files": [
+        {
+          "name": "pone.0080218.s001.xlsx",
+          "sha256": "2ca3a2a06e76e527",
+          "bytes": 2378115,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pone.0080218.s002.xlsx",
+          "sha256": "22308f0bad9b2943",
+          "bytes": 143730,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pone.0080218.s003.xlsx",
+          "sha256": "cdd002a06fc160b2",
+          "bytes": 650872,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pone.0080218.s004.xlsx",
+          "sha256": "a7384037d32a0ca9",
+          "bytes": 49345,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pone.0080218.s005.xlsx",
+          "sha256": "61704d9ddc06dc69",
+          "bytes": 18293,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pone.0080218.s006.xlsx",
+          "sha256": "9c0299aaefd0576a",
+          "bytes": 88708,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC5383996",
+      "pmcid": "PMC5383996",
+      "pmid": "28385155",
+      "doi": "10.1186/s12915-017-0365-7",
+      "year": 2017,
+      "journal": "BMC biology",
+      "title": "OsLG3 contributing to rice grain length and yield was mined by Ho-LAMap.",
+      "is_seed": false,
+      "excel_count": 7,
+      "excel_files": [
+        {
+          "name": "12915_2017_365_MOESM32_ESM.xlsx",
+          "sha256": "5a013f775af0a746",
+          "bytes": 118759,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "12915_2017_365_MOESM34_ESM.xlsx",
+          "sha256": "4b61911ac6611541",
+          "bytes": 9865,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "12915_2017_365_MOESM35_ESM.xlsx",
+          "sha256": "303ec764777537ee",
+          "bytes": 16236,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "12915_2017_365_MOESM36_ESM.xlsx",
+          "sha256": "f8cb9a81f965727f",
+          "bytes": 12008,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "12915_2017_365_MOESM37_ESM.xlsx",
+          "sha256": "9e3020756954fa61",
+          "bytes": 14390,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "12915_2017_365_MOESM38_ESM.xlsx",
+          "sha256": "27ac3537664c0160",
+          "bytes": 13357,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "12915_2017_365_MOESM39_ESM.xlsx",
+          "sha256": "72ea2226291e969f",
+          "bytes": 81445,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC5960304",
+      "pmcid": "PMC5960304",
+      "pmid": "29717040",
+      "doi": "10.1073/pnas.1721395115",
+      "year": 2018,
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "title": "Comparative genomics of the nonlegume Parasponia reveals insights into evolution of nitrogen-fixing rhizobium symbioses.",
+      "is_seed": false,
+      "excel_count": 5,
+      "excel_files": [
+        {
+          "name": "pnas.1721395115.sd01.xlsx",
+          "sha256": "72122869259e3013",
+          "bytes": 45789,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pnas.1721395115.sd02.xlsx",
+          "sha256": "ec6b88a7f0611977",
+          "bytes": 2534850,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pnas.1721395115.sd04.xlsx",
+          "sha256": "3c38c9ccf91b8dd9",
+          "bytes": 327625,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pnas.1721395115.sd05.xlsx",
+          "sha256": "6ce1aa503dc6f4a3",
+          "bytes": 224924,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "pnas.1721395115.sd07.xlsx",
+          "sha256": "8b94c7ea2e76e17a",
+          "bytes": 26784,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC6137978",
+      "pmcid": "PMC6137978",
+      "pmid": "30295905",
+      "doi": "10.1093/jxb/ery256",
+      "year": 2018,
+      "journal": "Journal of experimental botany",
+      "title": "Gnp4/LAX2, a RAWUL protein, interferes with the OsIAA3-OsARF25 interaction to regulate grain length via the auxin signaling pathway in rice.",
+      "is_seed": false,
+      "excel_count": 4,
+      "excel_files": [
+        {
+          "name": "ery256_suppl_supplementary_dataset-s2.xlsx",
+          "sha256": "15dbb140a462ff28",
+          "bytes": 76995,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ery256_suppl_supplementary_dataset-s3.xlsx",
+          "sha256": "049ff25e498b601e",
+          "bytes": 27118,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ery256_suppl_supplementary_dataset-s4.xlsx",
+          "sha256": "cf864e429383f561",
+          "bytes": 31232,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "ery256_suppl_supplementary_dataset-s5.xlsx",
+          "sha256": "3c1171123b70476e",
+          "bytes": 14080,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "key": "PMC6677759",
+      "pmcid": "PMC6677759",
+      "pmid": "31375676",
+      "doi": "10.1038/s41467-019-11476-3",
+      "year": 2019,
+      "journal": "Nature communications",
+      "title": "Maternal control of suspensor programmed cell death via gibberellin signaling.",
+      "is_seed": false,
+      "excel_count": 2,
+      "excel_files": [
+        {
+          "name": "41467_2019_11476_MOESM3_ESM.xlsx",
+          "sha256": "87d6b93d5ccd3390",
+          "bytes": 22793,
+          "findings_count": 0,
+          "error": ""
+        },
+        {
+          "name": "41467_2019_11476_MOESM5_ESM.xlsx",
+          "sha256": "5862aec1955e15fa",
+          "bytes": 2635036,
+          "findings_count": 0,
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

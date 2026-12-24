@@ -1,0 +1,173 @@
+[
+  {
+    "pmcid": "PMC10775184",
+    "name": "CTM2-14-e1523-s002.xlsx",
+    "fmt": "xlsx",
+    "size": 25596,
+    "sha256": "658453921358fc86e2d1f50e15d6d0d22e3f45dd1369799716e6570f3a7a4c76",
+    "workbook_total_formulas": 182,
+    "comments_count": 0,
+    "sheets_count": 4,
+    "core_meta": {
+      "creator": "[REDACTED_SHA256:d0e2ece166]",
+      "lastModifiedBy": "[REDACTED_SHA256:21d017c40a]",
+      "created": "2023-11-29T02:41:51Z",
+      "modified": "2023-11-29T11:43:44Z"
+    },
+    "tier": "CLEAN",
+    "notes": "No anomaly detected across 12 OOXML detectors + periodicity check."
+  },
+  {
+    "pmcid": "PMC10775184",
+    "name": "CTM2-14-e1523-s004.xlsx",
+    "fmt": "xlsx",
+    "size": 148394,
+    "sha256": "16e1cfc53ac4be714e90ae15769e9848d37a46dc5c8aaf27652bbbe9e992e106",
+    "workbook_total_formulas": 9,
+    "comments_count": 0,
+    "sheets_count": 3,
+    "core_meta": {
+      "created": "2006-09-16T00:00:00Z",
+      "modified": "2023-11-29T12:04:29Z"
+    },
+    "tier": "CLEAN",
+    "notes": "No anomaly detected across 12 OOXML detectors + periodicity check."
+  },
+  {
+    "pmcid": "PMC10775184",
+    "name": "CTM2-14-e1523-s003.xlsx",
+    "fmt": "xlsx",
+    "size": 11893,
+    "sha256": "8f3dc381a30cf0d79a09c32156657d46b4967365b853de602ebbb9a7cf73d51e",
+    "workbook_total_formulas": 2,
+    "comments_count": 0,
+    "sheets_count": 1,
+    "core_meta": {
+      "creator": "[REDACTED_SHA256:d0e2ece166]",
+      "lastModifiedBy": "[REDACTED_SHA256:90e9a3fd75]",
+      "created": "2023-10-24T11:00:16Z",
+      "modified": "2023-11-27T02:59:16Z"
+    },
+    "tier": "L1_PRIORITY_INVESTIGATION",
+    "notes": "Net-new L1 Priority Investigation: 7/7 exact period-9 cyclic repetition of PBMC Ref read count(N) across distinct patients and mtDNA positions in K2:K17 (<f>=0 in K; 16 live formulas =K{r}+L{r} in M).",
+    "doi": "10.1002/ctm2.1523",
+    "pmid": "38193640",
+    "journal": "Clin Transl Med",
+    "year": "2024",
+    "author_role": "last_and_co_corresponding (14/14, ORCID 0000-0003-0211-627X)",
+    "target_range_formulas": 0,
+    "benign_sub_alert_rejected": "Col K (Ref read count(N)) vs Col M (Site seq depth) exact match is benign because Col L (Alt read count(N)) == 0 and M = K+L (16 live formulas).",
+    "primary_anomaly": {
+      "type": "PERIOD_9_CYCLIC_PBMC_DEPTH_COPY_PASTE",
+      "sheet": "Private EOC cohort 1",
+      "range": "K2:K17 (PBMC Ref read count(N))",
+      "period": 9,
+      "exact_matches": "7/7 (100.0%)",
+      "block_1_rows_2_to_10": [
+        6469,
+        3160,
+        7085,
+        4997,
+        1187,
+        1832,
+        3744,
+        1202,
+        5769
+      ],
+      "block_2_rows_11_to_17": [
+        6469,
+        3160,
+        7085,
+        4997,
+        1187,
+        1832,
+        3744
+      ],
+      "affected_pairs": [
+        {
+          "r1": 2,
+          "p1": "OC-189",
+          "pos1": 15737,
+          "r2": 11,
+          "p2": "OC-017",
+          "pos2": 5913,
+          "val": 6469
+        },
+        {
+          "r1": 3,
+          "p1": "OC-106",
+          "pos1": 12866,
+          "r2": 12,
+          "p2": "OC-132",
+          "pos2": 2896,
+          "val": 3160
+        },
+        {
+          "r1": 4,
+          "p1": "OC-189",
+          "pos1": 5913,
+          "r2": 13,
+          "p2": "OC-029",
+          "pos2": 4232,
+          "val": 7085
+        },
+        {
+          "r1": 5,
+          "p1": "OC-071",
+          "pos1": 12128,
+          "r2": 14,
+          "p2": "OC-040",
+          "pos2": 5801,
+          "val": 4997
+        },
+        {
+          "r1": 6,
+          "p1": "OC-092",
+          "pos1": 1334,
+          "r2": 15,
+          "p2": "OC-017",
+          "pos2": 15737,
+          "val": 1187
+        },
+        {
+          "r1": 7,
+          "p1": "OC-130",
+          "pos1": 13799,
+          "r2": 16,
+          "p2": "OC-024",
+          "pos2": 7998,
+          "val": 1832
+        },
+        {
+          "r1": 8,
+          "p1": "OC-030",
+          "pos1": 16195,
+          "r2": 17,
+          "p2": "OC-106",
+          "pos2": 93,
+          "val": 3744
+        }
+      ],
+      "conservative_p_value_range_1187_to_7085": 4.1e-27,
+      "secondary_vaf_note": "Tumor VAF OC-030 pos=16195: 935/1089=0.8586 vs reported 0.85 (matches s004; likely minor filter difference, secondary note only)."
+    }
+  },
+  {
+    "pmcid": "PMC9091366",
+    "name": "Table_1.xlsx",
+    "fmt": "xlsx",
+    "size": 45589,
+    "sha256": "5979e449ed9bfef268944d05342ad0220cd0d95fc1496eb7a3ba7aacb4e273da",
+    "workbook_total_formulas": 0,
+    "comments_count": 0,
+    "sheets_count": 7,
+    "core_meta": {
+      "creator": "[REDACTED_SHA256:58371ab912]",
+      "lastModifiedBy": "[REDACTED_SHA256:58371ab912]",
+      "created": "2015-06-05T18:19:34Z",
+      "modified": "2022-03-24T12:20:14Z"
+    },
+    "tier": "CLEAN",
+    "notes": "No anomaly detected across 12 OOXML detectors + periodicity check."
+  }
+]

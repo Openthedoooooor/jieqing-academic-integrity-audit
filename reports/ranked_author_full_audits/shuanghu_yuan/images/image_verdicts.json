@@ -1,0 +1,120 @@
+[
+  {
+    "id": "SHY-IMG-01",
+    "severity": "L2",
+    "category": "undisclosed_cross_paper_analytical_figure_reuse",
+    "author_role": "last_and_corresponding_both_papers",
+    "paper_a": {
+      "pmcid": "PMC10961297",
+      "doi": "10.1186/s13244-024-01647-2",
+      "journal": "Insights into Imaging",
+      "year": 2024,
+      "title": "CT-based radiomics combined with hematologic parameters for survival prediction in locally advanced esophageal cancer patients receiving definitive chemoradiotherapy",
+      "cohort": "n=122 (85 train / 37 val), 2015-2019, Shandong Cancer Hospital and Institute",
+      "figure": "Fig. 2 (ICC stability scatter plot) and Graphical Abstract (Figa_HTML)",
+      "cites_paper_b": false
+    },
+    "paper_b": {
+      "pmcid": "PMC10127317",
+      "doi": "10.1186/s40364-023-00480-x",
+      "journal": "Experimental Hematology & Oncology",
+      "year": 2023,
+      "title": "Model integrating CT-based radiomics and genomics for survival prediction in esophageal cancer patients receiving definitive chemoradiotherapy",
+      "cohort": "n=118 (82 train / 36 val), 2015-2019, Shandong Cancer Hospital and Institute",
+      "figure": "Fig. 3 (ICC stability scatter plot) and Fig. 2 (workflow diagram)"
+    },
+    "cv_metrics": {
+      "icc_plot_plate": "plates/plate_01_cross_paper_PMC10961297_PMC10127317.jpg",
+      "icc_score": 0.8983,
+      "icc_inliers": 54,
+      "icc_hp_ncc": 0.9811,
+      "icc_raw_ncc": 0.9953,
+      "icc_overlap": 0.904,
+      "workflow_plate": "plates/plate_02_cross_paper_PMC10961297_PMC10127317.jpg",
+      "workflow_score": 0.581,
+      "workflow_inliers": 36,
+      "workflow_hp_ncc": 0.5162,
+      "workflow_raw_ncc": 0.8461
+    },
+    "crossref_retraction_or_erratum": false,
+    "assessment": "Pixel-identical ICC stability scatter plot across ~851 Pyradiomics features (both retaining exactly 638 stable features at ICC >= 0.8) despite different reported cohort sizes (n=118 in 2023 vs n=122 in 2024), plus embedded workflow panel reuse in the 2024 graphical abstract. Paper A does not cite Paper B. Classified conservatively as L2 (undisclosed cross-paper reuse of analytical figure/workflow across overlapping retrospective cohorts from the same group) rather than fabrication."
+  },
+  {
+    "id": "SHY-IMG-02",
+    "severity": "L1_external_retraction",
+    "category": "official_retraction_image_duplication",
+    "author_role": "middle_author_6_of_7_not_corresponding",
+    "original_paper": {
+      "pmcid": "PMC5342035",
+      "pmid": "27677076",
+      "doi": "10.18632/oncotarget.12190",
+      "journal": "Oncotarget",
+      "year": 2016,
+      "volume_pages": "7(45): 74059-74073",
+      "title": "MicroRNA-98 acts as a tumor suppressor in hepatocellular carcinoma via targeting SALL4",
+      "corresponding_author": "Ning Cong"
+    },
+    "retraction_notice": {
+      "pmcid": "PMC13637748",
+      "pmid": "42190130",
+      "doi": "10.18632/oncotarget.28884",
+      "date": "2026-05-20",
+      "crossref_verified": true,
+      "retraction_watch_record_id": "70996"
+    },
+    "assessment": "Officially retracted on 2026-05-20 following an Oncotarget Scientific Integrity office investigation citing multiple image duplications across Transwell assay images (Fig. 3C, 3D, 7C, 7D), wound healing assays (Fig. 3A, 3B, 7A, 7B), Western blots (Fig. 4A, 4B, 4C, 4D, 5F, 8A-8C), and tumor images (Fig. 10C) involving unrelated papers. Shuanghu Yuan is listed as 6th of 7 authors (middle author, Shandong Cancer Hospital); Ning Cong is corresponding author. Note S3 native figure files were unavailable for PMC5342035."
+  },
+  {
+    "id": "SHY-IMG-03",
+    "severity": "L3_publisher_artifact",
+    "category": "duplicate_figure_file_upload_in_pmc_oa",
+    "author_role": "corresponding_author",
+    "pmcid": "PMC11496198",
+    "doi": "10.1111/1759-7714.15451",
+    "journal": "Thoracic Cancer",
+    "year": 2024,
+    "plate": "plates/plate_09_intra_paper_cross_fig_PMC11496198_PMC11496198.jpg",
+    "cv_metrics": { "score": 0.9214, "inliers": 70, "hp_ncc": 0.9212, "raw_ncc": 0.969 },
+    "assessment": "PMC S3 image files tca15451-fig-0001 and tca15451-fig-0002 are both the proton vs photon depth-dose curve schematic, whereas FIGURE 2 caption describes photon vs proton breast cancer treatment plans. Clerical/production file swap (no integrity misconduct)."
+  },
+  {
+    "id": "SHY-IMG-04",
+    "severity": "L3_publisher_artifact",
+    "category": "duplicate_figure_file_upload_in_pmc_oa",
+    "author_role": "co_corresponding_author",
+    "pmcid": "PMC11161728",
+    "doi": "10.1002/1878-0261.13600",
+    "journal": "Molecular Oncology",
+    "year": 2024,
+    "plates": [
+      "plates/plate_08_intra_paper_cross_fig_PMC11161728_PMC11161728.jpg",
+      "plates/plate_12_intra_paper_cross_fig_PMC11161728_PMC11161728.jpg"
+    ],
+    "cv_metrics": { "score": 0.9601, "inliers": 155, "hp_ncc": 0.9456, "raw_ncc": 0.970 },
+    "assessment": "PMC S3 image files MOL2-18-1649-g002 and MOL2-18-1649-g003 both depict the study design flowchart rather than the Kaplan-Meier and Cox nomogram figures described in captions. Clerical/production file mislabeling (no integrity misconduct)."
+  },
+  {
+    "id": "SHY-IMG-05",
+    "severity": "CLEARED_0FP",
+    "category": "legitimate_clinical_illustration_reuse",
+    "author_role": "last_author",
+    "pmcid": "PMC5268643",
+    "doi": "10.1371/journal.pone.0170901",
+    "journal": "PLOS ONE",
+    "year": 2017,
+    "plate": "plates/plate_11_intra_paper_cross_fig_PMC5268643_PMC5268643.jpg",
+    "assessment": "Fig. 1 ('PET-MTVs delineation and treatment planning') and Fig. 2 ('Comparison of MTVs pre-RT and dur-RT') reuse the same illustrative pre-RT fused PET/CT patient slice to explain MTV delineation alongside pre- vs mid-radiotherapy comparison. Legitimate clinical imaging presentation."
+  },
+  {
+    "id": "SHY-IMG-06",
+    "severity": "CLEARED_0FP",
+    "category": "benign_technical_and_template_matches",
+    "items": [
+      "PMC12802987 (plates 03-07, 13): Taylor & Francis online-color (_OC) vs print-grayscale (_PB) duplicate assets of identical KM curves.",
+      "PMC6026610 (plate 10): Distinct bar charts (T2 FLAIR high-signal rings vs Lip value) sharing identical matplotlib template/axes.",
+      "PMC7840845 (plates 14-22): Distinct ROC curves (e.g., AUC 0.78+/-0.02 vs 0.82+/-0.03 vs 0.85+/-0.11) sharing identical matplotlib template.",
+      "PMC13679123 (plate 23): Repeated vertical organ-label axis text in multi-panel supplementary figure.",
+      "PMC13679123 (plates 24-26): Legitimate radiotherapy dosimetry plan comparisons on identical patient planning CT slices (distinct beam geometries and dose values)."
+    ]
+  }
+]

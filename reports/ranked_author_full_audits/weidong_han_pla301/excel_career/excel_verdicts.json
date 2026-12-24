@@ -1,0 +1,429 @@
+[
+  {
+    "doi": "10.1038/s41467-024-51495-3",
+    "is_seed": true,
+    "tier": "L1_REPRODUCED_SEED",
+    "verdict": "PRIORITY_INVESTIGATION (reconciled via verbatim R2 AWS S3 OOXML cell-level verification: 4-panel zero-formula exact block duplications confirmed)",
+    "notes": "41467_2024_51495_MOESM4_ESM.xlsx (30 sheets, 662,446 bytes, workbook_total_formulas=0, 0 comments; legally fetched via AWS S3 pmc-oa-opendata). Reconciled after initial M1 automated pass missed exact cross-row/cross-sheet block duplications: (1) Figure8!D98:X98 (IL-1 C1) == Figure8!D112:X112 (IL-2 C1): 16/16 non-empty cells byte-identical (e.g., 1.499448732, 1.082, 1.506996771, 2.245681382, ..., 7.17062635, 1.188, 0.223780488, ..., 1.062) while ELI and C2 differ completely (f_cnt=0+0). (2) Figure3!D31:K31 (0.625) == Figure S8!D11:K11 (0.625): 8/8 identical ([1.343, 1362, 1322, 1345, 1.337, 1324, 1351, 1336]), row 0 differs (f_cnt=0). (3) Figure2!D35:I35 (Figure2 G, t=0) == Figure S9!D19:I19 (FigureS9 D, t=0): 6/6 identical ([0.5, 0.54, 0.44, 0.49, 0.52, 0.48]) (f_cnt=0). (4) Figure1 MC38-OVA: ELI 30mg-9 (AP2:AP6) == ELI 100mg-10 (BK2:BK6) [0, 75, 112.5, 281.75, 526.5] (row 7: 820 vs 1124.125); ELI 60mg-5 (AV2:AV7) == ELI 60mg-8 (AY2:AY7) [0, 87.5, 70.875, 220.5, 378.45, 541.5] (6/6); ELI 0mg-7 (J2:J6) == ELI 0mg-10 (M2:M6) [0, 126, 288.8, 550, 936] (row 7: 1912.5 vs null).",
+    "pmcid": "PMC11322526",
+    "workbooks": [
+      {
+        "file": "41467_2024_51495_MOESM4_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 30,
+        "size_bytes": 662446,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "reconciled_verbatim_checks": {
+          "Figure8_D98_X98_vs_D112_X112": "16/16 exact match (f_cnt=0+0)",
+          "Figure3_D31_K31_vs_FigureS8_D11_K11": "8/8 exact match (f_cnt=0)",
+          "Figure2_D35_I35_vs_FigureS9_D19_I19": "6/6 exact match (f_cnt=0)",
+          "Figure1_ELI30_9_vs_ELI100_10_r2_r6": "5/5 exact match (r7 diverges: 820 vs 1124.125)",
+          "Figure1_ELI60_5_vs_ELI60_8_r2_r7": "6/6 exact match",
+          "Figure1_ELI0_7_vs_ELI0_10_r2_r6": "5/5 exact match (r7: 1912.5 vs null)"
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.1038/s41467-020-20696-x",
+    "is_seed": true,
+    "tier": "L1_REPRODUCED_SEED",
+    "verdict": "PRIORITY_INVESTIGATION (reconciled via verbatim R2 AWS S3 OOXML cell-level verification: 3-panel zero-formula exact block duplications & integer tail-preserving shifts confirmed)",
+    "notes": "MOESM4 (DMPsTest1vsControl1, 1 sheet, wf=0), MOESM5 (DMPsTest2vsControl2, 1 sheet, wf=0), MOESM9 (41467_2020_20696_MOESM9_ESM.xlsx, 18,427,958 bytes, 64 sheets, workbook_total_formulas=18 — all 18 in Fig.2.cDNA only, 0 comments; legally fetched via AWS S3 pmc-oa-opendata). Reconciled verbatim anomalies in MOESM9 (all target ranges 0 formulas): (1) Fig.8d!B12:E16 (FASL, Control/NT/CAR T/dCAR T x 5 mice) == Fig.8d!B22:E26 (IFN): 20/20 byte-identical 5-6dp floats (f_cnt=0+0). (2) Fig.6.b!M2:M6 (NT mouse #1) vs V2:V6 (NT mouse #10): row 2 differs (7623915 vs 7230000), rows 3-6 identical across 4 consecutive 8-9 digit readings [36706886, 35529325, 125667987, 80958475] (f_cnt=0+0). (3) Fig.3.c (f_cnt=0): A2:N2 (1;1) == A21:N21 (1:10) (13/13 numeric cells identical, 8-10dp); A32:K32 (1:20) == A39:K39 (1:30) (10/10 numeric cells identical); NT exact integer shifts preserving 7-digit decimal tails: E25=3.5326193 -> E33=9.5326193 (+6.0) and D28=3.9224612 -> D36=13.9224612 (+10.0).",
+    "pmcid": "PMC7814040",
+    "workbooks": [
+      {
+        "file": "41467_2020_20696_MOESM4_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      },
+      {
+        "file": "41467_2020_20696_MOESM5_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      },
+      {
+        "file": "41467_2020_20696_MOESM9_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 64,
+        "size_bytes": 18427958,
+        "workbook_total_formulas": 18,
+        "formula_sheets": {
+          "Fig.2.cDNA": 18
+        },
+        "comment_count": 0,
+        "reconciled_verbatim_checks": {
+          "Fig.8d_B12_E16_vs_B22_E26": "20/20 exact match (f_cnt=0+0)",
+          "Fig.6.b_M2_M6_vs_V2_V6": "row 2 differs (7623915 vs 7230000); rows 3-6 exact 4/4 match [36706886, 35529325, 125667987, 80958475] (f_cnt=0+0)",
+          "Fig.3.c_1_1_vs_1_10": "13/13 numeric exact match (f_cnt=0)",
+          "Fig.3.c_1_20_vs_1_30": "10/10 numeric exact match (f_cnt=0)",
+          "Fig.3.c_tail_shifts": "E25=3.5326193 -> E33=9.5326193 (+6.0); D28=3.9224612 -> D36=13.9224612 (+10.0)"
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.1172/jci165673",
+    "is_seed": false,
+    "tier": "CLEAN_FP_CLEARED",
+    "verdict": "CLEAN (all automated alerts cleared as benign 10X Genomics CellRanger QC / clusterProfiler GSEA / Seurat FindMarkers artifacts)",
+    "notes": "10 workbooks (jci-133-165673-s108..s117.xlsx), workbook_total_formulas=0 across all. Affine alerts: p.adjust vs qvalues (r=1.0) in GSEA; CellRanger QC summary spanning 8 orders of magnitude (Number of Reads ~4e8 vs Valid Barcodes ~0.87). Midpoint alert: Seurat rounded pct.1/pct.2 + p_val_adj=1.0 on Fth1. Guardrail #7: 0/10 hits.",
+    "pmcid": "PMC10065084",
+    "workbooks": [
+      {
+        "file": "jci-133-165673-s108.xlsx",
+        "valid": true,
+        "sheet_count": 6,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "affine_ratio_alerts": 5
+        }
+      },
+      {
+        "file": "jci-133-165673-s109.xlsx",
+        "valid": true,
+        "sheet_count": 4,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "affine_ratio_alerts": 8
+        }
+      },
+      {
+        "file": "jci-133-165673-s110.xlsx",
+        "valid": true,
+        "sheet_count": 3,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "jci-133-165673-s111.xlsx",
+        "valid": true,
+        "sheet_count": 8,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 8,
+          "midpoint_alerts": 1
+        }
+      },
+      {
+        "file": "jci-133-165673-s112.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      },
+      {
+        "file": "jci-133-165673-s113.xlsx",
+        "valid": true,
+        "sheet_count": 2,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 2
+        }
+      },
+      {
+        "file": "jci-133-165673-s114.xlsx",
+        "valid": true,
+        "sheet_count": 18,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 5
+        }
+      },
+      {
+        "file": "jci-133-165673-s115.xlsx",
+        "valid": true,
+        "sheet_count": 5,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 4,
+          "exact_clones": 4
+        }
+      },
+      {
+        "file": "jci-133-165673-s116.xlsx",
+        "valid": true,
+        "sheet_count": 4,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      },
+      {
+        "file": "jci-133-165673-s117.xlsx",
+        "valid": true,
+        "sheet_count": 3,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "exact_clones": 25
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.1172/jci207142",
+    "is_seed": false,
+    "tier": "CLEAN_FP_CLEARED",
+    "verdict": "CLEAN (all automated alerts cleared as benign SPR Biacore shared time-axis _X columns and discrete low-count RNA/expression fractions)",
+    "notes": "jci-136-207142-s229.xlsx (wf=0). Fig 4G clones/affine alerts strictly affect _X time-axis columns (-27.6 s onward) across serial dilution cycles (0.0098-0.625 uM). Fig 4I exact C==D matches (25/9,765 genes) span only 6 discrete low-count/quantized values [0.00198, 0.00295, 0.00487, 0.0086, 0.21794, 0.36816]. Guardrail #7: CLEAN.",
+    "pmcid": "PMC13819685",
+    "workbooks": [
+      {
+        "file": "jci-136-207142-s229.xlsx",
+        "valid": true,
+        "sheet_count": 90,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "exact_clones": 5,
+          "affine_ratio_alerts": 20
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.1038/s41467-026-77904-3",
+    "is_seed": false,
+    "tier": "CLEAN_FP_CLEARED",
+    "verdict": "CLEAN (all automated alerts cleared as benign clusterProfiler GO/GSEA identities & Seurat FindMarkers pct.1/pct.2 rounding)",
+    "notes": "12 workbooks (MOESM3-MOESM16, wf=0). Affine alerts: RichFactor vs FoldEnrichment (exact GO mathematical identity) and p.adjust vs qvalue. Midpoint alerts: Seurat FindMarkers pct.1=2*pct.2 when p_val_adj=0.0. Comments in MOESM8 are standard Metascape header tooltips. Guardrail #7: CLEAN on inspected workbooks.",
+    "pmcid": "PMC13686971",
+    "workbooks": [
+      {
+        "file": "41467_2026_77904_MOESM10_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 3,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "affine_ratio_alerts": 1
+        }
+      },
+      {
+        "file": "41467_2026_77904_MOESM11_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "41467_2026_77904_MOESM12_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 3,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "affine_ratio_alerts": 1
+        }
+      },
+      {
+        "file": "41467_2026_77904_MOESM13_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 4,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "41467_2026_77904_MOESM16_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 17,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "41467_2026_77904_MOESM3_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 3,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "affine_ratio_alerts": 2
+        }
+      },
+      {
+        "file": "41467_2026_77904_MOESM4_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 3,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "affine_ratio_alerts": 2
+        }
+      },
+      {
+        "file": "41467_2026_77904_MOESM5_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 13,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 12,
+          "midpoint_alerts": 3
+        }
+      },
+      {
+        "file": "41467_2026_77904_MOESM6_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      },
+      {
+        "file": "41467_2026_77904_MOESM7_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 2,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "41467_2026_77904_MOESM8_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 2,
+        "workbook_total_formulas": 0,
+        "comment_count": 8,
+        "alert_counts": {}
+      },
+      {
+        "file": "41467_2026_77904_MOESM9_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 2,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.1038/s41392-022-00915-1",
+    "is_seed": false,
+    "tier": "CLEAN_FP_CLEARED",
+    "verdict": "CLEAN (all automated alerts cleared as standard MAGeCK CRISPR screen output)",
+    "notes": "41392_2022_915_MOESM2_ESM.xlsx (wf=0). neg|lfc === pos|lfc across 18,625 genes is standard MAGeCK gene_summary output format; neg|score vs neg|p-value ties near 0.99999 are standard RRA permutation rounding. Guardrail #7: CLEAN.",
+    "pmcid": "PMC8977349",
+    "workbooks": [
+      {
+        "file": "41392_2022_915_MOESM2_ESM.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "exact_clones": 3
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.1182/bloodadvances.2022007891",
+    "is_seed": false,
+    "tier": "CLEAN_FP_CLEARED",
+    "verdict": "CLEAN (all automated alerts cleared as standard MAGeCK CRISPR screen output)",
+    "notes": "BLOODA_ADV-2022-007891-mmc1/mmc2.xlsx (wf=0). Identical MAGeCK format (neg|lfc === pos|lfc across 18,481 genes). Guardrail #7: CLEAN.",
+    "pmcid": "PMC9649996",
+    "workbooks": [
+      {
+        "file": "BLOODA_ADV-2022-007891-mmc1.xlsx",
+        "valid": true,
+        "sheet_count": 2,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "BLOODA_ADV-2022-007891-mmc2.xlsx",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": 0,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1,
+          "exact_clones": 3
+        }
+      }
+    ],
+    "double_upload_alerts": 0
+  },
+  {
+    "doi": "10.3389/fonc.2020.541330",
+    "is_seed": false,
+    "tier": "CLEAN_FP_CLEARED",
+    "verdict": "CLEAN (single benign legacy .xls decimal quantization alert in ImmuneDiff table)",
+    "notes": "3 legacy .XLS workbooks (Table_2.XLS ImmuneDiff: dec_total=5,348, p_adj=9.27e-18, p_asc=0.60, benign bioinformatics rounding).",
+    "pmcid": "PMC7538811",
+    "workbooks": [
+      {
+        "file": "Table_1.XLS",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": null,
+        "comment_count": 0,
+        "alert_counts": {}
+      },
+      {
+        "file": "Table_2.XLS",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": null,
+        "comment_count": 0,
+        "alert_counts": {
+          "keyboard_walk_alerts": 1
+        }
+      },
+      {
+        "file": "Table_4.XLS",
+        "valid": true,
+        "sheet_count": 1,
+        "workbook_total_formulas": null,
+        "comment_count": 0,
+        "alert_counts": {}
+      }
+    ],
+    "double_upload_alerts": 0
+  }
+]

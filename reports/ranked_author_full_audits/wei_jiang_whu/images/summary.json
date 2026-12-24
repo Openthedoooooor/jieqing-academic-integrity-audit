@@ -1,0 +1,94 @@
+{
+  "rank": 126,
+  "author": "Wei Jiang (蒋卫)",
+  "institution": "Medical Research Institute, Wuhan University / Zhongnan Hospital of Wuhan University",
+  "orcid": "0000-0002-6463-7356",
+  "openalex_id": "A5100698474",
+  "seed_dois": [
+    "10.1038/s41467-022-32295-z",
+    "10.1038/s41467-024-54151-y"
+  ],
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage CV + High-Res Visual Gate)",
+  "corpus_denominators": {
+    "total_verified_papers": 70,
+    "verified_by_era": {
+      "2022-2026": 35,
+      "pre-2022": 35
+    },
+    "verified_by_position": {
+      "last": 33,
+      "middle": 31,
+      "first": 6
+    },
+    "verified_with_pmcid": 42,
+    "pmcid_by_era": {
+      "2022-2026": 23,
+      "pre-2022": 19
+    },
+    "pmcid_by_position": {
+      "last": 22,
+      "middle": 17,
+      "first": 3
+    },
+    "rejected_homonyms_total": 19,
+    "rejected_by_reason": {
+      "pubmed_failed_strict_firewall": 16,
+      "epmc_failed_strict_firewall": 1,
+      "other_whu_hospital_homonym": 2
+    }
+  },
+  "oa_image_harvest": {
+    "source": "AWS S3 pmc-oa-opendata (legal OA native figures + JATS XML)",
+    "pmcid_papers_attempted": 42,
+    "papers_with_readable_panels": 38,
+    "papers_unavailable": 4,
+    "unavailable_pmcids": [
+      "PMC9395553 (Correction notice)",
+      "PMC7469518",
+      "PMC7721200",
+      "PMC3541667"
+    ],
+    "total_raw_figures_harvested": 216,
+    "total_subpanels_indexed": 1148,
+    "panels_feature_extracted": 1121,
+    "panels_skipped_low_texture": 27
+  },
+  "cv_screening": {
+    "intra_pairs_checked": 25007,
+    "cross_pairs_screened_stage1": 627760,
+    "cross_pairs_checked_stage2": 986,
+    "total_cv_candidates": 69,
+    "by_pair_type": {
+      "intra_figure": 62,
+      "intra_paper_cross_fig": 7,
+      "cross_paper": 0
+    },
+    "by_transform": {
+      "translation_or_scale": 69
+    },
+    "plates_rendered": 26,
+    "plates_visually_inspected_high_res": 26
+  },
+  "findings": {
+    "confirmed_L1": 0,
+    "confirmed_L2": 0,
+    "confirmed_L3": 0,
+    "cross_paper_duplications": 0,
+    "intra_paper_duplications": 0,
+    "benign_visual_rejections": 26,
+    "seed_crossref_status": {
+      "10.1038/s41467-022-32295-z": "clean (no retraction/EoC/correction)",
+      "10.1038/s41467-024-54151-y": "clean (no retraction/EoC/correction)"
+    },
+    "published_corrections_in_corpus": [
+      {
+        "target_pmcid": "PMC9339430",
+        "target_doi": "10.1186/s13619-022-00125-8",
+        "correction_pmcid": "PMC9395553",
+        "correction_doi": "10.1186/s13619-022-00134-7",
+        "title": "Correction: Stepwise differentiation of functional pancreatic beta cells from human pluripotent stem cells."
+      }
+    ]
+  },
+  "overall_verdict": "CLEAN (0 L1/L2/L3 image integrity findings across 38 readable OA papers / 1,148 panels)"
+}

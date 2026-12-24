@@ -1,0 +1,83 @@
+{
+  "rank": 121,
+  "author": "Qingjun Zhou (周庆军)",
+  "institution": "Shandong First Medical University / Shandong Eye Institute",
+  "orcid": "0000-0002-7770-9275",
+  "openalex_id": "A5037001394",
+  "seeds": [
+    "10.1038/s41467-025-60476-z",
+    "10.1167/iovs.67.2.16"
+  ],
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage CV + High-Res Local Visual Gate)",
+  "homonym_firewall": {
+    "sources_used": ["EuropePMC OPEN_ACCESS (ORCID + exact name + Shandong/Qingdao/Eye)", "Seed DOI verification"],
+    "note": "OpenAlex author works query returned 0 (transient rate limit); PubMed ESearch returned 0 on second run after fixing reference-list XML bleed xpath. All 90 harvested PMCIDs were strictly verified via EuropePMC core metadata + exact author name/ORCID + eye/ophthalmology/Shandong affiliation firewall.",
+    "rejected_homonyms_count": 3,
+    "verified_corpus_total": 91,
+    "verified_with_pmcid": 90,
+    "both_seeds_included": true
+  },
+  "harvest": {
+    "papers_targeted": 90,
+    "papers_with_panels": 90,
+    "papers_s3_native_figs": 89,
+    "papers_s3_pdf_embedded": 1,
+    "papers_unavailable": 0,
+    "total_native_figs": 636,
+    "total_panels": 2781
+  },
+  "denominators_scanned_clean": {
+    "total_papers_scanned": 90,
+    "clean_papers": 88,
+    "l1_papers": 0,
+    "l2_papers": 2,
+    "l3_informational_correction_pairs": 1,
+    "by_era": {
+      "pre-2022": {"total": 30, "l1": 0, "l2": 2, "clean": 28},
+      "2022-2026": {"total": 60, "l1": 0, "l2": 0, "clean": 60}
+    },
+    "by_role": {
+      "last_or_corr": {"total": 26, "l1": 0, "l2": 0, "clean": 26},
+      "first": {"total": 2, "l1": 0, "l2": 0, "clean": 2},
+      "middle": {"total": 62, "l1": 0, "l2": 2, "clean": 60}
+    },
+    "by_era_x_role": {
+      "pre-2022|last_or_corr": {"total": 9, "l1": 0, "l2": 0, "clean": 9},
+      "pre-2022|first": {"total": 1, "l1": 0, "l2": 0, "clean": 1},
+      "pre-2022|middle": {"total": 20, "l1": 0, "l2": 2, "clean": 18},
+      "2022-2026|last_or_corr": {"total": 17, "l1": 0, "l2": 0, "clean": 17},
+      "2022-2026|first": {"total": 1, "l1": 0, "l2": 0, "clean": 1},
+      "2022-2026|middle": {"total": 42, "l1": 0, "l2": 0, "clean": 42}
+    }
+  },
+  "cv_screening": {
+    "total_panels_indexed": 2781,
+    "panels_feature_extracted": 2616,
+    "panels_skipped_low_texture": 165,
+    "papers_represented": 89,
+    "intra_pairs_checked": 52843,
+    "cross_pairs_screened_stage1": 3420420,
+    "cross_pairs_checked_stage2": 8101,
+    "total_cv_candidates": 372,
+    "by_pair_type": {
+      "intra_figure": 304,
+      "intra_paper_cross_fig": 58,
+      "cross_paper": 10
+    },
+    "by_transform": {
+      "translation_or_scale": 369,
+      "rot19": 1,
+      "rot30": 1,
+      "rot180": 1
+    },
+    "plates_visually_inspected_high_res": 29
+  },
+  "findings_summary": {
+    "L1_count": 0,
+    "L2_count": 2,
+    "benign_publisher_correction_cross_paper": 1,
+    "fp_rejected_after_visual_gate": 26,
+    "last_or_corr_findings": 0,
+    "seeds_clean": true
+  }
+}

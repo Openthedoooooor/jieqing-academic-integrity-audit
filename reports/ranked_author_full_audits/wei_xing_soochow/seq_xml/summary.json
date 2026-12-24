@@ -1,0 +1,144 @@
+{
+  "rank": 128,
+  "author": "Wei Xing (邢伟)",
+  "orcid": "0000-0003-2140-2685",
+  "openalex_id": "A5100786633",
+  "affiliation_verified": "Department of Radiology / Medical Imaging, The Third Affiliated Hospital of Soochow University (Changzhou First People's Hospital), Changzhou, Jiangsu, China",
+  "audit_date_utc": "2026-12-24T12:25:40Z",
+  "modality": "Modality 2 (Clinical / Radiomics Closed-Form Table Math + Biomedical Statcheck + Primer BLAST + ICLAC v14)",
+  "corpus_funnel": {
+    "candidate_pmids": 152,
+    "efetch_parsed": 152,
+    "kept_clean": 125,
+    "keep_reasons": {
+      "full_name_paper_level_soochow_changzhou_radiology": 6,
+      "full_name_soochow_changzhou_radiology": 101,
+      "exact_orcid_match": 18
+    },
+    "rejected_homonyms": 27,
+    "reject_reasons": {
+      "affiliation_not_verified_soochow_changzhou": 22,
+      "initials_only_no_orcid_or_aff": 3,
+      "other_institution_homonym": 2
+    },
+    "ciac_electrochemistry_leaks": 0,
+    "year_range": "2009-2026",
+    "kept_with_pmcid": 55,
+    "xml_harvested_ok": 47,
+    "xml_harvest_breakdown": {
+      "europepmc": 35,
+      "unavailable": 8,
+      "ncbi_efetch_pmc": 12
+    },
+    "xml_unavailable_pmcids": [
+      "PMC6448058",
+      "PMC6612101",
+      "PMC7407351",
+      "PMC10930176",
+      "PMC11027259",
+      "PMC11031534",
+      "PMC12875898",
+      "PMC13386025"
+    ],
+    "xml_parsed_ok": 47,
+    "tables_audited": 153
+  },
+  "live_notices": {
+    "pubmed_notices": [
+      {
+        "pmid": "32775011",
+        "doi": "",
+        "year": "2020",
+        "pub_type": "Published Erratum",
+        "title": "Erratum: Magnetic resonance imaging monitoring therapeutic response to dendritic cell vaccine in murine orthotopic pancr"
+      },
+      {
+        "pmid": "38532350",
+        "doi": "10.1186/s12880-024-01243-2",
+        "year": "2024",
+        "pub_type": "Published Erratum",
+        "title": "Correction: Evaluating renal iron overload in diabetes mellitus by blood oxygen level-dependent magnetic resonance imagi"
+      }
+    ],
+    "crossref_checked": 125,
+    "crossref_with_notices": [
+      {
+        "doi": "10.1186/s12880-022-00939-7",
+        "pmid": "36401188",
+        "status": "ok",
+        "notices": [
+          {
+            "field": "updated-by",
+            "type": "correction",
+            "label": "Correction",
+            "doi": "10.1186/s12880-024-01243-2",
+            "updated": {
+              "date-parts": [
+                [
+                  2024,
+                  3,
+                  26
+                ]
+              ],
+              "date-time": "2024-03-26T00:00:00Z",
+              "timestamp": 1711411200000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "seed_reverification": {
+    "10.3389/fonc.2023.1118351": "L1_CONFIRMED (PMC10036756 Table 1: 5 accuracy_outside_sens_spec rows, gap 0.010-0.040)",
+    "10.1186/s13244-024-01623-w": "L1_CONFIRMED (PMC10973314 Table 4: 3 accuracy_outside_sens_spec rows with Sens=1.00 & Acc<Spec, gap 0.030-0.050)"
+  },
+  "audit_totals": {
+    "l1_papers_confirmed": 6,
+    "l1_seeds_reverified": 2,
+    "l1_net_new_papers": 4,
+    "l1_net_new_senior_author": 3,
+    "l1_net_new_middle_author_typo_likely": 1,
+    "total_verified_table_math_issues": 14,
+    "statcheck_tests_parsed": 5,
+    "statcheck_mismatches": 0,
+    "statcheck_decision_errors": 0,
+    "iclac_v14_entries_loaded": 608,
+    "iclac_v14_normalized_keys": 620,
+    "iclac_v14_raw_lexical_hits": 3,
+    "iclac_v14_confirmed_hits": 0,
+    "oligo_pairs_found": 1,
+    "oligo_pairs_blast_verified_clean": 1,
+    "oligo_blast_errors": 0
+  },
+  "iclac_rejected_fps": [
+    {
+      "pmcid": "PMC11149539",
+      "iclac_id": "ICLAC-00063",
+      "token": "HEK",
+      "reason": "Authentic HEK 293 T line, not misidentified HEK entry"
+    },
+    {
+      "pmcid": "PMC12078595",
+      "iclac_id": "ICLAC-00274",
+      "token": "TE-13",
+      "reason": "MRI Echo Time 'TE 13 ms', not esophageal cancer cell line TE-13"
+    },
+    {
+      "pmcid": "PMC12602669",
+      "iclac_id": "ICLAC-00172",
+      "token": "AKI",
+      "reason": "Clinical abbreviation for Acute Kidney Injury, not cell line AKI"
+    }
+  ],
+  "primer_blast_verification": [
+    {
+      "pmcid": "PMC10979243",
+      "doi": "10.1016/j.heliyon.2024.e28172",
+      "target_gene": "MTCH2",
+      "forward": "CATGTACGTGAAAGTGCTCATCC",
+      "reverse": "TCACTCTCCTGGTAATGCTGT",
+      "human_hit": "ENST00000302503.8 (MTCH2), 100.0% identity, 0 mm, plus (157-179) / minus (390-370), 234 bp amplicon",
+      "verdict": "VERIFIED_CLEAN"
+    }
+  ]
+}

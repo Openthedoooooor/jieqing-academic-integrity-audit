@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "rank": 130,
+    "author": "Weidong Han (PLA 301 Hospital / Nankai University)",
+    "orcid": "0000-0003-3207-3899",
+    "openalex_id": "A5067287490",
+    "seed_dois": [
+      "10.1038/s41467-020-20696-x",
+      "10.1038/s41467-024-51495-3"
+    ],
+    "seed_status": {
+      "10.1038/s41467-020-20696-x": {
+        "pmcid": "PMC7814040",
+        "crossref_updates": 0,
+        "mod2_verdict": "CLEAN"
+      },
+      "10.1038/s41467-024-51495-3": {
+        "pmcid": "PMC11322526",
+        "crossref_updates": 0,
+        "mod2_verdict": "CLEAN (table AE percentages exact for n=18 cohort)"
+      }
+    },
+    "corpus_denominators": {
+      "merged_candidates": 416,
+      "rejected_zju_srrsh_homonyms": 5,
+      "rejected_other_non_pla": 90,
+      "rejected_pla301_dept_homonyms": 3,
+      "clean_accepted_pla301_papers": 318,
+      "clean_papers_with_pmcid": 184,
+      "oa_jats_xmls_scanned": 159,
+      "esm_files_scanned": 91,
+      "springer_cdn_503_skips": 1,
+      "openalex_note": "HTTP 429 shared IP daily quota exhausted; anchored strictly on EuropePMC ORCID 0000-0003-3207-3899 + PubMed EFetch XML + PLA 301 affiliation verification."
+    },
+    "modality2_counts": {
+      "unique_oligos_extracted": 535,
+      "oligos_by_type": {
+        "sgRNA": 17,
+        "primer": 459,
+        "ChIP_promoter": 18,
+        "sgRNA_special_context": 2,
+        "siRNA": 15,
+        "construct_cloning": 4,
+        "primer_special_context": 19,
+        "shRNA": 1
+      },
+      "confirmed_l1_findings": 0,
+      "confirmed_l2_primer_mismatches": 2,
+      "confirmed_l2_iclac_table1_papers": 3,
+      "iclac_raw_hits": 15,
+      "iclac_fps_excluded": 7,
+      "statcheck_gross_inconsistencies": 0,
+      "or_hr_rr_ci_inconsistencies": 0,
+      "confirmed_table_math_contradictions": 0,
+      "pubmed_retractions_in_clean_corpus": 0,
+      "pubmed_errata_in_clean_corpus": 7
+    }
+  },
+  "l2_primer_findings": [
+    {
+      "severity": "L2",
+      "category": "wrong_target_primer_plus_typo",
+      "pmcid": "PMC4440823",
+      "doi": "10.1371/journal.pone.0126715",
+      "year": "2015",
+      "title": "Hypoxia pretreatment of bone marrow mesenchymal stem cells facilitates angiogenesis by improving the function of endothelial cells in diabetic rats with lower ischemia.",
+      "claimed_target": "Rat Mmp-9 (MMP9)",
+      "forward_primer": "TGACATCTATGCAATGGGCTTAGTAT",
+      "reverse_primer": "CTTGGTGGATTVVGCCAAT",
+      "verification": {
+        "rat_Mmp9_NM_031055.2_match": false,
+        "rat_Tgfbr1_NM_012775.3_match": "26/26 (100%) exact match at pos 1232",
+        "human_TGFBR1_blast": "26/26 (100%, 0 mm)",
+        "mouse_Tgfbr1_blast": "24/24 (100%, 0 mm)",
+        "reverse_primer_note": "Contains non-canonical degenerate/typo characters 'VV' in 'CTTGGTGGATTVVGCCAAT'."
+      },
+      "attribution_note": "Weidong Han (PLA 301, Institute of Basic Medicine Science) is a co-author; primary primer table entry error."
+    },
+    {
+      "severity": "L2",
+      "category": "wrong_target_primer_gene_conflation",
+      "pmcid": "PMC5350397",
+      "doi": "10.1155/2017/3738071",
+      "year": "2017",
+      "title": "A Conditioned Medium of Umbilical Cord Mesenchymal Stem Cells Overexpressing Wnt7a Promotes Wound Repair and Regeneration of Hair Follicles in Mice.",
+      "claimed_target": "Human K6 (Keratin 6; KRT6A/B/C)",
+      "forward_primer": "ACGGAAACTACTACGGCGAC",
+      "reverse_primer": "GGCCTTCGTATCCACAGCAC",
+      "verification": {
+        "human_KRT6A_NM_005554.4_match": false,
+        "human_KRT6B_NM_005555.4_match": false,
+        "human_KRT6C_NM_173086.5_match": false,
+        "human_KRTAP6_2_blast": "F=20/20 (100%, pos 45-64) and R=20/20 (100%, pos 95-76) exact match to KRTAP6-2 (chr21q22.11, 51 bp amplicon), NOT keratin 6 (chr12q13.13)."
+      },
+      "attribution_note": "Gene-name conflation between K6 (KRT6A/B/C) and KRTAP6-2 (keratin-associated protein 6-2); Methods WB uses anti-K6/K16 antibodies."
+    }
+  ],
+  "l2_iclac_findings": [
+    {
+      "severity": "L2",
+      "category": "iclac_v14_table1_primary_lab_use",
+      "pmcid": "PMC6160382",
+      "doi": "10.1007/s13238-017-0384-8",
+      "year": "2018",
+      "title": "Effective and persistent antitumor activity of HER2-directed CAR-T cells against gastric cancer cells in vitro and in vivo.",
+      "cell_lines": [
+        "MGC-803 (written MGC803; HeLa hybrid / unknown)",
+        "BGC-823 (written BGC823; HeLa)",
+        "SGC-7901 (written 7901; HeLa)"
+      ],
+      "iclac_table": "Table 1 (no_authentic_stock)",
+      "usage_context": "Primary HER2+ gastric cancer target cell lines in CAR-T cytotoxicity assays.",
+      "attribution_note": "Bio-therapeutic Department, Chinese PLA General Hospital (Weidong Han corresponding author)."
+    },
+    {
+      "severity": "L2",
+      "category": "iclac_v14_table1_primary_lab_use",
+      "pmcid": "PMC5788625",
+      "doi": "10.18632/oncotarget.23249",
+      "year": "2018",
+      "title": "The functional mechanism of miR-125b in gastric cancer and its effect on the chemosensitivity of cisplatin.",
+      "cell_lines": [
+        "MGC-803 (HeLa hybrid / unknown)",
+        "SGC-7901 (HeLa)",
+        "BGC-823 (HeLa)"
+      ],
+      "iclac_table": "Table 1 (no_authentic_stock)",
+      "usage_context": "Primary gastric cancer cell line panel including in vivo MGC-803 tumor growth.",
+      "related_notice": "10.18632/oncotarget.27405 (2020 Published Erratum)",
+      "attribution_note": "Department of Molecular Biology, School of Life Sciences, Chinese PLA General Hospital."
+    },
+    {
+      "severity": "L2",
+      "category": "iclac_v14_table1_primary_lab_use",
+      "pmcid": "PMC3798955",
+      "doi": "10.1038/bjc.2013.548",
+      "year": "2013",
+      "title": "Long non-coding RNA HOTAIR, a driver of malignancy, predicts negative prognosis and exhibits oncogenic activity in esophageal squamous cell carcinoma.",
+      "cell_lines": [
+        "BIC-1 (written BIC1; SW-480/SW-620)",
+        "TE-3 (written TE3; synonymous TE-2/3/7/12/13)",
+        "TE-7 (written TE7; synonymous)"
+      ],
+      "iclac_table": "Table 1 (no_authentic_stock)",
+      "usage_context": "Esophageal cancer cell line panel cultured in RPMI-1640.",
+      "attribution_note": "Department of Molecular Biology, Institute of Basic Medicine, Chinese PLA General Hospital."
+    }
+  ],
+  "zero_fp_controls_verified": [
+    {
+      "pmcid": "PMC8977349",
+      "doi": "10.1038/s41392-022-00915-1",
+      "item": "sgNOXA-1 & sgNOXA-2",
+      "verdict": "NOT_ERROR",
+      "reason": "sgNOXA-1 exact rc match to PMAIP1 (NM_021127.3 pos 188). sgNOXA-2 explicitly from CRISPR Brunello library targeting NOXA (likely exon-intron boundary; only 15/20 partial mRNA hit to IL10RB)."
+    },
+    {
+      "pmcid": "PMC2654660",
+      "doi": "10.1186/1471-2407-9-75",
+      "item": "Id2 siRNA & NM_002166",
+      "verdict": "NOT_ERROR",
+      "reason": "NM_002166 verified as Homo sapiens ID2 mRNA via NCBI; SLK hit was on the universal negative control siRNA (ttctccgaacgtgcacgt)."
+    },
+    {
+      "pmcid": "PMC11322526",
+      "doi": "10.1038/s41467-024-51495-3",
+      "item": "Table 2 Study-related AEs n(%)",
+      "verdict": "NOT_ERROR",
+      "reason": "Reported 3(16.67%) and 1(5.56%) match ELI 84 mg arm (n=18) exactly; raw alert was column-header shift to ELI 168 mg (n=13)."
+    }
+  ],
+  "iclac_false_positives_excluded": [
+    {
+      "match": "CCL3 / Ccl3",
+      "pmcids": [
+        "PMC10186650",
+        "PMC13155291"
+      ],
+      "reason": "Chemokine gene symbol, not cell line"
+    },
+    {
+      "match": "CCL13",
+      "pmcids": [
+        "PMC7538811"
+      ],
+      "reason": "Chemokine gene symbol in GO/KEGG table"
+    },
+    {
+      "match": "MT-ND1",
+      "pmcids": [
+        "PMC12996283"
+      ],
+      "reason": "Mitochondrial DNA gene (MT-ND1)"
+    },
+    {
+      "match": "MA1-41000",
+      "pmcids": [
+        "PMC13260810"
+      ],
+      "reason": "Invitrogen NOXA antibody catalog number"
+    },
+    {
+      "match": "d17",
+      "pmcids": [
+        "PMC4773547"
+      ],
+      "reason": "Timepoint 'day 17' in wound healing table"
+    },
+    {
+      "match": "T-33",
+      "pmcids": [
+        "PMC8115146"
+      ],
+      "reason": "Substring of 'CAR T-33' clinical trial review text"
+    }
+  ],
+  "pubmed_errata_clean_corpus": [
+    {
+      "year": "2026",
+      "doi": "10.1038/s41423-026-01478-9",
+      "pmid": "43120064",
+      "pmcid": "",
+      "title": "Author Correction: Phase I study of CAR-T cells with PD-1 and TCR disruption in mesothelin-positive solid tumors.",
+      "pub_type": [
+        "Published Erratum"
+      ]
+    },
+    {
+      "year": "2021",
+      "doi": "10.1186/s13045-021-01154-7",
+      "pmid": "34556168",
+      "pmcid": "PMC8461995",
+      "title": "Correction to: Anti-PD-1 antibodies as a salvage therapy for patients with diffuse large B cell lymphoma who progressed/relapsed after CART19/20 therapy.",
+      "pub_type": [
+        "Published Erratum"
+      ]
+    },
+    {
+      "year": "2020",
+      "doi": "10.7554/elife.57666",
+      "pmid": "32297858",
+      "pmcid": "PMC7162650",
+      "title": "Correction: Blockade of the LRP16-PKR-NF-κB signaling axis sensitizes colorectal carcinoma cells to DNA-damaging cytotoxic therapy.",
+      "pub_type": [
+        "Published Erratum"
+      ]
+    },
+    {
+      "year": "2016",
+      "doi": "10.1038/onc.2015.28",
+      "pmid": "26865224",
+      "pmcid": "",
+      "title": "CKIP-1 acts as a colonic tumor suppressor by repressing oncogenic Smurf1 synthesis and promoting Smurf1 autodegradation.",
+      "pub_type": [
+        "Published Erratum"
+      ]
+    },
+    {
+      "year": "2020",
+      "doi": "10.1186/s13045-020-00878-2",
+      "pmid": "32423426",
+      "pmcid": "PMC7236305",
+      "title": "Correction to: Bispecific CAR-T cells targeting both CD19 and CD22 for therapy of adults with relapsed or refractory B cell acute lymphoblastic leukemia.",
+      "pub_type": [
+        "Journal Article",
+        "Published Erratum"
+      ]
+    },
+    {
+      "year": "2020",
+      "doi": "10.18632/oncotarget.27405",
+      "pmid": "32064053",
+      "pmcid": "PMC6996912",
+      "title": "Correction: The functional mechanism of miR-125b in gastric cancer and its effect on the chemosensitivity of cisplatin.",
+      "pub_type": [
+        "Published Erratum"
+      ]
+    },
+    {
+      "year": "2018",
+      "doi": "10.1007/s13238-017-0427-1",
+      "pmid": "28646361",
+      "pmcid": "PMC6160388",
+      "title": "Erratum to: Chimeric antigen receptor (CAR)-modified natural killer cell-based immunotherapy and immunological synapse formation in cancer and HIV.",
+      "pub_type": [
+        "Journal Article",
+        "Published Erratum"
+      ]
+    }
+  ]
+}

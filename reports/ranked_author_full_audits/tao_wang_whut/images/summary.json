@@ -1,0 +1,83 @@
+{
+  "rank": 125,
+  "author": "Tao Wang",
+  "author_cn": "王涛",
+  "institution": "Wuhan University of Technology",
+  "orcid": "0000-0002-5887-534X",
+  "openalex_id": "A5100453558",
+  "seed_dois": [
+    "10.1038/s41467-023-42071-2",
+    "10.1038/s41467-024-51359-w"
+  ],
+  "seed_pmcids": {
+    "10.1038/s41467-023-42071-2": "PMC10562425",
+    "10.1038/s41467-024-51359-w": "PMC11316771"
+  },
+  "modality": "Modality 3: Materials/Photovoltaics-Safe Legal OA Image Forensics",
+  "homonym_firewall": {
+    "raw_unique_candidates": 229,
+    "verified_total_papers": 206,
+    "verified_pmcid_papers_pass1": 15,
+    "verified_pmcid_papers_final": 11,
+    "rejected_homonyms_or_unverified_total": 27,
+    "pass2_dropped_pmcids": {
+      "PMC7885730": "rejected_homonym_sheffield_eee_gan_led_tao_wang",
+      "PMC6428818": "rejected_homonym_sheffield_eee_ito_nanowire_tao_wang",
+      "PMC10724388": "rejected_homonym_whut_electrocatalysis_no_orcid_no_coauthor",
+      "PMC7229212": "rejected_unverified_chiangmai_tio2_no_orcid_no_coauthor"
+    }
+  },
+  "oa_harvest": {
+    "source": "AWS S3 pmc-oa-opendata (legal OA native figures + JATS XML captions)",
+    "papers_targeted": 11,
+    "papers_harvested_with_panels": 11,
+    "papers_s3_native_figs": 11,
+    "papers_s3_pdf_embedded": 0,
+    "papers_unavailable": 0,
+    "total_native_figs": 72,
+    "total_panels": 271,
+    "panels_feature_extracted": 265,
+    "panels_skipped_low_texture": 6
+  },
+  "cv_screening": {
+    "method": "2-Stage dHash + dihedral + RootSIFT + RANSAC Homography + Bio-HP-NCC",
+    "intra_pairs_checked": 3952,
+    "cross_pairs_screened_stage1": 34980,
+    "cross_pairs_checked_stage2": 28,
+    "total_cv_candidates": 111,
+    "by_pair_type": {
+      "cross_paper": 2,
+      "intra_paper_cross_fig": 47,
+      "intra_figure": 62
+    },
+    "plates_rendered": 26,
+    "plates_visually_inspected": 18
+  },
+  "crossref_update_status": {
+    "papers_checked": 11,
+    "retractions": 0,
+    "expressions_of_concern": 0,
+    "errata_or_corrections": 0
+  },
+  "findings_summary": {
+    "L3_critical": 0,
+    "L2_major": 0,
+    "L1_minor": 0,
+    "benign_attributed_review_reproductions": 2,
+    "benign_materials_pv_false_positives": 109,
+    "overall_verdict": "CLEAN (0% FP — no unattributed or suspicious image duplications identified in the 11-paper legal OA PMCID corpus)"
+  },
+  "clean_corpus": [
+    {"pmcid": "PMC13337997", "year": 2026, "doi": "10.1007/s40820-026-02268-8", "reason": "exact_name+target_inst+coauthor"},
+    {"pmcid": "PMC13496198", "year": 2026, "doi": "10.1126/sciadv.aeg8624", "reason": "exact_name+whut+verified_coauthor_cluster_of_orcid_PMC8748545"},
+    {"pmcid": "PMC12648560", "year": 2025, "doi": "10.1093/nsr/nwaf440", "reason": "orcid_confirmed+affil"},
+    {"pmcid": "PMC11316771", "year": 2024, "doi": "10.1038/s41467-024-51359-w", "reason": "seed_doi"},
+    {"pmcid": "PMC10562425", "year": 2023, "doi": "10.1038/s41467-023-42071-2", "reason": "seed_doi"},
+    {"pmcid": "PMC8748545", "year": 2022, "doi": "10.1038/s41467-021-27746-y", "reason": "orcid_confirmed+affil"},
+    {"pmcid": "PMC7610334", "year": 2020, "doi": "10.1002/advs.202000421", "reason": "orcid_confirmed+affil"},
+    {"pmcid": "PMC6096983", "year": 2018, "doi": "10.1002/advs.201800434", "reason": "exact_name+whut+sheffield_lidzey_coauthor_domain"},
+    {"pmcid": "PMC5431063", "year": 2017, "doi": "10.1038/s41598-017-01505-w", "reason": "orcid_confirmed+affil"},
+    {"pmcid": "PMC4746663", "year": 2016, "doi": "10.1038/srep21632", "reason": "orcid_confirmed+affil"},
+    {"pmcid": "PMC4989462", "year": 2016, "doi": "10.1002/polb.23905", "reason": "orcid_confirmed+affil"}
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "seeds": [
+    {
+      "doi": "10.1038/s41419-019-2221-x",
+      "pmcid": "PMC6957524",
+      "pmid": "31932581",
+      "year": 2020,
+      "journal": "Cell Death & Disease",
+      "title": "SIK2 enhances synthesis of fatty acid and cholesterol in ovarian cancer cells and tumor growth through PI3K/Akt signaling pathway",
+      "cell_lines_used": "Human ovarian cancer SKOV3 (36 mentions) and A2780 (27 mentions)",
+      "live_verdict": "CONFIRMED_L1",
+      "notice_status": "CLEAN",
+      "findings": [
+        {
+          "target": "chREBP (qPCR primer pair)",
+          "source": "41419_2019_2221_MOESM7_ESM.docx (Table S2)",
+          "forward": "GAAGCCACCCTATAGCTCCC",
+          "reverse": "GAAGCCACCCTATAGCTCCC",
+          "verdict": "L1_CONFIRMED",
+          "evidence": "Forward and Reverse primers are identical (physically incapable of PCR amplification). Live blastn-short: 0 mm to mouse Mlxipl (-:3009..2990); no match to human MLXIPL (best human hit ENSG00000289688, mm=3)."
+        },
+        {
+          "target": "SREBP2 (qPCR primer pair)",
+          "source": "41419_2019_2221_MOESM7_ESM.docx (Table S2)",
+          "forward": "GCGTTCTGGAGACCATGGA",
+          "reverse": "ACAAAGTTGCTCTGAAAACAAATCA",
+          "verdict": "L1_CONFIRMED",
+          "evidence": "100% mouse Srebf2-specific primer pair (F=0 mm +:222..240, R=0 mm -:230..206). Fails human SREBF2 (F=4 mm to SREBF2; R=6 mm to BTN2A2, no human SREBF2 hit)."
+        },
+        {
+          "target": "siSREBP2 (siRNA duplex)",
+          "source": "41419_2019_2221_MOESM7_ESM.docx (Table S2)",
+          "sense": "GCGCUCUCAUUUUACCAAATT",
+          "antisense_listed": "GGAUGAUGCCAAAGGUCAAATT",
+          "verdict": "L1_CONFIRMED_NEW_CORROBORATING",
+          "evidence": "Listed sense and antisense strands are NOT reverse complements. Sense matches human SREBF2 (mm=2), while listed antisense matches human TTC39A (mm=2, plus strand, 21/22), consistent with a cross-gene copy-paste error."
+        },
+        {
+          "target": "FASN (qPCR primer pair)",
+          "source": "41419_2019_2221_MOESM7_ESM.docx (Table S2)",
+          "forward": "CTTGGGTGCCGATTACAACC",
+          "reverse": "GCCCTCCCGTACACTCACTC",
+          "verdict": "L1_CONFIRMED_NEW_CORROBORATING",
+          "evidence": "Reverse primer is 0 mm to mouse Fasn (-:7581..7562) and fails human FASN (best human LTBP3 mm=7). Forward primer has no match to human FASN (best human LINC01270 mm=6) or mouse Fasn (best mouse Gstp2 mm=7)."
+        },
+        {
+          "target": "SREBP1c (qPCR primer pair)",
+          "source": "41419_2019_2221_MOESM7_ESM.docx (Table S2)",
+          "forward": "GGAGCCATGGATTGCACATT",
+          "reverse": "CAGGAAGGCTTCCAGAGAGG",
+          "verdict": "L2_CROSS_SPECIES_NOTE",
+          "evidence": "0 mm / 0 mm to mouse Srebf1; F=3 mm / R=1 mm to human SREBF1."
+        },
+        {
+          "target": "ACC1 (qPCR primer pair)",
+          "source": "41419_2019_2221_MOESM7_ESM.docx (Table S2)",
+          "forward": "AGGAAGATGGTGTCCGCTCTG",
+          "reverse": "GGGGAGATGTGCTGGGTCAT",
+          "verdict": "L2_CROSS_SPECIES_NOTE",
+          "evidence": "F=1 mm / R=3 mm to mouse Acaca; best human hits CAMK2B (mm=2) and JAML (mm=2)."
+        }
+      ]
+    },
+    {
+      "doi": "10.1038/s41419-024-07311-3",
+      "pmcid": "PMC11668853",
+      "pmid": "39719444",
+      "year": 2024,
+      "journal": "Cell Death & Disease",
+      "title": "Ovarian cancer-derived TGF-beta1 induces cancer-associated adipocytes formation by activating SMAD3/TRIB3 pathway to establish pre-metastatic niche",
+      "cell_lines_used": "Mouse ID8 (12 mentions) and mouse 3T3-L1 adipocytes (6 mentions), C57BL/6 mice",
+      "live_verdict": "CONFIRMED_L1",
+      "notice_status": "CLEAN",
+      "findings": [
+        {
+          "target": "siTRIB3-2 (siRNA sense 5'-3')",
+          "source": "41419_2024_7311_MOESM1_ESM.pdf.bioc.json (Table S2)",
+          "sequence": "CAGAAGAATGGTACAAATCCAAG",
+          "verdict": "L1_CONFIRMED_REASSIGNED_FROM_PARSER_BUG",
+          "evidence": "Live blastn-short: 23/23 exact match (0 mm) to HUMAN VIM (Vimentin, ENST00000637053 / VIM, +:1005..1027). Zero match to human TRIB3 or mouse Trib3. Also formatted as DNA (T) instead of RNA (U) unlike siCtrl and siTRIB3-1. Prior Wave 6 parser mistakenly labeled this row as siCtrl (SEQ000180); verbatim Table S2 confirms it is listed as siTRIB3-2."
+        },
+        {
+          "target": "M-TRIB3 (qPCR reverse primer)",
+          "source": "41419_2024_7311_MOESM1_ESM.pdf.bioc.json (Table S3)",
+          "forward": "CTTTTGGAACGAGAGCAAGG",
+          "reverse": "GTGTTGTGGGTATCTGAAGG",
+          "verdict": "L2_MISMATCH_CORROBORATING",
+          "evidence": "Forward primer is 0 mm to mouse Trib3 (+:393..412). Reverse primer GTGTTGTGGGTATCTGAAGG has NO match to mouse Trib3 (best mouse Lpl mm=5; best human ENSG00000286872 mm=1). Note: M-TRIB3 row is duplicated verbatim twice in Table S3."
+        },
+        {
+          "target": "Prior Wave 6 parser artifacts cleared (0% FP)",
+          "source": "candidate_l1_review_wave6_china.json",
+          "verdict": "L3_PARSER_FP_CLEARED",
+          "evidence": "SEQ000179 (CGAGTGAGAGATGAGCCTG) is verbatim siTRIB3-1 (0 mm mouse Trib3, +:276..294), NOT siCtrl. SEQ000201 (CAAGAACAGCAACGAGTACCG, labeled 'GAA') is verbatim M-CEBP forward primer (0 mm mouse Cebpa and human CEBPA)."
+        }
+      ]
+    }
+  ],
+  "xml_oligos_summary": [
+    {
+      "pmcid": "PMC10775184",
+      "target": "TFAM (F/R)",
+      "verdict": "CLEAN_HUMAN_0MM",
+      "note": "Both AGCTCAGAACCCAGATGCAA and CCACTCCGCCCTATAAGCAT match human TFAM at 0 mm."
+    },
+    {
+      "pmcid": "PMC10775184",
+      "target": "TOMM20 (F/R)",
+      "verdict": "CLEAN_HUMAN_0MM",
+      "note": "Both AGCTGGGCTTTCCAAGTTAC and GTCAGATGGTCTACGCCCTT match human TOMM20 at 0 mm."
+    },
+    {
+      "pmcid": "PMC13383691",
+      "target": "SLC25A46 (shRNA #1/#2)",
+      "verdict": "CLEAN_HUMAN_0MM",
+      "note": "Both TTGAAACAGTGCAGAGTATGTTG and GGCTATGAAGTGCTTCCAATTAA match human SLC25A46 at 0 mm."
+    },
+    {
+      "pmcid": "PMC7821038",
+      "target": "CPT2 (siRNA #1/#2 + scramble)",
+      "verdict": "CLEAN_HUMAN_0MM",
+      "note": "CCAGTGAGAACCGAGACAT and TCTTGAATGATGGCCAGTT match human CPT2 at 0 mm; GCACTACCAGAGCTAACTCAGATAGTACT is a standard 29-nt non-targeting scramble control."
+    }
+  ],
+  "iclac_v14_hits": [
+    {
+      "pmcid": "PMC11743791",
+      "cell_line": "ND-1",
+      "registration_id": "ICLAC-00244",
+      "iclac_table": "no_authentic_stock",
+      "claimed_cell_type": "Prostate carcinoma",
+      "contaminating_cell_line": "DU-145",
+      "count": 1,
+      "snippets": [
+        "level of β-actin. The content of mtDNA was measured by normalizing MT-ND1 gene to nuclear HGB. Western blot analysis RIPA buffer was used for p"
+      ]
+    },
+    {
+      "pmcid": "PMC13383691",
+      "cell_line": "ND-1",
+      "registration_id": "ICLAC-00244",
+      "iclac_table": "no_authentic_stock",
+      "claimed_cell_type": "Prostate carcinoma",
+      "contaminating_cell_line": "DU-145",
+      "count": 1,
+      "snippets": [
+        "r the supplier's protocol. The results were expressed as the ratio of ND1 (a mitochondrial gene) to HGB (a nuclear gene) with primer sequences "
+      ]
+    },
+    {
+      "pmcid": "PMC3925644",
+      "cell_line": "SH-2",
+      "registration_id": "ICLAC-00086",
+      "iclac_table": "no_authentic_stock",
+      "claimed_cell_type": "Breast carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "count": 4,
+      "snippets": [
+        "PI3K (p85, p55, p50) bind to the phosphorylated pYXXM motif via their SH2 domains ( Figure 1A ) resulting in PI3K membrane recruitment and gene",
+        "inhibits the p110 activity by inducing conformational change. The p85 SH2 domains specifically bind to phosphotyrosine motifs (pYXXM) ( 17 ) vi",
+        "odel systems, the BH domain may posses GAP activity. In addition, the SH2 domains of p85α was found to interact with phosphorylated and activat"
+      ]
+    },
+    {
+      "pmcid": "PMC3925644",
+      "cell_line": "SH-3",
+      "registration_id": "ICLAC-00087",
+      "iclac_table": "no_authentic_stock",
+      "claimed_cell_type": "Breast carcinoma",
+      "contaminating_cell_line": "HeLa",
+      "count": 1,
+      "snippets": [
+        "wo levels. At the molecular level, it is crucial that the role of the SH3 and the BH domains of p85α in regulating the activity of the kinase i"
+      ]
+    }
+  ],
+  "statcheck": {
+    "total_parsed": 0,
+    "inconsistencies": []
+  }
+}

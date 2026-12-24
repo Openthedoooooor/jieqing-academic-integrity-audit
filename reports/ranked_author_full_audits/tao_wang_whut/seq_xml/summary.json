@@ -1,0 +1,110 @@
+{
+  "rank": 125,
+  "pi_name": "Tao Wang",
+  "pi_name_zh": "王涛",
+  "institution": "Wuhan University of Technology",
+  "orcid": "0000-0002-5887-534X",
+  "openalex_id": "A5100453558",
+  "domain": "Organic Electronics and Photovoltaics / Organic & Perovskite Solar Cells / Polymer Materials",
+  "audit_modality": "Modality 2 (Materials/Photovoltaics-Safe XML, Oligo BLAST if any, ICLAC v14 & Math/Statcheck Audit)",
+  "audit_timestamp_utc": "2026-12-24T12:17:09.384654+00:00",
+  "seeds": [
+    {
+      "doi": "10.1038/s41467-023-42071-2",
+      "pmid": "37813902",
+      "pmcid": "PMC10562425",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "title": "Electrostatic force promoted intermolecular stacking of polymer donors toward 19.4% efficiency binary organic solar cells",
+      "live_pubmed_notice": false,
+      "live_crossref_notice": false,
+      "xml_audited": true
+    },
+    {
+      "doi": "10.1038/s41467-024-51359-w",
+      "pmid": "39127750",
+      "pmcid": "PMC11316771",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "title": "Molecular interaction induced dual fibrils towards organic solar cells with certified efficiency over 20%",
+      "live_pubmed_notice": false,
+      "live_crossref_notice": false,
+      "xml_audited": true
+    }
+  ],
+  "homonym_firewall": {
+    "openalex_raw_works_count_conflated": 560,
+    "openalex_note": "Even OpenAlex A5100453558 shows multi-institution homonym conflation (e.g., Sinopec, Jingdezhen Ceramic Institute); corpus anchored strictly on ORCID 0000-0002-5887-534X and EuropePMC exact full-name + WHUT + domain/co-author firewall.",
+    "epmc_orcid_query_hits": 51,
+    "epmc_strict_name_plus_whut_hits": 131,
+    "epmc_unique_candidates_screened": 147,
+    "accepted_clean_corpus": 58,
+    "accepted_breakdown": {
+      "ORCID_0000-0002-5887-534X": 51,
+      "EXACT_NAME+WHUT+DOMAIN": 5,
+      "EXACT_NAME+WHUT+COAUTHOR+DOMAIN": 2
+    },
+    "rejected_homonyms": 89,
+    "rejected_breakdown": {
+      "REJECT_INITIAL_OR_NON_WHUT_AUTHOR": 87,
+      "REJECT_NO_DOMAIN_OR_COAUTHOR_OVERLAP": 1,
+      "REJECT_NON_TARGET_DOMAIN_HOMONYM": 1
+    }
+  },
+  "live_notice_checks": {
+    "pubmed_efetch_checked": 58,
+    "pubmed_efetch_flagged": 0,
+    "crossref_checked": 58,
+    "crossref_errors": 0,
+    "crossref_notices": 0
+  },
+  "xml_audit_denominators": {
+    "accepted_with_pmcid": 12,
+    "oa_pmc_xmls_downloaded": 12,
+    "aws_s3_200_count": 0,
+    "europepmc_or_ncbi_pmc_fallback_count": 12
+  },
+  "forensic_findings": {
+    "iclac_v14_records_loaded": 608,
+    "iclac_v14_names_scanned": 866,
+    "iclac_v14_verified_mammalian_cell_hits": 0,
+    "iclac_v14_suppressed_nonbio_hits": 19,
+    "iclac_v14_suppressed_top_terms": {
+      "mixture": 7,
+      "hybrid": 7,
+      "MDS": 2,
+      "Parks": 2,
+      "Hybrid": 1
+    },
+    "genuine_biomedical_oligos_found": 0,
+    "blastn_short_triggered": false,
+    "statcheck_apa_tests_found": 0,
+    "statcheck_inconsistent": 0,
+    "pv_table_rows_audited": 23,
+    "pv_table_rows_diff_gt_0_5_pp": 1,
+    "pv_table_rows_diff_gt_1_0_pp": 0,
+    "notable_minor_discrepancies": [
+      {
+        "pmcid": "PMC7610334",
+        "doi": "10.1002/advs.202000421",
+        "year": 2020,
+        "journal": "Advanced Science",
+        "location": "Table 1, Row 1 (100 C control ZnO ETM device)",
+        "reported": {
+          "Voc_V": 1.08,
+          "Jsc_mA_cm2": 11.14,
+          "FF_pct": 43.1,
+          "PCEmax_pct": 5.91,
+          "PCEave_pct": "4.85 ± 1.05"
+        },
+        "computed_PCE_pct": 5.19,
+        "abs_diff_pp": 0.72,
+        "classification": "MINOR_REPORTING_OR_TYPO_DISCREPANCY_NON_CHAMPION_CONTROL",
+        "fair_note": "Rows 2-4 (130, 150, 200 C) match Voc*Jsc*FF/100 within <=0.04 pp (15.28 vs 15.32, 16.84 vs 16.84, 13.81 vs 13.84). Row 1 is consistent with a single-digit typo (e.g., FF=49.1% yields 5.91%) or a different scan used for PCEmax vs Voc/Jsc/FF."
+      }
+    ],
+    "data_availability_statements_present": 3,
+    "data_availability_denominator": 12
+  },
+  "overall_modality2_verdict": "NO_SUBSTANTIVE_INTEGRITY_ISSUES_FOUND (1 minor single-row control arithmetic/typo discrepancy in PMC7610334 Table 1)"
+}

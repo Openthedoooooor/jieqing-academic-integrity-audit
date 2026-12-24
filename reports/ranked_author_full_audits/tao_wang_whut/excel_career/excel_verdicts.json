@@ -1,0 +1,111 @@
+{
+  "rank": 125,
+  "pi_name": "Tao Wang",
+  "cjk_name_note": "王涛 (unverified in ORCID/PubMed XML; prompt-supplied, no CJK string in public ORCID or PMC XML)",
+  "orcid": "0000-0002-5887-534X",
+  "openalex_id": "A5100453558",
+  "institution": "Wuhan University of Technology (WHUT), School of Materials Science and Engineering",
+  "audit_modality": "Modality 1 (Career Disambiguation + Official Notices + Legal OA Source Data Excel OOXML Forensics)",
+  "workbooks_audited": 2,
+  "archives_unpacked": 1,
+  "clean_workbooks": 0,
+  "l1_workbooks": 2,
+  "l2_workbooks": 0,
+  "clean_rate": "0/2 = 0.0% CLEAN (2/2 seeds reconciled to PRIORITY_INVESTIGATION via verbatim R2 cell-level verification on 2026-12-24)",
+  "springer_cdn_note": "All 8 10.1038/* article pages on www.nature.com returned HTTP 503 (Backend is unhealthy); no CAPTCHA/anti-bot bypassed. Both Nature Communications Source Data Excel workbooks were legally retrieved via AWS S3 pmc-oa-opendata.s3.amazonaws.com.",
+  "pmc_oa_inventory": {
+    "total_pmcids": 12,
+    "with_excel_source_data": [
+      "PMC10562425",
+      "PMC11316771"
+    ],
+    "with_zip_non_excel": [
+      "PMC11316771 (41467_2024_51359_MOESM4_ESM.zip: 8 GROMACS .gro MD files + dft-coordinates.txt; 0 .xlsx/.xls inside)"
+    ],
+    "without_excel_source_data": [
+      "PMC10724388",
+      "PMC12648560",
+      "PMC13337997",
+      "PMC4746663",
+      "PMC4989462",
+      "PMC5431063",
+      "PMC6096983",
+      "PMC7229212",
+      "PMC7610334",
+      "PMC8748545"
+    ]
+  },
+  "workbooks": [
+    {
+      "role": "seed_1",
+      "doi": "10.1038/s41467-023-42071-2",
+      "pmcid": "PMC10562425",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "filename": "41467_2023_42071_MOESM4_ESM.xlsx",
+      "source_channel": "AWS S3 pmc-oa-opendata",
+      "filesize_bytes": 891378,
+      "sheets": 25,
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "comments_count": 0,
+      "metadata_flags": {
+        "is_openpyxl": false,
+        "is_openai_container": false,
+        "created": "2015-06-05T18:19:34Z",
+        "modified": "2023-09-02T01:53:44Z",
+        "creator_redacted_for_privacy": true
+      },
+      "raw_alerts": {
+        "exact_clones": 189,
+        "monotonic_x_axis_rejected": 63,
+        "constant_offsets": 0,
+        "partial_fixed_deltas": 0,
+        "decimal_tail_locks": 0,
+        "constant_ratio_or_affine": 4,
+        "symmetric_midpoints": 106,
+        "formula_anomalies": 0
+      },
+      "fp_resolution": "OVERRULED (2026-12-24 reconciliation with C235 & live_unique_l1_papers_master.csv via direct R2 AWS S3 cell-level verification): Sheet 'Supplementary Fig. 15' (R1 M='electron mobility'; 0 OOXML formulas across all 25 sheets): distinct acceptor blocks PM6/C5-16 & PM6+INMB-F/C5-16 (M3:O33) vs PM6/L8-BO & PM6+INMB-F/L8-BO (P3:R33) are 93/93 cells (31/31 rows x 3 columns) 100.0% bit-for-bit identical (max |diff|=0.0; e.g., R3 [4.50052, 1.98996, 2.22426], R18 [3.00028, 1.57415, 1.77837], R33 [1.5001, 1.04565, 1.1834]). Earlier general scan cleared Supp. Fig. 11/16 x-axes and Fig. 2/4 reference curves but missed cross-material SCLC columns on Supp. Fig. 15.",
+      "verdict": "PRIORITY_INVESTIGATION",
+      "tier": "PRIORITY_INVESTIGATION",
+      "anomaly_type": "EXACT_CURVE_CLONE_CROSS_MATERIAL_SCLC"
+    },
+    {
+      "role": "seed_2",
+      "doi": "10.1038/s41467-024-51359-w",
+      "pmcid": "PMC11316771",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "filename": "41467_2024_51359_MOESM6_ESM.xlsx",
+      "companion_archive": "41467_2024_51359_MOESM4_ESM.zip (unpacked: 8 GROMACS .gro MD simulation files + dft-coordinates.txt; 0 Excel files)",
+      "source_channel": "AWS S3 pmc-oa-opendata",
+      "filesize_bytes": 1012639,
+      "sheets": 25,
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "comments_count": 0,
+      "metadata_flags": {
+        "is_openpyxl": false,
+        "is_openai_container": false,
+        "created": "2015-06-05T18:19:34Z",
+        "modified": "2024-07-11T05:20:43Z",
+        "creator_redacted_for_privacy": true
+      },
+      "raw_alerts": {
+        "exact_clones": 57,
+        "constant_offsets": 0,
+        "partial_fixed_deltas": 0,
+        "decimal_tail_locks": 0,
+        "constant_ratio_or_affine": 0,
+        "symmetric_midpoints": 1,
+        "nonmono_midpoints": 0,
+        "formula_anomalies": 0
+      },
+      "fp_resolution": "OVERRULED (2026-12-24 reconciliation with C226 & live_unique_l1_papers_master.csv via direct R2 AWS S3 cell-level verification): Sheet 'Supplementary Fig. 10' (electron mobility SCLC curves, SI p.7 visually verified; 0 OOXML formulas across all 25 sheets): non-adjacent columns F ('L8-BO') and H ('L8-BO + 20% L8-ThCl') satisfy H/F = 1.400000 across 61/61 rows (median=1.400000, mean=1.399968, std=2.551163e-04, min=1.398010, max=1.400033; e.g., R3: 0.0866->0.12124 exact, R4: 0.13055->0.18277 exact, R60: 2.75435->3.85609 exact, non-monotonic tick R61->R62: 2.74916->2.79246 scaled identically to 3.84883->3.90945). Earlier general scan missed this non-adjacent 1.400000x ratio pair.",
+      "verdict": "PRIORITY_INVESTIGATION",
+      "tier": "PRIORITY_INVESTIGATION",
+      "anomaly_type": "EXACT_SCALAR_MULTIPLICATION_1P40"
+    }
+  ]
+}
