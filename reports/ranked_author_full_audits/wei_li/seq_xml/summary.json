@@ -1,0 +1,149 @@
+{
+  "author": "Wei Li",
+  "author_cn": "李卫",
+  "rank": 75,
+  "orcid": "0000-0002-6235-0749",
+  "openalex_ids_queried": ["A5100318238", "A5122022732"],
+  "primary_affiliation": "Institute of Zoology, CAS (2009–2021) -> Guangzhou Women and Children's Medical Center / GSPGH, Guangzhou Medical University (2021–present)",
+  "homonym_purged": "Wei Li (李伟, ORCID 0000-0001-7864-404X, haploid ESCs / CRISPR / Qi Zhou lab at IOZ-CAS SCRB) + all non-SCRB IOZ-CAS ecology/entomology/pest homonyms (280+ excluded in initial sweep; corpus aligned 100% to Modality 1 verified 119-paper career ledger).",
+  "audit_scope": "Modality 2: Primer/siRNA/shRNA/sgRNA BLAST + ESM .docx/.xlsx + PMC JATS XML (ICLAC v14 Table-1/2 + Closed-Form Math/Statcheck/OR-HR-RR CI)",
+  "corpus_stats": {
+    "verified_career_works_aligned_m1": 119,
+    "year_range": "2002-2027",
+    "verified_with_pmcid": 81,
+    "oa_with_pmcid": 56,
+    "xml_fetched_total": 76,
+    "xml_unavailable": 5,
+    "xml_with_body": 55,
+    "roles_xml_fetched": {
+      "corresponding_last": 43,
+      "co_corresponding": 9,
+      "middle": 23,
+      "first": 1
+    }
+  },
+  "esm_stats": {
+    "esm_table_doc_refs_in_xml": 63,
+    "esm_downloaded_ok": 5,
+    "esm_failed_or_publisher_gated": 58,
+    "papers_with_esm_downloaded": 2,
+    "esm_by_ext": {
+      "xlsx": 4,
+      "docx": 1
+    }
+  },
+  "oligo_blast_stats": {
+    "pass1_contiguous_papers_with_oligos": 14,
+    "pass1_total_paper_unique_oligos": 149,
+    "pass1_global_unique_oligos": 146,
+    "pass1_kinds": {
+      "rt_qpcr_primer": 101,
+      "control_synthetic": 22,
+      "crispr_guide": 10,
+      "genotyping_genomic": 9,
+      "sirna_shrna": 7
+    },
+    "pass1_blast_status": {
+      "EXACT_HM_MATCH": 39,
+      "NEAR_1MM_HM_MATCH": 2,
+      "MISMATCH_ONLY_2_3MM": 27,
+      "NO_HIT_HM_REFSEQ": 58,
+      "CONTROL_OR_SYNTHETIC_NO_HM_HIT": 9,
+      "CRISPR_GUIDE_GENOMIC_NO_REFSEQ_HIT": 7,
+      "GENOTYPING_GENOMIC_NO_REFSEQ_HIT": 7
+    },
+    "pass2_zws_and_spaced_oligos_extracted": 18,
+    "pass2_papers": 6,
+    "total_papers_with_oligos_audited": 18,
+    "local_dbs": "human_transcripts + mouse_transcripts, blastn-short -word_size 7 -dust no -num_threads 4",
+    "confirmed_l1_papers": 1,
+    "confirmed_l1_oligo_units": 2,
+    "confirmed_l1_by_role": {
+      "co_corresponding": 1
+    },
+    "clean_oligo_papers": "17/18 (94.4%)",
+    "same_row_f_eq_r_hits": 0
+  },
+  "iclac_v14_stats": {
+    "xml_with_body_scanned": 55,
+    "table1_entries": 560,
+    "table1_patterns": 683,
+    "table2_entries": 48,
+    "table2_patterns": 62,
+    "raw_table1_alerts": 1,
+    "raw_table2_alerts": 1,
+    "false_positive_alerts_ruled_out": 2,
+    "confirmed_l2_papers": 0,
+    "confirmed_table2_l3_papers": 0,
+    "clean_iclac_papers": "55/55 (100.0%)"
+  },
+  "closed_form_math_stats": {
+    "xml_with_body_scanned": 55,
+    "scipy_enabled": true,
+    "statcheck_inconsistent_papers": 0,
+    "table_pct_mismatch_papers": 0,
+    "ratio_ci_invalid_or_asymmetric_papers": 0,
+    "clean_math_papers": "55/55 (100.0%)"
+  },
+  "seeds_audit_status": [
+    {
+      "doi": "10.1038/s41467-021-25227-w",
+      "pmcid": "PMC8363609",
+      "year": 2021,
+      "journal": "Nature Communications",
+      "author_role": "co_corresponding (5/6)",
+      "xml_fetched": true,
+      "verdict": "L1_CONFIRMED (both declared Centlein CRISPR-Cas9 sgRNAs — Centlein-For & Centlein-Rev — match mouse Pzp on chr 6 with 23/23 100.000% identity, 0 mm, 267 nt apart, and have 0 hits to mouse Cntrl/Centlein on chr 2; uncorrected, Crossref updated_by=0)."
+    },
+    {
+      "doi": "10.1083/jcb.202108015",
+      "pmcid": "PMC9184850",
+      "year": 2022,
+      "journal": "Journal of Cell Biology",
+      "author_role": "corresponding_last (24/24)",
+      "xml_fetched": true,
+      "verdict": "CLEAN in main-text JATS XML after zero-width-space (\\u200b) stripping: siZyg11b#1 is an exact core19 RC duplex (antisense 21/21 0 mm, sense 20/21 1 mm TT overhang to Zyg11b/ZYG11B), Ace2 sgRNA is exact 23/23 0 mm to mouse Ace2, hACE2 genotyping primers are genomic/transgene. Note: JCB_202108015_TableS1.xlsx and TableS2.xlsx were gated/failed download from PMC/EPMC."
+    }
+  ],
+  "key_confirmed_findings": [
+    {
+      "id": "WL-SEQ-L1-001",
+      "tier": "L1",
+      "modality": "sgrna_blast_xml",
+      "category": "paired_crispr_sgrna_wrong_gene_chromosome_exact_match",
+      "pmcid": "PMC8363609",
+      "doi": "10.1038/s41467-021-25227-w",
+      "year": 2021,
+      "journal": "Nature Communications",
+      "author_role": "co_corresponding (5/6)",
+      "artifact": "Main-text JATS XML > Methods > Animals",
+      "gene_declared": "Centlein (Cntrl, mouse chr 2: 34,999,094–35,068,834, MGI:1889576)",
+      "gene_actual_exact_match": "Pzp (mouse chr 6: 128,459,545–128,503,683, MGI:87854)",
+      "oligos": [
+        {
+          "label": "Centlein-For",
+          "seq": "GTAGCTGTGGTGGCATCTCTGGG",
+          "length": 23,
+          "blast_match": "ENSMUST00000112132 (Pzp-201) pos 133-111 minus (23/23, 100.000%, 0 mm); ENSMUST00000143664 (Pzp-202) pos 116-94 minus (23/23, 100.000%, 0 mm); 0 hits to Cntrl"
+        },
+        {
+          "label": "Centlein-Rev",
+          "seq": "TTCTTTATGAAGCGCTGCGTTGG",
+          "length": 23,
+          "blast_match": "ENSMUST00000112132 (Pzp-201) pos 400-378 minus (23/23, 100.000%, 0 mm); ENSMUST00000143664 (Pzp-202) pos 383-361 minus (23/23, 100.000%, 0 mm); 0 hits to Cntrl"
+        }
+      ],
+      "existing_correction_check": "UNCORRECTED (Crossref updated_by=0; zero corrections in EuropePMC)."
+    }
+  ],
+  "homonym_firewall_excluded_note": {
+    "homonym_author": "Wei Li (李伟, ORCID 0000-0001-7864-404X, IOZ-CAS SCRB / Qi Zhou lab)",
+    "counted_against_target": false,
+    "pmcid": "PMC10073094",
+    "doi": "10.1038/s41392-023-01351-5",
+    "year": 2023,
+    "journal": "Signal Transduction and Targeted Therapy",
+    "author_role": "middle (11/13, non-corresponding, ORCID 0000-0001-7864-404X)",
+    "finding": "ICLAC v14 Table-1 misidentified cell line HL-7702 (ICLAC-00575, CVCL_6926, HeLa-contaminated/derived, no authentic stock), purchased from Procell (CL-0111) with an STR statement and no misidentification disclosure. Strictly excluded from Wei Li (李卫, 0000-0002-6235-0749) denominators and counts."
+  }
+}

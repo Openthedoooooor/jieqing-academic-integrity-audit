@@ -1,0 +1,70 @@
+{
+  "author": "Jinfang Zhang (张金方)",
+  "rank": 76,
+  "institution": "Medical Research Institute, Wuhan University",
+  "orcid": "0000-0001-8487-6007",
+  "openalex_id": "A5100692119",
+  "modality": "Modality 2: Primer/siRNA/sgRNA BLAST + ESM (.xlsx/.xls/.docx/.csv/.tsv/.txt) + PMC JATS XML ICLAC v14 & Clinical/ML Math",
+  "denominators": {
+    "unique_candidates_screened": 73,
+    "verified_works": 58,
+    "purged_homonyms_or_unanchored": 15,
+    "cuhk_orthopedics_leaked": 0,
+    "verified_with_pmcid": 44,
+    "in_epmc_oa_pmcid": 18,
+    "jats_xml_audited": 22,
+    "jats_xml_unavailable_non_oa": 22,
+    "esm_files_scanned": 17,
+    "papers_with_esm": 7,
+    "papers_with_oligos": 10,
+    "total_unique_oligos": 77,
+    "refseq_human_transcripts": 254065,
+    "refseq_mouse_transcripts": 142361,
+    "iclac_v14_patterns_scanned": 501,
+    "xml_era_counts": {
+      "WHU_PI": 5,
+      "WHU_BIDMC_transition": 3,
+      "BIDMC_postdoc": 14
+    },
+    "xml_role_counts": {
+      "last_corresponding": 5,
+      "first": 4,
+      "middle": 13
+    }
+  },
+  "blast_classification": {
+    "exact_matches_auto": 18,
+    "control_skipped": 16,
+    "mut_clone_skipped": 19,
+    "no_label_skipped": 8,
+    "subthreshold_no_high_conf_hit": 3,
+    "mismatch_candidates_raw": 9,
+    "mismatch_candidates_fp_purged": 9,
+    "verified_l1_mismatches": 0
+  },
+  "iclac_v14_classification": {
+    "raw_hits": 2,
+    "fp_purged": 1,
+    "verified_l2_hits": 1
+  },
+  "math_statcheck_classification": {
+    "statcheck_hits": 0,
+    "ratio_ci_math_hits": 0
+  },
+  "totals": {
+    "hard_core_l1": 0,
+    "iclac_l2": 1,
+    "whu_pi_l1": 0,
+    "whu_pi_l2": 0,
+    "whu_bidmc_transition_l1": 0,
+    "whu_bidmc_transition_l2": 0,
+    "bidmc_postdoc_l1": 0,
+    "bidmc_postdoc_l2": 1
+  },
+  "notes": [
+    "OpenAlex API returned HTTP 429 during live query; corpus strictly anchored via EuropePMC ORCID AUTHORID and WHU/MRI + BIDMC/Wenyi Wei + Bo Zhong/Hong-Bing Shu queries.",
+    "Rat RefSeq BLAST database not pre-built on R1; audited against human (254,065 transcripts) and mouse (142,361 transcripts) RefSeq databases.",
+    "All 9 raw BLAST mismatch candidates manually verified 100% benign (CD274/PD-L1, PTEN, WWP1 at 100.0% identity).",
+    "1 of 2 raw ICLAC hits (PMC5754234, 'McCoy's 5A medium') purged as growth-medium false positive."
+  ]
+}

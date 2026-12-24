@@ -1,0 +1,97 @@
+{
+  "author": "Tao Xu (徐涛)",
+  "rank": 73,
+  "orcid": "0000-0002-8260-9754",
+  "openalex_ids": [
+    "A5024998766",
+    "A5111325612"
+  ],
+  "openalex_note": "A5024998766 carries exact ORCID 0000-0002-8260-9754 (works_count=396, mixed with some homonyms like West Anhui Univ / Shandong First Medical Univ / Jinan Central Hospital, all strictly purged by affiliation/ORCID). A5111325612 is Hebei North University (orcid=null) and excluded.",
+  "audit_date": "2026-12-24",
+  "corpus_coverage": {
+    "raw_epmc_unique": 230,
+    "verified_papers_total": 210,
+    "verified_with_pmcid": 126,
+    "jats_xml_audited": 124,
+    "jats_xml_shared_with_huisheng_liu": 15,
+    "jats_xml_independent_of_huisheng_liu": 109,
+    "years_covered": "2002-2026",
+    "purged_homonyms_total": 20,
+    "purged_ahmu_or_neg_homonym": 11,
+    "purged_different_orcid": 3,
+    "purged_unverified_affil": 6,
+    "esm_links_found": 123,
+    "esm_files_downloaded_and_parsed": 74,
+    "esm_pmcids_with_files": 22
+  },
+  "species_guardrails": {
+    "celegans_safe_papers": 12,
+    "mammalian_papers": 112,
+    "celegans_seed_status": "PMC8219167 (10.1371/journal.pgen.1009607, 43 C. elegans mentions, 8 inline worm primers for snx-3/tba-1/hTAC) cleanly exempted from human/mouse RefSeq BLAST."
+  },
+  "oligo_audit_totals": {
+    "total_oligos_extracted": 357,
+    "total_pairs_extracted": 133,
+    "unique_mammalian_seqs_blasted": 318
+  },
+  "findings_breakdown": {
+    "confirmed_blast_l1_papers_total": 3,
+    "confirmed_blast_l1_shared_with_huisheng_liu": 3,
+    "confirmed_blast_l1_seeds_reverified": 2,
+    "confirmed_blast_l1_new_for_tao_xu_shared_with_r44": 1,
+    "confirmed_blast_l1_independent_of_huisheng_liu": 0,
+    "confirmed_iclac_v14_l2_papers_total": 1,
+    "confirmed_iclac_v14_l2_independent_of_huisheng_liu": 1,
+    "confirmed_statcheck_l1_papers": 0,
+    "confirmed_math_bounds_l1_papers": 0
+  },
+  "seed_status": [
+    {
+      "doi": "10.1038/s41392-024-01790-8",
+      "pmcid": "PMC11039711",
+      "shared_hl": true,
+      "role": "middle_17/18",
+      "verdict": "SEED_REVERIFIED_L1",
+      "n_l1_pairs": 1
+    },
+    {
+      "doi": "10.1038/s41467-024-50611-7",
+      "pmcid": "PMC11283558",
+      "shared_hl": true,
+      "role": "middle_11/12",
+      "verdict": "SEED_REVERIFIED_L1",
+      "n_l1_pairs": 4
+    },
+    {
+      "doi": "10.1371/journal.pgen.1009607",
+      "pmcid": "PMC8219167",
+      "shared_hl": false,
+      "role": "middle_8/9",
+      "verdict": "CELEGANS_SAFE_CLEAN",
+      "n_l1_pairs": 0
+    }
+  ],
+  "rejected_false_positives": [
+    {
+      "pmcid": "PMC11283558",
+      "doi": "10.1038/s41467-024-50611-7",
+      "modality": "BLAST_SUPP",
+      "candidate": "FGFR1 siRNA 2 (row 63, MOESM7_ESM.xlsx)",
+      "reason": "siRNA sense/target duplex notation with 3' TT overhang (TATACGTGCTTGGCGGTAACTCTA / UAUACGUGCUUGGCGGUAACUCUATT), not a PCR primer pair."
+    },
+    {
+      "pmcid": "PMC8219167",
+      "doi": "10.1371/journal.pgen.1009607",
+      "modality": "SPECIES_GUARDRAIL",
+      "candidate": "8 inline C. elegans oligos (snx-3, tba-1, hTAC)",
+      "reason": "C. elegans genetics paper protected under celegans_safe mode; zero human/mouse RefSeq mismatch flags issued."
+    },
+    {
+      "pmcid": "PMC7442803",
+      "doi": "10.1038/s41467-020-18077-5",
+      "modality": "CLOSED_FORM_MATH",
+      "candidate": "viral AUC = 2.7 ± 0.6 log10, 6.1 ± 1.0 log10",
+      "reason": "Pharmacokinetic/viral-load AUC in log10 units, not ROC-AUC (also 10^(6.1-2.7) ≈ 2512 ≈ reported 2500-fold reduction — mathematically consistent)."
+    }
+  ]
+}

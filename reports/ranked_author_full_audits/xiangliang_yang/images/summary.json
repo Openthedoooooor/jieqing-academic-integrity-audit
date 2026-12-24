@@ -1,0 +1,104 @@
+{
+  "rank": 77,
+  "author": "Xiangliang Yang",
+  "chinese_name": "杨祥良",
+  "affiliation": "College of Life Science and Technology, Huazhong University of Science and Technology (HUST)",
+  "orcid": "0000-0003-0683-8763",
+  "openalex_id": "A5029849389",
+  "modality": "Modality 3: Legal OA Image Forensics (2-Stage D4 pHash + Native-DPI SIFT/RANSAC/NCC + Visual read_file Gate)",
+  "corpus_disambiguation": {
+    "orcid_works": 471,
+    "orcid_dois": 403,
+    "openalex_works_returned": 0,
+    "epmc_unique_fetched": 412,
+    "epmc_homonyms_purged": 10,
+    "disambiguated_total": 509,
+    "with_pmcid": 112,
+    "retracted_flagged": 0,
+    "corrections_flagged": 3,
+    "year_range_pmcid": "2009-2026"
+  },
+  "oa_extraction_denominators": {
+    "source": "NIH/NLM PMC Open Data AWS S3 (pmc-oa-opendata.s3.amazonaws.com)",
+    "pmcid_targets": 112,
+    "papers_with_s3_figs": 105,
+    "papers_with_s3_pdf": 0,
+    "papers_with_publisher_oa_pdf": 0,
+    "papers_not_in_s3_oa": 7,
+    "papers_with_extracted_panels": 105,
+    "raw_fullres_figures_downloaded": 816,
+    "atomic_subpanels_extracted": 5396,
+    "clean_subpanels_indexed": 5394
+  },
+  "cv_screening_results": {
+    "stage1_cross_paper_d4_candidates": 280,
+    "stage1_intra_paper_d4_candidates": 238,
+    "stage2_native_dpi_pairs_verified": 518,
+    "stage2_cross_paper_native_hits": 8,
+    "stage2_intra_paper_native_hits": 107,
+    "plates_rendered_wave1": 23,
+    "plates_rendered_wave2_targeted": 19,
+    "context_parent_figures_inspected": 2,
+    "annotated_l1_plates_rendered": 1,
+    "total_plates_visually_inspected_high_res": 45,
+    "visually_confirmed_l1_duplications": 1,
+    "visually_confirmed_l2_duplications": 0,
+    "visually_ruled_benign_fps": 41
+  },
+  "verified_l1_findings": [
+    {
+      "tier": "L1",
+      "investigation_priority": "Priority Investigation",
+      "modality": "Image Forensics (Intra-Figure Fluorescence Duplication)",
+      "pmid": "29497295",
+      "pmcid": "PMC5823071",
+      "doi": "10.2147/ijn.s146955",
+      "year": 2018,
+      "journal": "International Journal of Nanomedicine",
+      "title": "Polyaspartic acid-anchored mesoporous silica nanoparticles for pH-responsive doxorubicin release",
+      "author_role": "last/senior author (7/7: Xiangliang Yang)",
+      "live_status": "Unretracted; no erratum, corrigendum, or retraction (EuropePMC + Crossref API verified)",
+      "figure": "Figure S2 (ijn-13-1029s2.tif)",
+      "panel_a": "Row 3 (4 h incubation), Column 2 (2 ug/mL DOX) [bbox: 514, 794, 402, 334]",
+      "panel_b": "Row 4 (6 h incubation), Column 1 (1 ug/mL DOX) [bbox: 97, 1143, 401, 334]",
+      "cv_metrics": {
+        "d4_transform": "id",
+        "direct_d4_ncc": 0.9353,
+        "warped_ncc": 0.9057,
+        "sift_inliers": 35,
+        "sift_good_matches": 37,
+        "affine_tx_px": -0.92,
+        "affine_ty_px": -1.90
+      },
+      "evidence_plate": "plates/EVIDENCE_L1_XY33_PMC5823071_ijn13_1029s2.jpg",
+      "raw_plate": "plates/XY_33_intra2_PMC5823071_ci40.jpg",
+      "parent_context": "plates/CONTEXT_XY33_PMC5823071_s2.jpg"
+    }
+  ],
+  "prior_corrections_noted": [
+    {
+      "doi": "10.1038/s41551-021-00694-0",
+      "journal": "Nature Biomedical Engineering (2021)",
+      "note": "Author Correction for 2019 article 'The softness of tumour-cell-derived microparticles regulates their drug-delivery efficiency'."
+    },
+    {
+      "doi": "10.1038/s41551-026-01752-1",
+      "journal": "Nature Biomedical Engineering (2026)",
+      "note": "Second Author Correction notice for the same 2019 Nature Biomedical Engineering paper."
+    },
+    {
+      "pmcid": "PMC8825593",
+      "doi": "10.7150/thno.70279",
+      "original_pmcid": "PMC7069090",
+      "original_doi": "10.7150/thno.39507",
+      "journal": "Theranostics (2022)",
+      "note": "Published erratum notice; XY_02 and XY_07 matched the republished bar charts between erratum and original article (benign prior erratum pair)."
+    }
+  ],
+  "notes": [
+    "XY_01 (PMC12714758 2025 Nat Commun Review vs PMC10015032 2023 Nat Commun) was visually verified as the same lab's schematic diagram adapted/reproduced inside a Review article (benign).",
+    "XY_30 (PMC4356700 Fig 8) was visually verified against full parent figure as single-channel DAPI vs Merge of the same field (benign).",
+    "Sanitized deliverables: zero raw email addresses or remote home directory paths.",
+    "Bulky temporary downloads (raw_assets, panels) cleaned up on R2 after native-DPI verification and visual inspection."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "author": "Lingqiang Zhang",
+  "rank": 80,
+  "orcid": "0000-0002-9795-2141",
+  "xml_scanned": 84,
+  "oligo_papers": 30,
+  "confirmed_l1": [
+    {
+      "id": "LZ-SEQ-L1-001",
+      "tier": "L1",
+      "pmcid": "PMC11319715",
+      "doi": "10.1038/s44321-024-00106-1",
+      "year": 2024,
+      "journal": "EMBO Molecular Medicine",
+      "role": "middle (14/17)",
+      "artifact": "xml_table_1, row 66",
+      "declared": "SHP1 siRNA-1 (PTPN6)",
+      "sense": "GCAAGAACCGCUACAAGAAUU",
+      "antisense": "GCAAGAACCGCUACAAGAAUU",
+      "verdict": "CONFIRMED_L1_IDENTICAL_SENSE_EQ_ANTISENSE"
+    }
+  ],
+  "confirmed_l2_iclac_v14_table1": [
+    {
+      "id": "LZ-ICLAC-L2-001",
+      "tier": "L2",
+      "pmcid": "PMC6018636",
+      "doi": "10.1038/s41467-018-04815-3",
+      "year": 2018,
+      "journal": "Nature Communications",
+      "role": "corresponding_last (15/15)",
+      "cell_line": "SMMC-7721",
+      "iclac_id": "ICLAC-00554",
+      "cellosaurus_ac": "CVCL_0534",
+      "true_identity": "HeLa (CVCL_0030)",
+      "note": "Explicitly claims purchased from ATCC and authenticated by STR profiling.",
+      "verdict": "CONFIRMED_L2_ICLAC_V14_TABLE1"
+    },
+    {
+      "id": "LZ-ICLAC-L2-002",
+      "tier": "L2",
+      "pmcid": "PMC7175249",
+      "doi": "10.1002/advs.201902040",
+      "year": 2020,
+      "journal": "Advanced Science",
+      "role": "corresponding_last (13/13)",
+      "cell_line": "SMMC7721 (SMMC-7721)",
+      "iclac_id": "ICLAC-00554",
+      "cellosaurus_ac": "CVCL_0534",
+      "true_identity": "HeLa (CVCL_0030)",
+      "note": "Core HCC model in Fig. 2F/G and Fig. 3A; zero ICLAC/STR/HeLa disclosure.",
+      "verdict": "CONFIRMED_L2_ICLAC_V14_TABLE1"
+    }
+  ],
+  "ruled_out_false_positives": [
+    {
+      "pmcid": "PMC13045916",
+      "flag": "ECV-304 (ICLAC-00117)",
+      "reason": "Appears only inside a cited reference title, not used as a cell line."
+    },
+    {
+      "pmcid": "PMC5961141",
+      "flag": "McCoy (ICLAC-00079)",
+      "reason": "Refers to McCoy's 5A modified growth medium, not the McCoy cell line."
+    },
+    {
+      "pmcid": "PMC7584606",
+      "flag": "AKR1C2 R primer (ATGTCATTCCAATGGTAACATCATG)",
+      "reason": "3'-18 nt exact match to AKR1C2 (ENST00000604428.5, minus strand); exon-spanning pair with AKR1C2 F (23/23)."
+    },
+    {
+      "pmcid": "PMC11464762",
+      "flag": "mIrf3 F primer (GAGCGCCGAACGAGGTTCAG)",
+      "reason": "3'-16 nt exact match to mouse Irf3 (pos 5..20) paired with mIrf3 R (20/20, 142 bp amplicon)."
+    },
+    {
+      "pmcid": "PMC5412569 / PMC6018636",
+      "flag": "siSMURF1 21-nt with 3' TT overhang",
+      "reason": "Standard 3'-TT/UU overhang on 19-nt exact SMURF1/Smurf1 duplexes; non-targeting control TTCTCCGAACGTGTCACGT is standard Qiagen/RiboBio NC."
+    },
+    {
+      "pmcid": "PMC6018636",
+      "flag": "K125R / K125Q / CCAR1L/S resistant oligos",
+      "reason": "Site-directed mutagenesis primers with intentional silent/missense substitutions."
+    }
+  ],
+  "math_statcheck_hits": []
+}

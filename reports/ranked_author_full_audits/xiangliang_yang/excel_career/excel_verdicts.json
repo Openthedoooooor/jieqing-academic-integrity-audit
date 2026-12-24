@@ -1,0 +1,216 @@
+[
+  {
+    "doi": "10.1038/s41467-019-11718-4",
+    "journal": "Nature Communications",
+    "year": 2019,
+    "is_seed": true,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Lu Gan, Hélder A. Santos, or Xiangliang Yang",
+    "verdict": "L1_VERIFIED_SOURCE_DATA_ANOMALY",
+    "live_errata_status": "CLEAN",
+    "core_props": {
+      "creator": "",
+      "lastModifiedBy": "",
+      "modified": "2019-07-18T01:36:35Z"
+    },
+    "evidence": [
+      "Figure S33 (target_formulas=0, workbook <f>=0): 480 cells across 5 treatment arms (16 days x 6 mice) collapse to exactly 2 pasted blocks: PBS (C48:H63) == DOX@E-PSiNPs (C67:H82) == High DOX@E-PSiNPs (C86:H101) (3x96=288 identical cells) AND ATRA (K48:P63) == DOX@E-PSiNPs+ATRA (K67:P82) (2x96=192 identical cells).",
+      "Figure 4d (PSiNPs G18:J23 & E-PSiNPs K18:M23, headers explicitly labeled #1/#2/#3): 12/12 time points display exact symmetric mean-SD construction (#1 = (#2+#3)/2 to 0.00 precision, e.g., 26.29 vs 25.06/27.52, +/-1.23; 33.44 vs 32.56/34.32, +/-0.88; 3.38 vs 3.09/3.67, +/-0.29)."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-025-61675-4",
+    "journal": "Nature Communications",
+    "year": 2025,
+    "is_seed": true,
+    "workbooks_scanned": 10,
+    "workbook_formulas_ooxml": 511,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Xiangliang Yang or Qin Wang",
+    "verdict": "L1_VERIFIED_SOURCE_DATA_ANOMALY",
+    "live_errata_status": "CLEAN",
+    "core_props": {
+      "creator": "董辣辣",
+      "lastModifiedBy": "Qin / Q Wang",
+      "modified": "2025-06-24T10:15:53Z"
+    },
+    "evidence": [
+      "SEED Figure S3 (D26:U28, target_sheet_formulas=0): Day 4/5 values copied from Day 3 (R26) with manual prefix/digit-insert edits preserving 14-15 IEEE-754 mantissa digits (e.g., D26=94.01424459571484 -> D27=96.37424459571484 [+2.36] -> D28=98.37424459571484 [+4.36]; E26=94.13756247174264 -> E27=96.25375624717427 [digit insertion]; F26=94.28017102173591 -> F27=94.68017102173592 [+0.4]).",
+      "NEW HIT Figure S8 (Cumulative release of Fe, pH 7.4 raw rows R5:R8, target_row_formulas=0; 84 formulas in sheet reside strictly in normalization rows R9:R15): R5 2h=3.39421316920287 -> 12h=5.39421316920287 (+2.0 exact) -> 48h=6.6920287 (tail 6920287 spliced); R6 2h=3.416239 -> 12h=5.4162391333374 (+2.0 prefix) -> 48h=6.1333374 (tail 1333374 spliced); R7 2h=3.095625 -> 12h=6.09562522203281 (+3.0 prefix) -> 24h=6.2203281 (tail 2203281 spliced) -> 48h=7.03281 (tail 03281 spliced); R8 2h=3.22382076818981 -> 12h=6.22382 (+3.0) -> 24h=6.818981 -> 48h=7.18981.",
+      "FP EXCLUSIONS ENFORCED: Figure S16 uniform delta=-0.1263 across all cells (benign blank subtraction); Figure S8 K8/K9 & M8/M9 dropped because R9 cells contain =AVERAGE(K5:K8) formulas."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-022-34462-8",
+    "journal": "Nature Communications",
+    "year": 2022,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 1,
+    "author_role": "middle_author_not_corresponding",
+    "corresponding_authors": "Yan Zou, Bingyang Shi, or Liang Luo",
+    "verdict": "L1_NEW_DISCOVERY_MIDDLE_AUTHOR_FAIR_ATTRIBUTION",
+    "live_errata_status": "CLEAN",
+    "core_props": {
+      "creator": "Fiona Gillespie (template)",
+      "lastModifiedBy": "Liang Luo",
+      "modified": "2022-10-07T14:55:36Z"
+    },
+    "evidence": [
+      "FAIR ATTRIBUTION: Xiangliang Yang is a middle author (pos 5/8), NOT corresponding author (correspondence: Yan Zou, Bingyang Shi, or Liang Luo). Do NOT attribute primary lab responsibility solely to Xiangliang Yang.",
+      "Figure 5g (target_formulas=0, workbook <f>=0): 4 paired replicate cells (F/G) sum to exact rounded decimals (mean-constrained complements: R15 heart 3.2407483947992+2.4592516052008=5.70; R25 spleen 7.21474657508027+6.18525342491973=13.40; R26 lung 4.48184163049681+5.18815836950319=9.67; R42 lung 5.59757967081263+4.51242032918736=10.11) AND E vs F preserve 7-10 digit IEEE-754 mantissa tails (e.g., E15=4.0177483947992 vs F15=3.2407483947992, delta=-0.777).",
+      "Figure 5h (target_formulas=0, workbook <f>=0): 6 rows show digit-shifted or constant-delta mantissa-preserving edits across 10-13 digits (R09 heart 2.49117899090597 vs 1.91178990905974; R10 liver 10.1839910666258 vs 13.5139910666258 [+3.33]; R11 spleen 6.19612501598232 vs 5.7612501598232; R12 lung 4.2474017613733 vs 3.60474017613733; R14 brain 5.62342897680282 vs 5.32042897680282 [-0.303]; R17 heart 3.17452473094314 vs 2.50452473094314 [-0.67]).",
+      "Supplementary Fig. 8 (target_formulas=0, workbook <f>=0): PBS+L R20 G20=22.8933702028247 vs H20=24.6903702028247 vs J20=19.6903702028247 (exact -5.0, 10-digit tail 3702028247); ARNGs@TMZ R26 G26=8.5613324441398 vs H26=9.88163324441398; PBS R30 G30=1.78546343830331 vs K30=1.60596343830331 (delta=-0.1795).",
+      "Note: 1 comment XML in workbook contains benign Tecan InfiniteRX plate reader metadata."
+    ]
+  },
+  {
+    "doi": "10.1038/s41551-019-0405-4",
+    "journal": "Nature Biomedical Engineering",
+    "year": 2019,
+    "is_seed": false,
+    "workbooks_scanned": 2,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Lu Gan, Bo Huang, or Xiangliang Yang",
+    "verdict": "CLEAN_SOURCE_DATA_WITH_2_AUTHOR_CORRECTIONS",
+    "live_errata_status": "2_AUTHOR_CORRECTIONS (10.1038/s41551-021-00694-0; 10.1038/s41551-026-01752-1)",
+    "evidence": [
+      "Zero Excel anomalies in MOESM3/MOESM4; two published Author Corrections noted in official_notices.csv."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-019-12771-9",
+    "journal": "Nature Communications",
+    "year": 2019,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 18,
+    "comment_xml_files": 0,
+    "author_role": "middle",
+    "corresponding_authors": "Jiasheng Tu, Liang Luo, or Chunmeng Sun",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "Raw flags were benign division-by-3 (.3333/.6667) and rounded 3-decimal curve values."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-019-13784-0",
+    "journal": "Nature Communications",
+    "year": 2020,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 6,
+    "comment_xml_files": 0,
+    "author_role": "middle",
+    "corresponding_authors": "Fanling Meng, Joseph W. Lauher, Ping Wang, or Liang Luo",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "Raw flags were benign rounded 3-decimal curves."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-020-20723-x",
+    "journal": "Nature Communications",
+    "year": 2021,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Lu Gan, Bo Huang, or Xiangliang Yang",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "No non-trivial mantissa/block duplication anomalies."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-022-32160-z",
+    "journal": "Nature Communications",
+    "year": 2022,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "middle",
+    "corresponding_authors": "Liang Luo",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "Raw flags were benign symmetric baseline sign flips (+/-0.000177319) and rounded spectral curves."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-023-41438-9",
+    "journal": "Nature Communications",
+    "year": 2023,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Xiangliang Yang or Lu Gan",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "No non-trivial mantissa or block duplication anomalies."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-026-72847-1",
+    "journal": "Nature Communications",
+    "year": 2026,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Xiangliang Yang, Tuying Yong, or Lu Gan",
+    "verdict": "CLEAN",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "0 raw hits across 46 sheets."
+    ]
+  },
+  {
+    "doi": "10.1038/s41467-026-79002-w",
+    "journal": "Nature Communications",
+    "year": 2026,
+    "is_seed": false,
+    "workbooks_scanned": 1,
+    "workbook_formulas_ooxml": 1788,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Xiangliang Yang, Lu Gan, or Zhiqiang Luo",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "Raw flags were benign log-spaced DLS size bins (8.254, 6.813, 5.623, 4.642) and division-by-3 / RGB-204 normalization."
+    ]
+  },
+  {
+    "doi": "10.1038/s41565-024-01803-1",
+    "journal": "Nature Nanotechnology",
+    "year": 2024,
+    "is_seed": false,
+    "workbooks_scanned": 10,
+    "workbook_formulas_ooxml": 0,
+    "comment_xml_files": 0,
+    "author_role": "co_corresponding",
+    "corresponding_authors": "Gao-Jun Teng, Xiangliang Yang, or Lu Gan",
+    "verdict": "CLEAN_AFTER_FP_FILTER",
+    "live_errata_status": "CLEAN",
+    "evidence": [
+      "Raw flags in Figure S45 were benign division-by-3 (.3333/.6667); 0 non-trivial mantissa hits."
+    ]
+  }
+]

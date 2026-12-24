@@ -1,0 +1,187 @@
+{
+  "rank": 80,
+  "target_author": "Lingqiang Zhang (张令强)",
+  "orcid": "0000-0002-9795-2141",
+  "openalex_id": "A5036670052",
+  "affiliations": "State Key Laboratory of Proteomics, Beijing Proteome Research Center, National Center for Protein Sciences (Beijing) [NCPSB], Beijing Institute of Lifeomics / Academy of Military Medical Sciences (AMMS)",
+  "modality": "Modality 3 — Legal OA Image Forensics (2-Stage CV + Visual High-Res Read-File Gate)",
+  "compute_node": "R2 (OMP_NUM_THREADS=4, max_workers=4)",
+  "career_span": [2003, 2026],
+  "denominators": {
+    "merged_raw_records": 309,
+    "excluded_homonyms": 123,
+    "verified_research_articles": 177,
+    "verified_with_pmcid": 100,
+    "verified_oa_s3_candidates_tried": 100,
+    "papers_legally_harvested": 72,
+    "harvest_methods": {
+      "s3_pmc_native_figs": 71,
+      "s3_pmc_pdf": 1
+    },
+    "papers_scanned_by_cv": 71,
+    "total_native_figs_harvested": 487,
+    "total_pdfs_harvested": 1,
+    "total_panels_extracted": 1717,
+    "bio_like_panels": 1153,
+    "plot_like_panels": 564,
+    "panels_rootsift_indexed": 1714,
+    "intra_pairs_checked": 24574,
+    "cross_paper_shortlist_evaluated": 2000,
+    "raw_intra_cv_alerts": 134,
+    "raw_cross_figure_intra_alerts": 54,
+    "raw_same_figure_alerts": 80,
+    "raw_cross_paper_cv_alerts": 0,
+    "deduplicated_evidence_plates_rendered": 22,
+    "plates_visually_inspected_high_res": 22,
+    "clean_papers_after_visual_gate": 71,
+    "clean_rate_pct": 100.0
+  },
+  "findings": {
+    "L1_verified_image_duplications": 0,
+    "L2_verified_image_defects": 0,
+    "L3_publisher_packaging_artifacts": 1,
+    "retracted_articles": 0,
+    "erratum_flagged_articles_in_corpus": 17,
+    "erratum_notices_in_corpus": 9
+  },
+  "role_breakdown_verified_corpus": {
+    "corresponding_or_last": 70,
+    "middle": 103,
+    "first": 3,
+    "not_found": 1
+  },
+  "notable_benign_verifications": [
+    {
+      "pmcid": "PMC11319715",
+      "doi": "10.1038/s44321-024-00106-1",
+      "year": 2024,
+      "journal": "EMBO molecular medicine",
+      "author_role": "middle",
+      "plates": [
+        "plates/plate_01_cross_figure_intra_PMC11319715_PMC11319715.jpg",
+        "plates/plate_02_cross_figure_intra_PMC11319715_PMC11319715.jpg",
+        "plates/plate_03_cross_figure_intra_PMC11319715_PMC11319715.jpg"
+      ],
+      "classification": "L3_BENIGN_PMC_S3_PACKAGING_COLLISION",
+      "note": "XML graphic filenames for Figure EV1/EV2/EV3 (Fig2/Fig6/Fig8) collided with main Figures 2/6/8 (Fig3/Fig9/Fig13) during PMC S3 ingestion, serving identical rendered files under distinct figure slots. Confirmed via PMC S3 XML inspection."
+    },
+    {
+      "pmcid": "PMC8577461",
+      "year": 2021,
+      "journal": "Redox biology",
+      "plates": ["plates/plate_04_cross_figure_intra_PMC8577461_PMC8577461.jpg"],
+      "classification": "BENIGN_GRAPHICAL_ABSTRACT_MIRROR",
+      "note": "Graphical abstract (ga1) intentionally mirrors the summary model schematic (gr6)."
+    },
+    {
+      "pmcid": "PMC11062382",
+      "year": 2024,
+      "journal": "Autophagy",
+      "plates": [
+        "plates/plate_05_cross_figure_intra_PMC11062382_PMC11062382.jpg",
+        "plates/plate_06_cross_figure_intra_PMC11062382_PMC11062382.jpg",
+        "plates/plate_07_cross_figure_intra_PMC11062382_PMC11062382.jpg",
+        "plates/plate_08_cross_figure_intra_PMC11062382_PMC11062382.jpg",
+        "plates/plate_09_cross_figure_intra_PMC11062382_PMC11062382.jpg",
+        "plates/plate_10_cross_figure_intra_PMC11062382_PMC11062382.jpg"
+      ],
+      "classification": "BENIGN_REUSED_SCHEMATIC_TEMPLATE",
+      "note": "Sequential model schematics reusing the same SMURF1/LGALS3/TFEB/PPP3CB cartoon domain diagram."
+    },
+    {
+      "pmcid": "PMC7127102",
+      "year": 2009,
+      "journal": "Gastroenterology",
+      "plates": [
+        "plates/plate_11_cross_figure_intra_PMC7127102_PMC7127102.jpg",
+        "plates/plate_15_same_figure_PMC7127102_PMC7127102.jpg"
+      ],
+      "classification": "BENIGN_CHART_AXES_AND_TEXT_LABEL_MATCH",
+      "note": "Histology panels are visibly distinct; same-figure IF match is purely driven by identical 'LSECtin' text typography."
+    },
+    {
+      "pmcid": "PMC7175249",
+      "year": 2020,
+      "journal": "Advanced science",
+      "plates": ["plates/plate_12_cross_figure_intra_PMC7175249_PMC7175249.jpg"],
+      "classification": "BENIGN_SCHEMATIC_INSET",
+      "note": "OTUD6B/Cullin 2 cartoon schematic inset reused inside graphical summary diagram."
+    },
+    {
+      "pmcid": "PMC6488588",
+      "year": 2019,
+      "journal": "Nature communications",
+      "plates": [
+        "plates/plate_13_cross_figure_intra_PMC6488588_PMC6488588.jpg",
+        "plates/plate_16_same_figure_PMC6488588_PMC6488588.jpg"
+      ],
+      "classification": "BENIGN_CHART_LAYOUT_AND_DECLARED_EM_INSET",
+      "note": "Bar chart layout template match (Ub vs p62) and declared EM zoom-in inset with dashed zoom lines."
+    },
+    {
+      "pmcid": "PMC12622456",
+      "year": 2025,
+      "journal": "Advanced science",
+      "plates": ["plates/plate_14_cross_figure_intra_PMC12622456_PMC12622456.jpg"],
+      "classification": "BENIGN_MULTI_PANEL_LAYOUT_TEMPLATE",
+      "note": "Distinct shSLC1A5 vs Gln experiments sharing identical figure grid layout."
+    },
+    {
+      "pmcid": "PMC5412569",
+      "year": 2017,
+      "journal": "The Journal of cell biology",
+      "plates": ["plates/plate_17_same_figure_PMC5412569_PMC5412569.jpg"],
+      "classification": "BENIGN_BAR_CHART_TEMPLATE_WITH_PRIOR_ERRATUM",
+      "note": "Same-figure bar chart template match (distinct values/axes). Paper separately carries a live PubMed Erratum-in flag."
+    },
+    {
+      "pmcid": "PMC6606649",
+      "year": 2019,
+      "journal": "Nature communications",
+      "plates": ["plates/plate_18_same_figure_PMC6606649_PMC6606649.jpg"],
+      "classification": "BENIGN_PAIRED_CELL_LINE_LAYOUT",
+      "note": "Paired H1299 vs A549 blot/colony/bar panels with distinct experimental data."
+    },
+    {
+      "pmcid": "PMC10238178",
+      "year": 2023,
+      "journal": "Advanced science",
+      "plates": ["plates/plate_19_same_figure_PMC10238178_PMC10238178.jpg"],
+      "classification": "BENIGN_BLOT_TEMPLATE_MATCH",
+      "note": "Paired IP: β-TrCP blots sharing antibody/kDa labels; diffmap confirms visibly distinct band patterns."
+    },
+    {
+      "pmcid": "PMC11584597",
+      "year": 2024,
+      "journal": "Molecular & cellular proteomics",
+      "plates": ["plates/plate_20_same_figure_PMC11584597_PMC11584597.jpg"],
+      "classification": "BENIGN_BORDER_LABEL_SELF_CROP",
+      "note": "MW ladder frame/header match within same figure; distinct blot band intensities."
+    },
+    {
+      "pmcid": "PMC12302577",
+      "year": 2025,
+      "journal": "Advanced science",
+      "plates": ["plates/plate_21_same_figure_PMC12302577_PMC12302577.jpg"],
+      "classification": "BENIGN_PAIRED_SHRNA_LAYOUT",
+      "note": "Distinct Sh#HOIP-2 vs Sh#OTULIN-2 panels (K vs L) sharing layout template."
+    },
+    {
+      "pmcid": "PMC11096359",
+      "year": 2024,
+      "journal": "Nature communications",
+      "plates": ["plates/plate_22_same_figure_PMC11096359_PMC11096359.jpg"],
+      "classification": "BENIGN_COLUMN_TEMPLATE_MATCH",
+      "note": "Same-figure vertical column template match (G3BP1/2 | TRIM25 headers); distinct microscopy and plots."
+    }
+  ],
+  "duplicate_assertions": {
+    "doi_overlap_zero": true,
+    "pmcid_overlap_zero": true,
+    "pmid_overlap_zero": true
+  },
+  "privacy_hygiene": {
+    "no_home_paths": true,
+    "no_raw_emails": true
+  }
+}

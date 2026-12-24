@@ -1,0 +1,100 @@
+{
+  "verified_hits": [
+    {
+      "tier": "L1",
+      "modality": "BLAST",
+      "pmid": "24367566",
+      "pmcid": "PMC3868549",
+      "doi": "10.1371/journal.pone.0082872",
+      "year": 2013,
+      "journal": "PLoS One",
+      "title": "Identification of poly(ADP-ribose) polymerase-1 as a cell cycle regulator through modulating Sp1 mediated transcription in human hepatoma cells.",
+      "pi_name": "Kun Huang",
+      "institution": "Huazhong University of Science and Technology (School of Pharmacy, Tongji Medical College)",
+      "author_role": "middle (2/14)",
+      "shared_with_r18_ling_zheng": false,
+      "live_crossref_status": "unretracted (updated-by: 0)",
+      "finding_code": "WRONG_TARGET_PRIMER_PAIR_GENE_HIJACK",
+      "declared_target": "IL-6",
+      "actual_target": "PPIL6 (human)",
+      "sequences": {
+        "forward": "GAAGAGCGCCGCTGAGAAT",
+        "reverse": "GTGCAGAGGGTTTAATGTCAACT"
+      },
+      "blast_evidence": {
+        "db": "human_transcripts (RefSeq/Ensembl local blastn-short)",
+        "forward_mm": 0,
+        "forward_len": "19/19",
+        "reverse_mm": 0,
+        "reverse_len": "23/23",
+        "amplicon_bp": 248,
+        "transcripts": [
+          "ENST00000440797.6 (F 701..719, R 948..926, 248 bp)",
+          "ENST00000447468.7 (F 153..171, R 400..378, 248 bp)",
+          "ENST00000521072.7 (F 158..176, R 405..383, 248 bp)"
+        ],
+        "body_mentions_il6": 2,
+        "body_mentions_ppil6": 0
+      },
+      "summary": "Table 1 qPCR primer pair labeled \"IL-6\" (F: GAAGAGCGCCGCTGAGAAT; R: GTGCAGAGGGTTTAATGTCAACT) yields an exact 0-mismatch 248-bp amplicon targeting human PPIL6 (peptidylprolyl isomerase like 6), NOT IL6. PPIL6 is never mentioned in the article body. Unretracted (Crossref updated-by: 0). Note: Kun Huang is middle author (2/14), independent of R18 Ling Zheng."
+    },
+    {
+      "tier": "L2",
+      "modality": "ICLAC_v14_Table1",
+      "pmid": "35436984",
+      "pmcid": "PMC9016081",
+      "doi": "10.1038/s41419-022-04812-x",
+      "year": 2022,
+      "journal": "Cell Death & Disease",
+      "title": "B-cell lymphoma 6 alleviates nonalcoholic fatty liver disease in mice through suppression of fatty acid transporter CD36.",
+      "pi_name": "Kun Huang",
+      "institution": "Huazhong University of Science and Technology (School of Pharmacy, Tongji Medical College)",
+      "author_role": "middle (4/14)",
+      "shared_with_r18_ling_zheng": false,
+      "live_crossref_status": "unretracted (updated-by: 0)",
+      "finding_code": "MISIDENTIFIED_CELL_LINE_ICLAC_T1",
+      "cell_line": "LO2",
+      "iclac_id": "ICLAC-00575",
+      "cellosaurus_id": "CVCL_6926",
+      "contaminating_identity": "HeLa (Human)",
+      "mentions_in_body": 21,
+      "claims_str_authentication": false,
+      "summary": "Uses ICLAC v14 Table-1 misidentified cell line LO2 (CVCL_6926, HeLa-contaminated human hepatocyte line; 21 mentions in body text, including BCL6 overexpression assays in Fig. 5H and PA-stimulated lipid deposition in Supplementary Fig. S4A) without STR authentication disclosure. Harmonized strictly as L2. Kun Huang is middle author (4/14), independent of R18 Ling Zheng."
+    }
+  ],
+  "qualified_and_benign_notes": [
+    {
+      "tier": "Qualified / Pending gDNA/nt Verification",
+      "modality": "BLAST",
+      "pmid": "27867452",
+      "pmcid": "PMC5102749",
+      "doi": "10.1155/2016/3178562",
+      "year": 2016,
+      "journal": "Oxidative Medicine and Cellular Longevity",
+      "author_role": "middle (6/7)",
+      "shared_with_r18_ling_zheng": false,
+      "declared_target": "beta-Tubulin (mouse/rat qPCR)",
+      "sequence_flag": "R: GAGCGCTCTGTCCACGTACT (20 nt)",
+      "note": "Forward primer GCTCATCGCTTATCACCTCC matches mouse Tubb2a/Tubb2al1 (ENSMUST00000056427, 0 mm) and rat homologs (0 mm) on antisense strand; reverse primer GAGCGCTCTGTCCACGTACT has no <=3 mm hit in local human/mouse/rat RefSeq transcriptomes (best mouse hit 6 mm). Likely typo or untranscribed/genomic mismatch; NOT elevated to L1 pending external full NCBI nt verification."
+    },
+    {
+      "tier": "Benign Naming Note",
+      "modality": "BLAST",
+      "pmid": "37634084",
+      "pmcid": "PMC11149415",
+      "doi": "10.1093/jmcb/mjad053",
+      "year": 2024,
+      "journal": "Journal of Molecular Cell Biology",
+      "author_role": "corresponding_last",
+      "shared_with_r18_ling_zheng": true,
+      "declared_target": "Murine IL8",
+      "actual_target": "mouse Cxcl15 (0 mm)",
+      "note": "Mice lack an IL8 ortholog; Cxcl15 (lungkine) is colloquially cited as a murine IL-8 homolog in older literature (though Cxcl1/Cxcl2 are the primary functional homologs). Retained as benign naming note, not L1/L2."
+    },
+    {
+      "tier": "Benign Notation / Overhangs (Purged from Alerts)",
+      "modality": "BLAST",
+      "note": "PMC5102703 RNLS siRNA antisense strand written 3'->5' (exact RC of sense strand); PMC5216763/PMC8047315 cloning primers contain BamHI/XhoI restriction adapters; PMC5945625 shPRC1 is full 51-55 nt hairpin; PMC7206029/PMC7545717/PMC9016081 contain intronic genotyping, EMSA consensus, or ChIP promoter genomic primers; PMC9253056 gRNAs contain BbsI cloning overhangs (ACCG/CACCG). All properly ruled out."
+    }
+  ]
+}

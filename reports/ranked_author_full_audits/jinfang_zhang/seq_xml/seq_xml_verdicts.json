@@ -1,0 +1,90 @@
+{
+  "verified_l1_hits": [],
+  "verified_l2_hits": [
+    {
+      "pmcid": "PMC5777296",
+      "doi": "10.1016/j.molcel.2017.12.024",
+      "year": 2018,
+      "journal": "Molecular cell",
+      "era": "BIDMC_postdoc",
+      "author_role": "middle",
+      "author_position": "4/27",
+      "severity": "L2",
+      "modality": "ICLAC_v14_Table1",
+      "registration_id": "ICLAC-00235",
+      "cell_line": "MDA-MB-435",
+      "cellosaurus_ac": "CVCL_0417",
+      "claimed_species": "Human",
+      "contaminating_cell_line": "M14",
+      "actual_species": "Human",
+      "iclac_table": "no_authentic_stock",
+      "evidence_excerpt": "Human: MDA-MB-435 cells ATCCHTB-129",
+      "adjudication": "CONFIRMED_L2_REAGENT_AUTHENTICATION_NOTICE_NOT_FABRICATION"
+    }
+  ],
+  "purged_false_positives": [
+    {
+      "pmcid": "PMC5754234",
+      "doi": "10.1038/nature25015",
+      "year": 2018,
+      "journal": "Nature",
+      "era": "BIDMC_postdoc",
+      "author_role": "first",
+      "author_position": "1/18",
+      "modality": "ICLAC_v14_Table1",
+      "raw_flag": "McCoy (ICLAC-00079)",
+      "reason_purged": "Growth medium 'McCoy's 5A (Corning, NY) medium', NOT McCoy cell line (CVCL_3742)."
+    },
+    {
+      "pmcid": "PMC10954589",
+      "doi": "10.1016/j.chembiol.2023.09.001",
+      "year": 2024,
+      "journal": "Cell chemical biology",
+      "era": "WHU_PI",
+      "author_role": "last_corresponding",
+      "author_position": "26/26",
+      "modality": "BLAST",
+      "count": 6,
+      "oligos": [
+        "CTACTGGCATTTGCTGAACG (CDS #1 F -> 100.0% 20/20 human CD274/PD-L1 plus)",
+        "AGACAATTAGTGCAGCCAGG (CDS #1 R -> 100.0% 20/20 human CD274/PD-L1 minus)",
+        "CATGTCAGGCTGAGGGCTAC (CDS #2 F -> 100.0% 20/20 human CD274/PD-L1 plus)",
+        "GGAATTGGTGGTGGTGGTCT (CDS #2 R -> 100.0% 20/20 human CD274/PD-L1 minus)",
+        "GCGTGACAAGAGGAAGGAAT (3'UTR F -> 100.0% 20/20 human CD274/PD-L1 plus)",
+        "ATTCTCCTCCTCTGCTTTCG (3'UTR R -> 100.0% 20/20 human CD274/PD-L1 minus)"
+      ],
+      "reason_purged": "All 6 primers match intended target human CD274 (PD-L1) at 100% identity in opposing F/R orientation; regex missed target gene name earlier in paragraph."
+    },
+    {
+      "pmcid": "PMC6726527",
+      "doi": "10.1158/2159-8290.cd-18-0083",
+      "year": 2019,
+      "journal": "Cancer discovery",
+      "era": "WHU_PI",
+      "author_role": "first",
+      "author_position": "1/13",
+      "modality": "BLAST",
+      "count": 2,
+      "oligos": [
+        "CACCGGCATATTTATTACATCG (sgPTEN-F -> trimmed 17/17 100.0% human PTEN plus)",
+        "AAACCGATGTAATAAATATGCC (sgPTEN-R -> trimmed 17/17 100.0% human PTEN minus)"
+      ],
+      "reason_purged": "Both sgRNA oligos match intended target human PTEN at 100% identity; parser grabbed 'NSD2' from preceding sentence."
+    },
+    {
+      "pmcid": "PMC7081834",
+      "doi": "10.1126/science.aau0159",
+      "year": 2019,
+      "journal": "Science (New York, N.Y.)",
+      "era": "BIDMC_postdoc",
+      "author_role": "middle",
+      "author_position": "4/27",
+      "modality": "BLAST",
+      "count": 1,
+      "oligos": [
+        "CAGCAGCCACTCGGAACC (Primer R2 -> 100.0% 18/18 human WWP1 minus)"
+      ],
+      "reason_purged": "Exact 100% match to study target gene human WWP1; parser grabbed 'R2' as claimed label."
+    }
+  ]
+}

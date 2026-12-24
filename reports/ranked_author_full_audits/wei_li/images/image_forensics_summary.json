@@ -1,0 +1,104 @@
+{
+  "rank": 75,
+  "author_en": "Wei Li",
+  "author_zh": "李卫",
+  "orcid": "0000-0002-6235-0749",
+  "openalex_ids_note": "A5100318238 (heavily homonym-polluted across unrelated Chinese universities) and A5122022732; corpus strictly anchored to Modality 1 verified 119-paper career ledger (ubiquitin/autophagy/meiosis/spermatogenesis/cilia; IOZ CAS 2009-2021 -> GSPGH/GWCMC Guangzhou Medical University 2021-present).",
+  "homonym_guardrail": "PURGED all same-institute homonym Wei Li (李伟, Qi Zhou lab / CRISPR / haploid ESCs) papers and 129 non-李卫 raw_assets dirs prior to final CV screening.",
+  "corpus_denominators": {
+    "clean_verified_articles": 119,
+    "peer_reviewed_articles": 113,
+    "preprints": 6,
+    "era_breakdown": {
+      "GWCMC_GSPGH_PI_era": 52,
+      "IOZ_CAS_PI_era": 66,
+      "Lanzhou_edu_era": 1
+    },
+    "role_breakdown": {
+      "corresponding_last": 67,
+      "co_corresponding": 16,
+      "middle": 34,
+      "first": 2
+    },
+    "with_pmcid_oa_candidates": 81,
+    "paywalled_or_no_oa_link": 38,
+    "papers_harvested_s3": 57,
+    "harvest_methods": {
+      "s3_pmc_native_figs": 56,
+      "s3_pmc_pdf": 1
+    },
+    "s3_not_found": 23,
+    "s3_xml_only_no_figs_pdf": 1,
+    "total_native_figs_downloaded": 428,
+    "total_pdfs_downloaded": 1,
+    "papers_cv_scanned": 56,
+    "total_panels_extracted": 2504,
+    "full_panels": 426,
+    "sub_panels": 2078,
+    "bio_like_panels": 1946,
+    "plot_like_panels": 558,
+    "panels_sift_indexed": 2464
+  },
+  "screening_metrics": {
+    "method": "2-stage CV: RootSIFT + BoVW TF-IDF (K=512, top-2000 cross-paper shortlist) + RANSAC partial-affine + interior HP-NCC/NCC/Grad-NCC + IoA>=0.35 self-overlap suppression + 300-DPI evidence plates + mandatory visual read_file (high-res) gate",
+    "exact_md5_hits_cross": 0,
+    "intra_pairs_checked": 67104,
+    "intra_raw_hits": 685,
+    "cross_figure_intra_raw_hits": 306,
+    "same_figure_raw_hits": 379,
+    "cross_shortlist_evaluated": 2000,
+    "cross_paper_raw_hits": 5,
+    "cross_paper_bio_raw_hits": 4,
+    "plates_rendered": 25,
+    "plates_total_mb": 3.06,
+    "plates_visually_inspected": 25,
+    "true_positive_suspicious_duplications": 0,
+    "false_positives_or_benign_artifacts": 25
+  },
+  "live_notices_check": {
+    "scope": "EuropePMC live query strictly on the 119 verified Wei Li (李卫) DOIs/PMIDs",
+    "retractions": 0,
+    "expressions_of_concern": 0,
+    "author_or_publisher_corrections_primary": 0,
+    "consortium_errata": 1,
+    "consortium_errata_detail": [
+      {
+        "target_doi": "10.1080/15548627.2015.1100356",
+        "target_pmid": "26799652",
+        "journal": "Autophagy",
+        "year": 2016,
+        "title": "Guidelines for the use and interpretation of assays for monitoring autophagy (3rd edition).",
+        "notice_type": "Erratum in",
+        "notice_ref": "Autophagy. 2016;12(2):443. doi: 10.1080/15548627.2016.1147886.",
+        "author_position": "middle (1202/2474)"
+      }
+    ]
+  },
+  "plate_verdicts": [
+    {"plate": 1, "file": "plates/plate_01_cross_paper_PMC8981650_PMC8047140.jpg", "scope": "cross_paper", "verdict": "BENIGN_FP", "reason": "Scale bar text match ('10 um' vs '1 um') between unrelated testis section and DAPI nuclei"},
+    {"plate": 2, "file": "plates/plate_02_cross_paper_PMC8981650_PMC13711846.jpg", "scope": "cross_paper", "verdict": "BENIGN_FP", "reason": "Scale bar text match ('10 um' vs '2 um') between unrelated testis section and sperm head"},
+    {"plate": 3, "file": "plates/plate_03_cross_paper_PMC8047140_PMC13711846.jpg", "scope": "cross_paper", "verdict": "BENIGN_FP", "reason": "Scale bar text match ('1 um' vs '2 um') between unrelated DAPI nuclei and sperm head"},
+    {"plate": 4, "file": "plates/plate_04_cross_figure_intra_PMC9450966_PMC9450966.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Publisher OC/PB dual-rendition artifact (F0001_OC color vs F0001_PB print B&W)"},
+    {"plate": 5, "file": "plates/plate_05_cross_figure_intra_PMC9450966_PMC9450966.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Publisher OC/PB dual-rendition artifact (F0004_OC vs F0004_PB)"},
+    {"plate": 6, "file": "plates/plate_06_cross_figure_intra_PMC9450966_PMC9450966.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Publisher OC/PB dual-rendition artifact (F0003_OC vs F0003_PB)"},
+    {"plate": 7, "file": "plates/plate_07_cross_figure_intra_PMC9450966_PMC9450966.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Publisher OC/PB dual-rendition artifact (F0006_OC vs F0006_PB)"},
+    {"plate": 8, "file": "plates/plate_08_cross_figure_intra_PMC9450966_PMC9450966.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Publisher OC/PB dual-rendition artifact (F0008_OC vs F0008_PB)"},
+    {"plate": 9, "file": "plates/plate_09_cross_figure_intra_PMC11670705_PMC11670705.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Graphical abstract (ga1) vs schematic model figure (gr7) reuse of same vector diagram"},
+    {"plate": 10, "file": "plates/plate_10_cross_figure_intra_PMC13842929_PMC13842929.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Genotype text label match ('Wtap flox/flox; GDF9-Cre') between ovary photo header and bar chart x-axis"},
+    {"plate": 11, "file": "plates/plate_11_cross_figure_intra_PMC8047140_PMC8047140.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Scale bar text match ('1 um') between distinct DAPI nuclear fields (Image_3 vs Image_5)"},
+    {"plate": 12, "file": "plates/plate_12_cross_figure_intra_PMC7314539_PMC7314539.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Text label match ('Zygotene') between distinct chromosome spreads (fig2 vs fig3-figsupp4)"},
+    {"plate": 13, "file": "plates/plate_13_cross_figure_intra_PMC13711846_PMC13711846.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Text label match ('Step 9-10') between distinct spermatid IF images (Fig4 vs Fig6)"},
+    {"plate": 14, "file": "plates/plate_14_cross_figure_intra_PMC5988695_PMC5988695.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Genotype label match ('Stra8-Trf1-/-') between histology (Fig2) and IF/WB (Fig5)"},
+    {"plate": 15, "file": "plates/plate_15_cross_figure_intra_PMC7314539_PMC7314539.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Text label/scale match ('Pachytene-like', '5 um') between distinct chromosome spreads"},
+    {"plate": 16, "file": "plates/plate_16_cross_figure_intra_PMC5175339_PMC5175339.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Genotype/stage label match ('Rnf20Flox/Flox', 'Stra8-Rnf20-/-', 'Pachytene') between distinct spreads"},
+    {"plate": 17, "file": "plates/plate_17_cross_figure_intra_PMC12956812_PMC12956812.jpg", "scope": "cross_figure_intra", "verdict": "BENIGN_FP", "reason": "Stacked bar chart template match with distinct values (32%/68% & 87%/13% vs 79%/21% & 80%/20%)"},
+    {"plate": 18, "file": "plates/plate_18_same_figure_PMC11891003_PMC11891003.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure 2x zoom inset (50 um -> 25 um, scale=0.500)"},
+    {"plate": 19, "file": "plates/plate_19_same_figure_PMC8349662_PMC8349662.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure split-channel (red) vs merged RGB view"},
+    {"plate": 20, "file": "plates/plate_20_same_figure_PMC8724571_PMC8724571.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure zoom inset (200 um -> 50 um, scale=0.420)"},
+    {"plate": 21, "file": "plates/plate_21_same_figure_PMC13842929_PMC13842929.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure zoom inset (50 um -> 20 um, scale=0.636)"},
+    {"plate": 22, "file": "plates/plate_22_same_figure_PMC10117269_PMC10117269.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure zoom inset (scale=0.398)"},
+    {"plate": 23, "file": "plates/plate_23_same_figure_PMC8724571_PMC8724571.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure zoom inset (scale=0.421)"},
+    {"plate": 24, "file": "plates/plate_24_same_figure_PMC10415156_PMC10415156.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure split-channel (green) vs merged RGB view"},
+    {"plate": 25, "file": "plates/plate_25_same_figure_PMC13842929_PMC13842929.jpg", "scope": "same_figure", "verdict": "BENIGN_FP", "reason": "Legitimate same-figure split-channel (red) vs merged RGB view"}
+  ]
+}

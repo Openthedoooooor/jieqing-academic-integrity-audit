@@ -1,0 +1,106 @@
+{
+  "author": "Chengjiang Gao (高成江)",
+  "institution": "School of Basic Medical Sciences, Shandong University",
+  "orcid": "0000-0002-9365-4497",
+  "openalex_id": "A5042563957",
+  "denominators": {
+    "candidate_oa_articles_checked": 94,
+    "papers_with_excel_workbooks_harvested": 15,
+    "total_xlsx_workbooks_scanned": 65,
+    "total_legacy_xls": 0,
+    "papers_clean_after_0fp_gate": 11,
+    "papers_verified_priority_anomaly_total": 4,
+    "papers_verified_priority_anomaly_last_or_cocorr": 3,
+    "papers_verified_priority_anomaly_middle": 1,
+    "papers_new_non_seed_priority_anomaly": 1,
+    "note": "14 papers harvested in main OA sweep (62 .xlsx) + 1 PLOS seed (10.1371/journal.ppat.1011902, 3 .xlsx: s001/s008/s009) = 15 papers / 65 .xlsx workbooks total."
+  },
+  "verified_anomalies": [
+    {
+      "doi": "10.1038/s41467-021-23219-4",
+      "pmid": "34016972",
+      "pmcid": "PMC8137702",
+      "year": 2021,
+      "journal": "Nature Communications",
+      "author_role": "last_corresponding",
+      "is_seed": true,
+      "tier": "L1 - Priority Investigation",
+      "workbook": "41467_2021_23219_MOESM3_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "mechanism": "Hardcoded zero-formula symmetric midpoint synthesis",
+      "evidence_summary": "Exact arithmetic midpoints (r_c = (r_a + r_b)/2 to 7-8 significant digits, <f>=0) in Fig 2 (r92c3, r92c6, r93c3, r93c6, r95c3), Fig 7 (r9c3, r9c6), and Fig s2 (r25c3, r26c3, r26c6, r27c3). Workbook has 0 formulas across all 14 sheets.",
+      "official_notice_status": "CLEAN (unretracted, no erratum)"
+    },
+    {
+      "doi": "10.1038/s41467-025-57404-6",
+      "pmid": "40038329",
+      "pmcid": "PMC11880400",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "author_role": "co_corresponding",
+      "is_seed": true,
+      "tier": "L1 - Priority Investigation",
+      "workbook": "Data points for dot plots-0719.xlsx",
+      "workbook_total_formulas": 37,
+      "target_range_formulas": 0,
+      "mechanism": "Hardcoded zero-formula symmetric midpoint synthesis",
+      "evidence_summary": "rep.6 = (rep.4 + rep.5)/2 exact to IEEE-754 machine precision (diff <= 2.2e-16, <f>=0) on 23 rows of FigS4 (e.g., r5: 1.015353, 0.856325, 0.935839; r10 ABCG1: 2.983966, 2.219494, 2.601730) plus 3 rows of Fig3 (r84-r86). Note: workbook contains 37 formulas in other sheets (Fig1:2, Fig2:1, FigS3:3, Fig3:12, Fig7:9, FigS12:10); FigS4 has 0 formulas.",
+      "official_notice_status": "CLEAN (unretracted, no erratum)"
+    },
+    {
+      "doi": "10.1371/journal.ppat.1011902",
+      "pmid": "38166150",
+      "pmcid": "PMC10786383",
+      "year": 2024,
+      "journal": "PLoS Pathogens",
+      "author_role": "last_co_corresponding",
+      "is_seed": true,
+      "tier": "L1 - Priority Investigation",
+      "workbook": "ppat.1011902.s001.xlsx",
+      "workbook_total_formulas": 401,
+      "target_range_formulas": 0,
+      "mechanism": "Constant-offset shift (-10.0 pg/ml across 6/6 mice)",
+      "evidence_summary": "In sheet Figure 5F, row 40 (3.5, 2.1, 5.1, 5.1, 1.1, 9.4) equals row 4/16/28 (13.5, 12.1, 15.1, 15.1, 11.1, 19.4) minus exact 10.0 across all 6/6 replicates with zero formulas in target cells. Workbook contains 401 formulas elsewhere across 60 sheets.",
+      "official_notice_status": "CLEAN (unretracted, no erratum)"
+    },
+    {
+      "doi": "10.1038/s41467-024-49549-7",
+      "pmid": "",
+      "pmcid": "PMC11183137",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "author_role": "middle",
+      "is_seed": false,
+      "tier": "L1 - Priority Investigation (Middle Author; new non-seed)",
+      "workbook": "41467_2024_49549_MOESM9_ESM.xlsx",
+      "workbook_total_formulas": 0,
+      "target_range_formulas": 0,
+      "mechanism": "Cross-mouse body-weight column cloning with single-cell deletion shift",
+      "evidence_summary": "In sheet Figure 3 (Figure 3b mouse body-weight % curves), columns AL and AM are bit-identical across 15/15 consecutive rows (r3-r17: 100, 100, 102.3364, 99.53271, 98.13084, 96.26168, 94.39252, 88.31776, 83.17757, 83.64486, 90.18691, 95.3271, 100.4673, 98.59813, 100.9346), then r18 (100.4673) is absent in AM, making AM[18..26] === AL[19..27] (exact 9/9 shifted match: 24/24 values copied!). File core_meta lastModifiedBy=xqi (Xiaopeng Qi). Chengjiang Gao is middle co-author, NOT corresponding PI.",
+      "official_notice_status": "CLEAN (unretracted, no erratum)"
+    }
+  ],
+  "rejected_false_positives": [
+    {
+      "doi": "10.1038/s41423-026-01512-w",
+      "workbook": "41423_2026_1512_MOESM4_ESM.xlsx",
+      "reason": "6/128 Seurat pct.1 vs pct.2 3-decimal differences coincidentally equal -0.011. Benign."
+    },
+    {
+      "doi": "10.1038/s41421-025-00840-x",
+      "workbook": "41421_2025_840_MOESM4_ESM.xlsx",
+      "reason": "Single Excel comment M5 contains benign reference URLs (PMC4823178, IEDB assay 21529986). Clean."
+    },
+    {
+      "doi": "10.1038/s41423-021-00729-1",
+      "workbook": "41423_2021_729_MOESM6_ESM.xlsx",
+      "reason": "Duplicated FPKM export columns for identical sample (XHepG2shADAR_FPKM vs XHepG2shADAR; XHepG2WT_FPKM vs XHepG2WT). Benign."
+    },
+    {
+      "doi": "10.1038/s41467-024-49549-7",
+      "workbook": "41467_2024_49549_MOESM6_ESM.xlsx and MOESM9 Figure 1 / Supp Fig 7",
+      "reason": "MOESM6 pct.1/pct.2 (7/723); MOESM9 Fig 1 identical TCGA Normal reference cohort (gene=NCF1, Tumor differs); MOESM9 Supp Fig 7 quantized mouse weight % of 21.0 g (-3/210 = -1.428571). Those 3 alerts are benign (note: MOESM9 Figure 3 AL vs AM IS a verified L1 clone listed above)."
+    }
+  ]
+}

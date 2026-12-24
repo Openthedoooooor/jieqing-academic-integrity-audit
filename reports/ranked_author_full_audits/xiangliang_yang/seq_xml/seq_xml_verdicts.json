@@ -1,0 +1,215 @@
+{
+  "author": "Xiangliang Yang",
+  "author_cn": "杨祥良",
+  "rank": 77,
+  "orcid": "0000-0003-0683-8763",
+  "openalex_id": "A5029849389",
+  "denominators": {
+    "verified_career_works": 584,
+    "excluded_homonyms_or_unverified": 44,
+    "verified_with_pmcid": 113,
+    "non_erratum_pmcid_requested": 112,
+    "xml_fetched_and_audited": 104,
+    "esm_files_downloaded_and_inspected": 15,
+    "papers_with_oligos": 20,
+    "total_oligo_entries_harvested": 134,
+    "unique_oligos_blasted": 96
+  },
+  "confirmed_l1_seq_findings": [
+    {
+      "id": "XY-SEQ-L1-001",
+      "tier": "L1",
+      "pmcid": "PMC6276087",
+      "pmid": "30555552",
+      "doi": "10.7150/thno.27631",
+      "year": 2018,
+      "journal": "Theranostics",
+      "title": "A biomimetic gold nanocages-based nanoplatform for efficient tumor ablation and reduced inflammation",
+      "author_role": "co_corresponding (8/9)",
+      "claimed_gene": "IL-6 (mouse)",
+      "actual_target_gene": "Il6ra (mouse, ENSMUST00000029559)",
+      "forward_seq": "CCTGAGACTCAAGCAGAAATTGG",
+      "forward_blast": "ENSMUST00000029559 (Il6ra) plus strand 1275-1294, qstart=1 qend=20/23, 100.0% identity, 0 mm, 0 gap",
+      "reverse_seq": "AGAAGGAAGGTCGGCTTCAGT",
+      "reverse_blast": "ENSMUST00000029559 (Il6ra) minus strand 1382-1362, qstart=1 qend=21/21, 100.0% identity, 0 mm, 0 gap",
+      "amplicon_bp": 108,
+      "notes": "Receptor vs ligand swap (Il6ra on chr 3 vs Il6 on chr 5). Zero hits to mouse/human IL6. Companion primers for Il1b and Gapdh in the same paragraph are valid mouse mRNA primers."
+    }
+  ],
+  "ruled_out_seq_candidates_summary": {
+    "gapdh_ldha_pseudogene_sort_order": {
+      "count": 15,
+      "pmcids": ["PMC13369463", "PMC10797439", "PMC10499806", "PMC7815730", "PMC7102912", "PMC6276087", "PMC6143821", "PMC11100349"],
+      "reason": "Relaxed blastn-short confirmed 100% (0 mm, 100% cov) matches to canonical mouse Gapdh (ENSMUST00000183272 / ENSMUST00000182277) and Ldha (ENSMUST00000210198); initial top-hit sort picked Gapdh/Ldha pseudogenes (GM16470, GM8825, GM47854, GM5452) alphabetically."
+    },
+    "gene_label_regex_noise": {
+      "count": 21,
+      "pmcids": ["PMC13369463", "PMC12923982", "PMC12380064", "PMC11100349", "PMC7610212", "PMC6391153", "PMC6276087"],
+      "reason": "Surrounding text tokens (PBS, ATP6V1G2, POLYMERASE, PRISM, FAM71F2, IGG2B, AGA, GCA) mis-extracted by parser; actual labeled genes match 0 mm in RefSeq (Tnf, Car9, Slc16a3, Slc4a7, Slc9a1, Actb, Hif1a, Slc2a1, Ldha, RhoV, BCL2, Bcl2, Il1b)."
+    },
+    "non_mrna_or_overhang_oligos": {
+      "count": 23,
+      "pmcids": ["PMC13864501", "PMC13200397", "PMC12923982", "PMC12372299", "PMC10598206", "PMC10160113", "PMC7102912", "PMC6592171", "PMC5378986"],
+      "reason": "Includes universal bacterial 16S rRNA primers (1492R, V3-V4), synthetic non-targeting siNC, DNA molecular beacon aptamer, ChIP genomic promoter primer (DDB2), CRISPR sgRNAs carrying CACC/AAAC cloning overhangs (PMC10598206 sg1 matches HSPA1A/B at 0 mm once stripped), synthetic CD45 DNA probe, and concatenated F+R primer strings (PMC7102912)."
+    }
+  },
+  "confirmed_iclac_v14_l2_papers": [
+    {
+      "pmcid": "PMC9265408",
+      "year": 2022,
+      "journal": "Cells",
+      "doi": "10.3390/cells11132116",
+      "author_role": "co_corresponding (10/11)",
+      "cell_lines": [
+        {"name": "BEL-7402", "registration_id": "ICLAC-00549", "contaminant": "HeLa / HCT 8", "tier": "L2"},
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC9419506",
+      "year": 2021,
+      "journal": "Nanoscale Advances",
+      "doi": "10.1039/d1na00155h",
+      "author_role": "corresponding_last (4/4)",
+      "cell_lines": [
+        {"name": "L-02", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC7610212",
+      "year": 2020,
+      "journal": "Asian Journal of Pharmaceutical Sciences",
+      "doi": "10.1016/j.ajps.2019.10.003",
+      "author_role": "middle (8/9)",
+      "cell_lines": [
+        {"name": "BEL-7402", "registration_id": "ICLAC-00549", "contaminant": "HeLa / HCT 8", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC7309465",
+      "year": 2020,
+      "journal": "Cancer Biology and Medicine",
+      "doi": "10.20892/j.issn.2095-3941.2019.0335",
+      "author_role": "last_non_corr (11/11)",
+      "cell_lines": [
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC7001653",
+      "year": 2020,
+      "journal": "Advanced Science",
+      "doi": "10.1002/advs.201901293",
+      "author_role": "corresponding_last (15/15)",
+      "cell_lines": [
+        {"name": "BEL-7402", "registration_id": "ICLAC-00549", "contaminant": "HeLa / HCT 8", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC6988105",
+      "year": 2019,
+      "journal": "Oncogene",
+      "doi": "10.1038/s41388-019-0925-0",
+      "author_role": "middle (9/10)",
+      "cell_lines": [
+        {"name": "BEL-7402", "registration_id": "ICLAC-00549", "contaminant": "HeLa / HCT 8", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC6707218",
+      "year": 2019,
+      "journal": "Nature Communications",
+      "doi": "10.1038/s41467-019-11718-4",
+      "author_role": "corresponding_last (11/11)",
+      "cell_lines": [
+        {"name": "BEL-7402", "registration_id": "ICLAC-00549", "contaminant": "HeLa / HCT 8", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC4848283",
+      "year": 2016,
+      "journal": "Nanoscale Research Letters",
+      "doi": "10.1186/s11671-016-1421-x",
+      "author_role": "middle (7/8)",
+      "cell_lines": [
+        {"name": "ECV-304", "registration_id": "ICLAC-00117", "contaminant": "T-24", "tier": "L2"},
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC4577262",
+      "year": 2015,
+      "journal": "International Journal of Nanomedicine",
+      "doi": "10.2147/ijn.s83582",
+      "author_role": "last_non_corr (9/9)",
+      "cell_lines": [
+        {"name": "ECV-304", "registration_id": "ICLAC-00117", "contaminant": "T-24", "tier": "L2"},
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC4376264",
+      "year": 2015,
+      "journal": "International Journal of Nanomedicine",
+      "doi": "10.2147/ijn.s75174",
+      "author_role": "last_non_corr (6/6)",
+      "cell_lines": [
+        {"name": "ECV-304", "registration_id": "ICLAC-00117", "contaminant": "T-24", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC4284012",
+      "year": 2014,
+      "journal": "International Journal of Nanomedicine",
+      "doi": "10.2147/ijn.s73322",
+      "author_role": "last_non_corr (7/7)",
+      "cell_lines": [
+        {"name": "L-02", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC4228372",
+      "year": 2014,
+      "journal": "Nanoscale Research Letters",
+      "doi": "10.1186/1556-276x-9-595",
+      "author_role": "middle (8/9)",
+      "cell_lines": [
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC3877337",
+      "year": 2013,
+      "journal": "PLoS ONE",
+      "doi": "10.1371/journal.pone.0085003",
+      "author_role": "last_non_corr (8/8)",
+      "cell_lines": [
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    },
+    {
+      "pmcid": "PMC6268481",
+      "year": 2012,
+      "journal": "Molecules",
+      "doi": "10.3390/molecules170911113",
+      "author_role": "corresponding_last (8/8)",
+      "cell_lines": [
+        {"name": "L-02 (HL-7702)", "registration_id": "ICLAC-00575", "contaminant": "HeLa", "tier": "L2"}
+      ]
+    }
+  ],
+  "ruled_out_iclac_false_positives": [
+    {
+      "pmcid": "PMC11626940",
+      "raw_pattern": "T-1",
+      "reason": "Refers to MRI 'T1 relaxivity', not the T-1 cell line (ICLAC-00095)."
+    },
+    {
+      "pmcid": "PMC7738904",
+      "raw_pattern": "SH-2",
+      "reason": "Refers to 'SH2 domain-containing inositol-5-phosphatase', not the SH-2 cell line (ICLAC-00086)."
+    }
+  ],
+  "statcheck_hits": [],
+  "clinical_math_issues": []
+}
