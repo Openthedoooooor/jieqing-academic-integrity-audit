@@ -1,0 +1,193 @@
+{
+  "author": "Xiaoping Miao (缪小平)",
+  "institutions": [
+    "Wuhan University School of Public Health / Taikang Center for Life and Medical Sciences",
+    "Huazhong University of Science and Technology (HUST) Tongji Medical College School of Public Health",
+    "Chinese Academy of Medical Sciences & Peking Union Medical College (Cancer Institute and Hospital, Beijing)"
+  ],
+  "audit_scope": "Full-Career Legal OA Primer/siRNA/shRNA/sgRNA Reference Alignment, 560-entry ICLAC v14 Table-1 Body Scan, Closed-Form OR/HR/RR vs 95% CI Table Math Audit, and Live FP-9 Notice Check",
+  "audit_date": "2026-12-24",
+  "denominators": {
+    "pubmed_candidate_pmids": 627,
+    "disambiguated_career_papers": 301,
+    "purged_homonyms_or_non_target": 326,
+    "year_range": [2002, 2026],
+    "oa_pmc_jats_xml_downloaded_and_scanned": 118,
+    "legal_oa_esm_files_downloaded_and_scanned": 112,
+    "esm_papers_with_downloaded_files": 12,
+    "papers_with_xml_tables": 65,
+    "papers_with_extracted_oligos": 13,
+    "paper_oligo_rows_extracted": 154,
+    "unique_oligos_aligned": 144,
+    "iclac_v14_table1_entries_scanned": 560,
+    "epimath_ci_pairs_checked": 742,
+    "epimath_fraction_pct_checked": 67,
+    "epimath_statcheck_pairs_checked": 0,
+    "oa_papers_fp9_crossref_checked": 118
+  },
+  "verdict_counts": {
+    "L1_hard_seq_or_fabrication_violations": 0,
+    "L2_verified_unretracted_table_reporting_errors": 3,
+    "L2_undisclosed_iclac_wet_lab_use": 0,
+    "FP7_oligo_acquittals_and_benign": 144,
+    "ICLAC_secondary_data_reuse_acquittals": 1,
+    "epimath_linear_ci_acquittals": 1,
+    "existing_journal_notices_oa_cohort": 5,
+    "existing_journal_notices_full_career_pubmed": 12
+  },
+  "verdicts": [
+    {
+      "id": "XM-EPI-001",
+      "tier": "L2",
+      "modality": "epimath_table_ci",
+      "anomaly_type": "effect_outside_ci",
+      "status": "UNRETRACTED_NO_NOTICE",
+      "pmcid": "PMC3620466",
+      "pmid": "23593308",
+      "doi": "10.1371/journal.pone.0060777",
+      "year": 2013,
+      "journal": "PLoS One",
+      "title": "The leptin gene family and colorectal cancer: interaction with smoking behavior and family history of cancer.",
+      "miao_author_role": "penultimate (11/12)",
+      "location": "Table 2, Row 18 ('LEPR rs6690625 × family history of cancer / GT × without family history of cancer'), Combined study OR(95%CI)a",
+      "reported_value": "0.76(0.59–0.72), P = 0.03",
+      "math_proof": "Point estimate 0.76 lies strictly above upper 95% CI bound 0.72 (+0.04 beyond rounding tolerance ±0.01).",
+      "assessment": "Verified table typographic/reporting error (likely upper CI bound typo, e.g., 0.72 vs ~0.97–0.98; Stage 1 = 0.59 [0.41–0.83], Stage 2 = 1.05 [0.73–1.52]). Calibrated as L2 reporting error; no evidence of fabrication."
+    },
+    {
+      "id": "XM-EPI-002",
+      "tier": "L2",
+      "modality": "epimath_table_ci",
+      "anomaly_type": "effect_outside_ci",
+      "status": "UNRETRACTED_NO_NOTICE",
+      "pmcid": "PMC4060503",
+      "pmid": "24936955",
+      "doi": "10.1038/srep05313",
+      "year": 2014,
+      "journal": "Sci Rep",
+      "title": "Parity and pancreatic cancer risk: evidence from a meta-analysis of twenty epidemiologic studies.",
+      "miao_author_role": "last (11/11)",
+      "location": "Table 2, Row 8 ('Number of cases >100', n=11 reports), RR (95%CI)",
+      "reported_value": "0.81 (0.84–0.99), P = 0.03",
+      "math_proof": "Point estimate 0.81 lies strictly below lower 95% CI bound 0.84 (−0.03 beyond rounding tolerance ±0.01).",
+      "assessment": "Verified table typographic/reporting error (sqrt(0.84×0.99) = 0.912 suggests point-estimate typo 0.81 for 0.91, or lower-bound typo 0.84 for ~0.66–0.67). Note minor footnote typo labeling RR table as 'OR, odds ratio'. Calibrated as L2 reporting error; no evidence of fabrication."
+    },
+    {
+      "id": "XM-EPI-003",
+      "tier": "L2",
+      "modality": "epimath_table_ci",
+      "anomaly_type": "inverted_ci_and_effect_outside_ci",
+      "status": "UNRETRACTED_NO_NOTICE",
+      "pmcid": "PMC5482636",
+      "pmid": "28415599",
+      "doi": "10.18632/oncotarget.16422",
+      "year": 2017,
+      "journal": "Oncotarget",
+      "title": "BRCA1 missense polymorphisms are associated with poor prognosis of pancreatic cancer patients in a Chinese population.",
+      "miao_author_role": "last (15/15)",
+      "location": "Table 3, Row 13 ('Metastatic disease (N = 198) / AG'), HR (95% CI)†",
+      "reported_value": "1.25 (1.92–1.71), P = 0.1534",
+      "math_proof": "Inverted 95% CI (1.92 > 1.71) AND point estimate 1.25 strictly below both reported bounds.",
+      "assessment": "Verified table typographic/reporting error (1.25² / 1.71 = 0.914, strongly indicating a single-digit typo printing '0.92' as '1.92', giving sqrt(0.92×1.71) = 1.254). Calibrated as L2 reporting error; no evidence of fabrication."
+    }
+  ],
+  "acquittals": [
+    {
+      "id": "XM-ACQ-ICLAC-001",
+      "modality": "iclac_v14_table1",
+      "pmcid": "PMC4157870",
+      "pmid": "25198130",
+      "doi": "10.1371/journal.pone.0107246",
+      "year": 2014,
+      "journal": "PLoS One",
+      "miao_author_role": "last (13/13)",
+      "cell_line": "ECC-1 (ICLAC-00460, contaminated by Ishikawa)",
+      "verdict": "ACQUITTED_SECONDARY_DATA_REUSE",
+      "reason": "Public ChIP-seq TFBS dataset reuse only ('genome-wide TFBSs of ERα were extracted from ECC-1 and T47-D cell lines due to lacking of ERα ChIP-seq data of HepG2 cell line'), NOT wet-lab culturing of ECC-1."
+    },
+    {
+      "id": "XM-ACQ-EPI-001",
+      "modality": "epimath_table_ci",
+      "pmcid": "PMC4741962",
+      "pmid": "26498691",
+      "doi": "10.18632/oncotarget.5647",
+      "year": 2015,
+      "journal": "Oncotarget",
+      "miao_author_role": "penultimate (12/13)",
+      "reported_value": "2.44(1.06–3.81)*",
+      "verdict": "ACQUITTED_LINEAR_SCALE_CI",
+      "reason": "Rowspan shift mapped header to AP, but true column is SI (Synergy Index), computed on the additive/linear scale (3.81−2.44 = 1.37 vs 2.44−1.06 = 1.38 — perfectly symmetric)."
+    },
+    {
+      "id": "XM-ACQ-SEQ-001",
+      "modality": "oligo_alignment_fp7",
+      "pmcid": "PMC13087138",
+      "seq": "TTCTCCGAACGTGTCACGTTT",
+      "verdict": "ACQUITTED_FP7_UNIVERSAL_SINC",
+      "reason": "Live NCBI nt QBLAST (RID JSVWUXXJ016): 21/21 exact match to PX023795 (synthetic negative-control siRNA / siControl); reverse complement ACGTGACACGTTCGGAGAATT is its duplex partner."
+    },
+    {
+      "id": "XM-ACQ-SEQ-002",
+      "modality": "oligo_alignment_fp7",
+      "pmcid": "PMC5945625",
+      "seq": "GCATATCCGTCTGTCAGAAGAAGACTTCTGACAGACGGATATGCCTTTTTG",
+      "verdict": "ACQUITTED_FP7_SHRNA_HAIRPIN",
+      "reason": "Full hairpin includes 7-nt loop GAAGACT and Pol III terminator CTTTTTG; its exact 19-nt stem GCATATCCGTCTGTCAGAA (revcomp TTCTGACAGACGGATATGC) matches 19/19 (0 mm) to human PRC1 (NM_003981.4, NM_199413.3). Live NCBI nt QBLAST RID JSVXBXTB016 confirmed unsplit hairpin hits only random bacterial segments (24/51)."
+    },
+    {
+      "id": "XM-ACQ-SEQ-003",
+      "modality": "oligo_alignment_fp7",
+      "pmcid": "PMC11470718",
+      "verdict": "ACQUITTED_FP7_GWAS_INDEL_ALLELES",
+      "reason": "6 sequences in Table S7 are GWAS indel variant allele strings (rs150517415, rs141425020, rs141004635, rs142222997, rs2308205, rs368572568), not primers or siRNAs."
+    },
+    {
+      "id": "XM-ACQ-SEQ-004",
+      "modality": "oligo_alignment_fp7",
+      "pmcid": "PMC11424096",
+      "verdict": "ACQUITTED_FP7_TRANSGENIC_MOUSE_GENOTYPING",
+      "reason": "10 primers are transgenic/knockout mouse genotyping primers (Ctnnb1Δi.enh, APCMin/+, BAT-Gal, H11i.enh, H11hi.enh) matching an eLife 2024 mouse study (middle author, existing Erratum PMID 42873657)."
+    },
+    {
+      "id": "XM-ACQ-SEQ-005",
+      "modality": "oligo_alignment_fp7",
+      "pmcid": "PMC9983269",
+      "seq": "GGCCACTCAGTTATGCCACCGTCAC",
+      "verdict": "ACQUITTED_FP7_ALLELE_SPECIFIC_PRIMER",
+      "reason": "Declared allele-specific forward primer for rs12794623-A."
+    }
+  ],
+  "existing_notices_non_oa_career_highlights": [
+    {
+      "pmid": "40854986",
+      "doi": "10.1038/s43018-025-01031-z",
+      "year": 2025,
+      "journal": "Nat Cancer",
+      "miao_author_role": "last",
+      "notice_type": "Retracted Publication",
+      "notice_pmid": "43155190",
+      "notice_doi": "10.1038/s43018-026-01317-w",
+      "notice_date": "2026-12-08",
+      "note": "PubMed non-OA record — segregated under FP-9 existing notice (not counted as a new unretracted finding)."
+    },
+    {
+      "pmid": "39223350",
+      "doi": "10.1038/s41590-024-01945-3",
+      "year": 2024,
+      "journal": "Nat Immunol",
+      "miao_author_role": "last",
+      "notice_type": "Author Correction",
+      "notice_pmid": "42409950",
+      "notice_doi": "10.1038/s41590-026-02602-7",
+      "notice_date": "2026-08",
+      "note": "PubMed non-OA record — segregated under FP-9 existing notice."
+    }
+  ],
+  "existing_notices_oa_cohort": [
+    {"pmcid": "PMC11992044", "pmid": "40216770", "doi": "10.1038/s41467-025-58613-9", "year": 2025, "journal": "Nat Commun", "role": "last", "type": "Published Erratum for 10.1038/s41467-018-06136-x"},
+    {"pmcid": "PMC6134090", "pmid": "30206226", "doi": "10.1038/s41467-018-06136-x", "year": 2018, "journal": "Nat Commun", "role": "last", "type": "Has Erratum (PMID 40216770 / 10.1038/s41467-025-58613-9)"},
+    {"pmcid": "PMC11424096", "pmid": "39320349", "doi": "10.7554/elife.98238", "year": 2024, "journal": "Elife", "role": "middle", "type": "Has Erratum (PMID 42873657 / 10.7554/elife.113472)"},
+    {"pmcid": "PMC7454316", "pmid": "32697835", "doi": "10.1093/cid/ciaa1022", "year": 2021, "journal": "Clin Infect Dis", "role": "middle", "type": "Has Erratum (PMID 36585366 / 10.1093/cid/ciac576)"},
+    {"pmcid": "PMC4829846", "pmid": "27072746", "doi": "10.1038/srep24353", "year": 2016, "journal": "Sci Rep", "role": "middle", "type": "Has Erratum (PMID 28561804 / 10.1038/srep45949)"}
+  ]
+}

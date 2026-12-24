@@ -1,0 +1,186 @@
+[
+  {
+    "pmcid": "PMC13342642",
+    "pmid": "42129133",
+    "doi": "10.1038/s41419-026-08809-8",
+    "year": 2026,
+    "journal": "Cell Death & Disease",
+    "title": "RNA-binding protein RCAN1.1L modulates ATF2 mRNA stability to promote mitochondrial fission in acute ischemic stroke.",
+    "yuguo_chen_author_position": "13/15 (co-corresponding)",
+    "last_author": "Xiulian Sun",
+    "modality": "Primer BLAST (hg38 chrM + RefSeq RNA)",
+    "tier": "L1",
+    "investigation_status": "PRIORITY_INVESTIGATION_SEED_REVERIFIED",
+    "seed_status": "KNOWN_SEED_REVERIFIED",
+    "fp9_live_notice": "UNRETRACTED (PubMed pubtypes=[Journal Article], notice_refs=[]; Crossref updated_by=[])",
+    "source_artifact": "41419_2026_8809_MOESM1_ESM.docx :: Table 2 (rows R05-R08)",
+    "finding_count": 1,
+    "findings": [
+      {
+        "type": "COPY_PASTE_WRONG_GENE_PAIR",
+        "declared_gene": "Human ANT1 (nuclear SLC25A4)",
+        "primer_f": "ACGGGCTACTACAACCCTTC",
+        "primer_r": "ATGGTAGATGTGGCGGGTTT",
+        "copied_from_adjacent_row": "Human mtND1 (Table 2 R07-R08; 100% verbatim identical F & R)",
+        "hg38_chrm_exact_hit": "MT (chrM, 16,569 bp): F=+3434..3453 (0 mm), R=-3490..3509 (0 mm), exact 76 bp amplicon in MT-ND1",
+        "hm_refseq_rna_hit_le2mm": "0 hits (confirms zero match to nuclear SLC25A4 mRNA)",
+        "fp7_check": "NOT an alias, isoform, or paralog — nuclear SLC25A4 vs mitochondrial MT-ND1"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC7494909",
+    "pmid": "32938943",
+    "doi": "10.1038/s41467-020-18379-8",
+    "year": 2020,
+    "journal": "Nature Communications",
+    "title": "Intercalated disc protein Xinβ is required for Hippo-YAP signaling in the heart.",
+    "yuguo_chen_author_position": "17/19 (middle co-author)",
+    "last_author": "Da-Zhi Wang",
+    "modality": "Primer BLAST (RefSeq RNA)",
+    "tier": "L1",
+    "investigation_status": "QUALIFIED_COAUTHOR_REVERIFIED",
+    "seed_status": "KNOWN_COMPANION_REVERIFIED",
+    "fp9_live_notice": "UNRETRACTED (PubMed pubtypes=[Journal Article, Research Support, N.I.H., Extramural], notice_refs=[]; Crossref updated_by=[])",
+    "source_artifact": "41467_2020_18379_MOESM4_ESM.docx :: Table 4 (rows R15, R26, R30)",
+    "finding_count": 2,
+    "findings": [
+      {
+        "type": "WRONG_GENE_PAIR",
+        "declared_gene": "mCyclinA1 (Ccna1)",
+        "primer_f": "GCCTTCACCATTCATGTGGAT",
+        "primer_r": "TTGCTCCGGGTAAAGAGACAG",
+        "actual_refseq_target": "Mus musculus cyclin A2 (Ccna2), ref|NM_009828.3|, F=plus 0 mm, R=minus 0 mm, 118 bp amplicon",
+        "declared_target_hit": "None (0 hits <= 2 mm on Ccna1)",
+        "fp7_check": "NOT an alias — Ccna1 and Ccna2 are distinct paralogous genes encoding Cyclin A1 vs Cyclin A2"
+      },
+      {
+        "type": "CHIMERIC_COPY_PASTE_PAIR",
+        "declared_gene": "mNppa",
+        "primer_f": "GGGTCTTCAGGAGGATCTGA (verbatim copy of adjacent mAXL Reverse primer at R26)",
+        "primer_r": "CCTCATCTTCTACCGGCATC",
+        "actual_refseq_target_f": "Mus musculus Axl (ref|NM_001190974.1|), minus strand, 0 mm (mAXL-F GCTCACCCACTGCAACCT hits plus strand, 0 mm)",
+        "actual_refseq_target_r": "Mus musculus Nppa (ref|NM_008725.3|), minus strand, 0 mm",
+        "physical_impossibility": "Both primers bind the minus strand on two different genes (Axl and Nppa); cannot amplify Nppa",
+        "fp7_check": "Acquitted other rows in same table (hXinβ->XIRP2, m/hYAP1->YAP1, mcTnT->TNNT2, mN-cadherin->CDH2 are benign aliases)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC8457649",
+    "pmid": "34566417",
+    "doi": "10.2147/idr.s322803",
+    "year": 2021,
+    "journal": "Infection and Drug Resistance",
+    "title": "High-Dose versus Standard-Dose Tigecycline Treatment of Secondary Bloodstream Infections Caused by Extensively Drug-Resistant Acinetobacter baumannii: An Observational Cohort Study.",
+    "yuguo_chen_author_position": "14/14 (LAST / senior author)",
+    "last_author": "Yuguo Chen",
+    "modality": "Closed-Form Clinical HR vs 95% CI (JATS XML)",
+    "tier": "L1",
+    "investigation_status": "NEW_PRIORITY_INVESTIGATION",
+    "seed_status": "NEW_DISCOVERY",
+    "fp9_live_notice": "UNRETRACTED (PubMed notice_refs=[]; Crossref updated_by=[])",
+    "source_artifact": "PMC8457649.xml :: Table 3 & Table 5",
+    "finding_count": 4,
+    "findings": [
+      {
+        "type": "POINT_OUTSIDE_CI",
+        "location": "Table 3, col 4 (Age (years), mean (SD))",
+        "reported": "HR = 1.10 (95% CI: 0.99–1.03), P = 0.067",
+        "detail": "Point estimate 1.10 lies strictly above upper 95% CI bound 1.03 even after rounding interval arithmetic"
+      },
+      {
+        "type": "POINT_OUTSIDE_CI",
+        "location": "Table 3, col 4 (Catheter-related)",
+        "reported": "HR = 0.45 (95% CI: 1.11–1.82), P = 0.259",
+        "detail": "Point estimate 0.45 lies strictly below lower 95% CI bound 1.11 (opposite direction of association)"
+      },
+      {
+        "type": "POINT_OUTSIDE_CI",
+        "location": "Table 5, col 4 (APACHE II score, Multivariate)",
+        "reported": "HR = 1.12 (95% CI: 1.15–1.20), P = 0.001",
+        "detail": "Point estimate 1.12 lies strictly below lower 95% CI bound 1.15"
+      },
+      {
+        "type": "LOG_CI_ASYMMETRY",
+        "location": "Table 5, col 2 (Tigecycline MIC 1–2 mg/mL, Univariate)",
+        "reported": "HR = 1.20 (95% CI: 0.86–4.64), P = 0.107",
+        "detail": "Severe log-scale asymmetry: ln(1.20/0.86)=0.333 vs ln(4.64/1.20)=1.352; min_gap_after_rounding=1.004; sym_ratio=4.059x"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC5629992",
+    "pmid": "28939800",
+    "doi": "10.12659/msm.905206",
+    "year": 2017,
+    "journal": "Medical Science Monitor",
+    "title": "Aldehyde Dehydrogenase 2 (ALDH2) Glu504Lys Polymorphism Affects Collateral Circulation and Short-Term Prognosis of Acute Cerebral Infarction Patients.",
+    "yuguo_chen_author_position": "6/6 (LAST / senior author)",
+    "last_author": "Yuguo Chen",
+    "modality": "Closed-Form Clinical OR vs 95% CI (JATS XML)",
+    "tier": "L1",
+    "investigation_status": "NEW_PRIORITY_INVESTIGATION",
+    "seed_status": "NEW_DISCOVERY",
+    "fp9_live_notice": "UNRETRACTED on PubMed (notice_refs=[]; Crossref returned HTTP 429)",
+    "source_artifact": "PMC5629992.xml :: Body text (referencing Table 4)",
+    "finding_count": 1,
+    "findings": [
+      {
+        "type": "POINT_OUTSIDE_CI",
+        "location": "Body text referencing Table 4 (90-day mRS scores)",
+        "reported": "OR=1.672, 95%CI=0.501–0.600, P=0.013",
+        "detail": "Point estimate 1.672 lies strictly above upper 95% CI bound 0.600 (mathematically impossible; possible transposition or typo requiring verification against raw regression output)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC5085110",
+    "pmid": "27191271",
+    "doi": "10.18632/oncotarget.9358",
+    "year": 2016,
+    "journal": "Oncotarget",
+    "title": "NPR-C gene polymorphism is associated with increased susceptibility to coronary artery disease in Chinese Han population: a multicenter study.",
+    "yuguo_chen_author_position": "17/25 (middle co-author)",
+    "last_author": "Yun Zhang",
+    "modality": "Closed-Form Clinical OR vs 95% CI (JATS XML)",
+    "tier": "L2",
+    "investigation_status": "NEW_QUALIFIED_COAUTHOR_LOG_CI_ASYMMETRY",
+    "seed_status": "NEW_DISCOVERY",
+    "fp9_live_notice": "UNRETRACTED (PubMed notice_refs=[]; Crossref updated_by=[])",
+    "source_artifact": "PMC5085110.xml :: Table 2",
+    "finding_count": 5,
+    "findings": [
+      {
+        "type": "LOG_CI_ASYMMETRY",
+        "location": "Table 2, rs700926 (Re-Sichuan)",
+        "reported": "OR = 1.40 (1.08–1.51), P = 1.4E-5",
+        "detail": "min_gap_after_rounding=0.1688; sym_ratio=3.431x"
+      },
+      {
+        "type": "LOG_CI_ASYMMETRY",
+        "location": "Table 2, rs2270915 (Rep-Sichuan)",
+        "reported": "OR = 1.51 (1.10–1.73), P = 1.7E-3",
+        "detail": "min_gap_after_rounding=0.1667; sym_ratio=2.329x (also adjacent Rep-Hubei printed 1.23(1.10-152) missing decimal point)"
+      },
+      {
+        "type": "LOG_CI_ASYMMETRY",
+        "location": "Table 2, rs3792758 (Re-Sichuan)",
+        "reported": "OR = 1.61 (1.10–1.82), P = 5.1E-3",
+        "detail": "min_gap_after_rounding=0.2448; sym_ratio=3.107x"
+      },
+      {
+        "type": "LOG_CI_ASYMMETRY",
+        "location": "Table 2, rs7715279 (Re-Shandong)",
+        "reported": "OR = 1.20 (0.93–1.30), P = 0.49",
+        "detail": "min_gap_after_rounding=0.1573; sym_ratio=3.184x"
+      },
+      {
+        "type": "LOG_CI_ASYMMETRY",
+        "location": "Table 2, rs976576 (Re-Sichuan)",
+        "reported": "OR = 1.02 (0.79–1.10), P = 0.69",
+        "detail": "min_gap_after_rounding=0.1593; sym_ratio=3.384x"
+      }
+    ]
+  }
+]

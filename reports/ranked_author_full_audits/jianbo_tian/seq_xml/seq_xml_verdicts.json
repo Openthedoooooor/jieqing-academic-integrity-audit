@@ -1,0 +1,1227 @@
+{
+  "target_author": "Jianbo Tian (田剑波)",
+  "orcid": "0000-0001-9493-694X",
+  "seq_xml_l1_hits": [],
+  "seq_xml_l2_hits": [
+    {
+      "pmcid": "PMC11170922",
+      "pmid": "38872215",
+      "doi": "10.1186/s13073-024-01355-y",
+      "year": 2024,
+      "journal": "Genome Med",
+      "author_role": "first",
+      "table": "Table 2, row 26 (Advanced neoplasm vs NAA and normal)",
+      "reported": "1.78 (0.99–1.55), P = 3.88 × 10−13",
+      "finding_type": "COPY_PASTE_CI_AND_EFFECT_OUTSIDE_CI",
+      "tier": "L2",
+      "note": "Reported OR (1.78) lies strictly outside its own 95% CI (0.99–1.55), and the 95% CI matches row 12 verbatim ('Advanced neoplasm vs NAA: 1.24 (0.99–1.55), P = 0.0588'). The reported P = 3.88e-13 is also incompatible with 0.99–1.55 (crosses 1.0). Consistent with a manuscript table copy-paste error rather than raw-data fabrication. Two additional automated flags in Table 3 rows 5 and 8 were acquitted as column-offset FPs."
+    },
+    {
+      "pmcid": "PMC5482636",
+      "pmid": "28415599",
+      "doi": "10.18632/oncotarget.16422",
+      "year": 2017,
+      "journal": "Oncotarget",
+      "author_role": "middle",
+      "table": "Table 3, row 13 (AG genotype, metastatic/advanced stratum)",
+      "reported": "1.25 (1.92–1.71), P = 0.1534",
+      "finding_type": "CI_INVERTED_SINGLE_DIGIT_TYPO",
+      "tier": "L2",
+      "note": "Inverted CI lower bound '1.92' is a single-digit typo for '0.92': sqrt(0.92 * 1.71) = 1.254 (rounds to 1.25) and implied two-sided Wald P = 0.158 (matching published P = 0.1534)."
+    }
+  ],
+  "math_all_reviewed_candidates": [
+    {
+      "pmcid": "PMC11170922",
+      "pmid": "38872215",
+      "doi": "10.1186/s13073-024-01355-y",
+      "year": 2024,
+      "journal": "Genome Med",
+      "author_role": "first",
+      "table": "Table 2, row 26 (Advanced neoplasm vs NAA and normal)",
+      "reported": "1.78 (0.99–1.55), P = 3.88 × 10−13",
+      "finding_type": "COPY_PASTE_CI_AND_EFFECT_OUTSIDE_CI",
+      "tier": "L2",
+      "note": "Reported OR (1.78) lies strictly outside its own 95% CI (0.99–1.55), and the 95% CI matches row 12 verbatim ('Advanced neoplasm vs NAA: 1.24 (0.99–1.55), P = 0.0588'). The reported P = 3.88e-13 is also incompatible with 0.99–1.55 (crosses 1.0). Consistent with a manuscript table copy-paste error rather than raw-data fabrication. Two additional automated flags in Table 3 rows 5 and 8 were acquitted as column-offset FPs."
+    },
+    {
+      "pmcid": "PMC5482636",
+      "pmid": "28415599",
+      "doi": "10.18632/oncotarget.16422",
+      "year": 2017,
+      "journal": "Oncotarget",
+      "author_role": "middle",
+      "table": "Table 3, row 13 (AG genotype, metastatic/advanced stratum)",
+      "reported": "1.25 (1.92–1.71), P = 0.1534",
+      "finding_type": "CI_INVERTED_SINGLE_DIGIT_TYPO",
+      "tier": "L2",
+      "note": "Inverted CI lower bound '1.92' is a single-digit typo for '0.92': sqrt(0.92 * 1.71) = 1.254 (rounds to 1.25) and implied two-sided Wald P = 0.158 (matching published P = 0.1534)."
+    },
+    {
+      "pmcid": "PMC9433068",
+      "pmid": "35830250",
+      "doi": "10.1097/cm9.0000000000002180",
+      "year": 2022,
+      "journal": "Chin Med J (Engl)",
+      "author_role": "middle",
+      "table": "Table 2, row 6 (Recessive model, Discovery stage)",
+      "reported": "2.02 (0.96–4.25), P = 0.0370",
+      "finding_type": "ACQUITTED_MINOR_WALD_VS_SCORE_OR_ROUNDING_DIFF",
+      "tier": "CLEAN_NOTE",
+      "note": "Automated parser erroneously read the Replication-stage P-value (0.0030). In Discovery stage, implied Wald P = 0.0640 vs reported Cox P = 0.0370 — mild difference compatible with likelihood-ratio/score test vs Wald CI or covariate rounding; not flagged as L1/L2."
+    },
+    {
+      "pmcid": "PMC9983269",
+      "pmid": "36869385",
+      "doi": "10.1186/s13073-023-01163-w",
+      "year": 2023,
+      "journal": "Genome Med",
+      "author_role": "last",
+      "table": "Table 1 (49 rows, column 'Beta (-95% CI)')",
+      "reported": "49 negative beta estimates formatted as e.g. '−0.60 (0.86-0.32)'",
+      "finding_type": "ACQUITTED_FORMATTING_FP",
+      "tier": "CLEAN",
+      "note": "Column header places the minus sign on the CI header ('Beta (-95% CI)'); all 49 rows represent mathematically consistent negative betas (−0.86 < −0.60 < −0.32)."
+    },
+    {
+      "pmcid": "PMC10197149",
+      "pmid": "37213605",
+      "doi": "10.3389/fpubh.2023.1163965",
+      "year": 2023,
+      "journal": "Front Public Health",
+      "author_role": "middle",
+      "table": "Table 4 (rows 4 and 6)",
+      "reported": "0.06 (0.01, 0.11) and 0.11 (0.05, 0.18)",
+      "finding_type": "ACQUITTED_LINEAR_BETA_SCALE_FP",
+      "tier": "CLEAN",
+      "note": "Linear-scale regression beta coefficients (symmetric arithmetic CIs: 0.06 ± 0.05, 0.11 ± 0.065), erroneously tested for log-scale symmetry because the table also includes OR columns."
+    }
+  ],
+  "iclac_v14_l2_hits": [],
+  "fp9_live_notices": [
+    {
+      "pmid": "30206226",
+      "pmcid": "PMC6134090",
+      "doi": "10.1038/s41467-018-06136-x",
+      "year": 2018,
+      "journal": "Nat Commun",
+      "author_role": "middle",
+      "is_notice_or_retracted": false,
+      "notices": [
+        {
+          "reftype": "ErratumIn",
+          "refsource": "Nat Commun. 2025 Apr 11;16(1):3455. doi: 10.1038/s41467-025-58613-9.",
+          "pmid": "40216770"
+        }
+      ],
+      "title": "Exome-wide analysis identifies three low-frequency missense variants associated with pancreatic cancer risk in Chinese populations."
+    },
+    {
+      "pmid": "39223350",
+      "pmcid": "",
+      "doi": "10.1038/s41590-024-01945-3",
+      "year": 2024,
+      "journal": "Nat Immunol",
+      "author_role": "middle",
+      "is_notice_or_retracted": false,
+      "notices": [
+        {
+          "reftype": "ErratumIn",
+          "refsource": "Nat Immunol. 2026 Aug;27(8):1763. doi: 10.1038/s41590-026-02602-7.",
+          "pmid": "42409950"
+        }
+      ],
+      "title": "An atlas of genetic effects on cellular composition of the tumor microenvironment."
+    },
+    {
+      "pmid": "39320349",
+      "pmcid": "PMC11424096",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "journal": "Elife",
+      "author_role": "middle",
+      "is_notice_or_retracted": false,
+      "notices": [
+        {
+          "reftype": "ErratumIn",
+          "refsource": "Elife. 2026 Oct 14;15:e113472. doi: 10.7554/eLife.113472.",
+          "pmid": "42873657"
+        }
+      ],
+      "title": "A Ctnnb1 enhancer transcriptionally regulates Wnt signaling dosage to balance homeostasis and tumorigenesis of intestinal epithelia."
+    },
+    {
+      "pmid": "40216770",
+      "pmcid": "PMC11992044",
+      "doi": "10.1038/s41467-025-58613-9",
+      "year": 2025,
+      "journal": "Nat Commun",
+      "author_role": "middle",
+      "is_notice_or_retracted": true,
+      "notices": [
+        {
+          "reftype": "ErratumFor",
+          "refsource": "Nat Commun. 2018 Sep 11;9(1):3688. doi: 10.1038/s41467-018-06136-x.",
+          "pmid": "30206226"
+        }
+      ],
+      "title": "Author Correction: Exome-wide analysis identifies three low-frequency missense variants associated with pancreatic cancer risk in Chinese populations."
+    },
+    {
+      "pmid": "40854986",
+      "pmcid": "",
+      "doi": "10.1038/s43018-025-01031-z",
+      "year": 2025,
+      "journal": "Nat Cancer",
+      "author_role": "middle",
+      "is_notice_or_retracted": true,
+      "notices": [
+        {
+          "reftype": "RetractionIn",
+          "refsource": "Nat Cancer. 2026 Dec 8. doi: 10.1038/s43018-026-01317-w.",
+          "pmid": "43155190"
+        }
+      ],
+      "title": "Characterization of cis-regulatory elements and functional variants in colorectal cancer using epigenomics and CRISPRi screenings."
+    },
+    {
+      "pmid": "42409950",
+      "pmcid": "",
+      "doi": "10.1038/s41590-026-02602-7",
+      "year": 2026,
+      "journal": "Nat Immunol",
+      "author_role": "middle",
+      "is_notice_or_retracted": true,
+      "notices": [
+        {
+          "reftype": "ErratumFor",
+          "refsource": "Nat Immunol. 2024 Oct;25(10):1959-1975. doi: 10.1038/s41590-024-01945-3.",
+          "pmid": "39223350"
+        }
+      ],
+      "title": "Author Correction: An atlas of genetic effects on cellular composition of the tumor microenvironment."
+    },
+    {
+      "pmid": "42873657",
+      "pmcid": "PMC13668116",
+      "doi": "10.7554/elife.113472",
+      "year": 2026,
+      "journal": "Elife",
+      "author_role": "middle",
+      "is_notice_or_retracted": true,
+      "notices": [
+        {
+          "reftype": "ErratumFor",
+          "refsource": "Elife. 2024 Sep 25;13:RP98238. doi: 10.7554/eLife.98238.",
+          "pmid": "39320349"
+        }
+      ],
+      "title": "Correction: A Ctnnb1 enhancer transcriptionally regulates Wnt signaling dosage to balance homeostasis and tumorigenesis of intestinal epithelia."
+    },
+    {
+      "pmid": "43155190",
+      "pmcid": "",
+      "doi": "10.1038/s43018-026-01317-w",
+      "year": 2026,
+      "journal": "Nat Cancer",
+      "author_role": "middle",
+      "is_notice_or_retracted": false,
+      "notices": [
+        {
+          "reftype": "RetractionOf",
+          "refsource": "Nat Cancer. 2025 Nov;6(11):1777-1799. doi: 10.1038/s43018-025-01031-z.",
+          "pmid": "40854986"
+        }
+      ],
+      "title": "Retraction Note: Characterization of cis-regulatory elements and functional variants in colorectal cancer using epigenomics and CRISPRi screenings."
+    }
+  ],
+  "all_39_oligo_verdicts": [
+    {
+      "qid": "O00000",
+      "pmcid": "PMC7545368",
+      "pmid": "33102228",
+      "doi": "10.3389/fonc.2020.571517",
+      "year": 2020,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "qRT-PCR",
+      "raw_label": "ter City, CA, USA). ABTB2 expression was normalized to that ",
+      "seq": "TGCGGCAAGAACGCCAATG",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_145804.3|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens ankyrin repeat and BTB domain containing 2 (ABTB2), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00001",
+      "pmcid": "PMC7545368",
+      "pmid": "33102228",
+      "doi": "10.3389/fonc.2020.571517",
+      "year": 2020,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "qRT-PCR",
+      "raw_label": "as normalized to that of GAPDH. The primers used in qPCR wer",
+      "seq": "ACGGGAGACCAAGTCACTCAGCT",
+      "length": 23,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_145804.3|",
+        "alen": 23,
+        "qlen": 23,
+        "strand": "minus",
+        "stitle": "Homo sapiens ankyrin repeat and BTB domain containing 2 (ABTB2), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00002",
+      "pmcid": "PMC9433068",
+      "pmid": "35830250",
+      "doi": "10.1097/cm9.0000000000002180",
+      "year": 2022,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "unknown",
+      "raw_label": "ression of the target gene was calculated by 2–ΔΔCt method. ",
+      "seq": "CCTGACAGAAGTGGAGGT",
+      "length": 18,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001370535.1|",
+        "alen": 18,
+        "qlen": 18,
+        "strand": "plus",
+        "stitle": "Homo sapiens ring finger and WD repeat domain 3 (RFWD3), transcript variant 3, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00003",
+      "pmcid": "PMC9433068",
+      "pmid": "35830250",
+      "doi": "10.1097/cm9.0000000000002180",
+      "year": 2022,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "unknown",
+      "raw_label": "ΔCt method. The primers were provided as follows: RFWD3 Forw",
+      "seq": "CATTGAATGCAACGAAGA",
+      "length": 18,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001370535.1|",
+        "alen": 18,
+        "qlen": 18,
+        "strand": "minus",
+        "stitle": "Homo sapiens ring finger and WD repeat domain 3 (RFWD3), transcript variant 3, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00004",
+      "pmcid": "PMC9433068",
+      "pmid": "35830250",
+      "doi": "10.1097/cm9.0000000000002180",
+      "year": 2022,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "unknown",
+      "raw_label": ": RFWD3 Forward Primer: 5′-CCTGACAGAAGTGGAGGT-3′; RFWD3 Reve",
+      "seq": "GGAGTCCACTGGCGTCTTCA",
+      "length": 20,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001357943.2|",
+        "alen": 20,
+        "qlen": 20,
+        "strand": "plus",
+        "stitle": "Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 7, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00005",
+      "pmcid": "PMC9433068",
+      "pmid": "35830250",
+      "doi": "10.1097/cm9.0000000000002180",
+      "year": 2022,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "unknown",
+      "raw_label": "RFWD3 Reverse Primer: 5′-CATTGAATGCAACGAAGA-3′; GAPDH Forwar",
+      "seq": "GTCATGAGTCCTTCCACGATACC",
+      "length": 23,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001357943.2|",
+        "alen": 23,
+        "qlen": 23,
+        "strand": "minus",
+        "stitle": "Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 7, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00006",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "k number 008875). APCMin/+ mice were gifts from Dr. Bo Zhong",
+      "seq": "ATCCTCTGCATGGTCAGGTC",
+      "length": 20,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 3,
+        "sseqid": "ref|NM_001331064.1|",
+        "alen": 17,
+        "qlen": 20,
+        "strand": "plus",
+        "stitle": "Mus musculus abhydrolase domain containing 6 (Abhd6), transcript variant 2, mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 2,
+        "sseqid": "chr11",
+        "alen": 19,
+        "qlen": 20,
+        "strand": "minus",
+        "stitle": " AC:CM000673.2  gi:568336013  LN:135086622  rl:Chromosome  M5:1511375dc2dd1b633af8cf439ae90cec  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00007",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "e gifts from Dr. Bo Zhong (Jackson Lab, stock number 002020)",
+      "seq": "CGTGGCCTGATTCATTCC",
+      "length": 18,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 2,
+        "sseqid": "ref|XR_007060387.1|",
+        "alen": 16,
+        "qlen": 18,
+        "strand": "minus",
+        "stitle": "PREDICTED: Homo sapiens CCDC146 antisense RNA 1 (CCDC146-AS1), ncRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 1,
+        "sseqid": "chr7",
+        "alen": 18,
+        "qlen": 18,
+        "strand": "plus",
+        "stitle": " AC:CM000669.2  gi:568336017  LN:159345973  rl:Chromosome  M5:cc044cc2256a1141212660fb07b6171e  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00008",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "unknown",
+      "raw_label": "ping of BAT-Gal mice, H11i.enh mice, and H11hi.enh mice with",
+      "seq": "GTCCTGTCCGTCACTATTATCCTGGC",
+      "length": 26,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 10,
+        "sseqid": "ref|XR_007080588.1|",
+        "alen": 16,
+        "qlen": 26,
+        "strand": "minus",
+        "stitle": "PREDICTED: Homo sapiens uncharacterized LOC105376078 (LOC105376078), transcript variant X3, ncRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 8,
+        "sseqid": "chr5",
+        "alen": 19,
+        "qlen": 26,
+        "strand": "minus",
+        "stitle": " AC:CM000667.2  gi:568336019  LN:181538259  rl:Chromosome  M5:a811b3dc9fe66af729dc0dddf7fa4f13  AS:GRCh38  hm:47309185-4"
+      }
+    },
+    {
+      "qid": "O00009",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "unknown",
+      "raw_label": " H11hi.enh mice with a band size of 315 base pairs (bp). The",
+      "seq": "CCACTGCCCTGCTAAAGCATTGGT",
+      "length": 24,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 8,
+        "sseqid": "ref|XM_047422613.1|",
+        "alen": 16,
+        "qlen": 24,
+        "strand": "minus",
+        "stitle": "PREDICTED: Homo sapiens semaphorin 4D (SEMA4D), transcript variant X41, mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 3,
+        "sseqid": "chr11",
+        "alen": 23,
+        "qlen": 24,
+        "strand": "plus",
+        "stitle": " AC:CM000673.2  gi:568336013  LN:135086622  rl:Chromosome  M5:1511375dc2dd1b633af8cf439ae90cec  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00010",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": " base pairs (bp). The primer set forward 5′-gtcctgtccgtcacta",
+      "seq": "TGATTAGTTCTCCGGGAAGCCCAGT",
+      "length": 25,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 9,
+        "sseqid": "ref|NM_001005419.2|",
+        "alen": 16,
+        "qlen": 25,
+        "strand": "minus",
+        "stitle": "Mus musculus 2-aminoethanethiol dioxygenase (Ado), mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 5,
+        "sseqid": "chr5",
+        "alen": 22,
+        "qlen": 25,
+        "strand": "plus",
+        "stitle": " AC:CM000667.2  gi:568336019  LN:181538259  rl:Chromosome  M5:a811b3dc9fe66af729dc0dddf7fa4f13  AS:GRCh38  hm:47309185-4"
+      }
+    },
+    {
+      "qid": "O00011",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "sizes for Ctnnb1Δi.enh mice are 482 bp (wild-type allele) an",
+      "seq": "ATCTCATGGCAAACAGACCT",
+      "length": 20,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001402736.1|",
+        "alen": 20,
+        "qlen": 20,
+        "strand": "plus",
+        "stitle": "Mus musculus APC, WNT signaling pathway regulator (Apc), transcript variant 13, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00012",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "2 bp (wild-type allele) and 867 bp (ieCtnnb1 knockout allele",
+      "seq": "TCACAAATCATCTCGCAGA",
+      "length": 19,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 4,
+        "sseqid": "ref|NM_026041.2|",
+        "alen": 15,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Mus musculus ribosomal RNA processing 15 homolog (Rrp15), mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 2,
+        "sseqid": "chr2",
+        "alen": 18,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": " AC:CM000664.2  gi:568336022  LN:242193529  rl:Chromosome  M5:f98db672eb0993dcfdabafe2a882905c  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00013",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "se5′-tcacaaatcatctcgcaga-3′ was used for genotyping of APCMi",
+      "seq": "CTGCTCTCTGCTCCCAGTCT",
+      "length": 20,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_010195.2|",
+        "alen": 20,
+        "qlen": 20,
+        "strand": "plus",
+        "stitle": "Mus musculus leucine rich repeat containing G protein coupled receptor 5 (Lgr5), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00014",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "ed for genotyping of APCMin/+ mice with a band size of 340 b",
+      "seq": "ATACCCCATCCCTTTTGAGC",
+      "length": 20,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 3,
+        "sseqid": "ref|XR_007085010.1|",
+        "alen": 17,
+        "qlen": 20,
+        "strand": "plus",
+        "stitle": "PREDICTED: Homo sapiens uncharacterized LOC105370418 (LOC105370418), transcript variant X3, ncRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 3,
+        "sseqid": "chr8",
+        "alen": 18,
+        "qlen": 20,
+        "strand": "minus",
+        "stitle": " AC:CM000670.2  gi:568336016  LN:145138636  rl:Chromosome  M5:c67955b5f7815a9a1edfaa15893d3616  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00015",
+      "pmcid": "PMC11424096",
+      "pmid": "39320349",
+      "doi": "10.7554/elife.98238",
+      "year": 2024,
+      "author_role": "middle",
+      "source": "XML:body_inline",
+      "assay": "genotyping",
+      "raw_label": "with a band size of 340 bp. The primer set forward 5′-ctgctc",
+      "seq": "GAACTTCAGGGTCAGCTTGC",
+      "length": 20,
+      "verdict": "FP7_ACQUITTED_MOUSE_TRANSGENIC_OR_MUTANT_GENOTYPING",
+      "rna_best": {
+        "eff_mm": 4,
+        "sseqid": "ref|NM_001276493.1|",
+        "alen": 16,
+        "qlen": 20,
+        "strand": "minus",
+        "stitle": "Mus musculus dystroglycan 1 (Dag1), transcript variant 7, mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 1,
+        "sseqid": "chr10",
+        "alen": 20,
+        "qlen": 20,
+        "strand": "minus",
+        "stitle": " AC:CM000672.2  gi:568336014  LN:133797422  rl:Chromosome  M5:c0eeee7acfdaf31b770a509bdaa6e51a  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00016",
+      "pmcid": "PMC6134090",
+      "pmid": "30206226",
+      "doi": "10.1038/s41467-018-06136-x",
+      "year": 2018,
+      "author_role": "middle",
+      "source": "ESM:41467_2018_6136_MOESM1_ESM.pdf:L202",
+      "assay": "siRNA_shRNA",
+      "raw_label": "PKN1-siRNA1            CCATTGAGCTGAAGGTGAA",
+      "seq": "CCATTGAGCTGAAGGTGAA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_002741.5|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens protein kinase N1 (PKN1), transcript variant 2, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00017",
+      "pmcid": "PMC6134090",
+      "pmid": "30206226",
+      "doi": "10.1038/s41467-018-06136-x",
+      "year": 2018,
+      "author_role": "middle",
+      "source": "ESM:41467_2018_6136_MOESM1_ESM.pdf:L204",
+      "assay": "siRNA_shRNA",
+      "raw_label": "PKN1-siRNA2            CGAGAGAGATGCAGAAGAT",
+      "seq": "CGAGAGAGATGCAGAAGAT",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_002741.5|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens protein kinase N1 (PKN1), transcript variant 2, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00018",
+      "pmcid": "PMC6134090",
+      "pmid": "30206226",
+      "doi": "10.1038/s41467-018-06136-x",
+      "year": 2018,
+      "author_role": "middle",
+      "source": "ESM:41467_2018_6136_MOESM1_ESM.pdf:L206",
+      "assay": "siRNA_shRNA",
+      "raw_label": "PKN1-siRNA3            GTGACATATCGGTGGAGAA",
+      "seq": "GTGACATATCGGTGGAGAA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_002741.5|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens protein kinase N1 (PKN1), transcript variant 2, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00019",
+      "pmcid": "PMC10689443",
+      "pmid": "38036550",
+      "doi": "10.1038/s41467-023-43771-5",
+      "year": 2023,
+      "author_role": "middle",
+      "source": "ESM:41467_2023_43771_MOESM4_ESM.xlsx:Supplementary Data 1:R57C6",
+      "assay": "unknown",
+      "raw_label": "ED",
+      "seq": "ATTACTGTATAAGCTGCTTATAT",
+      "length": 23,
+      "verdict": "FP7_ACQUITTED_NON_OLIGO_INDEL_ALLELE",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NR_024560.1|",
+        "alen": 23,
+        "qlen": 23,
+        "strand": "plus",
+        "stitle": "Homo sapiens MAPT intronic transcript 1 (MAPT-IT1), long non-coding RNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00020",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R3C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TTCTCCGAACGTGTCACGT",
+      "length": 19,
+      "verdict": "FP7_ACQUITTED_UNIVERSAL_SICONTROL",
+      "rna_best": {
+        "eff_mm": 3,
+        "sseqid": "ref|NM_001419546.1|",
+        "alen": 17,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Mus musculus RIKEN cDNA D430041D05 gene (D430041D05Rik), transcript variant 3, mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 3,
+        "sseqid": "chr9",
+        "alen": 17,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": " AC:CM000671.2  gi:568336015  LN:138394717  rl:Chromosome  M5:6c198acf68b5af7b9d676dfdd531b5de  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00021",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R4C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "ACGTGACACGTTCGGAGAA",
+      "length": 19,
+      "verdict": "FP7_ACQUITTED_UNIVERSAL_SICONTROL",
+      "rna_best": {
+        "eff_mm": 3,
+        "sseqid": "ref|NM_001419546.1|",
+        "alen": 17,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Mus musculus RIKEN cDNA D430041D05 gene (D430041D05Rik), transcript variant 3, mRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 3,
+        "sseqid": "chr9",
+        "alen": 17,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": " AC:CM000671.2  gi:568336015  LN:138394717  rl:Chromosome  M5:6c198acf68b5af7b9d676dfdd531b5de  AS:GRCh38"
+      }
+    },
+    {
+      "qid": "O00022",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R5C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "siSLC6A20",
+      "seq": "GGTTTGACATATTCAACGA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00023",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R6C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TCGTTGAATATGTCAAACC",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00024",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R7C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "CATGTTCACTCCCAAGATA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00025",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R8C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TATCTTGGGAGTGAACATG",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00026",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R9C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "AGCTGTGGTCGGTGCTCTA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00027",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R10C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TAGAGCACCGACCACAGCT",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00028",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R15C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "siBHLHE40",
+      "seq": "CCAAAGTGATGGACTTCAA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_003670.3|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens basic helix-loop-helix family member e40 (BHLHE40), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00029",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R16C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TTGAAGTCCATCACTTTGG",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_003670.3|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Homo sapiens basic helix-loop-helix family member e40 (BHLHE40), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00030",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R17C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "ACATGTACCAAGTGTACAA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_011498.4|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Mus musculus basic helix-loop-helix family, member e40 (Bhlhe40), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00031",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R18C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TTGTACACTTGGTACATGT",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_011498.4|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Mus musculus basic helix-loop-helix family, member e40 (Bhlhe40), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00032",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R19C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "GAAGCATGTGAAAGCACTA",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_003670.3|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "plus",
+        "stitle": "Homo sapiens basic helix-loop-helix family member e40 (BHLHE40), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00033",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R20C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TAGTGCTTTCACATGCTTC",
+      "length": 19,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_003670.3|",
+        "alen": 19,
+        "qlen": 19,
+        "strand": "minus",
+        "stitle": "Homo sapiens basic helix-loop-helix family member e40 (BHLHE40), mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00034",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R23C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "SLC6A20-human",
+      "seq": "ACCACACGGGCTACGATGAGG",
+      "length": 21,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 21,
+        "qlen": 21,
+        "strand": "plus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00035",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R24C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "TGGAGGGACGGCGAGATATTGAG",
+      "length": 23,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001406066.1|",
+        "alen": 23,
+        "qlen": 23,
+        "strand": "minus",
+        "stitle": "Homo sapiens solute carrier family 6 member 20 (SLC6A20), transcript variant 4, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00036",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R25C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "GAPDH-human",
+      "seq": "GGAGTCCACTGGCGTCTTCA",
+      "length": 20,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001357943.2|",
+        "alen": 20,
+        "qlen": 20,
+        "strand": "plus",
+        "stitle": "Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 7, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00037",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R26C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "",
+      "seq": "GTCATGAGTCCTTCCACGATACC",
+      "length": 23,
+      "verdict": "CLEAN_REFSEQ_RNA_EXACT",
+      "rna_best": {
+        "eff_mm": 0,
+        "sseqid": "ref|NM_001357943.2|",
+        "alen": 23,
+        "qlen": 23,
+        "strand": "minus",
+        "stitle": "Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 7, mRNA"
+      },
+      "gdna_best": null
+    },
+    {
+      "qid": "O00038",
+      "pmcid": "PMC13087138",
+      "pmid": "41786719",
+      "doi": "10.1038/s41467-026-70222-8",
+      "year": 2026,
+      "author_role": "middle",
+      "source": "ESM:41467_2026_70222_MOESM10_ESM.xlsx:Table_S8:R29C4",
+      "assay": "siRNA_shRNA",
+      "raw_label": "sgRNA-rs9869609",
+      "seq": "CCCCAGTTATACATTGGAGTAGG",
+      "length": 23,
+      "verdict": "CLEAN_HG38_GDNA_EXACT",
+      "rna_best": {
+        "eff_mm": 8,
+        "sseqid": "ref|XR_373491.3|",
+        "alen": 15,
+        "qlen": 23,
+        "strand": "plus",
+        "stitle": "PREDICTED: Mus musculus predicted gene 28818 (Gm28818), transcript variant X3, ncRNA"
+      },
+      "gdna_best": {
+        "eff_mm": 0,
+        "sseqid": "chr3",
+        "alen": 23,
+        "qlen": 23,
+        "strand": "plus",
+        "stitle": " AC:CM000665.2  gi:568336021  LN:198295559  rl:Chromosome  M5:76635a41ea913a405ded820447d067b0  AS:GRCh38"
+      }
+    }
+  ],
+  "purged_homonyms": [
+    {
+      "pmid": "41828257",
+      "year": 2026,
+      "journal": "Materials (Basel)",
+      "affiliation": [
+        "School of Civil Engineering and Architecture, Xi'an University of Technology, Xi'an 710048, China."
+      ],
+      "title": "Analysis of Factors Influencing the Bonding Performance at the FFRP-Timber Interface.",
+      "reason": "PURGED_HOMONYM_OR_NO_WHU_HUST"
+    }
+  ]
+}

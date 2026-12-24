@@ -1,0 +1,49 @@
+{
+  "author": "Wen Liu (刘文)",
+  "orcid": "0000-0003-3434-4162",
+  "institution": "School of Pharmaceutical Sciences / State Key Laboratory of Cellular Stress Biology, Xiamen University (厦门大学药学院)",
+  "audit_type": "FULL_CAREER_LEGAL_OA_IMAGE_FORENSICS",
+  "date_utc": "2026-12-24",
+  "disambiguation_notes": "Merged ORCID 0000-0003-3434-4162, OpenAlex, and PubMed records; strictly purged 133 homonyms (122 unrelated OpenAlex/PubMed authors + 1 XMU Medical College 2008 quantum-dot homonym + 10 late-purged Wenjie/Wensheng/Wende Liu entries).",
+  "metrics": {
+    "career_total": 87,
+    "career_years": "2010-2026",
+    "rejected_homonyms_total": 133,
+    "pmcid_count": 74,
+    "oa_papers_harvested": 57,
+    "oa_figures_direct_s3": 29,
+    "oa_pdfs_harvested": 28,
+    "oa_image_papers_scanned": 56,
+    "oa_papers_zero_extractable_figures": 1,
+    "total_figures_screened": 3213,
+    "unverifiable_paywalled": 30,
+    "retracted_papers": 0,
+    "already_corrected_papers": 0,
+    "confirmed_image_duplications": 0,
+    "confirmed_cross_paper_duplications": 0,
+    "confirmed_splices": 0,
+    "suspected_unresolved": 0,
+    "inspected_plates_retained": 27,
+    "fp_rate_target": "0%"
+  },
+  "methodology": {
+    "oa_sources": [
+      "AWS S3 pmc-oa-opendata public HTTPS bucket (native high-res figures + PDFs)",
+      "Direct HTTP-200 OA publisher PDFs (zero paywall/403/Cloudflare bypass)"
+    ],
+    "cv_pipeline": [
+      "Lossless embedded raster extraction (PyMuPDF) + native S3 figure harvesting",
+      "Recursive white/black gutter compound sub-panel splitting",
+      "FP-8 pre-filtering of tiny icons, thin-line plots, and sparse charts/diagrams",
+      "Exact pixel SHA-256 + 64-bit dHash LSH + mean RootSIFT descriptor retrieval",
+      "RootSIFT + USAC_MAGSAC/RANSAC (orig + hflip + rot90/180/270) + Pearson NCC + high-pass residual NCC",
+      "Self-overlap suppression (IoA >= 0.35 within same parent figure)",
+      "Mandatory human/visual inspection of 300-DPI side-by-side plates with Inferno |A-B| x 3 diffmaps"
+    ],
+    "false_positive_controls": [
+      "FP-8: Acquit split-channel multi-fluorescence overlays, shared schematic/cartoon icons, publisher logos, axis/bar templates, repeated legends, graphical-abstract mirrors, and distinct saturated loading-control blots.",
+      "FP-9: Log already-retracted or already-corrected notices separately (0 found in disambiguated corpus)."
+    ]
+  },
+  "final_verdict": "NO_CONFIRMED_IMAGE_DUPLICATIONS_IN_LEGAL_OA_CORPUS"
+}

@@ -124,30 +124,46 @@ Automated screening easily generates high false-positive noise and confirmation 
 │   ├── independent_redteam_audit/                   # Full independent verification data & rulings
 │   │   ├── master_redteam_reconciled_1539.csv       # Item-by-item calibrated dispositions (N = 1,539)
 │   │   └── redteam_actionable_patch_manifest.json   # Machine-readable log of 100 removed/reclassified items
+│   ├── ranked_author_full_audits/                   # ORCID-disambiguated queue of 237 multi-hit authors
+│   │   ├── author_ranking_batches_of_5.md           # Global descending 5-author batch queue (Markdown)
+│   │   └── author_ranking_batches_of_5.csv          # Global descending 5-author batch queue (CSV)
 │   ├── grand_synthesis/                             # Comprehensive synthesis & high-impact checks
 │   ├── cluster_C1..C259/                            # 259 institutional and regional cohort reports
 │   └── method_M1..M41/                              # 41 blinded control, trend & methodology reports
 ├── ledger/macro_analysis/                           # Global deduplicated ledger, 17-yr series & compliance table
-├── case_studies/                                    # 8 CAMS/PUMC full-career dossiers (incl. 1 clean control)
-│   ├── Bo_Huang_IBMS_CAMS/                          # 01. IBMS · 259 papers · multi-modal dossier
-│   ├── Zhuo-Wei_Hu_IMM_CAMS/                        # 02. IMM · 165 papers · Source Data & retraction audit
-│   ├── Yanni_Ma_IBMS_CAMS/                          # 03. IBMS · 70 papers · stratified roles & clean controls
-│   ├── Fang_Hua_IMM_CAMS/                           # 04. IMM · 69 papers · split career & partial-patch correction
-│   ├── Sen_Zhang_IMM_CAMS/                          # 05. IMM · 93 papers · MOESM4 triple-defect workbook
-│   ├── Pingping_Li_IMM_CAMS/                        # 06. IMM · 68 papers · sole-last vs. middle-author split
-│   ├── CAMS_IMM_IBMS_Source_Data_Cluster/           # 07. Yao Ma / Ye Zhang / Yiqun Geng Source Data cluster
-│   └── Yan_Wang_CHCAMS_CAMS_Control/                # 08. SKLMO Cancer Hospital · 116 papers · 0/11 Excel · 0/29 Images
+├── case_studies/                                    # 18 bilingual full-career dossiers (Top-10 + 8 CAMS/PUMC)
+│   ├── Wen_Liu_XMU/                                 # [Batch 1] Xiamen Univ. · 115 papers · Excel 1/13 · Primers 2/8
+│   ├── Yuguo_Chen_SDU_Qilu/                         # [Batch 1] SDU Qilu Hosp. · 480 papers · Excel 5/13
+│   ├── Peng_Jiang_Tsinghua/                         # [Batch 1] Tsinghua Univ. · 54 papers · Excel 6/12 · 0/21 Images
+│   ├── Zusen_Fan_IBP_CAS/                           # [Batch 1] IBP, CAS · 125 papers · Excel 5/10 · 0/53 Images
+│   ├── Xiaoping_Miao_WHU/                           # [Batch 1] Wuhan Univ. · 417 papers · Excel 7/11 · 0/95 Images
+│   ├── Xiaochun_Bai_SMU/                            # [Batch 2] Southern Med. Univ. · 264 papers · Excel 13/22 · Primers 3/115
+│   ├── Zhi_Zhang_USTC/                              # [Batch 2] USTC · 117 papers · Excel 4/11 · 0/46 Images
+│   ├── Jianbo_Tian_WHU/                             # [Batch 2] Wuhan Univ. · 128 papers · Excel 6/10
+│   ├── Haiming_Wei_USTC/                            # [Batch 2] USTC · 305 papers · 0/115 Images · Primers 0/30
+│   ├── Ping_Gao_GAMS_SCUT/                          # [Batch 2] GAMS / SCUT · 91 papers · Excel 3/15
+│   ├── Bo_Huang_IBMS_CAMS/                          # [CAMS 01] IBMS · 259 papers · multi-modal dossier
+│   ├── Zhuo-Wei_Hu_IMM_CAMS/                        # [CAMS 02] IMM · 165 papers · Source Data & retraction audit
+│   ├── Yanni_Ma_IBMS_CAMS/                          # [CAMS 03] IBMS · 70 papers · stratified roles & clean controls
+│   ├── Fang_Hua_IMM_CAMS/                           # [CAMS 04] IMM · 69 papers · split career & partial-patch correction
+│   ├── Sen_Zhang_IMM_CAMS/                          # [CAMS 05] IMM · 93 papers · MOESM4 triple-defect workbook
+│   ├── Pingping_Li_IMM_CAMS/                        # [CAMS 06] IMM · 68 papers · sole-last vs. middle-author split
+│   ├── CAMS_IMM_IBMS_Source_Data_Cluster/           # [CAMS 07] Yao Ma / Ye Zhang / Yiqun Geng Source Data cluster
+│   └── Yan_Wang_CHCAMS_CAMS_Control/                # [CAMS 08] SKLMO Cancer Hospital · 116 papers · 0/11 Excel · 0/29 Images
 ├── src/ · cohorts/ · benchmarks/ · configs/         # Analysis pipelines, cohort definitions & configs
 └── .gitignore                                       # Excludes copyrighted PDFs, raw media, caches & private files
 ```
 
-> **Cross-Institute Case Studies Library (`case_studies/`)**: To avoid viewing any single paper outside its career context, this repository archives **8 full-career CAMS/PUMC dossiers** spanning the Institute of Basic Medical Sciences (IBMS), the Institute of Materia Medica (IMM), and the Cancer Hospital (CHCAMS/SKLMO). The library covers **Bo Huang, Zhuo-Wei Hu, Yanni Ma, Fang Hua, Sen Zhang, Pingping Li**, the **IMM/IBMS Three-Lab Source-Data Cluster (Yao Ma / Ye Zhang / Yiqun Geng)**, and a full-career **same-institution clean-control contrast — Yan Wang (SKLMO, Cancer Hospital: `0/11` OA Excel, `0/29` OA Images, `0` retractions)** — empirically validating the pipeline's zero-false-positive discipline inside the same parent institution.
+> **18-Folder Bilingual Case Studies Library (`case_studies/` / `具体案例/`)**: To avoid viewing any single paper outside its career context, this repository archives two series totaling **18 full-career dossiers**:
+> - **National Top-Ranked Authors — Batches 1 & 2 (10 authors, 5 per batch)**: Selected strictly in descending order from the ORCID-disambiguated global queue of **`237` multi-hit investigators** (`≥ 2` confirmed priority L1 papers), spanning **Xiamen Univ., Qilu Hospital SDU, Tsinghua Univ., IBP CAS, Wuhan Univ., Southern Medical Univ., USTC, and GAMS/SCUT** (Batch 1: **Wen Liu, Yuguo Chen, Peng Jiang, Zusen Fan, Xiaoping Miao**; Batch 2: **Xiaochun Bai, Zhi Zhang, Jianbo Tian, Haiming Wei, Ping Gao**).
+> - **CAMS/PUMC Cross-Institute Series (8 dossiers)**: Spanning the Institute of Basic Medical Sciences (IBMS), the Institute of Materia Medica (IMM), and the Cancer Hospital (CHCAMS/SKLMO), covering **Bo Huang, Zhuo-Wei Hu, Yanni Ma, Fang Hua, Sen Zhang, Pingping Li**, the **IMM/IBMS Three-Lab Source-Data Cluster (Yao Ma / Ye Zhang / Yiqun Geng)**, and a full-career **same-institution clean-control contrast — Yan Wang (SKLMO, Cancer Hospital: `0/11` OA Excel, `0/29` OA Images, `0` retractions)** — empirically validating the pipeline's zero-false-positive discipline inside the same parent institution.
 
 ### Key Entry Points (English Documentation & Datasets)
 
 | Resource | Link | Scope |
 |---|---|---|
-| **8 CAMS/PUMC Full-Career Case Studies** | [`case_studies/README.md`](case_studies/README.md) | 7 anomaly dossiers + Yan Wang clean-control contrast (`0/11` Excel, `0/29` Images, `0` retractions) |
+| **18-Folder Full-Career Case Studies Library** | [`case_studies/README.md`](case_studies/README.md) · [`具体案例/README.md`](具体案例/README.md) | National Top-10 (Batches 1–2) + 8 CAMS/PUMC dossiers incl. Yan Wang clean control (`0/11` Excel, `0/29` Images) |
+| **Global 5-Author Batch Ranking Queue (`237` PIs)** | [`Markdown`](reports/ranked_author_full_audits/author_ranking_batches_of_5.md) · [`CSV`](reports/ranked_author_full_audits/author_ranking_batches_of_5.csv) | ORCID-disambiguated descending queue across 46+ batches of 5 investigators |
 | **Independent Cross-Verification Report** | [`reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md`](reports/INDEPENDENT_VERIFICATION_FINAL_REPORT_EN.md) | Full calibrated disposition of 1,539 candidate anomalies & survival of core findings |
 | **Fraud Taxonomy & Detection Methodology** | [`docs/fraud_taxonomy_and_detection_methodology_en.md`](docs/fraud_taxonomy_and_detection_methodology_en.md) | Six-modal forensic framework, Source Data XML checks & 13 benign-trap controls |
 | **NSFC Life Sciences Triage Strategy** | [`docs/02_target1_nsfc_lifesci_jieqing_strategy_en.md`](docs/02_target1_nsfc_lifesci_jieqing_strategy_en.md) | Sampling design & stratification strategy for the longitudinal elite-researcher cohort |

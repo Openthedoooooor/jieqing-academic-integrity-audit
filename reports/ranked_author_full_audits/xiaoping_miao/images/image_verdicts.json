@@ -1,0 +1,51 @@
+{
+  "author": "Xiaoping Miao (缪小平)",
+  "affiliation_scope": "Wuhan University School of Public Health / formerly HUST Tongji School of Public Health / CAMS Cancer Genetics",
+  "orcid": "0000-0002-6818-9722",
+  "audit_date": "2026-12-24",
+  "methodology": "Legal OA only (AWS S3 pmc-oa-opendata) -> atomic sub-panel extraction -> RootSIFT + RANSAC + Bio-HP-NCC (orig + hflip + rotation-invariant D4, IoA >= 0.35 self-overlap suppression) -> 300-DPI-style Inferno diffmap plate visual inspection (FP-8 & FP-9 enforced)",
+  "summary_counts": {
+    "confirmed_L1_image_duplication": 0,
+    "qualified_L2_image_anomaly": 0,
+    "visually_inspected_plates": 28,
+    "benign_fp8_fp9_rejected": 28,
+    "known_external_notice_docs": 5
+  },
+  "verdicts": [
+    {"rank": 1, "plate": "insp_01_CROSS_PMC7194538_PMC7196539.jpg", "scope": "cross", "pair": "PMC7194538 p1_x91 vs PMC7196539 p1_x14", "hp_ncc": 1.0, "raw_ncc": 1.0, "inliers": 650, "verdict": "BENIGN_FP8", "reason": "Identical Elsevier tree publisher logo on page 1"},
+    {"rank": 2, "plate": "insp_02_CROSS_PMC4314627_PMC3930892.jpg", "scope": "cross", "pair": "PMC4314627 p1_x138 vs PMC3930892 p1_x118", "hp_ncc": 1.0, "raw_ncc": 1.0, "inliers": 538, "verdict": "BENIGN_FP8", "reason": "Identical Scientific Reports journal masthead banner"},
+    {"rank": 3, "plate": "insp_03_SFIG_PMC11470718_PMC11470718.jpg", "scope": "intra_same_fig", "pair": "PMC11470718 Fig3", "hp_ncc": 0.7658, "raw_ncc": 0.6449, "inliers": 214, "verdict": "BENIGN_FP8", "reason": "Distinct stacked-bar vs bar charts sharing 22 hippocampal x-axis labels"},
+    {"rank": 4, "plate": "insp_04_SFIG_PMC13087138_PMC13087138.jpg", "scope": "intra_same_fig", "pair": "PMC13087138 Fig3", "hp_ncc": 0.7861, "raw_ncc": 0.8008, "inliers": 194, "verdict": "BENIGN_FP8", "reason": "Distinct LDL-C vs TG SNP pie+bar chart columns (44%/53% vs 43%/46%)"},
+    {"rank": 5, "plate": "insp_05_SFIG_PMC6142386_PMC6142386.jpg", "scope": "intra_same_fig", "pair": "PMC6142386 Fig1", "hp_ncc": 0.9493, "raw_ncc": 0.9948, "inliers": 229, "verdict": "BENIGN_FP8", "reason": "Shared figure legend box (WC, WHtR, BMI, VAI, ABSI, BRI, Reference)"},
+    {"rank": 6, "plate": "insp_06_SFIG_PMC11470718_PMC11470718.jpg", "scope": "intra_same_fig", "pair": "PMC11470718 Fig7", "hp_ncc": 0.9072, "raw_ncc": 0.9302, "inliers": 158, "verdict": "BENIGN_FP8_FP9", "reason": "Distinct UK Biobank PRS cumulative incidence curves (Intermediate HR 1.13 vs 1.07; diverging curves in Inferno diffmap)"},
+    {"rank": 7, "plate": "insp_07_SFIG_PMC4047536_PMC4047536.jpg", "scope": "intra_same_fig", "pair": "PMC4047536 srep05208-f1", "hp_ncc": 0.8786, "raw_ncc": 0.9456, "inliers": 78, "verdict": "BENIGN_FP8", "reason": "Decision-tree nodes Node 1 (n=438) vs Node 3 (n=208) with distinct values"},
+    {"rank": 8, "plate": "insp_08_SFIG_PMC13123215_PMC13123215.jpg", "scope": "intra_same_fig", "pair": "PMC13123215 Fig5", "hp_ncc": 0.8243, "raw_ncc": 0.8664, "inliers": 168, "verdict": "BENIGN_FP8", "reason": "Distinct ROC curves (AUC 0.534-0.606 vs 0.549-0.618)"},
+    {"rank": 9, "plate": "insp_09_SFIG_PMC3210156_PMC3210156.jpg", "scope": "intra_same_fig", "pair": "PMC3210156 g001", "hp_ncc": 0.8432, "raw_ncc": 0.8566, "inliers": 88, "verdict": "BENIGN_FP8", "reason": "Decision-tree nodes Node 4 (rs1539355) vs Node 5 (BMI) with distinct values"},
+    {"rank": 10, "plate": "insp_10_SFIG_PMC11470718_PMC11470718.jpg", "scope": "intra_same_fig", "pair": "PMC11470718 Fig5", "hp_ncc": 0.7173, "raw_ncc": 0.6582, "inliers": 152, "verdict": "BENIGN_FP8", "reason": "Distinct blue vs red correlation heatmaps sharing matrix labels"},
+    {"rank": 11, "plate": "insp_11_SFIG_PMC11424096_PMC11424096.jpg", "scope": "intra_same_fig", "pair": "PMC11424096 p13_x533", "hp_ncc": 0.5681, "raw_ncc": 0.6802, "inliers": 216, "verdict": "BENIGN_FP8", "reason": "Distinct luciferase reporter bar+dot plots (yellow/green dots differ; shared Vector=1.0 baseline)"},
+    {"rank": 12, "plate": "insp_12_SFIG_PMC3445571_PMC3445571.jpg", "scope": "intra_same_fig", "pair": "PMC3445571 g003", "hp_ncc": 0.9909, "raw_ncc": 0.9942, "inliers": 24, "verdict": "BENIGN_FP8", "reason": "Two-bar template false-match; unwarped heights (~5.8 vs ~5.0) and error bars visibly differ"},
+    {"rank": 13, "plate": "insp_13_SFIG_PMC11470718_PMC11470718.jpg", "scope": "intra_same_fig", "pair": "PMC11470718 Fig6", "hp_ncc": 0.8516, "raw_ncc": 0.8798, "inliers": 62, "verdict": "BENIGN_FP8", "reason": "Distinct forest plots (Right hippocampal body vs Right CA1-3)"},
+    {"rank": 14, "plate": "insp_14_SFIG_PMC10197149_PMC10197149.jpg", "scope": "intra_same_fig", "pair": "PMC10197149 g002", "hp_ncc": 0.6001, "raw_ncc": 0.8496, "inliers": 181, "verdict": "BENIGN_FP8", "reason": "Distinct mediation diagrams (8-OHdG 4.26% vs HNE-MA 14.29%)"},
+    {"rank": 15, "plate": "insp_15_CROSS_PMC7778991_PMC6324030.jpg", "scope": "cross", "pair": "PMC7778991 gkaa805fig2 vs PMC6324030 gky954fig2", "hp_ncc": 0.7435, "raw_ncc": 0.8719, "inliers": 105, "verdict": "BENIGN_FP8", "reason": "Reused TCGA pan-cancer anatomical silhouette diagram template with updated sample counts across 2019/2021 NAR database papers"},
+    {"rank": 16, "plate": "insp_16_XFIG_PMC11470718_PMC11470718.jpg", "scope": "intra_cross_fig", "pair": "PMC11470718 Fig5 vs Fig6", "hp_ncc": 0.7716, "raw_ncc": 0.6144, "inliers": 97, "verdict": "BENIGN_FP8", "reason": "Distinct heatmap matrices (correlation vs sparse OR) sharing row/column labels"},
+    {"rank": 17, "plate": "insp_17_CROSS_PMC3937782_PMC3750000.jpg", "scope": "cross", "pair": "PMC3937782 srep04247-f2 vs PMC3750000 g004", "hp_ncc": 0.6162, "raw_ncc": 0.6524, "inliers": 250, "verdict": "BENIGN_FP8", "reason": "Distinct cumulative meta-analysis forest plots (OR 1.4-2.2 vs 0.2-1.0+) sharing generic software header"},
+    {"rank": 18, "plate": "insp_18_XFIG_PMC5442698_PMC5442698.jpg", "scope": "intra_cross_fig", "pair": "PMC5442698 Fig3 vs Fig4", "hp_ncc": 0.6168, "raw_ncc": 0.6316, "inliers": 77, "verdict": "BENIGN_FP8", "reason": "Distinct Age-Period-Cohort curves (all ages vs >=50 years old subgroup)"},
+    {"rank": 19, "plate": "extra_01_PMC6324025.jpg", "scope": "intra_same_fig", "pair": "PMC6324025 gky821fig2", "hp_ncc": 0.7905, "raw_ncc": 0.9041, "inliers": 70, "verdict": "BENIGN_FP8", "reason": "Distinct PTM site loss vs gain bar plots"},
+    {"rank": 20, "plate": "extra_02_PMC13205582.jpg", "scope": "intra_same_fig", "pair": "PMC13205582 ADVS-13-e17184-g001", "hp_ncc": 0.8196, "raw_ncc": 0.9355, "inliers": 55, "verdict": "BENIGN_FP8", "reason": "Western blot text-label trap (BxPC-3 vs PANC-1): Inferno diffmap proves all 5 protein bands are completely distinct"},
+    {"rank": 21, "plate": "extra_03_PMC11170922.jpg", "scope": "intra_same_fig", "pair": "PMC11170922 Fig2", "hp_ncc": 0.5999, "raw_ncc": 0.7745, "inliers": 131, "verdict": "BENIGN_FP8", "reason": "Same genomic locus Chr10:89.3-89.8 Mb highlighting two distinct SNPs (rs140356782 vs rs10871066)"},
+    {"rank": 22, "plate": "extra_04_PMC5069896.jpg", "scope": "intra_same_fig", "pair": "PMC5069896 MOESM3_ESM.tiff", "hp_ncc": 0.6626, "raw_ncc": 0.7905, "inliers": 105, "verdict": "BENIGN_FP8", "reason": "Distinct epigenomic tracks (E101 vs E102 Rectal Mucosa) over shared RefSeq coordinates"},
+    {"rank": 23, "plate": "extra_05_PMC8129785.jpg", "scope": "intra_same_fig", "pair": "PMC8129785 gr3_lrg", "hp_ncc": 0.643, "raw_ncc": 0.9302, "inliers": 79, "verdict": "BENIGN_FP8", "reason": "Distinct mediation diagrams (IgM 10.4% vs IgG 12.5%)"},
+    {"rank": 24, "plate": "extra_06_PMC7011162.jpg", "scope": "intra_same_fig", "pair": "PMC7011162 JCMM-24-2252-g002", "hp_ncc": 0.7538, "raw_ncc": 0.9281, "inliers": 36, "verdict": "BENIGN_FP8_FP9", "reason": "Distinct BxPC-3 vs PANC-1 luciferase bar+dot plots (caption verified)"},
+    {"rank": 25, "plate": "extra_07_PMC13087138.jpg", "scope": "intra_same_fig", "pair": "PMC13087138 Fig2", "hp_ncc": 0.6166, "raw_ncc": 0.8415, "inliers": 84, "verdict": "BENIGN_FP8", "reason": "Distinct 3D bar plots (LDL-C rs981407232 vs TG rs2431621)"},
+    {"rank": 26, "plate": "extra_08_PMC11170922.jpg", "scope": "intra_same_fig", "pair": "PMC11170922 Fig5", "hp_ncc": 0.71, "raw_ncc": 0.7133, "inliers": 55, "verdict": "BENIGN_FP8", "reason": "Distinct cumulative hazard curves (HR 1.17/1.55 vs 1.42/2.47) and risk tables"},
+    {"rank": 27, "plate": "extra_09_PMC6134090.jpg", "scope": "intra_same_fig", "pair": "PMC6134090 Fig2", "hp_ncc": 0.6764, "raw_ncc": 0.7444, "inliers": 58, "verdict": "BENIGN_FP8", "reason": "Western blot kDa-label trap (siPKN1 3 lanes vs Lestaurtinib 2 lanes): distinct bands in Inferno diffmap"},
+    {"rank": 28, "plate": "extra_10_PMC9433068.jpg", "scope": "intra_same_fig", "pair": "PMC9433068 cm9-135-1348-g003", "hp_ncc": 0.5148, "raw_ncc": 0.8856, "inliers": 83, "verdict": "BENIGN_FP8_FP9", "reason": "EMSA gel shared annotation-block template (rs4887783); bands clearly differ across lanes 6-10 in Inferno diffmap"}
+  ],
+  "external_notices_observed": [
+    {"pmid": "43155190", "doi": "10.1038/s43018-026-01317-w", "year": 2026, "journal": "Nat Cancer", "type": "Retraction Notice", "role": "last", "note": "Retraction of PMID 40854986 (Nat Cancer 2025 Nov;6(11):1777-1799; doi:10.1038/s43018-025-01031-z)"},
+    {"pmid": "42409950", "doi": "10.1038/s41590-026-02602-7", "year": 2026, "journal": "Nat Immunol", "type": "Published Erratum", "role": "last", "note": "Author Correction: An atlas of genetic effects on cellular composition of the tumor microenvironment"},
+    {"pmid": "40216770", "doi": "10.1038/s41467-025-58613-9", "year": 2025, "journal": "Nat Commun", "type": "Published Erratum", "role": "last", "note": "Author Correction: Exome-wide analysis identifies three low-frequency missense variants associated with pancreatic cancer risk in Chinese populations"},
+    {"pmid": "42873657", "doi": "10.7554/elife.113472", "year": 2026, "journal": "Elife", "type": "Published Erratum", "role": "middle", "note": "Correction: A Ctnnb1 enhancer transcriptionally regulates Wnt signaling dosage"},
+    {"pmid": "32888709", "doi": "10.1016/j.envint.2020.106072", "year": 2020, "journal": "Environ Int", "type": "Published Erratum", "role": "middle", "note": "Corrigendum to Circulating essential metals and lung cancer"}
+  ]
+}

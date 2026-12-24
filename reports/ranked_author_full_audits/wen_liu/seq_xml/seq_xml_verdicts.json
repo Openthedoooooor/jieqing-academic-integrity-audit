@@ -1,0 +1,226 @@
+{
+  "author": {
+    "name": "Wen Liu (刘文)",
+    "institution": "School of Pharmaceutical Sciences, Xiamen University (厦门大学药学院)",
+    "prior_affiliation_verified": "UCSD Rosenfeld lab (2010-2016)",
+    "career_span": "2010-2026",
+    "disambiguation": {
+      "epmc_raw_candidates": 404,
+      "confirmed_high_confidence": 102,
+      "confirmed_with_pmcid": 81,
+      "open_access_flag_y": 65,
+      "borderline_no_pmcid": 1,
+      "purged_homonyms": 301,
+      "seed_homonym_checks": [
+        {
+          "doi": "10.1038/s41419-026-08499-2",
+          "pmcid": "PMC12920621",
+          "pmid": "41708589",
+          "verdict": "CONFIRMED_XMU_WEN_LIU",
+          "author_position": "12/14",
+          "affiliation": "State Key Laboratory of Cellular Stress Biology & Fujian Provincial Key Laboratory of Innovative Drug Target Research, School of Pharmaceutical Sciences, Xiamen University"
+        },
+        {
+          "doi": "10.3389/fimmu.2026.1921455",
+          "pmcid": "PMC13624099",
+          "pmid": "42819405",
+          "verdict": "HOMONYM_EXCLUDED",
+          "author_position": "3/3",
+          "affiliation": "Department of Stomatology, Qilu Hospital (Qingdao), Cheeloo College of Medicine, Shandong University, Qingdao, Shandong, China"
+        }
+      ]
+    }
+  },
+  "audit_date": "2026-12-24",
+  "protocol_notes": {
+    "zero_fp_enforced": true,
+    "blast_db": "Human + Mouse RefSeq RNA (410,262 transcripts) + live Ensembl cDNA & genomic hg38/mm39 verification",
+    "hgnc_mgi_aliases_loaded": 409257,
+    "iclac_v14_table1_entries_loaded": 560,
+    "iclac_v14_patterns_scanned": 530,
+    "fp7_acquittals_applied": [
+      "Trailing-digit stripping bug in automated regex (Dmc1, Rad51, Smc3, Sox3, Srebf2, Atr, Chk1, Ccl5)",
+      "RefSeq parenthetical descriptor collision (p21 (RAC1) activated kinase 6 -> PAK6, verified live on Ensembl hg38)",
+      "Intronic RIP-qPCR genomic target (PMC8007824 RAB27B -> ENSG00000041353 -:159416)",
+      "Mouse/human ortholog & isoform matches (Msh4, ZNF44)",
+      "ChIP, cloning, circRNA, miRNA, and universal NC oligo skips",
+      "ICLAC FPs: McCoy's 5A medium, HEK-293T, chemokine CCL3, and review-table citation PMC9166687"
+    ],
+    "limitation_notes": "38 of 79 downloaded supplementary links returned PMC HTML interstitial pages ('Preparing to download...'). Direct Springer Nature ESM downloads succeeded cleanly for Nature Communications, STTT, and Cell Death & Disease. For PMC10233356 (Clin Cancer Res), the OASL->OAS1 primer pair was independently re-verified live via Ensembl REST cDNA/genomic lookup."
+  },
+  "l1_seq_blast_verdicts": [
+    {
+      "finding_id": "WL-SEQ-L1-001",
+      "tier": "L1",
+      "sub_tier": "L1_HARD",
+      "category": "WRONG_GENE_TARGET",
+      "reagent_type": "qPCR_primer_pair",
+      "doi": "10.1158/1078-0432.ccr-22-3836",
+      "pmcid": "PMC10233356",
+      "pmid": "36951687",
+      "year": 2023,
+      "journal": "Clinical Cancer Research",
+      "title": "A Tumor-suppressive Molecular Axis EP300/circRERE/miR-6837-3p/MAVS Activates Type I IFN Pathway and Antitumor Immunity to Suppress Colorectal Cancer.",
+      "wen_liu_author_position": "6/7",
+      "source_location": "Supplementary Table S2 (ccr-22-3836_supplementary_table_s2_suppts2.xlsx)",
+      "claimed_gene": "OASL (Human, ENSG00000135114, chr12:121017763-121039246)",
+      "sequence_f_5to3": "TGTCCAAGGTGGTAAAGGGTG",
+      "sequence_r_5to3": "CCGGCGATTTAACTGATCCTG",
+      "length_nt": "21 / 21",
+      "actual_target": "Human OAS1 (ENSG00000089127, chr12:112905856-112933219)",
+      "identity_and_mismatch": "100% exact convergent match (0 mm / 0 mm) to Human OAS1; ZERO exact match to Human OASL top 5 transcripts",
+      "amplicon_bp": 122,
+      "live_verification_evidence": [
+        "ENST00000681436 (OAS1, 7546 nt): F_pos=69, R_rc_pos=170, amplicon=122 bp",
+        "ENST00000550883 (OAS1, 4124 nt): F_pos=426, R_rc_pos=527, amplicon=122 bp",
+        "ENST00000452357 (OAS1, 3504 nt): F_pos=426, R_rc_pos=527, amplicon=122 bp",
+        "Human OASL (ENSG00000135114, ~8.1 Mb away): ZERO exact matches across top 5 transcripts"
+      ],
+      "live_retraction_status_fp9": "CLEAN_LIVE (unretracted, 0 errata/corrections)"
+    },
+    {
+      "finding_id": "WL-SEQ-L1-002",
+      "tier": "L1",
+      "sub_tier": "L1_HARD",
+      "category": "F_EQUALS_R_IDENTICAL",
+      "reagent_type": "qPCR_primer_pair",
+      "doi": "10.1038/s41392-026-02742-0",
+      "pmcid": "PMC13287748",
+      "pmid": "42331772",
+      "year": 2026,
+      "journal": "Signal Transduction and Targeted Therapy",
+      "title": "Large-scale and high-resolution mass spectrometry-based proteomics defines molecular subtypes of nasopharyngeal carcinoma for therapeutic targeting.",
+      "wen_liu_author_position": "8/9",
+      "source_location": "41392_2026_2742_MOESM10_ESM.xlsx, Sheet 'List of qPCR primers', Rows R10-R11",
+      "claimed_gene": "RAD51 (Human, mRNA qPCR)",
+      "sequence_f_5to3": "CAACCCATTTCACGGTTAGAGC",
+      "sequence_r_5to3": "CAACCCATTTCACGGTTAGAGC",
+      "length_nt": "22 / 22",
+      "actual_target": "Human RAD51 (plus strand, identical copy-paste of Forward primer into Reverse row)",
+      "identity_and_mismatch": "F and R are 100% verbatim identical 22-nt strings on the same plus strand; physically incapable of exponential PCR amplification",
+      "amplicon_bp": null,
+      "live_verification_evidence": [
+        "Direct openpyxl cell read of official Springer Nature ESM xlsx R10: ['RAD51', 'Human', 'mRNA', \"F:5'-CAACCCATTTCACGGTTAGAGC-3'\"]",
+        "Direct openpyxl cell read of official Springer Nature ESM xlsx R11: ['', '', '', \"R:5'-CAACCCATTTCACGGTTAGAGC-3'\"]",
+        "All other 5 pairs in MOESM10 (GAPDH, c-MYC, ATR, CHK1, BRCA1) are distinct F/R sequences"
+      ],
+      "live_retraction_status_fp9": "CLEAN_LIVE (unretracted, 0 errata/corrections)"
+    }
+  ],
+  "seed_dois_other_modalities_seq_clean": [
+    {
+      "doi": "10.1038/s41467-021-21963-1",
+      "pmcid": "PMC8007824",
+      "year": 2021,
+      "wen_liu_author_position": "14/14",
+      "oligos_extracted": 46,
+      "seq_blast_verdict": "CLEAN_ON_TARGET (all extracted oligos incl. ZNF44 & intronic RIP-qPCR RAB27B verified live on Ensembl hg38)",
+      "note": "Prior seed L1 is Excel MOESM10 TMT row duplication (audited in excel arm).",
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1002/advs.202206663",
+      "pmcid": "PMC10477896",
+      "year": 2023,
+      "wen_liu_author_position": "11/11",
+      "oligos_extracted": 0,
+      "seq_blast_verdict": "NO_INLINE_OLIGO_TABLE_IN_XML (clean on ICLAC v14 Table-1 & table math)",
+      "note": "Prior seed L1 is Excel 106/106 sheet duplication (audited in excel arm).",
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1038/s41419-026-08499-2",
+      "pmcid": "PMC12920621",
+      "year": 2026,
+      "wen_liu_author_position": "12/14",
+      "oligos_extracted": 12,
+      "seq_blast_verdict": "CLEAN_ON_TARGET (confirmed XMU Wen Liu; CCL5 verified 0 mm human match)",
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    }
+  ],
+  "iclac_v14_table1_demote_to_l2": [
+    {
+      "doi": "10.1186/s13045-021-01165-4",
+      "pmcid": "PMC8465765",
+      "year": 2021,
+      "wen_liu_author_position": "14/16",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_lines": ["SMMC-7721 (ICLAC-00554; HeLa derivative)"],
+      "disclosed": false,
+      "aggravating_false_auth": false,
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1186/s12943-022-01539-3",
+      "pmcid": "PMC8900330",
+      "year": 2022,
+      "wen_liu_author_position": "6/7",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_lines": ["EC9706 (ICLAC-00633; HeLa derivative)"],
+      "additional_table2_note": "EC109 also actively used",
+      "disclosed": false,
+      "aggravating_false_auth": false,
+      "seq_blast_verdict": "CLEAN (151 extracted oligos; PAK6 F, siPAK6 #1, siPAK6 #2 verified 100% exact on Ensembl PAK6 hg38)",
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1073/pnas.2200753119",
+      "pmcid": "PMC9407455",
+      "year": 2022,
+      "wen_liu_author_position": "confirmed XMU",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_lines": ["LO2 (ICLAC-00550; HeLa derivative, used as 'normal liver' cytotoxicity control)"],
+      "disclosed": false,
+      "aggravating_false_auth": false,
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1038/s41420-023-01593-w",
+      "pmcid": "PMC10415397",
+      "year": 2023,
+      "wen_liu_author_position": "8/9",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_lines": ["QSG-7701 (ICLAC-00553; HeLa derivative)", "SMMC7721 / SMMC-7721 (ICLAC-00554; HeLa derivative, 32 mentions)"],
+      "disclosed": false,
+      "aggravating_false_auth": true,
+      "false_auth_quote": "identified by STR profiling",
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1007/s00018-024-05172-9",
+      "pmcid": "PMC10924007",
+      "year": 2024,
+      "wen_liu_author_position": "9/10",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_lines": ["EC9706 (ICLAC-00633; HeLa derivative; 'preserved by our laboratory for years')"],
+      "additional_table2_note": "EC109/ECA109 also actively used",
+      "disclosed": false,
+      "aggravating_false_auth": false,
+      "live_retraction_status_fp9": "CLEAN_LIVE"
+    },
+    {
+      "doi": "10.1038/s41420-024-01881-z",
+      "pmcid": "PMC10908791",
+      "year": 2024,
+      "wen_liu_author_position": "11/12",
+      "verdict": "DEMOTE_TO_L2",
+      "cell_lines": ["EC9706 (ICLAC-00633; HeLa derivative, 26 mentions)"],
+      "additional_table2_note": "ECA109 also actively used",
+      "disclosed": false,
+      "aggravating_false_auth": false,
+      "live_retraction_status_fp9": "CLEAN_LIVE (preprint comment PPR736369 only)"
+    }
+  ],
+  "iclac_false_positives_acquitted": [
+    {"pmcid": "PMC8336515", "doi": "10.1002/advs.202004504", "term": "HEK / McCoy", "reason": "HEK-293T cell line and McCoy's 5A growth medium"},
+    {"pmcid": "PMC8821934", "doi": "10.1016/j.ymthe.2021.08.011", "term": "McCoy", "reason": "McCoy's 5A growth medium"},
+    {"pmcid": "PMC9605963", "doi": "10.1038/s41467-022-34209-5", "term": "McCoy", "reason": "McCoy's 5A growth medium"},
+    {"pmcid": "PMC9979130", "doi": "10.1038/s41423-023-00985-3", "term": "CCL3", "reason": "Chemokine MIP-1alpha (CCL3) cytokine protein"},
+    {"pmcid": "PMC9166687", "doi": "10.2147/cmar.s362594", "term": "BEL-7402 / L02", "reason": "Review article citation table [61], not active wet-lab use"}
+  ],
+  "closed_form_table_math_audit": {
+    "or_hr_rr_95ci_checked": 0,
+    "flags": 0,
+    "note": "Basic/translational molecular oncology XML tables; no OR/HR/RR 95% CI rows in parsed XML <table-wrap> elements."
+  }
+}

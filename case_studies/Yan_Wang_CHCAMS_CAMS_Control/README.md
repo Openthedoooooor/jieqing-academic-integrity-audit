@@ -15,7 +15,7 @@ Selection bias is the quietest failure mode in investigative forensics. If an au
 
 Publishing Yan Wang's full-career dossier serves three essential calibration purposes:
 
-1. **Demonstrating a 0% false-positive rate on clean data.** Across Excel, images, oligonucleotide BLAST, and XML table arithmetic, raw automated scripts fired **290 initial alerts** (3 Excel, 239 image pairs, 39 BLAST flags, 9 table-math alerts). After disciplined verification and false-positive screening (FP-2, FP-6, FP-8, FP-9), **288 of 290** were systematically acquitted—yielding **0.0% confirmed L1** in both the OA Excel and OA image pipelines.
+1. **Demonstrating a 0% false-positive rate on clean data.** Across Excel, images, oligonucleotide BLAST, and XML table arithmetic, raw automated scripts fired **290 initial alerts** (3 Excel, 239 image pairs, 39 BLAST flags, 9 table-math alerts). After disciplined verification and false-positive screening (FP-2, FP-6, split-channel fluorescence exclusion rules, published-notice verification rules), **288 of 290** were systematically acquitted—yielding **0.0% confirmed L1** in both the OA Excel and OA image pipelines.
 2. **Showing why name-based aggregation fails without ORCID disambiguation.** "Yan Wang" is an extraordinarily common name. Inside **CAMS Cancer Hospital alone**, PubMed per-author affiliations and ORCIDs separate **at least three distinct researchers** sharing that name. Relying on uncurated aggregator profiles would contaminate a basic epigenetics laboratory with unrelated clinical lung-cancer and nursing systematic reviews.
 3. **Separating mundane clerical slips from systemic fabrication.** Even in a thoroughly clean publication record, occasional low-grade hygiene slips—a duplicated `GAPDH` primer string, a possible mouse/human row-label swap, or legacy HeLa-derived cell lines (`L2`)—do occur. Recording them candidly reinforces, rather than weakens, the overall finding of zero retractions, zero Excel manipulation, and zero image duplication.
 
@@ -75,7 +75,7 @@ Checking all 120 primary DOIs (after correcting 50 XML-parsed DOIs from cited-re
 
 Legal OA harvesting via Springer Nature static endpoints and EuropePMC yielded **11 papers / 33 Excel workbooks** (`LAST`: 2, `FIRST`: 1, `MIDDLE`: 8). **Eight** papers (including both `LAST`-author studies, `PMID:31685800` and `PMID:33953349`) raised zero automated alerts. All **three** raw-flagged papers were refuted as textbook benign artifacts:
 
-1. **`PMID:30975989`** (*Nat Commun*, 2019, `MIDDLE`, already corrected): 8 subvector matches reflect identically labeled `Signature.3` / `ESCC508_signature3` cohort vectors shared between Main Fig 4c and Supp Figs 8 & 9a (**FP-2 / FP-9**).
+1. **`PMID:30975989`** (*Nat Commun*, 2019, `MIDDLE`, already corrected): 8 subvector matches reflect identically labeled `Signature.3` / `ESCC508_signature3` cohort vectors shared between Main Fig 4c and Supp Figs 8 & 9a (**FP-2 / published-notice verification rules**).
 2. **`PMID:37723144`** (*Cell Discov*, 2023, `FIRST`): 1 `CONST_RATIO_PAIR` alert in `TableS7` compares `qvalue` vs `p.adjust`, producing a constant ratio of `0.903646`—the exact mathematical scaling factor $\hat{\pi}_0 = 0.903646$ between Storey's `qvalue` and Benjamini-Hochberg `p.adjust` (**FP-6**).
 3. **`PMID:40925909`** (*Signal Transduct Target Ther*, 2025, `MIDDLE`): 7 subvector hits compare the master sheet `mutated genes` against its filtered subset `mutated genes (mutsigcv<0.05)` (**FP-2**).
 
@@ -87,7 +87,7 @@ Raw RootSIFT/USAC_MAGSAC returned **239 hits**. After suppressing 59 nested self
 
 * **Cross-paper (`6/6`):** Border and label-font collisions (`CUL4B`, `DDB1`, `ROC1`) across distinct assays (`GST-pull-down` vs `IP`) with non-matching band morphology.
 * **Different-figure fluorescence (`4/4`):** SIFT locked onto vertical text labels (`Flag-GPER-V375A`), scale bars, or white grid borders; cell count and morphology differ clearly.
-* **Same-figure non-aligned fluorescence (`9/9`):** Textbook **FP-8 benign channel overlay** in `PMC5342396` (single green `Flag` channel vs merged `Flag/NHERF1/DAPI`) plus grid-template collisions.
+* **Same-figure non-aligned fluorescence (`9/9`):** Textbook **split-channel fluorescence exclusion rules benign channel overlay** in `PMC5342396` (single green `Flag` channel vs merged `Flag/NHERF1/DAPI`) plus grid-template collisions.
 * **Circadian loading-strip cluster (`PMC10190619` Fig 6):** Shared 0–24 h light/dark vector axis bars drove elevated similarity scores; band-only NCC and plate inspection confirmed distinct band shapes, widths, and spacing across all lanes.
 
 ### 4. Primer BLAST & Historical ICLAC Cell Lines (Minor Findings Only)

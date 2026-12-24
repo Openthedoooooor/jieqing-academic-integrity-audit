@@ -1,0 +1,221 @@
+{
+  "author": "Peng Jiang (江鹏)",
+  "affiliation": "School of Life Sciences, Tsinghua University (清华大学生命科学学院)",
+  "prior_training": "Postdoc with Xiaolu Yang (University of Pennsylvania); PhD with Mian Wu (USTC)",
+  "audit_type": "full_career_legal_oa_image_forensics",
+  "protocol": "RootSIFT + RANSAC PartialAffine2D (orig + hflip + full rotation invariance) + Gray/Grad NCC + 300-DPI Inferno diffmap visual inspection + FP-8/FP-9 controls",
+  "confirmed_image_duplications": 0,
+  "pending_image_candidates": 0,
+  "inspected_candidates": [
+    {
+      "plate_id": "INTRA_01",
+      "file": "plates/intra_01_PMC12969391.jpg",
+      "paper_id": "PMC12969391",
+      "journal": "Bioactive Materials",
+      "year": 2026,
+      "pair": "ga1.jpg vs gr8.jpg",
+      "metrics": { "score": 408.8, "inliers": 346, "ncc_gray": 0.961, "ncc_grad": 0.965, "rot_deg": 0.0, "scale": 1.04, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_graphical_abstract_reuse",
+      "notes": "Graphical abstract (ga1.jpg) legitimately matches the article's own Fig. 8 summary schematic (gr8.jpg)."
+    },
+    {
+      "plate_id": "INTRA_02",
+      "file": "plates/intra_02_PMC10326024.jpg",
+      "verification_file": "plates/verify_PMC10326024_p5.jpg",
+      "paper_id": "PMC10326024",
+      "journal": "Signal Transduction and Targeted Therapy",
+      "year": 2023,
+      "pair": "p5_xref173 (Fig. 3f plot left-half) vs p5_xref173 (Fig. 3g plot left-half)",
+      "metrics": { "score": 375.1, "inliers": 316, "ncc_gray": 0.967, "ncc_grad": 0.949, "rot_deg": 0.0, "scale": 1.0, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_distinct_plots_shared_template",
+      "notes": "Full-page inspection (Fig. 3f HCT116 vs Fig. 3g AGS) confirms two distinct scatter-bar plots sharing identical axis labels ('Cyclin D1 (fold of Ad-β-gal)'), legend, and normalized control mean (1.0). Inferno diffmap highlights distinct individual data point positions around the bars, and the right-hand +MG132 bars are completely distinct."
+    },
+    {
+      "plate_id": "INTRA_03",
+      "file": "plates/intra_03_PMC6224601.jpg",
+      "verification_file": "plates/verify_PMC6224601_p4.jpg",
+      "paper_id": "PMC6224601",
+      "journal": "Nature Communications",
+      "year": 2018,
+      "pair": "p4_xref199 vs p4_xref204",
+      "metrics": { "score": 303.4, "inliers": 239, "ncc_gray": 0.994, "ncc_grad": 0.988, "rot_deg": 0.0, "scale": 1.0, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "PDF_stacked_double_layer_artifact",
+      "notes": "PyMuPDF placement bbox verification proves xref=199 [89.5, 412.6, 169.0, 493.1] and xref=204 [89.4, 412.6, 169.1, 493.2] sit at the exact same pixel coordinate on page 4 (0.1 pt delta), rendering a single Fig. 2i panel. Benign publisher PDF composite/transparency layer artifact."
+    },
+    {
+      "plate_id": "INTRA_04",
+      "file": "plates/intra_04_PMC8223876.jpg",
+      "paper_id": "PMC8223876",
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "year": 2021,
+      "pair": "p3_xref196 (siCREB1 bar chart) vs p3_xref196 (siATF1 bar chart)",
+      "metrics": { "score": 226.9, "inliers": 196, "ncc_gray": 0.561, "ncc_grad": 0.384, "rot_deg": -0.0, "scale": 1.01, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_chart_axis_template",
+      "notes": "Distinct qPCR bar charts (red siCREB1 vs blue siATF1) sharing the same axis and gene list."
+    },
+    {
+      "plate_id": "INTRA_05",
+      "file": "plates/intra_05_PMC3561500.jpg",
+      "paper_id": "PMC3561500",
+      "journal": "Nature",
+      "year": 2013,
+      "pair": "nihms420658f1.jpg (ME1/β-Tubulin) vs nihms420658f1.jpg (ME2/Prohibitin)",
+      "metrics": { "score": 191.9, "inliers": 173, "ncc_gray": 0.379, "ncc_grad": 0.162, "rot_deg": 0.2, "scale": 0.99, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_distinct_blots_and_axes",
+      "notes": "Distinct ME1 vs ME2 activity bar charts and distinct Western blots (β-Tubulin vs Prohibitin loading controls)."
+    },
+    {
+      "plate_id": "INTRA_06",
+      "file": "plates/intra_06_PMC8223876.jpg",
+      "paper_id": "PMC8223876",
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "year": 2021,
+      "pair": "p6_xref261 (Cell survival/%) vs p6_xref261 (Colony number/well)",
+      "metrics": { "score": 183.9, "inliers": 180, "ncc_gray": 0.097, "ncc_grad": -0.164, "rot_deg": 0.7, "scale": 0.98, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_chart_axis_template",
+      "notes": "Distinct y-axis labels cropped from separate bar charts."
+    },
+    {
+      "plate_id": "INTRA_07",
+      "file": "plates/intra_07_PMC8223876.jpg",
+      "paper_id": "PMC8223876",
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "year": 2021,
+      "pair": "p5_xref236 (6-lane blot) vs p6_xref261 (4-lane blot)",
+      "metrics": { "score": 175.0, "inliers": 133, "ncc_gray": 0.563, "ncc_grad": 0.656, "rot_deg": -0.0, "scale": 0.96, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_distinct_western_blots",
+      "notes": "Distinct Western blots (6 lanes vs 4 lanes) probing CREB1, ATF1, and Actin; Inferno diffmap shows strong intensity mismatch across all bands."
+    },
+    {
+      "plate_id": "INTRA_08",
+      "file": "plates/intra_08_PMC8223876.jpg",
+      "paper_id": "PMC8223876",
+      "journal": "Frontiers in Cell and Developmental Biology",
+      "year": 2021,
+      "pair": "p5_xref236 (2-lane blot) vs p5_xref236 (6-lane blot)",
+      "metrics": { "score": 159.0, "inliers": 134, "ncc_gray": 0.274, "ncc_grad": 0.376, "rot_deg": 0.6, "scale": 1.06, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_distinct_western_blots",
+      "notes": "Distinct 2-lane vs 6-lane Western blots with matching protein labels (CREB1, ATF1, Actin)."
+    },
+    {
+      "plate_id": "INTRA_09",
+      "file": "plates/intra_09_PMC10805786.jpg",
+      "paper_id": "PMC10805786",
+      "journal": "Nature Communications",
+      "year": 2024,
+      "pair": "p5_xref167 (green channel) vs p5_xref167 (merged red/green/DAPI)",
+      "metrics": { "score": 137.7, "inliers": 78, "ncc_gray": 0.876, "ncc_grad": 0.938, "rot_deg": 0.1, "scale": 1.0, "flip_mode": "orig", "fp8_if_hint": true },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_multichannel_IF_split",
+      "notes": "Classic multi-channel immunofluorescence split (green single channel vs merged RGB/DAPI of the same cells)."
+    },
+    {
+      "plate_id": "INTRA_10",
+      "file": "plates/intra_10_PMC3733810.jpg",
+      "paper_id": "PMC3733810",
+      "journal": "Nature Cell Biology",
+      "year": 2013,
+      "pair": "nihms-495819-f0002.jpg (c: TAp73) vs (d: ΔNp73)",
+      "metrics": { "score": 129.9, "inliers": 105, "ncc_gray": 0.424, "ncc_grad": 0.305, "rot_deg": -0.9, "scale": 0.99, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_distinct_panels_shared_template",
+      "notes": "Distinct experimental comparisons (TAp73 vs ΔNp73 MEFs) with different bar heights, p-values, and blot bands."
+    },
+    {
+      "plate_id": "INTRA_15",
+      "file": "plates/intra_15_PMC10326024.jpg",
+      "paper_id": "PMC10326024",
+      "journal": "Signal Transduction and Targeted Therapy",
+      "year": 2023,
+      "pair": "p6_xref204 (label crop) vs p6_xref204 (sub-panel crop)",
+      "metrics": { "score": 116.0, "inliers": 56, "ncc_gray": 0.995, "ncc_grad": 0.995, "rot_deg": -0.1, "scale": 1.0, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_text_label_match",
+      "notes": "Matched solely on the small 'HCT116' text label (ov=0.03) across two separate sub-panel crops."
+    },
+    {
+      "plate_id": "INTRA_16",
+      "file": "plates/intra_16_PMC7145870.jpg",
+      "paper_id": "PMC7145870",
+      "journal": "Nature Communications",
+      "year": 2020,
+      "pair": "41467_2020_15573_Fig6_HTML.jpg (HEK293 vs HCT116)",
+      "metrics": { "score": 109.3, "inliers": 76, "ncc_gray": 0.512, "ncc_grad": 0.452, "rot_deg": 0.0, "scale": 1.01, "flip_mode": "orig" },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_distinct_western_blots",
+      "notes": "Distinct Western blot panels from different cell lines (HEK293 vs HCT116) with distinct Asn/Asp ratios and band shapes."
+    },
+    {
+      "plate_id": "CROSS_01",
+      "file": "plates/cross_01_PMC10326024_vs_PMC8223876.jpg",
+      "paper_id": "PMC10326024 vs PMC8223876",
+      "journal": "STTT (2023) vs Front Cell Dev Biol (2021)",
+      "metrics": { "score": 43.6, "inliers": 37, "ncc_gray": -0.208, "ncc_grad": -0.408 },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_chart_axis_template",
+      "notes": "Matched solely on y-axis tick numbers and 'survival' text."
+    },
+    {
+      "plate_id": "CROSS_02",
+      "file": "plates/cross_02_PMC10866454_vs_PMC1440883.jpg",
+      "paper_id": "PMC10866454 vs PMC1440883",
+      "journal": "JCI (2024) vs NAR (2006)",
+      "metrics": { "score": 34.7, "inliers": 8, "ncc_gray": 0.232, "ncc_grad": 0.454 },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_unrelated_microscopy",
+      "notes": "Completely different microscopy experiments (2024 BODIPY/DAPI vs 2006 Rhodamine/Hoechst)."
+    },
+    {
+      "plate_id": "CROSS_07",
+      "file": "plates/cross_07_PMC8558413_vs_PMC6411485.jpg",
+      "paper_id": "PMC8558413 vs PMC6411485",
+      "journal": "Front Cell Dev Biol (2021) vs Stem Cell Reports (2019)",
+      "metrics": { "score": 33.2, "inliers": 10, "ncc_gray": 0.309, "ncc_grad": 0.401 },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_schematic_text_match",
+      "notes": "Matched solely on the label 'Apoptosis' in two unrelated schematic diagrams."
+    },
+    {
+      "plate_id": "CROSS_09",
+      "file": "plates/cross_09_PMC10326024_vs_PMC6411485.jpg",
+      "paper_id": "PMC10326024 vs PMC6411485",
+      "journal": "STTT (2023) vs Stem Cell Reports (2019)",
+      "metrics": { "score": 31.2, "inliers": 12, "ncc_gray": 0.182, "ncc_grad": 0.278 },
+      "verdict": "FALSE_POSITIVE_BENIGN",
+      "fp_category": "FP-8_text_label_match",
+      "notes": "Matched solely on the word 'Control' between H&E histology and a line plot."
+    }
+  ],
+  "fp9_live_editorial_notices": [
+    {
+      "target_paper_id": "PMC12055588",
+      "journal": "Nature Microbiology",
+      "year": 2025,
+      "title": "Metabolic remodelling produces fumarate via the aspartate–argininosuccinate shunt in macrophages as an antiviral defence",
+      "notices": [
+        { "pmcid": "PMC12578632", "year": 2025, "type": "Author Correction" },
+        { "pmcid": "PMC12669022", "year": 2025, "type": "Editorial Expression of Concern" },
+        { "pmcid": "PMC13056517", "year": 2026, "type": "Retraction Note" }
+      ],
+      "retraction_reason_summary": "Retracted due to repetitive values / excessive data consistency in Source Data for Fig. 1d and 1e (not an image-duplication finding in this audit; no OA figure images available in S3 for PMC12055588)."
+    },
+    {
+      "target_paper_id": "PMID30842655",
+      "journal": "Nature",
+      "year": 2019,
+      "title": "p53 regulation of ammonia metabolism through urea cycle controls polyamine biosynthesis",
+      "notices": [
+        { "pmid": "31086338", "year": 2019, "type": "Publisher Correction" }
+      ],
+      "retraction_reason_summary": "Publisher Correction issued in 2019."
+    }
+  ]
+}

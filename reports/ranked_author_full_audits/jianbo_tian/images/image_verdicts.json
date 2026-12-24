@@ -1,0 +1,86 @@
+{
+  "target_author": "Jianbo Tian (田剑波)",
+  "orcid": "0000-0001-9493-694X",
+  "affiliations": "Wuhan University School of Public Health / formerly HUST Tongji Medical College",
+  "audit_date_utc": "2026-12-24",
+  "modality": "full_career_legal_oa_image_forensics",
+  "access_policy": "Strictly legal OA only (AWS S3 pmc-oa-opendata + direct HTTP-200 OA publisher PDFs; zero bypass of 401/403/Cloudflare/paywalls)",
+  "false_positive_guardrails": {
+    "mandatory_visual_inspection": true,
+    "fp8_enforced": "Ruled out single-channel vs Merge of same field, MRI label vs prediction overlay, recycled schematic/BioRender icons, publisher logos, shared grant text blocks, and PDF page-render self-mirrors",
+    "fp9_enforced": "Checked live PubMed/Crossref retraction, erratum, and correction status on all candidates and entire career cohort",
+    "self_overlap_suppression": "IoA >= 0.35 on same parent asset suppressed"
+  },
+  "confirmed_findings": [
+    {
+      "finding_id": "JT-IMG-L1-01",
+      "tier": "L1",
+      "investigation_priority": "Priority Investigation (Unretracted Verified Cross-Condition Image Duplication)",
+      "pmid": "40758996",
+      "pmcid": "PMC12485374",
+      "doi": "10.1158/0008-5472.can-24-5018",
+      "year": 2025,
+      "journal": "Cancer Res",
+      "title": "Integrated Omics and Multicohort Analyses Identify an Enhancer Variant Linking Ferroptosis to Precision Therapy in Prostate Cancer.",
+      "author_role": "middle",
+      "author_pos": 23,
+      "author_total": 27,
+      "figure_panel": "Figure 5P (JC-1 mitochondrial membrane potential assay)",
+      "pair_a": "C4-2 Vector | Aggregates (Red) [PDF p12 xref=336 row 3 col 1]",
+      "pair_b": "C4-2 OE-NCOA4 | Aggregates (Red) [PDF p12 xref=337 row 1 col 1]",
+      "secondary_corroboration": [
+        "C4-2 Vector | Monomers (Green) vs C4-2 OE-NCOA4 | Monomers (Green): unaligned gray NCC = 0.8624 (visually confirmed same cell field)",
+        "Internal row inconsistency: C4-2 Vector Aggregates (R) vs C4-2 Vector Merge = NCC 0.4075 (different microscopy field), whereas C4-2 OE-NCOA4 Aggregates (R) vs C4-2 OE-NCOA4 Merge = NCC 0.9391 (consistent same field)"
+      ],
+      "metrics": {
+        "full_panel_rootsift_inliers": "169/170",
+        "full_panel_hp_ncc": 0.9962,
+        "full_panel_ncc": 0.9987,
+        "full_panel_grad_ncc": 0.9913,
+        "transform": "orig",
+        "scale": 1.0,
+        "cropped_cell_sift_inliers": "133/134",
+        "cropped_cell_shift_px": [0.1, 0.6],
+        "cropped_cell_overlap_pct": 94.4,
+        "cropped_cell_ncc": 0.9836
+      },
+      "fp8_check": "PASS — C4-2 Vector and C4-2 OE-NCOA4 are mutually exclusive experimental conditions (control vs overexpression). Not a disclosed shared control, not a single-channel vs Merge comparison of the same row.",
+      "fp9_check": "PASS — Unretracted, zero Erratum/Corrigendum/EOC (verified live via PubMed esummary and Crossref API on 2026-12-24).",
+      "fair_attribution_note": "Jianbo Tian is a middle co-author (#23 of 27) on this wet-lab prostate cancer paper led by Ma et al. No evidence links him personally to the Figure 5P assembly; an accidental copy-paste during figure assembly (overwriting C4-2 Vector single channels with C4-2 OE-NCOA4 images while retaining the true Vector Merge image) is a plausible alternative explanation requiring raw microscopy files and author clarification.",
+      "evidence_plates": [
+        "plates/IBC02_PMID_40758996.jpg",
+        "plates/VER_PMID_40758996_fig5p_zoom.jpg",
+        "plates/VER_PMID_40758996_p12_fig5p.jpg"
+      ]
+    }
+  ],
+  "inspected_benign_candidates": [
+    {"cid": "CX01", "pmid_a": "32628990", "pmid_b": "32479790", "verdict": "BENIGN_PUBLISHER_LOGO", "reason": "Identical Elsevier tree logo across Am J Kidney Dis 2020 and Lancet Oncol 2020."},
+    {"cid": "CX02", "pmid_a": "30215764", "pmid_b": "30329095", "verdict": "BENIGN_TEXT_GRANT_BLOCK", "reason": "Shared National Program funding text block across two 2019 Nucleic Acids Res papers."},
+    {"cid": "CX03", "pmid_a": "41275212", "pmid_b": "41387722", "verdict": "BENIGN_RECYCLED_SCHEMATIC_ICON", "reason": "Generic chromosome/colored-circle overview icon reused between metQTLs Atlas (Genome Med 2025 Fig. 1) and pQTL-Atlas (Nat Commun 2025 Fig. 7); non-experimental schematic."},
+    {"cid": "CX04", "pmid_a": "41275212", "pmid_b": "41387722", "verdict": "BENIGN_RECYCLED_SCHEMATIC_ICON", "reason": "Same overview schematic icon as CX03 at different crop/scale."},
+    {"cid": "CX05", "pmid_a": "41275212", "pmid_b": "41387722", "verdict": "BENIGN_RECYCLED_SCHEMATIC_ICON", "reason": "Same GWAS-metQTLs overview schematic icon as CX03."},
+    {"cid": "CX06", "pmid_a": "32628990", "pmid_b": "30215764", "verdict": "BENIGN_TEXT_GLYPH", "reason": "Single word glyph match ('frequency,')."},
+    {"cid": "IBS01", "pmid_a": "38036550", "pmid_b": "38036550", "verdict": "BENIGN_FP8_OVERLAY_COMPARISON", "reason": "Cardiac MRI raw image vs DLANet segmentation mask overlay on identical test slice (Supplementary Fig. 14)."},
+    {"cid": "IBS02", "pmid_a": "38036550", "pmid_b": "38036550", "verdict": "BENIGN_FP8_OVERLAY_COMPARISON", "reason": "Cardiac MRI raw image vs DLANet segmentation mask overlay on identical test slice (Supplementary Fig. 14)."},
+    {"cid": "IBS03", "pmid_a": "41824785", "pmid_b": "41824785", "verdict": "BENIGN_SCHEMATIC_ICON", "reason": "Blue/red silhouette infographic grid representing cancer risk in Figure 8 schematic."},
+    {"cid": "IBS04", "pmid_a": "38467129", "pmid_b": "38467129", "verdict": "BENIGN_BASEMAP_TEMPLATE", "reason": "World basemap reused across Panel A and Panel B with distinct geographic data dots (Lancet Microbe 2024 Fig. 3)."},
+    {"cid": "IBS05", "pmid_a": "40758996", "pmid_b": "40758996", "verdict": "BENIGN_FP8_CHANNEL_VS_MERGE", "reason": "Top-row single red channel vs its own Merge panel in Figure 5P (separate from L1 finding JT-IMG-L1-01)."},
+    {"cid": "IBC01", "pmid_a": "38036550", "pmid_b": "38036550", "verdict": "BENIGN_FP8_OVERLAY_COMPARISON", "reason": "Ground-truth label vs predicted segmentation overlay of identical cardiac MRI slice across Supplementary Figs."},
+    {"cid": "IBC03", "pmid_a": "27577070", "pmid_b": "27577070", "verdict": "BENIGN_SELF_MIRROR_PDF_RENDER", "reason": "Native Figure 1 bar chart matched against its own PDF page render."},
+    {"cid": "IBC04", "pmid_a": "30215764", "pmid_b": "30215764", "verdict": "BENIGN_SELF_MIRROR_PDF_RENDER", "reason": "Native Figure 1 schematic (AWESOME logo) matched against its own PDF page render."},
+    {"cid": "IBC05", "pmid_a": "41275212", "pmid_b": "41275212", "verdict": "BENIGN_SELF_MIRROR_PDF_RENDER", "reason": "Native Figure 1 human anatomy schematic matched against its own PDF page render."},
+    {"cid": "IN01", "pmid_a": "40796918", "pmid_b": "40796918", "verdict": "BENIGN_DUPLICATE_PDF_EXTRACT", "reason": "Same Manhattan plot asset extracted twice across PDF/S3."},
+    {"cid": "IN02", "pmid_a": "40796918", "pmid_b": "40796918", "verdict": "BENIGN_SUBPANEL_VS_FULL_FIG", "reason": "Figure 5 top sub-panel vs full Figure 5."},
+    {"cid": "IN03", "pmid_a": "41786719", "pmid_b": "41786719", "verdict": "BENIGN_DUPLICATE_PDF_EXTRACT", "reason": "Same Fig. S4 volcano/enrichment plot extracted twice."},
+    {"cid": "IN04", "pmid_a": "40796918", "pmid_b": "40796918", "verdict": "BENIGN_FP8_PAIRED_SEX_STRATIFIED", "reason": "Supplementary Fig. 10 vs 11 showing paired Female/Male Th8 SNP density circos plot."},
+    {"cid": "IN05", "pmid_a": "41786719", "pmid_b": "41786719", "verdict": "BENIGN_DUPLICATE_PDF_EXTRACT", "reason": "Same Figure 6 panels h-i extracted twice."},
+    {"cid": "IN06", "pmid_a": "41387722", "pmid_b": "41387722", "verdict": "BENIGN_SUBPANEL_VS_FULL_FIG", "reason": "Figure 4A bar chart vs full Figure 4 composite."}
+  ],
+  "prior_notices_and_retractions_fp9": [
+    {"pmid": "40854986", "doi": "10.1038/s43018-025-01031-z", "year": 2025, "journal": "Nat Cancer", "status": "RETRACTED (Dec 2026, doi:10.1038/s43018-026-01317-w); excluded under FP-9."},
+    {"pmid": "39320349", "pmcid": "PMC11424096", "doi": "10.7554/elife.98238", "year": 2024, "journal": "Elife", "status": "Existing Correction (Oct 2026, PMID 42873657)."},
+    {"pmid": "39223350", "year": 2024, "journal": "Nat Immunol", "status": "Existing Author Correction (Aug 2026, PMID 42409950)."},
+    {"pmid": "30206226", "year": 2018, "journal": "Nat Commun", "status": "Existing Author Correction (Apr 2025, PMID 40216770)."}
+  ]
+}
