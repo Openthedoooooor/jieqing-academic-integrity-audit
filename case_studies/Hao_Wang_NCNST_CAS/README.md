@@ -1,6 +1,6 @@
 **[简体中文](../../具体案例/王浩_国家纳米科学中心/README.md) | English** · [Case Studies Index](../README.md) · [Main Report](../../README.en.md)
 
-# Hao Wang (National Center for Nanoscience and Technology [NCNST], CAS): Full-Career Three-Modality Forensic Audit Dossier (Rank 106)
+# Hao Wang (National Center for Nanoscience and Technology [NCNST], CAS): Full-Career Three-Modality Forensic Audit Dossier
 
 **ORCID:** `0000-0002-1961-0787` · **OpenAlex:** `A5100446107` · **Verified Affiliation:** CAS Key Laboratory for Biomedical Effects of Nanomaterials and Nanosafety, National Center for Nanoscience and Technology (NCNST), Beijing, China (`王浩`); historical postdoctoral labs: UCLA (Hsian-Rong Tseng) & University of Würzburg (Frank Würthner) · **Disambiguated Career Corpus:** **`254` verified records** (`2007–2026`; `254` PMIDs, `253` DOIs, `48` PMCIDs; includes `1` *ACS Nano* 2021 erratum notice; **`285`** homonyms purged) · **Last Updated:** 2026-12-24
 

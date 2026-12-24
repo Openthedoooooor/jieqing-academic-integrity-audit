@@ -4,7 +4,7 @@
 
 **ORCID:** `0000-0003-1308-0065` · **OpenAlex:** `A5073365279` · **Verified Institution:** Karolinska Institutet (Stockholm, Sweden) · **Disambiguated Primary Corpus:** `277` papers (`1997–2026`; `311` homonyms purged incl. `135` *Yang Cao*) · **Last Updated:** 2026-12-24
 
-> **Stark Geographic Attribution Split:** Yihai Cao is an established Sweden-based angiogenesis and metabolism investigator at Karolinska Institutet (Rank 82). The defining empirical pattern of his full-career audit is a sharp divergence by collaboration geography:
+> **Stark Geographic Attribution Split:** Yihai Cao is an established Sweden-based angiogenesis and metabolism investigator at Karolinska Institutet. The defining empirical pattern of his full-career audit is a sharp divergence by collaboration geography:
 > - **`Sweden_EU_only` subset:** Across `143` career papers (Modality I), `53` full-text XMLs (Modality II), and `24` OA image papers (Modality III), there are **`0` confirmed Excel anomalies, `0/53` (`0.0%`) BLAST/ICLAC/math anomalies, and `0/24` (`0.0%`) OA image anomalies**.
 > - **`Sweden_China_collab` subset:** Across `108` career papers (Modality I), `91` full-text XMLs (Modality II), and `56` OA image papers (Modality III), **100% of all confirmed anomalies across BOTH Modality I and Modality II occur exclusively in `Sweden_China_collab` papers**. Throughout this dossier, `last/corresponding` and `middle` author roles are strictly separated to preserve fair attribution.
 
@@ -75,11 +75,11 @@ Screening `191` candidate OA and Springer Nature papers yielded **`8` papers / `
 | `10.1038/s42255-022-00697-4` (*Nat Metab* 2022) | `9` | **Benign explained** | `31` raw alerts verified as co-housed cage-averaged food intake (`2b`, `EF1b`, `Extended Figure3a`, 2–3 mice/cage) and `0.025 g` discrete pellet-increment traces (`2k`, `EF4h`). |
 | `10.1038/s42255-022-00593-x` (*Nat Metab* 2022) | `9` | **Benign explained** | Single `...6667` terminal-digit pattern in `Fig. 2i` reflects mean of 3/6 observations; published Oct 2022 erratum `PMID 36076077`. |
 | `10.1038/s41586-022-05030-3` (*Nature* 2022) | `12` | **Clean in sweep** | Reconciled transparently against master ledger below. |
-| `10.1038/s41392-026-02952-6` (*STTT* 2026) | `1` | **Clean in sweep** | `MOESM2_ESM.xlsx` (`9` sheets, `0` formulas); **shared with Rank 6 Yuguo Chen — reconciled below**. |
+| `10.1038/s41392-026-02952-6` (*STTT* 2026) | `1` | **Clean in sweep** | `MOESM2_ESM.xlsx` (`9` sheets, `0` formulas); **shared with Yuguo Chen — reconciled below**. |
 | `10.1038/s41467-020-17525-6` (*Nat Commun* 2020) | `1` | **Clean in sweep** | `MOESM4_ESM.xlsx` (`22` sheets, `0` formulas); reconciled below. |
 | `10.1038/s41467-021-21085-8` (*Nat Commun* 2021) | `1` | **Clean** | Legacy `.xls` parsed cleanly with zero anomalies. |
 
-### C. Transparent Reconciliation Against `live_unique_l1_papers_master.csv` & Rank 6 Yuguo Chen
+### C. Transparent Reconciliation Against `live_unique_l1_papers_master.csv` & Yuguo Chen
 
 To maintain full transparency across audit streams, all **`5` Yihai Cao papers** recorded in the project master ledger are reconciled below:
 
@@ -87,7 +87,7 @@ To maintain full transparency across audit streams, all **`5` Yihai Cao papers**
 |---|---|---|---|
 | `10.1038/s41467-023-43350-8`<br>*Nat Commun* 2023 | `Sweden_China_collab` (`last/corresponding`) | **Confirmed + Expanded** (`Fig. 6f` + **new `Fig. 5c` all 3 panels**) | **Confirmed by both pipelines and substantially expanded.** |
 | `10.1038/s41467-025-60476-z`<br>*Nat Commun* 2025 | `Sweden_China_collab` (`middle 15/17`) | **Confirmed** (`Fig. 6k` `12/12` midpoint) | **Confirmed by both pipelines.** |
-| `10.1038/s41392-026-02952-6`<br>*STTT* 2026 | **`Sweden_China_collab` (`last/corresponding`; co-listed with [Yuguo Chen, Qilu Hospital SDU](../Yuguo_Chen_SDU_Qilu/README.md))** | Clean in automated sweep (`MOESM2_ESM.xlsx`, `0` formulas) | **Discrepancy noted transparently:** Master ledger records a `16/16` cross-species copy-paste between `Fig. 1h` (murine SARS-CoV-2 lung CA9 IHC, `A76:B83`: `NI=[0.072..0.096]`, `SARS-CoV-2=[0.905..0.787]`) and `Fig. 6b` (human COVID-19 patient lung tissues CA9 IHC, `B4:C11`). Not triggered by the automated career sweep; retained for cross-link reconciliation with Rank 6 Yuguo Chen. |
+| `10.1038/s41392-026-02952-6`<br>*STTT* 2026 | **`Sweden_China_collab` (`last/corresponding`; co-listed with [Yuguo Chen, Qilu Hospital SDU](../Yuguo_Chen_SDU_Qilu/README.md))** | Clean in automated sweep (`MOESM2_ESM.xlsx`, `0` formulas) | **Discrepancy noted transparently:** Master ledger records a `16/16` cross-species copy-paste between `Fig. 1h` (murine SARS-CoV-2 lung CA9 IHC, `A76:B83`: `NI=[0.072..0.096]`, `SARS-CoV-2=[0.905..0.787]`) and `Fig. 6b` (human COVID-19 patient lung tissues CA9 IHC, `B4:C11`). Not triggered by the automated career sweep; retained for cross-link reconciliation with Yuguo Chen. |
 | `10.1038/s41586-022-05030-3`<br>*Nature* 2022 | `Sweden_China_collab` (`last/corresponding`; Yuguo Chen Pos `15/16`) | Clean in automated sweep (`12` workbooks) | **Discrepancy noted transparently:** Master ledger records `MOESM10` `ED Fig. 1m` (CRC CD45 4°C, `B4:B12`) copied `9/10` 7-sig-fig values into `ED Fig. 1o` (Fibrosarcoma CD45 4°C), driving `P = 0.0006`. |
 | `10.1038/s41467-020-17525-6`<br>*Nat Commun* 2020 | `Sweden_China_collab` (`last/corresponding`) | Clean in automated sweep (`MOESM4_ESM.xlsx`, `0` formulas) | **Discrepancy noted transparently:** Master ledger records `Fig. S1e` (`E0771-FGF-2+` proliferation, `0` formulas) where `VT` Day 2 (`D61:I61`) equals exact `3.1 ×` Day 1 (`D60:I60`, `r = 1.00000000`, residual `0`), and all `54` Day 2–4 values are exact integer multiples of `0.0031`. |
 
@@ -136,5 +136,5 @@ Using strictly legal NCBI PMC OA S3 access across `154` attempted PMCIDs, **`82`
 All evidence derives exclusively from legally accessible public records and Open Access files (ORCID, OpenAlex, Crossref, PubMed, EuropePMC, NCBI RefSeq, and legal OA/PMC Source Data, ESM documents, and figures). Without lab notebooks, raw instrument files, and author responses, reproducible numeric and sequence anomalies establish **investigation priority tiers**, not final conclusions of intent. No raw PDFs, rejected plates, internal paths, or personal contact details are included.
 
 - **Chart:** [fig1_career_and_audit_profile_en.png](fig1_career_and_audit_profile_en.png) (300-DPI four-panel summary, zero CJK characters)
-- **Cross-Linked Collaborator:** [Yuguo Chen (Qilu Hospital, Shandong University — Rank 6)](../Yuguo_Chen_SDU_Qilu/README.md) (shared *STTT* 2026 `10.1038/s41392-026-02952-6`)
+- **Cross-Linked Collaborator:** [Yuguo Chen (Qilu Hospital, Shandong University)](../Yuguo_Chen_SDU_Qilu/README.md) (shared *STTT* 2026 `10.1038/s41392-026-02952-6`)
 - **Chinese Dossier:** [README.md](../../具体案例/曹义海_卡罗林斯卡医学院/README.md) · [fig1_career_and_audit_profile.png](../../具体案例/曹义海_卡罗林斯卡医学院/fig1_career_and_audit_profile.png)

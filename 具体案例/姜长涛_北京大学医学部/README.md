@@ -1,6 +1,6 @@
 **简体中文 | [English](../../case_studies/Changtao_Jiang_PKU_HSC/README.md)** · [返回案例索引](../README.md) · [返回主报告](../../README.md)
 
-# 姜长涛（北京大学医学部）：全生涯三模态学术诚信核查档案（Rank 56）
+# 姜长涛（北京大学医学部）：全生涯三模态学术诚信核查档案
 
 **ORCID：** `0000-0002-5206-2372` · **OpenAlex：** `A5004463159` · **已核实机构轨迹：** 美国国立癌症研究所（NCI，Frank J. Gonzalez 课题组时期） → 北京大学医学部基础医学院（PI） · **消歧后主论文总数：** `196` 篇（剔除 `335` 篇同名记录） · **数据更新：** 2026-12-24
 
@@ -30,7 +30,7 @@
 
 ### B. 跨课题组重要合作网络（交叉链接）
 
-在 `196` 篇主论文中，姜长涛的核心高频合作者包括 **Frank Gonzalez**（`42` 篇）、**孔炜（Wei Kong，北京大学医学部，合作 `15` 篇）**、**乔杰（Jie Qiao，`9` 篇）**、**[孙金鹏（Jin-Peng Sun，山东大学，Rank 15）](../孙金鹏_山东大学/README.md)**（`7` 篇）以及 **[于晓（Xiao Yu，山东大学，Rank 34）](../于晓_山东大学/README.md)**（`7` 篇）。其中，2025 年 *Nature* 论文 **`10.1038/s41586-025-08792-8`** 为姜长涛与孔炜（Wei Kong）、[孙金鹏](../孙金鹏_山东大学/README.md)等共同参与的重要交叉论文，[于晓](../于晓_山东大学/README.md)亦共享紧密学术合作网络；*Nature Cardiovascular Research* 2023 年论文 `10.1038/s44161-023-00364-1` 亦与孔炜（Wei Kong）共同发表。
+在 `196` 篇主论文中，姜长涛的核心高频合作者包括 **Frank Gonzalez**（`42` 篇）、**孔炜（Wei Kong，北京大学医学部，合作 `15` 篇）**、**乔杰（Jie Qiao，`9` 篇）**、**[孙金鹏（Jin-Peng Sun，山东大学）](../孙金鹏_山东大学/README.md)**（`7` 篇）以及 **[于晓（Xiao Yu，山东大学）](../于晓_山东大学/README.md)**（`7` 篇）。其中，2025 年 *Nature* 论文 **`10.1038/s41586-025-08792-8`** 为姜长涛与孔炜（Wei Kong）、[孙金鹏](../孙金鹏_山东大学/README.md)等共同参与的重要交叉论文，[于晓](../于晓_山东大学/README.md)亦共享紧密学术合作网络；*Nature Cardiovascular Research* 2023 年论文 `10.1038/s44161-023-00364-1` 亦与孔炜（Wei Kong）共同发表。
 
 ### C. 官方撤稿与更正普查（`0` 撤稿 / `0` 关切声明 / `8` 份官方更正）
 
@@ -137,4 +137,4 @@
 
 - **本档案图表：** [fig1_career_and_audit_profile.png](figures/fig1_career_and_audit_profile.png)（300-DPI 四联汇总图）
 - **英文对应版本：** [README.md](../../case_studies/Changtao_Jiang_PKU_HSC/README.md) · [fig1_career_and_audit_profile_en.png](../../case_studies/Changtao_Jiang_PKU_HSC/figures/fig1_career_and_audit_profile_en.png)
-- **相关合作学者档案：** [孙金鹏（山东大学，Rank 15）](../孙金鹏_山东大学/README.md) · [于晓（山东大学，Rank 34）](../于晓_山东大学/README.md)
+- **相关合作学者档案：** [孙金鹏（山东大学）](../孙金鹏_山东大学/README.md) · [于晓（山东大学）](../于晓_山东大学/README.md)

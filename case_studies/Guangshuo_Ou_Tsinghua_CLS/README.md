@@ -120,6 +120,6 @@ Harvesting strictly from the public AWS S3 `pmc-oa-opendata` bucket (zero paywal
 
 ## 5. Overall Synthesis & Scope Boundaries
 
-Taken together, the three independent modalities and official notice census present a balanced, empirically grounded picture for Guangshuo Ou (Rank 102):
+Taken together, the three independent modalities and official notice census present a balanced, empirically grounded picture for Guangshuo Ou:
 - **Strong Clean Background Rate:** Across twenty-two years (`2004–2026`) and `124` verified publications spanning the United States and China, the record shows **`0` retractions, `0` Expressions of Concern, and `4` routine errata/corrections**, alongside **`6/6` clean net-new *PLoS* Source Data papers, `48/48` clean full-text XML sequence/ICLAC/math audits, and `50/50` OA image papers free of L1/L2 defects**.
 - **Focused Open Questions:** The substantive quantitative anomalies remain confined to the two previously logged Source Data Excel seeds — `10.1371/journal.pbio.3000369` (*PLoS Biol* 2019 `Figure 3F`, reproduced at `10/11` exact cross-column match) and `10.1038/s41467-026-78399-8` (*Nat Commun* 2026 `Fig. 7g`, documented in the master ledger with `38/38` and `18` consecutive verbatim float blocks, pending direct re-access after CDN `HTTP 502` resolves). Inspecting raw instrument exports and laboratory logs for those two specific figures offers the most direct, proportionate path to resolution.

@@ -2,7 +2,7 @@
 
 # Kun Huang (School of Pharmacy, Tongji Medical College, HUST): Full-Career Scientific Data Integrity Dossier
 
-> **Rank & Identifiers**: Rank 71 · ORCID `0000-0002-0808-2325` · OpenAlex `A5000945121` (conflated profile and API quota limit; primary corpus strictly anchored on PubMed XML, ORCID, and EuropePMC)  
+> **Identifiers**: ORCID `0000-0002-0808-2325` · OpenAlex `A5000945121` (conflated profile and API quota limit; primary corpus strictly anchored on PubMed XML, ORCID, and EuropePMC)  
 > **Verified Affiliation**: School of Pharmacy, Tongji Medical College, Huazhong University of Science and Technology (HUST), Wuhan, China  
 > **Audit Status**: Career disambiguation, official notice census, OA Source Data Excel forensics, oligo/XML forensics, and legal OA image forensics **all completed**  
 > **Access Boundary**: 100% legal Open Access (Springer Nature raw OOXML/`.xlsx` workbooks, PMC JATS XML, PMC OA S3 figures, PubMed/Crossref official registries; **zero restricted PDFs, zero owner PII**)
@@ -11,7 +11,7 @@
 
 ## Executive Summary
 
-Auditing the twenty-year publication record (2007–2027) of **Kun Huang**, a pharmacology investigator at Huazhong University of Science and Technology's School of Pharmacy, requires clearing two methodological hurdles first: a **massive homonym purge** (**`626`** non-Kun Huang, other-institution, and notice records removed from `771` raw PubMed candidates to yield **`146`** verified HUST papers) and a dense long-term collaboration with **Ling Zheng ([Rank 18 dossier](../Ling_Zheng_WHU/README.md), Wuhan University)** — **`87 / 146` (`59.6%`)** co-authored with Ling Zheng versus **`59 / 146` (`40.4%`)** independent.
+Auditing the twenty-year publication record (2007–2027) of **Kun Huang**, a pharmacology investigator at Huazhong University of Science and Technology's School of Pharmacy, requires clearing two methodological hurdles first: a **massive homonym purge** (**`626`** non-Kun Huang, other-institution, and notice records removed from `771` raw PubMed candidates to yield **`146`** verified HUST papers) and a dense long-term collaboration with **Ling Zheng ([Wuhan University dossier](../Ling_Zheng_WHU/README.md))** — **`87 / 146` (`59.6%`)** co-authored with Ling Zheng versus **`59 / 146` (`40.4%`)** independent.
 
 Under strict zero-false-positive controls and fair authorship attribution, three legally open-access modalities converge on a sharply stratified picture:
 
@@ -127,7 +127,7 @@ After purging Union Hospital thoracic-surgery homonym `PMC12237782` and 2025 Aut
 
 ## 5. Cross-Links & Auditable Artifacts
 
-- **Cross-linked dossier**: [Ling Zheng (Wuhan University, Rank 18)](../Ling_Zheng_WHU/README.md) · [Chinese version](../../具体案例/郑凌_武汉大学/README.md)
+- **Cross-linked dossier**: [Ling Zheng (Wuhan University)](../Ling_Zheng_WHU/README.md) · [Chinese version](../../具体案例/郑凌_武汉大学/README.md)
 - **300-DPI four-panel chart**: [fig1_career_and_audit_profile_en.png](figures/fig1_career_and_audit_profile_en.png)
 - **Chinese dossier**: [README.md](../../具体案例/黄昆_华中科技大学/README.md) · [fig1_career_and_audit_profile.png](../../具体案例/黄昆_华中科技大学/figures/fig1_career_and_audit_profile.png)
 - **Raw modality summaries**:

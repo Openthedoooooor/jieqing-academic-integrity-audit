@@ -4,7 +4,7 @@
 
 **ORCID:** `0000-0001-7896-1184` · **OpenAlex:** `A5022054064` (`works_count = 193`) · **Verified Affiliation:** School of Pharmacy / Optogenetics & Synthetic Biology Interdisciplinary Research Center, East China University of Science and Technology (ECUST); formerly Brigham & Women's Hospital / Harvard Medical School and Boston University School of Medicine · **Disambiguated Primary Corpus:** `183` verified papers (`506/689` homonym candidates purged from raw pools of `9,512` EuropePMC / `7,936` PubMed records) · **Last Updated:** 2026-12-24
 
-> **Structural Attribution Boundary (Shared ECUST Biosensor Ecosystem & Homonym Firewall):** Because "Yi Yang" is an exceptionally common name, this dossier enforces strict multi-source disambiguation anchored on ORCID, ECUST affiliation, and Crossref full-name verification. Of the **`183` verified career papers**, **`111 / 183` (`60.7%`)** sit inside a shared ECUST biosensor/optogenetics ecosystem: **`35`** shared with **[Linyong Zhu (`Rank 32`)](../Linyong_Zhu_ECUST/README.md)**, **`61`** shared with **[Xianjun Chen (`Rank 91`)](../Xianjun_Chen_ECUST/README.md)**, and **`74`** shared with Yuzheng Zhao (`72` papers lie outside this 3-PI core, including earlier US appointments). **All shared-lab Source Data findings must therefore be interpreted within this collaborative authorship structure rather than attributed to any single investigator in isolation.**
+> **Structural Attribution Boundary (Shared ECUST Biosensor Ecosystem & Homonym Firewall):** Because "Yi Yang" is an exceptionally common name, this dossier enforces strict multi-source disambiguation anchored on ORCID, ECUST affiliation, and Crossref full-name verification. Of the **`183` verified career papers**, **`111 / 183` (`60.7%`)** sit inside a shared ECUST biosensor/optogenetics ecosystem: **`35`** shared with **[Linyong Zhu](../Linyong_Zhu_ECUST/README.md)**, **`61`** shared with **[Xianjun Chen](../Xianjun_Chen_ECUST/README.md)**, and **`74`** shared with Yuzheng Zhao (`72` papers lie outside this 3-PI core, including earlier US appointments). **All shared-lab Source Data findings must therefore be interpreted within this collaborative authorship structure rather than attributed to any single investigator in isolation.**
 
 > **At a Glance:**
 > - **Official Notice Census (`183` verified papers):** **`0` retractions**, **`0` Expressions of Concern (EOCs)**, and **`8` unique corrected original articles** (`22` total Crossref/PubMed notice records; purging homonym `Yingjun Yang` removed `3` false-positive errata).
@@ -39,8 +39,8 @@ Yi Yang leads the Optogenetics & Synthetic Biology Interdisciplinary Research Ce
 
 | Collaborator Overlap (Non-Mutually Exclusive) | Papers | Share of `183` | Cross-Dossier Context |
 |---|---:|---:|---|
-| **Shared w/ [Linyong Zhu (`Rank 32`)](../Linyong_Zhu_ECUST/README.md)** | **`35`** | `19.1%` | `19` shared jointly with Xianjun Chen & Yuzheng Zhao |
-| **Shared w/ [Xianjun Chen (`Rank 91`)](../Xianjun_Chen_ECUST/README.md)** | **`61`** | `33.3%` | Core fluorescent RNA & optogenetic tool papers |
+| **Shared w/ [Linyong Zhu](../Linyong_Zhu_ECUST/README.md)** | **`35`** | `19.1%` | `19` shared jointly with Xianjun Chen & Yuzheng Zhao |
+| **Shared w/ [Xianjun Chen](../Xianjun_Chen_ECUST/README.md)** | **`61`** | `33.3%` | Core fluorescent RNA & optogenetic tool papers |
 | **Shared w/ Yuzheng Zhao** | **`74`** | `40.4%` | Metabolic sensor (`SoNar`/`iNap`/`FiNad`) series |
 | **Union of 3-PI biosensor core** | **`111`** | **`60.7%`** | Co-authored with at least one of Zhu / Chen / Zhao |
 | **Outside 3-PI core** | **`72`** | `39.3%` | Includes early HMS / BWH / BU & independent work |
@@ -100,7 +100,7 @@ Of **`35`** Nature Portfolio papers probed, **`17`** yielded legally accessible 
      - **`NirFAP680`:** **`600/600` (`100.0%`)** rows satisfy `Biological replicate #1 == (rep2 + rep3)/2` exact to `1e-6`.
      - **`mKelly1`:** **`600/600` (`100.0%`)** rows satisfy `Biological replicate #3 == (rep1 + rep2)/2` exact to `1e-6`.
      - **Same-sheet internal negative controls:** `frFAST` = **`0/183` (`0.0%`)** and `mCardinal` = **`0/600` (`0.0%`)**, ruling out a global export or plotting-template artifact.
-   - **Cross-dossier corroboration:** [Xianjun Chen (`Rank 91`)](../Xianjun_Chen_ECUST/README.md) additionally documents **`3,000/3,000`** exact midpoints across `Fig. 2g/2h`, **`16/16`** (`Fig. 2f`) and **`10/10`** (`Fig. 2g`) back-to-back 6-dp copies, and **`26/26`** cross-channel ratio clones (`MOESM8 Fig. 5l == Fig. 5m`).
+   - **Cross-dossier corroboration:** [Xianjun Chen](../Xianjun_Chen_ECUST/README.md) additionally documents **`3,000/3,000`** exact midpoints across `Fig. 2g/2h`, **`16/16`** (`Fig. 2f`) and **`10/10`** (`Fig. 2g`) back-to-back 6-dp copies, and **`26/26`** cross-channel ratio clones (`MOESM8 Fig. 5l == Fig. 5m`).
    - **Benign alerts rejected:** `STED-fit-peak1..4` vs `STED-fit-peak-infusion` in `MOESM13`/`MOESM7` are standard multi-peak deconvolution wings.
 
 2. ***Nature Communications* 2021 — `10.1038/s41467-021-20913-1` (`PMID: 33504786`, `PMC7840992`; Yi Yang **`last/corresponding 10/10`**; shared w/ [Linyong Zhu](../Linyong_Zhu_ECUST/README.md), [Xianjun Chen](../Xianjun_Chen_ECUST/README.md) & Yuzheng Zhao)**
@@ -113,7 +113,7 @@ Of **`35`** Nature Portfolio papers probed, **`17`** yielded legally accessible 
        - `R16 (33h) FZ+FZ+FZ+_A`: `[5135.944444444445, 4444.7222222222235, 4790.333333333335]` (`C16 = (C14+C15)/2`)
      - **`Suppl. Fig. 10`** (`Gluc activity RLU`): **`19/77` (`24.7%`)** non-constant triplets are exact IEEE-754 arithmetic midpoints.
 
-### C. Cross-Dossier Reconciliation with `live_unique_l1_papers_master.csv` & Rank 91
+### C. Cross-Dossier Reconciliation with `live_unique_l1_papers_master.csv` & Xianjun Chen
 
 - ***Nature Methods* 2023 (`10.1038/s41592-023-01997-7`, *Clivia*, `last/corresponding 24/24`, shared w/ R32 & R91):** Modality I's midpoint sweep cleared `12` workbooks (`0` formulas; `1` benign 2-dp rounding alert in `Ext Data Fig. 5a`), whereas [Xianjun Chen's dossier](../Xianjun_Chen_ECUST/README.md) independently verified **`48/48` (+1 terminal row = `49`)** exact 7-dp fluorescence duplicates in `MOESM7 Fig. 1g Clivia (No.1–48 == No.52–99)` with distinct adjacent `Mock` and `Chili/Mock` columns.
 - ***Nature Communications* 2023 (`10.1038/s41467-023-37830-0`, *SULI*, `last/corresponding 7/7`, shared w/ R91):** Modality I observed `0` math anomalies in its downloaded sheet, while the project macro ledger (`live_unique_l1_papers_master.csv`) documents **`48/48` exact 5-dp cross-construct duplicate values** (`3` biological replicates × `8` timepoints × Dark/Light).

@@ -1,4 +1,4 @@
-**[简体中文](../../具体案例/冷历歌_厦门大学/README.md) | English** · [Case Studies Index](../README.md) · [Main Report](../../README.en.md) · [Related Dossier: Jie Zhang (R11)](../Jie_Zhang_XMU/README.md)
+**[简体中文](../../具体案例/冷历歌_厦门大学/README.md) | English** · [Case Studies Index](../README.md) · [Main Report](../../README.en.md) · [Related Dossier: Jie Zhang](../Jie_Zhang_XMU/README.md)
 
 # Lige Leng (School of Medicine / Institute of Neuroscience, Xiamen University): Full-Career Three-Modality Integrity Audit Dossier
 
@@ -26,7 +26,7 @@ Because "Lige Leng" / "L. Leng" collides in bibliographic indexes with unrelated
 | **Verified primary/review papers (clean denominator)** | **`26`** | Plus `1` official correction document (`27` verified records total) |
 | — Early career: Beijing Neurosurgical Inst. / PLA Navy Gen. Hosp. (2011–2016) | `4` | Prior clinical neurosurgery collaborations |
 | — Xiamen University (2018–2026) | `22` | Current core institutional affiliation |
-| **Shared with Jie Zhang (R11)** | **`20` (`76.9%`)** | Cross-link: [Jie Zhang Full-Career Dossier](../Jie_Zhang_XMU/README.md) |
+| **Shared with Jie Zhang** | **`20` (`76.9%`)** | Cross-link: [Jie Zhang Full-Career Dossier](../Jie_Zhang_XMU/README.md) |
 | **Independent of Jie Zhang** | **`6` (`23.1%`)** | **`0` anomalies across all three modalities** |
 | Authorship roles (`n = 26`) | — | Last / corresponding: `7` · First / co-first / middle: `19` |
 
@@ -48,7 +48,7 @@ Combined Crossref and PubMed screening—excluding the Yale homonym notice `10.1
 
 To prevent double-counting and clarify author responsibility, the table below reconciles every key paper across the R61 (Lige Leng) and R11 (Jie Zhang) dossiers:
 
-| Paper (Year & DOI) | Lige Leng (R61) | Jie Zhang (R11) | Attribution & Harmonized Status |
+| Paper (Year & DOI) | Lige Leng | Jie Zhang | Attribution & Harmonized Status |
 |---|---|---|---|
 | *Nature Metabolism* 2022 (`10.1038/s42255-022-00643-4`) | **First (`1/23`)** | Last / corr. (`23/23`) | **Shared high-severity finding:** `MOESM15`/`29`/`8` drug-swapped clone & keystroke-mash digits (R11 dossier also logs `MOESM25 :: E3f` `4/4` exact replicates) |
 | *PLoS Biology* 2023 (`10.1371/journal.pbio.3002033`, `PMC10019680`) | **First (`1/16`)** | Last / corr. (`16/16`) | **Shared finding:** Table 2 `Menin` F+R → 100% mouse `Hk1`; master ledger also records prior Excel seed (`s013::1t` vs `s014::2o`, `1,728/1,728` exact 6-decimal values), blocked here by PMC/PLOS 403 |
@@ -140,5 +140,5 @@ High-resolution inspection of *Molecular Psychiatry* 2025 (`10.1038/s41380-025-0
 All evidence derives exclusively from legally accessible public records and Open Access repositories, with zero paywall bypasses, zero personal contact details, zero restricted PDFs, and zero internal operational identifiers. For the two shared first-author papers (*Nature Metabolism* 2022 `MOESM15`/`29`/`8` and *PLoS Biology* 2023 Table 2 `Menin` primers), this dossier documents verifiable cell- and base-level anomalies without asserting intent or adjudicating institutional responsibility prior to inspection of original laboratory records and author responses.
 
 - **Chart:** [fig1_career_and_audit_profile_en.png](figures/fig1_career_and_audit_profile_en.png) (300-DPI four-panel summary, pure English)
-- **Collaborator Dossier:** [Jie Zhang Full-Career Dossier (R11)](../Jie_Zhang_XMU/README.md)
+- **Collaborator Dossier:** [Jie Zhang Full-Career Dossier](../Jie_Zhang_XMU/README.md)
 - **Chinese Dossier:** [README.md](../../具体案例/冷历歌_厦门大学/README.md) · [fig1_career_and_audit_profile.png](../../具体案例/冷历歌_厦门大学/figures/fig1_career_and_audit_profile.png)

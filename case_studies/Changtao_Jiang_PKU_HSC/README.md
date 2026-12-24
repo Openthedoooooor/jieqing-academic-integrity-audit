@@ -1,6 +1,6 @@
 **[简体中文](../../具体案例/姜长涛_北京大学医学部/README.md) | English** · [Case Studies Index](../README.md) · [Main Report](../../README.en.md)
 
-# Changtao Jiang (Peking University Health Science Center): Full-Career Three-Modality Integrity Audit Dossier (Rank 56)
+# Changtao Jiang (Peking University Health Science Center): Full-Career Three-Modality Integrity Audit Dossier
 
 **ORCID:** `0000-0002-5206-2372` · **OpenAlex:** `A5004463159` · **Verified Institutional Trajectory:** National Cancer Institute (NCI, Frank J. Gonzalez Laboratory) → School of Basic Medical Sciences, Peking University Health Science Center (PI) · **Disambiguated Primary Corpus:** `196` retained papers (`335` homonyms purged) · **Last Updated:** 2026-12-24
 
@@ -30,7 +30,7 @@ Rigorous identity pinning combined the **ORCID Public API** (`124` DOIs, `7` emp
 
 ### B. Key Collaborator Network (Cross-Links)
 
-Across `196` primary papers, top recurring collaborators include **Frank Gonzalez** (`42`), **Wei Kong** (Peking University HSC, `15`), **Jie Qiao** (`9`), **[Jin-Peng Sun (Shandong University, Rank 15)](../Jin-Peng_Sun_SDU/README.md)** (`7`), and **[Xiao Yu (Shandong University, Rank 34)](../Xiao_Yu_SDU/README.md)** (`7`). Notably, the 2025 *Nature* paper **`10.1038/s41586-025-08792-8`** is co-authored with Wei Kong and [Jin-Peng Sun](../Jin-Peng_Sun_SDU/README.md) (with [Xiao Yu](../Xiao_Yu_SDU/README.md) linked across the broader shared GPCR/metabolism collaboration network), and *Nature Cardiovascular Research* 2023 (`10.1038/s44161-023-00364-1`) is likewise co-authored with Wei Kong.
+Across `196` primary papers, top recurring collaborators include **Frank Gonzalez** (`42`), **Wei Kong** (Peking University HSC, `15`), **Jie Qiao** (`9`), **[Jin-Peng Sun (Shandong University)](../Jin-Peng_Sun_SDU/README.md)** (`7`), and **[Xiao Yu (Shandong University)](../Xiao_Yu_SDU/README.md)** (`7`). Notably, the 2025 *Nature* paper **`10.1038/s41586-025-08792-8`** is co-authored with Wei Kong and [Jin-Peng Sun](../Jin-Peng_Sun_SDU/README.md) (with [Xiao Yu](../Xiao_Yu_SDU/README.md) linked across the broader shared GPCR/metabolism collaboration network), and *Nature Cardiovascular Research* 2023 (`10.1038/s44161-023-00364-1`) is likewise co-authored with Wei Kong.
 
 ### C. Official Notice Census (`0` Retractions / `0` EOCs / `8` Unique Corrections)
 
@@ -136,4 +136,4 @@ All findings derive exclusively from legally accessible public records and Open 
 
 - **Chart:** [fig1_career_and_audit_profile_en.png](figures/fig1_career_and_audit_profile_en.png) (300-DPI four-panel summary, pure English)
 - **Chinese Dossier:** [README.md](../../具体案例/姜长涛_北京大学医学部/README.md) · [fig1_career_and_audit_profile.png](../../具体案例/姜长涛_北京大学医学部/figures/fig1_career_and_audit_profile.png)
-- **Related Collaborator Dossiers:** [Jin-Peng Sun (Shandong University, Rank 15)](../Jin-Peng_Sun_SDU/README.md) · [Xiao Yu (Shandong University, Rank 34)](../Xiao_Yu_SDU/README.md)
+- **Related Collaborator Dossiers:** [Jin-Peng Sun (Shandong University)](../Jin-Peng_Sun_SDU/README.md) · [Xiao Yu (Shandong University)](../Xiao_Yu_SDU/README.md)

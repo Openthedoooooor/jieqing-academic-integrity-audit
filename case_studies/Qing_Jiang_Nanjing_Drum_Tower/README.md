@@ -2,7 +2,7 @@
 
 # Qing Jiang (Nanjing Drum Tower Hospital, Nanjing University): Full-Career Scientific Data Integrity Dossier
 
-> **Rank & Identifiers**: Rank 72 · Canonical English name **Qing Jiang** (verified from ORCID `0000-0002-2552-9686` and live *Nature* HTML across all three shared seed papers) · OpenAlex `A5049981926` (erroneously labeled `"Qing Yan Jiang"` and over-merged with unrelated authors `Qiangqiang Li` and `Qingbing Jiang`; strictly disambiguated)  
+> **Identifiers**: Canonical English name **Qing Jiang** (verified from ORCID `0000-0002-2552-9686` and live *Nature* HTML across all three shared seed papers) · OpenAlex `A5049981926` (erroneously labeled `"Qing Yan Jiang"` and over-merged with unrelated authors `Qiangqiang Li` and `Qingbing Jiang`; strictly disambiguated)  
 > **Verified Affiliation**: Division of Sports Medicine and Adult Reconstructive Surgery, Department of Orthopedic Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University  
 > **Audit Status**: Career disambiguation, official notice census, legal OA Source Data Excel forensics, oligo/XML forensics, and legal OA image forensics **all completed**  
 > **Access Boundary**: 100% legal Open Access (Springer Nature raw OOXML/`.xlsx` workbooks, PMC JATS XML, AWS S3 `pmc-oa-opendata` native figures, PubMed/Crossref official registries; **zero restricted PDFs, zero personal identifiers**)
@@ -11,7 +11,7 @@
 
 ## Executive Summary
 
-Assessing the two-decade publication record (2001–2027) of **Qing Jiang**, Director of Sports Medicine and Adult Reconstructive Surgery at Nanjing Drum Tower Hospital, starts with clearing two structural attribution hurdles. First, **severe bibliometric over-merging**: OpenAlex profile `A5049981926` erroneously displays `"Qing Yan Jiang"` and inflates the record to `901` works by merging unrelated researchers (`Qiangqiang Li`, `Qingbing Jiang`). Strict ORCID and affiliation disambiguation purged **`196`** non-target records from `603` candidates to anchor a **`407`-paper** primary career corpus. Second, **separating collaboration from independent responsibility**: **`26` of `407` papers (`6.4%`)** are co-authored with **Baosheng Guo ([Rank 35 dossier](../Baosheng_Guo_Nanjing_Drum_Tower/README.md))**, while **`381` (`93.6%`)** are independent.
+Assessing the two-decade publication record (2001–2027) of **Qing Jiang**, Director of Sports Medicine and Adult Reconstructive Surgery at Nanjing Drum Tower Hospital, starts with clearing two structural attribution hurdles. First, **severe bibliometric over-merging**: OpenAlex profile `A5049981926` erroneously displays `"Qing Yan Jiang"` and inflates the record to `901` works by merging unrelated researchers (`Qiangqiang Li`, `Qingbing Jiang`). Strict ORCID and affiliation disambiguation purged **`196`** non-target records from `603` candidates to anchor a **`407`-paper** primary career corpus. Second, **separating collaboration from independent responsibility**: **`26` of `407` papers (`6.4%`)** are co-authored with **Baosheng Guo ([Nanjing Drum Tower dossier](../Baosheng_Guo_Nanjing_Drum_Tower/README.md))**, while **`381` (`93.6%`)** are independent.
 
 Across official publishing records and three legally open-access audit modalities, the evidence separates cleanly by authorship and modality:
 
@@ -19,7 +19,7 @@ Across official publishing records and three legally open-access audit modalitie
    - **`1` independent Retraction**: *International Wound Journal* 2024 ([`10.1111/iwj.14369`](https://doi.org/10.1111/iwj.14369), `PMC10781890`, PMID `37649253`; **corresponding last author, independent of Baosheng Guo**), retracted in **April 2025** ([`10.1111/iwj.70672`](https://doi.org/10.1111/iwj.70672)).
    - **`11` unique articles with Author Corrections / Corrigenda** (`2` shared with Baosheng Guo: `s43587-026-01075-5` and `sciadv.adk6084`; `9` independent, spanning `2` corresponding-last and `7` middle-author papers).
 2. **Modality I — Legal OA Source Data Excel Forensics (`10` papers, `65` `.xlsx` + `4` legacy `.xls`)**:
-   - **Shared with Baosheng Guo (`3 / 3` co-corresponding seed papers, reconciled with [Rank 35 dossier](../Baosheng_Guo_Nanjing_Drum_Tower/README.md))**: *Nature Aging* 2026 ([`10.1038/s43587-026-01075-5`](https://doi.org/10.1038/s43587-026-01075-5), residual `6/6` exact float match persisting online in `MOESM16` after the June 2026 Author Correction), *Nature Metabolism* 2024 ([`10.1038/s42255-024-00989-x`](https://doi.org/10.1038/s42255-024-00989-x), `70/70` exact 6-decimal clone across adjacent replicate columns), and *Nature Communications* 2025 ([`10.1038/s41467-025-59861-5`](https://doi.org/10.1038/s41467-025-59861-5), `19/20` shifted exact match between `Sox9` and `Acan`).
+   - **Shared with Baosheng Guo (`3 / 3` co-corresponding seed papers, reconciled with [Baosheng Guo dossier](../Baosheng_Guo_Nanjing_Drum_Tower/README.md))**: *Nature Aging* 2026 ([`10.1038/s43587-026-01075-5`](https://doi.org/10.1038/s43587-026-01075-5), residual `6/6` exact float match persisting online in `MOESM16` after the June 2026 Author Correction), *Nature Metabolism* 2024 ([`10.1038/s42255-024-00989-x`](https://doi.org/10.1038/s42255-024-00989-x), `70/70` exact 6-decimal clone across adjacent replicate columns), and *Nature Communications* 2025 ([`10.1038/s41467-025-59861-5`](https://doi.org/10.1038/s41467-025-59861-5), `19/20` shifted exact match between `Sox9` and `Acan`).
    - **Independent of Baosheng Guo (`7` papers: `6` clean/legacy `.xls` + `1` qualified replicate block duplication)**: *Nature Communications* 2026 ([`10.1038/s41467-026-74063-3`](https://doi.org/10.1038/s41467-026-74063-3), **independent co-corresponding `17/18`**) contains an exact **`7,434 / 7,434` (`100.0%`)** raw XML string match between two XPS replicate blocks (`#2` vs `#3`) in `Fig. S12c`. Because the plotted summary ratios in `Fig. S12d` are all distinct, this pattern is **consistent with an accidental duplicate-paste during Source Data assembly** rather than necessarily distorting the summary statistic.
    - **Cross-ledger reconciliation note**: A prior project master ledger row flagged `10.1038/s41467-021-27683-w` (*Nat Commun* 2022, `PMC8776868`) for a cross-sheet match (`Fig. 1!C67:G71` vs `Fig. 3!C29:G33`), whereas the Modality I career scan recorded it as `middle (20/21)` with zero detected duplications. Both entries are disclosed transparently below pending direct raw-workbook re-verification.
 3. **Modality II — Oligo BLAST & PMC JATS XML Forensics (`225 / 225` full-body XMLs, `301` unique oligos)**:
@@ -29,7 +29,7 @@ Across official publishing records and three legally open-access audit modalitie
 4. **Modality III — Legal OA Image Forensics (`120 / 120` papers, `100.0%` CLEAN)**:
    - After two-stage purging of `43` homonyms (including `3` NJUCM cancer papers and `2` Drum Tower Lab Medicine/NNU HBV papers), **`120`** legally harvested OA papers (`112` AWS S3 native-resolution sets totaling `780` figures + `8` direct HTTP-200 PDFs) underwent `163,386` intra-paper and `1,258` cross-paper checks plus high-resolution inspection of **`36` images** (`32` comparison plates + `4` full native figures), yielding **`0` confirmed unretracted image duplications (`120 / 120 = 100.0%` CLEAN)**.
 
-> **Fair Attribution & Scope Note**: Without primary laboratory notebooks, raw instrument files, and author responses, this dossier documents reproducible bibliographic notices, raw OOXML cell contents, sequence alignments, and visual image-forensics comparisons without inferring intent. The three shared seed papers with Baosheng Guo (Rank 35) are cross-linked to prevent double-counting, and every denominator — including the `120 / 120` clean OA image corpus — is reported in full.
+> **Fair Attribution & Scope Note**: Without primary laboratory notebooks, raw instrument files, and author responses, this dossier documents reproducible bibliographic notices, raw OOXML cell contents, sequence alignments, and visual image-forensics comparisons without inferring intent. The three shared seed papers with Baosheng Guo are cross-linked to prevent double-counting, and every denominator — including the `120 / 120` clean OA image corpus — is reported in full.
 
 ![Qing Jiang (Nanjing Drum Tower Hospital): Full-Career & Multi-Modal Audit Profile](fig1_career_and_audit_profile_en.png)
 
@@ -46,7 +46,7 @@ Across official publishing records and three legally open-access audit modalitie
 
 Because legal OA sources differ by modality (EuropePMC timed out from the compute node during the Modality I window), each modality reports its own exact denominator:
 
-| Modality & Sources | Candidates | Purged | Verified Total | Shared w/ B. Guo (R35) | Independent |
+| Modality & Sources | Candidates | Purged | Verified Total | Shared w/ B. Guo | Independent |
 |---|---:|---:|---:|---:|---:|
 | **Modality I (primary)**: ORCID + PubMed + Crossref | `603` | `196` | **`407`** (2001–2027) | **`26`** (`6.4%`) | **`381`** (`93.6%`) |
 | **Modality II**: ORCID + EuropePMC + NCBI XML | `433` | `92` | **`341`** (**`225`** XMLs) | `26` (**`16`** XMLs) | `315` (**`209`** XMLs) |
@@ -84,7 +84,7 @@ Of `26` Nature Portfolio (`10.1038/*`) papers checked (`24` live HTML HTTP 200),
 - **Reproducible evidence**: In `Fig.S12` (XPS Ce 3d fitting spectra), two blocks labeled as distinct replicates — **`BO1` (`Fig. S12c, CeO2+H2O2-day 0 #2`, `BO3:CB533`)** and **`DH1` (`Fig. S12c, CeO2+H2O2-day 0 #3`, `DH3:DU533`)** — show **`7,434 / 7,434` (`100.0%`) exact raw XML string equality** across all `14` columns × `531` rows (`929.0 eV` to `876.0 eV`) to 15–16 IEEE-754 digits. All other replicate pairs match `0 / 531`.
 - **Fairness note**: Summary ratios in `Fig. S12d` (`EN4:EN6 = 0.297975, 0.308461, 0.282815`) are all distinct — **consistent with an accidental duplicate-paste of replicate `#2` into the `#3` Source Data slot** during assembly rather than necessarily distorting the plotted summary chart.
 
-### 2.2 Three Shared Seed Papers with Baosheng Guo (Rank 35, `co_corresponding`)
+### 2.2 Three Shared Seed Papers with Baosheng Guo (`co_corresponding`)
 
 Reconciled verbatim with the [Baosheng Guo (Nanjing Drum Tower Hospital) dossier](../Baosheng_Guo_Nanjing_Drum_Tower/README.md) to avoid double-counting:
 
@@ -132,7 +132,7 @@ Strictly legal Open Access sources only (AWS S3 `pmc-oa-opendata` native high-re
 
 ## 5. Cross-Links & Auditable Artifacts
 
-- **Cross-linked dossier**: [Baosheng Guo (Nanjing Drum Tower Hospital, Rank 35)](../Baosheng_Guo_Nanjing_Drum_Tower/README.md) · [Chinese version](../../具体案例/郭保生_南京鼓楼医院/README.md)
+- **Cross-linked dossier**: [Baosheng Guo (Nanjing Drum Tower Hospital)](../Baosheng_Guo_Nanjing_Drum_Tower/README.md) · [Chinese version](../../具体案例/郭保生_南京鼓楼医院/README.md)
 - **300-DPI four-panel chart**: [fig1_career_and_audit_profile_en.png](fig1_career_and_audit_profile_en.png)
 - **Chinese dossier**: [README.md](../../具体案例/蒋青_南京大学医学院附属鼓楼医院/README.md) · [fig1_career_and_audit_profile.png](../../具体案例/蒋青_南京大学医学院附属鼓楼医院/fig1_career_and_audit_profile.png)
 - **Raw modality summaries**:

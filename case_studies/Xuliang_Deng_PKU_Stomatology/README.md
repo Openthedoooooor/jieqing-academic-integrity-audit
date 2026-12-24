@@ -33,7 +33,7 @@ Because OpenAlex `/works` filter queries were rate-limited or returned empty res
 
 ### B. Cross-Case Link: `21` Shared Papers with R22 Lili Chen
 
-Cross-referencing with **[Lili Chen (Union Hospital, Tongji Medical College, HUST; Rank #22)](../Lili_Chen_Wuhan_Union_HUST/README.md)** identifies **`21` overlapping publications**—including *Nature Communications* 2023 (`10.1038/s41467-023-39744-3`), *Signal Transduction and Targeted Therapy* 2025 (`10.1038/s41392-025-02251-6`), *Advanced Materials* 2023 (`10.1002/adma.202306292`), and *Bioactive Materials* 2024 (`10.1016/j.bioactmat.2024.05.016`). The shared Source Data Excel anomaly in `10.1038/s41467-023-39744-3` is independently verified in Section 2 below and bidirectionally cross-linked between both dossiers.
+Cross-referencing with **[Lili Chen (Union Hospital, Tongji Medical College, HUST)](../Lili_Chen_Wuhan_Union_HUST/README.md)** identifies **`21` overlapping publications**—including *Nature Communications* 2023 (`10.1038/s41467-023-39744-3`), *Signal Transduction and Targeted Therapy* 2025 (`10.1038/s41392-025-02251-6`), *Advanced Materials* 2023 (`10.1002/adma.202306292`), and *Bioactive Materials* 2024 (`10.1016/j.bioactmat.2024.05.016`). The shared Source Data Excel anomaly in `10.1038/s41467-023-39744-3` is independently verified in Section 2 below and bidirectionally cross-linked between both dossiers.
 
 ### C. Official Notice Census (`0` Retractions / `0` EOCs / `6` Papers with Corrections)
 

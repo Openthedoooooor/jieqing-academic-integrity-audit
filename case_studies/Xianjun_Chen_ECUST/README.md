@@ -4,7 +4,7 @@
 
 **ORCID:** `0000-0002-8475-332X` · **OpenAlex:** `A5089562099` (API returned `0` works during fetch; career reconstructed from authoritative multi-source APIs) · **Verified Affiliation:** School of Pharmacy / State Key Laboratory of Bioreactor Engineering, East China University of Science and Technology (ECUST) · **Disambiguated Primary Corpus:** `60` unique non-notice papers (`+3` standalone notice DOIs; `621` homonyms and `10` reference/twin-DOI duplicates purged) · **Last Updated:** 2026-12-24
 
-> **Structural Attribution Boundary (Shared-Lab Ecosystem):** Xianjun Chen specializes in genetically encoded fluorescent RNAs, fluorogen-activating proteins (FAPs), and optogenetic biosensors. His verified publication record sits almost entirely inside a shared ECUST biosensor/optogenetics cluster: **`58 / 60` (`96.7%`)** of his disambiguated non-notice papers are co-authored within this ecosystem (**`35`** shared with **Yi Yang, Rank 86** only, and **`23`** shared jointly with **[Linyong Zhu, Rank 32](../Linyong_Zhu_ECUST/README.md)** and **Yi Yang**), versus only **`2 / 60` (`3.3%`)** independent papers. **All Source Data findings below must therefore be interpreted strictly within this shared-laboratory authorship structure.**
+> **Structural Attribution Boundary (Shared-Lab Ecosystem):** Xianjun Chen specializes in genetically encoded fluorescent RNAs, fluorogen-activating proteins (FAPs), and optogenetic biosensors. His verified publication record sits almost entirely inside a shared ECUST biosensor/optogenetics cluster: **`58 / 60` (`96.7%`)** of his disambiguated non-notice papers are co-authored within this ecosystem (**`35`** shared with **Yi Yang** only, and **`23`** shared jointly with **[Linyong Zhu](../Linyong_Zhu_ECUST/README.md)** and **Yi Yang**), versus only **`2 / 60` (`3.3%`)** independent papers. **All Source Data findings below must therefore be interpreted strictly within this shared-laboratory authorship structure.**
 
 > **At a Glance:**
 > - **Official Notice Census (`60` non-notice papers):** **`0` retractions**, **`0` Expressions of Concern (EOCs)**, and **`4` author corrections/errata** (`1` `co_corresponding`, `3` `middle`).
@@ -38,8 +38,8 @@ Because OpenAlex `A5089562099` returned `0` works via API during collection, Xia
 
 | Shared-Lab Partition | Papers | Share | Representative Examples |
 |---|---:|---:|---|
-| **Shared w/ Yi Yang (`Rank 86`) only** | `35` | `58.3%` | Includes *Nat Commun* 2023 (`10.1038/s41467-023-37830-0`, `SULI` light-inducible stability tag) |
-| **Shared w/ [Linyong Zhu (`Rank 32`)](../Linyong_Zhu_ECUST/README.md) & Yi Yang** | `23` | `38.3%` | Includes *Nat Methods* 2023 & 2026, *Nat Biotechnol* 2019 & 2022, *Nat Chem Biol* 2021 & 2024 |
+| **Shared w/ Yi Yang only** | `35` | `58.3%` | Includes *Nat Commun* 2023 (`10.1038/s41467-023-37830-0`, `SULI` light-inducible stability tag) |
+| **Shared w/ [Linyong Zhu](../Linyong_Zhu_ECUST/README.md) & Yi Yang** | `23` | `38.3%` | Includes *Nat Methods* 2023 & 2026, *Nat Biotechnol* 2019 & 2022, *Nat Chem Biol* 2021 & 2024 |
 | **Independent / other** | `2` | `3.3%` | *Nucleic Acids Res* 2025 (`PMC11754654`, `10.1093/nar/gkae1209`, `corresponding_last`, CLEAN across M2 & M3) and *ACS Appl Mater Interfaces* 2023 (`10.1021/acsami.3c11594`, `middle`) |
 
 Verified authorship roles across the `60` non-notice papers: **`middle_author`: `35` (`58.3%`)**, **`co_corresponding`: `15` (`25.0%`)**, **`first_author`: `5` (`8.3%`)**, **`last_author_unconfirmed_corr`: `3` (`5.0%`)**, **`last_corresponding`: `1` (`1.7%`)**, and **`unknown`: `1` (`1.7%`)**.

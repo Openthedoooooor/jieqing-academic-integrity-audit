@@ -29,7 +29,7 @@ Across all three independent forensic modalities:
 3. **Legal OA Image Forensics (`31` OA papers / `2,241` valid sub-panels / `10,501` verified pairs)**:
    - **`31/31` (`100.0%`) clean**: **`0`** confirmed intra-paper or cross-paper image duplications, **`0`** splices, and **`0`** unresolved suspects. All **`32/32`** compact 300-DPI Inferno diffmap plates and **`2`** full native-DPI figures passed direct visual inspection.
 
-> **Scope & Attribution Statement**: This dossier renders neither administrative findings nor moral judgments. Without laboratory notebooks, raw instrument exports, or formal author responses, it serves strictly as a reproducible public evidence ledger. Its central empirical finding is unambiguous: **every single priority Source Data Excel anomaly (`4/4`) and every published correction (`4/4`) on Zhang's record occurs in collaborations shared with Sheng-Cai Lin (R12); independent collaborations show zero priority findings in Excel or imagery.**
+> **Scope & Attribution Statement**: This dossier renders neither administrative findings nor moral judgments. Without laboratory notebooks, raw instrument exports, or formal author responses, it serves strictly as a reproducible public evidence ledger. Its central empirical finding is unambiguous: **every single priority Source Data Excel anomaly (`4/4`) and every published correction (`4/4`) on Zhang's record occurs in collaborations shared with Sheng-Cai Lin; independent collaborations show zero priority findings in Excel or imagery.**
 
 ![Chen-Song Zhang (Xiamen University) Full-Career Three-Modality Audit Profile](figures/fig1_career_and_audit_profile_en.png)
 
@@ -45,14 +45,14 @@ Anchored strictly to ORCID `0000-0001-5218-0101` alongside OpenAlex `A5071503471
 | Homonyms purged | **`1`** | `10.1021/acsami.4c05059` (*Chen-Shuo Zhang*, Jimei Univ., thin-film transistors) |
 | Standalone editorial notices separated | **`2`** | `10.1038/s41586-025-08693-w`, `10.1016/j.cmet.2025.01.003` |
 | **Verified primary career corpus (`n`)** | **`61`** | Modality-specific denominators listed transparently below |
-| — Shared with Sheng-Cai Lin (R12) | **`46` (`75.4%`)** | Includes all `13` co-corresponding papers |
+| — Shared with Sheng-Cai Lin | **`46` (`75.4%`)** | Includes all `13` co-corresponding papers |
 | — Independent of Sheng-Cai Lin | **`15` (`24.6%`)** | All first/middle-author (`0` corresponding/co-corresponding) |
 
 ### Authorship Role Breakdown (`n = 61`)
 
 | Subset | Last / Sole Corr | Co-corresponding | First / Middle | Total |
 |---|---:|---:|---:|---:|
-| **Shared with Sheng-Cai Lin (R12)** | `0` | `13` | `33` | **`46`** |
+| **Shared with Sheng-Cai Lin** | `0` | `13` | `33` | **`46`** |
 | **Independent of Sheng-Cai Lin** | `0` | `0` | `15` | **`15`** |
 | **All Career Papers** | **`0`** | **`13`** | **`48`** | **`61`** |
 
@@ -62,7 +62,7 @@ Anchored strictly to ORCID `0000-0001-5218-0101` alongside OpenAlex `A5071503471
 
 ## 2. Official Editorial Notice Census (0 Retractions · 0 EOCs · 4 Corrections)
 
-A full Crossref + PubMed census across the `61`-paper corpus confirms **zero retractions and zero EOCs**, with **`4` corrected papers** (excluding `3` benign eLife Reviewed Preprint `UpdateOf` links). All **`4/4` corrected papers are shared with Sheng-Cai Lin (R12)** and match the [Sheng-Cai Lin dossier](../Sheng-Cai_Lin_XMU/README.md):
+A full Crossref + PubMed census across the `61`-paper corpus confirms **zero retractions and zero EOCs**, with **`4` corrected papers** (excluding `3` benign eLife Reviewed Preprint `UpdateOf` links). All **`4/4` corrected papers are shared with Sheng-Cai Lin** and match the [Sheng-Cai Lin dossier](../Sheng-Cai_Lin_XMU/README.md):
 
 | Target DOI | Year / Journal | Shared w/ Lin | Notice DOI / PMID | Summary |
 |---|---| :---: |---|---|

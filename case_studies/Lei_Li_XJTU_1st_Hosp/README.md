@@ -4,7 +4,6 @@
 
 **ORCID:** `0000-0003-4928-8722` · **OpenAlex:** `A5100754578` *(heavily polluted by cross-institution homonyms; bypassed as an inclusion anchor)* · **Verified Affiliation:** Department of Urology, First Affiliated Hospital of Xi'an Jiaotong University (`西安交通大学第一附属医院泌尿外科`), Xi'an, China · **Disambiguated Career Corpus:** **`126` verified XJTU Urology publications** (`59` with PMCID, `10` Nature Portfolio, `5` *Advanced Science*; independent expanded EuropePMC sequence pass yielded `143` verified papers / `64` with PMCID) · **Last Updated:** 2026-12-24
 
-*(Indexing note: Assigned dossier #116; the internal batch-ranking CSV `author_ranking_batches_of_5.csv` lists Lei Li at `overall_rank = 117, batch_number = 23` due to an offset.)*
 
 > **At a Glance (1 `last`-Author Retraction + 1 `last`-Author Editor's Note · Both Priority Seeds Confirmed · 1 Net-New `corr_last` Primer Error · 1 Net-New `middle`-Author 3-Pair Mismatch · `50/50` Legal OA Images Clean):** Bypassing the polluted OpenAlex homonym cluster and anchoring strictly on ORCID `0000-0003-4928-8722` and verified XJTU Urology metadata reveals a sharply stratified career profile:
 > 1. **Official Notice History (`126` verified papers):** **`8` unique target papers carry official notices**—including **`1` `last`-author Retraction** (*FEBS Open Bio* 2021 → Jan 2023), **`1` `last`-author Editor's Note** (*Cancer Research* 2011 → Dec 2019), and **`6` Errata/Corrigenda** (`2013–2015` originals corrected `2016–2026`). The remaining **`118/126` (`93.7%`)** carry no official notice.

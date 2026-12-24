@@ -140,4 +140,4 @@
 
 - **本档案图表：** [fig1_career_and_audit_profile.png](figures/fig1_career_and_audit_profile.png)（300-DPI 四联汇总图）
 - **英文对应版本：** [README.md](../../case_studies/Dongxin_Lin_SYSUCC/README.md) · [fig1_career_and_audit_profile_en.png](../../case_studies/Dongxin_Lin_SYSUCC/figures/fig1_career_and_audit_profile_en.png)
-- **关联合作者档案：** [郑健（中山大学肿瘤防治中心，排名第 45 位）](../郑健_中山大学肿瘤防治中心/README.md)（本档案相关 3 篇 Excel 异常跨库汇总时仅计一次）
+- **关联合作者档案：** [郑健（中山大学肿瘤防治中心）](../郑健_中山大学肿瘤防治中心/README.md)（本档案相关 3 篇 Excel 异常跨库汇总时仅计一次）
